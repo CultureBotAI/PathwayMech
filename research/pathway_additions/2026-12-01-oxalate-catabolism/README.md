@@ -41,7 +41,7 @@ formate per mol oxalate, with 1 mol of protons consumed.
   479 and 481 (ECO:0000269, PMID:16216870 and PMID:17637344), and GO:0000287
   magnesium ion binding (IDA, PMID:16216870). The generic cofactor and the
   specific binding-site ion differ in identity, so no metal `has_cofactor` edge
-  is added here; a follow-up issue tracks adding a Mg(2+) edge from the feature
+  is added here; issue #830 tracks adding a Mg(2+) edge from the feature
   evidence.
 - **E. coli YfdW/YfdU (P69902/P0AFI0).** PMID:18245280 leaves physiological
   oxalate catabolism in E. coli open, and PMID:23335415 concerns acid tolerance,

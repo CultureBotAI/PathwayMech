@@ -10,7 +10,7 @@ fetch_oxalate_catabolism_sources_20261201.py.
 Inputs: --downloads (the fetch script's --out-dir), --record (YAML path).
 Outputs: a JSON report on stdout; exit 1 on any hash or quote failure.
 The Rhea part prints the projection for manual comparison with the record's
-source_locator fields; it does not assert them (tracked as a follow-up issue).
+source_locator fields; it does not assert them (tracked in issue #840).
 Issue/PR: CultureBotAI/PathwayMech#813 (branch
 records/oxalate-catabolism-20261201T0435Z).
 Date: 2026-12-01.
