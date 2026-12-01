@@ -1,19 +1,26 @@
-"""Check that every PMID quote in the GO:0019635 record is verbatim from its retrieved source.
+"""Check quotes and reference digests in the GO:0019635 record against retrieved originals.
 
-Purpose: the validator cannot check quotations offline. This script checks
-each ``quote`` whose reference is a PMID in
-``data/pathways/2-aminoethylphosphonate-catabolic-process.yaml``: the quote
-must be an exact substring of the Europe PMC core field named by its
-``source_locator`` (``abstractText`` or ``title``) and at most 400 characters.
-It also checks that each PMID reference's ``source_sha256`` equals the SHA-256
-of the retrieved Europe PMC core response.
+Purpose: the validator cannot check quotations offline. For
+``data/pathways/2-aminoethylphosphonate-catabolic-process.yaml`` this script
+checks:
+- that each ``quote`` with a PMID reference is an exact substring of the
+  Europe PMC core field named by its ``source_locator`` (``abstractText`` or
+  ``title``), is at most 400 characters, and comes from the result whose
+  ``id`` equals that PMID;
+- that each reference's ``source_sha256`` equals the SHA-256 of its retrieved
+  original: Europe PMC core JSON, UniProt JSON and QuickGO JSON from
+  ``--evidence-dir``, and the pinned Rhea 142 RDF from the repository cache.
 
-Inputs: ``--evidence-dir`` holding ``europepmc-core-<PMID>.json`` as written
-by ``scripts/adhoc/fetch_aep_catabolism_sources_20261201.py``.
+It does not check ``source_assertion`` fidelity. That remains a manual review
+item, recorded in the research README.
 
-Outputs: one line per quote on stdout; exit status 1 on any failure.
+Inputs: ``--evidence-dir``, holding ``europepmc-core-<PMID>.json``,
+``UniProt-<ACC>.json`` and ``QuickGO-GO_0019635.json`` as written by
+``scripts/adhoc/fetch_aep_catabolism_sources_20261201.py``.
 
-Issue/PR: CultureBotAI/PathwayMech branch records/aep-catabolism-20261201T0435Z.
+Outputs: one line per check on stdout. Exit status is 1 on any failure.
+
+Issue/PR: CultureBotAI/PathwayMech PR #812 (review issues #824, #826).
 Date: 2026-12-01.
 """
 
@@ -27,7 +34,23 @@ from pathlib import Path
 import yaml
 
 RECORD = "data/pathways/2-aminoethylphosphonate-catabolic-process.yaml"
+RHEA_RDF = (
+    "research/pathway_additions/2026-10-15-next-264/source-evidence/chemistry/originals/rhea.rdf.gz"
+)
 LOCATOR = re.compile(r"^Europe PMC core resultList\.result\[id='(\d+)'\]\.(abstractText|title)$")
+
+
+def original(root, evidence_dir, reference_id):
+    prefix, _, local = reference_id.partition(":")
+    if prefix == "PMID":
+        return evidence_dir / f"europepmc-core-{local}.json"
+    if prefix == "UniProtKB":
+        return evidence_dir / f"UniProt-{local}.json"
+    if prefix == "GO":
+        return evidence_dir / f"QuickGO-GO_{local}.json"
+    if prefix == "RHEA":
+        return root / RHEA_RDF
+    raise ValueError(f"no original known for {reference_id}")
 
 
 def main():
@@ -38,13 +61,10 @@ def main():
     record = yaml.safe_load((root / RECORD).read_text(encoding="utf-8"))
     failures = 0
     for reference in record["references"]:
-        if not reference["id"].startswith("PMID:"):
-            continue
-        pmid = reference["id"].removeprefix("PMID:")
-        raw = (args.evidence_dir / f"europepmc-core-{pmid}.json").read_bytes()
-        if hashlib.sha256(raw).hexdigest() != reference["source_sha256"]:
-            print(f"FAIL sha256 {reference['id']}")
-            failures += 1
+        path = original(root, args.evidence_dir, reference["id"])
+        ok = hashlib.sha256(path.read_bytes()).hexdigest() == reference["source_sha256"]
+        failures += not ok
+        print(f"{'OK  ' if ok else 'FAIL'} sha256 {reference['id']}")
     checked = 0
     for edge in record["mechanistic_edges"]:
         for evidence in edge["evidence"]:
@@ -63,11 +83,13 @@ def main():
                 failures += 1
                 continue
             raw = (args.evidence_dir / f"europepmc-core-{pmid}.json").read_text(encoding="utf-8")
-            result = json.loads(raw)["resultList"]["result"][0]
-            ok = quote in result[field] and len(quote) <= 400
+            results = [item for item in json.loads(raw)["resultList"]["result"]
+                       if item.get("id") == pmid]
+            ok = len(results) == 1 and quote in results[0][field] and len(quote) <= 400
             failures += not ok
             print(f"{'OK  ' if ok else 'FAIL'} {edge['id']} PMID:{pmid}.{field} len={len(quote)}")
-    print(f"checked {checked} quotes, {failures} failure(s)")
+    digests = len(record["references"])
+    print(f"checked {digests} digests and {checked} quotes, {failures} failure(s)")
     sys.exit(1 if failures else 0)
 
 

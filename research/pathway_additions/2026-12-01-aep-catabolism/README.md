@@ -32,11 +32,15 @@ phosphonoacetaldehyde.
 Europe PMC `fullTextXML` returned HTTP 500 for PMC135204 and PMC177490. Both
 articles are in PMC but flagged `isOpenAccess: N`, so no full text was used.
 PMID:9649311 has no PMC copy. All quotes are abstract or title text. Raw
-responses stay outside the repository. They were registered in the shared
-literature store, where Drive publication is pending.
+responses stay outside the repository.
 `scripts/adhoc/fetch_aep_catabolism_sources_20261201.py` re-fetches them.
-`scripts/adhoc/check_aep_catabolism_quotes_20261201.py` checks that all 14
-quotes are exact substrings of the retrieved fields and at most 400 characters.
+`scripts/adhoc/check_aep_catabolism_quotes_20261201.py` checks two things:
+- every quote is an exact substring of the retrieved field of the matching
+  Europe PMC result, at most 400 characters;
+- every reference digest equals its original.
+
+`source_assertion` fidelity was checked by hand during review. No script
+checks it.
 
 ## Evidence limits
 
@@ -47,13 +51,20 @@ quotes are exact substrings of the retrieved fields and at most 400 characters.
   direction RHEA:17022 is a curation choice.
 - PMID:9649311 studies both the *B. cereus* and the *S. typhimurium* enzymes. The
   general hydrolysis sentence is paired with the *S. typhimurium*-specific
-  cloning and Schiff-base sentences. UniProt cites the paper for strain LT2.
+  cloning, kinetics and Schiff-base sentences. UniProt cites the paper for
+  strain LT2. The enzymes were expressed in *E. coli*, so the UniProt
+  catalytic-activity items carry no `assay_taxon`.
 - No single retrieved abstract names both PhnX and AEP. The RHEA:18906
-  `part_of` edge and the `precedes` edge join three statements: the LT2
-  phosphonatase pathway for phosphonate breakdown (PMID:7592415), phosphonatase
-  hydrolysis of phosphonoacetaldehyde (PMID:9649311), and phosphonoacetaldehyde
-  as the AEP transaminase product (PMID:12107130). They also rely on the shared
-  Rhea Compound_1155 (CHEBI:58383). Edge descriptions state this explicitly.
+  `part_of` edge joins three statements, only one of which names LT2:
+  - the LT2 phosphonatase pathway for phosphonate breakdown (PMID:7592415);
+  - general phosphonatase hydrolysis of phosphonoacetaldehyde (PMID:9649311);
+  - phosphonoacetaldehyde as the serovar Typhimurium AEP transaminase product
+    (PMID:12107130).
+
+  It also relies on the shared Rhea Compound_1155 (CHEBI:58383).
+- The step link is `provides_input_for` (material transfer through
+  CHEBI:58383), not `precedes`: no retrieved source gives numbered steps. Edge
+  descriptions state both inferences explicitly.
 - The PLP `has_cofactor` edge uses UniProt COFACTOR with ECO:0000269 (PMID:12403617,
   crystal structure). It keeps UniProt's caution that the expected Lys-194 Schiff
   base was not observed.
@@ -61,10 +72,16 @@ quotes are exact substrings of the retrieved fields and at most 400 characters.
 ## Deliberately omitted
 
 - The PhnX Mg2+ cofactor: UniProt has only ECO:0000250 (by similarity).
-- PhnSTUV transport and Pho-regulon (PhoB) induction, from PMID:7592415: context
-  only, with no separately sourced graph nodes.
-- EC numbers, which have no pinned enzyme.dat original. MetaCyc
-  PHOSPHONOTASE-PWY / PWY-6832 / PWY-7447, which are not needed and not fetched.
+- Phosphonate transport and Pho-regulon (PhoB) induction. PMID:7592415 says the
+  phn locus "probably includes genes both for phosphonate transport and for
+  catalysis". This is context only, with no separately sourced graph nodes.
+- EC numbers, which have no pinned enzyme.dat original.
+- Alternative AEP catabolic routes. GO:0019635 cross-references MetaCyc
+  PHOSPHONOTASE-PWY, PWY-6832 and PWY-7447 in go.db 2026-07-26. This record
+  represents only the PhnW/PhnX phosphonatase route. The other two are distinct
+  routes that GO groups under the same term, and the record description says so.
+  None of these MetaCyc pages was fetched. A future record for another route
+  needs its own narrower identifier, not GO:0019635.
 - The C-P lyase pathway, which LT2 lacks (PMID:7592415). It is covered for
   *E. coli* by `methylphosphonate-degradation-i.yaml`.
 

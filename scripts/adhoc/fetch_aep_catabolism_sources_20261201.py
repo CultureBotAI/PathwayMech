@@ -1,28 +1,35 @@
 """Fetch the public originals behind the GO:0019635 2-aminoethylphosphonate record.
 
-Purpose: retrieve, byte-for-byte, the anonymous public responses cited by
-``data/pathways/2-aminoethylphosphonate-catabolic-process.yaml`` and record
-their SHA-256 digests and retrieval receipts. No credentials, no email
-parameter and a generic User-Agent are used.
+Purpose: retrieve, byte for byte, the anonymous public responses cited by
+``data/pathways/2-aminoethylphosphonate-catabolic-process.yaml``, and record
+their SHA-256 digests and retrieval receipts. It sends no credentials and no
+email parameter, and uses a generic User-Agent.
 
-Inputs: ``--out-dir``, an existing empty durable directory outside the
-repository (not a system temporary directory).
+Inputs: ``--out-dir``, an existing, empty, durable directory outside the
+repository. A system temporary directory (``/tmp`` or ``$TMPDIR``) is
+rejected.
 
-Outputs: one file per response in ``--out-dir`` plus ``receipts.json``
-(URL, HTTP status, selected response headers, UTC retrieval time, byte count
-and SHA-256 per file).
+Outputs: one file per successful (HTTP 200) response in ``--out-dir``. Error
+bodies are saved as ``<name>.error`` and never under the source filename.
+``receipts.json`` is always written, with the URL, HTTP status or network
+error, selected response headers, UTC retrieval time, byte count and SHA-256
+per target. Exit status is 1 if any target failed. Europe PMC fullTextXML is
+expected to fail for articles outside the open-access subset.
 
 Sources: Europe PMC core JSON (PMID 12107130, 9649311, 7592415), Europe PMC
 fullTextXML (PMC135204, PMC177490), UniProtKB JSON (P96060, Q7ZAP3) and
 QuickGO (GO:0019635).
 
-Issue/PR: CultureBotAI/PathwayMech branch records/aep-catabolism-20261201T0435Z.
+Issue/PR: CultureBotAI/PathwayMech PR #812 (review issues #825, #826).
 Date: 2026-12-01.
 """
 
 import argparse
 import hashlib
 import json
+import os
+import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -55,9 +62,19 @@ def fetch(url):
     request = urllib.request.Request(url, headers={"User-Agent": "pathwaymech-curation/1.0"})
     try:
         with urllib.request.urlopen(request, timeout=60) as response:
-            return response.status, dict(response.headers), response.read()
+            return response.status, dict(response.headers), response.read(), None
     except urllib.error.HTTPError as error:
-        return error.code, dict(error.headers), error.read()
+        return error.code, dict(error.headers), error.read(), None
+    except (urllib.error.URLError, TimeoutError, OSError) as error:
+        return None, {}, b"", repr(error)
+
+
+def is_system_temp(path):
+    roots = {"/tmp", "/private/tmp", os.path.realpath(tempfile.gettempdir())}
+    if os.environ.get("TMPDIR"):
+        roots.add(os.path.realpath(os.environ["TMPDIR"]))
+    text = str(path)
+    return any(text == root or text.startswith(root.rstrip("/") + "/") for root in roots)
 
 
 def main():
@@ -67,25 +84,36 @@ def main():
     out = args.out_dir.resolve()
     if not out.is_dir():
         parser.error("out-dir must be an existing directory")
-    if str(out).startswith(("/tmp/", "/private/tmp/")):
+    if any(out.iterdir()):
+        parser.error("out-dir must be empty")
+    if is_system_temp(out):
         parser.error("out-dir must not be a system temporary directory")
     receipts = {}
-    for name, url in TARGETS.items():
-        retrieved = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
-        status, headers, body = fetch(url)
-        (out / name).write_bytes(body)
-        lowered = {key.lower(): value for key, value in headers.items()}
-        receipts[name] = {
-            "url": url,
-            "status": status,
-            "retrieved_at": retrieved,
-            "bytes": len(body),
-            "sha256": hashlib.sha256(body).hexdigest(),
-            "headers": {key: lowered[key] for key in KEEP_HEADERS if key in lowered},
-        }
-        print(f"{status} {len(body):>8} {receipts[name]['sha256']} {name}")
-        time.sleep(0.5)
-    (out / "receipts.json").write_text(json.dumps(receipts, indent=2, sort_keys=True) + "\n")
+    failed = 0
+    try:
+        for name, url in TARGETS.items():
+            retrieved = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+            status, headers, body, error = fetch(url)
+            ok = status == 200
+            failed += not ok
+            (out / (name if ok else name + ".error")).write_bytes(body)
+            lowered = {key.lower(): value for key, value in headers.items()}
+            receipts[name] = {
+                "url": url,
+                "status": status,
+                "error": error,
+                "saved_as": name if ok else name + ".error",
+                "retrieved_at": retrieved,
+                "bytes": len(body),
+                "sha256": hashlib.sha256(body).hexdigest(),
+                "headers": {key: lowered[key] for key in KEEP_HEADERS if key in lowered},
+            }
+            receipt = receipts[name]
+            print(f"{status} {len(body):>8} {receipt['sha256']} {receipt['saved_as']}")
+            time.sleep(0.5)
+    finally:
+        (out / "receipts.json").write_text(json.dumps(receipts, indent=2, sort_keys=True) + "\n")
+    sys.exit(1 if failed else 0)
 
 
 if __name__ == "__main__":

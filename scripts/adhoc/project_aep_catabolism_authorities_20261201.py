@@ -20,7 +20,10 @@ Outputs: with ``--apply``, appended entries in
 data/identifier_authorities/ontology.json, data/identifier_authorities/sources.json
 and conf/identifier_sources.json; otherwise a replay report on stdout.
 
-Issue/PR: CultureBotAI/PathwayMech branch records/aep-catabolism-20261201T0435Z.
+Rebase: if another PR changes these snapshots first, take main's versions of
+the three JSON files, rerun with ``--apply``, then rerun without it to replay.
+
+Issue/PR: CultureBotAI/PathwayMech PR #812 (review issues #823, #826).
 Date: 2026-12-01.
 """
 
@@ -103,7 +106,10 @@ def main():
             sources["sources"].setdefault(key, value)
         for key in sorted(new_sources):
             sources["terms"][key] = new_sources[key]
-        known = {entry["key"] for entry in manifest}
+        known = {entry["key"]: entry for entry in manifest}
+        for entry in added:
+            if entry["key"] in known and known[entry["key"]] != entry:
+                raise ValueError(f"manifest entry {entry['key']} exists with different content")
         manifest.extend(entry for entry in added if entry["key"] not in known)
         dump(ontology_path, ontology)
         dump(sources_path, sources)
