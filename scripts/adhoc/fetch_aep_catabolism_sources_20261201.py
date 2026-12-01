@@ -13,14 +13,15 @@ Outputs: one file per successful (HTTP 200) response in ``--out-dir``. Error
 bodies are saved as ``<name>.error`` and never under the source filename.
 ``receipts.json`` is always written, with the URL, HTTP status or network
 error, selected response headers, UTC retrieval time, byte count and SHA-256
-per target. Exit status is 1 if any target failed. Europe PMC fullTextXML is
-expected to fail for articles outside the open-access subset.
+per target. The Europe PMC fullTextXML targets are optional, because they are
+expected to fail for articles outside the open-access subset. Exit status is
+1 only if a required target failed.
 
 Sources: Europe PMC core JSON (PMID 12107130, 9649311, 7592415), Europe PMC
 fullTextXML (PMC135204, PMC177490), UniProtKB JSON (P96060, Q7ZAP3) and
 QuickGO (GO:0019635).
 
-Issue/PR: CultureBotAI/PathwayMech PR #812 (review issues #825, #826).
+Issue/PR: CultureBotAI/PathwayMech PR #812 (review issues #825, #826, #829).
 Date: 2026-12-01.
 """
 
@@ -55,6 +56,7 @@ TARGETS = {
         "https://www.ebi.ac.uk/QuickGO/services/ontology/go/terms/GO:0019635"
     ),
 }
+OPTIONAL = {"europepmc-fulltext-PMC135204.xml", "europepmc-fulltext-PMC177490.xml"}
 KEEP_HEADERS = ("content-type", "last-modified", "x-uniprot-release", "x-uniprot-release-date")
 
 
@@ -95,7 +97,7 @@ def main():
             retrieved = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
             status, headers, body, error = fetch(url)
             ok = status == 200
-            failed += not ok
+            failed += not ok and name not in OPTIONAL
             (out / (name if ok else name + ".error")).write_bytes(body)
             lowered = {key.lower(): value for key, value in headers.items()}
             receipts[name] = {
@@ -103,6 +105,7 @@ def main():
                 "status": status,
                 "error": error,
                 "saved_as": name if ok else name + ".error",
+                "optional": name in OPTIONAL,
                 "retrieved_at": retrieved,
                 "bytes": len(body),
                 "sha256": hashlib.sha256(body).hexdigest(),
