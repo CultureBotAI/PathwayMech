@@ -6,10 +6,15 @@ Record: `data/pathways/oxalate-catabolic-process.yaml` (added 2026-12-01).
 
 GO:0033611 ("oxalate catabolic process") is current in the pinned GO 2026-07-26
 release and in QuickGO, but it is not route-specific: other organisms break down
-oxalate with oxalate decarboxylase or oxalate oxidase. The record is therefore
-scoped, in its description, to the two-step CoA-dependent route of
-*Oxalobacter formigenes* (NCBITaxon:847), as `fructoselysine-catabolic-process.yaml`
-scopes GO:1901281 to the *E. coli* FrlD/FrlB route.
+oxalate with oxalate decarboxylase or oxalate oxidase. QuickGO lists no child
+terms, so no narrower GO term exists. The record is therefore scoped, through
+its description and `taxa` only, to the two-step CoA-dependent route of
+*Oxalobacter formigenes* (NCBITaxon:847). The precedent
+`fructoselysine-catabolic-process.yaml` is only a partial analogy: GO:1901281
+carries a UniPathway definition cross-reference naming that record's exact
+route, whereas GO:0033611 has none. A route-specific MetaCyc or KEGG pathway id
+was not evaluated in this session (BioCyc access was blocked and KEGG was not
+queried); whether to keep the GO id is a maintainer decision.
 
 | Step | Enzyme | UniProtKB | Directional Rhea | Master |
 | --- | --- | --- | --- | --- |
@@ -30,6 +35,14 @@ formate per mol oxalate, with 1 mol of protons consumed.
   it; it is mentioned in the Frc catalysis edge description only.
 - **CoA inhibition of Oxc.** UniProt ACTIVITY REGULATION records it with no
   evidence code; only the ADP activation, which PMID:16216870 states, is modeled.
+- **The Oxc metal cofactor.** UniProt P40149 has a second COFACTOR comment
+  naming a generic metal cation (CHEBI:25213, "Binds 1 metal ion per subunit",
+  no evidence code), Mg(2+) (CHEBI:18420) binding-site features at residues 452,
+  479 and 481 (ECO:0000269, PMID:16216870 and PMID:17637344), and GO:0000287
+  magnesium ion binding (IDA, PMID:16216870). The generic cofactor and the
+  specific binding-site ion differ in identity, so no metal `has_cofactor` edge
+  is added here; a follow-up issue tracks adding a Mg(2+) edge from the feature
+  evidence.
 - **E. coli YfdW/YfdU (P69902/P0AFI0).** PMID:18245280 leaves physiological
   oxalate catabolism in E. coli open, and PMID:23335415 concerns acid tolerance,
   not consumption. Neither is used.
@@ -46,12 +59,17 @@ formate per mol oxalate, with 1 mol of protons consumed.
   the template's QuickGO-to-UniPathway `part_of` pattern cannot be copied. The
   `part_of` and `precedes` edges rest on the UniProt PATHWAY comments (UPA00540
   step 1/2 on O06644, ECO:0000255 HAMAP-Rule MF_00742; step 2/2 on P40149, no
-  evidence code) and on abstract quotes from PMID:9150242, PMID:16216870 and
-  PMID:15213226.
+  evidence code), on the UniProt GO:0033611 annotations (P40149 IDA,
+  ECO:0000314, PMID:16216870; O06644 IEA UniRule only) and on abstract quotes
+  from PMID:9150242 (including the activation-then-decarboxylation order),
+  PMID:16216870 and PMID:15213226.
 - **PMID:2708315** (purified native Oxc, 1989) says the enzyme catalyzed "the
   thiamine PPi-dependent decarboxylation of oxalyl-CoA to formate and carbon
-  dioxide". Rhea and UniProt give formyl-CoA and CO2; the graph follows Rhea and
-  quotes only the part of the sentence that does not name the products.
+  dioxide". Rhea and UniProt give formyl-CoA and CO2; the graph follows Rhea,
+  quotes the whole sentence and records the discrepancy in the edge description.
+- **`assay_taxon`** is set only where the cited source documents native
+  *O. formigenes* material (PMID:2361939, PMID:2708315, PMID:3994481). UniProt
+  evidence mixing native and recombinant enzyme carries none.
 - **PMID:17637344** does not name the organism in its abstract. It is used only
   as one of the UniProt catalytic-activity citations, not quoted.
 - All quotes are exact substrings of the Europe PMC core `abstractText`
@@ -78,8 +96,7 @@ formate per mol oxalate, with 1 mol of protons consumed.
 
 The Europe PMC query URL is
 `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:<PMID>%20AND%20SRC:MED&resultType=core&format=json`.
-Raw abstracts are not committed. The originals are kept outside the repository
-and were registered with the local shared-literature catalog.
+Raw abstracts are not committed; the originals are kept outside the repository.
 
 ## Identifier authority additions
 
@@ -96,7 +113,10 @@ needs these terms to pass `just validate`:
   `oxalate-catabolism-uniprotkb-p40149`), the same bytes the record's references
   hash. The manifest is `uniprot-authorities.json` in this directory.
 
-The additions are purely additive (no existing line changes). To check them:
+The additions are purely additive (no existing line changes). To check them,
+first run the fetch script (or obtain the same bytes), then copy
+`uniprot-O06644/UniProt-O06644.json` and `uniprot-P40149/UniProt-P40149.json`
+into `<cache-dir>/oxalate-catabolism/`, the layout the manifest `path` expects:
 
 ```bash
 uv run python -m scripts.adhoc.replay_oxalate_catabolism_authorities_20261201 \

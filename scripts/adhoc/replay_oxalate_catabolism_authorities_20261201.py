@@ -1,20 +1,25 @@
 """Replay the additive GO:0033611 oxalate catabolism identifier authorities.
 
 Purpose: project the authority terms used by data/pathways/oxalate-catabolic-process.yaml
-from their pinned originals and check that the committed snapshots retain exactly
-those terms. Ontology terms (GO, CHEBI, NCBITaxon, RHEA) come from the pinned OAK
-Semantic SQL databases, whose sources must equal the committed source entries
-byte-for-byte in metadata; UniProtKB terms come from the two per-entry UniProt
-originals named in research/pathway_additions/2026-12-01-oxalate-catabolism/
-uniprot-authorities.json. With --write, missing terms and sources are added to
+from their pinned originals and check that every projected term and source is
+present in the committed snapshots with an equal value (a subset check, not a
+whole-file comparison). Ontology terms (GO, CHEBI, NCBITaxon, RHEA) come from
+the pinned OAK Semantic SQL databases, whose source metadata (including the
+database SHA-256) must equal the committed source entries; UniProtKB terms come
+from the two per-entry UniProt originals named in
+research/pathway_additions/2026-12-01-oxalate-catabolism/uniprot-authorities.json.
+With --write, missing terms and sources are added to
 data/identifier_authorities/{ontology,sources}.json and the two manifest entries
-are appended to conf/identifier_sources.json; an existing entry that differs
-from its projection is an error, never overwritten.
+are appended to conf/identifier_sources.json; files are rewritten only when
+something was added, and an existing entry that differs from its projection is
+an error, never overwritten.
 Inputs: --oak-dir (directory holding go.db, chebi.db, ncbitaxon.db, rhea.db),
---cache-dir (holding oxalate-catabolism/UniProt-<ACC>.json), --scratch-dir (an
-existing durable directory, not /tmp), optional --write.
+--cache-dir (holding oxalate-catabolism/UniProt-<ACC>.json; the fetch script
+writes uniprot-<ACC>/UniProt-<ACC>.json, so copy those two files there first),
+--scratch-dir (an existing durable directory, not a system temporary
+directory), optional --write.
 Outputs: updated snapshot files with --write; otherwise a check only.
-Issue/PR: CultureBotAI/PathwayMech PR adding GO:0033611 (branch
+Issue/PR: CultureBotAI/PathwayMech#813 (branch
 records/oxalate-catabolism-20261201T0435Z).
 Date: 2026-12-01.
 """
@@ -26,6 +31,8 @@ from pathlib import Path
 
 from scripts.build_ontology_identifier_snapshot import build_snapshot as build_ontology
 from scripts.build_source_identifier_snapshot import build_snapshot as build_sources
+
+TEMP_ROOTS = (Path("/tmp").resolve(), Path("/private/tmp"), Path(tempfile.gettempdir()).resolve())
 
 RECORD = "oxalate-catabolic-process.yaml"
 AUTHORITIES = "research/pathway_additions/2026-12-01-oxalate-catabolism/uniprot-authorities.json"
@@ -65,7 +72,8 @@ def main() -> None:
     root = Path(__file__).resolve().parents[2]
     if not args.scratch_dir.is_dir():
         parser.error("scratch-dir must be an existing durable directory")
-    if str(args.scratch_dir.resolve()).startswith(("/tmp/", "/private/tmp/")):
+    scratch = args.scratch_dir.resolve()
+    if any(scratch.is_relative_to(root) for root in TEMP_ROOTS):
         parser.error("scratch-dir must not be a system temporary directory")
     with tempfile.TemporaryDirectory(dir=args.scratch_dir) as directory:
         stage = Path(directory)
@@ -98,7 +106,7 @@ def main() -> None:
         added.append(f"manifest/{entry['key']}")
     if added and not args.write:
         raise SystemExit("committed authorities lack: " + ", ".join(added))
-    if args.write:
+    if args.write and added:
         for path, value in (
             (paths["ontology"], retained["ontology"]),
             (paths["sources"], retained["sources"]),

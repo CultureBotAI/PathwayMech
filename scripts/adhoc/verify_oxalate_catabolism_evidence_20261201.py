@@ -9,7 +9,9 @@ Europe PMC core abstractText retrieved by
 fetch_oxalate_catabolism_sources_20261201.py.
 Inputs: --downloads (the fetch script's --out-dir), --record (YAML path).
 Outputs: a JSON report on stdout; exit 1 on any hash or quote failure.
-Issue/PR: CultureBotAI/PathwayMech PR adding GO:0033611 (branch
+The Rhea part prints the projection for manual comparison with the record's
+source_locator fields; it does not assert them (tracked as a follow-up issue).
+Issue/PR: CultureBotAI/PathwayMech#813 (branch
 records/oxalate-catabolism-20261201T0435Z).
 Date: 2026-12-01.
 """

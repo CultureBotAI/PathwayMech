@@ -9,7 +9,7 @@ Inputs: --out-dir, an existing durable directory outside the repository (never
 /tmp). Each original is written into its own new subdirectory.
 Outputs: the originals plus <out-dir>/fetch-manifest.json (url, path, sha256,
 bytes, HTTP status, selected response headers, retrieval time).
-Issue/PR: CultureBotAI/PathwayMech PR adding GO:0033611 (branch
+Issue/PR: CultureBotAI/PathwayMech#813 (branch
 records/oxalate-catabolism-20261201T0435Z).
 Date: 2026-12-01.
 """
@@ -18,8 +18,16 @@ import argparse
 import datetime
 import hashlib
 import json
+import tempfile
 import urllib.request
 from pathlib import Path
+
+TEMP_ROOTS = (Path("/tmp").resolve(), Path("/private/tmp"), Path(tempfile.gettempdir()).resolve())
+
+
+def is_temporary(path: Path) -> bool:
+    resolved = path.resolve()
+    return any(resolved.is_relative_to(root) for root in TEMP_ROOTS)
 
 USER_AGENT = "pathwaymech-curation-fetch/1.0"
 EPMC = (
@@ -57,7 +65,7 @@ def main() -> None:
     parser.add_argument("--out-dir", type=Path, required=True)
     args = parser.parse_args()
     out = args.out_dir.resolve()
-    if not out.is_dir() or str(out).startswith(("/tmp/", "/private/tmp/")):
+    if not out.is_dir() or is_temporary(out):
         parser.error("--out-dir must be an existing durable directory outside /tmp")
     manifest: dict[str, dict] = {}
     for pmid in PMIDS:
