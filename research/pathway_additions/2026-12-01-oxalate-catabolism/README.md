@@ -74,7 +74,7 @@ formate per mol oxalate, with 1 mol of protons consumed.
   enzymatic activity similar to that of the purified native enzyme". Edge-010
   quotes that whole sentence and records the UniProt citation as a structured
   assertion, so attributing the native measurement of PMID:2708315 to P40149 now
-  rests on cited sources (issue #850). The abstract does not say which native
+  has cited support (issue #850), but the abstract does not say which native
   preparation was compared, so equating it with the 1989 enzyme is still a
   curator inference; its "homodimers" for the recombinant product differ from
   the UniProt homotetramer. Both points are stated in the edge description. The
