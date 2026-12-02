@@ -12,7 +12,10 @@ bytes, HTTP status, selected response headers, retrieval time).
 Issue/PR: CultureBotAI/PathwayMech#813 (branch
 records/oxalate-catabolism-20261201T0435Z).
 Date: 2026-12-01. Updated 2026-12-02 for issue #850: adds PMID:8157618 (the oxc
-cloning paper that UniProt cites for the UniProtKB P40149 sequence).
+cloning paper that UniProt cites for the UniProtKB P40149 sequence). That paper
+gives cited support for attributing the native Oxc measurement to P40149;
+equating the 1989 enzyme (PMID:2708315) with P40149 remains a curator inference
+(issues #852, #853).
 """
 
 import argparse
