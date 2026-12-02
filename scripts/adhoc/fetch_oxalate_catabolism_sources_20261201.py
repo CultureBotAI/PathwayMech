@@ -11,7 +11,8 @@ Outputs: the originals plus <out-dir>/fetch-manifest.json (url, path, sha256,
 bytes, HTTP status, selected response headers, retrieval time).
 Issue/PR: CultureBotAI/PathwayMech#813 (branch
 records/oxalate-catabolism-20261201T0435Z).
-Date: 2026-12-01.
+Date: 2026-12-01. Updated 2026-12-02 for issue #850: adds PMID:8157618 (the oxc
+cloning paper that links the native enzyme to UniProtKB P40149).
 """
 
 import argparse
@@ -35,7 +36,7 @@ EPMC = (
     "&resultType=core&format=json"
 )
 EPMC_FULLTEXT = "https://www.ebi.ac.uk/europepmc/webservices/rest/{pmcid}/fullTextXML"
-PMIDS = ["2361939", "9150242", "15213226", "16216870", "17637344", "2708315", "3994481"]
+PMIDS = ["2361939", "9150242", "15213226", "16216870", "17637344", "2708315", "3994481", "8157618"]
 UNIPROT = ["O06644", "P40149"]
 GO_TERM = "GO:0033611"
 HEADERS = ("content-type", "x-uniprot-release", "x-uniprot-release-date", "last-modified", "date")

@@ -67,18 +67,30 @@ formate per mol oxalate, with 1 mol of protons consumed.
   thiamine PPi-dependent decarboxylation of oxalyl-CoA to formate and carbon
   dioxide". Rhea and UniProt give formyl-CoA and CO2; the graph follows Rhea,
   quotes the whole sentence and records the discrepancy in the edge description.
+- **PMID:8157618** (Lung, Baetz and Peck 1994) cloned and sequenced *oxc*;
+  UniProt P40149 cites it for NUCLEOTIDE SEQUENCE [GENOMIC DNA] and PARTIAL
+  PROTEIN SEQUENCE. Its abstract reports that the *oxc* product overexpressed in
+  *E. coli* "cross-reacted antigenically with native enzyme" and "exhibited
+  enzymatic activity similar to that of the purified native enzyme". Edge-010
+  quotes that whole sentence and records the UniProt citation as a structured
+  assertion, so attributing the native measurement of PMID:2708315 to P40149 now
+  rests on cited sources (issue #850). The abstract does not say which native
+  preparation was compared, so equating it with the 1989 enzyme is still a
+  curator inference; its "homodimers" for the recombinant product differ from
+  the UniProt homotetramer. Both points are stated in the edge description. The
+  item has no `assay_taxon`, because the assayed product is recombinant.
 - **`assay_taxon`** is set only where the cited source documents native
   *O. formigenes* material (PMID:2361939, PMID:2708315, PMID:3994481). UniProt
   evidence mixing native and recombinant enzyme carries none.
 - **PMID:17637344** does not name the organism in its abstract. It is used only
   as one of the UniProt catalytic-activity citations, not quoted.
 - All quotes are exact substrings of the Europe PMC core `abstractText`
-  retrieved on 2026-12-01 (checked by
+  retrieved on 2026-12-01, or 2026-12-02 for PMID:8157618 (checked by
   `scripts/adhoc/verify_oxalate_catabolism_evidence_20261201.py`). None of the
-  seven articles is in the Europe PMC open-access subset (`isOpenAccess: N`),
+  eight articles is in the Europe PMC open-access subset (`isOpenAccess: N`),
   so no full text was retrieved.
 
-## Sources retrieved 2026-12-01 (anonymous public APIs)
+## Sources retrieved 2026-12-01 and 2026-12-02 (anonymous public APIs)
 
 | Reference | URL | SHA-256 of the response | Europe PMC license field |
 | --- | --- | --- | --- |
@@ -89,6 +101,7 @@ formate per mol oxalate, with 1 mol of protons consumed.
 | PMID:17637344 | Europe PMC core search, EXT_ID:17637344 | e74ae2fc7702776073ff04f748ba305423ab821c1436188823704dbee64ac6e4 | none |
 | PMID:2708315 | Europe PMC core search, EXT_ID:2708315 | f579abb75c8acf00fe19c90843af51f8982620c4c04afbc48b448605608bae34 | none |
 | PMID:3994481 | Europe PMC core search, EXT_ID:3994481 | ce8a21b43b2b575157d91874631319e05812f4e902c38e603602630acc9d3b16 | none |
+| PMID:8157618 | Europe PMC core search, EXT_ID:8157618 (retrieved 2026-12-02) | 76280f9ee49b63f5ee1ec1606cde591d9e907c7d3595995a9a07e91af483ec90 | none |
 | UniProtKB:O06644 | https://rest.uniprot.org/uniprotkb/O06644.json (release 2026_04, entry 144) | e83022a9712bbc8f810cfc01218b4b693ee93a56ef336a28a7475598fdd111c4 | CC-BY-4.0 |
 | UniProtKB:P40149 | https://rest.uniprot.org/uniprotkb/P40149.json (release 2026_04, entry 127) | 71396e718c300e121793f59b072e02c6b2e04d222c42b37080274e6fb37c05da | CC-BY-4.0 |
 | GO:0033611 | https://www.ebi.ac.uk/QuickGO/services/ontology/go/terms/GO:0033611 | 45952e6a211caac46d1a44409a040162bf16d359dd97ff4cfa52fb224422c94a | CC-BY-4.0 |
