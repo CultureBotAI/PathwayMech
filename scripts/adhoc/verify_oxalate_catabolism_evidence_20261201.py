@@ -1,18 +1,23 @@
 """Check Rhea locators and abstract quotes for the GO:0033611 oxalate catabolic process record.
 
-Purpose: (1) hash-check the tracked Rhea 142 RDF original and print, for the
+Purpose: (1) hash-check the tracked Rhea 142 RDF original and project, for the
 master and directional reactions RHEA:16545/16546 and RHEA:19333/19334, their
-direction, side URIs, contains<N> participants and ChEBI ids, which the record's
-source_locator fields cite; (2) assert that every PMID quote in
-data/pathways/oxalate-catabolic-process.yaml is an exact substring of the
-Europe PMC core abstractText retrieved by
+direction, side URIs, contains<N> participants and ChEBI ids; with --record,
+reconcile every Rhea consumes/produces edge of the record with that projection
+(directed side, side URI, contains<N> participant and coefficient, compound
+link, exact ChEBI id, source_locator and reference hash) and require the edges
+to cover each native reaction side exactly (issue #840); (2) assert that every
+PMID quote in data/pathways/oxalate-catabolic-process.yaml is an exact
+substring of the Europe PMC core abstractText retrieved by
 fetch_oxalate_catabolism_sources_20261201.py.
-Inputs: --downloads (the fetch script's --out-dir), --record (YAML path).
-Outputs: a JSON report on stdout; exit 1 on any hash or quote failure.
-The Rhea part prints the projection for manual comparison with the record's
-source_locator fields; it does not assert them (tracked in issue #840).
-Issue/PR: CultureBotAI/PathwayMech#813 (branch
-records/oxalate-catabolism-20261201T0435Z).
+Inputs: --rhea (projection; reconciliation when --record is also given),
+--record (YAML path), --downloads (the fetch script's --out-dir; needed only for
+quote checks, which are reported as skipped when --rhea runs without it).
+Outputs: a JSON report on stdout; exit 1 on any hash, Rhea material-edge or
+quote failure, exit 2 on a usage error. Without --record, --rhea is a
+projection-only diagnostic. Protein assertions, process membership, strain
+specificity and prose fidelity are not checked here and still need review.
+Issue/PR: CultureBotAI/PathwayMech#813; Rhea reconciliation: issue #840.
 Date: 2026-12-01.
 """
 
@@ -20,7 +25,9 @@ import argparse
 import gzip
 import hashlib
 import json
+import re
 import sys
+from collections import Counter
 from pathlib import Path
 from xml.etree import ElementTree
 
@@ -34,6 +41,19 @@ RDF = "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}"
 RH = "{http://rdf.rhea-db.org/}"
 BASE = "http://rdf.rhea-db.org/"
 MASTERS = ("16545", "19333")
+SCOPED_REACTIONS = frozenset({"RHEA:16546", "RHEA:19334"})
+CHEBI_PURL = "http://purl.obolibrary.org/obo/CHEBI_"
+# The one material locator grammar this record uses: the directed reaction's
+# side, that side's contains<N> participant, then the participant's ChEBI link.
+MATERIAL_LOCATOR = re.compile(
+    r"rdf:Description\[@rdf:about='(http://rdf\.rhea-db\.org/[0-9]+)'\]"
+    r"/rh:(substrates|products);\s*"
+    r"rdf:Description\[@rdf:about='(http://rdf\.rhea-db\.org/[0-9]+_[LR])'\]"
+    r"/rh:contains([1-9][0-9]*)"
+    r"\[@rdf:resource='(http://rdf\.rhea-db\.org/Participant_[0-9]+_compound_[0-9]+)'\];\s*"
+    r"rh:compound/rh:chebi"
+)
+STOICHIOMETRY_TAG = re.compile(r"rh:contains([1-9][0-9]*)")
 
 
 def rhea_projection(path: Path) -> dict:
@@ -76,6 +96,116 @@ def rhea_projection(path: Path) -> dict:
     return {"sha256": digest, "descriptions": out}
 
 
+def _require(condition: object, message: str) -> None:
+    if not condition:
+        raise ValueError(message)
+
+
+def rhea_checks(projection: dict, data: dict) -> list[dict]:
+    """Reconcile the record's Rhea material edges with the hash-pinned native RDF.
+
+    Raises ValueError naming the first disagreement. Only the material locator
+    grammar this record uses is accepted.
+    """
+    _require(projection.get("sha256") == RHEA_SHA256, "Rhea projection hash mismatch")
+    descriptions = projection["descriptions"]
+
+    def pairs(uri: str) -> list:
+        _require(uri in descriptions, "Rhea description missing: " + uri)
+        return descriptions[uri]["pairs"]
+
+    def values(uri: str, predicate: str) -> list[str]:
+        return [value for tag, value in pairs(uri) if tag == predicate]
+
+    def one(uri: str, predicate: str) -> str:
+        found = values(uri, predicate)
+        _require(len(found) == 1, f"Expected one {predicate} for {uri}")
+        return found[0]
+
+    references = {r["id"]: r for r in data.get("references", [])}
+    reactions = {r["id"]: r for r in data.get("reactions", []) if r["id"].startswith("RHEA:")}
+    _require(set(reactions) == SCOPED_REACTIONS, "Unexpected scoped Rhea reactions")
+    expected: Counter = Counter()
+    for reaction_id, reaction in sorted(reactions.items()):
+        uri = BASE + reaction_id.split(":", 1)[1]
+        _require(one(uri, "rh:accession") == reaction_id,
+                 "Native reaction accession mismatch: " + reaction_id)
+        _require(references.get(reaction_id, {}).get("source_sha256") == RHEA_SHA256,
+                 "Rhea reference hash mismatch: " + reaction_id)
+        _require(reaction.get("direction") == "left_to_right",
+                 "Record direction is not left_to_right: " + reaction_id)
+        for side, suffix in (("substrates", "_L"), ("products", "_R")):
+            side_uri = one(uri, "rh:" + side)
+            _require(side_uri.endswith(suffix),
+                     "Native directed reaction is not left-to-right: " + reaction_id)
+            # Every participant is listed once under the generic rh:contains and
+            # once under rh:contains<N>; fail closed on any other stoichiometry.
+            listed: Counter = Counter()
+            counted: Counter = Counter()
+            for tag, participant_uri in pairs(side_uri):
+                if tag == "rh:contains":
+                    listed[participant_uri] += 1
+                elif tag.startswith("rh:contains"):
+                    stoichiometry = STOICHIOMETRY_TAG.fullmatch(tag)
+                    _require(stoichiometry,
+                             f"Unsupported native stoichiometry tag {tag} on {side_uri}")
+                    counted[participant_uri] += 1
+                    key = (reaction_id, side, participant_uri, int(stoichiometry.group(1)))
+                    expected[key] += 1
+            _require(listed and listed == counted,
+                     "Native side participant lists disagree: " + side_uri)
+
+    observed: Counter = Counter()
+    results = []
+    for edge in data.get("mechanistic_edges", []):
+        predicate = edge.get("predicate")
+        if predicate not in {"consumes", "produces"}:
+            continue
+        reaction_id = edge["object"] if predicate == "consumes" else edge["subject"]
+        if not reaction_id.startswith("RHEA:"):
+            continue
+        _require(reaction_id in reactions, "Material edge cites an undeclared Rhea reaction")
+        chemical_id = edge["subject"] if predicate == "consumes" else edge["object"]
+        _require(re.fullmatch(r"CHEBI:[0-9]+", chemical_id), "Expected an exact ChEBI participant")
+        coefficient = edge.get("coefficient", 1)
+        _require(type(coefficient) is int and coefficient > 0, "Invalid edge coefficient")
+        side = "substrates" if predicate == "consumes" else "products"
+        uri = BASE + reaction_id.split(":", 1)[1]
+        evidence = [
+            e for e in edge.get("evidence", []) if e.get("reference_id", "").startswith("RHEA:")
+        ]
+        _require(len(evidence) == 1 and evidence[0]["reference_id"] == reaction_id,
+                 "Expected one matching Rhea material evidence item")
+        match = MATERIAL_LOCATOR.fullmatch(evidence[0].get("source_locator", ""))
+        _require(match, "Unsupported or missing Rhea material locator")
+        source_uri, source_side, side_uri, source_coefficient, participant_uri = match.groups()
+        _require(source_uri == uri and source_side == side, "Locator reaction or side mismatch")
+        _require(one(uri, "rh:" + side) == side_uri, "Locator side URI mismatch")
+        _require(int(source_coefficient) == coefficient, "Locator coefficient mismatch")
+        _require(participant_uri in values(side_uri, f"rh:contains{coefficient}"),
+                 "Native side does not contain this participant with this coefficient")
+        compound_uri = one(participant_uri, "rh:compound")
+        compound = descriptions[participant_uri].get("compound", {})
+        _require(compound.get("uri") == compound_uri, "Compound projection link mismatch")
+        compound_pairs = compound.get("pairs", [])
+        chebi = [v for k, v in compound_pairs if k == "rh:chebi"]
+        accession = [v for k, v in compound_pairs if k == "rh:accession"]
+        _require(chebi == [CHEBI_PURL + chemical_id.split(":", 1)[1]]
+                 and accession == [chemical_id], "Native chemical identity mismatch")
+        observed[(reaction_id, side, participant_uri, coefficient)] += 1
+        results.append({
+            "edge": edge["id"], "reaction": reaction_id, "side": side,
+            "participant_uri": participant_uri, "chemical_id": chemical_id,
+            "coefficient": coefficient, "verified": True,
+        })
+    missing = sorted(expected - observed)
+    extra = sorted(observed - expected)
+    _require(not missing and not extra,
+             "Record material edges do not cover each native reaction side exactly "
+             f"(missing {missing}, extra {extra})")
+    return results
+
+
 def quote_checks(downloads: Path, record: Path) -> list[dict]:
     data = yaml.safe_load(record.read_text(encoding="utf-8"))
     results = []
@@ -98,16 +228,35 @@ def quote_checks(downloads: Path, record: Path) -> list[dict]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--downloads", type=Path, required=True)
+    parser.add_argument("--downloads", type=Path, help="fetch-script --out-dir, for quote checks")
     parser.add_argument("--record", type=Path)
-    parser.add_argument("--rhea", action="store_true", help="print the Rhea projection")
+    parser.add_argument(
+        "--rhea", action="store_true",
+        help="project the Rhea original; with --record, reconcile the material edges",
+    )
     parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[2])
     args = parser.parse_args()
+    if not args.rhea and args.record is None:
+        parser.error("nothing to check: give --rhea, --record or both")
+    if args.record is not None and not args.rhea and args.downloads is None:
+        parser.error("--record without --rhea checks only quotes, so it needs --downloads")
     report: dict = {}
     if args.rhea:
         report["rhea"] = rhea_projection(args.repo / RHEA_RDF)
-    if args.record:
-        report["quotes"] = quote_checks(args.downloads, args.record)
+        report["rhea_mode"] = "projection_only" if args.record is None else "record_reconciliation"
+        if args.record is not None:
+            data = yaml.safe_load(args.record.read_text(encoding="utf-8"))
+            try:
+                report["rhea_checks"] = rhea_checks(report["rhea"], data)
+            except ValueError as error:
+                raise SystemExit(f"Rhea material check failed: {error}") from None
+    if args.record is not None:
+        if args.downloads is None:
+            report["quote_mode"] = "skipped_no_downloads"
+            print("Quote checks skipped: --downloads was not given.", file=sys.stderr)
+        else:
+            report["quote_mode"] = "checked"
+            report["quotes"] = quote_checks(args.downloads, args.record)
     print(json.dumps(report, indent=1))
     if any(not q["exact_substring"] or q["length"] > 400 for q in report.get("quotes", [])):
         sys.exit(1)
