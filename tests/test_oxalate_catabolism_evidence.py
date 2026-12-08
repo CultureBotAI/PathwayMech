@@ -471,6 +471,32 @@ def test_cli_accepts_non_rhea_evidence_beside_valid_rhea_item(tmp_path):
     assert json.loads(result.stdout)["rhea_checks"] == check(*inputs())
 
 
+LIST_PREDICATE_EDGE = {"id": "list-predicate", "subject": "CHEBI:57376",
+                       "predicate": ["consumes"], "object": FIXTURE_REACTION}
+
+
+@pytest.mark.parametrize("entry, problem", [
+    (None, " must be a mapping"), (LIST_PREDICATE_EDGE, ": predicate must be a string"),
+], ids=["null-entry", "list-predicate"])
+def test_cli_reports_malformed_edge_entry_in_one_line(tmp_path, entry, problem):
+    # With all eight valid edges present, these used to end in a traceback (#863).
+    _, record = inputs()
+    edges = record["mechanistic_edges"]
+    edges.append(copy.deepcopy(entry))
+    result = run_on_record(tmp_path, record, "malformed-edge-entry")
+    assert_fails_in_one_line(result, f"mechanistic_edges[{len(edges) - 1}]{problem}")
+
+
+@pytest.mark.parametrize("shape", ["null", "mapping"])
+def test_cli_reports_non_list_mechanistic_edges_in_one_line(tmp_path, shape):
+    # A null value, or the same edges keyed by id, used to end in a traceback (#863).
+    _, record = inputs()
+    edges = record["mechanistic_edges"]
+    record["mechanistic_edges"] = None if shape == "null" else {e["id"]: e for e in edges}
+    result = run_on_record(tmp_path, record, f"{shape}-mechanistic-edges")
+    assert_fails_in_one_line(result, "mechanistic_edges must be a list")
+
+
 def test_cli_projection_only_does_not_require_downloads():
     result = run_checker("--rhea")
     assert result.returncode == 0, result.stderr

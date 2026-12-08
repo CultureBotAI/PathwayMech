@@ -179,8 +179,15 @@ def rhea_checks(projection: dict, data: dict) -> list[dict]:
 
     observed: Counter = Counter()
     results = []
-    for edge in data.get("mechanistic_edges", []):
+    # Check each entry's shape before any method lookup or set membership, so a malformed
+    # entry fails in one line instead of escaping main() as a traceback (#863).
+    edges = data.get("mechanistic_edges", [])
+    _require(isinstance(edges, list), "mechanistic_edges must be a list")
+    for index, edge in enumerate(edges):
+        _require(isinstance(edge, dict), f"mechanistic_edges[{index}] must be a mapping")
         predicate = edge.get("predicate")
+        _require(isinstance(predicate, str),
+                 f"mechanistic_edges[{index}]: predicate must be a string")
         if predicate not in {"consumes", "produces"}:
             continue
         where = "Material edge " + _text(edge, "id", "A material edge")
