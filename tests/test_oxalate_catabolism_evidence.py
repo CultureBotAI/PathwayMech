@@ -440,6 +440,37 @@ def test_cli_rejects_material_edge_without_record_coefficient(tmp_path):
         result, f"Material edge {FIXTURE_EDGE}: coefficient must be stated explicitly")
 
 
+def append_evidence(record, item):
+    """Add an item after the valid Rhea item on the fixture edge; return its index (#862)."""
+    items = fixture_edge(record)["evidence"]
+    items.append(item)
+    return len(items) - 1
+
+
+@pytest.mark.parametrize("reference_id", [None, 16546, [FIXTURE_REACTION]],
+                         ids=["null", "integer", "list"])
+def test_cli_rejects_malformed_evidence_identifier_beside_valid_rhea_item(
+        tmp_path, reference_id):
+    # These used to be dropped while the valid item still verified all eight edges (#862).
+    _, record = inputs()
+    malformed = {**copy.deepcopy(fixture_evidence(record)), "reference_id": reference_id}
+    index = append_evidence(record, malformed)
+    result = run_on_record(tmp_path, record, "malformed-evidence-identifier")
+    assert_fails_in_one_line(
+        result, f"Material edge {FIXTURE_EDGE} evidence[{index}]: reference_id must be a "
+        "non-empty string")
+
+
+def test_cli_accepts_non_rhea_evidence_beside_valid_rhea_item(tmp_path):
+    # Passing control for #862: a well-formed literature item is not material evidence.
+    _, record = inputs()
+    catalysis = fixture_edge(record, "oxalate-catabolism-edge-009")["evidence"]
+    append_evidence(record, copy.deepcopy(only(catalysis, "reference_id", "PMID:2361939")))
+    result = run_on_record(tmp_path, record, "non-rhea-evidence")
+    assert result.returncode == 0, result.stderr
+    assert json.loads(result.stdout)["rhea_checks"] == check(*inputs())
+
+
 def test_cli_projection_only_does_not_require_downloads():
     result = run_checker("--rhea")
     assert result.returncode == 0, result.stderr

@@ -205,7 +205,11 @@ def rhea_checks(projection: dict, data: dict) -> list[dict]:
         items = edge.get("evidence") or []
         _require(isinstance(items, list) and all(isinstance(e, dict) for e in items),
                  f"{where}: evidence must be a list of mappings")
-        evidence = [e for e in items if str(e.get("reference_id") or "").startswith("RHEA:")]
+        # Classify by prefix only once every identifier is a string; converting a null,
+        # number or list would drop that item silently beside a valid Rhea item (#862).
+        for index, item in enumerate(items):
+            _text(item, "reference_id", f"{where} evidence[{index}]")
+        evidence = [e for e in items if e["reference_id"].startswith("RHEA:")]
         _require(len(evidence) == 1 and evidence[0]["reference_id"] == reaction_id,
                  "Expected one matching Rhea material evidence item")
         match = MATERIAL_LOCATOR.fullmatch(_text(evidence[0], "source_locator", where))
