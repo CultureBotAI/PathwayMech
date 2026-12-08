@@ -23,6 +23,10 @@ RHEA = "http://rdf.rhea-db.org/"
 LEFT = RHEA + "16545_L"
 RIGHT = RHEA + "16545_R"
 FORMYL_COA = RHEA + "Participant_16545_compound_4107"
+FIXTURE_EDGE = "oxalate-catabolism-edge-001"
+FIXTURE_REACTION = "RHEA:16546"
+# "reordered" reverses the record's lists: no claim changes, so no result may change (#859).
+ORDERS = ("committed", "reordered")
 
 
 @lru_cache(maxsize=1)
@@ -38,20 +42,38 @@ def native_inputs():
     return json.loads(json.dumps(projection)), record
 
 
-def inputs():
-    return copy.deepcopy(native_inputs())
+def inputs(order="committed"):
+    projection, record = copy.deepcopy(native_inputs())
+    if order == "reordered":
+        for key in ("mechanistic_edges", "reactions", "references"):
+            record[key].reverse()
+    return projection, record
 
 
 def check(projection, record):
     return checker()["rhea_checks"](projection, record)
 
 
-def first_edge(record):
-    return record["mechanistic_edges"][0]
+def only(rows, key, value):
+    found = [row for row in rows if row.get(key) == value]
+    assert len(found) == 1, f"expected one row with {key} {value}, found {len(found)}"
+    return found[0]
+
+
+def fixture_edge(record, edge_id=FIXTURE_EDGE):
+    return only(record["mechanistic_edges"], "id", edge_id)
+
+
+def fixture_evidence(record):
+    return only(fixture_edge(record)["evidence"], "reference_id", FIXTURE_REACTION)
+
+
+def fixture_reaction(record):
+    return only(record["reactions"], "id", FIXTURE_REACTION)
 
 
 def edit_locator(record, old, new):
-    evidence = first_edge(record)["evidence"][0]
+    evidence = fixture_evidence(record)
     assert old in evidence["source_locator"]
     evidence["source_locator"] = evidence["source_locator"].replace(old, new)
 
@@ -73,17 +95,17 @@ def mutation(message):
 
 @mutation("Locator coefficient mismatch")
 def mutate_coefficient(projection, record):
-    first_edge(record)["coefficient"] = 2
+    fixture_edge(record)["coefficient"] = 2
 
 
 @mutation("Invalid edge coefficient")
 def mutate_boolean_coefficient(projection, record):
-    first_edge(record)["coefficient"] = True
+    fixture_edge(record)["coefficient"] = True
 
 
 @mutation("Native side does not contain this participant with this coefficient")
 def mutate_consistent_wrong_coefficient(projection, record):
-    first_edge(record)["coefficient"] = 2
+    fixture_edge(record)["coefficient"] = 2
     edit_locator(record, "/rh:contains1[", "/rh:contains2[")
 
 
@@ -119,48 +141,47 @@ def mutate_participant_same_side(projection, record):
 
 @mutation("Native chemical identity mismatch")
 def mutate_chemical_identity(projection, record):
-    first_edge(record)["subject"] = "CHEBI:57388"
+    fixture_edge(record)["subject"] = "CHEBI:57388"
 
 
 @mutation("Expected an exact ChEBI participant")
 def mutate_chemical_not_chebi(projection, record):
-    first_edge(record)["subject"] = "PUBCHEM.COMPOUND:1"
+    fixture_edge(record)["subject"] = "PUBCHEM.COMPOUND:1"
 
 
 @mutation("Expected one matching Rhea material evidence item")
 def mutate_missing_evidence(projection, record):
-    first_edge(record)["evidence"] = []
+    fixture_edge(record)["evidence"] = []
 
 
 @mutation("Expected one matching Rhea material evidence item")
 def mutate_duplicate_evidence(projection, record):
-    evidence = first_edge(record)["evidence"]
-    evidence.append(copy.deepcopy(evidence[0]))
+    fixture_edge(record)["evidence"].append(copy.deepcopy(fixture_evidence(record)))
 
 
 @mutation("Expected one matching Rhea material evidence item")
 def mutate_reference_id(projection, record):
-    first_edge(record)["evidence"][0]["reference_id"] = "RHEA:16545"
+    fixture_evidence(record)["reference_id"] = "RHEA:16545"
 
 
 @mutation("Unsupported or missing Rhea material locator")
 def mutate_locator_syntax(projection, record):
-    first_edge(record)["evidence"][0]["source_locator"] += " ignored second path"
+    fixture_evidence(record)["source_locator"] += " ignored second path"
 
 
 @mutation("Material edge cites an undeclared Rhea reaction")
 def mutate_undeclared_reaction(projection, record):
-    first_edge(record)["object"] = "RHEA:16547"
+    fixture_edge(record)["object"] = "RHEA:16547"
 
 
 @mutation("do not cover each native reaction side exactly")
 def mutate_missing_edge(projection, record):
-    record["mechanistic_edges"].pop(0)
+    record["mechanistic_edges"].remove(fixture_edge(record))
 
 
 @mutation("do not cover each native reaction side exactly")
 def mutate_duplicate_edge(projection, record):
-    extra = copy.deepcopy(first_edge(record))
+    extra = copy.deepcopy(fixture_edge(record))
     extra["id"] += "-duplicate"
     record["mechanistic_edges"].append(extra)
 
@@ -178,7 +199,7 @@ def mutate_extra_scoped_reaction(projection, record):
 
 @mutation("Record direction is not left_to_right")
 def mutate_record_direction(projection, record):
-    record["reactions"][0]["direction"] = "right_to_left"
+    fixture_reaction(record)["direction"] = "right_to_left"
 
 
 @mutation("Rhea projection hash mismatch")
@@ -208,7 +229,7 @@ def mutate_native_noninteger_stoichiometry(projection, record):
     # The tag guard runs before any edge is read, so the rename alone trips it. The edge
     # is also removed so that a checker which merely skipped the tag would accept this.
     replace_pair(projection, LEFT, ["rh:contains1", FORMYL_COA], ["rh:containsN", FORMYL_COA])
-    record["mechanistic_edges"].pop(0)
+    record["mechanistic_edges"].remove(fixture_edge(record))
 
 
 @mutation("Native side participant lists disagree")
@@ -228,19 +249,24 @@ def mutate_native_chebi(projection, record):
     pairs[pairs.index(old)] = ["rh:chebi", "http://purl.obolibrary.org/obo/CHEBI_57388"]
 
 
-def test_mutations_target_the_formyl_coa_substrate_edge():
-    _, record = inputs()
-    edge = first_edge(record)
-    assert (edge["id"], edge["subject"], edge["predicate"], edge["object"]) == (
-        "oxalate-catabolism-edge-001", "CHEBI:57376", "consumes", "RHEA:16546")
-    assert "16545_L" in edge["evidence"][0]["source_locator"]
-    assert "Participant_16545_compound_4107" in edge["evidence"][0]["source_locator"]
-    assert record["reactions"][0]["id"] == "RHEA:16546"
+@pytest.mark.parametrize("order", ORDERS)
+def test_mutations_target_the_formyl_coa_substrate_edge(order):
+    _, record = inputs(order)
+    edge = fixture_edge(record)
+    assert (edge["subject"], edge["predicate"], edge["object"]) == (
+        "CHEBI:57376", "consumes", FIXTURE_REACTION)
+    locator = fixture_evidence(record)["source_locator"]
+    assert "16545_L" in locator
+    assert "Participant_16545_compound_4107" in locator
+    assert fixture_reaction(record)["direction"] == "left_to_right"
 
 
-def test_native_projection_accepts_all_eight_material_edges():
-    projection, record = inputs()
+@pytest.mark.parametrize("order", ORDERS)
+def test_native_projection_accepts_all_eight_material_edges(order):
+    projection, record = inputs(order)
     result = check(projection, record)
+    by_edge = sorted(result, key=lambda r: r["edge"])
+    assert by_edge == sorted(check(*inputs()), key=lambda r: r["edge"])
     assert len(result) == 8
     assert {r["reaction"] for r in result} == {"RHEA:16546", "RHEA:19334"}
     assert {(r["reaction"], r["side"], r["chemical_id"]) for r in result} == {
@@ -252,10 +278,11 @@ def test_native_projection_accepts_all_eight_material_edges():
     assert all(r["coefficient"] == 1 and r["verified"] for r in result)
 
 
+@pytest.mark.parametrize("order", ORDERS)
 @pytest.mark.parametrize("name", sorted(MUTATIONS))
-def test_wrong_material_claim_is_rejected(name):
+def test_wrong_material_claim_is_rejected(name, order):
     mutate, message = MUTATIONS[name]
-    projection, record = inputs()
+    projection, record = inputs(order)
     before = json.dumps((projection, record), sort_keys=True)
     mutate(projection, record)
     # JSON keeps the boolean-versus-integer distinction that Python equality hides.
@@ -284,7 +311,7 @@ def test_cli_reconciles_real_record_without_downloads():
 
 def test_cli_rejects_wrong_material_coefficient(tmp_path):
     _, record = inputs()
-    first_edge(record)["coefficient"] = 2
+    fixture_edge(record)["coefficient"] = 2
     path = tmp_path / "wrong-coefficient-record.json"
     path.write_text(json.dumps(record), encoding="utf-8")
     result = run_checker("--rhea", "--record", str(path))
