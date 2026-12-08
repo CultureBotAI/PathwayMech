@@ -497,6 +497,28 @@ def test_cli_reports_non_list_mechanistic_edges_in_one_line(tmp_path, shape):
     assert_fails_in_one_line(result, "mechanistic_edges must be a list")
 
 
+@pytest.mark.parametrize("value", [None, 7, {"id": FIXTURE_REACTION}],
+                         ids=["null", "integer", "mapping"])
+@pytest.mark.parametrize("field", ["references", "reactions"])
+def test_cli_reports_non_list_declarations_in_one_line(tmp_path, field, value):
+    # Null and integer values used to end in a TypeError traceback (#864). A mapping already
+    # failed in one line, but with a message that did not name the field.
+    _, record = inputs()
+    record[field] = value
+    result = run_on_record(tmp_path, record, f"non-list-{field}")
+    assert_fails_in_one_line(result, f"{field} must be a list")
+
+
+@pytest.mark.parametrize("field, kind", [("references", "reference"), ("reactions", "reaction")])
+def test_cli_reports_non_mapping_declaration_row_in_one_line(tmp_path, field, kind):
+    # Not reproduced in #864: a row that is not a mapping already failed in one line before
+    # the list guard was added. This pins that behaviour; it passes on both trees.
+    _, record = inputs()
+    record[field].append(FIXTURE_REACTION)
+    result = run_on_record(tmp_path, record, f"non-mapping-{kind}-row")
+    assert_fails_in_one_line(result, f"A {kind} declaration has no string id")
+
+
 def test_cli_projection_only_does_not_require_downloads():
     result = run_checker("--rhea")
     assert result.returncode == 0, result.stderr

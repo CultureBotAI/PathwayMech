@@ -108,8 +108,11 @@ def _text(mapping: dict, key: str, where: str) -> str:
     return value
 
 
-def _unique_rhea_rows(rows: list, kind: str) -> dict:
+def _unique_rhea_rows(data: dict, field: str, kind: str) -> dict:
     """Index a record's RHEA: declarations by id; a repeated id fails instead of shadowing."""
+    rows = data.get(field, [])
+    # A null or integer value is not iterable and would escape main() as a TypeError (#864).
+    _require(isinstance(rows, list), f"{field} must be a list")
     indexed: dict = {}
     for row in rows:
         row_id = row.get("id") if isinstance(row, dict) else None
@@ -144,8 +147,8 @@ def rhea_checks(projection: dict, data: dict) -> list[dict]:
 
     # A second row with the same id would otherwise shadow the first, so a conflicting
     # hash or direction could pass or fail depending on list order (#857).
-    references = _unique_rhea_rows(data.get("references", []), "reference")
-    reactions = _unique_rhea_rows(data.get("reactions", []), "reaction")
+    references = _unique_rhea_rows(data, "references", "reference")
+    reactions = _unique_rhea_rows(data, "reactions", "reaction")
     _require(set(reactions) == SCOPED_REACTIONS, "Unexpected scoped Rhea reactions")
     expected: Counter = Counter()
     for reaction_id, reaction in sorted(reactions.items()):
