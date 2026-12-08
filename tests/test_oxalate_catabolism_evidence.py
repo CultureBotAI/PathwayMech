@@ -103,6 +103,12 @@ def mutate_boolean_coefficient(projection, record):
     fixture_edge(record)["coefficient"] = True
 
 
+@mutation(f"Material edge {FIXTURE_EDGE}: coefficient must be stated explicitly")
+def mutate_missing_coefficient(projection, record):
+    # Only the record coefficient goes; the locator and the native RDF still say 1 (#858).
+    del fixture_edge(record)["coefficient"]
+
+
 @mutation("Native side does not contain this participant with this coefficient")
 def mutate_consistent_wrong_coefficient(projection, record):
     fixture_edge(record)["coefficient"] = 2
@@ -362,6 +368,19 @@ def run_checker(*args):
     )
 
 
+def run_on_record(tmp_path, record, name):
+    path = tmp_path / f"{name}-record.json"
+    path.write_text(json.dumps(record), encoding="utf-8")
+    return run_checker("--rhea", "--record", str(path))
+
+
+def assert_fails_in_one_line(result, message):
+    assert result.returncode == 1, result.stdout[-500:] + result.stderr[-500:]
+    assert result.stdout == ""
+    assert "Traceback" not in result.stderr
+    assert result.stderr.splitlines() == ["Rhea material check failed: " + message]
+
+
 def test_cli_reconciles_real_record_without_downloads():
     result = run_checker("--rhea", "--record", str(RECORD))
     assert result.returncode == 0, result.stderr
@@ -410,6 +429,94 @@ def test_cli_reports_malformed_material_evidence_in_one_line(tmp_path, field, ma
         f"Rhea material check failed: Material edge {FIXTURE_EDGE}: {field} must be a non-empty "
         "string"
     ]
+
+
+def test_cli_rejects_material_edge_without_record_coefficient(tmp_path):
+    # The locator and the native RDF still supply 1, but the record states nothing (#858).
+    _, record = inputs()
+    del fixture_edge(record)["coefficient"]
+    result = run_on_record(tmp_path, record, "missing-coefficient")
+    assert_fails_in_one_line(
+        result, f"Material edge {FIXTURE_EDGE}: coefficient must be stated explicitly")
+
+
+def append_evidence(record, item):
+    """Add an item after the valid Rhea item on the fixture edge; return its index (#862)."""
+    items = fixture_edge(record)["evidence"]
+    items.append(item)
+    return len(items) - 1
+
+
+@pytest.mark.parametrize("reference_id", [None, 16546, [FIXTURE_REACTION]],
+                         ids=["null", "integer", "list"])
+def test_cli_rejects_malformed_evidence_identifier_beside_valid_rhea_item(
+        tmp_path, reference_id):
+    # These used to be dropped while the valid item still verified all eight edges (#862).
+    _, record = inputs()
+    malformed = {**copy.deepcopy(fixture_evidence(record)), "reference_id": reference_id}
+    index = append_evidence(record, malformed)
+    result = run_on_record(tmp_path, record, "malformed-evidence-identifier")
+    assert_fails_in_one_line(
+        result, f"Material edge {FIXTURE_EDGE} evidence[{index}]: reference_id must be a "
+        "non-empty string")
+
+
+def test_cli_accepts_non_rhea_evidence_beside_valid_rhea_item(tmp_path):
+    # Passing control for #862: a well-formed literature item is not material evidence.
+    _, record = inputs()
+    catalysis = fixture_edge(record, "oxalate-catabolism-edge-009")["evidence"]
+    append_evidence(record, copy.deepcopy(only(catalysis, "reference_id", "PMID:2361939")))
+    result = run_on_record(tmp_path, record, "non-rhea-evidence")
+    assert result.returncode == 0, result.stderr
+    assert json.loads(result.stdout)["rhea_checks"] == check(*inputs())
+
+
+LIST_PREDICATE_EDGE = {"id": "list-predicate", "subject": "CHEBI:57376",
+                       "predicate": ["consumes"], "object": FIXTURE_REACTION}
+
+
+@pytest.mark.parametrize("entry, problem", [
+    (None, " must be a mapping"), (LIST_PREDICATE_EDGE, ": predicate must be a string"),
+], ids=["null-entry", "list-predicate"])
+def test_cli_reports_malformed_edge_entry_in_one_line(tmp_path, entry, problem):
+    # With all eight valid edges present, these used to end in a traceback (#863).
+    _, record = inputs()
+    edges = record["mechanistic_edges"]
+    edges.append(copy.deepcopy(entry))
+    result = run_on_record(tmp_path, record, "malformed-edge-entry")
+    assert_fails_in_one_line(result, f"mechanistic_edges[{len(edges) - 1}]{problem}")
+
+
+@pytest.mark.parametrize("shape", ["null", "mapping"])
+def test_cli_reports_non_list_mechanistic_edges_in_one_line(tmp_path, shape):
+    # A null value, or the same edges keyed by id, used to end in a traceback (#863).
+    _, record = inputs()
+    edges = record["mechanistic_edges"]
+    record["mechanistic_edges"] = None if shape == "null" else {e["id"]: e for e in edges}
+    result = run_on_record(tmp_path, record, f"{shape}-mechanistic-edges")
+    assert_fails_in_one_line(result, "mechanistic_edges must be a list")
+
+
+@pytest.mark.parametrize("value", [None, 7, {"id": FIXTURE_REACTION}],
+                         ids=["null", "integer", "mapping"])
+@pytest.mark.parametrize("field", ["references", "reactions"])
+def test_cli_reports_non_list_declarations_in_one_line(tmp_path, field, value):
+    # Null and integer values used to end in a TypeError traceback (#864). A mapping already
+    # failed in one line, but with a message that did not name the field.
+    _, record = inputs()
+    record[field] = value
+    result = run_on_record(tmp_path, record, f"non-list-{field}")
+    assert_fails_in_one_line(result, f"{field} must be a list")
+
+
+@pytest.mark.parametrize("field, kind", [("references", "reference"), ("reactions", "reaction")])
+def test_cli_reports_non_mapping_declaration_row_in_one_line(tmp_path, field, kind):
+    # Not reproduced in #864: a row that is not a mapping already failed in one line before
+    # the list guard was added. This pins that behaviour; it passes on both trees.
+    _, record = inputs()
+    record[field].append(FIXTURE_REACTION)
+    result = run_on_record(tmp_path, record, f"non-mapping-{kind}-row")
+    assert_fails_in_one_line(result, f"A {kind} declaration has no string id")
 
 
 def test_cli_projection_only_does_not_require_downloads():

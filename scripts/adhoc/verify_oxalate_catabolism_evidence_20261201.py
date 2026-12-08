@@ -108,8 +108,11 @@ def _text(mapping: dict, key: str, where: str) -> str:
     return value
 
 
-def _unique_rhea_rows(rows: list, kind: str) -> dict:
+def _unique_rhea_rows(data: dict, field: str, kind: str) -> dict:
     """Index a record's RHEA: declarations by id; a repeated id fails instead of shadowing."""
+    rows = data.get(field, [])
+    # A null or integer value is not iterable and would escape main() as a TypeError (#864).
+    _require(isinstance(rows, list), f"{field} must be a list")
     indexed: dict = {}
     for row in rows:
         row_id = row.get("id") if isinstance(row, dict) else None
@@ -144,8 +147,8 @@ def rhea_checks(projection: dict, data: dict) -> list[dict]:
 
     # A second row with the same id would otherwise shadow the first, so a conflicting
     # hash or direction could pass or fail depending on list order (#857).
-    references = _unique_rhea_rows(data.get("references", []), "reference")
-    reactions = _unique_rhea_rows(data.get("reactions", []), "reaction")
+    references = _unique_rhea_rows(data, "references", "reference")
+    reactions = _unique_rhea_rows(data, "reactions", "reaction")
     _require(set(reactions) == SCOPED_REACTIONS, "Unexpected scoped Rhea reactions")
     expected: Counter = Counter()
     for reaction_id, reaction in sorted(reactions.items()):
@@ -179,8 +182,15 @@ def rhea_checks(projection: dict, data: dict) -> list[dict]:
 
     observed: Counter = Counter()
     results = []
-    for edge in data.get("mechanistic_edges", []):
+    # Check each entry's shape before any method lookup or set membership, so a malformed
+    # entry fails in one line instead of escaping main() as a traceback (#863).
+    edges = data.get("mechanistic_edges", [])
+    _require(isinstance(edges, list), "mechanistic_edges must be a list")
+    for index, edge in enumerate(edges):
+        _require(isinstance(edge, dict), f"mechanistic_edges[{index}] must be a mapping")
         predicate = edge.get("predicate")
+        _require(isinstance(predicate, str),
+                 f"mechanistic_edges[{index}]: predicate must be a string")
         if predicate not in {"consumes", "produces"}:
             continue
         where = "Material edge " + _text(edge, "id", "A material edge")
@@ -194,14 +204,22 @@ def rhea_checks(projection: dict, data: dict) -> list[dict]:
             continue
         _require(reaction_id in reactions, "Material edge cites an undeclared Rhea reaction")
         _require(re.fullmatch(r"CHEBI:[0-9]+", chemical_id), "Expected an exact ChEBI participant")
-        coefficient = edge.get("coefficient", 1)
+        # Compare only what the record states; a default would report an absent record
+        # coefficient as verified (#858).
+        _require(edge.get("coefficient") is not None,
+                 f"{where}: coefficient must be stated explicitly")
+        coefficient = edge["coefficient"]
         _require(type(coefficient) is int and coefficient > 0, "Invalid edge coefficient")
         side = "substrates" if predicate == "consumes" else "products"
         uri = BASE + reaction_id.split(":", 1)[1]
         items = edge.get("evidence") or []
         _require(isinstance(items, list) and all(isinstance(e, dict) for e in items),
                  f"{where}: evidence must be a list of mappings")
-        evidence = [e for e in items if str(e.get("reference_id") or "").startswith("RHEA:")]
+        # Classify by prefix only once every identifier is a string; converting a null,
+        # number or list would drop that item silently beside a valid Rhea item (#862).
+        for index, item in enumerate(items):
+            _text(item, "reference_id", f"{where} evidence[{index}]")
+        evidence = [e for e in items if e["reference_id"].startswith("RHEA:")]
         _require(len(evidence) == 1 and evidence[0]["reference_id"] == reaction_id,
                  "Expected one matching Rhea material evidence item")
         match = MATERIAL_LOCATOR.fullmatch(_text(evidence[0], "source_locator", where))
