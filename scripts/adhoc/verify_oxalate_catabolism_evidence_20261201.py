@@ -101,6 +101,13 @@ def _require(condition: object, message: str) -> None:
         raise ValueError(message)
 
 
+def _text(mapping: dict, key: str, where: str) -> str:
+    """Return a required string field, or fail with a message naming it (#860)."""
+    value = mapping.get(key)
+    _require(isinstance(value, str) and value, f"{where}: {key} must be a non-empty string")
+    return value
+
+
 def _unique_rhea_rows(rows: list, kind: str) -> dict:
     """Index a record's RHEA: declarations by id; a repeated id fails instead of shadowing."""
     indexed: dict = {}
@@ -176,22 +183,25 @@ def rhea_checks(projection: dict, data: dict) -> list[dict]:
         predicate = edge.get("predicate")
         if predicate not in {"consumes", "produces"}:
             continue
-        reaction_id = edge["object"] if predicate == "consumes" else edge["subject"]
+        where = "Material edge " + _text(edge, "id", "A material edge")
+        subject, obj = _text(edge, "subject", where), _text(edge, "object", where)
+        reaction_id = obj if predicate == "consumes" else subject
         if not reaction_id.startswith("RHEA:"):
             continue
         _require(reaction_id in reactions, "Material edge cites an undeclared Rhea reaction")
-        chemical_id = edge["subject"] if predicate == "consumes" else edge["object"]
+        chemical_id = subject if predicate == "consumes" else obj
         _require(re.fullmatch(r"CHEBI:[0-9]+", chemical_id), "Expected an exact ChEBI participant")
         coefficient = edge.get("coefficient", 1)
         _require(type(coefficient) is int and coefficient > 0, "Invalid edge coefficient")
         side = "substrates" if predicate == "consumes" else "products"
         uri = BASE + reaction_id.split(":", 1)[1]
-        evidence = [
-            e for e in edge.get("evidence", []) if e.get("reference_id", "").startswith("RHEA:")
-        ]
+        items = edge.get("evidence") or []
+        _require(isinstance(items, list) and all(isinstance(e, dict) for e in items),
+                 f"{where}: evidence must be a list of mappings")
+        evidence = [e for e in items if str(e.get("reference_id") or "").startswith("RHEA:")]
         _require(len(evidence) == 1 and evidence[0]["reference_id"] == reaction_id,
                  "Expected one matching Rhea material evidence item")
-        match = MATERIAL_LOCATOR.fullmatch(evidence[0].get("source_locator", ""))
+        match = MATERIAL_LOCATOR.fullmatch(_text(evidence[0], "source_locator", where))
         _require(match, "Unsupported or missing Rhea material locator")
         source_uri, source_side, side_uri, source_coefficient, participant_uri = match.groups()
         _require(source_uri == uri and source_side == side, "Locator reaction or side mismatch")

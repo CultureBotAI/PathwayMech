@@ -348,6 +348,33 @@ def test_cli_rejects_wrong_material_coefficient(tmp_path):
     assert result.stdout == ""
 
 
+def null_source_locator(record):
+    fixture_evidence(record)["source_locator"] = None
+
+
+def drop_object(record):
+    del fixture_edge(record)["object"]
+
+
+@pytest.mark.parametrize("field, malform", [
+    ("source_locator", null_source_locator), ("object", drop_object),
+])
+def test_cli_reports_malformed_material_evidence_in_one_line(tmp_path, field, malform):
+    # These inputs used to escape the handler as a TypeError or KeyError traceback (#860).
+    _, record = inputs()
+    malform(record)
+    path = tmp_path / f"malformed-{field}-record.json"
+    path.write_text(json.dumps(record), encoding="utf-8")
+    result = run_checker("--rhea", "--record", str(path))
+    assert result.returncode == 1, result.stdout[-500:] + result.stderr[-500:]
+    assert result.stdout == ""
+    assert "Traceback" not in result.stderr
+    assert result.stderr.splitlines() == [
+        f"Rhea material check failed: Material edge {FIXTURE_EDGE}: {field} must be a non-empty "
+        "string"
+    ]
+
+
 def test_cli_projection_only_does_not_require_downloads():
     result = run_checker("--rhea")
     assert result.returncode == 0, result.stderr
