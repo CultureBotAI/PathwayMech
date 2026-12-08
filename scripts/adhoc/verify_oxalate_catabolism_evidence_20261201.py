@@ -125,7 +125,7 @@ def rhea_checks(projection: dict, data: dict) -> list[dict]:
 
     Raises ValueError naming the first disagreement. Only the material locator
     grammar this record uses is accepted. Each RHEA: reaction and reference must be
-    declared once.
+    declared once, and no material edge may put a scoped reaction on its chemical end.
     """
     _require(projection.get("sha256") == RHEA_SHA256, "Rhea projection hash mismatch")
     descriptions = projection["descriptions"]
@@ -185,11 +185,14 @@ def rhea_checks(projection: dict, data: dict) -> list[dict]:
             continue
         where = "Material edge " + _text(edge, "id", "A material edge")
         subject, obj = _text(edge, "subject", where), _text(edge, "object", where)
-        reaction_id = obj if predicate == "consumes" else subject
+        reaction_id, chemical_id = (obj, subject) if predicate == "consumes" else (subject, obj)
         if not reaction_id.startswith("RHEA:"):
+            # Edges on other reactions are out of scope, but a scoped reaction on the
+            # chemical end is a reversed material claim, not an unrelated one (#861).
+            _require(chemical_id not in reactions,
+                     f"{where} has scoped reaction {chemical_id} on the wrong end of {predicate}")
             continue
         _require(reaction_id in reactions, "Material edge cites an undeclared Rhea reaction")
-        chemical_id = subject if predicate == "consumes" else obj
         _require(re.fullmatch(r"CHEBI:[0-9]+", chemical_id), "Expected an exact ChEBI participant")
         coefficient = edge.get("coefficient", 1)
         _require(type(coefficient) is int and coefficient > 0, "Invalid edge coefficient")

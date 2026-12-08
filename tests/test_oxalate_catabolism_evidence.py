@@ -229,6 +229,27 @@ def mutate_duplicate_reaction_conflict_last(projection, record):
     declare_twice(record["reactions"], {"direction": "right_to_left"}, before=False)
 
 
+def append_reversed_copy(record, edge_id):
+    """Add a copy of a valid edge with its endpoints exchanged; the original stays (#861)."""
+    reversed_edge = copy.deepcopy(fixture_edge(record, edge_id))
+    reversed_edge["id"] += "-reversed"
+    reversed_edge["subject"], reversed_edge["object"] = (
+        reversed_edge["object"], reversed_edge["subject"])
+    record["mechanistic_edges"].append(reversed_edge)
+
+
+@mutation("Material edge oxalate-catabolism-edge-001-reversed has scoped reaction RHEA:16546 "
+          "on the wrong end of consumes")
+def mutate_extra_reversed_consumes_edge(projection, record):
+    append_reversed_copy(record, FIXTURE_EDGE)
+
+
+@mutation("Material edge oxalate-catabolism-edge-003-reversed has scoped reaction RHEA:16546 "
+          "on the wrong end of produces")
+def mutate_extra_reversed_produces_edge(projection, record):
+    append_reversed_copy(record, "oxalate-catabolism-edge-003")
+
+
 @mutation("Rhea projection hash mismatch")
 def mutate_projection_hash(projection, record):
     projection["sha256"] = "0" * 64
@@ -303,6 +324,22 @@ def test_native_projection_accepts_all_eight_material_edges(order):
         ("RHEA:19334", "products", "CHEBI:57376"), ("RHEA:19334", "products", "CHEBI:16526"),
     }
     assert all(r["coefficient"] == 1 and r["verified"] for r in result)
+
+
+def test_material_edges_on_unscoped_reactions_stay_out_of_scope():
+    # Scope guard for #861, which also holds on the pre-fix checker: only a scoped Rhea
+    # reaction on the wrong end is rejected; other reactions are not this checker's to judge.
+    projection, record = inputs()
+    record["mechanistic_edges"] += [
+        {"id": "unscoped-consumes", "subject": "CHEBI:57376", "predicate": "consumes",
+         "object": "KEGG:R00001"},
+        {"id": "unscoped-produces", "subject": "KEGG:R00001", "predicate": "produces",
+         "object": "CHEBI:57388"},
+        {"id": "unscoped-rhea-on-wrong-end", "subject": "RHEA:10000", "predicate": "consumes",
+         "object": "KEGG:R00001"},
+    ]
+    assert sorted(check(projection, record), key=lambda r: r["edge"]) == sorted(
+        check(*inputs()), key=lambda r: r["edge"])
 
 
 @pytest.mark.parametrize("order", ORDERS)
