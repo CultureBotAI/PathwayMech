@@ -194,7 +194,11 @@ def rhea_checks(projection: dict, data: dict) -> list[dict]:
             continue
         _require(reaction_id in reactions, "Material edge cites an undeclared Rhea reaction")
         _require(re.fullmatch(r"CHEBI:[0-9]+", chemical_id), "Expected an exact ChEBI participant")
-        coefficient = edge.get("coefficient", 1)
+        # Compare only what the record states; a default would report an absent record
+        # coefficient as verified (#858).
+        _require(edge.get("coefficient") is not None,
+                 f"{where}: coefficient must be stated explicitly")
+        coefficient = edge["coefficient"]
         _require(type(coefficient) is int and coefficient > 0, "Invalid edge coefficient")
         side = "substrates" if predicate == "consumes" else "products"
         uri = BASE + reaction_id.split(":", 1)[1]

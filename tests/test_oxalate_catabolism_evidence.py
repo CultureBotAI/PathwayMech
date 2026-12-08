@@ -103,6 +103,12 @@ def mutate_boolean_coefficient(projection, record):
     fixture_edge(record)["coefficient"] = True
 
 
+@mutation(f"Material edge {FIXTURE_EDGE}: coefficient must be stated explicitly")
+def mutate_missing_coefficient(projection, record):
+    # Only the record coefficient goes; the locator and the native RDF still say 1 (#858).
+    del fixture_edge(record)["coefficient"]
+
+
 @mutation("Native side does not contain this participant with this coefficient")
 def mutate_consistent_wrong_coefficient(projection, record):
     fixture_edge(record)["coefficient"] = 2
@@ -362,6 +368,19 @@ def run_checker(*args):
     )
 
 
+def run_on_record(tmp_path, record, name):
+    path = tmp_path / f"{name}-record.json"
+    path.write_text(json.dumps(record), encoding="utf-8")
+    return run_checker("--rhea", "--record", str(path))
+
+
+def assert_fails_in_one_line(result, message):
+    assert result.returncode == 1, result.stdout[-500:] + result.stderr[-500:]
+    assert result.stdout == ""
+    assert "Traceback" not in result.stderr
+    assert result.stderr.splitlines() == ["Rhea material check failed: " + message]
+
+
 def test_cli_reconciles_real_record_without_downloads():
     result = run_checker("--rhea", "--record", str(RECORD))
     assert result.returncode == 0, result.stderr
@@ -410,6 +429,15 @@ def test_cli_reports_malformed_material_evidence_in_one_line(tmp_path, field, ma
         f"Rhea material check failed: Material edge {FIXTURE_EDGE}: {field} must be a non-empty "
         "string"
     ]
+
+
+def test_cli_rejects_material_edge_without_record_coefficient(tmp_path):
+    # The locator and the native RDF still supply 1, but the record states nothing (#858).
+    _, record = inputs()
+    del fixture_edge(record)["coefficient"]
+    result = run_on_record(tmp_path, record, "missing-coefficient")
+    assert_fails_in_one_line(
+        result, f"Material edge {FIXTURE_EDGE}: coefficient must be stated explicitly")
 
 
 def test_cli_projection_only_does_not_require_downloads():
