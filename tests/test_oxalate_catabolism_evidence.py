@@ -202,6 +202,33 @@ def mutate_record_direction(projection, record):
     fixture_reaction(record)["direction"] = "right_to_left"
 
 
+def declare_twice(rows, conflict, before):
+    """Insert a conflicting copy of the FIXTURE_REACTION row just before or after it (#857)."""
+    good = only(rows, "id", FIXTURE_REACTION)
+    index = rows.index(good) + (0 if before else 1)
+    rows.insert(index, {**copy.deepcopy(good), **conflict})
+
+
+@mutation("Duplicate Rhea reference declaration: RHEA:16546")
+def mutate_duplicate_reference_conflict_first(projection, record):
+    declare_twice(record["references"], {"source_sha256": "1" * 64}, before=True)
+
+
+@mutation("Duplicate Rhea reference declaration: RHEA:16546")
+def mutate_duplicate_reference_conflict_last(projection, record):
+    declare_twice(record["references"], {"source_sha256": "1" * 64}, before=False)
+
+
+@mutation("Duplicate Rhea reaction declaration: RHEA:16546")
+def mutate_duplicate_reaction_conflict_first(projection, record):
+    declare_twice(record["reactions"], {"direction": "right_to_left"}, before=True)
+
+
+@mutation("Duplicate Rhea reaction declaration: RHEA:16546")
+def mutate_duplicate_reaction_conflict_last(projection, record):
+    declare_twice(record["reactions"], {"direction": "right_to_left"}, before=False)
+
+
 @mutation("Rhea projection hash mismatch")
 def mutate_projection_hash(projection, record):
     projection["sha256"] = "0" * 64

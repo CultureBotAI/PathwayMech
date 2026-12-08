@@ -101,11 +101,24 @@ def _require(condition: object, message: str) -> None:
         raise ValueError(message)
 
 
+def _unique_rhea_rows(rows: list, kind: str) -> dict:
+    """Index a record's RHEA: declarations by id; a repeated id fails instead of shadowing."""
+    indexed: dict = {}
+    for row in rows:
+        row_id = row.get("id") if isinstance(row, dict) else None
+        _require(isinstance(row_id, str), f"A {kind} declaration has no string id")
+        if row_id.startswith("RHEA:"):
+            _require(row_id not in indexed, f"Duplicate Rhea {kind} declaration: {row_id}")
+            indexed[row_id] = row
+    return indexed
+
+
 def rhea_checks(projection: dict, data: dict) -> list[dict]:
     """Reconcile the record's Rhea material edges with the hash-pinned native RDF.
 
     Raises ValueError naming the first disagreement. Only the material locator
-    grammar this record uses is accepted.
+    grammar this record uses is accepted. Each RHEA: reaction and reference must be
+    declared once.
     """
     _require(projection.get("sha256") == RHEA_SHA256, "Rhea projection hash mismatch")
     descriptions = projection["descriptions"]
@@ -122,8 +135,10 @@ def rhea_checks(projection: dict, data: dict) -> list[dict]:
         _require(len(found) == 1, f"Expected one {predicate} for {uri}")
         return found[0]
 
-    references = {r["id"]: r for r in data.get("references", [])}
-    reactions = {r["id"]: r for r in data.get("reactions", []) if r["id"].startswith("RHEA:")}
+    # A second row with the same id would otherwise shadow the first, so a conflicting
+    # hash or direction could pass or fail depending on list order (#857).
+    references = _unique_rhea_rows(data.get("references", []), "reference")
+    reactions = _unique_rhea_rows(data.get("reactions", []), "reaction")
     _require(set(reactions) == SCOPED_REACTIONS, "Unexpected scoped Rhea reactions")
     expected: Counter = Counter()
     for reaction_id, reaction in sorted(reactions.items()):
