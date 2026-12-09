@@ -218,7 +218,12 @@ def rhea_checks(projection: dict, data: dict) -> list[dict]:
         # Classify by prefix only once every identifier is a string; converting a null,
         # number or list would drop that item silently beside a valid Rhea item (#862).
         for index, item in enumerate(items):
-            _text(item, "reference_id", f"{where} evidence[{index}]")
+            reference_id = _text(item, "reference_id", f"{where} evidence[{index}]")
+            # A blank or padded identifier is non-empty but can miss the prefix test, so it
+            # would be skipped beside a valid Rhea item (#870).
+            _require(reference_id == reference_id.strip(),
+                     f"{where} evidence[{index}]: reference_id must not be blank or padded "
+                     "with whitespace")
         evidence = [e for e in items if e["reference_id"].startswith("RHEA:")]
         _require(len(evidence) == 1 and evidence[0]["reference_id"] == reaction_id,
                  "Expected one matching Rhea material evidence item")

@@ -471,6 +471,34 @@ def test_cli_accepts_non_rhea_evidence_beside_valid_rhea_item(tmp_path):
     assert json.loads(result.stdout)["rhea_checks"] == check(*inputs())
 
 
+def copied_evidence(record, reference_id):
+    """Copy the fixture's Rhea item, or the record's own item with this literature id."""
+    if reference_id == FIXTURE_REACTION:
+        return copy.deepcopy(fixture_evidence(record))
+    catalysis = fixture_edge(record, "oxalate-catabolism-edge-009")["evidence"]
+    return copy.deepcopy(only(catalysis, "reference_id", reference_id))
+
+
+@pytest.mark.parametrize("copied, reference_id", [
+    (FIXTURE_REACTION, "   "),
+    (FIXTURE_REACTION, " " + FIXTURE_REACTION),
+    (FIXTURE_REACTION, "\t" + FIXTURE_REACTION),
+    (FIXTURE_REACTION, FIXTURE_REACTION + " "),
+    ("PMID:2361939", "PMID:2361939 "),
+], ids=["spaces-only", "leading-space", "leading-tab", "trailing-space", "padded-pmid"])
+def test_cli_rejects_blank_or_padded_evidence_identifier_beside_valid_rhea_item(
+        tmp_path, copied, reference_id):
+    # Blank and leading-padded identifiers used to miss the prefix test and be skipped while
+    # the valid item verified all eight edges; a padded literature id was ignored (#870).
+    _, record = inputs()
+    malformed = {**copied_evidence(record, copied), "reference_id": reference_id}
+    index = append_evidence(record, malformed)
+    result = run_on_record(tmp_path, record, "padded-evidence-identifier")
+    assert_fails_in_one_line(
+        result, f"Material edge {FIXTURE_EDGE} evidence[{index}]: reference_id must not be "
+        "blank or padded with whitespace")
+
+
 LIST_PREDICATE_EDGE = {"id": "list-predicate", "subject": "CHEBI:57376",
                        "predicate": ["consumes"], "object": FIXTURE_REACTION}
 
@@ -495,6 +523,21 @@ def test_cli_reports_non_list_mechanistic_edges_in_one_line(tmp_path, shape):
     record["mechanistic_edges"] = None if shape == "null" else {e["id"]: e for e in edges}
     result = run_on_record(tmp_path, record, f"{shape}-mechanistic-edges")
     assert_fails_in_one_line(result, "mechanistic_edges must be a list")
+
+
+@pytest.mark.parametrize("predicate", ["missing", "null"])
+def test_cli_rejects_edge_without_predicate_in_one_line(tmp_path, predicate):
+    # A checker that skipped a missing or null predicate as out of scope would still verify
+    # the eight valid edges beside this entry; the other entry-shape tests cannot tell (#872).
+    _, record = inputs()
+    entry = {"id": f"{predicate}-predicate", "subject": "CHEBI:57376", "object": FIXTURE_REACTION}
+    if predicate == "null":
+        entry["predicate"] = None
+    edges = record["mechanistic_edges"]
+    edges.append(entry)
+    result = run_on_record(tmp_path, record, f"{predicate}-predicate")
+    assert_fails_in_one_line(
+        result, f"mechanistic_edges[{len(edges) - 1}]: predicate must be a string")
 
 
 @pytest.mark.parametrize("value", [None, 7, {"id": FIXTURE_REACTION}],
