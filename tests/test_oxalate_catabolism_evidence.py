@@ -525,6 +525,21 @@ def test_cli_reports_non_list_mechanistic_edges_in_one_line(tmp_path, shape):
     assert_fails_in_one_line(result, "mechanistic_edges must be a list")
 
 
+@pytest.mark.parametrize("predicate", ["missing", "null"])
+def test_cli_rejects_edge_without_predicate_in_one_line(tmp_path, predicate):
+    # A checker that skipped a missing or null predicate as out of scope would still verify
+    # the eight valid edges beside this entry; the other entry-shape tests cannot tell (#872).
+    _, record = inputs()
+    entry = {"id": f"{predicate}-predicate", "subject": "CHEBI:57376", "object": FIXTURE_REACTION}
+    if predicate == "null":
+        entry["predicate"] = None
+    edges = record["mechanistic_edges"]
+    edges.append(entry)
+    result = run_on_record(tmp_path, record, f"{predicate}-predicate")
+    assert_fails_in_one_line(
+        result, f"mechanistic_edges[{len(edges) - 1}]: predicate must be a string")
+
+
 @pytest.mark.parametrize("value", [None, 7, {"id": FIXTURE_REACTION}],
                          ids=["null", "integer", "mapping"])
 @pytest.mark.parametrize("field", ["references", "reactions"])
