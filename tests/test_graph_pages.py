@@ -183,7 +183,21 @@ def test_real_graph_nodes_retain_declared_identities_and_component_navigation(re
     assert len(actual) == len(set(actual))
     declared = {node["id"] for node in record.participants + record.reactions}
     endpoints = {edge[key] for edge in record.mechanistic_edges for key in ("subject", "object")}
-    assert set(actual) == declared | endpoints
+    base_nodes = [node for node in nodes if node.get("data-qualified") != "true"]
+    qualified_nodes = [node for node in nodes if node.get("data-qualified") == "true"]
+    assert {node.get("data-node-id") for node in base_nodes} == declared | endpoints
+    expected_qualifiers = Counter(
+        (f"#mechanism-edge-{index}-qualifier-{qualifier['endpoint']}",
+         edge[qualifier["endpoint"]])
+        for index, edge in enumerate(record.mechanistic_edges, 1)
+        for qualifier in edge.get("endpoint_qualifiers", [])
+    )
+    assert Counter((node.get("href"), node.get("data-base-node-id"))
+                   for node in qualified_nodes) == expected_qualifiers
+    anchors = {attrs.get("id") for _, attrs in parsed.elements}
+    for node in qualified_nodes:
+        assert node.get("data-node-id") not in declared | endpoints
+        assert node.get("href")[1:] in anchors
     for node in nodes:
         identifier = node.get("data-node-id")
         if identifier not in declared:
