@@ -1,8 +1,10 @@
 id: gomodel:YeastPathways_YEAST-4AMINOBUTMETAB-PWY
 label: 4-aminobutyrate degradation
-description: 4-aminobutyrate degradation in Saccharomyces cerevisiae S288C transaminates gamma-aminobutyric
-  acid to 4-oxobutanoate and oxidizes 4-oxobutanoate to succinate in the SGD GO-CAM 4-aminobutyrate
-  degradation pathway.
+description: The S288C GO-CAM pathway transaminates GABA to succinate semialdehyde and then
+  oxidizes it to succinate. Complete source coefficients, a shared-intermediate handoff and
+  primary activity evidence support both steps. Uga2 accepts either NAD or NADP; generic cofactor
+  nodes denote alternatives. Experiments retain their NRRL Y-12632, W303-1A or Sigma1278b
+  context rather than asserting exact S288C construct identity.
 pathway_type: 4-aminobutyrate-degradation
 taxa:
 - id: NCBITaxon:559292
@@ -53,14 +55,28 @@ participants:
 - id: CHEBI:597326
   label: pyridoxal 5'-phosphate(2-)
   category: cofactor
+- id: CHEBI:57945
+  label: NADH(2-)
+  category: small_molecule
+- id: CHEBI:456215
+  label: adenosine 5'-monophosphate(2-)
+  category: small_molecule
+- id: CHEBI:456216
+  label: ADP(3-)
+  category: small_molecule
+- id: CHEBI:30616
+  label: ATP(4-)
+  category: small_molecule
 reactions:
 - id: gomodel:GABATRANSAM-RXN
   label: 2-oxoglutarate + 4-aminobutanoate <=> L-glutamate + succinate semialdehyde
   category: molecular_activity
+  direction: left_to_right
 - id: gomodel:RXN0-5293
   label: succinate semialdehyde + NAD(P)<sup>+</sup> + H<sub>2</sub>O -> succinate + NAD(P)H
     + 2 H<SUP>+</SUP>
   category: molecular_activity
+  direction: left_to_right
 mechanistic_edges:
 - id: edge-001
   subject: gomodel:RXN0-5293
@@ -71,6 +87,14 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:RXN0-5293 RO:0002233 gomodel:CHEBI_13390_RXN0-5293.
     source_locator: './YeastPathways_YEAST-4AMINOBUTMETAB-PWY.json#/facts/0; endpoint types:
       /individuals/10/type; /individuals/0/type'
+  - reference_id: MetaCyc:RXN0-5293
+    source_assertion: The native reaction assigns NAD-P-OR-NOP to the left side with coefficient
+      1; NAD-P-OR-NOP and NADH-P-OR-NOP are generic cofactor classes.
+    source_locator: RXN0-5293.xml#/ptools-xml/Reaction[@frameid="RXN0-5293"]/left/Compound[@frameid="NAD-P-OR-NOP"];
+      coefficient (absent means one)
+  coefficient: 1
+  description: 'Generic cofactor class: use NAD/NADH or NADP/NADPH as a matched alternative
+    pair, not simultaneous substrates/products.'
 - id: edge-002
   subject: gomodel:RXN0-5293
   predicate: has_output
@@ -80,6 +104,20 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:RXN0-5293 RO:0002234 gomodel:CHEBI_30031_RXN0-5293.
     source_locator: './YeastPathways_YEAST-4AMINOBUTMETAB-PWY.json#/facts/1; endpoint types:
       /individuals/10/type; /individuals/6/type'
+  - reference_id: MetaCyc:RXN0-5293
+    source_assertion: The native reaction assigns SUC to the right side with coefficient 1;
+      NAD-P-OR-NOP and NADH-P-OR-NOP are generic cofactor classes.
+    source_locator: RXN0-5293.xml#/ptools-xml/Reaction[@frameid="RXN0-5293"]/right/Compound[@frameid="SUC"];
+      coefficient (absent means one)
+  - reference_id: RHEA:13218
+    source_assertion: This molecular coefficient is shared by the NAD-specific and NADP-specific
+      instantiations of the generic reaction.
+    source_locator: RHEA:13218/rh:products; http://rdf.rhea-db.org/13217_R/rh:contains1/http://rdf.rhea-db.org/Participant_13217_compound_2501/rh:compound
+  - reference_id: RHEA:13214
+    source_assertion: This molecular coefficient is shared by the NAD-specific and NADP-specific
+      instantiations of the generic reaction.
+    source_locator: RHEA:13214/rh:products; http://rdf.rhea-db.org/13213_R/rh:contains1/http://rdf.rhea-db.org/Participant_13213_compound_2501/rh:compound
+  coefficient: 1
 - id: edge-003
   subject: gomodel:GABATRANSAM-RXN
   predicate: has_input
@@ -89,6 +127,11 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:GABATRANSAM-RXN RO:0002233 gomodel:CHEBI_59888_GABATRANSAM-RXN.
     source_locator: './YeastPathways_YEAST-4AMINOBUTMETAB-PWY.json#/facts/2; endpoint types:
       /individuals/9/type; /individuals/8/type'
+  - reference_id: RHEA:23353
+    source_assertion: RHEA:23353 assigns CHEBI:59888 to its substrates side with coefficient
+      1.
+    source_locator: RHEA:23353/rh:substrates; http://rdf.rhea-db.org/23352_L/rh:contains1/http://rdf.rhea-db.org/Participant_23352_compound_6180/rh:compound/http://rdf.rhea-db.org/Compound_6180/rh:accession
+  coefficient: 1
 - id: edge-004
   subject: gomodel:GABATRANSAM-RXN
   predicate: occurs_in
@@ -98,6 +141,8 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:GABATRANSAM-RXN BFO:0000066 gomodel:reaction_GABATRANSAM-RXN_location_lociGO_0005829.
     source_locator: './YeastPathways_YEAST-4AMINOBUTMETAB-PWY.json#/facts/3; endpoint types:
       /individuals/9/type; /individuals/27/type'
+  description: GO-CAM cytosol assertion inferred from participating entities; the primary
+    activity assays do not independently establish localization.
 - id: edge-005
   subject: gomodel:RXN0-5293
   predicate: part_of
@@ -116,6 +161,8 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:RXN0-5293 BFO:0000066 gomodel:reaction_RXN0-5293_location_lociGO_0005829.
     source_locator: './YeastPathways_YEAST-4AMINOBUTMETAB-PWY.json#/facts/5; endpoint types:
       /individuals/10/type; /individuals/28/type'
+  description: GO-CAM cytosol assertion inferred from participating entities; the primary
+    activity assays do not independently establish localization.
 - id: edge-007
   subject: gomodel:GABATRANSAM-RXN
   predicate: has_output
@@ -125,6 +172,11 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:GABATRANSAM-RXN RO:0002234 gomodel:CHEBI_29985_GABATRANSAM-RXN.
     source_locator: './YeastPathways_YEAST-4AMINOBUTMETAB-PWY.json#/facts/6; endpoint types:
       /individuals/9/type; /individuals/5/type'
+  - reference_id: RHEA:23353
+    source_assertion: RHEA:23353 assigns CHEBI:29985 to its products side with coefficient
+      1.
+    source_locator: RHEA:23353/rh:products; http://rdf.rhea-db.org/23352_R/rh:contains1/http://rdf.rhea-db.org/Participant_23352_compound_2079/rh:compound/http://rdf.rhea-db.org/Compound_2079/rh:accession
+  coefficient: 1
 - id: edge-008
   subject: gomodel:RXN0-5293
   predicate: has_output
@@ -134,6 +186,20 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:RXN0-5293 RO:0002234 gomodel:CHEBI_15378_RXN0-5293.
     source_locator: './YeastPathways_YEAST-4AMINOBUTMETAB-PWY.json#/facts/7; endpoint types:
       /individuals/10/type; /individuals/3/type'
+  - reference_id: MetaCyc:RXN0-5293
+    source_assertion: The native reaction assigns PROTON to the right side with coefficient
+      2; NAD-P-OR-NOP and NADH-P-OR-NOP are generic cofactor classes.
+    source_locator: RXN0-5293.xml#/ptools-xml/Reaction[@frameid="RXN0-5293"]/right/Compound[@frameid="PROTON"];
+      coefficient (absent means one)
+  - reference_id: RHEA:13218
+    source_assertion: This molecular coefficient is shared by the NAD-specific and NADP-specific
+      instantiations of the generic reaction.
+    source_locator: RHEA:13218/rh:products; http://rdf.rhea-db.org/13217_R/rh:contains2/http://rdf.rhea-db.org/Participant_13217_compound_3249/rh:compound
+  - reference_id: RHEA:13214
+    source_assertion: This molecular coefficient is shared by the NAD-specific and NADP-specific
+      instantiations of the generic reaction.
+    source_locator: RHEA:13214/rh:products; http://rdf.rhea-db.org/13213_R/rh:contains2/http://rdf.rhea-db.org/Participant_13213_compound_3249/rh:compound
+  coefficient: 2
 - id: edge-009
   subject: gomodel:RXN0-5293
   predicate: has_input
@@ -143,6 +209,20 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:RXN0-5293 RO:0002233 gomodel:CHEBI_15377_RXN0-5293.
     source_locator: './YeastPathways_YEAST-4AMINOBUTMETAB-PWY.json#/facts/8; endpoint types:
       /individuals/10/type; /individuals/2/type'
+  - reference_id: MetaCyc:RXN0-5293
+    source_assertion: The native reaction assigns WATER to the left side with coefficient
+      1; NAD-P-OR-NOP and NADH-P-OR-NOP are generic cofactor classes.
+    source_locator: RXN0-5293.xml#/ptools-xml/Reaction[@frameid="RXN0-5293"]/left/Compound[@frameid="WATER"];
+      coefficient (absent means one)
+  - reference_id: RHEA:13218
+    source_assertion: This molecular coefficient is shared by the NAD-specific and NADP-specific
+      instantiations of the generic reaction.
+    source_locator: RHEA:13218/rh:substrates; http://rdf.rhea-db.org/13217_L/rh:contains1/http://rdf.rhea-db.org/Participant_13217_compound_1283/rh:compound
+  - reference_id: RHEA:13214
+    source_assertion: This molecular coefficient is shared by the NAD-specific and NADP-specific
+      instantiations of the generic reaction.
+    source_locator: RHEA:13214/rh:substrates; http://rdf.rhea-db.org/13213_L/rh:contains1/http://rdf.rhea-db.org/Participant_13213_compound_1283/rh:compound
+  coefficient: 1
 - id: edge-010
   subject: SGD:S000000210
   predicate: enables
@@ -161,6 +241,11 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:GABATRANSAM-RXN RO:0002234 gomodel:CHEBI_57706_GABATRANSAM-RXN.
     source_locator: './YeastPathways_YEAST-4AMINOBUTMETAB-PWY.json#/facts/10; endpoint types:
       /individuals/9/type; /individuals/7/type'
+  - reference_id: RHEA:23353
+    source_assertion: RHEA:23353 assigns CHEBI:57706 to its products side with coefficient
+      1.
+    source_locator: RHEA:23353/rh:products; http://rdf.rhea-db.org/23352_R/rh:contains1/http://rdf.rhea-db.org/Participant_23352_compound_4279/rh:compound/http://rdf.rhea-db.org/Compound_4279/rh:accession
+  coefficient: 1
 - id: edge-012
   subject: gomodel:RXN0-5293
   predicate: has_output
@@ -170,6 +255,14 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:RXN0-5293 RO:0002234 gomodel:CHEBI_13392_RXN0-5293.
     source_locator: './YeastPathways_YEAST-4AMINOBUTMETAB-PWY.json#/facts/11; endpoint types:
       /individuals/10/type; /individuals/1/type'
+  - reference_id: MetaCyc:RXN0-5293
+    source_assertion: The native reaction assigns NADH-P-OR-NOP to the right side with coefficient
+      1; NAD-P-OR-NOP and NADH-P-OR-NOP are generic cofactor classes.
+    source_locator: RXN0-5293.xml#/ptools-xml/Reaction[@frameid="RXN0-5293"]/right/Compound[@frameid="NADH-P-OR-NOP"];
+      coefficient (absent means one)
+  coefficient: 1
+  description: 'Generic cofactor class: use NAD/NADH or NADP/NADPH as a matched alternative
+    pair, not simultaneous substrates/products.'
 - id: edge-013
   subject: gomodel:GABATRANSAM-RXN
   predicate: part_of
@@ -197,6 +290,20 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:RXN0-5293 RO:0002233 gomodel:CHEBI_57706_GABATRANSAM-RXN.
     source_locator: './YeastPathways_YEAST-4AMINOBUTMETAB-PWY.json#/facts/14; endpoint types:
       /individuals/10/type; /individuals/7/type'
+  - reference_id: MetaCyc:RXN0-5293
+    source_assertion: The native reaction assigns SUCC-S-ALD to the left side with coefficient
+      1; NAD-P-OR-NOP and NADH-P-OR-NOP are generic cofactor classes.
+    source_locator: RXN0-5293.xml#/ptools-xml/Reaction[@frameid="RXN0-5293"]/left/Compound[@frameid="SUCC-S-ALD"];
+      coefficient (absent means one)
+  - reference_id: RHEA:13218
+    source_assertion: This molecular coefficient is shared by the NAD-specific and NADP-specific
+      instantiations of the generic reaction.
+    source_locator: RHEA:13218/rh:substrates; http://rdf.rhea-db.org/13217_L/rh:contains1/http://rdf.rhea-db.org/Participant_13217_compound_4279/rh:compound
+  - reference_id: RHEA:13214
+    source_assertion: This molecular coefficient is shared by the NAD-specific and NADP-specific
+      instantiations of the generic reaction.
+    source_locator: RHEA:13214/rh:substrates; http://rdf.rhea-db.org/13213_L/rh:contains1/http://rdf.rhea-db.org/Participant_13213_compound_4279/rh:compound
+  coefficient: 1
 - id: edge-016
   subject: gomodel:GABATRANSAM-RXN
   predicate: has_input
@@ -206,49 +313,251 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:GABATRANSAM-RXN RO:0002233 gomodel:CHEBI_16810_GABATRANSAM-RXN.
     source_locator: './YeastPathways_YEAST-4AMINOBUTMETAB-PWY.json#/facts/15; endpoint types:
       /individuals/9/type; /individuals/4/type'
+  - reference_id: RHEA:23353
+    source_assertion: RHEA:23353 assigns CHEBI:16810 to its substrates side with coefficient
+      1.
+    source_locator: RHEA:23353/rh:substrates; http://rdf.rhea-db.org/23352_L/rh:contains1/http://rdf.rhea-db.org/Participant_23352_compound_2975/rh:compound/http://rdf.rhea-db.org/Compound_2975/rh:accession
+  coefficient: 1
 - id: location-d97108800b33
   subject: SGD:S000000210
   predicate: located_in
   object: GO:0005737
-  description: Physical protein location from reviewed UniProt. ECO:0000269 (PubMed:14562095)
+  description: Reviewed UniProt cytoplasmic location annotation; the referenced localization
+    study was not independently re-reviewed here.
   evidence:
   - reference_id: UniProtKB:P38067
-    source_assertion: UniProtKB:P38067 annotates location Cytoplasm (SL-0086).
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/1267/comments/1/subcellularLocations/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
-  - reference_id: UniProtKB:P38067
-    source_assertion: UniProtKB:P38067 has the exact SGD cross-reference SGD:S000000210.
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/1267/uniProtKBCrossReferences/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: The reviewed entry maps to SGD:S000000210 and annotates GO:0005737 in
+      its SUBCELLULAR LOCATION comment.
+    source_locator: yeast-proteins.json#/results/1/comments/7; /results/1/uniProtKBCrossReferences/19
 - id: location-100b2602f60f
   subject: SGD:S000003251
   predicate: located_in
   object: GO:0005737
-  description: Physical protein location from reviewed UniProt. ECO:0000269 (PubMed:11914276)
+  description: Reviewed UniProt cytoplasmic location annotation; the referenced localization
+    study was not independently re-reviewed here.
   evidence:
   - reference_id: UniProtKB:P17649
-    source_assertion: UniProtKB:P17649 annotates location Cytoplasm (SL-0086).
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/468/comments/1/subcellularLocations/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
-  - reference_id: UniProtKB:P17649
-    source_assertion: UniProtKB:P17649 has the exact SGD cross-reference SGD:S000003251.
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/468/uniProtKBCrossReferences/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: The reviewed entry maps to SGD:S000003251 and annotates GO:0005737 in
+      its SUBCELLULAR LOCATION comment.
+    source_locator: yeast-proteins.json#/results/0/comments/5; /results/0/uniProtKBCrossReferences/20
 - id: cofactor-2a5c0a452713
   subject: SGD:S000003251
   predicate: has_cofactor
   object: CHEBI:597326
-  description: 'UniProtKB reviewed (Swiss-Prot) annotation. UniProt evidence: ECO:0000269
-    (PubMed:17355287)'
+  description: UniProt assigns PLP with ECO:0000269 citing Andersen2007. That paper supplied
+    PLP during ScUga1 purification and assay; its direct apoenzyme rescue experiment concerns
+    SkPyd4, not ScUga1. Separate native yeast PLP evidence is recorded below.
   evidence:
   - reference_id: UniProtKB:P17649
-    source_assertion: UniProtKB:P17649 annotates CHEBI:597326 as a cofactor of this protein.
-    source_locator: 'https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_cofactor%2Corganism_id%2Ccc_caution
-      [sha256:1378282d22c5518215707964664b55946f468ba74a227a6ea1bbf27db69ddbc4] #/results/468/comments/0/cofactors/0'
-  - reference_id: UniProtKB:P17649
-    source_assertion: UniProtKB:P17649 has the exact SGD cross-reference SGD:S000003251.
-    source_locator: 'https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_cofactor%2Corganism_id%2Ccc_caution
-      [sha256:1378282d22c5518215707964664b55946f468ba74a227a6ea1bbf27db69ddbc4] #/results/468/uniProtKBCrossReferences/0'
+    source_assertion: The reviewed entry maps to SGD:S000003251 and annotates CHEBI:597326
+      in its COFACTOR comment.
+    source_locator: yeast-proteins.json#/results/0/comments/2; /results/0/uniProtKBCrossReferences/20
+- id: curated-020
+  subject: gomodel:GABATRANSAM-RXN
+  predicate: part_of
+  object: gomodel:YeastPathways_YEAST-4AMINOBUTMETAB-PWY
+  evidence:
+  - reference_id: gomodel:YeastPathways_YEAST-4AMINOBUTMETAB-PWY
+    source_assertion: The exact source model includes this activity and its part-of assertion
+      to the model pathway individual.
+    source_locator: ./YeastPathways_YEAST-4AMINOBUTMETAB-PWY.json#/id; /facts; /individuals
+- id: curated-021
+  subject: gomodel:RXN0-5293
+  predicate: part_of
+  object: gomodel:YeastPathways_YEAST-4AMINOBUTMETAB-PWY
+  evidence:
+  - reference_id: gomodel:YeastPathways_YEAST-4AMINOBUTMETAB-PWY
+    source_assertion: The exact source model includes this activity and its part-of assertion
+      to the model pathway individual.
+    source_locator: ./YeastPathways_YEAST-4AMINOBUTMETAB-PWY.json#/id; /facts; /individuals
+- id: curated-022
+  subject: gomodel:GABATRANSAM-RXN
+  predicate: provides_input_for
+  object: gomodel:RXN0-5293
+  description: Exact molecular handoff through succinate semialdehyde; no enzyme complex or
+    substrate channeling is asserted.
+  evidence:
+  - reference_id: gomodel:YeastPathways_YEAST-4AMINOBUTMETAB-PWY
+    source_assertion: Source facts10 and14 share the same succinate-semialdehyde individual,
+      typed CHEBI:57706, as upstream output and downstream input.
+    source_locator: ./YeastPathways_YEAST-4AMINOBUTMETAB-PWY.json#/facts/10; /facts/14; /individuals/7
+- id: curated-023
+  subject: SGD:S000003251
+  predicate: catalyzes
+  object: gomodel:GABATRANSAM-RXN
+  description: Purified tagged ScUga1 converted GABA with 2-oxoglutarate in the discontinuous
+    glutamate assay at 30 C, pH8.0, with PLP. NAD and ADP belong to the subsequent GDH detection
+    mixture. Table5 kinetic constants concern SkUga1 and are not assigned to this protein.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: NRRL Y-12632 Uga1 from pET151-ScUGA1/P897, expressed in BL21(DE3), with the
+      retained 33-residue N-terminal tag. DQ512723.1 encodes 471 residues and R240; current
+      S288C P17649 has H240. Ni-affinity and gel-filtration preparation; PLP supplied throughout.
+    evidence:
+    - reference_id: PMID:17355287
+      quote: 33 amino acid peptide extension
+      source_locator: Cloning and expression; Experimental procedures, Cloning/expression/purification
+  evidence:
+  - reference_id: PMID:17355287
+    quote: ScUga1p
+    source_locator: Table4, GABA/GDH assay; Experimental procedures, discontinuous assay
+- id: curated-024
+  subject: SGD:S000000210
+  predicate: catalyzes
+  object: gomodel:RXN0-5293
+  description: Purified recombinant Uga2 oxidized succinate semialdehyde using either NAD
+    or NADP at 25 C. The graph retains the source generic reaction; Rhea13218 and13214 independently
+    balance its alternatives. The proposed detailed ping-pong mechanism remains unproven.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: W303-1A UGA2 in pET-16b, expressed in E. coli BL21 and purified by Ni-NTA.
+      N-terminal His tag retained; the paper calls it His6 but the exact tag sequence was
+      not verified. Exact sequence equivalence to S288C P38067 is not asserted.
+    evidence:
+    - reference_id: PMID:25092794
+      quote: W303-1A
+      source_locator: pp.412-413, Cloning, Expression and purification, Results
+  evidence:
+  - reference_id: PMID:25092794
+    quote: both NAD+ and NADP+
+    source_locator: pp.413-414, Substrate specificity; Fig3; Discussionp418
+- id: curated-025
+  subject: SGD:S000003251
+  predicate: has_cofactor
+  object: CHEBI:597326
+  description: Added PLP became necessary for transaminase activity after polyanion fractionation,
+    although crude extracts did not need added PLP. The experiment supports cofactor dependence
+    in this native preparation, not measured occupancy of S288C Uga1.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: 'Native Sigma1278b yeast preparation: French-press extract followed by protamine,
+      ammonium-sulfate and polyanion fractionation. GABA transaminase was in the column exclusion
+      fraction, not a sequence-verified purified S288C protein.'
+    evidence:
+    - reference_id: PMID:3888627
+      quote: polyanion
+      source_locator: p.402, Purification and assay methods
+  evidence:
+  - reference_id: PMID:3888627
+    quote: pyridoxal phosphate
+    source_locator: p.402, Purification and GABA transaminase assay
+- id: curated-026
+  subject: CHEBI:57706
+  predicate: inhibits
+  object: SGD:S000000210
+  description: At succinate-semialdehyde concentrations above 100 micromolar, activity declined
+    in the oxidation assay; this is high-substrate inhibition, not inhibition at every concentration.
+    Assayed at 25 C under the reported pH8.4 oxidation conditions; ionic ChEBI identities
+    normalize the tested solutes, not measured bound states. Cellular regulation is not established
+    by this in-vitro assay.
+  endpoint_qualifiers:
+  - endpoint: object
+    kind: experimental_construct
+    description: W303-1A UGA2 in pET-16b, expressed in E. coli BL21 and purified by Ni-NTA.
+      N-terminal His tag retained; the paper calls it His6 but the exact tag sequence was
+      not verified. Exact sequence equivalence to S288C P38067 is not asserted.
+    evidence:
+    - reference_id: PMID:25092794
+      quote: W303-1A
+      source_locator: pp.412-413, Cloning, Expression and purification, Results
+  evidence:
+  - reference_id: PMID:25092794
+    quote: substrate inhibition
+    source_locator: Figs3A/4A, pp.414-415
+- id: curated-027
+  subject: CHEBI:57945
+  predicate: inhibits
+  object: SGD:S000000210
+  description: 'NADH inhibited NAD-dependent oxidation over 0.1-0.45 mM: competitive relative
+    to NAD and noncompetitive relative to succinate semialdehyde. Assayed at 25 C under the
+    reported pH8.4 oxidation conditions; ionic ChEBI identities normalize the tested solutes,
+    not measured bound states. Cellular regulation is not established by this in-vitro assay.'
+  endpoint_qualifiers:
+  - endpoint: object
+    kind: experimental_construct
+    description: W303-1A UGA2 in pET-16b, expressed in E. coli BL21 and purified by Ni-NTA.
+      N-terminal His tag retained; the paper calls it His6 but the exact tag sequence was
+      not verified. Exact sequence equivalence to S288C P38067 is not asserted.
+    evidence:
+    - reference_id: PMID:25092794
+      quote: W303-1A
+      source_locator: pp.412-413, Cloning, Expression and purification, Results
+  evidence:
+  - reference_id: PMID:25092794
+    quote: NADH
+    source_locator: Fig4B-C and Table3, pp.415-416
+- id: curated-028
+  subject: CHEBI:456215
+  predicate: inhibits
+  object: SGD:S000000210
+  description: AMP inhibited oxidation at 2-7.5 mM when NAD was varied, and 1-4 mM when succinate
+    semialdehyde was varied; competitive relative to NAD and mixed relative to the aldehyde.
+    Assayed at 25 C under the reported pH8.4 oxidation conditions; ionic ChEBI identities
+    normalize the tested solutes, not measured bound states. Cellular regulation is not established
+    by this in-vitro assay.
+  endpoint_qualifiers:
+  - endpoint: object
+    kind: experimental_construct
+    description: W303-1A UGA2 in pET-16b, expressed in E. coli BL21 and purified by Ni-NTA.
+      N-terminal His tag retained; the paper calls it His6 but the exact tag sequence was
+      not verified. Exact sequence equivalence to S288C P38067 is not asserted.
+    evidence:
+    - reference_id: PMID:25092794
+      quote: W303-1A
+      source_locator: pp.412-413, Cloning, Expression and purification, Results
+  evidence:
+  - reference_id: PMID:25092794
+    quote: AMP
+    source_locator: Fig5A-B and Table3, pp.416-417
+- id: curated-029
+  subject: CHEBI:456216
+  predicate: inhibits
+  object: SGD:S000000210
+  description: ADP inhibited oxidation at 4-16 mM; competitive relative to NAD and noncompetitive
+    relative to succinate semialdehyde. Adding 5 mM Mg did not change inhibition. Assayed
+    at 25 C under the reported pH8.4 oxidation conditions; ionic ChEBI identities normalize
+    the tested solutes, not measured bound states. Cellular regulation is not established
+    by this in-vitro assay.
+  endpoint_qualifiers:
+  - endpoint: object
+    kind: experimental_construct
+    description: W303-1A UGA2 in pET-16b, expressed in E. coli BL21 and purified by Ni-NTA.
+      N-terminal His tag retained; the paper calls it His6 but the exact tag sequence was
+      not verified. Exact sequence equivalence to S288C P38067 is not asserted.
+    evidence:
+    - reference_id: PMID:25092794
+      quote: W303-1A
+      source_locator: pp.412-413, Cloning, Expression and purification, Results
+  evidence:
+  - reference_id: PMID:25092794
+    quote: ADP
+    source_locator: Fig5C-D and Table3, pp.416-417
+- id: curated-030
+  subject: CHEBI:30616
+  predicate: inhibits
+  object: SGD:S000000210
+  description: ATP inhibited oxidation at 4-16 mM; competitive relative to NAD and noncompetitive
+    relative to succinate semialdehyde. Adding 5 mM Mg did not change inhibition. Assayed
+    at 25 C under the reported pH8.4 oxidation conditions; ionic ChEBI identities normalize
+    the tested solutes, not measured bound states. Cellular regulation is not established
+    by this in-vitro assay.
+  endpoint_qualifiers:
+  - endpoint: object
+    kind: experimental_construct
+    description: W303-1A UGA2 in pET-16b, expressed in E. coli BL21 and purified by Ni-NTA.
+      N-terminal His tag retained; the paper calls it His6 but the exact tag sequence was
+      not verified. Exact sequence equivalence to S288C P38067 is not asserted.
+    evidence:
+    - reference_id: PMID:25092794
+      quote: W303-1A
+      source_locator: pp.412-413, Cloning, Expression and purification, Results
+  evidence:
+  - reference_id: PMID:25092794
+    quote: ATP
+    source_locator: Fig5E-F and Table3, pp.416-417
 source_mappings:
 - subject_id: SGD:S000000210
   subject_label: UGA2 Scer
@@ -258,7 +567,7 @@ source_mappings:
   mapping_justification: semapv:UnspecifiedMatching
   confidence: '1.0'
   source_pathway_id: gomodel:YeastPathways_YEAST-4AMINOBUTMETAB-PWY
-  source_element_id: '#/results/1267/uniProtKBCrossReferences/0'
+  source_element_id: yeast-proteins.json#/results/1/uniProtKBCrossReferences/19
 - subject_id: SGD:S000003251
   subject_label: UGA1 Scer
   predicate_id: skos:exactMatch
@@ -267,7 +576,7 @@ source_mappings:
   mapping_justification: semapv:UnspecifiedMatching
   confidence: '1.0'
   source_pathway_id: gomodel:YeastPathways_YEAST-4AMINOBUTMETAB-PWY
-  source_element_id: '#/results/468/uniProtKBCrossReferences/0'
+  source_element_id: yeast-proteins.json#/results/0/uniProtKBCrossReferences/20
 references:
 - id: gomodel:YeastPathways_YEAST-4AMINOBUTMETAB-PWY
   title: 'SGD GO-CAM 4-aminobutyrate degradation - imported from: Saccharomyces Genome Database'
@@ -275,15 +584,59 @@ references:
   source_sha256: 7a6999245e9265f2167d6e47c7565adb17433ad26611f1a877dc79564279523b
   source_version: Pinned Noctua JSON archive; model date 2026-04-22; member ./YeastPathways_YEAST-4AMINOBUTMETAB-PWY.json
 - id: UniProtKB:P38067
-  title: Reviewed UniProtKB P38067 location annotations
-  url: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id
-  source_version: UniProt release 2026_03
-  source_sha256: 95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+  title: Reviewed UniProtKB P38067 identity, activity, location and evidence annotations
+  url: https://rest.uniprot.org/uniprotkb/P38067.json
+  source_version: Entry 192, sequence 2; annotations 2026-11-04; hash covers original two-entry
+    query yeast-proteins.json
+  source_sha256: 23267f2aff2d8ce8d9980b7da221836e4cf335073535f113e78358d9600964f0
 - id: UniProtKB:P17649
-  title: Reviewed UniProtKB P17649 location annotations
-  url: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id
-  source_version: UniProt release 2026_03
-  source_sha256: 95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+  title: Reviewed UniProtKB P17649 identity, activity, location and evidence annotations
+  url: https://rest.uniprot.org/uniprotkb/P17649.json
+  source_version: Entry 205, sequence 2; annotations 2026-11-04; hash covers original two-entry
+    query yeast-proteins.json
+  source_sha256: 23267f2aff2d8ce8d9980b7da221836e4cf335073535f113e78358d9600964f0
+- id: RHEA:23353
+  title: 4-aminobutanoate + 2-oxoglutarate => succinate semialdehyde + L-glutamate
+  url: https://www.rhea-db.org/rhea/23353
+  source_version: 142 (2026-09-02); complete native RDF family and side closure
+  source_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+- id: RHEA:13218
+  title: succinate semialdehyde + NAD(+) + H2O => succinate + NADH + 2 H(+)
+  url: https://www.rhea-db.org/rhea/13218
+  source_version: 142 (2026-09-02); complete native RDF family and side closure
+  source_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+- id: RHEA:13214
+  title: succinate semialdehyde + NADP(+) + H2O => succinate + NADPH + 2 H(+)
+  url: https://www.rhea-db.org/rhea/13214
+  source_version: 142 (2026-09-02); complete native RDF family and side closure
+  source_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+- id: MetaCyc:RXN0-5293
+  title: Native generic NAD(P)-dependent succinate-semialdehyde oxidation reaction
+  url: https://pathway.yeastgenome.org/getxml?id=META:RXN0-5293&detail=full
+  source_version: Pathway Tools/MetaCyc22.5 XML; exact generic classes, side coefficients
+    and left-to-right direction
+  source_sha256: 57a8df919e23d87c850e50f1076243a15fca5f0f0f6e0fa68e062f4d0a4e50d2
+- id: PMID:17355287
+  title: A gene duplication led to specialized gamma-aminobutyrate and beta-alanine aminotransferase
+    in yeast.
+  url: https://doi.org/10.1111/j.1742-4658.2007.05729.x
+  source_version: Publisher HTML selected web extractions; derived JSON, not PDF. ScUga1 Results/Table4
+    and Methods inspected; detailed kinetics and apoenzyme rescue concern other proteins.
+  source_sha256: 0cc39db037e2c50c17d489bf99e331d7ab841b6fe9932219af5a14d58f7ba316
+- id: PMID:25092794
+  title: Characterization of the recombinant succinic semi-aldehyde dehydrogenase from Saccharomyces
+    cerevisiae.
+  url: https://doi.org/10.1002/yea.3035
+  source_version: Original10-page Wiley TDM PDF; Methods, Results and Discussion read; original
+    Figs3-5 and Tables2-3 visually inspected.
+  source_sha256: 63466bf4053dc5baad942cba52f1900e3c9ddedb373ded08a1a5311f5f17b3d7
+- id: PMID:3888627
+  title: Mutations affecting the enzymes involved in the utilization of 4-aminobutyric acid
+    as nitrogen source by the yeast Saccharomyces cerevisiae.
+  url: https://doi.org/10.1111/j.1432-1033.1985.tb08939.x
+  source_version: Original4-page Wiley TDM PDF; Methods, Results and Discussion read; original
+    Tables1-2 visually inspected.
+  source_sha256: 312f5774b301180d831dec18e024572dffe6fc7cd9b35950a8107ab36bbf327e
 curation_history:
 - timestamp: '2026-10-05T06:05:08Z'
   curator: Codex
