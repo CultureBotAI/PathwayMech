@@ -24,13 +24,16 @@ def test_glyoxylate_cycle_regenerates_oxaloacetate():
     assert ("CHEBI:16383", "consumes", "RHEA:22145") in edges
 
 
-def test_tryptophan_synthase_exposes_indole_without_duplicate_net_flux():
+def test_tryptophan_synthase_scopes_indole_steps_under_overall_reaction():
     data = record("l-tryptophan-biosynthesis")
     edges = triples(data)
-    assert "RHEA:10533" not in {n["id"] for n in data["reactions"]}
+    assert ("EC:4.2.1.20", "catalyzes", "RHEA:10533") in edges
+    for component in ("RHEA:14082", "RHEA:26435"):
+        assert (component, "part_of", "RHEA:10533") in edges
+        assert ("EC:4.2.1.20", "catalyzes", component) not in edges
     assert ("RHEA:14082", "produces", "CHEBI:16881") in edges
     assert ("CHEBI:16881", "consumes", "RHEA:26435") in edges
-    assert ("RHEA:14082", "precedes", "RHEA:26435") in edges
+    assert ("RHEA:14082", "provides_input_for", "RHEA:26435") in edges
 
 
 def test_spontaneous_decomposition_is_not_assigned_to_upstream_enzyme():
