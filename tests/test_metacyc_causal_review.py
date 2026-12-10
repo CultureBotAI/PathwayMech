@@ -35,9 +35,11 @@ def test_tryptophan_synthase_exposes_indole_without_duplicate_net_flux():
 
 def test_spontaneous_decomposition_is_not_assigned_to_upstream_enzyme():
     edges = triples(record("l-isoleucine-biosynthesis-i-from-threonine"))
-    assert ("EC:4.3.1.19", "catalyzes", "RHEA:40676") in edges
-    assert ("EC:4.3.1.19", "catalyzes", "RHEA:39968") not in edges
-    assert ("EC:4.3.1.19", "catalyzes", "RHEA:39976") not in edges
+    # Rhea assigns this EC class to the overall ammonia-lyase reaction.
+    assert ("EC:4.3.1.19", "catalyzes", "RHEA:22109") in edges
+    for component in ("RHEA:40676", "RHEA:39968", "RHEA:39976"):
+        assert ("EC:4.3.1.19", "catalyzes", component) not in edges
+        assert (component, "part_of", "RHEA:22109") in edges
     assert ("RHEA:40676", "produces", "CHEBI:48306") in edges
     assert ("RHEA:39968", "produces", "CHEBI:76545") in edges
 
@@ -51,11 +53,21 @@ def test_reference_strain_mutant_and_cluster_disagreement_are_not_overstated():
         assert ("UniProtKB:P05791", "has_cofactor", "CHEBI:190135") not in edges
 
 
-def test_feedback_targets_specific_protein_and_preserves_opposite_valine_effects():
-    edges = triples(record("l-isoleucine-biosynthesis-i-from-threonine"))
+def test_feedback_targets_assayed_entity_and_preserves_opposite_valine_effects():
+    data = record("l-isoleucine-biosynthesis-i-from-threonine")
+    edges = triples(data)
     assert ("CHEBI:57762", "activates", "UniProtKB:P04968") in edges
-    assert ("CHEBI:57762", "inhibits", "UniProtKB:P00893") in edges
+    # Barak et al. assayed AHAS III, not an isolated IlvI subunit.
+    assert ("CHEBI:57762", "inhibits", "MetaCyc:ACETOLACTSYNIII-CPLX") in edges
+    assert ("CHEBI:57762", "inhibits", "UniProtKB:P00893") not in edges
     assert ("CHEBI:58045", "inhibits", "UniProtKB:P04968") in edges
+    inhibition = next(
+        e for e in data["mechanistic_edges"]
+        if (e["subject"], e["predicate"], e["object"])
+        == ("CHEBI:57762", "inhibits", "MetaCyc:ACETOLACTSYNIII-CPLX")
+    )
+    assert any(e["reference_id"] == "PMID:3301814" for e in inhibition["evidence"])
+    assert any(q["endpoint"] == "object" for q in inhibition["endpoint_qualifiers"])
 
 
 def test_air_carboxylation_has_bacterial_primary_evidence():
