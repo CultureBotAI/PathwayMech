@@ -11,7 +11,8 @@ from pathwaymech.schema import ValidationError, validate_record, validate_record
 def test_glycogen_phosphoglucomutase_does_not_produce_an_oxidized_sugar() -> None:
     """Protect the curated correction of WP478's erroneous source Xref (#244).
 
-    CHEBI:4170 is neutral, anomer-unspecified D-glucopyranose 6-phosphate.
+    CHEBI:58225 is alpha-D-glucose 6-phosphate(2-), the product in Rhea23537.
+    It refines the previous neutral, anomer-unspecified CHEBI:4170 endpoint.
     The upstream CHEBI:75150 denotes 3-dehydro-D-glucose 6-phosphate instead.
     Both IDs exist, so an existence check cannot detect this semantic regression.
     """
@@ -23,7 +24,7 @@ def test_glycogen_phosphoglucomutase_does_not_produce_an_oxidized_sugar() -> Non
         if edge["subject"] == "WikiPathways:WP478/id5442c585"
         and edge["predicate"] == "produces"
     }
-    assert products == {"CHEBI:4170"}
+    assert products == {"CHEBI:58225"}
     assert "CHEBI:75150" not in {node["id"] for node in pathway.participants}
 
 
