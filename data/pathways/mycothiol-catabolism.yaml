@@ -1,9 +1,11 @@
 id: Reactome:R-MTU-879325
 label: mycothiol S-conjugate catabolism
-description: Mycobacterium tuberculosis Mca hydrolyzes detoxification conjugates of mycothiol
-  to an N-acetyl-L-cysteine S-conjugate and glucosaminyl-inositol. Mca binds iron under anaerobic
-  purification and zinc under aerobic purification; the native Reactome zinc complex describes
-  the latter condition.
+description: Mycobacterium tuberculosis Mca hydrolyzes mycothiol S-conjugates to an N-acetyl-L-cysteine
+  S-conjugate and glucosaminyl-inositol. The formal class equation retains the conjugated
+  substituent. Recombinant protein binds iron or zinc depending on expression medium and oxygen
+  exposure; physiological iron preference is an inference. The retained Reactome zinc assembly
+  describes one supported metal-bound form, while incorrect free-mycothiol and acetylcysteine
+  source endpoints remain corrected.
 pathway_type: biopax-pathway
 taxa:
 - id: NCBITaxon:1773
@@ -51,6 +53,17 @@ mechanistic_edges:
     source_assertion: BioPAX BiochemicalReaction1 lists H2O on its left side with LEFT-TO-RIGHT
       conversionDirection.
     source_locator: '#BiochemicalReaction1/bp:left/#SmallMolecule2'
+  - reference_id: RHEA:36543
+    source_assertion: The approved directional equation RHEA:36544 assigns coefficient 1 to
+      CHEBI:15377 on the substrates side. Ionic formulas and charge balance, with R/X substituents
+      retained where present.
+    source_locator: rdf:Description[@rdf:about="http://rdf.rhea-db.org/36543_L"]/contains1;
+      rdf:Description[@rdf:about="http://rdf.rhea-db.org/Participant_36543_compound_1283"]/compound
+  coefficient: 1
+  description: Material role and integer coefficient checked against the approved directional
+    Rhea equation and independent ChEBI formula/charge. R and X, where present, are conserved
+    class variables, not fixed chemical identities; no intracellular concentration or flux
+    is inferred.
 - id: causal-review-2
   subject: Reactome:R-MTU-879281
   predicate: occurs_in
@@ -68,8 +81,27 @@ mechanistic_edges:
   - reference_id: Reactome:R-MTU-879325
     source_assertion: BioPAX Catalysis1 identifies mca:Zn2+ as the controller of BiochemicalReaction1.
     source_locator: '#Catalysis1/bp:controller/#Complex1; bp:controlled/#BiochemicalReaction1'
-  description: The native zinc-bound Mca assembly represents the aerobic purified form; Fe2+
-    is favored under physiological anaerobic conditions (PMID:26044118).
+  - reference_id: PMID:14556638
+    source_assertion: The primary abstract reports recombinant M. tuberculosis Rv1082 expressed
+      in E. coli, hydrolysis of mycothiol S-conjugates, and 1.4 +/-0.1 zinc equivalents in
+      purified protein. Its native-zinc interpretation is qualified by later expression/purification
+      experiments.
+    source_locator: resultList.result[0].abstractText
+  description: The BioPAX zinc-bound assembly catalyzes conjugate hydrolysis. Catalysis1 controlType
+    ACTIVATION denotes catalytic control, not an independent regulatory-activation edge. Zinc
+    binding in purified protein does not establish exclusive native metal occupancy.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: Recombinant M. tuberculosis Rv1082 expressed as soluble protein in E. coli.
+      The inspected abstract reports zinc content and 14 substrate assays; full-length construct
+      boundaries, affinity tags and exact assay conditions remain unverified.
+    evidence:
+    - reference_id: PMID:14556638
+      source_assertion: Recombinant M. tuberculosis Rv1082 expressed as soluble protein in
+        E. coli. The inspected abstract reports zinc content and 14 substrate assays; full-length
+        construct boundaries, affinity tags and exact assay conditions remain unverified.
+      source_locator: resultList.result[0].abstractText
 - id: causal-review-4
   subject: CHEBI:15377
   predicate: located_in
@@ -110,6 +142,13 @@ mechanistic_edges:
   - reference_id: Reactome:R-MTU-879325
     source_assertion: BioPAX Complex1 includes Zn2+ as a component of mca:Zn2+.
     source_locator: '#Complex1/bp:component/#SmallMolecule5'
+  - reference_id: Reactome:R-MTU-879325
+    source_assertion: The BioPAX complex has a componentStoichiometry entry with stoichiometricCoefficient1
+      for this component. This is source assembly composition, not a direct native-cell occupancy
+      measurement.
+    source_locator: '#Complex1/bp:componentStoichiometry/#Stoichiometry2'
+  description: One component per source zinc assembly. Component membership is distinct from
+    a protein-cofactor relation and from measured native metal occupancy.
 - id: causal-review-9
   subject: Reactome:R-MTU-879260
   predicate: has_part
@@ -118,61 +157,140 @@ mechanistic_edges:
   - reference_id: Reactome:R-MTU-879325
     source_assertion: BioPAX Complex1 includes mca as a component of mca:Zn2+.
     source_locator: '#Complex1/bp:component/#Protein1'
+  - reference_id: Reactome:R-MTU-879325
+    source_assertion: The BioPAX complex has a componentStoichiometry entry with stoichiometricCoefficient1
+      for this component. This is source assembly composition, not a direct native-cell occupancy
+      measurement.
+    source_locator: '#Complex1/bp:componentStoichiometry/#Stoichiometry1'
+  description: One component per source zinc assembly. Component membership is distinct from
+    a protein-cofactor relation and from measured native metal occupancy.
 - id: causal-review-10
   subject: CHEBI:59633
   predicate: consumes
   object: Reactome:R-MTU-879281
   evidence:
   - reference_id: UniProtKB:P9WJN1
-    source_assertion: Mca hydrolyzes a mycothiol S-conjugate to an S-substituted N-acetyl-L-cysteinate
-      and glucosaminyl-inositol (RHEA:36543); the substrate is not unconjugated mycothiol.
-    source_locator: comments[commentType=CATALYTIC ACTIVITY].reaction[RHEA:36543]
+    source_assertion: The complete reviewed Mca entry assigns RHEA:36543 and the mycothiol
+      S-conjugate, S-substituted N-acetyl-L-cysteinate and glucosaminyl-inositol endpoints.
+      The retained Reactome free-mycothiol/S-acetylcysteine endpoints conflict with this chemistry.
+    source_locator: $.comments[1].reaction; $.organism; $.sequence
+  - reference_id: RHEA:36543
+    source_assertion: The approved directional equation RHEA:36544 assigns coefficient 1 to
+      CHEBI:59633 on the substrates side. Ionic formulas and charge balance, with R/X substituents
+      retained where present.
+    source_locator: rdf:Description[@rdf:about="http://rdf.rhea-db.org/36543_L"]/contains1;
+      rdf:Description[@rdf:about="http://rdf.rhea-db.org/Participant_36543_compound_8036"]/compound
+  coefficient: 1
+  description: Corrected conjugate-class endpoint retained despite the current Reactome export
+    still naming free mycothiol and S-acetyl-L-cysteine. Rhea 36544 and independent ChEBI
+    formulas support unit coefficients and preservation of the same S-substituent; no particular
+    xenobiotic is asserted.
 - id: causal-review-11
   subject: Reactome:R-MTU-879281
   predicate: produces
   object: CHEBI:58718
   evidence:
   - reference_id: UniProtKB:P9WJN1
-    source_assertion: Mca hydrolyzes a mycothiol S-conjugate to an S-substituted N-acetyl-L-cysteinate
-      and glucosaminyl-inositol (RHEA:36543); the substrate is not unconjugated mycothiol.
-    source_locator: comments[commentType=CATALYTIC ACTIVITY].reaction[RHEA:36543]
+    source_assertion: The complete reviewed Mca entry assigns RHEA:36543 and the mycothiol
+      S-conjugate, S-substituted N-acetyl-L-cysteinate and glucosaminyl-inositol endpoints.
+      The retained Reactome free-mycothiol/S-acetylcysteine endpoints conflict with this chemistry.
+    source_locator: $.comments[1].reaction; $.organism; $.sequence
+  - reference_id: RHEA:36543
+    source_assertion: The approved directional equation RHEA:36544 assigns coefficient 1 to
+      CHEBI:58718 on the products side. Ionic formulas and charge balance, with R/X substituents
+      retained where present.
+    source_locator: rdf:Description[@rdf:about="http://rdf.rhea-db.org/36543_R"]/contains1;
+      rdf:Description[@rdf:about="http://rdf.rhea-db.org/Participant_36543_compound_2601"]/compound
+  coefficient: 1
+  description: Corrected conjugate-class endpoint retained despite the current Reactome export
+    still naming free mycothiol and S-acetyl-L-cysteine. Rhea 36544 and independent ChEBI
+    formulas support unit coefficients and preservation of the same S-substituent; no particular
+    xenobiotic is asserted.
 - id: causal-review-12
   subject: Reactome:R-MTU-879281
   predicate: produces
   object: CHEBI:58886
   evidence:
   - reference_id: UniProtKB:P9WJN1
-    source_assertion: Mca hydrolyzes a mycothiol S-conjugate to an S-substituted N-acetyl-L-cysteinate
-      and glucosaminyl-inositol (RHEA:36543); the substrate is not unconjugated mycothiol.
-    source_locator: comments[commentType=CATALYTIC ACTIVITY].reaction[RHEA:36543]
-- id: causal-review-13
-  subject: CHEBI:29033
-  predicate: enables
-  object: Reactome:R-MTU-879281
-  evidence:
-  - reference_id: PMID:26044118
-    source_assertion: Mca purified under anaerobic conditions contains stoichiometric Fe2+;
-      the authors favor Fe2+-dependent activity under physiological conditions.
-    source_locator: 'Abstract: anaerobic versus aerobic Halo-Mca pull-down experiments'
-  description: 'Cofactor assignment is conditional: anaerobic Fe2+ form; the retained Reactome
-    Zn2+ complex is the aerobic form.'
+    source_assertion: The complete reviewed Mca entry assigns RHEA:36543 and the mycothiol
+      S-conjugate, S-substituted N-acetyl-L-cysteinate and glucosaminyl-inositol endpoints.
+      The retained Reactome free-mycothiol/S-acetylcysteine endpoints conflict with this chemistry.
+    source_locator: $.comments[1].reaction; $.organism; $.sequence
+  - reference_id: RHEA:36543
+    source_assertion: The approved directional equation RHEA:36544 assigns coefficient 1 to
+      CHEBI:58886 on the products side. Ionic formulas and charge balance, with R/X substituents
+      retained where present.
+    source_locator: rdf:Description[@rdf:about="http://rdf.rhea-db.org/36543_R"]/contains1;
+      rdf:Description[@rdf:about="http://rdf.rhea-db.org/Participant_36543_compound_5924"]/compound
+  coefficient: 1
+  description: Corrected conjugate-class endpoint retained despite the current Reactome export
+    still naming free mycothiol and S-acetyl-L-cysteine. Rhea 36544 and independent ChEBI
+    formulas support unit coefficients and preservation of the same S-substituent; no particular
+    xenobiotic is asserted.
 - id: cofactor-94cc0fadb93c
   subject: UniProtKB:P9WJN1
   predicate: has_cofactor
   object: CHEBI:29033
-  description: 'UniProtKB reviewed (Swiss-Prot) annotation. UniProt evidence: ECO:0000255
-    (HAMAP-Rule:MF_01482); ECO:0000269 (PubMed:26044118) Appears to be a Fe(2+)-dependent
-    enzyme under physiological anaerobic conditions (PubMed:26044118). Binds Zn(2+) under
-    aerobic conditions; this experimental artifact could become biologically relevant under
-    oxidatively stressed conditions, such as those encountered inside activated macrophages
-    (PubMed:14556638, PubMed:26044118). UniProt note evidence: ECO:0000269 (PubMed:14556638);
-    ECO:0000269 (PubMed:26044118)'
+  description: Conditional iron cofactor supported by recombinant anaerobic purification.
+    Native physiological preference is the authors inference; no universal one-iron occupancy,
+    macrophage metal switching or experimentally resolved binding-site residues are asserted.
   evidence:
   - reference_id: UniProtKB:P9WJN1
-    source_assertion: UniProtKB:P9WJN1 annotates CHEBI:29033 as a cofactor of this protein.
-    source_locator: 'https://rest.uniprot.org/uniprotkb/stream?query=accession%3AP02918+OR+accession%3AP02919+OR+accession%3AP06721+OR+accession%3AP07862+OR+accession%3AP08373+OR+accession%3AP0A6B4+OR+accession%3AP0A6W3+OR+accession%3AP0A749+OR+accession%3AP0A759+OR+accession%3AP0ABG4+OR+accession%3AP0ACC7+OR+accession%3AP0AD68+OR+accession%3AP0AE16+OR+accession%3AP0AF16+OR+accession%3AP0AF18+OR+accession%3AP11880+OR+accession%3AP13016+OR+accession%3AP14900+OR+accession%3AP17169+OR+accession%3AP17443+OR+accession%3AP17952+OR+accession%3AP22188+OR+accession%3AP22634+OR+accession%3AP29012+OR+accession%3AP31120+OR+accession%3AP37773+OR+accession%3AP46022+OR+accession%3AP60932+OR+accession%3AP75949+OR+accession%3AP75959+OR+accession%3AP76008+OR+accession%3AP76535+OR+accession%3AP76577+OR+accession%3AP77272+OR+accession%3AP77570+OR+accession%3AP95189+OR+accession%3AP9WFZ5+OR+accession%3AP9WJM7+OR+accession%3AP9WJM9+OR+accession%3AP9WJN1+OR+accession%3AP9WKI1+OR+accession%3AP9WMY7+OR+accession%3AP9WN11+OR+accession%3AP9WQ19+OR+accession%3AP9WQ21+OR+accession%3AP9WQ23+OR+accession%3AQ2TL65&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_cofactor%2Corganism_id%2Ccc_caution
-      [sha256:f2a2d9df603885068af58d89787438192b8c396d89a4cc931ac7bbab93a74c5c] #/results/32/comments/0/cofactors/0;
-      /results/32/comments/0/note'
+    source_assertion: The complete reviewed entry annotates Fe(2+) as a cofactor with experimental
+      and HAMAP evidence; its physiological-anaerobic preference and oxidatively stressed
+      zinc-use statements remain explicitly interpretive.
+    source_locator: $.comments[2].cofactors[0]; $.comments[2].note
+  - reference_id: PMID:26044118
+    source_assertion: Table 2 reports anaerobically purified MtMca from chemically defined
+      medium containing 0.66 +/-0.23 Fe/protein and 0.11 +/-0.08 Zn/protein; results vary
+      with medium/supplementation. These recombinant measurements do not directly establish
+      metal occupancy in native mycobacteria.
+    source_locator: Original PDF pp.759-760, Table2 and Results; Methods pp.756-758
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: M. tuberculosis genomic DNA from ATCC, strain/catalog unspecified; E. coli
+      BL21(DE3), His-MBP and Halo fusion constructs with TEV cleavage. MtMca identity checked
+      by 22% mass-spectrometric peptide coverage. Table 2 compares expression/purification
+      conditions.
+    evidence:
+    - reference_id: PMID:26044118
+      source_assertion: M. tuberculosis genomic DNA from ATCC, strain/catalog unspecified;
+        E. coli BL21(DE3), His-MBP and Halo fusion constructs with TEV cleavage. MtMca identity
+        checked by 22% mass-spectrometric peptide coverage. Table 2 compares expression/purification
+        conditions.
+      source_locator: Original PDF pp.756-760, Methods and Table2
+- id: mca-conditional-zinc-cofactor
+  subject: UniProtKB:P9WJN1
+  predicate: has_cofactor
+  object: CHEBI:29105
+  description: Zinc binding is conditional on recombinant expression and purification conditions.
+    It is measured in aerobic LB and favored with zinc supplementation; not every aerobic
+    medium gives stoichiometric zinc, and native-cell occupancy remains unresolved.
+  evidence:
+  - reference_id: PMID:26044118
+    source_assertion: Table 2 reports MtMca expressed and purified aerobically in LB with
+      0.96 +/-0.02 Zn/protein and 0.03 +/-0.03 Fe/protein. Aerobic chemically defined medium
+      without zinc gives variable iron occupancy; oxygen alone does not define a universal
+      zinc form.
+    source_locator: Original PDF pp.759-760, Table2 and Results
+  - reference_id: UniProtKB:P9WJN1
+    source_assertion: The complete reviewed cofactor note describes zinc binding under aerobic
+      conditions, citing the 2003 and 2015 studies. The original2015 experiments qualify this
+      by expression medium and purification conditions.
+    source_locator: $.comments[2].note
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: M. tuberculosis genomic DNA from ATCC, strain/catalog unspecified; recombinant
+      E. coli BL21(DE3) expression with His-MBP/Halo constructs and TEV cleavage. Metal measurements
+      depend on medium, supplementation and oxygen exposure.
+    evidence:
+    - reference_id: PMID:26044118
+      source_assertion: M. tuberculosis genomic DNA from ATCC, strain/catalog unspecified;
+        recombinant E. coli BL21(DE3) expression with His-MBP/Halo constructs and TEV cleavage.
+        Metal measurements depend on medium, supplementation and oxygen exposure.
+      source_locator: Original PDF pp.756-760, Methods and Table2
 source_mappings:
 - subject_id: UniProt:P9WJN1
   subject_label: mca
@@ -185,22 +303,44 @@ source_mappings:
   source_element_id: Protein1
 references:
 - id: Reactome:R-MTU-879281
-  title: Mca hydrolyzes mycothiol S-conjugates to mercapturic-acid conjugates and glucosaminyl-inositol
-    (Reactome:R-MTU-879281)
-  url: https://reactome.org/content/detail/R-MTU-879281
-- id: PMID:14556638
-  title: Characterization of Mycobacterium tuberculosis mycothiol S-conjugate amidase
-  url: https://pubmed.ncbi.nlm.nih.gov/14556638/
-- id: Reactome:R-MTU-879325
-  title: R-MTU-879325 native structured pathway source
+  title: Reactome Mca hydrolysis activity in the parent BioPAX export
   url: https://reactome.org/ReactomeRESTfulAPI/RESTfulWS/biopaxExporter/Level3/879325
-  source_version: Reactome BioPAX 97
-  source_sha256: fa5ca6c86df3e09e7c865b24a9cf5be02a0d17820455dd7aebf8be31d5930639
+  source_version: Reactome BioPAX97; fresh original export retrieved 2026-12-11, all69 objects
+    inspected. New bytes replace the unrecovered historical hash retained in history. Export
+    chemical errors are documented, not readopted.
+  source_sha256: 2743eeed8ab54a303eabeff3fef69c46dc493f0ba9340ede9cd72e2c287fb9e0
+- id: PMID:14556638
+  title: Characterization of Mycobacterium tuberculosis mycothiol S-conjugate amidase.
+  url: https://pubmed.ncbi.nlm.nih.gov/14556638/
+  source_version: Original Europe PMC core metadata and primary abstract only. Recombinant
+    M. tuberculosis Rv1082 in E. coli; conjugate hydrolysis and purified-protein zinc measured.
+    Full ACS article not acquired; no uninspected exact assay or construct details adopted.
+  source_sha256: eae423ad2f48ac0adee01c59c5e7b48a6700326d372714fa7710381426f4f0bf
+- id: Reactome:R-MTU-879325
+  title: Reactome mycothiol catabolism BioPAX pathway
+  url: https://reactome.org/ReactomeRESTfulAPI/RESTfulWS/biopaxExporter/Level3/879325
+  source_version: Reactome BioPAX97; fresh original export retrieved 2026-12-11, all69 objects
+    inspected. New bytes replace the unrecovered historical hash retained in history. Export
+    chemical errors are documented, not readopted.
+  source_sha256: 2743eeed8ab54a303eabeff3fef69c46dc493f0ba9340ede9cd72e2c287fb9e0
 - id: UniProtKB:P9WJN1
-  title: Mycothiol S-conjugate amidase Mca; curated catalytic reaction RHEA:36543
-  url: https://www.uniprot.org/uniprotkb/P9WJN1
-  source_version: UniProt entry retrieved 2026-10-05
+  title: Mycothiol S-conjugate amidase
+  url: https://rest.uniprot.org/uniprotkb/P9WJN1.json
+  source_version: Complete reviewed entry 52, sequence 1, annotation 2026-11-04. Exact identity
+    and complete scientific annotations inspected; source evidence classes retained.
+  source_sha256: e5c8ddd4225cf2fc4704f2326e366d24ab570cdcc17579a05e991e09dc097983
 - id: PMID:26044118
   title: Identity of cofactor bound to mycothiol conjugate amidase (Mca) influenced by expression
-    and purification conditions
+    and purification conditions.
   url: https://pubmed.ncbi.nlm.nih.gov/26044118/
+  source_version: Original nine-page Springer PDF; all text, Tables1-2 and Figures 1-4 inspected.
+    Recombinant expression/purification metal measurements are distinct from inferred native
+    physiological metal occupancy; internally inconsistent Kd values not adopted.
+  source_sha256: c760321597cfa603240e8e924b8be565d99e9bcdc617b48e0ccec34ddef91e79
+- id: RHEA:36543
+  title: Rhea 36543 reaction family
+  url: https://ftp.expasy.org/databases/rhea/rdf/rhea.rdf.gz
+  source_version: 142 (2026-09-02); original complete compressed RDF. Directional sides and
+    coefficients replayed against ChEBI255. Variable substituent equations are formal class
+    balances; no organism-specific flux is inferred.
+  source_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
