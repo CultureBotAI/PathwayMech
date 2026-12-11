@@ -19,7 +19,8 @@ def test_glyoxylate_cycle_regenerates_oxaloacetate():
     edges = triples(record("glyoxylate-cycle"))
     assert ("RHEA:21433", "produces", "CHEBI:16452") in edges
     assert ("CHEBI:16452", "consumes", "RHEA:16846") in edges
-    assert ("RHEA:21433", "precedes", "RHEA:16846") in edges
+    # Oxaloacetate is the explicitly supported shared intermediate closing the cycle.
+    assert ("RHEA:21433", "provides_input_for", "RHEA:16846") in edges
     assert ("RHEA:10229", "produces", "CHEBI:16383") in edges
     assert ("CHEBI:16383", "consumes", "RHEA:22145") in edges
 
