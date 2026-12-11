@@ -110,7 +110,25 @@ def test_text_map_coverage_matches_distinct_current_pathways(site: Path) -> None
         page = (site / "pages" / filename).read_text()
         assert "1 of 2 pathways" in page
         assert "Example &amp; model" in page
+        assert "4 dimensions" in page
     assert projection_path.read_bytes() == original
+
+
+@pytest.mark.parametrize("metadata", [
+    {}, {"dim": None, "model": None, "method": None},
+    {"dim": "unknown", "model": [], "method": "  "}, {"dim": True}, {"dim": 0},
+])
+def test_text_map_renders_without_usable_embedding_metadata(site: Path, metadata: dict) -> None:
+    record = yaml.safe_load(next((site / "data/pathways").glob("*.yaml")).read_text())
+    projection_dir = site / "data/embeddings"
+    projection_dir.mkdir()
+    (projection_dir / "corpus_map.json").write_text(json.dumps({
+        **metadata, "points": [{"id": record["id"], "x": 0, "y": 0}],
+    }))
+    assert render_pages_main([], root=site) == 0
+    for filename in ("index.html", "map.html"):
+        page = (site / "pages" / filename).read_text()
+        assert "1 of 2 pathways. It shows a 2D projection of text embeddings." in page
 
 
 def test_text_map_without_saved_coordinates_labels_the_grid(site: Path) -> None:

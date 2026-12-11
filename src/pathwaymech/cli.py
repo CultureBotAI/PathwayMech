@@ -1379,9 +1379,9 @@ def _load_or_fallback_corpus_map(records: list, root: Path) -> dict[str, Any]:
                        for axis in ("x", "y"))
             ]
             return {
-                "model": raw.get("model", "BAAI/bge-large-en-v1.5"),
-                "method": raw.get("method", "pacmap"),
-                "dim": raw.get("dim", 1024),
+                "model": raw.get("model"),
+                "method": raw.get("method"),
+                "dim": raw.get("dim"),
                 "count": len(norm_points),
                 "points": norm_points,
             }
@@ -1547,12 +1547,17 @@ def _text_map_description(payload: dict, catalogue_size: int) -> str:
     if payload["method"] == "catalogue-grid":
         return "Saved text coordinates are unavailable. The map shows pathways in a catalogue grid."
     plotted = len({point["id"] for point in payload["points"]})
-    method = html.escape(str(payload["method"]))
-    model = html.escape(str(payload["model"]))
+    method, model, dim = payload["method"], payload["model"], payload["dim"]
+    projection = "projection"
+    if isinstance(method, str) and method.strip():
+        projection = f"<code>{html.escape(method.strip())}</code> projection"
+    embeddings = "text embeddings"
+    if isinstance(model, str) and model.strip():
+        embeddings = f"<code>{html.escape(model.strip())}</code> text embeddings"
+    dimensions = f" ({dim:,} dimensions)" if type(dim) is int and dim > 0 else ""
     return (
         f"The text map covers {plotted:,} of {catalogue_size:,} pathways. "
-        f"It uses a 2D <code>{method}</code> projection of "
-        f"<code>{model}</code> text embeddings ({int(payload['dim']):,} dimensions)."
+        f"It shows a 2D {projection} of {embeddings}{dimensions}."
     )
 
 
