@@ -1,7 +1,12 @@
 id: gomodel:YeastPathways_PWY-5340
 label: sulfate activation (for sulfonation)
-description: Saccharomyces cerevisiae S288C route that adenylates sulfate to adenylyl sulfate
-  and phosphorylates it to 3'-phosphoadenylyl sulfate for sulfonation.
+description: S288c integrated two-step sulfate activation to APS and PAPS. Balanced material
+  roles use diphosphate(3-) and explicit pathway orientation. Native yeast ATP sulfurylase
+  product assays and magnesium dependence retain partial-purification qualifiers; structural
+  binding observations are separated from modeled catalysis. Met14 identity is source-backed,
+  with historical purification and cloning abstracts retained at their accessible scope. This
+  activation module is also part of assimilatory sulfate reduction; it does not itself demonstrate
+  a downstream sulfonation reaction, channeling or physiological feedback.
 pathway_type: metabolic
 taxa:
 - id: NCBITaxon:559292
@@ -34,8 +39,8 @@ participants:
 - id: GO:0050427
   label: 3'-phosphoadenosine 5'-phosphosulfate metabolic process
   category: biological_process
-- id: CHEBI:29888
-  label: diphosphoric acid
+- id: CHEBI:33019
+  label: diphosphate(3-)
   category: small_molecule
 - id: CHEBI:456216
   label: ADP(3-)
@@ -43,13 +48,18 @@ participants:
 - id: GO:0005737
   label: cytoplasm
   category: cellular_component
+- id: CHEBI:18420
+  label: magnesium(2+)
+  category: cofactor
 reactions:
 - id: gomodel:ADENYLYLSULFKIN-RXN
-  label: adenosine 5'-phosphosulfate + ATP <=> 3'-phosphoadenylyl-sulfate + ADP + H<SUP>+</SUP>
+  label: adenylylsulfate kinase activity
   category: molecular_activity
+  direction: left_to_right
 - id: gomodel:SULFATE-ADENYLYLTRANS-RXN
-  label: sulfate + ATP + H<SUP>+</SUP> <=> adenosine 5'-phosphosulfate + diphosphate
+  label: ATP sulfurylase activity
   category: molecular_activity
+  direction: left_to_right
 mechanistic_edges:
 - id: edge-001
   subject: gomodel:ADENYLYLSULFKIN-RXN
@@ -60,6 +70,8 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:ADENYLYLSULFKIN-RXN BFO:0000066 gomodel:reaction_ADENYLYLSULFKIN-RXN_location_lociGO_0005829.
     source_locator: './YeastPathways_PWY-5340.json#/facts/0; endpoint types: /individuals/0/type;
       /individuals/27/type'
+  description: Native integrated GO-CAM cytosolic reaction placement; not a directly inspected
+    localization assay or proof of exclusive compartmentation.
 - id: edge-002
   subject: gomodel:SULFATE-ADENYLYLTRANS-RXN
   predicate: has_output
@@ -69,6 +81,10 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:SULFATE-ADENYLYLTRANS-RXN RO:0002234 gomodel:CHEBI_58243_SULFATE-ADENYLYLTRANS-RXN.
     source_locator: './YeastPathways_PWY-5340.json#/facts/1; endpoint types: /individuals/10/type;
       /individuals/8/type'
+  - reference_id: RHEA:18133
+    source_assertion: RHEA:18134 assigns CHEBI:58243 to its products with coefficient 1.
+    source_locator: RHEA:18134/rh:products; http://rdf.rhea-db.org/18133_R/rh:contains1; http://rdf.rhea-db.org/Participant_18133_compound_2004/rh:compound
+  coefficient: 1
 - id: edge-003
   subject: SGD:S000001484
   predicate: enables
@@ -78,6 +94,33 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:ADENYLYLSULFKIN-RXN RO:0002333 gomodel:YKL001C-MONOMER_ADENYLYLSULFKIN-RXN_controller.
     source_locator: './YeastPathways_PWY-5340.json#/facts/2; endpoint types: /individuals/0/type;
       /individuals/12/type'
+  - reference_id: UniProtKB:Q02196
+    source_assertion: The reviewed entry maps exactly to SGD:S000001484 and annotates CATALYTIC
+      ACTIVITY; reference sequence identity does not establish identity of historical experimental
+      preparations.
+    source_locator: Q02196.json#/comments/1; /uniProtKBCrossReferences/22
+  - reference_id: PMID:3019265
+    quote: catalytically active
+    source_locator: Primary abstract; yeast purified-enzyme portion only
+  - reference_id: PMID:1654509
+    quote: MET14 gene
+    source_locator: Primary abstract; gene cloning and transcription study
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: Historical yeast APS kinase purified in five steps to near homogeneity, with
+      reducing-treatment-dependent apparent monomer/dimer forms. Abstract-only evidence; strain,
+      exact sequence and assay conditions not verified.
+    evidence:
+    - reference_id: PMID:3019265
+      quote: catalytically active
+      source_locator: Primary abstract; yeast purified-enzyme portion only
+  description: 'Exact native/reviewed Met14 assignment is supported by historical yeast APS-kinase
+    purification and MET14 gene cloning. Only the two primary abstracts were accessible: strain,
+    complete construct and assay conditions remain unverified. Reported thiol effects and
+    active monomer/dimer forms are not converted into a physiological regulatory edge or fixed
+    assembly. Methionine-dependent transcription is distinct from direct enzyme inhibition;
+    Ser105 phosphoenzyme annotation is homology-based.'
 - id: edge-004
   subject: gomodel:SULFATE-ADENYLYLTRANS-RXN
   predicate: provides_input_for
@@ -87,6 +130,8 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:SULFATE-ADENYLYLTRANS-RXN RO:0002413 gomodel:ADENYLYLSULFKIN-RXN.
     source_locator: './YeastPathways_PWY-5340.json#/facts/3; endpoint types: /individuals/10/type;
       /individuals/0/type'
+  description: Exact native source shares APS between the two activities. This material ordering
+    does not demonstrate a physical Met3–Met14 complex or substrate channeling.
 - id: edge-005
   subject: gomodel:SULFATE-ADENYLYLTRANS-RXN
   predicate: has_input
@@ -96,6 +141,11 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:SULFATE-ADENYLYLTRANS-RXN RO:0002233 gomodel:CHEBI_16189_SULFATE-ADENYLYLTRANS-RXN.
     source_locator: './YeastPathways_PWY-5340.json#/facts/4; endpoint types: /individuals/10/type;
       /individuals/3/type'
+  - reference_id: RHEA:18133
+    source_assertion: RHEA:18134 assigns CHEBI:16189 to its substrates with coefficient 1.
+    source_locator: RHEA:18134/rh:substrates; http://rdf.rhea-db.org/18133_L/rh:contains1;
+      http://rdf.rhea-db.org/Participant_18133_compound_5441/rh:compound
+  coefficient: 1
 - id: edge-006
   subject: gomodel:ADENYLYLSULFKIN-RXN
   predicate: has_output
@@ -105,6 +155,10 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:ADENYLYLSULFKIN-RXN RO:0002234 gomodel:CHEBI_15378_ADENYLYLSULFKIN-RXN.
     source_locator: './YeastPathways_PWY-5340.json#/facts/5; endpoint types: /individuals/0/type;
       /individuals/1/type'
+  - reference_id: RHEA:24152
+    source_assertion: RHEA:24153 assigns CHEBI:15378 to its products with coefficient 1.
+    source_locator: RHEA:24153/rh:products; http://rdf.rhea-db.org/24152_R/rh:contains1; http://rdf.rhea-db.org/Participant_24152_compound_3249/rh:compound
+  coefficient: 1
 - id: edge-007
   subject: gomodel:ADENYLYLSULFKIN-RXN
   predicate: has_input
@@ -114,6 +168,11 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:ADENYLYLSULFKIN-RXN RO:0002233 gomodel:CHEBI_30616_ADENYLYLSULFKIN-RXN.
     source_locator: './YeastPathways_PWY-5340.json#/facts/6; endpoint types: /individuals/0/type;
       /individuals/5/type'
+  - reference_id: RHEA:24152
+    source_assertion: RHEA:24153 assigns CHEBI:30616 to its substrates with coefficient 1.
+    source_locator: RHEA:24153/rh:substrates; http://rdf.rhea-db.org/24152_L/rh:contains1;
+      http://rdf.rhea-db.org/Participant_24152_compound_6372/rh:compound
+  coefficient: 1
 - id: edge-008
   subject: gomodel:SULFATE-ADENYLYLTRANS-RXN
   predicate: occurs_in
@@ -123,6 +182,8 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:SULFATE-ADENYLYLTRANS-RXN BFO:0000066 gomodel:reaction_SULFATE-ADENYLYLTRANS-RXN_location_lociGO_0005829.
     source_locator: './YeastPathways_PWY-5340.json#/facts/7; endpoint types: /individuals/10/type;
       /individuals/28/type'
+  description: Native integrated GO-CAM cytosolic reaction placement; not a directly inspected
+    localization assay or proof of exclusive compartmentation.
 - id: edge-009
   subject: SGD:S000003771
   predicate: enables
@@ -132,6 +193,44 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:SULFATE-ADENYLYLTRANS-RXN RO:0002333 gomodel:YJR010W-MONOMER_SULFATE-ADENYLYLTRANS-RXN_controller.
     source_locator: './YeastPathways_PWY-5340.json#/facts/8; endpoint types: /individuals/10/type;
       /individuals/11/type'
+  - reference_id: UniProtKB:P08536
+    source_assertion: The reviewed entry maps exactly to SGD:S000003771 and annotates CATALYTIC
+      ACTIVITY; reference sequence identity does not establish identity of historical experimental
+      preparations.
+    source_locator: P08536.json#/comments/1; /uniProtKBCrossReferences/34
+  - reference_id: PMID:11157739
+    quote: natively purified
+    source_locator: Materials and methods/Purification; Results; Figures 2/5/8
+  - reference_id: PMID:10092498
+    quote: octamer
+    source_locator: Primary abstract only
+  - reference_id: PMID:14983089
+    quote: monomeric enzyme
+    source_locator: Primary abstract only
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: 'Distinct preparations: native chromatographically purified yeast enzyme
+      for crystallography, strain unspecified; recombinant E. coli MET3 under lux regulation
+      (abstract only); active C-terminal truncation monomer (abstract only). The S288c/FY1679
+      modeling sequence does not identify the native preparation strain. Assembly results
+      are preparation-specific.'
+    evidence:
+    - reference_id: PMID:11157739
+      quote: natively purified
+      source_locator: Materials and methods/Purification and Crystallization; Results/Figures2,5,8
+    - reference_id: PMID:10092498
+      quote: octamer
+      source_locator: Primary abstract only
+    - reference_id: PMID:14983089
+      quote: monomeric enzyme
+      source_locator: Primary abstract only
+  description: Native purified yeast ATP sulfurylase structures support sulfate and APS/PPi
+    binding; ATP geometry and direct in-line attack are modeled proposals. S288c/FY1679 is
+    the modeling sequence basis, not a stated preparation strain. Native crystal/solution
+    hexamer, recombinant apparent octamer and active C-terminal truncation monomer are preparation-specific
+    reports, not one universal assembly. No Mg ion was located in the crystal; cadmium was
+    a crystallization additive.
 - id: edge-010
   subject: gomodel:SULFATE-ADENYLYLTRANS-RXN
   predicate: has_input
@@ -141,6 +240,11 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:SULFATE-ADENYLYLTRANS-RXN RO:0002233 gomodel:CHEBI_15378_SULFATE-ADENYLYLTRANS-RXN.
     source_locator: './YeastPathways_PWY-5340.json#/facts/9; endpoint types: /individuals/10/type;
       /individuals/2/type'
+  - reference_id: RHEA:18133
+    source_assertion: RHEA:18134 assigns CHEBI:15378 to its substrates with coefficient 1.
+    source_locator: RHEA:18134/rh:substrates; http://rdf.rhea-db.org/18133_L/rh:contains1;
+      http://rdf.rhea-db.org/Participant_18133_compound_3249/rh:compound
+  coefficient: 1
 - id: edge-011
   subject: gomodel:ADENYLYLSULFKIN-RXN
   predicate: has_output
@@ -150,6 +254,10 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:ADENYLYLSULFKIN-RXN RO:0002234 gomodel:CHEBI_58339_ADENYLYLSULFKIN-RXN.
     source_locator: './YeastPathways_PWY-5340.json#/facts/10; endpoint types: /individuals/0/type;
       /individuals/9/type'
+  - reference_id: RHEA:24152
+    source_assertion: RHEA:24153 assigns CHEBI:58339 to its products with coefficient 1.
+    source_locator: RHEA:24153/rh:products; http://rdf.rhea-db.org/24152_R/rh:contains1; http://rdf.rhea-db.org/Participant_24152_compound_1354/rh:compound
+  coefficient: 1
 - id: edge-012
   subject: gomodel:ADENYLYLSULFKIN-RXN
   predicate: part_of
@@ -168,15 +276,27 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:SULFATE-ADENYLYLTRANS-RXN RO:0002233 gomodel:CHEBI_30616_SULFATE-ADENYLYLTRANS-RXN.
     source_locator: './YeastPathways_PWY-5340.json#/facts/12; endpoint types: /individuals/10/type;
       /individuals/6/type'
+  - reference_id: RHEA:18133
+    source_assertion: RHEA:18134 assigns CHEBI:30616 to its substrates with coefficient 1.
+    source_locator: RHEA:18134/rh:substrates; http://rdf.rhea-db.org/18133_L/rh:contains1;
+      http://rdf.rhea-db.org/Participant_18133_compound_6372/rh:compound
+  coefficient: 1
 - id: edge-014
   subject: gomodel:SULFATE-ADENYLYLTRANS-RXN
   predicate: has_output
-  object: CHEBI:29888
+  object: CHEBI:33019
   evidence:
   - reference_id: gomodel:YeastPathways_PWY-5340
     source_assertion: The model asserts gomodel:SULFATE-ADENYLYLTRANS-RXN RO:0002234 gomodel:CHEBI_29888_SULFATE-ADENYLYLTRANS-RXN.
     source_locator: './YeastPathways_PWY-5340.json#/facts/13; endpoint types: /individuals/10/type;
       /individuals/4/type'
+  - reference_id: RHEA:18133
+    source_assertion: RHEA:18134 assigns CHEBI:33019 to its products with coefficient 1.
+    source_locator: RHEA:18134/rh:products; http://rdf.rhea-db.org/18133_R/rh:contains1; http://rdf.rhea-db.org/Participant_18133_compound_2106/rh:compound
+  description: Normalize native diphosphoric acid to diphosphate(3-) to balance ATP(4-), sulfate
+    and APS(2-) with one hydron. The original source assertion is retained; assays do not
+    determine this precise protonation state.
+  coefficient: 1
 - id: edge-015
   subject: gomodel:ADENYLYLSULFKIN-RXN
   predicate: has_input
@@ -186,6 +306,11 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:ADENYLYLSULFKIN-RXN RO:0002233 gomodel:CHEBI_58243_SULFATE-ADENYLYLTRANS-RXN.
     source_locator: './YeastPathways_PWY-5340.json#/facts/14; endpoint types: /individuals/0/type;
       /individuals/8/type'
+  - reference_id: RHEA:24152
+    source_assertion: RHEA:24153 assigns CHEBI:58243 to its substrates with coefficient 1.
+    source_locator: RHEA:24153/rh:substrates; http://rdf.rhea-db.org/24152_L/rh:contains1;
+      http://rdf.rhea-db.org/Participant_24152_compound_2004/rh:compound
+  coefficient: 1
 - id: edge-016
   subject: gomodel:ADENYLYLSULFKIN-RXN
   predicate: has_output
@@ -195,6 +320,10 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:ADENYLYLSULFKIN-RXN RO:0002234 gomodel:CHEBI_456216_ADENYLYLSULFKIN-RXN.
     source_locator: './YeastPathways_PWY-5340.json#/facts/15; endpoint types: /individuals/0/type;
       /individuals/7/type'
+  - reference_id: RHEA:24152
+    source_assertion: RHEA:24153 assigns CHEBI:456216 to its products with coefficient 1.
+    source_locator: RHEA:24153/rh:products; http://rdf.rhea-db.org/24152_R/rh:contains1; http://rdf.rhea-db.org/Participant_24152_compound_2710/rh:compound
+  coefficient: 1
 - id: edge-017
   subject: gomodel:SULFATE-ADENYLYLTRANS-RXN
   predicate: part_of
@@ -208,17 +337,80 @@ mechanistic_edges:
   subject: SGD:S000003771
   predicate: located_in
   object: GO:0005737
-  description: Physical protein location from reviewed UniProt. ECO:0000255 (HAMAP-Rule:MF_03106);
-    ECO:0000269 (PubMed:14562095)
+  description: Reviewed cytoplasmic Met3 protein localization combines HAMAP-rule and high-throughput
+    PMID:14562095 evidence. That imaging paper was not independently re-reviewed; exclusive
+    reaction localization is not established.
   evidence:
   - reference_id: UniProtKB:P08536
-    source_assertion: UniProtKB:P08536 annotates location Cytoplasm (SL-0086).
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/211/comments/1/subcellularLocations/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
-  - reference_id: UniProtKB:P08536
-    source_assertion: UniProtKB:P08536 has the exact SGD cross-reference SGD:S000003771.
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/211/uniProtKBCrossReferences/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: The reviewed entry maps exactly to SGD:S000003771 and annotates SUBCELLULAR
+      LOCATION; reference sequence identity does not establish identity of historical experimental
+      preparations.
+    source_locator: P08536.json#/comments/5; /uniProtKBCrossReferences/34
+- id: curated-019
+  subject: gomodel:SULFATE-ADENYLYLTRANS-RXN
+  predicate: part_of
+  object: gomodel:YeastPathways_PWY-5340
+  evidence:
+  - reference_id: gomodel:YeastPathways_PWY-5340
+    source_assertion: The exact native model contains this issued activity and its pathway
+      membership.
+    source_locator: ./YeastPathways_PWY-5340.json#/individuals; /facts
+- id: curated-020
+  subject: gomodel:ADENYLYLSULFKIN-RXN
+  predicate: part_of
+  object: gomodel:YeastPathways_PWY-5340
+  evidence:
+  - reference_id: gomodel:YeastPathways_PWY-5340
+    source_assertion: The exact native model contains this issued activity and its pathway
+      membership.
+    source_locator: ./YeastPathways_PWY-5340.json#/individuals; /facts
+- id: curated-021
+  subject: SGD:S000003771
+  predicate: catalyzes
+  object: gomodel:SULFATE-ADENYLYLTRANS-RXN
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: 'Commercial active dried bakers yeast, no strain or sequence verification.
+      Untagged fraction V after 50 °C heat treatment, DEAE-cellulose and Sepharose 6B, about
+      140-fold enriched but three starch-gel protein bands. Direct 35S-sulfate/ATP product
+      assay: pH 8, 30 °C, 30 min, MgCl2, paper electrophoresis.'
+    evidence:
+    - reference_id: PMID:4582048
+      quote: Dried yeast
+      source_locator: Original pages542–546; Table1; Figure3
+  description: The historical native preparation formed radiolabeled APS from sulfate and
+    ATP, identified by electrophoretic mobility against APS standard with boiled-enzyme controls.
+    Reverse ATP formation was also measured by luminescence. This supports reaction chemistry
+    without proving exact modern-reference kinetics or net reverse physiological flux; ordinary
+    kinetic measurements used a molybdate/pyrophosphatase assay.
+  evidence:
+  - reference_id: PMID:4582048
+    quote: produced
+    source_locator: Original page544 and Figure3/page546
+- id: curated-022
+  subject: SGD:S000003771
+  predicate: has_cofactor
+  object: CHEBI:18420
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: 'Commercial active dried bakers yeast, no strain or sequence verification.
+      Untagged fraction V after 50 °C heat treatment, DEAE-cellulose and Sepharose 6B, about
+      140-fold enriched but three starch-gel protein bands. Direct 35S-sulfate/ATP product
+      assay: pH 8, 30 °C, 30 min, MgCl2, paper electrophoresis.'
+    evidence:
+    - reference_id: PMID:4582048
+      quote: Dried yeast
+      source_locator: Original pages542–546; Table1; Figure3
+  description: The native preparation required magnesium; activity dependence on ATP and Mg
+    concentrations supported MgATP as the substrate. This is assay-supported magnesium use,
+    not a measured protein-bound metal occupancy. Free ATP inhibition and APS/sulfide effects
+    were tested with molybdate, so no general native sulfate-pathway feedback edge is asserted.
+  evidence:
+  - reference_id: PMID:4582048
+    quote: essential for ATP sulphurylase activity
+    source_locator: Original page545/Role of Mg2+; Figure4
 source_mappings:
 - subject_id: SGD:S000001484
   subject_label: MET14 Scer
@@ -228,7 +420,7 @@ source_mappings:
   mapping_justification: semapv:UnspecifiedMatching
   confidence: '1.0'
   source_pathway_id: gomodel:YeastPathways_PWY-5340
-  source_element_id: '#/results/4045/uniProtKBCrossReferences/0'
+  source_element_id: Q02196.json#/uniProtKBCrossReferences/22
 - subject_id: SGD:S000003771
   subject_label: MET3 Scer
   predicate_id: skos:exactMatch
@@ -237,24 +429,73 @@ source_mappings:
   mapping_justification: semapv:UnspecifiedMatching
   confidence: '1.0'
   source_pathway_id: gomodel:YeastPathways_PWY-5340
-  source_element_id: '#/results/211/uniProtKBCrossReferences/0'
+  source_element_id: P08536.json#/uniProtKBCrossReferences/34
 references:
 - id: gomodel:YeastPathways_PWY-5340
   title: 'SGD GO-CAM sulfate activation (for sulfonation) - imported from: Saccharomyces Genome
     Database'
   url: https://current.geneontology.org/products/json/noctua-models-json.tgz
-  source_sha256: 7a6999245e9265f2167d6e47c7565adb17433ad26611f1a877dc79564279523b
-  source_version: Pinned Noctua JSON archive; model date 2026-08-04; member ./YeastPathways_PWY-5340.json
+  source_sha256: f9cdbfb2bc9883cb9ea5ad7aa4813be890574f3c5ec07bc3f98b86b716c2b337
+  source_version: Original model dated 2026-08-04 recovered from pinned archive SHA256 7a6999245e9265f2167d6e47c7565adb17433ad26611f1a877dc79564279523b;
+    this reference hashes the original member.
 - id: UniProtKB:P08536
-  title: Reviewed UniProtKB P08536 location annotations
-  url: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id
-  source_version: UniProt release 2026_03
-  source_sha256: 95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+  title: Reviewed UniProtKB P08536 identity and scoped annotations
+  url: https://rest.uniprot.org/uniprotkb/P08536.json
+  source_version: Entry 218, sequence 2; annotation 2026-11-04; original JSON retrieved 2026-12-10
+  source_sha256: 902f279f2a265e151b08303528eacc47a86f534b9302c2a922ff0926e80535ff
 - id: UniProtKB:Q02196
-  title: Reviewed UniProtKB Q02196 SGD cross-reference annotations
-  url: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id
-  source_version: UniProt release 2026_03
-  source_sha256: 95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+  title: Reviewed UniProtKB Q02196 identity and scoped annotations
+  url: https://rest.uniprot.org/uniprotkb/Q02196.json
+  source_version: Entry 197, sequence 1; annotation 2026-11-04; original JSON retrieved 2026-12-10
+  source_sha256: f8867890bed7dd119c894d21a997ebd5a2da74c6ddfd3171e98009577842a424
+- id: RHEA:18133
+  title: sulfate + ATP + H(+) = adenosine 5'-phosphosulfate + diphosphate
+  url: https://www.rhea-db.org/rhea/18133
+  source_sha256: f1a9ca8b2bb17f212b4878232a1c6d77739f8f71f66c55189256af55970e5edf
+  source_version: Derived closure of retained original Rhea142 RDF and direction table, checked
+    against ChEBI255 formula/charge. Formal forward pathway orientation; not a flux measurement.
+- id: RHEA:24152
+  title: adenosine 5'-phosphosulfate + ATP = 3'-phosphoadenylyl sulfate + ADP + H(+)
+  url: https://www.rhea-db.org/rhea/24152
+  source_sha256: f1a9ca8b2bb17f212b4878232a1c6d77739f8f71f66c55189256af55970e5edf
+  source_version: Derived closure of retained original Rhea142 RDF and direction table, checked
+    against ChEBI255 formula/charge. Formal forward pathway orientation; not a flux measurement.
+- id: PMID:4582048
+  title: Adenosine 5'-triphosphate sulphurylase from Saccharomyces cerevisiae.
+  url: https://doi.org/10.1042/bj1330541
+  source_sha256: 73d2c2ae0d99e75b4d415c5ef2770765502e089e69d8ebf3fd40a8165fb3b2e3
+  source_version: Derived index of ten original PMC page images; all pages, figures and Table1
+    inspected.
+- id: PMID:11157739
+  title: Crystal structure of ATP sulfurylase from Saccharomyces cerevisiae, a key enzyme
+    in sulfate activation.
+  url: https://doi.org/10.1093/emboj/20.3.316
+  source_sha256: 91472a19b6637445e4b722025899faebb1ef34543686ce6f672a7d14a938ab37
+  source_version: Original PMC HTML; complete scientific maintext and TablesI–II read, original
+    Figures2/5/8 inspected.
+- id: PMID:10092498
+  title: Production, purification, and luminometric analysis of recombinant Saccharomyces
+    cerevisiae MET3 adenosine triphosphate sulfurylase expressed in Escherichia coli.
+  url: https://doi.org/10.1006/prep.1999.1032
+  source_sha256: 77c44dce13ad65d064836b3f353a3109dec13421615df35738cc71602c306232
+  source_version: Original EuropePMC metadata and primary abstract only; fullMethods unavailable.
+- id: PMID:14983089
+  title: 'Structural and functional analysis of a truncated form of Saccharomyces cerevisiae
+    ATP sulfurylase: C-terminal domain essential for oligomer formation but not for activity.'
+  url: https://doi.org/10.1093/protein/gzg133
+  source_sha256: 1657bccdb5ac001357b22f877607f57c150e6c3d7c3b6076562ebeab461b5512
+  source_version: Original EuropePMC metadata and primary abstract only; fullMethods unavailable.
+- id: PMID:1654509
+  title: Cloning, nucleotide sequence, and regulation of MET14, the gene encoding the APS
+    kinase of Saccharomyces cerevisiae.
+  url: https://doi.org/10.1007/bf00264218
+  source_sha256: 9f66c86cba98ffc4a2b01903ad0c690bef15e8667b6000ee21d62ab92b7a46fd
+  source_version: Original EuropePMC metadata and primary abstract only; fullMethods unavailable.
+- id: PMID:3019265
+  title: Properties of the purified APS-kinase from Escherichia coli and Saccharomyces cerevisiae.
+  url: https://doi.org/10.1007/bf00413024
+  source_sha256: de6c96af3414ec9afb1a0f1e4f695dd186a6ee550b1818ba712b39f56b3104ca
+  source_version: Original EuropePMC metadata and primary abstract only; fullMethods unavailable.
 curation_history:
 - timestamp: '2026-10-05T06:05:08Z'
   curator: Codex
