@@ -1407,7 +1407,7 @@ def _load_or_fallback_corpus_map(records: list, root: Path) -> dict[str, Any]:
     }
 
 
-def _expanded_sequence_map(raw: dict, pages: dict[str, str]) -> dict:
+def _expanded_sequence_map(raw: dict, pages: dict[str, str], labels: dict[str, str]) -> dict:
     """Bind previously rendered protein links through their pathway centroids."""
     aliases = {url: url for url in pages.values()}
     pathways = []
@@ -1420,7 +1420,7 @@ def _expanded_sequence_map(raw: dict, pages: dict[str, str]) -> dict:
                 raise SiteError(f"Ambiguous sequence-map pathway URL: {old}")
             aliases[old] = page
         if page:
-            pathways.append({**point, "url": page})
+            pathways.append({**point, "label": labels[page], "url": page})
             for protein_id in point.get("proteins", []):
                 protein_pages.setdefault(protein_id, []).append(page)
 
@@ -1437,27 +1437,29 @@ def _expanded_sequence_map(raw: dict, pages: dict[str, str]) -> dict:
         if not urls:
             urls = protein_pages.get(protein.get("id"), [])
         if urls:
-            proteins.append({**protein, "url": urls[0], "pathway_urls": urls})
+            proteins.append({**protein, "url": urls[0], "pathway_urls": urls,
+                             "pathway_labels": [labels[url] for url in urls]})
     return {**raw, "pathways": pathways, "proteins": proteins,
             "pathway_count": len(pathways), "protein_count": len(proteins)}
 
 
 def _load_or_fallback_sequence_map(records: list, root: Path) -> dict[str, Any]:
     pages = {r.id: f"records/{_slug(r.id)}.html" for r in records}
+    labels = {pages[r.id]: plain_label(r.label) for r in records}
     seq_path = root / "data" / "embeddings" / "sequence_map.json"
     if seq_path.is_file():
         try:
             raw = json.loads(seq_path.read_text(encoding="utf-8"))
             if "proteins" in raw and "pathways" in raw:
-                return _expanded_sequence_map(raw, pages)
+                return _expanded_sequence_map(raw, pages, labels)
             proteins = []
             by_pw: dict[str, dict[str, Any]] = {}
             for pt in raw.get("points") or []:
                 recs = [r for r in pt.get("records") or [] if r.get("id") in pages]
                 if not recs:
                     continue
-                pw_labels = [r["label"] for r in recs if r.get("label")]
                 pw_urls = [pages[r["id"]] for r in recs]
+                pw_labels = [labels[url] for url in pw_urls]
                 primary_url = next(
                     (pages[r["id"]] for r in recs
                      if r.get("href") and r["href"] == pt.get("primary_href")),
@@ -1482,7 +1484,7 @@ def _load_or_fallback_sequence_map(records: list, root: Path) -> dict[str, Any]:
                     pw_id = r["id"]
                     entry = by_pw.setdefault(pw_id, {
                         "id": pw_id,
-                        "label": r.get("label", pw_id),
+                        "label": labels[pages[pw_id]],
                         "url": pages[pw_id],
                         "pathway_type": r.get("class") or p_cls,
                         "top_taxon": org,

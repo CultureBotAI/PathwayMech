@@ -221,8 +221,8 @@ def test_the_check_entry_point_fails_a_stale_site_and_writes_nothing(site: Path)
 
 def test_map_links_follow_published_identifiers_for_both_input_shapes(tmp_path):
     records = [
-        SimpleNamespace(id=identifier, label=identifier, mechanistic_edges=[])
-        for identifier in ("X:1", "X:2")
+        SimpleNamespace(id=identifier, label=name, mechanistic_edges=[])
+        for identifier, name in (("X:1", "Current first"), ("X:2", "Current second"))
     ]
     projection = tmp_path / "data/embeddings"
     projection.mkdir(parents=True)
@@ -239,20 +239,28 @@ def test_map_links_follow_published_identifiers_for_both_input_shapes(tmp_path):
     path = projection / "sequence_map.json"
     path.write_text(json.dumps({"points": [{
         "protein_id": "protein", "primary_href": old, "records": [
-            {"id": "X:2", "href": old}, {"id": "X:1", "href": "obsolete.html"},
+            {"id": "X:2", "href": old, "label": "Older name"},
+            {"id": "X:1", "href": "obsolete.html"},
             {"id": "X:retired", "href": "removed.html"}],
     }]}))
     compact = _load_or_fallback_sequence_map(records, tmp_path)
     assert compact["proteins"][0]["url"] == second
     assert compact["proteins"][0]["pathway_urls"] == [second, first]
+    assert compact["proteins"][0]["pathway_labels"] == ["Current second", "Current first"]
     assert [p["url"] for p in compact["pathways"]] == [first, second]
 
-    expanded = {"proteins": [{"id": "protein", "url": old, "pathway_urls": [old, second]}],
-                "pathways": [{"id": "X:1", "url": old}, {"id": "X:2", "url": second}]}
+    expanded = {
+        "proteins": [{"id": "protein", "url": old, "pathway_urls": [old, "retired.html", second],
+                      "pathway_labels": ["Older name", "Retired", "Second"]}],
+        "pathways": [{"id": "X:1", "url": old}, {"id": "X:2", "url": second},
+                     {"id": "X:retired", "url": "retired.html"}],
+    }
     path.write_text(json.dumps(expanded))
     normalized = _load_or_fallback_sequence_map(records, tmp_path)
     assert normalized["proteins"][0]["url"] == first
     assert normalized["proteins"][0]["pathway_urls"] == [first, second]
+    assert normalized["proteins"][0]["pathway_labels"] == ["Current first", "Current second"]
+    assert [p["label"] for p in normalized["pathways"]] == ["Current first", "Current second"]
     assert [p["url"] for p in normalized["pathways"]] == [first, second]
     expanded["proteins"][0]["url"] = "records/unidentified.html"
     path.write_text(json.dumps(expanded))
