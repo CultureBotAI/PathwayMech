@@ -21,6 +21,7 @@ from pathwaymech.brenda import brenda_seed_rows, load_brenda_role_bundle
 from pathwaymech.bvbrc import bvbrc_seed_rows, load_bvbrc_pathways
 from pathwaymech.chebi import load_chebi_xrefs
 from pathwaymech.cross_mech import pathway_index_json
+from pathwaymech.cross_mech import record_slug as _slug
 from pathwaymech.dbcan import dbcan_pul_seed_rows, load_dbcan_pul
 from pathwaymech.dram import dram_seed_rows, load_dram_module_steps
 from pathwaymech.gapmind import gapmind_seed_rows, load_gapmind_steps
@@ -1341,36 +1342,35 @@ def _load_or_fallback_corpus_map(records: list, root: Path) -> dict[str, Any]:
         try:
             raw = json.loads(map_path.read_text(encoding="utf-8"))
             classes = raw.get("classes") or []
-            hrefs = raw.get("hrefs") or {}
             norm_points = []
             for pt in raw.get("points") or []:
                 if isinstance(pt, list) and len(pt) >= 7:
                     x, y, cidx, ident, lbl, ptype, taxon = pt[:7]
                     rec = rec_by_id.get(ident)
-                    kind, taxa, grounding = (
-                        _record_facets(rec) if rec else (ptype, [taxon] if taxon else [], [])
-                    )
+                    if rec is None:
+                        continue
+                    kind, taxa, grounding = _record_facets(rec)
                     p_count = sum(
                         1 for p in getattr(rec, "participants", [])
                         if str(p.get("id", "")).startswith("UniProtKB:")
-                    ) if rec else 0
+                    )
                     norm_points.append({
                         "id": ident,
                         "slug": _slug(ident),
                         "label": lbl,
-                        "url": hrefs.get(ident) or f"records/{_slug(ident)}.html",
+                        "url": f"records/{_slug(ident)}.html",
                         "x": x,
                         "y": y,
                         "pathway_type": classes[cidx] if 0 <= cidx < len(classes) else kind,
                         "top_taxon": taxon or (taxa[0] if taxa else "Unspecified"),
                         "taxa": taxa or ([taxon] if taxon else []),
                         "has_proteins": "protein-grounded" in grounding,
-                        "edge_count": len(getattr(rec, "mechanistic_edges", [])) if rec else 0,
-                        "reaction_count": len(getattr(rec, "reactions", [])) if rec else 0,
+                        "edge_count": len(getattr(rec, "mechanistic_edges", [])),
+                        "reaction_count": len(getattr(rec, "reactions", [])),
                         "protein_count": p_count,
                     })
-                elif isinstance(pt, dict):
-                    norm_points.append(pt)
+                elif isinstance(pt, dict) and pt.get("id") in rec_by_id:
+                    norm_points.append({**pt, "url": f"records/{_slug(pt['id'])}.html"})
             return {
                 "model": raw.get("model", "BAAI/bge-large-en-v1.5"),
                 "method": raw.get("method", "pacmap"),
@@ -1407,19 +1407,62 @@ def _load_or_fallback_corpus_map(records: list, root: Path) -> dict[str, Any]:
     }
 
 
+def _expanded_sequence_map(raw: dict, pages: dict[str, str]) -> dict:
+    """Bind previously rendered protein links through their pathway centroids."""
+    aliases = {url: url for url in pages.values()}
+    pathways = []
+    protein_pages: dict[str, list[str]] = {}
+    for point in raw["pathways"]:
+        page = pages.get(point.get("id"), "")
+        old = point.get("url")
+        if old:
+            if old in aliases and aliases[old] != page:
+                raise SiteError(f"Ambiguous sequence-map pathway URL: {old}")
+            aliases[old] = page
+        if page:
+            pathways.append({**point, "url": page})
+            for protein_id in point.get("proteins", []):
+                protein_pages.setdefault(protein_id, []).append(page)
+
+    proteins = []
+    for protein in raw["proteins"]:
+        urls = []
+        for old in [protein.get("url"), *(protein.get("pathway_urls") or [])]:
+            if not old:
+                continue
+            if old not in aliases:
+                raise SiteError(f"Unidentified sequence-map pathway URL: {old}")
+            if aliases[old] and aliases[old] not in urls:
+                urls.append(aliases[old])
+        if not urls:
+            urls = protein_pages.get(protein.get("id"), [])
+        if urls:
+            proteins.append({**protein, "url": urls[0], "pathway_urls": urls})
+    return {**raw, "pathways": pathways, "proteins": proteins,
+            "pathway_count": len(pathways), "protein_count": len(proteins)}
+
+
 def _load_or_fallback_sequence_map(records: list, root: Path) -> dict[str, Any]:
+    pages = {r.id: f"records/{_slug(r.id)}.html" for r in records}
     seq_path = root / "data" / "embeddings" / "sequence_map.json"
     if seq_path.is_file():
         try:
             raw = json.loads(seq_path.read_text(encoding="utf-8"))
             if "proteins" in raw and "pathways" in raw:
-                return raw
+                return _expanded_sequence_map(raw, pages)
             proteins = []
             by_pw: dict[str, dict[str, Any]] = {}
             for pt in raw.get("points") or []:
-                recs = pt.get("records") or []
+                recs = [r for r in pt.get("records") or [] if r.get("id") in pages]
+                if not recs:
+                    continue
                 pw_labels = [r["label"] for r in recs if r.get("label")]
-                pw_urls = [r["href"] for r in recs if r.get("href")]
+                pw_urls = [pages[r["id"]] for r in recs]
+                primary_url = next(
+                    (pages[r["id"]] for r in recs
+                     if r.get("href") and r["href"] == pt.get("primary_href")),
+                    pw_urls[0],
+                )
                 org = pt.get("organism") or "Unspecified"
                 p_cls = pt.get("class") or "pathway"
                 proteins.append({
@@ -1433,16 +1476,14 @@ def _load_or_fallback_sequence_map(records: list, root: Path) -> dict[str, Any]:
                     "length": pt.get("length", 0),
                     "pathway_labels": pw_labels,
                     "pathway_urls": pw_urls,
-                    "url": pt.get("primary_href") or (pw_urls[0] if pw_urls else ""),
+                    "url": primary_url,
                 })
                 for r in recs:
-                    pw_id = r.get("id")
-                    if not pw_id:
-                        continue
+                    pw_id = r["id"]
                     entry = by_pw.setdefault(pw_id, {
                         "id": pw_id,
                         "label": r.get("label", pw_id),
-                        "url": r.get("href", f"records/{_slug(pw_id)}.html"),
+                        "url": pages[pw_id],
                         "pathway_type": r.get("class") or p_cls,
                         "top_taxon": org,
                         "taxa": set(),
@@ -1478,6 +1519,8 @@ def _load_or_fallback_sequence_map(records: list, root: Path) -> dict[str, Any]:
                 "proteins": proteins,
                 "pathways": pathways,
             }
+        except SiteError:
+            raise
         except (OSError, ValueError):
             pass
     return {
@@ -1520,7 +1563,8 @@ def _map_page(records: list, *, root: Path = ROOT) -> str:
     </nav>
     <p class="map-intro">Interactive 2D projection (<code>{method_str}</code>)
       of <code>{model_str}</code>
-      ({dim_val}-d) text embeddings across {len(points):,} curated pathways.
+      ({dim_val}-d) text embeddings for {len(points):,} of the
+      <a href="browse.html">{len(records):,} pathways in the catalogue</a>.
       Drag to pan, scroll to zoom, hover for details, and click any point \
 to open its pathway record.</p>
     <div class="browse-layout">
@@ -1836,7 +1880,8 @@ def _sequence_map_page(records: list, *, root: Path = ROOT) -> str:
     <p class="map-intro">Protein language model (<code>{seq_model}</code>,
       {seq_dim}-d) PaCMAP projection across \
 <strong>{len(proteins):,}</strong> UniProtKB proteins
-      and <strong>{len(pathways):,}</strong> mean-pooled pathway sequence centroids.
+      and <strong>{len(pathways):,}</strong> pathway centroids with protein coordinates.
+      The <a href="browse.html">full catalogue</a> contains {len(records):,} pathways.
       Switch between pathway centroids and individual proteins in the sidebar.</p>
     <div class="browse-layout">
       <aside class="facet-sidebar" aria-label="Sequence map filters">
@@ -2342,7 +2387,3 @@ def _gene_clusters(clusters: list[dict[str, object]]) -> str:
             "</li>"
         )
     return f"<h2>Biosynthetic gene clusters</h2><ul>{''.join(rendered)}</ul>"
-
-
-def _slug(identifier: str) -> str:
-    return identifier.replace(":", "_").replace("/", "_")

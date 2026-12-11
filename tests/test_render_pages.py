@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import shutil
 from pathlib import Path
 from types import SimpleNamespace
@@ -8,7 +9,10 @@ import pytest
 import yaml
 
 from pathwaymech.cli import (
+    SiteError,
     _home_page,
+    _load_or_fallback_corpus_map,
+    _load_or_fallback_sequence_map,
     _page,
     _record_page,
     _slug,
@@ -213,3 +217,44 @@ def test_the_check_entry_point_fails_a_stale_site_and_writes_nothing(site: Path)
     assert page.read_text() == "stale"
     assert render_pages_main([], root=site) == 0
     assert check_pages_main(root=site) == 0
+
+
+def test_map_links_follow_published_identifiers_for_both_input_shapes(tmp_path):
+    records = [
+        SimpleNamespace(id=identifier, label=identifier, mechanistic_edges=[])
+        for identifier in ("X:1", "X:2")
+    ]
+    projection = tmp_path / "data/embeddings"
+    projection.mkdir(parents=True)
+    old, first, second = "records/a-source-name.html", "records/X_1.html", "records/X_2.html"
+    (projection / "corpus_map.json").write_text(json.dumps({
+        "classes": ["example"], "hrefs": {"X:1": old},
+        "points": [[0, 0, 0, "X:1", "First", "example", ""],
+                   {"id": "X:2", "url": old}, {"id": "X:retired", "url": old}],
+    }))
+    corpus = _load_or_fallback_corpus_map(records, tmp_path)
+    assert [point["url"] for point in corpus["points"]] == [first, second]
+    assert corpus["count"] == 2
+
+    path = projection / "sequence_map.json"
+    path.write_text(json.dumps({"points": [{
+        "protein_id": "protein", "primary_href": old, "records": [
+            {"id": "X:2", "href": old}, {"id": "X:1", "href": "obsolete.html"},
+            {"id": "X:retired", "href": "removed.html"}],
+    }]}))
+    compact = _load_or_fallback_sequence_map(records, tmp_path)
+    assert compact["proteins"][0]["url"] == second
+    assert compact["proteins"][0]["pathway_urls"] == [second, first]
+    assert [p["url"] for p in compact["pathways"]] == [first, second]
+
+    expanded = {"proteins": [{"id": "protein", "url": old, "pathway_urls": [old, second]}],
+                "pathways": [{"id": "X:1", "url": old}, {"id": "X:2", "url": second}]}
+    path.write_text(json.dumps(expanded))
+    normalized = _load_or_fallback_sequence_map(records, tmp_path)
+    assert normalized["proteins"][0]["url"] == first
+    assert normalized["proteins"][0]["pathway_urls"] == [first, second]
+    assert [p["url"] for p in normalized["pathways"]] == [first, second]
+    expanded["proteins"][0]["url"] = "records/unidentified.html"
+    path.write_text(json.dumps(expanded))
+    with pytest.raises(SiteError, match="unidentified"):
+        _load_or_fallback_sequence_map(records, tmp_path)
