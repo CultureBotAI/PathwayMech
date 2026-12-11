@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import html
 import json
+import math
 import re
 import subprocess
 import sys
@@ -269,7 +270,9 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
         + f'<ul class="record-list" id="pathway-list">{browse_body}</ul>'
         + "</div></div>"
     )
-    files["map.html"] = _map_page(records, root=root)
+    text_map = _load_or_fallback_corpus_map(records, root)
+    map_description = _text_map_description(text_map, len(records))
+    files["map.html"] = _map_page(text_map, map_description)
     files["sequence-map.html"] = _sequence_map_page(records, root=root)
     exports = render_kgx(records)
     fingerprint = hashlib.sha256("".join(exports.values()).encode()).hexdigest()
@@ -284,14 +287,14 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
                   for name, text in exports.items()},
     }
     files["downloads/manifest.json"] = json.dumps(manifest, indent=2) + "\n"
-    files["index.html"] = _home_page(records, fingerprint)
+    files["index.html"] = _home_page(records, map_description, fingerprint)
     files["pathway_index.json"] = pathway_index_json(records)
     for name in ("pathway-network.css", "pathway-network.js"):
         files[f"assets/{name}"] = (Path(__file__).parent / "assets" / name).read_text()
     return files
 
 
-def _home_page(records: list, version: str = "") -> str:
+def _home_page(records: list, map_description: str, version: str = "") -> str:
     """Describe the same published records that populate the pathway browser."""
     metrics = [
         (len(records), "Pathway records"),
@@ -343,8 +346,7 @@ organism, protein grounding, or identifier.</p>
         </article>
         <article class="home-card">
           <h3>Corpus text embedding map</h3>
-          <p>Interactive 2D PaCMAP projection of BAAI/bge-large-en-v1.5 \
-embeddings across all {len(records):,} pathway records.</p>
+          <p>{map_description}</p>
           <a href="map.html">Explore text embedding map <span aria-hidden="true">→</span></a>
         </article>
         <article class="home-card">
@@ -1371,6 +1373,11 @@ def _load_or_fallback_corpus_map(records: list, root: Path) -> dict[str, Any]:
                     })
                 elif isinstance(pt, dict) and pt.get("id") in rec_by_id:
                     norm_points.append({**pt, "url": f"records/{_slug(pt['id'])}.html"})
+            norm_points = [
+                point for point in norm_points
+                if all(type(point.get(axis)) in (int, float) and math.isfinite(point[axis])
+                       for axis in ("x", "y"))
+            ]
             return {
                 "model": raw.get("model", "BAAI/bge-large-en-v1.5"),
                 "method": raw.get("method", "pacmap"),
@@ -1399,9 +1406,9 @@ def _load_or_fallback_corpus_map(records: list, root: Path) -> dict[str, Any]:
             "protein_count": 0,
         })
     return {
-        "model": "BAAI/bge-large-en-v1.5",
-        "method": "pacmap",
-        "dim": 1024,
+        "model": None,
+        "method": "catalogue-grid",
+        "dim": None,
         "count": len(points),
         "points": points,
     }
@@ -1536,8 +1543,20 @@ def _load_or_fallback_sequence_map(records: list, root: Path) -> dict[str, Any]:
     }
 
 
-def _map_page(records: list, *, root: Path = ROOT) -> str:
-    payload = _load_or_fallback_corpus_map(records, root)
+def _text_map_description(payload: dict, catalogue_size: int) -> str:
+    if payload["method"] == "catalogue-grid":
+        return "Saved text coordinates are unavailable. The map shows pathways in a catalogue grid."
+    plotted = len({point["id"] for point in payload["points"]})
+    method = html.escape(str(payload["method"]))
+    model = html.escape(str(payload["model"]))
+    return (
+        f"The text map covers {plotted:,} of {catalogue_size:,} pathways. "
+        f"It uses a 2D <code>{method}</code> projection of "
+        f"<code>{model}</code> text embeddings ({int(payload['dim']):,} dimensions)."
+    )
+
+
+def _map_page(payload: dict, description: str) -> str:
     points = payload.get("points", [])
     types = sorted({str(p.get("pathway_type", "pathway")) for p in points})
     taxon_counts: dict[str, int] = {}
@@ -1556,17 +1575,11 @@ def _map_page(records: list, *, root: Path = ROOT) -> str:
         for t in top_taxa
     )
     json_blob = json.dumps(payload, separators=(",", ":")).replace("</", "<\\/")
-    method_str = html.escape(str(payload.get("method", "pacmap")))
-    model_str = html.escape(str(payload.get("model", "BAAI/bge-large-en-v1.5")))
-    dim_val = int(payload.get("dim", 1024))
     body = f"""<nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="index.html">PathwayMech</a> <span aria-hidden="true">/</span>
       <span aria-current="page">Text embedding map</span>
     </nav>
-    <p class="map-intro">Interactive 2D projection (<code>{method_str}</code>)
-      of <code>{model_str}</code>
-      ({dim_val}-d) text embeddings for {len(points):,} of the
-      <a href="browse.html">{len(records):,} pathways in the catalogue</a>.
+    <p class="map-intro">{description} <a href="browse.html">Browse all pathways</a>.
       Drag to pan, scroll to zoom, hover for details, and click any point \
 to open its pathway record.</p>
     <div class="browse-layout">
@@ -1616,7 +1629,7 @@ to open its pathway record.</p>
       <div class="browse-results">
         <div class="map-canvas-wrap">
           <canvas id="map-canvas" width="920" height="620" \
-aria-label="2D corpus embedding scatter plot"></canvas>
+aria-label="Pathways on the text map"></canvas>
           <div id="map-tooltip" class="map-tooltip" hidden></div>
         </div>
       </div>
@@ -1751,7 +1764,7 @@ aria-label="2D corpus embedding scatter plot"></canvas>
           ctx.strokeStyle = p === hovered ? '#0f172a' : '#ffffff';
           ctx.stroke();
         }});
-        statusEl.textContent = activeCount + ' of ' + points.length + ' pathways visible';
+        statusEl.textContent = activeCount + ' of ' + points.length + ' markers visible';
       }}
 
       function syncUrl() {{
