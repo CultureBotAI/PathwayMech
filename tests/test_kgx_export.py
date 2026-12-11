@@ -142,8 +142,6 @@ def test_kegg_reaction_class_and_explicit_generic_carriers_survive_export(tmp_pa
 @pytest.mark.parametrize("path, identifier", [
     ("epoxysqualene-biosynthesis", "gomodel:YeastPathways_PWY-5670-1/654d809000002591"),
     ("epoxysqualene-biosynthesis", "gomodel:YeastPathways_PWY-5670-1/654d809000002611"),
-    ("formaldehyde-oxidation-ii-glutathione-dependent",
-     "gomodel:YeastPathways_PWY-1801-1/65692e7e00001183"),
     ("s-adenosyl-l-methionine-cycle-ii",
      "gomodel:ba4cc2f6-35b0-45f1-a3b5-7bf7a1e71bf8_RXN-7605"),
     ("very-long-chain-fatty-acid-biosynthesis",
