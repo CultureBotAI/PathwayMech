@@ -301,6 +301,116 @@ def test_staging_boundary_uses_the_resolved_public_directory(tmp_path):
     assert staging_destination(repo, tmp_path / "staged") == tmp_path / "staged"
 
 
+def test_opt_in_route_hosts_use_committed_menus_and_keep_native_bytes(
+    tmp_path, snapshot, monkeypatch
+):
+    from pathwaymech import staged_map_routes
+
+    repo, original = snapshot
+
+    def git(*args):
+        return subprocess.check_output(["git", "-C", str(repo), *args])
+
+    selects = {
+        "type": [("", "Any class"), ("second", "Second"), ("first", "First")],
+        "taxon": [("", "Any group"), ("A &amp; B", "A &amp; B")],
+        "grounding": [("", "Any state"), ("yes", "Recorded"), ("no", "Missing")],
+        "color": [("pathway_type", "Class"), ("top_taxon", "Group")],
+        "mode": [("pathways", "Aggregate"), ("proteins", "Individual")],
+    }
+    pages = repo / "pages"
+    native_files = {}
+    for name, prefix, keys in [
+        ("map.html", "map", ("color", "type", "taxon", "grounding")),
+        ("sequence-map.html", "seq", ("mode", "color", "type", "taxon")),
+    ]:
+        native = git("show", f"{original}:pages/{name}")
+        for key in keys:
+            choices = list(selects[key])
+            if prefix == "map" and key == "color":
+                choices.append(("has_proteins", "State"))
+            identifier = prefix + "-" + key
+            menu = "".join(f'<option value="{v}">{label}</option>' for v, label in choices)
+            native += (
+                f'<label for="{identifier}">{key}</label>'
+                f'<select id="{identifier}">{menu}</select>'
+            ).encode()
+        (pages / name).write_bytes(native)
+        native_files[name] = native
+    blackbox = repo / staged_map_routes.VIEWER_DIR
+    blackbox.mkdir(parents=True)
+    files = {"viewer.js": b"export function mountViewer() {}\n", "viewer.css": b"main {}\n"}
+    for name, raw in files.items():
+        (blackbox / name).write_bytes(raw)
+    (blackbox / "release.json").write_bytes(
+        json_bytes(
+            {
+                "format_version": 1,
+                "files": {k: hashlib.sha256(v).hexdigest() for k, v in files.items()},
+            }
+        )
+    )
+    git("add", "pages", staged_map_routes.VIEWER_DIR)
+    git(
+        "-c",
+        "user.name=Fixture",
+        "-c",
+        "user.email=fixture@example.invalid",
+        "-c",
+        "commit.gpgsign=false",
+        "commit",
+        "-qm",
+        "Opaque native route fixture",
+    )
+    sha = git("rev-parse", "HEAD").decode().strip()
+    monkeypatch.setattr(staged_map_routes, "VIEWER_REVISION", sha)
+    (blackbox / "viewer.js").write_text("Dirty viewer")
+    (pages / "map.html").write_text("Dirty native map")
+    output = tmp_path / "preview"
+    main(
+        [
+            "--repo",
+            str(repo),
+            "--revision",
+            sha,
+            "--out",
+            str(output),
+            "--preview-with-claw",
+            str(repo),
+        ]
+    )
+
+    site = output / "PathwayMech/pages"
+    assets = site / "map-preview"
+    assert (assets / "viewer.js").read_bytes() == files["viewer.js"]
+    release = json.loads((assets / "release.json").read_bytes())
+    assert release["source_revision"] == release["viewer"]["revision"] == sha
+    for name, item in release["routes"].items():
+        assert (site / item["native"]).read_bytes() == native_files[name]
+        assert hashlib.sha256(native_files[name]).hexdigest() == item["native_sha256"]
+        assert item["index"] in (site / name).read_text()
+    text = json.loads((assets / "pathway-text-index.json").read_bytes())["sets"][0]
+    assert text["preserve_set_param"] and text["history_mode"] == "replace"
+    assert (assets / text["path"]).read_bytes() == (output / text["path"]).read_bytes()
+    spec = text["view_profiles"]["texts"]
+    assert spec["search_fields"] == ["label", "id", "metadata.taxa"]
+    type_filter, taxon, grounding = spec["filters"]
+    assert type_filter["values"] == ["second", "first"]
+    assert taxon["values"] == ["A & B"]
+    assert grounding["value_labels"] == {"yes": "Recorded", "no": "Missing"}
+    assert [item["key"] for item in spec["colors"]] == ["pathway_type", "top_taxon", "has_proteins"]
+    seq = json.loads((assets / "protein-sequence-index.json").read_bytes())["sets"][0]
+    assert seq["default_view"] == "pathways" and seq["reset_to_default_view"]
+    assert set(seq["view_profiles"]) == {"pathways", "proteins"}
+    for view in seq["view_profiles"].values():
+        assert view["search_fields"] == []
+        assert all(f["kind"] == "unavailable" for f in view["filters"])
+    with pytest.raises(ValueError, match="Duplicate choice"):
+        staged_map_routes.NativeMenus(
+            b'<select id="x"><option value="a">A</option><option value="a">A</option></select>'
+        )
+
+
 def test_explicit_encoder_fields_and_distance(release):
     cat, text, seq, raw_text, raw_seq = release
     raw_text.update(distance="cosine", dim=None, pooling=None, max_length=None)

@@ -13,6 +13,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from pathwaymech.cross_mech import record_slug
+from pathwaymech.staged_map_routes import stage_routes
 
 CATALOGUE = "pages/pathway_index.json"
 TEXT_PAGE = "pages/map.html"
@@ -302,7 +303,7 @@ def staging_destination(repo: Path, output: Path) -> Path:
     return output.resolve()
 
 
-def stage(repo: Path, revision: str, output: Path):
+def stage(repo: Path, revision: str, output: Path, *, route_viewer: Path | None = None):
     """Read a single committed snapshot and publish its complete staging directory atomically."""
 
     def git(*args):
@@ -373,6 +374,8 @@ def stage(repo: Path, revision: str, output: Path):
                 }
             )
         )
+        if route_viewer is not None:
+            stage_routes(repo, commit, staged, sets, route_viewer)
         staged.rename(output)
     return commit
 
@@ -384,9 +387,15 @@ def main(argv=None):
         "--revision", default="HEAD", help="Git revision of all five release inputs"
     )
     parser.add_argument("--out", type=Path, required=True, help="New staging directory")
+    parser.add_argument(
+        "--preview-with-claw",
+        type=Path,
+        metavar="CHECKOUT",
+        help="Also stage the two local Pages entry routes using a pinned shared reader",
+    )
     args = parser.parse_args(argv)
     try:
-        commit = stage(args.repo, args.revision, args.out)
+        commit = stage(args.repo, args.revision, args.out, route_viewer=args.preview_with_claw)
     except (
         OSError,
         ValueError,

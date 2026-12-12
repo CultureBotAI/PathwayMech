@@ -62,3 +62,61 @@ and coordinate files before launching Chrome.
 python3 scripts/adhoc/check_staged_map_browser.py --bundle .temp/map-stage-50559c47 \
   --pages pages --claw "$CLAW_CHECKOUT"
 ```
+
+## Preview the original entry URLs
+
+The optional route preview builds a local copy of the committed Pages tree.
+It loads the two shared reader files from the CLAW Git commit pinned in
+`pathwaymech.staged_map_routes.VIEWER_REVISION` and verifies their release
+checksums. The same command still writes the standalone coordinate bundle.
+Use a new output directory for each run.
+
+```sh
+uv run --locked pathwaymech-stage-saved-maps \
+  --revision 50559c477d1b0e26b5b4de515d8b6ab29dda5e77 \
+  --preview-with-claw "$CLAW_CHECKOUT" --out .temp/pathway-route-preview
+python3 -m http.server 8080 --bind 127.0.0.1 --directory .temp/pathway-route-preview
+```
+
+Open `/PathwayMech/pages/map.html` for text embeddings or
+`/PathwayMech/pages/sequence-map.html` for sequence embeddings. The text
+route offers the native menu order, captions and full set of 12 classes, 100
+taxon choices and both grounding states. It searches the native display label,
+record ID and listed taxa. The map's matching count tracks the selected
+records. Each color legend describes its entire plotted view.
+
+The sequence route starts with 216 centroids. A `?mode=proteins` bookmark
+opens 994 saved protein points, with their original ordered record links.
+The local shared route provides projection selection, categorical color,
+legends and record navigation. Its native sequence link handles free-text
+search and class or taxon filtering. A bookmark containing one of those
+constraints keeps its URL and displays an unavailable result with zero rows.
+Open the native link to use those settings. The native maps also provide
+their original pan, zoom and tooltip interactions.
+
+Within either route, changing a normal control replaces the current history
+entry. Opening a record creates a normal navigation. Back restores the map
+and its originating record link. Reset restores the route default and keeps
+unrelated query parameters and the fragment. Retired text-facet choices stay
+visible with zero matches, and an unavailable color is identified explicitly.
+An unknown mode offers a way to clear that mode. The native pages' treatment
+of retired values can differ when restoring an old URL.
+
+The local `native-map.html` and `native-sequence-map.html` companions are the
+unchanged bytes of the two original routes. The release receipt at
+`PathwayMech/pages/map-preview/release.json` identifies both native digests
+and the shared reader. Building this preview writes only under the requested
+output directory.
+
+To check one actual text cohort and then exercise the full route matrix, use
+Python Playwright with Chrome installed. Pass `--live` to compare the native
+page bytes with their current public URLs. Omit it for an offline replay.
+
+```sh
+python3 scripts/adhoc/check_staged_map_routes.py --preview .temp/pathway-route-preview \
+  --live https://culturebotai.github.io/PathwayMech/pages/ \
+  --canary --out .temp/pathway-route-canary.json
+python3 scripts/adhoc/check_staged_map_routes.py --preview .temp/pathway-route-preview \
+  --live https://culturebotai.github.io/PathwayMech/pages/ \
+  --screenshots .temp/pathway-route-screens --out .temp/pathway-route-matrix.json
+```
