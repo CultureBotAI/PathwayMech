@@ -387,8 +387,21 @@ def test_baseline_verifies_committed_inputs_and_staged_contents(tmp_path, releas
             compare(output, baseline, repo)
     asset_path.write_bytes(json_bytes(asset))
     source_path = repo / "data/embeddings/corpus_map.json"
-    source_path.write_bytes(json_bytes({**raw_text, "method": "different"}))
-    subprocess.run(["git", "-C", str(repo), "add", "data/embeddings/corpus_map.json"], check=True)
+    # Both source files remain readable with identical coordinates but new Git bytes.
+    source_path.write_bytes(json_bytes(raw_text) + b"\n")
+    sequence_page = repo / "pages/sequence-map.html"
+    sequence_page.write_bytes(sequence_page.read_bytes() + b"\n")
+    subprocess.run(
+        [
+            "git",
+            "-C",
+            str(repo),
+            "add",
+            "data/embeddings/corpus_map.json",
+            "pages/sequence-map.html",
+        ],
+        check=True,
+    )
     subprocess.run(
         [
             "git",
@@ -402,7 +415,7 @@ def test_baseline_verifies_committed_inputs_and_staged_contents(tmp_path, releas
             "commit.gpgsign=false",
             "commit",
             "-qm",
-            "Different source coordinate metadata",
+            "Reformatted map sources",
         ],
         check=True,
     )
@@ -413,3 +426,7 @@ def test_baseline_verifies_committed_inputs_and_staged_contents(tmp_path, releas
     manifest_path.write_bytes(json_bytes(original))
     with pytest.raises(ValueError, match="Git source bytes"):
         compare(output, baseline, repo)
+    later_output = tmp_path / "staged-later"
+    main(["--repo", str(repo), "--revision", later, "--out", str(later_output)])
+    with pytest.raises(ValueError, match="Staged HTML sequence-map.html"):
+        compare(later_output, baseline, repo)

@@ -131,17 +131,28 @@ def check(page, url, text, seq, records, forced_colors):
     hrefs = links.evaluate_all("items => items.map(a => a.href)")
     assert hrefs == [urljoin(url, link["page"]) for link in point["links"]]
     assert hrefs.count(urljoin(url, point["page"])) == 1
-    fits()
-    if forced_colors:
-        assert summary.evaluate("""el => {
+
+    def check_disclosure(focused):
+        expect(details).to_have_attribute("open", "")
+        expect(focused).to_be_focused()
+        expect(focused).to_be_in_viewport()
+        fits()
+        if not forced_colors:
+            return
+        assert focused.evaluate("""el => {
             const s = getComputedStyle(el);
+            const paint = document.createElement('canvas').getContext('2d');
+            paint.fillStyle = s.outlineColor;
+            paint.fillRect(0, 0, 1, 1);
             return el.matches(':focus-visible') && s.outlineStyle !== 'none' &&
-              parseFloat(s.outlineWidth) > 0 && s.outlineColor !== 'transparent';
+              parseFloat(s.outlineWidth) > 0 && paint.getImageData(0, 0, 1, 1).data[3] > 0;
         }""")
         assert links.evaluate_all("""items => items.every(el => {
             const box = el.getBoundingClientRect();
             return box.width > 0 && box.height > 0 && box.left >= 0 && box.right <= innerWidth;
         })""")
+
+    check_disclosure(summary)
     destination = next(link for link in point["links"] if link["page"] != point["page"])
     dest_index = hrefs.index(urljoin(url, destination["page"]))
     links.nth(dest_index).press("Enter")
@@ -153,7 +164,7 @@ def check(page, url, text, seq, records, forced_colors):
     expect(query).to_have_value(point["id"])
     expect(result).to_have_count(1)
     expect(result).to_contain_text(point["id"])
-    expect(links.nth(dest_index)).to_be_focused()
+    check_disclosure(links.nth(dest_index))
     page.get_by_role("button", name="Reset search").press("Enter")
     expect(query).to_be_focused()
     single = unique(False)
