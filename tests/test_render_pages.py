@@ -10,15 +10,36 @@ import yaml
 
 from pathwaymech.cli import (
     SiteError,
+    _browse_content,
     _home_page,
     _load_or_fallback_corpus_map,
     _load_or_fallback_sequence_map,
     _page,
+    _record_facets,
     _record_page,
     _slug,
     check_pages_main,
     render_pages_main,
 )
+
+
+@pytest.mark.parametrize(("reference", "participant", "expected"), [
+    ("PMID:123", {"id": "UniProtKB:example"}, ["publications", "protein-grounded"]),
+    ("DOI:10.1234/example", {"id": "Other:1"}, ["publications"]),
+    ("PMID:unknown", {"id": "Other:2", "category": "gene_product"}, ["protein-grounded"]),
+    ("DOI:10.invalid", {"id": "Other:3", "category": "protein"}, ["protein-grounded"]),
+    ("RHEA:123", {"id": "Other:4"}, []),
+])
+def test_record_content_checks_publication_ids_and_proteins(reference, participant, expected):
+    record = SimpleNamespace(pathway_type="example", participants=[participant],
+                             references=[{"id": reference}],
+                             reaction_mechanisms=[], gene_clusters=[], mechanistic_edges=[{}])
+    _, _, grounding = _record_facets(record)
+    assert _browse_content(record, grounding) == expected
+    record.reaction_mechanisms.append({})
+    record.gene_clusters.append({})
+    _, _, grounding = _record_facets(record)
+    assert _browse_content(record, grounding) == [*expected, "reaction-mechanisms", "gene-clusters"]
 
 
 def test_home_statistics_count_records_and_deduplicate_taxa_and_references() -> None:

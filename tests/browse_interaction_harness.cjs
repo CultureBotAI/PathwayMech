@@ -4,9 +4,15 @@ String.prototype.toLocaleLowerCase = function () { return localeLower.call(this,
 function element(text = '') { return {textContent: text, hidden: false, value: '', events: {},
   addEventListener(name, fn) { this.events[name] = fn; }, focus() { this.focused = true; }}; }
 const rows = [element('CHEBI:42 Compound'), element('CHEBI:99 Other')];
-rows.forEach(row => { row.dataset = {search: row.textContent}; });
+rows[0].dataset = {search: rows[0].textContent, content: 'publications|protein-grounded', grounding: 'protein-grounded|curated-edges'};
+rows[1].dataset = {search: rows[1].textContent, content: 'publications|gene-clusters', grounding: 'gene-clusters|curated-edges'};
+const contentFilters = ['publications', 'protein-grounded', 'reaction-mechanisms', 'gene-clusters'].map(key => {
+  const control = element();
+  control.dataset = {contentFilter: key};
+  return control;
+});
 const group = {querySelectorAll() { return rows; }, hidden: false};
-const elements = Object.fromEntries(['pathway-query','pathway-status','pathway-empty','pathway-search'].map(id => [id, element()]));
+const elements = Object.fromEntries(['pathway-query','pathway-status','pathway-empty','pathway-search','legacy-grounding'].map(id => [id, element()]));
 const ready = [], lifecycle = {};
 global.window = {location: {href: 'https://pathway.test/browse.html', search: ''},
   addEventListener(name, fn) { lifecycle[name] = fn; }};
@@ -14,7 +20,10 @@ global.history = {replaceState(_state, _title, url) {
   window.location.href = url.href; window.location.search = url.search;
 }};
 global.document = {getElementById(id) { return elements[id]; },
-  querySelectorAll(selector) { return selector === '.browse-group' ? [group] : rows; },
+  querySelectorAll(selector) {
+    if (selector === 'select[data-content-filter]') return contentFilters;
+    return selector === '.browse-group' ? [group] : rows;
+  },
   addEventListener(name, fn) { assert.equal(name, 'DOMContentLoaded'); ready.push(fn); }};
 vm.runInThisContext(fs.readFileSync(process.argv[2], 'utf8'));
 ready.forEach(fn => fn());
@@ -28,4 +37,18 @@ form.events.reset({preventDefault() {}});
 assert(rows.every(row => !row.hidden)); assert.equal(query.value, ''); assert.equal(query.focused, true);
 window.location.search = '?q=chebi%3A42'; query.value = ''; lifecycle.pageshow();
 assert.equal(query.value, 'chebi:42'); assert.equal(rows[1].hidden, true);
+window.location.search = '?grounding=protein-grounded'; lifecycle.pageshow();
+assert.equal(contentFilters[1].value, 'present');
+assert.deepEqual(rows.map(row => row.hidden), [false, true]);
+contentFilters[3].value = 'missing'; contentFilters[3].events.change();
+assert.equal(new URL(window.location.href).searchParams.get('missing'), 'gene-clusters');
+assert.equal(new URL(window.location.href).searchParams.get('has'), 'protein-grounded');
+contentFilters[0].value = 'missing'; contentFilters[0].events.change();
+assert(rows.every(row => row.hidden)); assert.equal(elements['pathway-empty'].hidden, false);
+form.events.reset({preventDefault() {}});
+assert.equal(window.location.search, ''); assert(rows.every(row => !row.hidden));
+window.location.search = '?grounding=curated-edges'; lifecycle.pageshow();
+assert.equal(elements['legacy-grounding'].hidden, false); assert(rows.every(row => !row.hidden));
+form.events.reset({preventDefault() {}});
+assert.equal(elements['legacy-grounding'].hidden, true);
 console.log('Literal locale-independent search and reset passed');

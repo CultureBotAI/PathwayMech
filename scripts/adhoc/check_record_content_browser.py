@@ -1,0 +1,182 @@
+"""Check PathwayMech's record-content facet pilot in Chrome (2026-12-12).
+
+Input: a local preview or published pages directory URL. Output: verified card
+coverage, filter count and viewport. Run with the same Playwright environment
+as check_text_map_coverage.py. The probe reads the site without changing it.
+"""
+
+import argparse
+import re
+from pathlib import Path
+from urllib.parse import parse_qs, urljoin, urlsplit
+
+from playwright.sync_api import expect, sync_playwright
+
+FEATURES = {
+    "publications": "Publication IDs",
+    "protein-grounded": "Protein participants",
+    "reaction-mechanisms": "Detailed reaction mechanisms",
+    "gene-clusters": "Biosynthetic gene clusters",
+}
+CARDS = "#pathway-list > li[data-id]"
+YEAST_RECORD = "gomodel:YeastPathways_GLYCOLYSIS"
+
+
+def card_vectors(page):
+    cards = page.locator(CARDS).evaluate_all("""cards => cards.map(card => {
+      const strip = card.querySelector('.content-vector[role="img"]');
+      return {
+        id: card.dataset.id,
+        name: strip?.getAttribute('aria-label'),
+        cells: Array.from(strip?.querySelectorAll('.content-cell') || [],
+          cell => [cell.dataset.feature, cell.dataset.state, cell.innerText])
+      };
+    })""")
+    assert cards and all(card["name"] for card in cards), "Missing accessible record-content vector"
+    assert len({card["id"] for card in cards}) == len(cards), "Repeated catalogue ID"
+    vectors = {}
+    for card in cards:
+        assert [key for key, _, _ in card["cells"]] == list(FEATURES), card["id"]
+        states = {}
+        for key, state, visible_text in card["cells"]:
+            assert state in {"present", "missing"}
+            symbol, explanation = ("+", "present") if state == "present" else ("−", "not recorded")
+            assert visible_text.startswith(symbol), "Missing non-colour indication"
+            assert f"{FEATURES[key]}: {explanation}" in card["name"]
+            states[key] = state
+        vectors[card["id"]] = states
+    return vectors
+
+
+def check_results(page, expected, total):
+    rows = page.locator(CARDS + ":visible")
+    expect(rows).to_have_count(len(expected))
+    assert set(rows.evaluate_all("rows => rows.map(row => row.dataset.id)")) == expected
+    expect(page.locator("#pathway-status")).to_contain_text(f"{len(expected)} of {total}")
+
+
+def check_interaction(page, url, screenshots):
+    errors = []
+    page.on("pageerror", lambda exc: errors.append(str(exc)))
+    page.goto(url)
+    vectors = card_vectors(page)
+    ids = set(vectors)
+    total = len(ids)
+    check_results(page, ids, total)
+    controls = page.locator("select[data-content-filter]")
+    keys = controls.evaluate_all("controls => controls.map(c => c.dataset.contentFilter)")
+    assert keys == list(FEATURES)
+    clipped = controls.evaluate_all("""controls => controls.filter(control => {
+      const style = getComputedStyle(control);
+      const canvas = document.createElement('canvas').getContext('2d');
+      canvas.font = style.font;
+      const available = control.clientWidth - parseFloat(style.paddingLeft)
+                        - parseFloat(style.paddingRight) - 18; // native dropdown arrow
+      return Array.from(control.options).some(option => canvas.measureText(option.text).width
+                                                        > available + 1);
+    }).map(control => control.id)""")
+    assert not clipped, f"Content filter option text clipped: {clipped}"
+    legend = page.locator(".content-key")
+    expect(legend).to_be_visible()
+    expect(legend).to_contain_text("Not recorded")
+    for label in FEATURES.values():
+        expect(legend).to_contain_text(label)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "Viewport overflow"
+
+    for key in FEATURES:
+        control = page.locator(f'[data-content-filter="{key}"]')
+        expect(control).to_have_accessible_name(FEATURES[key])
+        for state in ("present", "missing"):
+            expected = {rid for rid, values in vectors.items() if values[key] == state}
+            assert 0 < len(expected) < total, f"{key} does not vary"
+            option = control.locator(f'option[value="{state}"]')
+            expect(option).to_have_text(re.compile(rf"\({len(expected)}\)"))
+            control.select_option(state)
+            check_results(page, expected, total)
+        control.select_option("")
+
+    required, excluded = "publications", "gene-clusters"
+    required_control = page.locator(f'[data-content-filter="{required}"]')
+    required_control.focus()
+    required_control.press("p")
+    required_control.press("Tab")
+    expect(required_control).to_have_value("present")
+    expect(page.locator('[data-content-filter="protein-grounded"]')).to_be_focused()
+    page.locator(f'[data-content-filter="{excluded}"]').select_option("missing")
+    mixed = {
+        rid for rid, v in vectors.items() if v[required] == "present" and v[excluded] == "missing"
+    }
+    assert mixed
+    check_results(page, mixed, total)
+    query = parse_qs(urlsplit(page.url).query)
+    assert required in query["has"] and excluded in query["missing"]
+    page.reload()
+    check_results(page, mixed, total)
+    expect(required_control).to_have_value("present")
+    expect(page.locator(f'[data-content-filter="{excluded}"]')).to_have_value("missing")
+    page.locator("#pathway-query").fill("<unmatched>")
+    check_results(page, set(), total)
+    expect(page.locator("#pathway-empty")).to_be_visible()
+    reset = page.locator('#pathway-search [type="reset"]')
+    reset.focus()
+    reset.press("Enter")
+    check_results(page, ids, total)
+    assert not {"has", "missing", "q"}.intersection(parse_qs(urlsplit(page.url).query))
+    if screenshots:
+        page.locator("#pathway-query").fill("glucose")
+        matching = page.locator(CARDS + ":visible")
+        patterns = matching.evaluate_all("rows => rows.map(row => row.dataset.content)")
+        assert len(set(patterns)) > 1, "Choose a preview query that shows different card content"
+        width = page.viewport_size["width"]
+        if width < 600:
+            legend.evaluate("el => el.scrollIntoView({block: 'start'})")
+        else:
+            page.evaluate("window.scrollTo(0, 0)")
+        page.screenshot(path=screenshots / f"record-content-{width}.png")
+
+    page.goto(url + "?grounding=protein-grounded")
+    grounded = {rid for rid, v in vectors.items() if v["protein-grounded"] == "present"}
+    check_results(page, grounded, total)
+    page.goto(url)
+    page.locator("#pathway-query").fill(YEAST_RECORD)
+    check_results(page, {YEAST_RECORD}, total)
+    page.locator(CARDS + ":visible a").first.click()
+    expect(page.locator("main")).to_contain_text(YEAST_RECORD)
+    assert not errors, errors
+    print(f"{page.viewport_size['width']} px: {total} cards, {len(mixed)} mixed matches, link OK")
+    return total
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("pages_url")
+    parser.add_argument("--channel", default="chrome")
+    parser.add_argument("--screenshots", type=Path, help="Save desktop and mobile preview PNGs")
+    args = parser.parse_args()
+    if args.screenshots:
+        args.screenshots.mkdir(parents=True, exist_ok=True)
+    url = urljoin(args.pages_url.rstrip("/") + "/", "browse.html")
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(channel=args.channel)
+        views = ((1280, 970, "light"), (390, 850, "dark"), (320, 700, "light"))
+        for width, height, theme in views:
+            viewport = {"width": width, "height": height}
+            with browser.new_context(viewport=viewport, color_scheme=theme) as context:
+                screenshots = args.screenshots if width in (1280, 390) else None
+                total = check_interaction(context.new_page(), url, screenshots)
+        with browser.new_context(viewport={"width": 390, "height": 850},
+                                 java_script_enabled=False) as context:
+            page = context.new_page()
+            page.goto(url)
+            assert len(card_vectors(page)) == total
+            expect(page.locator(".content-key").first).to_be_visible()
+            expect(page.locator("#pathway-search")).to_be_hidden()
+            link = page.locator(f'{CARDS}[data-id="{YEAST_RECORD}"] a').first
+            link.click()
+            expect(page.locator("main")).to_contain_text(YEAST_RECORD)
+            print(f"JavaScript disabled: {total} card strips and a working record link")
+        browser.close()
+
+
+if __name__ == "__main__":
+    main()
