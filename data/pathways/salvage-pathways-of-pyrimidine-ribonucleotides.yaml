@@ -1,9 +1,10 @@
 id: gomodel:YeastPathways_YEAST-RNT-SALV
 label: salvage pathways of pyrimidine ribonucleotides
-description: Salvage pathways of pyrimidine ribonucleotides in Saccharomyces cerevisiae S288C
-  recover uridine, cytidine, cytosine, and uracil through nucleosidase, deaminase, kinase,
-  and uracil phosphoribosyltransferase reactions to regenerate UMP, CMP, CDP, UDP, CTP, and
-  UTP in the SGD GO-CAM pyrimidine ribonucleotide salvage pathway.
+description: Saccharomyces cerevisiae pyrimidine salvage network with cytidine deamination,
+  nucleoside hydrolysis, uracil phosphoribosyltransfer and nucleotide phosphorylation. ATP-dependent
+  Urk1 cytidine kinase is added separately from the preserved GTP-labelled source activity.
+  Ten formal activities and seven chemical connections retain the unresolved GTP catalyst
+  and conflicting Ura6 CMP assignment.
 pathway_type: nucleotide-salvage
 taxa:
 - id: NCBITaxon:559292
@@ -84,8 +85,8 @@ participants:
 - id: CHEBI:57865
   label: uridine 5'-monophosphate(2-)
   category: small_molecule
-- id: CHEBI:29888
-  label: diphosphoric acid
+- id: CHEBI:33019
+  label: diphosphate(3-)
   category: small_molecule
 - id: SGD:S000001170
   label: FUR1 Scer
@@ -109,30 +110,43 @@ reactions:
 - id: gomodel:CDPKIN-RXN
   label: CDP + ATP -> CTP + ADP
   category: molecular_activity
+  direction: reversible
 - id: gomodel:CYTDEAM-RXN
   label: cytosine + H<sub>2</sub>O + H<SUP>+</SUP> -> uracil + ammonium
   category: molecular_activity
+  direction: left_to_right
 - id: gomodel:CYTIDEAM2-RXN
   label: cytidine + H<SUP>+</SUP> + H<sub>2</sub>O -> uridine + ammonium
   category: molecular_activity
+  direction: left_to_right
 - id: gomodel:CYTIDINEKIN-RXN
   label: cytidine + GTP -> CMP + GDP + H<SUP>+</SUP>
   category: molecular_activity
+  direction: left_to_right
 - id: gomodel:RXN-11832
   label: CMP + ATP <=> CDP + ADP
   category: molecular_activity
+  direction: reversible
 - id: gomodel:RXN0-361
   label: cytidine + H<sub>2</sub>O -> D-ribofuranose + cytosine
   category: molecular_activity
+  direction: left_to_right
 - id: gomodel:URACIL-PRIBOSYLTRANS-RXN
   label: UMP + diphosphate <- 5-phospho-α-D-ribose 1-diphosphate + uracil
   category: molecular_activity
+  direction: right_to_left
 - id: gomodel:URIDINE-NUCLEOSIDASE-RXN
   label: uridine + H<sub>2</sub>O -> D-ribofuranose + uracil
   category: molecular_activity
+  direction: left_to_right
 - id: gomodel:URIDINEKIN-RXN
   label: uridine + ATP -> UMP + ADP + H<SUP>+</SUP>
   category: molecular_activity
+  direction: left_to_right
+- id: RHEA:24674
+  label: cytidine + ATP = CMP + ADP + H(+)
+  category: molecular_activity
+  direction: left_to_right
 mechanistic_edges:
 - id: edge-001
   subject: gomodel:URACIL-PRIBOSYLTRANS-RXN
@@ -141,8 +155,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:URACIL-PRIBOSYLTRANS-RXN RO:0002233 gomodel:CHEBI_17568_URIDINE-NUCLEOSIDASE-RXN.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/0; endpoint types: /individuals/40/type;
-      /individuals/15/type'
+    source_locator: '#/facts/0; endpoint types: /individuals/40/type; /individuals/15/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:13017
+    source_assertion: Directed RHEA:13019 assigns CHEBI:17568 coefficient 1 on the substrates
+      side.
+    source_locator: http://rdf.rhea-db.org/13017_R; http://rdf.rhea-db.org/Participant_13017_compound_4063/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-002
   subject: gomodel:URIDINE-NUCLEOSIDASE-RXN
   predicate: has_input
@@ -150,8 +171,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:URIDINE-NUCLEOSIDASE-RXN RO:0002233 gomodel:CHEBI_15377_URIDINE-NUCLEOSIDASE-RXN.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/1; endpoint types: /individuals/41/type;
-      /individuals/4/type'
+    source_locator: '#/facts/1; endpoint types: /individuals/41/type; /individuals/4/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:15577
+    source_assertion: Directed RHEA:15578 assigns CHEBI:15377 coefficient 1 on the substrates
+      side.
+    source_locator: http://rdf.rhea-db.org/15577_L; http://rdf.rhea-db.org/Participant_15577_compound_1283/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-003
   subject: gomodel:URACIL-PRIBOSYLTRANS-RXN
   predicate: part_of
@@ -159,8 +187,10 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:URACIL-PRIBOSYLTRANS-RXN BFO:0000050 gomodel:YeastPathways_YEAST-RNT-SALV/YeastPathways_YEAST-RNT-SALV.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/2; endpoint types: /individuals/40/type;
-      /individuals/119/type'
+    source_locator: '#/facts/2; endpoint types: /individuals/40/type; /individuals/119/type'
+    eco_code: ECO:0000245
+  description: Source process membership, separate from enzyme assembly, catalytic sufficiency
+    or measured cellular flux.
 - id: edge-004
   subject: gomodel:CYTDEAM-RXN
   predicate: part_of
@@ -168,8 +198,10 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:CYTDEAM-RXN BFO:0000050 gomodel:YeastPathways_YEAST-RNT-SALV/YeastPathways_YEAST-RNT-SALV.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/3; endpoint types: /individuals/35/type;
-      /individuals/119/type'
+    source_locator: '#/facts/3; endpoint types: /individuals/35/type; /individuals/119/type'
+    eco_code: ECO:0000245
+  description: Source process membership, separate from enzyme assembly, catalytic sufficiency
+    or measured cellular flux.
 - id: edge-005
   subject: gomodel:RXN0-361
   predicate: has_output
@@ -177,8 +209,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:RXN0-361 RO:0002234 gomodel:CHEBI_16040_RXN0-361.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/4; endpoint types: /individuals/39/type;
-      /individuals/9/type'
+    source_locator: '#/facts/4; endpoint types: /individuals/39/type; /individuals/9/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:27958
+    source_assertion: Directed RHEA:27959 assigns CHEBI:16040 coefficient 1 on the products
+      side.
+    source_locator: http://rdf.rhea-db.org/27958_R; http://rdf.rhea-db.org/Participant_27958_compound_1660/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-006
   subject: gomodel:URACIL-PRIBOSYLTRANS-RXN
   predicate: occurs_in
@@ -186,8 +225,10 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:URACIL-PRIBOSYLTRANS-RXN BFO:0000066 gomodel:reaction_URACIL-PRIBOSYLTRANS-RXN_location_lociGO_0005829.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/5; endpoint types: /individuals/40/type;
-      /individuals/116/type'
+    source_locator: '#/facts/5; endpoint types: /individuals/40/type; /individuals/116/type'
+    eco_code: ECO:0000245
+  description: Native activity-location assertion with its source evidence code retained.
+    It is not an independent measurement of compartment-specific pathway flux.
 - id: edge-007
   subject: gomodel:RXN-11832
   predicate: has_output
@@ -195,8 +236,16 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:RXN-11832 RO:0002234 gomodel:CHEBI_456216_RXN-11832.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/6; endpoint types: /individuals/38/type;
-      /individuals/25/type'
+    source_locator: '#/facts/6; endpoint types: /individuals/38/type; /individuals/25/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:11600
+    source_assertion: Directed RHEA:11601 assigns CHEBI:456216 coefficient 1 on the products
+      side.
+    source_locator: http://rdf.rhea-db.org/11600_R; http://rdf.rhea-db.org/Participant_11600_compound_2710/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events. The Ura6 assignment
+    for this CMP reaction remains disputed; physiological route completion is not established.
 - id: edge-008
   subject: gomodel:CYTDEAM-RXN
   predicate: has_input
@@ -204,8 +253,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:CYTDEAM-RXN RO:0002233 gomodel:CHEBI_16040_RXN0-361.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/7; endpoint types: /individuals/35/type;
-      /individuals/9/type'
+    source_locator: '#/facts/7; endpoint types: /individuals/35/type; /individuals/9/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:20605
+    source_assertion: Directed RHEA:20606 assigns CHEBI:16040 coefficient 1 on the substrates
+      side.
+    source_locator: http://rdf.rhea-db.org/20605_L; http://rdf.rhea-db.org/Participant_20605_compound_1660/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-009
   subject: gomodel:RXN-11832
   predicate: occurs_in
@@ -213,8 +269,11 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:RXN-11832 BFO:0000066 gomodel:reaction_RXN-11832_location_lociGO_0005829.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/8; endpoint types: /individuals/38/type;
-      /individuals/114/type'
+    source_locator: '#/facts/8; endpoint types: /individuals/38/type; /individuals/114/type'
+    eco_code: ECO:0000245
+  description: Native activity-location assertion with its source evidence code retained.
+    It is not an independent measurement of compartment-specific pathway flux. The Ura6 assignment
+    for this CMP reaction remains disputed; physiological route completion is not established.
 - id: edge-010
   subject: gomodel:CYTDEAM-RXN
   predicate: has_input
@@ -222,8 +281,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:CYTDEAM-RXN RO:0002233 gomodel:CHEBI_15378_CYTDEAM-RXN.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/9; endpoint types: /individuals/35/type;
-      /individuals/5/type'
+    source_locator: '#/facts/9; endpoint types: /individuals/35/type; /individuals/5/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:20605
+    source_assertion: Directed RHEA:20606 assigns CHEBI:15378 coefficient 1 on the substrates
+      side.
+    source_locator: http://rdf.rhea-db.org/20605_L; http://rdf.rhea-db.org/Participant_20605_compound_3249/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-011
   subject: gomodel:CYTDEAM-RXN
   predicate: has_output
@@ -231,8 +297,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:CYTDEAM-RXN RO:0002234 gomodel:CHEBI_28938_CYTDEAM-RXN.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/10; endpoint types: /individuals/35/type;
-      /individuals/16/type'
+    source_locator: '#/facts/10; endpoint types: /individuals/35/type; /individuals/16/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:20605
+    source_assertion: Directed RHEA:20606 assigns CHEBI:28938 coefficient 1 on the products
+      side.
+    source_locator: http://rdf.rhea-db.org/20605_R; http://rdf.rhea-db.org/Participant_20605_compound_1012/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-012
   subject: gomodel:URIDINEKIN-RXN
   predicate: has_output
@@ -240,8 +313,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:URIDINEKIN-RXN RO:0002234 gomodel:CHEBI_456216_URIDINEKIN-RXN.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/11; endpoint types: /individuals/42/type;
-      /individuals/26/type'
+    source_locator: '#/facts/11; endpoint types: /individuals/42/type; /individuals/26/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:16825
+    source_assertion: Directed RHEA:16826 assigns CHEBI:456216 coefficient 1 on the products
+      side.
+    source_locator: http://rdf.rhea-db.org/16825_R; http://rdf.rhea-db.org/Participant_16825_compound_2710/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-013
   subject: gomodel:RXN0-361
   predicate: occurs_in
@@ -249,8 +329,10 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:RXN0-361 BFO:0000066 gomodel:reaction_RXN0-361_location_lociGO_0005829.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/12; endpoint types: /individuals/39/type;
-      /individuals/115/type'
+    source_locator: '#/facts/12; endpoint types: /individuals/39/type; /individuals/115/type'
+    eco_code: ECO:0000245
+  description: Native activity-location assertion with its source evidence code retained.
+    It is not an independent measurement of compartment-specific pathway flux.
 - id: edge-014
   subject: gomodel:CDPKIN-RXN
   predicate: part_of
@@ -258,8 +340,10 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:CDPKIN-RXN BFO:0000050 gomodel:YeastPathways_YEAST-RNT-SALV/YeastPathways_YEAST-RNT-SALV.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/13; endpoint types: /individuals/0/type;
-      /individuals/119/type'
+    source_locator: '#/facts/13; endpoint types: /individuals/0/type; /individuals/119/type'
+    eco_code: ECO:0000245
+  description: Source process membership, separate from enzyme assembly, catalytic sufficiency
+    or measured cellular flux.
 - id: edge-015
   subject: gomodel:URIDINE-NUCLEOSIDASE-RXN
   predicate: has_output
@@ -267,8 +351,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:URIDINE-NUCLEOSIDASE-RXN RO:0002234 gomodel:CHEBI_47013_URIDINE-NUCLEOSIDASE-RXN.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/14; endpoint types: /individuals/41/type;
-      /individuals/28/type'
+    source_locator: '#/facts/14; endpoint types: /individuals/41/type; /individuals/28/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:15577
+    source_assertion: Directed RHEA:15578 assigns CHEBI:47013 coefficient 1 on the products
+      side.
+    source_locator: http://rdf.rhea-db.org/15577_R; http://rdf.rhea-db.org/Participant_15577_compound_6304/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-016
   subject: gomodel:URIDINE-NUCLEOSIDASE-RXN
   predicate: has_input
@@ -276,8 +367,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:URIDINE-NUCLEOSIDASE-RXN RO:0002233 gomodel:CHEBI_16704_CYTIDEAM2-RXN.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/15; endpoint types: /individuals/41/type;
-      /individuals/10/type'
+    source_locator: '#/facts/15; endpoint types: /individuals/41/type; /individuals/10/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:15577
+    source_assertion: Directed RHEA:15578 assigns CHEBI:16704 coefficient 1 on the substrates
+      side.
+    source_locator: http://rdf.rhea-db.org/15577_L; http://rdf.rhea-db.org/Participant_15577_compound_4178/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-017
   subject: gomodel:RXN0-361
   predicate: has_output
@@ -285,8 +383,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:RXN0-361 RO:0002234 gomodel:CHEBI_47013_RXN0-361.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/16; endpoint types: /individuals/39/type;
-      /individuals/27/type'
+    source_locator: '#/facts/16; endpoint types: /individuals/39/type; /individuals/27/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:27958
+    source_assertion: Directed RHEA:27959 assigns CHEBI:47013 coefficient 1 on the products
+      side.
+    source_locator: http://rdf.rhea-db.org/27958_R; http://rdf.rhea-db.org/Participant_27958_compound_6304/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-018
   subject: gomodel:URIDINEKIN-RXN
   predicate: part_of
@@ -294,8 +399,10 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:URIDINEKIN-RXN BFO:0000050 gomodel:YeastPathways_YEAST-RNT-SALV/YeastPathways_YEAST-RNT-SALV.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/17; endpoint types: /individuals/42/type;
-      /individuals/119/type'
+    source_locator: '#/facts/17; endpoint types: /individuals/42/type; /individuals/119/type'
+    eco_code: ECO:0000245
+  description: Source process membership, separate from enzyme assembly, catalytic sufficiency
+    or measured cellular flux.
 - id: edge-019
   subject: gomodel:CYTIDINEKIN-RXN
   predicate: occurs_in
@@ -303,8 +410,12 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:CYTIDINEKIN-RXN BFO:0000066 gomodel:reaction_CYTIDINEKIN-RXN_location_lociGO_0005829.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/18; endpoint types: /individuals/37/type;
-      /individuals/113/type'
+    source_locator: '#/facts/18; endpoint types: /individuals/37/type; /individuals/113/type'
+    eco_code: ECO:0000245
+  description: 'Native activity-location assertion with its source evidence code retained.
+    It is not an independent measurement of compartment-specific pathway flux. Imported GTP-dependent
+    comparison activity: its Urk1 assignment is not supported by the inspected ATP assay.
+    No validated yeast catalyst or physiological GTP-route flux is asserted.'
 - id: edge-020
   subject: SGD:S000002808
   predicate: enables
@@ -312,8 +423,33 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:URIDINE-NUCLEOSIDASE-RXN RO:0002333 gomodel:YDR400W-MONOMER_URIDINE-NUCLEOSIDASE-RXN_controller.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/19; endpoint types: /individuals/41/type;
-      /individuals/44/type'
+    source_locator: '#/facts/19; endpoint types: /individuals/41/type; /individuals/44/type'
+    eco_code: ECO:0000245
+  - reference_id: UniProtKB:Q04179
+    source_assertion: The current reviewed entry retains the exact SGD identity; source gene
+      assignment is distinguished from experimental preparation identity.
+    source_locator: /uniProtKBCrossReferences[database=SGD]; /comments
+  - reference_id: PMID:12111094
+    source_assertion: URH1 cloning and mutant extracts support both uridine and cytidine hydrolysis.
+      Similar rates in phosphate and Tris distinguish hydrolysis from a phosphate-dependent
+      cleavage.
+    source_locator: 'Results: identification and biochemical characterization of Urh1p; Tables
+      2 and 3'
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: FL100-derived mutants and URH1 rescue constructs; crude extracts at 37 C,
+      pH 7.5. Historical long ORF and second-start 340-residue protein are distinguished.
+      H254A lowers Vmax without changing Km; a proton-donor mechanism remains inferred.
+    evidence:
+    - reference_id: PMID:12111094
+      source_assertion: FL100-derived mutants and URH1 rescue constructs; crude extracts at
+        37 C, pH 7.5. Historical long ORF and second-start 340-residue protein are distinguished.
+        H254A lowers Vmax without changing Km; a proton-donor mechanism remains inferred.
+      source_locator: Materials and Methods; Figure 4; Table 3
+  description: Urh1 hydrolysis with substrate-specific primary activity support. D-ribose
+    in Rhea is CHEBI:47013, whose canonical D-ribofuranose identity already matches the native
+    node; no independent ring-state assay is asserted.
 - id: edge-021
   subject: gomodel:CYTDEAM-RXN
   predicate: has_input
@@ -321,8 +457,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:CYTDEAM-RXN RO:0002233 gomodel:CHEBI_15377_CYTDEAM-RXN.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/20; endpoint types: /individuals/35/type;
-      /individuals/1/type'
+    source_locator: '#/facts/20; endpoint types: /individuals/35/type; /individuals/1/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:20605
+    source_assertion: Directed RHEA:20606 assigns CHEBI:15377 coefficient 1 on the substrates
+      side.
+    source_locator: http://rdf.rhea-db.org/20605_L; http://rdf.rhea-db.org/Participant_20605_compound_1283/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-022
   subject: gomodel:URIDINEKIN-RXN
   predicate: has_input
@@ -330,8 +473,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:URIDINEKIN-RXN RO:0002233 gomodel:CHEBI_16704_CYTIDEAM2-RXN.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/21; endpoint types: /individuals/42/type;
-      /individuals/10/type'
+    source_locator: '#/facts/21; endpoint types: /individuals/42/type; /individuals/10/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:16825
+    source_assertion: Directed RHEA:16826 assigns CHEBI:16704 coefficient 1 on the substrates
+      side.
+    source_locator: http://rdf.rhea-db.org/16825_L; http://rdf.rhea-db.org/Participant_16825_compound_4178/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-023
   subject: SGD:S000002808
   predicate: enables
@@ -339,8 +489,33 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:RXN0-361 RO:0002333 gomodel:YDR400W-MONOMER_RXN0-361_controller.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/22; endpoint types: /individuals/39/type;
-      /individuals/43/type'
+    source_locator: '#/facts/22; endpoint types: /individuals/39/type; /individuals/43/type'
+    eco_code: ECO:0000245
+  - reference_id: UniProtKB:Q04179
+    source_assertion: The current reviewed entry retains the exact SGD identity; source gene
+      assignment is distinguished from experimental preparation identity.
+    source_locator: /uniProtKBCrossReferences[database=SGD]; /comments
+  - reference_id: PMID:12111094
+    source_assertion: URH1 cloning and mutant extracts support both uridine and cytidine hydrolysis.
+      Similar rates in phosphate and Tris distinguish hydrolysis from a phosphate-dependent
+      cleavage.
+    source_locator: 'Results: identification and biochemical characterization of Urh1p; Tables
+      2 and 3'
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: FL100-derived mutants and URH1 rescue constructs; crude extracts at 37 C,
+      pH 7.5. Historical long ORF and second-start 340-residue protein are distinguished.
+      H254A lowers Vmax without changing Km; a proton-donor mechanism remains inferred.
+    evidence:
+    - reference_id: PMID:12111094
+      source_assertion: FL100-derived mutants and URH1 rescue constructs; crude extracts at
+        37 C, pH 7.5. Historical long ORF and second-start 340-residue protein are distinguished.
+        H254A lowers Vmax without changing Km; a proton-donor mechanism remains inferred.
+      source_locator: Materials and Methods; Figure 4; Table 3
+  description: Urh1 hydrolysis with substrate-specific primary activity support. D-ribose
+    in Rhea is CHEBI:47013, whose canonical D-ribofuranose identity already matches the native
+    node; no independent ring-state assay is asserted.
 - id: edge-024
   subject: gomodel:CDPKIN-RXN
   predicate: has_output
@@ -348,17 +523,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:CDPKIN-RXN RO:0002234 gomodel:CHEBI_456216_CDPKIN-RXN.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/23; endpoint types: /individuals/0/type;
-      /individuals/24/type'
-- id: edge-025
-  subject: SGD:S000005295
-  predicate: enables
-  object: gomodel:CYTIDINEKIN-RXN
-  evidence:
-  - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
-    source_assertion: The model asserts gomodel:CYTIDINEKIN-RXN RO:0002333 gomodel:YNR012W-MONOMER_CYTIDINEKIN-RXN_controller.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/24; endpoint types: /individuals/37/type;
-      /individuals/49/type'
+    source_locator: '#/facts/23; endpoint types: /individuals/0/type; /individuals/24/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:25237
+    source_assertion: Directed RHEA:25238 assigns CHEBI:456216 coefficient 1 on the products
+      side.
+    source_locator: http://rdf.rhea-db.org/25237_R; http://rdf.rhea-db.org/Participant_25237_compound_2710/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-026
   subject: gomodel:CYTIDINEKIN-RXN
   predicate: has_output
@@ -366,8 +539,17 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:CYTIDINEKIN-RXN RO:0002234 gomodel:CHEBI_15378_CYTIDINEKIN-RXN.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/25; endpoint types: /individuals/37/type;
-      /individuals/7/type'
+    source_locator: '#/facts/25; endpoint types: /individuals/37/type; /individuals/7/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:28162
+    source_assertion: Directed RHEA:28163 assigns CHEBI:15378 coefficient 1 on the products
+      side.
+    source_locator: http://rdf.rhea-db.org/28162_R; http://rdf.rhea-db.org/Participant_28162_compound_3249/rh:compound
+  coefficient: 1
+  description: 'Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events. Imported GTP-dependent
+    comparison activity: its Urk1 assignment is not supported by the inspected ATP assay.
+    No validated yeast catalyst or physiological GTP-route flux is asserted.'
 - id: edge-027
   subject: gomodel:CYTIDINEKIN-RXN
   predicate: has_input
@@ -375,8 +557,17 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:CYTIDINEKIN-RXN RO:0002233 gomodel:CHEBI_37565_CYTIDINEKIN-RXN.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/26; endpoint types: /individuals/37/type;
-      /individuals/23/type'
+    source_locator: '#/facts/26; endpoint types: /individuals/37/type; /individuals/23/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:28162
+    source_assertion: Directed RHEA:28163 assigns CHEBI:37565 coefficient 1 on the substrates
+      side.
+    source_locator: http://rdf.rhea-db.org/28162_L; http://rdf.rhea-db.org/Participant_28162_compound_6355/rh:compound
+  coefficient: 1
+  description: 'Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events. Imported GTP-dependent
+    comparison activity: its Urk1 assignment is not supported by the inspected ATP assay.
+    No validated yeast catalyst or physiological GTP-route flux is asserted.'
 - id: edge-028
   subject: gomodel:URACIL-PRIBOSYLTRANS-RXN
   predicate: has_input
@@ -384,8 +575,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:URACIL-PRIBOSYLTRANS-RXN RO:0002233 gomodel:CHEBI_58017_URACIL-PRIBOSYLTRANS-RXN.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/27; endpoint types: /individuals/40/type;
-      /individuals/31/type'
+    source_locator: '#/facts/27; endpoint types: /individuals/40/type; /individuals/31/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:13017
+    source_assertion: Directed RHEA:13019 assigns CHEBI:58017 coefficient 1 on the substrates
+      side.
+    source_locator: http://rdf.rhea-db.org/13017_R; http://rdf.rhea-db.org/Participant_13017_compound_4203/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-029
   subject: gomodel:CYTIDINEKIN-RXN
   predicate: has_output
@@ -393,8 +591,17 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:CYTIDINEKIN-RXN RO:0002234 gomodel:CHEBI_58189_CYTIDINEKIN-RXN.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/28; endpoint types: /individuals/37/type;
-      /individuals/33/type'
+    source_locator: '#/facts/28; endpoint types: /individuals/37/type; /individuals/33/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:28162
+    source_assertion: Directed RHEA:28163 assigns CHEBI:58189 coefficient 1 on the products
+      side.
+    source_locator: http://rdf.rhea-db.org/28162_R; http://rdf.rhea-db.org/Participant_28162_compound_4973/rh:compound
+  coefficient: 1
+  description: 'Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events. Imported GTP-dependent
+    comparison activity: its Urk1 assignment is not supported by the inspected ATP assay.
+    No validated yeast catalyst or physiological GTP-route flux is asserted.'
 - id: edge-030
   subject: gomodel:RXN0-361
   predicate: has_input
@@ -402,8 +609,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:RXN0-361 RO:0002233 gomodel:CHEBI_17562_RXN0-361.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/29; endpoint types: /individuals/39/type;
-      /individuals/13/type'
+    source_locator: '#/facts/29; endpoint types: /individuals/39/type; /individuals/13/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:27958
+    source_assertion: Directed RHEA:27959 assigns CHEBI:17562 coefficient 1 on the substrates
+      side.
+    source_locator: http://rdf.rhea-db.org/27958_L; http://rdf.rhea-db.org/Participant_27958_compound_3062/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-031
   subject: gomodel:URIDINEKIN-RXN
   predicate: occurs_in
@@ -411,8 +625,10 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:URIDINEKIN-RXN BFO:0000066 gomodel:reaction_URIDINEKIN-RXN_location_lociGO_0005829.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/30; endpoint types: /individuals/42/type;
-      /individuals/118/type'
+    source_locator: '#/facts/30; endpoint types: /individuals/42/type; /individuals/118/type'
+    eco_code: ECO:0000245
+  description: Native activity-location assertion with its source evidence code retained.
+    It is not an independent measurement of compartment-specific pathway flux.
 - id: edge-032
   subject: SGD:S000001550
   predicate: enables
@@ -420,8 +636,18 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:CDPKIN-RXN RO:0002333 gomodel:YKL067W-MONOMER_CDPKIN-RXN_controller.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/31; endpoint types: /individuals/0/type;
-      /individuals/47/type'
+    source_locator: '#/facts/31; endpoint types: /individuals/0/type; /individuals/47/type'
+    eco_code: ECO:0000245
+  - reference_id: UniProtKB:P36010
+    source_assertion: The current reviewed entry retains the exact SGD identity; source gene
+      assignment is distinguished from experimental preparation identity.
+    source_locator: /uniProtKBCrossReferences[database=SGD]; /comments
+  - reference_id: UniProtKB:P36010
+    source_assertion: The reviewed Ynk1 entry assigns broad ATP-dependent nucleoside-diphosphate
+      phosphorylation; CDP is the selected pathway substrate instance.
+    source_locator: /comments[commentType=CATALYTIC ACTIVITY]
+  description: Ynk1-mediated CDP phosphorylation within broad NDP kinase specificity. Generic
+    assignment does not establish exclusive CDP use or a CDP-specific kinetic measurement.
 - id: edge-033
   subject: gomodel:RXN-11832
   predicate: has_output
@@ -429,8 +655,16 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:RXN-11832 RO:0002234 gomodel:CHEBI_58069_RXN-11832.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/32; endpoint types: /individuals/38/type;
-      /individuals/32/type'
+    source_locator: '#/facts/32; endpoint types: /individuals/38/type; /individuals/32/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:11600
+    source_assertion: Directed RHEA:11601 assigns CHEBI:58069 coefficient 1 on the products
+      side.
+    source_locator: http://rdf.rhea-db.org/11600_R; http://rdf.rhea-db.org/Participant_11600_compound_1585/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events. The Ura6 assignment
+    for this CMP reaction remains disputed; physiological route completion is not established.
 - id: edge-034
   subject: gomodel:RXN0-361
   predicate: has_input
@@ -438,8 +672,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:RXN0-361 RO:0002233 gomodel:CHEBI_15377_RXN0-361.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/33; endpoint types: /individuals/39/type;
-      /individuals/3/type'
+    source_locator: '#/facts/33; endpoint types: /individuals/39/type; /individuals/3/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:27958
+    source_assertion: Directed RHEA:27959 assigns CHEBI:15377 coefficient 1 on the substrates
+      side.
+    source_locator: http://rdf.rhea-db.org/27958_L; http://rdf.rhea-db.org/Participant_27958_compound_1283/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-035
   subject: gomodel:CYTIDEAM2-RXN
   predicate: has_output
@@ -447,8 +688,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:CYTIDEAM2-RXN RO:0002234 gomodel:CHEBI_28938_CYTIDEAM2-RXN.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/34; endpoint types: /individuals/36/type;
-      /individuals/17/type'
+    source_locator: '#/facts/34; endpoint types: /individuals/36/type; /individuals/17/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:16069
+    source_assertion: Directed RHEA:16070 assigns CHEBI:28938 coefficient 1 on the products
+      side.
+    source_locator: http://rdf.rhea-db.org/16069_R; http://rdf.rhea-db.org/Participant_16069_compound_1012/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-036
   subject: gomodel:RXN0-361
   predicate: part_of
@@ -456,8 +704,10 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:RXN0-361 BFO:0000050 gomodel:YeastPathways_YEAST-RNT-SALV/YeastPathways_YEAST-RNT-SALV.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/35; endpoint types: /individuals/39/type;
-      /individuals/119/type'
+    source_locator: '#/facts/35; endpoint types: /individuals/39/type; /individuals/119/type'
+    eco_code: ECO:0000245
+  description: Source process membership, separate from enzyme assembly, catalytic sufficiency
+    or measured cellular flux.
 - id: edge-037
   subject: gomodel:CYTIDINEKIN-RXN
   predicate: has_output
@@ -465,8 +715,17 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:CYTIDINEKIN-RXN RO:0002234 gomodel:CHEBI_60377_CYTIDINEKIN-RXN.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/36; endpoint types: /individuals/37/type;
-      /individuals/34/type'
+    source_locator: '#/facts/36; endpoint types: /individuals/37/type; /individuals/34/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:28162
+    source_assertion: Directed RHEA:28163 assigns CHEBI:60377 coefficient 1 on the products
+      side.
+    source_locator: http://rdf.rhea-db.org/28162_R; http://rdf.rhea-db.org/Participant_28162_compound_3543/rh:compound
+  coefficient: 1
+  description: 'Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events. Imported GTP-dependent
+    comparison activity: its Urk1 assignment is not supported by the inspected ATP assay.
+    No validated yeast catalyst or physiological GTP-route flux is asserted.'
 - id: edge-038
   subject: gomodel:URIDINE-NUCLEOSIDASE-RXN
   predicate: occurs_in
@@ -474,8 +733,10 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:URIDINE-NUCLEOSIDASE-RXN BFO:0000066 gomodel:reaction_URIDINE-NUCLEOSIDASE-RXN_location_lociGO_0005829.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/37; endpoint types: /individuals/41/type;
-      /individuals/117/type'
+    source_locator: '#/facts/37; endpoint types: /individuals/41/type; /individuals/117/type'
+    eco_code: ECO:0000245
+  description: Native activity-location assertion with its source evidence code retained.
+    It is not an independent measurement of compartment-specific pathway flux.
 - id: edge-039
   subject: gomodel:RXN-11832
   predicate: has_input
@@ -483,8 +744,16 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:RXN-11832 RO:0002233 gomodel:CHEBI_30616_RXN-11832.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/38; endpoint types: /individuals/38/type;
-      /individuals/20/type'
+    source_locator: '#/facts/38; endpoint types: /individuals/38/type; /individuals/20/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:11600
+    source_assertion: Directed RHEA:11601 assigns CHEBI:30616 coefficient 1 on the substrates
+      side.
+    source_locator: http://rdf.rhea-db.org/11600_L; http://rdf.rhea-db.org/Participant_11600_compound_6372/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events. The Ura6 assignment
+    for this CMP reaction remains disputed; physiological route completion is not established.
 - id: edge-040
   subject: gomodel:CYTDEAM-RXN
   predicate: has_output
@@ -492,8 +761,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:CYTDEAM-RXN RO:0002234 gomodel:CHEBI_17568_CYTDEAM-RXN.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/39; endpoint types: /individuals/35/type;
-      /individuals/14/type'
+    source_locator: '#/facts/39; endpoint types: /individuals/35/type; /individuals/14/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:20605
+    source_assertion: Directed RHEA:20606 assigns CHEBI:17568 coefficient 1 on the products
+      side.
+    source_locator: http://rdf.rhea-db.org/20605_R; http://rdf.rhea-db.org/Participant_20605_compound_4063/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-041
   subject: gomodel:CYTIDEAM2-RXN
   predicate: part_of
@@ -501,8 +777,10 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:CYTIDEAM2-RXN BFO:0000050 gomodel:YeastPathways_YEAST-RNT-SALV/YeastPathways_YEAST-RNT-SALV.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/40; endpoint types: /individuals/36/type;
-      /individuals/119/type'
+    source_locator: '#/facts/40; endpoint types: /individuals/36/type; /individuals/119/type'
+    eco_code: ECO:0000245
+  description: Source process membership, separate from enzyme assembly, catalytic sufficiency
+    or measured cellular flux.
 - id: edge-042
   subject: gomodel:CYTIDEAM2-RXN
   predicate: has_output
@@ -510,8 +788,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:CYTIDEAM2-RXN RO:0002234 gomodel:CHEBI_16704_CYTIDEAM2-RXN.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/41; endpoint types: /individuals/36/type;
-      /individuals/10/type'
+    source_locator: '#/facts/41; endpoint types: /individuals/36/type; /individuals/10/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:16069
+    source_assertion: Directed RHEA:16070 assigns CHEBI:16704 coefficient 1 on the products
+      side.
+    source_locator: http://rdf.rhea-db.org/16069_R; http://rdf.rhea-db.org/Participant_16069_compound_4178/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-043
   subject: gomodel:CDPKIN-RXN
   predicate: has_input
@@ -519,8 +804,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:CDPKIN-RXN RO:0002233 gomodel:CHEBI_58069_RXN-11832.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/42; endpoint types: /individuals/0/type;
-      /individuals/32/type'
+    source_locator: '#/facts/42; endpoint types: /individuals/0/type; /individuals/32/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:25237
+    source_assertion: Directed RHEA:25238 assigns CHEBI:58069 coefficient 1 on the substrates
+      side.
+    source_locator: http://rdf.rhea-db.org/25237_L; http://rdf.rhea-db.org/Participant_25237_compound_1585/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-044
   subject: gomodel:RXN-11832
   predicate: has_input
@@ -528,8 +820,16 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:RXN-11832 RO:0002233 gomodel:CHEBI_60377_CYTIDINEKIN-RXN.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/43; endpoint types: /individuals/38/type;
-      /individuals/34/type'
+    source_locator: '#/facts/43; endpoint types: /individuals/38/type; /individuals/34/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:11600
+    source_assertion: Directed RHEA:11601 assigns CHEBI:60377 coefficient 1 on the substrates
+      side.
+    source_locator: http://rdf.rhea-db.org/11600_L; http://rdf.rhea-db.org/Participant_11600_compound_3543/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events. The Ura6 assignment
+    for this CMP reaction remains disputed; physiological route completion is not established.
 - id: edge-045
   subject: gomodel:CYTIDINEKIN-RXN
   predicate: part_of
@@ -537,8 +837,12 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:CYTIDINEKIN-RXN BFO:0000050 gomodel:YeastPathways_YEAST-RNT-SALV/YeastPathways_YEAST-RNT-SALV.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/44; endpoint types: /individuals/37/type;
-      /individuals/119/type'
+    source_locator: '#/facts/44; endpoint types: /individuals/37/type; /individuals/119/type'
+    eco_code: ECO:0000245
+  description: 'Source process membership, separate from enzyme assembly, catalytic sufficiency
+    or measured cellular flux. Imported GTP-dependent comparison activity: its Urk1 assignment
+    is not supported by the inspected ATP assay. No validated yeast catalyst or physiological
+    GTP-route flux is asserted.'
 - id: edge-046
   subject: gomodel:CYTIDEAM2-RXN
   predicate: has_input
@@ -546,8 +850,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:CYTIDEAM2-RXN RO:0002233 gomodel:CHEBI_15378_CYTIDEAM2-RXN.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/45; endpoint types: /individuals/36/type;
-      /individuals/6/type'
+    source_locator: '#/facts/45; endpoint types: /individuals/36/type; /individuals/6/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:16069
+    source_assertion: Directed RHEA:16070 assigns CHEBI:15378 coefficient 1 on the substrates
+      side.
+    source_locator: http://rdf.rhea-db.org/16069_L; http://rdf.rhea-db.org/Participant_16069_compound_3249/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-047
   subject: SGD:S000001507
   predicate: enables
@@ -555,19 +866,43 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:RXN-11832 RO:0002333 gomodel:YKL024C-MONOMER_RXN-11832_controller.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/46; endpoint types: /individuals/38/type;
-      /individuals/46/type'
+    source_locator: '#/facts/46; endpoint types: /individuals/38/type; /individuals/46/type'
+    eco_code: ECO:0000245
   - reference_id: UniProtKB:P15700
     source_assertion: 'URA6-mediated CMP phosphorylation is disputed: UniProt''s CAUTION reports
       positive results in PMID:1333436/Ref.8 and negative results in PMID:2172245/8391780.
       Retain the native branch as a qualified biochemical possibility, not an established
       physiological substrate assignment.'
-    source_locator: 'https://rest.uniprot.org/uniprotkb/P15700.json [sha256:0558d409b3620b20cc57c77b6e3cf019b4606d9c0402d6568ceb0e6440aa4385]
-      #/comments/9/texts/0'
-  description: 'URA6-mediated CMP phosphorylation is disputed: UniProt''s CAUTION reports
-    positive results in PMID:1333436/Ref.8 and negative results in PMID:2172245/8391780. Retain
-    the native branch as a qualified biochemical possibility, not an established physiological
-    substrate assignment.'
+    source_locator: /comments/9/texts/0
+  - reference_id: UniProtKB:P15700
+    source_assertion: The current reviewed entry retains the exact SGD identity; source gene
+      assignment is distinguished from experimental preparation identity.
+    source_locator: /uniProtKBCrossReferences[database=SGD]; /comments
+  - reference_id: PMID:1333436
+    source_assertion: The indexed primary report assigns CMP and AMP phosphorylation in addition
+      to UMP activity.
+    source_locator: /resultList/result/0/abstractText
+  - reference_id: UniProtKB:P15700
+    source_assertion: 'The reviewed caution records conflicting specificity reports: 1333436
+      and a thesis support CMP/AMP, whereas 2172245 and 8391780 report GMP/dTMP without CMP/AMP.'
+    source_locator: /comments/9
+  description: Historically assigned Ura6 CMP kinase activity remains evidence-limited. Its
+    balanced chemistry and source pathway membership do not resolve conflicting enzyme-specific
+    experiments.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: Disputed CMP-specific assignment. Primary 1333436 supports CMP activity,
+      while the reviewed caution records contrary 2172245 and 8391780 results. Full competing
+      Methods and preparation differences were not recovered; dCMP activity does not resolve
+      CMP specificity.
+    evidence:
+    - reference_id: UniProtKB:P15700
+      source_assertion: Disputed CMP-specific assignment. Primary 1333436 supports CMP activity,
+        while the reviewed caution records contrary 2172245 and 8391780 results. Full competing
+        Methods and preparation differences were not recovered; dCMP activity does not resolve
+        CMP specificity.
+      source_locator: /comments/9
 - id: edge-048
   subject: SGD:S000006266
   predicate: enables
@@ -575,8 +910,19 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:CYTDEAM-RXN RO:0002333 gomodel:YPR062W-MONOMER_CYTDEAM-RXN_controller.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/47; endpoint types: /individuals/35/type;
-      /individuals/51/type'
+    source_locator: '#/facts/47; endpoint types: /individuals/35/type; /individuals/51/type'
+    eco_code: ECO:0000245
+  - reference_id: UniProtKB:Q12178
+    source_assertion: The current reviewed entry retains the exact SGD identity; source gene
+      assignment is distinguished from experimental preparation identity.
+    source_locator: /uniProtKBCrossReferences[database=SGD]; /comments
+  - reference_id: PMID:10501935
+    source_assertion: FCY1-dependent conversion of cytosine to uracil supports utilization
+      of cytidine after its hydrolysis to cytosine.
+    source_locator: 'Figure 2; Results: pathways of cytidine metabolism'
+  description: Fcy1 cytosine deamination in the salvage network, distinct from Cdd1 nucleoside
+    deamination. The current reviewed catalytic and zinc annotations retain their individual
+    source evidence.
 - id: edge-049
   subject: gomodel:URIDINEKIN-RXN
   predicate: has_input
@@ -584,8 +930,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:URIDINEKIN-RXN RO:0002233 gomodel:CHEBI_30616_URIDINEKIN-RXN.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/48; endpoint types: /individuals/42/type;
-      /individuals/21/type'
+    source_locator: '#/facts/48; endpoint types: /individuals/42/type; /individuals/21/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:16825
+    source_assertion: Directed RHEA:16826 assigns CHEBI:30616 coefficient 1 on the substrates
+      side.
+    source_locator: http://rdf.rhea-db.org/16825_L; http://rdf.rhea-db.org/Participant_16825_compound_6372/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-050
   subject: gomodel:CYTIDEAM2-RXN
   predicate: has_input
@@ -593,8 +946,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:CYTIDEAM2-RXN RO:0002233 gomodel:CHEBI_15377_CYTIDEAM2-RXN.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/49; endpoint types: /individuals/36/type;
-      /individuals/2/type'
+    source_locator: '#/facts/49; endpoint types: /individuals/36/type; /individuals/2/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:16069
+    source_assertion: Directed RHEA:16070 assigns CHEBI:15377 coefficient 1 on the substrates
+      side.
+    source_locator: http://rdf.rhea-db.org/16069_L; http://rdf.rhea-db.org/Participant_16069_compound_1283/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-051
   subject: gomodel:CYTIDEAM2-RXN
   predicate: occurs_in
@@ -602,8 +962,10 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:CYTIDEAM2-RXN BFO:0000066 gomodel:reaction_CYTIDEAM2-RXN_location_lociGO_0005829.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/50; endpoint types: /individuals/36/type;
-      /individuals/112/type'
+    source_locator: '#/facts/50; endpoint types: /individuals/36/type; /individuals/112/type'
+    eco_code: ECO:0000245
+  description: Native activity-location assertion with its source evidence code retained.
+    It is not an independent measurement of compartment-specific pathway flux.
 - id: edge-052
   subject: gomodel:CYTDEAM-RXN
   predicate: occurs_in
@@ -611,8 +973,10 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:CYTDEAM-RXN BFO:0000066 gomodel:reaction_CYTDEAM-RXN_location_lociGO_0005829.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/51; endpoint types: /individuals/35/type;
-      /individuals/111/type'
+    source_locator: '#/facts/51; endpoint types: /individuals/35/type; /individuals/111/type'
+    eco_code: ECO:0000245
+  description: Native activity-location assertion with its source evidence code retained.
+    It is not an independent measurement of compartment-specific pathway flux.
 - id: edge-053
   subject: SGD:S000004235
   predicate: enables
@@ -620,8 +984,38 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:CYTIDEAM2-RXN RO:0002333 gomodel:YLR245C-MONOMER_CYTIDEAM2-RXN_controller.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/52; endpoint types: /individuals/36/type;
-      /individuals/48/type'
+    source_locator: '#/facts/52; endpoint types: /individuals/36/type; /individuals/48/type'
+    eco_code: ECO:0000245
+  - reference_id: UniProtKB:Q06549
+    source_assertion: The current reviewed entry retains the exact SGD identity; source gene
+      assignment is distinguished from experimental preparation identity.
+    source_locator: /uniProtKBCrossReferences[database=SGD]; /comments
+  - reference_id: PMID:10501935
+    source_assertion: CDD1 disruption and complementation support cytidine-to-uridine deamination
+      within the FL100-derived salvage network.
+    source_locator: 'Results: CDD1 gene; Figures 3 and 4'
+  - reference_id: PMID:15148397
+    source_assertion: Purified recombinant Cdd1 has cytidine deaminase activity; the 2.0-A
+      structure contains a tetramer with one zinc site per subunit.
+    source_locator: 'Materials and Methods: protein preparation and CDA assay; Figure 1; Results:
+      CDA active-site formation'
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: 'Structural preparation: pET28a Cdd1 in E. coli BL21(DE3) CodonPlus, His6
+      tag removed with thrombin. Tetrameric Cdd1 differs from the engineered two-domain dimers
+      and apoB RNA-editing constructs. Exact native intracellular assembly is not independently
+      measured.'
+    evidence:
+    - reference_id: PMID:15148397
+      source_assertion: 'Structural preparation: pET28a Cdd1 in E. coli BL21(DE3) CodonPlus,
+        His6 tag removed with thrombin. Tetrameric Cdd1 differs from the engineered two-domain
+        dimers and apoB RNA-editing constructs. Exact native intracellular assembly is not
+        independently measured.'
+      source_locator: Materials and Methods; Figures 1 and 3
+  description: Cdd1 cytidine deamination supported by yeast genetics and a separate purified
+    recombinant assay. The inspected primary study reports a tetramer; conflicting homodimer
+    annotation is not adopted.
 - id: edge-054
   subject: gomodel:CDPKIN-RXN
   predicate: has_output
@@ -629,8 +1023,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:CDPKIN-RXN RO:0002234 gomodel:CHEBI_37563_CDPKIN-RXN.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/53; endpoint types: /individuals/0/type;
-      /individuals/22/type'
+    source_locator: '#/facts/53; endpoint types: /individuals/0/type; /individuals/22/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:25237
+    source_assertion: Directed RHEA:25238 assigns CHEBI:37563 coefficient 1 on the products
+      side.
+    source_locator: http://rdf.rhea-db.org/25237_R; http://rdf.rhea-db.org/Participant_25237_compound_6434/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-055
   subject: gomodel:CYTIDINEKIN-RXN
   predicate: has_input
@@ -638,8 +1039,17 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:CYTIDINEKIN-RXN RO:0002233 gomodel:CHEBI_17562_CYTIDINEKIN-RXN.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/54; endpoint types: /individuals/37/type;
-      /individuals/12/type'
+    source_locator: '#/facts/54; endpoint types: /individuals/37/type; /individuals/12/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:28162
+    source_assertion: Directed RHEA:28163 assigns CHEBI:17562 coefficient 1 on the substrates
+      side.
+    source_locator: http://rdf.rhea-db.org/28162_L; http://rdf.rhea-db.org/Participant_28162_compound_3062/rh:compound
+  coefficient: 1
+  description: 'Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events. Imported GTP-dependent
+    comparison activity: its Urk1 assignment is not supported by the inspected ATP assay.
+    No validated yeast catalyst or physiological GTP-route flux is asserted.'
 - id: edge-056
   subject: gomodel:CDPKIN-RXN
   predicate: has_input
@@ -647,8 +1057,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:CDPKIN-RXN RO:0002233 gomodel:CHEBI_30616_CDPKIN-RXN.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/55; endpoint types: /individuals/0/type;
-      /individuals/19/type'
+    source_locator: '#/facts/55; endpoint types: /individuals/0/type; /individuals/19/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:25237
+    source_assertion: Directed RHEA:25238 assigns CHEBI:30616 coefficient 1 on the substrates
+      side.
+    source_locator: http://rdf.rhea-db.org/25237_L; http://rdf.rhea-db.org/Participant_25237_compound_6372/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-057
   subject: SGD:S000005295
   predicate: enables
@@ -656,8 +1073,35 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:URIDINEKIN-RXN RO:0002333 gomodel:YNR012W-MONOMER_URIDINEKIN-RXN_controller.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/56; endpoint types: /individuals/42/type;
-      /individuals/50/type'
+    source_locator: '#/facts/56; endpoint types: /individuals/42/type; /individuals/50/type'
+    eco_code: ECO:0000245
+  - reference_id: UniProtKB:P27515
+    source_assertion: The current reviewed entry retains the exact SGD identity; source gene
+      assignment is distinguished from experimental preparation identity.
+    source_locator: /uniProtKBCrossReferences[database=SGD]; /comments
+  - reference_id: PMID:10501935
+    source_assertion: ATP-containing kinase assays detect cytidine and uridine phosphorylation
+      in URK1 extracts; loss in urk1 mutants supports the gene assignment.
+    source_locator: 'Materials and Methods: enzyme assays; Results: URK1 gene; Figure 7'
+  - reference_id: UniProtKB:P27515
+    source_assertion: The reviewed Urk1 entry assigns ATP-dependent cytidine and uridine phosphorylation
+      as distinct reactions.
+    source_locator: /comments/1; /comments/2
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: FL100-derived isogenic salvage mutants, including IRC103-8C urk1 and IRC103-9C
+      URK1; crude extracts at 37 C, pH 7.5 with ATP, and TLC nucleotide detection. Downstream
+      CDP/UDP spots do not identify the nucleotide-monophosphate kinase.
+    evidence:
+    - reference_id: PMID:10501935
+      source_assertion: FL100-derived isogenic salvage mutants, including IRC103-8C urk1 and
+        IRC103-9C URK1; crude extracts at 37 C, pH 7.5 with ATP, and TLC nucleotide detection.
+        Downstream CDP/UDP spots do not identify the nucleotide-monophosphate kinase.
+      source_locator: 'Materials and Methods: enzyme assays; Table 1; Figure 7'
+  description: ATP-dependent Urk1 activity supported by mutant extracts and current reaction
+    annotation. This does not establish use of GTP by the separately retained original CYTIDINEKIN-RXN
+    activity.
 - id: edge-058
   subject: gomodel:URIDINE-NUCLEOSIDASE-RXN
   predicate: has_output
@@ -665,8 +1109,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:URIDINE-NUCLEOSIDASE-RXN RO:0002234 gomodel:CHEBI_17568_URIDINE-NUCLEOSIDASE-RXN.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/57; endpoint types: /individuals/41/type;
-      /individuals/15/type'
+    source_locator: '#/facts/57; endpoint types: /individuals/41/type; /individuals/15/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:15577
+    source_assertion: Directed RHEA:15578 assigns CHEBI:17568 coefficient 1 on the products
+      side.
+    source_locator: http://rdf.rhea-db.org/15577_R; http://rdf.rhea-db.org/Participant_15577_compound_4063/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-059
   subject: gomodel:RXN-11832
   predicate: part_of
@@ -674,8 +1125,11 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:RXN-11832 BFO:0000050 gomodel:YeastPathways_YEAST-RNT-SALV/YeastPathways_YEAST-RNT-SALV.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/58; endpoint types: /individuals/38/type;
-      /individuals/119/type'
+    source_locator: '#/facts/58; endpoint types: /individuals/38/type; /individuals/119/type'
+    eco_code: ECO:0000245
+  description: Source process membership, separate from enzyme assembly, catalytic sufficiency
+    or measured cellular flux. The Ura6 assignment for this CMP reaction remains disputed;
+    physiological route completion is not established.
 - id: edge-060
   subject: gomodel:URIDINEKIN-RXN
   predicate: has_output
@@ -683,8 +1137,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:URIDINEKIN-RXN RO:0002234 gomodel:CHEBI_15378_URIDINEKIN-RXN.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/59; endpoint types: /individuals/42/type;
-      /individuals/8/type'
+    source_locator: '#/facts/59; endpoint types: /individuals/42/type; /individuals/8/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:16825
+    source_assertion: Directed RHEA:16826 assigns CHEBI:15378 coefficient 1 on the products
+      side.
+    source_locator: http://rdf.rhea-db.org/16825_R; http://rdf.rhea-db.org/Participant_16825_compound_3249/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-061
   subject: gomodel:URACIL-PRIBOSYLTRANS-RXN
   predicate: has_output
@@ -692,8 +1153,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:URACIL-PRIBOSYLTRANS-RXN RO:0002234 gomodel:CHEBI_57865_URACIL-PRIBOSYLTRANS-RXN.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/60; endpoint types: /individuals/40/type;
-      /individuals/29/type'
+    source_locator: '#/facts/60; endpoint types: /individuals/40/type; /individuals/29/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:13017
+    source_assertion: Directed RHEA:13019 assigns CHEBI:57865 coefficient 1 on the products
+      side.
+    source_locator: http://rdf.rhea-db.org/13017_L; http://rdf.rhea-db.org/Participant_13017_compound_2283/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-062
   subject: gomodel:URIDINE-NUCLEOSIDASE-RXN
   predicate: part_of
@@ -701,17 +1169,26 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:URIDINE-NUCLEOSIDASE-RXN BFO:0000050 gomodel:YeastPathways_YEAST-RNT-SALV/YeastPathways_YEAST-RNT-SALV.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/61; endpoint types: /individuals/41/type;
-      /individuals/119/type'
+    source_locator: '#/facts/61; endpoint types: /individuals/41/type; /individuals/119/type'
+    eco_code: ECO:0000245
+  description: Source process membership, separate from enzyme assembly, catalytic sufficiency
+    or measured cellular flux.
 - id: edge-063
   subject: gomodel:URACIL-PRIBOSYLTRANS-RXN
   predicate: has_output
-  object: CHEBI:29888
+  object: CHEBI:33019
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:URACIL-PRIBOSYLTRANS-RXN RO:0002234 gomodel:CHEBI_29888_URACIL-PRIBOSYLTRANS-RXN.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/62; endpoint types: /individuals/40/type;
-      /individuals/18/type'
+    source_locator: '#/facts/62; endpoint types: /individuals/40/type; /individuals/18/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:13017
+    source_assertion: Directed RHEA:13019 assigns CHEBI:33019 coefficient 1 on the products
+      side.
+    source_locator: http://rdf.rhea-db.org/13017_L; http://rdf.rhea-db.org/Participant_13017_compound_2106/rh:compound
+  description: Refine neutral diphosphoric acid to diphosphate(3-) in the balanced Fur1 synthesis
+    equation. The exact historical source assertion remains auditable.
+  coefficient: 1
 - id: edge-064
   subject: gomodel:CDPKIN-RXN
   predicate: occurs_in
@@ -719,8 +1196,10 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:CDPKIN-RXN BFO:0000066 gomodel:reaction_CDPKIN-RXN_location_lociGO_0005829.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/63; endpoint types: /individuals/0/type;
-      /individuals/110/type'
+    source_locator: '#/facts/63; endpoint types: /individuals/0/type; /individuals/110/type'
+    eco_code: ECO:0000245
+  description: Native activity-location assertion with its source evidence code retained.
+    It is not an independent measurement of compartment-specific pathway flux.
 - id: edge-065
   subject: gomodel:CYTIDEAM2-RXN
   predicate: has_input
@@ -728,8 +1207,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:CYTIDEAM2-RXN RO:0002233 gomodel:CHEBI_17562_CYTIDEAM2-RXN.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/64; endpoint types: /individuals/36/type;
-      /individuals/11/type'
+    source_locator: '#/facts/64; endpoint types: /individuals/36/type; /individuals/11/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:16069
+    source_assertion: Directed RHEA:16070 assigns CHEBI:17562 coefficient 1 on the substrates
+      side.
+    source_locator: http://rdf.rhea-db.org/16069_L; http://rdf.rhea-db.org/Participant_16069_compound_3062/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-066
   subject: SGD:S000001170
   predicate: enables
@@ -737,8 +1223,33 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:URACIL-PRIBOSYLTRANS-RXN RO:0002333 gomodel:YHR128W-MONOMER_URACIL-PRIBOSYLTRANS-RXN_controller.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/65; endpoint types: /individuals/40/type;
-      /individuals/45/type'
+    source_locator: '#/facts/65; endpoint types: /individuals/40/type; /individuals/45/type'
+    eco_code: ECO:0000245
+  - reference_id: UniProtKB:P18562
+    source_assertion: The current reviewed entry retains the exact SGD identity; source gene
+      assignment is distinguished from experimental preparation identity.
+    source_locator: /uniProtKBCrossReferences[database=SGD]; /comments
+  - reference_id: PMID:2189783
+    source_assertion: Overexpression and deletion of FUR1 alter uracil phosphoribosyltransferase
+      activity in extracts; tested uridine kinase, hydrolase and nucleotidase activities do
+      not account for the gene product.
+    source_locator: Indexed primary abstract
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: Historical FL100 FUR1 gene study with overexpression and deletion extracts;
+      the paper reports a 251-residue open reading frame, whereas the current S288c reference
+      has 216 residues and annotated initiation corrections. Full Methods were not recovered.
+    evidence:
+    - reference_id: PMID:2189783
+      source_assertion: Historical FL100 FUR1 gene study with overexpression and deletion
+        extracts; the paper reports a 251-residue open reading frame, whereas the current
+        S288c reference has 216 residues and annotated initiation corrections. Full Methods
+        were not recovered.
+      source_locator: Indexed primary abstract
+  description: Fur1 converts uracil and PRPP to UMP and diphosphate. RHEA:13019 supplies the
+    synthesis orientation. Similarity-derived magnesium binding and GTP activation are not
+    promoted to direct yeast experiments.
 - id: edge-067
   subject: gomodel:URIDINEKIN-RXN
   predicate: has_output
@@ -746,239 +1257,434 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
     source_assertion: The model asserts gomodel:URIDINEKIN-RXN RO:0002234 gomodel:CHEBI_57865_URIDINEKIN-RXN.
-    source_locator: './YeastPathways_YEAST-RNT-SALV.json#/facts/66; endpoint types: /individuals/42/type;
-      /individuals/30/type'
+    source_locator: '#/facts/66; endpoint types: /individuals/42/type; /individuals/30/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:16825
+    source_assertion: Directed RHEA:16826 assigns CHEBI:57865 coefficient 1 on the products
+      side.
+    source_locator: http://rdf.rhea-db.org/16825_R; http://rdf.rhea-db.org/Participant_16825_compound_2283/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: location-d8bf08caac5d
   subject: SGD:S000002808
   predicate: located_in
   object: GO:0005737
-  description: Physical protein location from reviewed UniProt. ECO:0000269 (PubMed:14562095)
+  description: Exact individual source annotation, with molecule and evidence grade preserved;
+    no unmeasured catalytic requirement, exclusive location or compartment-specific flux is
+    inferred.
   evidence:
   - reference_id: UniProtKB:Q04179
-    source_assertion: UniProtKB:Q04179 annotates location Cytoplasm (SL-0086).
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/2585/comments/1/subcellularLocations/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
-  - reference_id: UniProtKB:Q04179
-    source_assertion: UniProtKB:Q04179 has the exact SGD cross-reference SGD:S000002808.
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/2585/uniProtKBCrossReferences/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: 'Reviewed UniProtKB:Q04179 assigns Cytoplasm to this protein. Evidence
+      codes: ECO:0000269.'
+    source_locator: /comments/3/subcellularLocations/0/location
+    eco_code: ECO:0000269
 - id: location-67a269c152c6
   subject: SGD:S000002808
   predicate: located_in
   object: GO:0005634
-  description: Physical protein location from reviewed UniProt. ECO:0000269 (PubMed:14562095)
+  description: Exact individual source annotation, with molecule and evidence grade preserved;
+    no unmeasured catalytic requirement, exclusive location or compartment-specific flux is
+    inferred.
   evidence:
   - reference_id: UniProtKB:Q04179
-    source_assertion: UniProtKB:Q04179 annotates location Nucleus (SL-0191).
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/2585/comments/1/subcellularLocations/1;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
-  - reference_id: UniProtKB:Q04179
-    source_assertion: UniProtKB:Q04179 has the exact SGD cross-reference SGD:S000002808.
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/2585/uniProtKBCrossReferences/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: 'Reviewed UniProtKB:Q04179 assigns Nucleus to this protein. Evidence
+      codes: ECO:0000269.'
+    source_locator: /comments/3/subcellularLocations/1/location
+    eco_code: ECO:0000269
 - id: location-072f393379b1
   subject: SGD:S000005295
   predicate: located_in
   object: GO:0005737
-  description: Physical protein location from reviewed UniProt. ECO:0000269 (PubMed:14562095)
+  description: Exact individual source annotation, with molecule and evidence grade preserved;
+    no unmeasured catalytic requirement, exclusive location or compartment-specific flux is
+    inferred.
   evidence:
   - reference_id: UniProtKB:P27515
-    source_assertion: UniProtKB:P27515 annotates location Cytoplasm (SL-0086).
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/761/comments/1/subcellularLocations/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
-  - reference_id: UniProtKB:P27515
-    source_assertion: UniProtKB:P27515 has the exact SGD cross-reference SGD:S000005295.
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/761/uniProtKBCrossReferences/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: 'Reviewed UniProtKB:P27515 assigns Cytoplasm to this protein. Evidence
+      codes: ECO:0000269.'
+    source_locator: /comments/6/subcellularLocations/0/location
+    eco_code: ECO:0000269
 - id: location-e14f680b5618
   subject: SGD:S000005295
   predicate: located_in
   object: GO:0005634
-  description: Physical protein location from reviewed UniProt. ECO:0000269 (PubMed:14562095)
+  description: Exact individual source annotation, with molecule and evidence grade preserved;
+    no unmeasured catalytic requirement, exclusive location or compartment-specific flux is
+    inferred.
   evidence:
   - reference_id: UniProtKB:P27515
-    source_assertion: UniProtKB:P27515 annotates location Nucleus (SL-0191).
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/761/comments/1/subcellularLocations/1;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
-  - reference_id: UniProtKB:P27515
-    source_assertion: UniProtKB:P27515 has the exact SGD cross-reference SGD:S000005295.
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/761/uniProtKBCrossReferences/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: 'Reviewed UniProtKB:P27515 assigns Nucleus to this protein. Evidence
+      codes: ECO:0000269.'
+    source_locator: /comments/6/subcellularLocations/1/location
+    eco_code: ECO:0000269
 - id: location-77bf27fc8523
   subject: SGD:S000001550
   predicate: located_in
   object: GO:0005737
-  description: 'Physical protein location from reviewed UniProt. ECO:0000269 (PubMed:12472466)
-    Source qualification: Localizes predominantly to the cytoplasm. A small fraction is present
-    in the mitochondrial intermembrane space'
+  description: Exact individual source annotation, with molecule and evidence grade preserved;
+    no unmeasured catalytic requirement, exclusive location or compartment-specific flux is
+    inferred.
   evidence:
   - reference_id: UniProtKB:P36010
-    source_assertion: UniProtKB:P36010 annotates location Cytoplasm (SL-0086).
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/1183/comments/1/subcellularLocations/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
-  - reference_id: UniProtKB:P36010
-    source_assertion: UniProtKB:P36010 has the exact SGD cross-reference SGD:S000001550.
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/1183/uniProtKBCrossReferences/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: 'Reviewed UniProtKB:P36010 assigns Cytoplasm to this protein. Evidence
+      codes: ECO:0000269.'
+    source_locator: /comments/6/subcellularLocations/0/location
+    eco_code: ECO:0000269
 - id: location-551208086c3a
   subject: SGD:S000001550
   predicate: located_in
   object: GO:0005758
-  description: 'Physical protein location from reviewed UniProt. ECO:0000269 (PubMed:12472466);
-    ECO:0000269 (PubMed:16823961); ECO:0000269 (PubMed:22984289) Source qualification: Localizes
-    predominantly to the cytoplasm. A small fraction is present in the mitochondrial intermembrane
-    space'
+  description: Exact individual source annotation, with molecule and evidence grade preserved;
+    no unmeasured catalytic requirement, exclusive location or compartment-specific flux is
+    inferred.
   evidence:
   - reference_id: UniProtKB:P36010
-    source_assertion: UniProtKB:P36010 annotates location Mitochondrion intermembrane space
-      (SL-0169).
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/1183/comments/1/subcellularLocations/1;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
-  - reference_id: UniProtKB:P36010
-    source_assertion: UniProtKB:P36010 has the exact SGD cross-reference SGD:S000001550.
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/1183/uniProtKBCrossReferences/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: 'Reviewed UniProtKB:P36010 assigns Mitochondrion intermembrane space
+      to this protein. Evidence codes: ECO:0000269.'
+    source_locator: /comments/6/subcellularLocations/1/location
+    eco_code: ECO:0000269
 - id: location-a2a6f57b59f0
   subject: SGD:S000001507
   predicate: located_in
   object: GO:0005737
-  description: 'Physical protein location from reviewed UniProt. ECO:0000255 (HAMAP-Rule:MF_03172);
-    ECO:0000269 (PubMed:1333436); ECO:0000269 (PubMed:8391780) Source qualification: Predominantly
-    cytoplasmic'
+  description: Exact individual source annotation, with molecule and evidence grade preserved;
+    no unmeasured catalytic requirement, exclusive location or compartment-specific flux is
+    inferred.
   evidence:
   - reference_id: UniProtKB:P15700
-    source_assertion: UniProtKB:P15700 annotates location Cytoplasm (SL-0086).
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/422/comments/1/subcellularLocations/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
-  - reference_id: UniProtKB:P15700
-    source_assertion: UniProtKB:P15700 has the exact SGD cross-reference SGD:S000001507.
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/422/uniProtKBCrossReferences/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: 'Reviewed UniProtKB:P15700 assigns Cytoplasm to this protein. Evidence
+      codes: ECO:0000255, ECO:0000269.'
+    source_locator: /comments/5/subcellularLocations/0/location
 - id: location-1b5902281c56
   subject: SGD:S000001507
   predicate: located_in
   object: GO:0005634
-  description: 'Physical protein location from reviewed UniProt. ECO:0000255 (HAMAP-Rule:MF_03172);
-    ECO:0000269 (PubMed:1333436); ECO:0000269 (PubMed:8391780) Source qualification: Predominantly
-    cytoplasmic'
+  description: Exact individual source annotation, with molecule and evidence grade preserved;
+    no unmeasured catalytic requirement, exclusive location or compartment-specific flux is
+    inferred.
   evidence:
   - reference_id: UniProtKB:P15700
-    source_assertion: UniProtKB:P15700 annotates location Nucleus (SL-0191).
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/422/comments/1/subcellularLocations/1;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
-  - reference_id: UniProtKB:P15700
-    source_assertion: UniProtKB:P15700 has the exact SGD cross-reference SGD:S000001507.
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/422/uniProtKBCrossReferences/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: 'Reviewed UniProtKB:P15700 assigns Nucleus to this protein. Evidence
+      codes: ECO:0000255, ECO:0000269.'
+    source_locator: /comments/5/subcellularLocations/1/location
 - id: location-d06e8b4886f2
   subject: SGD:S000006266
   predicate: located_in
   object: GO:0005737
-  description: Physical protein location from reviewed UniProt. ECO:0000269 (PubMed:14562095)
+  description: Exact individual source annotation, with molecule and evidence grade preserved;
+    no unmeasured catalytic requirement, exclusive location or compartment-specific flux is
+    inferred.
   evidence:
   - reference_id: UniProtKB:Q12178
-    source_assertion: UniProtKB:Q12178 annotates location Cytoplasm (SL-0086).
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/3006/comments/1/subcellularLocations/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
-  - reference_id: UniProtKB:Q12178
-    source_assertion: UniProtKB:Q12178 has the exact SGD cross-reference SGD:S000006266.
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/3006/uniProtKBCrossReferences/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: 'Reviewed UniProtKB:Q12178 assigns Cytoplasm to this protein. Evidence
+      codes: ECO:0000269.'
+    source_locator: /comments/6/subcellularLocations/0/location
+    eco_code: ECO:0000269
 - id: location-4ecef5e53f37
   subject: SGD:S000006266
   predicate: located_in
   object: GO:0005634
-  description: Physical protein location from reviewed UniProt. ECO:0000269 (PubMed:14562095)
+  description: Exact individual source annotation, with molecule and evidence grade preserved;
+    no unmeasured catalytic requirement, exclusive location or compartment-specific flux is
+    inferred.
   evidence:
   - reference_id: UniProtKB:Q12178
-    source_assertion: UniProtKB:Q12178 annotates location Nucleus (SL-0191).
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/3006/comments/1/subcellularLocations/1;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
-  - reference_id: UniProtKB:Q12178
-    source_assertion: UniProtKB:Q12178 has the exact SGD cross-reference SGD:S000006266.
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/3006/uniProtKBCrossReferences/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: 'Reviewed UniProtKB:Q12178 assigns Nucleus to this protein. Evidence
+      codes: ECO:0000269.'
+    source_locator: /comments/6/subcellularLocations/1/location
+    eco_code: ECO:0000269
 - id: cofactor-857dafe2b77d
   subject: SGD:S000001550
   predicate: has_cofactor
   object: CHEBI:18420
-  description: 'UniProtKB reviewed (Swiss-Prot) annotation. UniProt evidence: ECO:0000269
-    (PubMed:5793714)'
+  description: Exact individual source annotation, with molecule and evidence grade preserved;
+    no unmeasured catalytic requirement, exclusive location or compartment-specific flux is
+    inferred.
   evidence:
   - reference_id: UniProtKB:P36010
-    source_assertion: UniProtKB:P36010 annotates CHEBI:18420 as a cofactor of this protein.
-    source_locator: 'https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_cofactor%2Corganism_id%2Ccc_caution
-      [sha256:1378282d22c5518215707964664b55946f468ba74a227a6ea1bbf27db69ddbc4] #/results/1183/comments/0/cofactors/0'
-  - reference_id: UniProtKB:P36010
-    source_assertion: UniProtKB:P36010 has the exact SGD cross-reference SGD:S000001550.
-    source_locator: 'https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_cofactor%2Corganism_id%2Ccc_caution
-      [sha256:1378282d22c5518215707964664b55946f468ba74a227a6ea1bbf27db69ddbc4] #/results/1183/uniProtKBCrossReferences/0'
+    source_assertion: 'Reviewed UniProtKB:P36010 assigns Mg(2+) to this protein. Evidence
+      codes: ECO:0000269.'
+    source_locator: /comments/3/cofactors/0
+    eco_code: ECO:0000269
 - id: cofactor-4142683ba983
   subject: SGD:S000001507
   predicate: has_cofactor
   object: CHEBI:18420
-  description: 'UniProtKB reviewed (Swiss-Prot) annotation. Reviewed source qualification:
-    The dispute concerns nucleoside substrate specificity, not magnesium dependence; keep
-    the metal assertion without expanding substrate scope. UniProt evidence: ECO:0000255 (HAMAP-Rule:MF_03172);
-    ECO:0000269 (PubMed:16240436); ECO:0000269 (PubMed:8391780) Binds 1 Mg(2+) ion per monomer.
-    UniProt note evidence: ECO:0000255 (HAMAP-Rule:MF_03172); ECO:0000269 (PubMed:16240436);
-    ECO:0000269 (PubMed:8391780)'
+  description: Exact individual source annotation, with molecule and evidence grade preserved;
+    no unmeasured catalytic requirement, exclusive location or compartment-specific flux is
+    inferred.
   evidence:
   - reference_id: UniProtKB:P15700
-    source_assertion: UniProtKB:P15700 annotates CHEBI:18420 as a cofactor of this protein.
-    source_locator: 'https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_cofactor%2Corganism_id%2Ccc_caution
-      [sha256:1378282d22c5518215707964664b55946f468ba74a227a6ea1bbf27db69ddbc4] #/results/422/comments/0/cofactors/0;
-      /results/422/comments/0/note'
-  - reference_id: UniProtKB:P15700
-    source_assertion: UniProtKB:P15700 has the exact SGD cross-reference SGD:S000001507.
-    source_locator: 'https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_cofactor%2Corganism_id%2Ccc_caution
-      [sha256:1378282d22c5518215707964664b55946f468ba74a227a6ea1bbf27db69ddbc4] #/results/422/uniProtKBCrossReferences/0'
+    source_assertion: 'Reviewed UniProtKB:P15700 assigns Mg(2+) to this protein. Evidence
+      codes: ECO:0000255, ECO:0000269.'
+    source_locator: /comments/2/cofactors/0
 - id: cofactor-7e9d218662f5
   subject: SGD:S000006266
   predicate: has_cofactor
   object: CHEBI:29105
-  description: 'UniProtKB reviewed (Swiss-Prot) annotation. UniProt evidence: ECO:0000269
-    (PubMed:12637534); ECO:0000269 (PubMed:12906827); ECO:0000269 (PubMed:15879217)'
+  description: Exact individual source annotation, with molecule and evidence grade preserved;
+    no unmeasured catalytic requirement, exclusive location or compartment-specific flux is
+    inferred.
   evidence:
   - reference_id: UniProtKB:Q12178
-    source_assertion: UniProtKB:Q12178 annotates CHEBI:29105 as a cofactor of this protein.
-    source_locator: 'https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_cofactor%2Corganism_id%2Ccc_caution
-      [sha256:1378282d22c5518215707964664b55946f468ba74a227a6ea1bbf27db69ddbc4] #/results/3006/comments/0/cofactors/0'
-  - reference_id: UniProtKB:Q12178
-    source_assertion: UniProtKB:Q12178 has the exact SGD cross-reference SGD:S000006266.
-    source_locator: 'https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_cofactor%2Corganism_id%2Ccc_caution
-      [sha256:1378282d22c5518215707964664b55946f468ba74a227a6ea1bbf27db69ddbc4] #/results/3006/uniProtKBCrossReferences/0'
+    source_assertion: 'Reviewed UniProtKB:Q12178 assigns Zn(2+) to this protein. Evidence
+      codes: ECO:0000269.'
+    source_locator: /comments/2/cofactors/0
+    eco_code: ECO:0000269
 - id: cofactor-99b40c427dff
   subject: SGD:S000004235
   predicate: has_cofactor
   object: CHEBI:29105
-  description: 'UniProtKB reviewed (Swiss-Prot) annotation. UniProt evidence: not specified'
+  description: Direct structural zinc evidence for the thrombin-cleaved recombinant preparation.
+    This supports the metal assignment but does not quantify native intracellular metal occupancy.
   evidence:
   - reference_id: UniProtKB:Q06549
-    source_assertion: UniProtKB:Q06549 annotates CHEBI:29105 as a cofactor of this protein.
-    source_locator: 'https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_cofactor%2Corganism_id%2Ccc_caution
-      [sha256:1378282d22c5518215707964664b55946f468ba74a227a6ea1bbf27db69ddbc4] #/results/2769/comments/0/cofactors/0'
-  - reference_id: UniProtKB:Q06549
-    source_assertion: UniProtKB:Q06549 has the exact SGD cross-reference SGD:S000004235.
-    source_locator: 'https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_cofactor%2Corganism_id%2Ccc_caution
-      [sha256:1378282d22c5518215707964664b55946f468ba74a227a6ea1bbf27db69ddbc4] #/results/2769/uniProtKBCrossReferences/0'
+    source_assertion: 'Reviewed UniProtKB:Q06549 assigns Zn(2+) to this protein. Evidence
+      codes: none specified on this individual annotation.'
+    source_locator: /comments/3/cofactors/0
+  - reference_id: PMID:15148397
+    source_assertion: Endogenous zinc was used for anomalous phasing; four zinc sites were
+      resolved in the Cdd1 tetramer.
+    source_locator: Structure Determination; Figure 1A and 1D
 - id: cofactor-f7a4694fc802
   subject: SGD:S000001170
   predicate: has_cofactor
   object: CHEBI:18420
-  description: 'UniProtKB reviewed (Swiss-Prot) annotation. UniProt evidence: ECO:0000250
-    Binds 1 Mg(2+) ion per subunit. The magnesium is bound as Mg-PRPP. UniProt note evidence:
-    ECO:0000250'
+  description: Exact individual source annotation, with molecule and evidence grade preserved;
+    no unmeasured catalytic requirement, exclusive location or compartment-specific flux is
+    inferred.
   evidence:
   - reference_id: UniProtKB:P18562
-    source_assertion: UniProtKB:P18562 annotates CHEBI:18420 as a cofactor of this protein.
-    source_locator: 'https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_cofactor%2Corganism_id%2Ccc_caution
-      [sha256:1378282d22c5518215707964664b55946f468ba74a227a6ea1bbf27db69ddbc4] #/results/3318/comments/0/cofactors/0;
-      /results/3318/comments/0/note'
-  - reference_id: UniProtKB:P18562
-    source_assertion: UniProtKB:P18562 has the exact SGD cross-reference SGD:S000001170.
-    source_locator: 'https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_cofactor%2Corganism_id%2Ccc_caution
-      [sha256:1378282d22c5518215707964664b55946f468ba74a227a6ea1bbf27db69ddbc4] #/results/3318/uniProtKBCrossReferences/0'
+    source_assertion: 'Reviewed UniProtKB:P18562 assigns Mg(2+) to this protein. Evidence
+      codes: ECO:0000250.'
+    source_locator: /comments/2/cofactors/0
+    eco_code: ECO:0000250
+- id: pyrimidine-curated-001
+  subject: RHEA:24674
+  predicate: has_input
+  object: CHEBI:17562
+  evidence:
+  - reference_id: RHEA:24674
+    source_assertion: Directed RHEA:24675 assigns CHEBI:17562 to substrates.
+    source_locator: http://rdf.rhea-db.org/24674_L; http://rdf.rhea-db.org/Participant_24674_compound_3062/rh:compound
+  - reference_id: RHEA:24674
+    source_assertion: Directed RHEA:24675 assigns CHEBI:17562 coefficient 1 on the substrates
+      side.
+    source_locator: http://rdf.rhea-db.org/24674_L; http://rdf.rhea-db.org/Participant_24674_compound_3062/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
+- id: pyrimidine-curated-002
+  subject: RHEA:24674
+  predicate: has_input
+  object: CHEBI:30616
+  evidence:
+  - reference_id: RHEA:24674
+    source_assertion: Directed RHEA:24675 assigns CHEBI:30616 to substrates.
+    source_locator: http://rdf.rhea-db.org/24674_L; http://rdf.rhea-db.org/Participant_24674_compound_6372/rh:compound
+  - reference_id: RHEA:24674
+    source_assertion: Directed RHEA:24675 assigns CHEBI:30616 coefficient 1 on the substrates
+      side.
+    source_locator: http://rdf.rhea-db.org/24674_L; http://rdf.rhea-db.org/Participant_24674_compound_6372/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
+- id: pyrimidine-curated-003
+  subject: RHEA:24674
+  predicate: has_output
+  object: CHEBI:60377
+  evidence:
+  - reference_id: RHEA:24674
+    source_assertion: Directed RHEA:24675 assigns CHEBI:60377 to products.
+    source_locator: http://rdf.rhea-db.org/24674_R; http://rdf.rhea-db.org/Participant_24674_compound_3543/rh:compound
+  - reference_id: RHEA:24674
+    source_assertion: Directed RHEA:24675 assigns CHEBI:60377 coefficient 1 on the products
+      side.
+    source_locator: http://rdf.rhea-db.org/24674_R; http://rdf.rhea-db.org/Participant_24674_compound_3543/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
+- id: pyrimidine-curated-004
+  subject: RHEA:24674
+  predicate: has_output
+  object: CHEBI:456216
+  evidence:
+  - reference_id: RHEA:24674
+    source_assertion: Directed RHEA:24675 assigns CHEBI:456216 to products.
+    source_locator: http://rdf.rhea-db.org/24674_R; http://rdf.rhea-db.org/Participant_24674_compound_2710/rh:compound
+  - reference_id: RHEA:24674
+    source_assertion: Directed RHEA:24675 assigns CHEBI:456216 coefficient 1 on the products
+      side.
+    source_locator: http://rdf.rhea-db.org/24674_R; http://rdf.rhea-db.org/Participant_24674_compound_2710/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
+- id: pyrimidine-curated-005
+  subject: RHEA:24674
+  predicate: has_output
+  object: CHEBI:15378
+  evidence:
+  - reference_id: RHEA:24674
+    source_assertion: Directed RHEA:24675 assigns CHEBI:15378 to products.
+    source_locator: http://rdf.rhea-db.org/24674_R; http://rdf.rhea-db.org/Participant_24674_compound_3249/rh:compound
+  - reference_id: RHEA:24674
+    source_assertion: Directed RHEA:24675 assigns CHEBI:15378 coefficient 1 on the products
+      side.
+    source_locator: http://rdf.rhea-db.org/24674_R; http://rdf.rhea-db.org/Participant_24674_compound_3249/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
+- id: pyrimidine-curated-006
+  subject: gomodel:RXN0-361
+  predicate: provides_input_for
+  object: gomodel:CYTDEAM-RXN
+  description: Chemical connection through CHEBI:16040. This does not establish physical enzyme
+    association, substrate channeling, compulsory flux or a shared compartment.
+  evidence:
+  - reference_id: RHEA:27958
+    source_assertion: The modeled upstream activity produces CHEBI:16040.
+    source_locator: http://rdf.rhea-db.org/27958_R; http://rdf.rhea-db.org/Participant_27958_compound_1660/rh:compound
+  - reference_id: RHEA:20605
+    source_assertion: The modeled downstream activity consumes the same CHEBI:16040.
+    source_locator: http://rdf.rhea-db.org/20605_L; http://rdf.rhea-db.org/Participant_20605_compound_1660/rh:compound
+- id: pyrimidine-curated-007
+  subject: gomodel:CYTDEAM-RXN
+  predicate: provides_input_for
+  object: gomodel:URACIL-PRIBOSYLTRANS-RXN
+  description: Chemical connection through CHEBI:17568. This does not establish physical enzyme
+    association, substrate channeling, compulsory flux or a shared compartment.
+  evidence:
+  - reference_id: RHEA:20605
+    source_assertion: The modeled upstream activity produces CHEBI:17568.
+    source_locator: http://rdf.rhea-db.org/20605_R; http://rdf.rhea-db.org/Participant_20605_compound_4063/rh:compound
+  - reference_id: RHEA:13017
+    source_assertion: The modeled downstream activity consumes the same CHEBI:17568.
+    source_locator: http://rdf.rhea-db.org/13017_R; http://rdf.rhea-db.org/Participant_13017_compound_4063/rh:compound
+- id: pyrimidine-curated-008
+  subject: gomodel:URIDINE-NUCLEOSIDASE-RXN
+  predicate: provides_input_for
+  object: gomodel:URACIL-PRIBOSYLTRANS-RXN
+  description: Chemical connection through CHEBI:17568. This does not establish physical enzyme
+    association, substrate channeling, compulsory flux or a shared compartment.
+  evidence:
+  - reference_id: RHEA:15577
+    source_assertion: The modeled upstream activity produces CHEBI:17568.
+    source_locator: http://rdf.rhea-db.org/15577_R; http://rdf.rhea-db.org/Participant_15577_compound_4063/rh:compound
+  - reference_id: RHEA:13017
+    source_assertion: The modeled downstream activity consumes the same CHEBI:17568.
+    source_locator: http://rdf.rhea-db.org/13017_R; http://rdf.rhea-db.org/Participant_13017_compound_4063/rh:compound
+- id: pyrimidine-curated-009
+  subject: gomodel:CYTIDEAM2-RXN
+  predicate: provides_input_for
+  object: gomodel:URIDINE-NUCLEOSIDASE-RXN
+  description: Chemical connection through CHEBI:16704. This does not establish physical enzyme
+    association, substrate channeling, compulsory flux or a shared compartment.
+  evidence:
+  - reference_id: RHEA:16069
+    source_assertion: The modeled upstream activity produces CHEBI:16704.
+    source_locator: http://rdf.rhea-db.org/16069_R; http://rdf.rhea-db.org/Participant_16069_compound_4178/rh:compound
+  - reference_id: RHEA:15577
+    source_assertion: The modeled downstream activity consumes the same CHEBI:16704.
+    source_locator: http://rdf.rhea-db.org/15577_L; http://rdf.rhea-db.org/Participant_15577_compound_4178/rh:compound
+- id: pyrimidine-curated-010
+  subject: gomodel:CYTIDEAM2-RXN
+  predicate: provides_input_for
+  object: gomodel:URIDINEKIN-RXN
+  description: Chemical connection through CHEBI:16704. This does not establish physical enzyme
+    association, substrate channeling, compulsory flux or a shared compartment.
+  evidence:
+  - reference_id: RHEA:16069
+    source_assertion: The modeled upstream activity produces CHEBI:16704.
+    source_locator: http://rdf.rhea-db.org/16069_R; http://rdf.rhea-db.org/Participant_16069_compound_4178/rh:compound
+  - reference_id: RHEA:16825
+    source_assertion: The modeled downstream activity consumes the same CHEBI:16704.
+    source_locator: http://rdf.rhea-db.org/16825_L; http://rdf.rhea-db.org/Participant_16825_compound_4178/rh:compound
+- id: pyrimidine-curated-011
+  subject: RHEA:24674
+  predicate: provides_input_for
+  object: gomodel:RXN-11832
+  description: Chemical connection through CHEBI:60377. This does not establish physical enzyme
+    association, substrate channeling, compulsory flux or a shared compartment. The Ura6 assignment
+    for this CMP reaction remains disputed; physiological route completion is not established.
+  evidence:
+  - reference_id: RHEA:24674
+    source_assertion: The modeled upstream activity produces CHEBI:60377.
+    source_locator: http://rdf.rhea-db.org/24674_R; http://rdf.rhea-db.org/Participant_24674_compound_3543/rh:compound
+  - reference_id: RHEA:11600
+    source_assertion: The modeled downstream activity consumes the same CHEBI:60377.
+    source_locator: http://rdf.rhea-db.org/11600_L; http://rdf.rhea-db.org/Participant_11600_compound_3543/rh:compound
+- id: pyrimidine-curated-012
+  subject: gomodel:RXN-11832
+  predicate: provides_input_for
+  object: gomodel:CDPKIN-RXN
+  description: Chemical connection through CHEBI:58069. This does not establish physical enzyme
+    association, substrate channeling, compulsory flux or a shared compartment. The Ura6 assignment
+    for this CMP reaction remains disputed; physiological route completion is not established.
+  evidence:
+  - reference_id: RHEA:11600
+    source_assertion: The modeled upstream activity produces CHEBI:58069.
+    source_locator: http://rdf.rhea-db.org/11600_R; http://rdf.rhea-db.org/Participant_11600_compound_1585/rh:compound
+  - reference_id: RHEA:25237
+    source_assertion: The modeled downstream activity consumes the same CHEBI:58069.
+    source_locator: http://rdf.rhea-db.org/25237_L; http://rdf.rhea-db.org/Participant_25237_compound_1585/rh:compound
+- id: pyrimidine-curated-013
+  subject: SGD:S000005295
+  predicate: enables
+  object: RHEA:24674
+  evidence:
+  - reference_id: PMID:10501935
+    source_assertion: ATP-containing kinase assays detect cytidine and uridine phosphorylation
+      in URK1 extracts; loss in urk1 mutants supports the gene assignment.
+    source_locator: 'Materials and Methods: enzyme assays; Results: URK1 gene; Figure 7'
+  - reference_id: UniProtKB:P27515
+    source_assertion: The reviewed Urk1 entry assigns ATP-dependent cytidine and uridine phosphorylation
+      as distinct reactions.
+    source_locator: /comments/1; /comments/2
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: FL100-derived isogenic salvage mutants, including IRC103-8C urk1 and IRC103-9C
+      URK1; crude extracts at 37 C, pH 7.5 with ATP, and TLC nucleotide detection. Downstream
+      CDP/UDP spots do not identify the nucleotide-monophosphate kinase.
+    evidence:
+    - reference_id: PMID:10501935
+      source_assertion: FL100-derived isogenic salvage mutants, including IRC103-8C urk1 and
+        IRC103-9C URK1; crude extracts at 37 C, pH 7.5 with ATP, and TLC nucleotide detection.
+        Downstream CDP/UDP spots do not identify the nucleotide-monophosphate kinase.
+      source_locator: 'Materials and Methods: enzyme assays; Table 1; Figure 7'
+  description: ATP-dependent Urk1 activity supported by mutant extracts and current reaction
+    annotation. This does not establish use of GTP by the separately retained original CYTIDINEKIN-RXN
+    activity.
+- id: pyrimidine-curated-014
+  subject: RHEA:24674
+  predicate: part_of
+  object: gomodel:YeastPathways_YEAST-RNT-SALV
+  description: Primary-supported salvage-pathway membership for the added ATP-dependent activity;
+    source-issued GTP activity remains separately auditable.
+  evidence:
+  - reference_id: PMID:10501935
+    source_assertion: The investigated salvage pathway includes Urk1-mediated ATP-dependent
+      cytidine phosphorylation.
+    source_locator: 'Figure 2; Figure 7; Results: URK1 gene'
+- id: pyrimidine-curated-015
+  subject: CHEBI:17562
+  predicate: inhibits
+  object: gomodel:URIDINE-NUCLEOSIDASE-RXN
+  description: Substrate competition affecting Urh1-mediated uridine hydrolysis under the
+    measured conditions. Cytidine is also an Urh1 substrate in a separate reaction; no universal
+    inhibition of all Urh1 activities or cellular threshold is asserted. Crude extracts at
+    37 C, pH 7.5; inconsistent assay-strain descriptions prevent assignment to an exact purified
+    S288c preparation.
+  evidence:
+  - reference_id: PMID:12111094
+    source_assertion: Cytidine inhibits the uridine hydrolysis assay noncompetitively, with
+      a reported apparent Ki of 2 mM in the tested extracts.
+    source_locator: 'Table 2; Results: substrate specificity'
+  - reference_id: PMID:12111094
+    source_assertion: The inhibitory assay uses crude-extract uridine hydrolysis at 37 C and
+      pH 7.5; no purified reference-protein identity is established.
+    source_locator: 'Materials and Methods: enzyme assays; Table 2'
 source_mappings:
 - subject_id: SGD:S000002808
   subject_label: URH1 Scer
@@ -988,7 +1694,7 @@ source_mappings:
   mapping_justification: semapv:UnspecifiedMatching
   confidence: '1.0'
   source_pathway_id: gomodel:YeastPathways_YEAST-RNT-SALV
-  source_element_id: '#/results/2585/uniProtKBCrossReferences/0'
+  source_element_id: https://rest.uniprot.org/uniprotkb/Q04179.json#/uniProtKBCrossReferences/20
 - subject_id: SGD:S000005295
   subject_label: URK1 Scer
   predicate_id: skos:exactMatch
@@ -997,7 +1703,7 @@ source_mappings:
   mapping_justification: semapv:UnspecifiedMatching
   confidence: '1.0'
   source_pathway_id: gomodel:YeastPathways_YEAST-RNT-SALV
-  source_element_id: '#/results/761/uniProtKBCrossReferences/0'
+  source_element_id: https://rest.uniprot.org/uniprotkb/P27515.json#/uniProtKBCrossReferences/22
 - subject_id: SGD:S000001550
   subject_label: YNK1 Scer
   predicate_id: skos:exactMatch
@@ -1006,7 +1712,7 @@ source_mappings:
   mapping_justification: semapv:UnspecifiedMatching
   confidence: '1.0'
   source_pathway_id: gomodel:YeastPathways_YEAST-RNT-SALV
-  source_element_id: '#/results/1183/uniProtKBCrossReferences/0'
+  source_element_id: https://rest.uniprot.org/uniprotkb/P36010.json#/uniProtKBCrossReferences/22
 - subject_id: SGD:S000001507
   subject_label: URA6 Scer
   predicate_id: skos:exactMatch
@@ -1015,7 +1721,7 @@ source_mappings:
   mapping_justification: semapv:UnspecifiedMatching
   confidence: '1.0'
   source_pathway_id: gomodel:YeastPathways_YEAST-RNT-SALV
-  source_element_id: '#/results/422/uniProtKBCrossReferences/0'
+  source_element_id: https://rest.uniprot.org/uniprotkb/P15700.json#/uniProtKBCrossReferences/23
 - subject_id: SGD:S000006266
   subject_label: FCY1 Scer
   predicate_id: skos:exactMatch
@@ -1024,7 +1730,7 @@ source_mappings:
   mapping_justification: semapv:UnspecifiedMatching
   confidence: '1.0'
   source_pathway_id: gomodel:YeastPathways_YEAST-RNT-SALV
-  source_element_id: '#/results/3006/uniProtKBCrossReferences/0'
+  source_element_id: https://rest.uniprot.org/uniprotkb/Q12178.json#/uniProtKBCrossReferences/36
 - subject_id: SGD:S000004235
   subject_label: CDD1 Scer
   predicate_id: skos:exactMatch
@@ -1033,7 +1739,7 @@ source_mappings:
   mapping_justification: semapv:UnspecifiedMatching
   confidence: '1.0'
   source_pathway_id: gomodel:YeastPathways_YEAST-RNT-SALV
-  source_element_id: '#/results/2769/uniProtKBCrossReferences/0'
+  source_element_id: https://rest.uniprot.org/uniprotkb/Q06549.json#/uniProtKBCrossReferences/22
 - subject_id: SGD:S000001170
   subject_label: FUR1 Scer
   predicate_id: skos:exactMatch
@@ -1042,49 +1748,187 @@ source_mappings:
   mapping_justification: semapv:UnspecifiedMatching
   confidence: '1.0'
   source_pathway_id: gomodel:YeastPathways_YEAST-RNT-SALV
-  source_element_id: '#/results/3318/uniProtKBCrossReferences/0'
+  source_element_id: https://rest.uniprot.org/uniprotkb/P18562.json#/uniProtKBCrossReferences/23
 references:
 - id: gomodel:YeastPathways_YEAST-RNT-SALV
   title: 'SGD GO-CAM salvage pathways of pyrimidine ribonucleotides - imported from: Saccharomyces
     Genome Database'
   url: https://current.geneontology.org/products/json/noctua-models-json.tgz
-  source_sha256: 7a6999245e9265f2167d6e47c7565adb17433ad26611f1a877dc79564279523b
-  source_version: Pinned Noctua JSON archive; model date 2024-07-15; member ./YeastPathways_YEAST-RNT-SALV.json
+  source_sha256: a68c94e10d046c1047f9d8056f5f0bcbb8551f93c88980daf59173db036b46ab
+  source_version: Exact native GO-CAM model from the hash-verified retained archive, model
+    date 2024-07-15; every biological individual and retained fact inspected. Source imports,
+    rule inferences and historical exclusions remain distinguishable from primary evidence.
 - id: UniProtKB:Q04179
-  title: Reviewed UniProtKB Q04179 location annotations
-  url: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id
-  source_version: UniProt release 2026_03
-  source_sha256: 95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+  title: Uridine nucleosidase
+  url: https://rest.uniprot.org/uniprotkb/Q04179.json
+  source_version: Original reviewed S288c entry 174, sequence 2, annotation 2026-11-04. Exact
+    SGD identity and scientific annotations inspected; reference identity is distinct from
+    experimental strain or construct.
+  source_sha256: 74927fe1db243da90a745e17d425d9d3f24345f45dfd4fb90139addce9bc3171
 - id: UniProtKB:P27515
-  title: Reviewed UniProtKB P27515 location annotations
-  url: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id
-  source_version: UniProt release 2026_03
-  source_sha256: 95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+  title: Uridine kinase
+  url: https://rest.uniprot.org/uniprotkb/P27515.json
+  source_version: Original reviewed S288c entry 199, sequence 1, annotation 2026-11-04. Exact
+    SGD identity and scientific annotations inspected; reference identity is distinct from
+    experimental strain or construct.
+  source_sha256: 6d9301a9c1bee40bfab821511904f4549a85555db6dc09f29433cd006f38df2e
 - id: UniProtKB:P36010
-  title: Reviewed UniProtKB P36010 location annotations
-  url: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id
-  source_version: UniProt release 2026_03
-  source_sha256: 95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+  title: Nucleoside diphosphate kinase
+  url: https://rest.uniprot.org/uniprotkb/P36010.json
+  source_version: Original reviewed S288c entry 201, sequence 1, annotation 2026-11-04. Exact
+    SGD identity and scientific annotations inspected; reference identity is distinct from
+    experimental strain or construct.
+  source_sha256: 3b6bee2bcdd6d60f83dbd1dc9ebc869e4a2d3768ff760e9fccdc01dd90464733
 - id: UniProtKB:P15700
-  title: Reviewed UniProtKB P15700 location annotations
-  url: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id
-  source_version: UniProt release 2026_03
-  source_sha256: 95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+  title: Uridylate kinase
+  url: https://rest.uniprot.org/uniprotkb/P15700.json
+  source_version: Original reviewed S288c entry 218, sequence 1, annotation 2026-11-04. Exact
+    SGD identity and scientific annotations inspected; reference identity is distinct from
+    experimental strain or construct.
+  source_sha256: 30b0b98f2aa338a46dadfbaacdc5b532c408f6c82db0047a5fdc6ee76021ac10
 - id: UniProtKB:Q12178
-  title: Reviewed UniProtKB Q12178 location annotations
-  url: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id
-  source_version: UniProt release 2026_03
-  source_sha256: 95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+  title: Cytosine deaminase
+  url: https://rest.uniprot.org/uniprotkb/Q12178.json
+  source_version: Original reviewed S288c entry 198, sequence 1, annotation 2026-11-04. Exact
+    SGD identity and scientific annotations inspected; reference identity is distinct from
+    experimental strain or construct.
+  source_sha256: 4ae190d99ec9228024fc65eef63109c914e6ab5093d07ce985a1dbdc62601e00
 - id: UniProtKB:Q06549
-  title: UniProtKB Q06549 cofactor annotations
-  url: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_cofactor%2Corganism_id%2Ccc_caution
-  source_version: '2026_03'
-  source_sha256: 1378282d22c5518215707964664b55946f468ba74a227a6ea1bbf27db69ddbc4
+  title: Cytidine deaminase
+  url: https://rest.uniprot.org/uniprotkb/Q06549.json
+  source_version: Original reviewed S288c entry 201, sequence 1, annotation 2026-11-04. Exact
+    SGD identity and scientific annotations inspected; reference identity is distinct from
+    experimental strain or construct.
+  source_sha256: bb393ee2d5e26e5b5ace061e1358a262841902d900d283d62d8610d9cb0e7b5b
 - id: UniProtKB:P18562
-  title: UniProtKB P18562 cofactor annotations
-  url: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_cofactor%2Corganism_id%2Ccc_caution
-  source_version: '2026_03'
-  source_sha256: 1378282d22c5518215707964664b55946f468ba74a227a6ea1bbf27db69ddbc4
+  title: Uracil phosphoribosyltransferase
+  url: https://rest.uniprot.org/uniprotkb/P18562.json
+  source_version: Original reviewed S288c entry 193, sequence 2, annotation 2026-11-04. Exact
+    SGD identity and scientific annotations inspected; reference identity is distinct from
+    experimental strain or construct.
+  source_sha256: 231fbc0c9640ca9c381bf7afd0bef82fdbc6b50d7d6713ddb882a11350eac03b
+- id: RHEA:11600
+  source_sha256: 969c3fdf639964a897288e946c7d86609bc87d37387c0649f5258965839329f7
+  source_version: Rhea 142 original family closure and selected direction, balanced against
+    ChEBI 255. A chemical interpretation matched to an activity is not a native exactMatch
+    or organism-specific assay.
+  title: Rhea 11600
+  url: https://www.rhea-db.org/rhea/11600
+- id: RHEA:13017
+  source_sha256: 969c3fdf639964a897288e946c7d86609bc87d37387c0649f5258965839329f7
+  source_version: Rhea 142 original family closure and selected direction, balanced against
+    ChEBI 255. A chemical interpretation matched to an activity is not a native exactMatch
+    or organism-specific assay.
+  title: Rhea 13017
+  url: https://www.rhea-db.org/rhea/13017
+- id: RHEA:15577
+  source_sha256: 969c3fdf639964a897288e946c7d86609bc87d37387c0649f5258965839329f7
+  source_version: Rhea 142 original family closure and selected direction, balanced against
+    ChEBI 255. A chemical interpretation matched to an activity is not a native exactMatch
+    or organism-specific assay.
+  title: Rhea 15577
+  url: https://www.rhea-db.org/rhea/15577
+- id: RHEA:16069
+  source_sha256: 969c3fdf639964a897288e946c7d86609bc87d37387c0649f5258965839329f7
+  source_version: Rhea 142 original family closure and selected direction, balanced against
+    ChEBI 255. A chemical interpretation matched to an activity is not a native exactMatch
+    or organism-specific assay.
+  title: Rhea 16069
+  url: https://www.rhea-db.org/rhea/16069
+- id: RHEA:16825
+  source_sha256: 969c3fdf639964a897288e946c7d86609bc87d37387c0649f5258965839329f7
+  source_version: Rhea 142 original family closure and selected direction, balanced against
+    ChEBI 255. A chemical interpretation matched to an activity is not a native exactMatch
+    or organism-specific assay.
+  title: Rhea 16825
+  url: https://www.rhea-db.org/rhea/16825
+- id: RHEA:20605
+  source_sha256: 969c3fdf639964a897288e946c7d86609bc87d37387c0649f5258965839329f7
+  source_version: Rhea 142 original family closure and selected direction, balanced against
+    ChEBI 255. A chemical interpretation matched to an activity is not a native exactMatch
+    or organism-specific assay.
+  title: Rhea 20605
+  url: https://www.rhea-db.org/rhea/20605
+- id: RHEA:24674
+  source_sha256: 969c3fdf639964a897288e946c7d86609bc87d37387c0649f5258965839329f7
+  source_version: Rhea 142 original family closure and selected direction, balanced against
+    ChEBI 255. A chemical interpretation matched to an activity is not a native exactMatch
+    or organism-specific assay.
+  title: Rhea 24674
+  url: https://www.rhea-db.org/rhea/24674
+- id: RHEA:25237
+  source_sha256: 969c3fdf639964a897288e946c7d86609bc87d37387c0649f5258965839329f7
+  source_version: Rhea 142 original family closure and selected direction, balanced against
+    ChEBI 255. A chemical interpretation matched to an activity is not a native exactMatch
+    or organism-specific assay.
+  title: Rhea 25237
+  url: https://www.rhea-db.org/rhea/25237
+- id: RHEA:27958
+  source_sha256: 969c3fdf639964a897288e946c7d86609bc87d37387c0649f5258965839329f7
+  source_version: Rhea 142 original family closure and selected direction, balanced against
+    ChEBI 255. A chemical interpretation matched to an activity is not a native exactMatch
+    or organism-specific assay.
+  title: Rhea 27958
+  url: https://www.rhea-db.org/rhea/27958
+- id: RHEA:28162
+  source_sha256: 969c3fdf639964a897288e946c7d86609bc87d37387c0649f5258965839329f7
+  source_version: Rhea 142 original family closure and selected direction, balanced against
+    ChEBI 255. A chemical interpretation matched to an activity is not a native exactMatch
+    or organism-specific assay.
+  title: Rhea 28162
+  url: https://www.rhea-db.org/rhea/28162
+- id: PMID:1333436
+  source_sha256: 36f6a4f3a565ba81c4ccef60b9adddd0aef31528f1dea9e49b9e2722aeeeb097
+  source_version: Complete indexed primary abstract inspected. Full experimental Methods and
+    figures are not established by this artifact.
+  title: 'The adenylate kinase family in yeast: identification of URA6 as a multicopy suppressor
+    of deficiency in major AMP kinase.'
+  url: https://pubmed.ncbi.nlm.nih.gov/1333436/
+- id: PMID:2172245
+  source_sha256: 537d72ff6cf85a7ee573cbe8fa3e5a46fae4bce4c653dc9a598425266f930a9b
+  source_version: Complete indexed primary abstract inspected. Full experimental Methods and
+    figures are not established by this artifact.
+  title: Purification and characterization of Saccharomyces cerevisiae uridine monophosphate
+    kinase.
+  url: https://pubmed.ncbi.nlm.nih.gov/2172245/
+- id: PMID:8391780
+  source_sha256: 045e0dc068670ba7b6f79ab07457752755f5fd30c69070fcc4a36176d2f4bb14
+  source_version: Complete indexed primary abstract inspected. Full experimental Methods and
+    figures are not established by this artifact.
+  title: Characteristics, substrate analysis, and intracellular location of Saccharomyces
+    cerevisiae UMP kinase.
+  url: https://pubmed.ncbi.nlm.nih.gov/8391780/
+- id: PMID:10501935
+  source_sha256: e150ed5d19b2e0dd759f1673a47be85bdea14049f133b41f72900c71491de65f
+  source_version: Original publisher PDF; complete main scientific text and Methods inspected,
+    with original pathway and kinase figures checked. FL100-derived genetic backgrounds and
+    ATP-dependent crude-extract kinase assays are distinct from current S288c reference identities.
+  title: 'New insights into the pyrimidine salvage pathway of Saccharomyces cerevisiae: requirement
+    of six genes for cytidine metabolism.'
+  url: https://pubmed.ncbi.nlm.nih.gov/10501935/
+- id: PMID:12111094
+  source_sha256: 7c1b341a447ea8b3c4b78f565646d986f9b3213e576c9845a4ac0c075c05ec37
+  source_version: Original publisher PDF; main scientific text and Methods, Tables 1-4 and
+    original Table 2/Figure 4/Table 3 inspected. Crude-extract uridine and cytidine hydrolysis,
+    H254A mutation and substrate competition retain experimental scope.
+  title: The URH1 uridine ribohydrolase of Saccharomyces cerevisiae.
+  url: https://pubmed.ncbi.nlm.nih.gov/12111094/
+- id: PMID:15148397
+  source_sha256: e770279ac607618e49fbea1ebe955d8015558bb036f25c4b80fac10a691da7a0
+  source_version: Derived primary PMC text; complete Methods and Cdd1-relevant Results and
+    captions inspected. Original figure pixels were not checked. Tetrameric Cdd1 is distinguished
+    from engineered dimers and human comparative models.
+  title: The structure of a yeast RNA-editing deaminase provides insight into the fold and
+    function of activation-induced deaminase and APOBEC-1
+  url: https://pubmed.ncbi.nlm.nih.gov/15148397/
+- id: PMID:2189783
+  source_sha256: d91faa376a5330ff31dc588f6b79d0a79118849b37dd5592390cd5696b52c7fc
+  source_version: Complete indexed primary abstract inspected through web access. Historical
+    FL100 gene sequence and extract assays are distinct from the modern S288c reference; complete
+    Methods and figures unavailable.
+  title: 'The FUR1 gene of Saccharomyces cerevisiae: cloning, structure and expression of
+    wild-type and mutant alleles.'
+  url: https://pubmed.ncbi.nlm.nih.gov/2189783/
 curation_history:
 - timestamp: '2026-10-05T06:05:08Z'
   curator: Codex
