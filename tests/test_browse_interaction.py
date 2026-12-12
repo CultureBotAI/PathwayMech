@@ -5,6 +5,22 @@ import subprocess
 from pathlib import Path
 
 import pytest
+import yaml
+
+from scripts.adhoc.check_record_content_browser import source_vectors
+
+
+def test_source_check_discovers_nested_records(tmp_path):
+    nested = tmp_path / "group"
+    nested.mkdir()
+    (tmp_path / "empty.yaml").mkdir()
+    for folder, identifier in [(tmp_path, "example:root"), (nested, "example:nested")]:
+        (folder / "record.yaml").write_text(yaml.safe_dump({
+            "id": identifier, "participants": [], "references": [],
+        }))
+    vectors = source_vectors(tmp_path)
+    assert set(vectors) == {"example:root", "example:nested"}
+    assert all(state == "missing" for vector in vectors.values() for state in vector.values())
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="Node is needed to execute browser logic")

@@ -188,6 +188,56 @@ class SiteError(ValueError):
     """The records cannot be rendered to one unambiguous site."""
 
 
+# Order and keys are shared by card strips, the legend, controls and bookmarks.
+BROWSE_CONTENT = {
+    "publications": ("Pub", "Publication IDs", "references"),
+    "protein-grounded": ("Prot", "Protein participants", "participants"),
+    "reaction-mechanisms": ("Rxn", "Detailed reaction mechanisms", "reaction_mechanisms"),
+    "gene-clusters": ("BGC", "Biosynthetic gene clusters", "gene_clusters"),
+}
+
+CONTENT_STATES = {
+    "present": ("+", "Present"),
+    "missing": ("−", "Not recorded"),
+    "unassessed": ("?", "Not assessed"),
+}
+
+
+def _browse_content(record: object, grounding: list[str]) -> dict[str, str]:
+    """Validated records have full lists, including empty lists for omitted optional sections."""
+    flags = set(grounding)
+    for reference in getattr(record, "references", None) or []:
+        identifier = reference["id"]
+        # Legacy detail links can escape spaces, while a publication CURIE cannot contain one.
+        if (identifier.startswith(("PMID:", "DOI:"))
+                and not re.search(r"\s", identifier) and _reference_url(identifier)):
+            flags.add("publications")
+            break
+    states = {}
+    for key, (_, _, source_field) in BROWSE_CONTENT.items():
+        if getattr(record, source_field, None) is None:
+            states[key] = "unassessed"
+        else:
+            states[key] = "present" if key in flags else "missing"
+    return states
+
+
+def _content_vector(content: dict[str, str]) -> str:
+    cells = []
+    description = []
+    for key, (short, label, _) in BROWSE_CONTENT.items():
+        state = content[key]
+        mark, meaning = CONTENT_STATES[state]
+        title = f"{label}: {meaning.lower()}"
+        description.append(title)
+        cells.append(
+            f'<span class="content-cell" data-feature="{key}" data-state="{state}" '
+            f'aria-hidden="true" title="{title}">{mark}{short}</span>'
+        )
+    return (f'<span class="content-vector" role="img" aria-label="{". ".join(description)}">'
+            + "".join(cells) + "</span>")
+
+
 def _record_facets(record: object) -> tuple[str, list[str], list[str]]:
     kind = record_kind(record)
     taxa = sorted({
@@ -199,7 +249,7 @@ def _record_facets(record: object) -> tuple[str, list[str], list[str]]:
     has_protein = any(
         str(p.get("id", "")).startswith("UniProtKB:")
         or p.get("category") in {"protein", "gene_product"}
-        for p in getattr(record, "participants", [])
+        for p in (getattr(record, "participants", None) or [])
     )
     if has_protein:
         grounding.append("protein-grounded")
@@ -221,6 +271,7 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
     rows = []
     all_kinds: set[str] = set()
     taxon_counts: dict[str, int] = {}
+    content_counts = {key: dict.fromkeys(CONTENT_STATES, 0) for key in BROWSE_CONTENT}
     for record in sorted(records, key=lambda r: (plain_label(r.label).casefold(), r.id)):
         slug = _slug(record.id)
         # Compared without case: on a case-insensitive filesystem two slugs that
@@ -231,6 +282,10 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
                 f"{other} and {record.id} both render to pages/records/{slug}.html"
             )
         kind, taxa, grounding = _record_facets(record)
+        content = _browse_content(record, grounding)
+        for key, state in content.items():
+            content_counts[key][state] += 1
+        content_attr = "|".join(f"{key}:{state}" for key, state in content.items())
         all_kinds.add(kind)
         for t in taxa:
             taxon_counts[t] = taxon_counts.get(t, 0) + 1
@@ -244,10 +299,12 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
         rows.append(
             f'<li data-search="{search}" data-label="{label_attr}" data-id="{id_attr}" '
             f'data-edges="{edge_count}" data-type="{type_attr}" '
-            f'data-taxa="{taxa_attr}" data-grounding="{grounding_attr}">'
+            f'data-taxa="{taxa_attr}" data-grounding="{grounding_attr}" '
+            f'data-content="{content_attr}">'
             f'<a href="records/{slug}.html">'
             f'<strong>{label_html(record.label)}</strong>'
-            f"<span>{html.escape(record.id)} — {record_kind(record)}</span></a></li>"
+            f"<span>{html.escape(record.id)} — {record_kind(record)}</span>"
+            f"{_content_vector(content)}</a></li>"
         )
         source_path = (source_paths or {}).get(record.id)
         files[f"records/{slug}.html"] = _record_page(
@@ -265,9 +322,18 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
         '<a href="index.html">PathwayMech</a> <span aria-hidden="true">/</span> '
         '<span aria-current="page">Browse pathways</span></nav>'
         '<div class="browse-layout">'
-        + _browse_controls(sorted_kinds, sorted_taxa)
+        + _browse_controls(sorted_kinds, sorted_taxa, content_counts)
         + '<div class="browse-results">'
-        + f'<ul class="record-list" id="pathway-list">{browse_body}</ul>'
+        + '<section class="content-key" aria-label="Record content legend">'
+        + '<strong>Record content</strong>'
+        + '<p>' + ' · '.join(f"{mark} {label}" for mark, label in CONTENT_STATES.values())
+        + '</p><dl>'
+        + "".join(f'<div><dt>{short}</dt><dd>{label}</dd></div>'
+                  for short, label, _ in BROWSE_CONTENT.values())
+        + '</dl><p class="content-note">Publication IDs include PMID and DOI references.</p>'
+        + '</section>'
+        + '<ul class="record-list" id="pathway-list" data-content-profile="pathway-v1">'
+        + browse_body + '</ul>'
         + "</div></div>"
     )
     text_map = _load_or_fallback_corpus_map(records, root)
@@ -1148,16 +1214,28 @@ aria-label="Toggle dark mode">Theme</button>
 
 
 def _browse_controls(
-    kinds: list[str] | None = None,
-    taxa: list[str] | None = None,
+    kinds: list[str],
+    taxa: list[str],
+    content_counts: dict[str, dict[str, int]],
 ) -> str:
     kind_opts = "".join(
         f'<option value="{html.escape(k, quote=True)}">{html.escape(k)}</option>'
-        for k in (kinds or [])
+        for k in kinds
     )
     taxon_opts = "".join(
         f'<option value="{html.escape(t, quote=True)}">{html.escape(t)}</option>'
-        for t in (taxa or [])[:150]
+        for t in taxa[:150]
+    )
+    content_selects = "".join(
+        f'<div class="facet-group"><label for="content-{key}">{label}</label>'
+        f'<select id="content-{key}" data-content-filter="{key}"><option value="">Any</option>'
+        + "".join(f'<option value="{state}"'
+                  + (' disabled' if state == "unassessed" and not content_counts[key][state]
+                     else '')
+                  + f'>{meaning} ({content_counts[key][state]})</option>'
+                  for state, (_, meaning) in CONTENT_STATES.items())
+        + '</select></div>'
+        for key, (_, label, _) in BROWSE_CONTENT.items()
     )
     return f"""<aside class="facet-sidebar" aria-label="Pathway filters">
 <form id="pathway-search" class="facet-form" hidden>
@@ -1180,16 +1258,11 @@ placeholder="e.g. methanogenesis, MetaCyc...">
       {taxon_opts}
     </select>
   </div>
-  <div class="facet-group">
-    <label for="pathway-grounding">Grounding &amp; mechanism</label>
-    <select id="pathway-grounding">
-      <option value="">All records</option>
-      <option value="protein-grounded">Protein-grounded (UniProtKB)</option>
-      <option value="reaction-mechanisms">Detailed reaction mechanisms</option>
-      <option value="gene-clusters">Biosynthetic gene clusters</option>
-      <option value="curated-edges">Curated mechanistic edges</option>
-    </select>
-  </div>
+  <fieldset class="content-filters"><legend>Record content</legend>
+    <p class="content-note">Counts cover the full catalogue.</p>
+    {content_selects}
+    <p id="legacy-grounding" hidden>Linked filter: curated mechanistic edges.</p>
+  </fieldset>
   <div class="facet-group">
     <label for="pathway-sort">Sort pathways</label>
     <select id="pathway-sort">
@@ -1218,7 +1291,9 @@ document.addEventListener('DOMContentLoaded', function () {{
   const query = document.getElementById('pathway-query');
   const typeFilter = document.getElementById('pathway-type');
   const taxonFilter = document.getElementById('pathway-taxon');
-  const groundingFilter = document.getElementById('pathway-grounding');
+  const contentFilters = Array.from(document.querySelectorAll('select[data-content-filter]'));
+  const legacyNote = document.getElementById('legacy-grounding');
+  let requireCuratedEdges = false;
   const sortSelect = document.getElementById('pathway-sort');
   const listEl = document.getElementById('pathway-list');
   const themeBtn = document.getElementById('theme-toggle');
@@ -1241,7 +1316,7 @@ document.addEventListener('DOMContentLoaded', function () {{
     const term = query.value.trim().toLowerCase();
     const typeVal = typeFilter ? typeFilter.value : '';
     const taxonVal = taxonFilter ? taxonFilter.value : '';
-    const groundingVal = groundingFilter ? groundingFilter.value : '';
+    const selected = contentFilters.filter(control => control.value);
     const sortVal = sortSelect ? sortSelect.value : 'label-asc';
     let count = 0;
     rows.forEach(row => {{
@@ -1251,9 +1326,12 @@ document.addEventListener('DOMContentLoaded', function () {{
       const matchesType = !typeVal || (row.dataset.type || '') === typeVal;
       const rTaxa = (row.dataset.taxa || '').split('|');
       const matchesTaxon = !taxonVal || rTaxa.includes(taxonVal);
-      const rGround = (row.dataset.grounding || '').split('|');
-      const matchesGrounding = !groundingVal || rGround.includes(groundingVal);
-      row.hidden = !(matchesTerm && matchesType && matchesTaxon && matchesGrounding);
+      const content = (row.dataset.content || '').split('|');
+      const matchesContent = selected.every(control =>
+        content.includes(control.dataset.contentFilter + ':' + control.value));
+      const matchesEdges = !requireCuratedEdges ||
+        (row.dataset.grounding || '').split('|').includes('curated-edges');
+      row.hidden = !(matchesTerm && matchesType && matchesTaxon && matchesContent && matchesEdges);
       if (!row.hidden) count += 1;
     }});
     if (listEl && listEl.appendChild && sortSelect) {{
@@ -1292,11 +1370,15 @@ document.addEventListener('DOMContentLoaded', function () {{
     }} else {{
       url.searchParams.delete('taxon');
     }}
-    if (groundingFilter && groundingFilter.value) {{
-      url.searchParams.set('grounding', groundingFilter.value);
-    }} else {{
-      url.searchParams.delete('grounding');
-    }}
+    url.searchParams.delete('has');
+    url.searchParams.delete('missing');
+    url.searchParams.delete('unassessed');
+    contentFilters.forEach(control => {{
+      if (control.value) url.searchParams.append(
+        control.value === 'present' ? 'has' : control.value, control.dataset.contentFilter);
+    }});
+    if (requireCuratedEdges) url.searchParams.set('grounding', 'curated-edges');
+    else url.searchParams.delete('grounding');
     if (sortSelect && sortSelect.value && sortSelect.value !== 'label-asc') {{
       url.searchParams.set('sort', sortSelect.value);
     }} else {{
@@ -1310,12 +1392,23 @@ document.addEventListener('DOMContentLoaded', function () {{
     query.value = params.get('q') || '';
     if (typeFilter) typeFilter.value = params.get('type') || '';
     if (taxonFilter) taxonFilter.value = params.get('taxon') || '';
-    if (groundingFilter) groundingFilter.value = params.get('grounding') || '';
+    const present = new Set(params.getAll('has'));
+    const missing = new Set(params.getAll('missing'));
+    const unassessed = new Set(params.getAll('unassessed'));
+    const legacy = params.get('grounding');
+    if (legacy) present.add(legacy);
+    requireCuratedEdges = legacy === 'curated-edges';
+    legacyNote.hidden = !requireCuratedEdges;
+    contentFilters.forEach(control => {{
+      const key = control.dataset.contentFilter;
+      control.value = missing.has(key) ? 'missing' : present.has(key) ? 'present'
+        : unassessed.has(key) ? 'unassessed' : '';
+    }});
     if (sortSelect) sortSelect.value = params.get('sort') || 'label-asc';
     filter();
   }}
   query.addEventListener('input', remember);
-  [typeFilter, taxonFilter, groundingFilter, sortSelect].forEach(el => {{
+  [typeFilter, taxonFilter, ...contentFilters, sortSelect].forEach(el => {{
     if (el) el.addEventListener('change', remember);
   }});
   window.addEventListener('pageshow', restore);
@@ -1325,7 +1418,9 @@ document.addEventListener('DOMContentLoaded', function () {{
     query.value = '';
     if (typeFilter) typeFilter.value = '';
     if (taxonFilter) taxonFilter.value = '';
-    if (groundingFilter) groundingFilter.value = '';
+    contentFilters.forEach(control => {{ control.value = ''; }});
+    requireCuratedEdges = false;
+    legacyNote.hidden = true;
     if (sortSelect) sortSelect.value = 'label-asc';
     remember();
     query.focus();
@@ -2205,9 +2300,9 @@ aria-label="2D ESM-2 sequence embedding scatter plot"></canvas>
 def _reference_url(identifier: str) -> str | None:
     """Resolve only citation namespaces with a known public source route."""
     prefix, _, local_id = identifier.partition(":")
-    if prefix == "PMID" and local_id.isdigit():
+    if prefix == "PMID" and re.fullmatch(r"[0-9]+", local_id):
         return f"https://pubmed.ncbi.nlm.nih.gov/{local_id}/"
-    if prefix == "DOI" and local_id.startswith("10.") and "/" in local_id:
+    if prefix == "DOI" and re.fullmatch(r"10\.[^/\s]+/.*\S.*", local_id):
         return "https://doi.org/" + quote(local_id, safe="/")
     if prefix == "RHEA" and local_id.isdigit():
         return f"https://www.rhea-db.org/rhea/{local_id}"
