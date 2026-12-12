@@ -55,6 +55,43 @@ def check_results(page, expected, total):
     expect(page.locator("#pathway-status")).to_contain_text(f"{len(expected)} of {total}")
 
 
+def check_short_desktop(page, url):
+    """Exercise the sidebar while the document is halfway through a long catalogue."""
+    page.goto(url)
+    ids = set(card_vectors(page))
+    page.locator('[data-content-filter="gene-clusters"]').select_option("missing")
+    page.evaluate("window.scrollTo(0, document.documentElement.scrollHeight / 2)")
+    page.wait_for_function("window.scrollY > innerHeight")
+    mid_list = page.evaluate("window.scrollY")
+    sidebar = page.locator(".facet-sidebar")
+    bounds = sidebar.bounding_box()
+    assert bounds and 0 <= bounds["y"] < 120, "Desktop filters left the viewport"
+    page.mouse.move(bounds["x"] + 30, bounds["y"] + 100)
+    page.mouse.wheel(0, 560)
+    reset = page.locator('#pathway-search [type="reset"]')
+    status = page.locator("#pathway-status")
+    bottom_link = sidebar.get_by_role("link", name="Explore ESM-2 sequence map", exact=False)
+    for control in (reset, status, bottom_link):
+        expect(control).to_be_in_viewport(ratio=1, timeout=2000)
+    assert abs(page.evaluate("window.scrollY") - mid_list) < 8, "Wheel scrolled past the controls"
+    sort = page.locator("#pathway-sort")
+    sort.focus()
+    sort.press("Tab")
+    expect(reset).to_be_focused()
+    page.keyboard.press("Tab")
+    page.keyboard.press("Tab")
+    expect(bottom_link).to_be_focused()
+    expect(bottom_link).to_be_in_viewport(ratio=1)
+    page.keyboard.press("Shift+Tab")
+    page.keyboard.press("Shift+Tab")
+    expect(reset).to_be_focused()
+    # Keyboard activation must also work from the middle of the list.
+    reset.press("Enter")
+    check_results(page, ids, len(ids))
+    height = page.viewport_size["height"]
+    print(f"1280 × {height}: Reset, count and final sidebar link reachable halfway down the list")
+
+
 def check_interaction(page, url, screenshots):
     errors = []
     page.on("pageerror", lambda exc: errors.append(str(exc)))
@@ -158,6 +195,9 @@ def main():
     url = urljoin(args.pages_url.rstrip("/") + "/", "browse.html")
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(channel=args.channel)
+        for height in (640, 720):
+            with browser.new_context(viewport={"width": 1280, "height": height}) as context:
+                check_short_desktop(context.new_page(), url)
         views = ((1280, 970, "light"), (390, 850, "dark"), (320, 700, "light"))
         for width, height, theme in views:
             viewport = {"width": width, "height": height}
