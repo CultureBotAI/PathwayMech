@@ -11,7 +11,7 @@ from html.parser import HTMLParser
 from importlib.resources import files
 from pathlib import Path
 
-VIEWER_REVISION = "2135d0c0f2370de239e60c9c76f65df2e76f6895"
+VIEWER_REVISION = "d2453f14eda64b5fdd66872de17beddc056300fb"
 VIEWER_DIR = "src/kg_microbe_embeddings/viewer"
 
 
