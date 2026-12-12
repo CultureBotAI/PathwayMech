@@ -38,3 +38,15 @@ python3 scripts/adhoc/check_staged_map_baseline.py --bundle .temp/map-stage-5055
   --baseline "$PATHWAY_BASELINE_CHECKOUT/reports/map-viewer-baseline.json"
 node scripts/adhoc/check_staged_map_reader.mjs .temp/map-stage-50559c47 "$CLAW_CHECKOUT"
 ```
+
+To exercise the staged reader at the PathwayMech project path, run the browser
+check with Chrome and Python Playwright installed. Use the `pages/` directory
+from the same native release as the catalogue. The check opens both independent
+sets and the centroid view, follows a secondary pathway link, checks its record
+identifier, and restores the protein bookmark on desktop and mobile. It serves
+the preview on localhost for the duration of the check.
+
+```sh
+python scripts/adhoc/check_staged_map_browser.py --bundle .temp/map-stage-50559c47 \
+  --pages pages --claw "$CLAW_CHECKOUT"
+```
