@@ -208,7 +208,9 @@ def _browse_content(record: object, grounding: list[str]) -> dict[str, str]:
     flags = set(grounding)
     for reference in getattr(record, "references", None) or []:
         identifier = reference["id"]
-        if identifier.startswith(("PMID:", "DOI:")) and _reference_url(identifier):
+        # Legacy detail links can escape spaces, while a publication CURIE cannot contain one.
+        if (identifier.startswith(("PMID:", "DOI:"))
+                and not re.search(r"\s", identifier) and _reference_url(identifier)):
             flags.add("publications")
             break
     states = {}
@@ -2300,7 +2302,7 @@ def _reference_url(identifier: str) -> str | None:
     prefix, _, local_id = identifier.partition(":")
     if prefix == "PMID" and re.fullmatch(r"[0-9]+", local_id):
         return f"https://pubmed.ncbi.nlm.nih.gov/{local_id}/"
-    if prefix == "DOI" and re.fullmatch(r"10\.[^/\s]+/\S+", local_id):
+    if prefix == "DOI" and re.fullmatch(r"10\.[^/\s]+/.*\S.*", local_id):
         return "https://doi.org/" + quote(local_id, safe="/")
     if prefix == "RHEA" and local_id.isdigit():
         return f"https://www.rhea-db.org/rhea/{local_id}"

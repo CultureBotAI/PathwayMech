@@ -29,6 +29,7 @@ from pathwaymech.cli import (
     ("PMID:123", {"id": "UniProtKB:example"}, ["publications", "protein-grounded"]),
     ("DOI:10.1234/example", {"id": "Other:1"}, ["publications"]),
     ("DOI:10.1234/", {"id": "Other:1"}, []),
+    ("DOI:10.1/a b", {"id": "Other:1"}, []),
     ("DOI:10./suffix", {"id": "Other:1"}, []),
     ("DOI:10./", {"id": "Other:1"}, []),
     ("PMID:²", {"id": "Other:1"}, []),
