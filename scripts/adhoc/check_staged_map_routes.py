@@ -286,7 +286,11 @@ def check_sequence(native, page, base):
 def exercise(browser, base, width, forced, canary, screenshots):
     errors = []
     with browser.new_context(
-        viewport={"width": width, "height": 850}, forced_colors="active" if forced else "none"
+        viewport={"width": width, "height": 850},
+        forced_colors="active" if forced else "none",
+        is_mobile=width < 600,
+        has_touch=width < 600,
+        device_scale_factor=3 if width < 600 else 1,
     ) as context:
         native, shared = context.new_page(), context.new_page()
         monitor(native, errors)
@@ -327,7 +331,9 @@ def exercise(browser, base, width, forced, canary, screenshots):
             layout(shared)
             if screenshots and not forced:
                 screenshots.mkdir(parents=True, exist_ok=True)
-                shared.screenshot(path=screenshots / f"pathway-text-{width}.png", full_page=True)
+                shared.screenshot(
+                    path=screenshots / f"pathway-text-{width}.png", full_page=True, scale="css"
+                )
             check_text_history(shared, base)
             colors.update(check_sequence(native, shared, base))
         assert not errors, errors

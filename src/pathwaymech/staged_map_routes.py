@@ -12,7 +12,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from tempfile import TemporaryFile
 
-VIEWER_REVISION = "435b377b09746999d70cf452e3c5bf5c92ac9e2e"
+VIEWER_REVISION = "863a44e59c5bfc2e405fad714e25e86e623e35a9"
 VIEWER_DIR = "src/kg_microbe_embeddings/viewer"
 
 
