@@ -1,9 +1,9 @@
 id: gomodel:YeastPathways_PWY-7219
 label: adenosine ribonucleotides de novo biosynthesis
-description: Adenosine ribonucleotides de novo biosynthesis in Saccharomyces cerevisiae S288C
-  converts IMP to adenylo-succinate through ADE12-catalyzed adenylosuccinate synthase activity,
-  cleaves adenylo-succinate to AMP through ADE13-catalyzed adenylosuccinate lyase activity,
-  and phosphorylates AMP to ADP through ADK2- or ADK1-catalyzed AMP kinase activity.
+description: Saccharomyces cerevisiae S288c reference pathway from IMP through Ade12 and Ade13
+  to AMP, with distinct ATP-dependent Adk1 and GTP-dependent Adk2 phosphorylation routes.
+  Four balanced activities, three chemical connections and preparation-specific Ade12 inhibition
+  retain the source-specific evidence and compartment limits.
 pathway_type: nucleotide-biosynthesis
 taxa:
 - id: NCBITaxon:559292
@@ -72,19 +72,26 @@ participants:
 - id: CHEBI:18420
   label: magnesium(2+)
   category: cofactor
+- id: CHEBI:58115
+  label: guanosine 5'-monophosphate(2-)
+  category: small_molecule
 reactions:
 - id: gomodel:ADENYL-KIN-RXN
   label: AMP kinase activity
   category: molecular_activity
+  direction: reversible
 - id: gomodel:ADENYLOSUCCINATE-SYNTHASE-RXN
   label: adenylosuccinate synthase activity
   category: molecular_activity
+  direction: left_to_right
 - id: gomodel:AMPSYN-RXN
   label: N6-(1,2-dicarboxyethyl)AMP AMP-lyase (fumarate-forming) activity
   category: molecular_activity
+  direction: reversible
 - id: gomodel:YeastPathways_PWY-7219/6a4c244800000590
   label: GTP:AMP phosphotransferase activity
   category: molecular_activity
+  direction: reversible
 mechanistic_edges:
 - id: edge-001
   subject: gomodel:ADENYL-KIN-RXN
@@ -93,8 +100,10 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_PWY-7219
     source_assertion: The model asserts gomodel:ADENYL-KIN-RXN BFO:0000050 gomodel:YeastPathways_PWY-7219/YeastPathways_PWY-7219.
-    source_locator: './YeastPathways_PWY-7219.json#/facts/0; endpoint types: /individuals/0/type;
-      /individuals/39/type'
+    source_locator: '#/facts/0; endpoint types: /individuals/0/type; /individuals/39/type'
+    eco_code: ECO:0000245
+  description: Source process membership, separate from enzyme assembly, catalytic sufficiency
+    or measured cellular flux.
 - id: edge-002
   subject: gomodel:ADENYL-KIN-RXN
   predicate: occurs_in
@@ -102,8 +111,10 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_PWY-7219
     source_assertion: The model asserts gomodel:ADENYL-KIN-RXN BFO:0000066 gomodel:reaction_ADENYL-KIN-RXN_location_lociGO_0005829.
-    source_locator: './YeastPathways_PWY-7219.json#/facts/1; endpoint types: /individuals/0/type;
-      /individuals/36/type'
+    source_locator: '#/facts/1; endpoint types: /individuals/0/type; /individuals/36/type'
+    eco_code: ECO:0000245
+  description: Native activity-location assertion with its source evidence code retained.
+    It is not an independent measurement of compartment-specific pathway flux.
 - id: edge-003
   subject: gomodel:AMPSYN-RXN
   predicate: has_output
@@ -111,8 +122,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_PWY-7219
     source_assertion: The model asserts gomodel:AMPSYN-RXN RO:0002234 gomodel:CHEBI_29806_AMPSYN-RXN.
-    source_locator: './YeastPathways_PWY-7219.json#/facts/2; endpoint types: /individuals/2/type;
-      /individuals/4/type'
+    source_locator: '#/facts/2; endpoint types: /individuals/2/type; /individuals/4/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:16853
+    source_assertion: Directed RHEA:16854 assigns CHEBI:29806 coefficient 1 on the products
+      side.
+    source_locator: http://rdf.rhea-db.org/16853_R; http://rdf.rhea-db.org/Participant_16853_compound_3031/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-004
   subject: SGD:S000005164
   predicate: enables
@@ -120,8 +138,33 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_PWY-7219
     source_assertion: The model asserts gomodel:ADENYLOSUCCINATE-SYNTHASE-RXN RO:0002333 gomodel:YNL220W-MONOMER_ADENYLOSUCCINATE-SYNTHASE-RXN_controller.
-    source_locator: './YeastPathways_PWY-7219.json#/facts/3; endpoint types: /individuals/1/type;
-      /individuals/16/type'
+    source_locator: '#/facts/3; endpoint types: /individuals/1/type; /individuals/16/type'
+    eco_code: ECO:0000245
+  - reference_id: UniProtKB:P80210
+    source_assertion: The current reviewed entry retains the exact SGD identity; source gene
+      assignment is distinguished from experimental preparation identity.
+    source_locator: /uniProtKBCrossReferences[database=SGD]; /comments
+  - reference_id: PMID:8706758
+    source_assertion: Native yeast adenylosuccinate synthase was purified and its aspartate-dependent
+      GTP hydrolysis measured with IMP. Cloned ADE12 complements yeast adenine auxotrophy
+      and E. coli purA deficiency.
+    source_locator: 'Materials and Methods: purification and GTPase assay; Results: cloning
+      and enzymatic properties'
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: Native yeast Ade12 purified chromatographically; aspartate-dependent GTP
+      hydrolysis, Hepes pH 8, 8 mM MgCl2 with IMP and GTP. The paper reports a 434-residue
+      deduced sequence; identity to the current 433-residue S288c reference is not assumed.
+    evidence:
+    - reference_id: PMID:8706758
+      source_assertion: Native yeast Ade12 purified chromatographically; aspartate-dependent
+        GTP hydrolysis, Hepes pH 8, 8 mM MgCl2 with IMP and GTP. The paper reports a 434-residue
+        deduced sequence; identity to the current 433-residue S288c reference is not assumed.
+      source_locator: 'Methods; Results: ADE12 sequence and enzymatic properties'
+  description: Ade12 converts IMP and aspartate to adenylosuccinate with GTP hydrolysis. Genetic
+    rescue and native-enzyme assays support function; the balanced ionic equation separately
+    supplies formal proton bookkeeping.
 - id: edge-006
   subject: gomodel:ADENYL-KIN-RXN
   predicate: has_input
@@ -129,8 +172,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_PWY-7219
     source_assertion: The model asserts gomodel:ADENYL-KIN-RXN RO:0002233 gomodel:CHEBI_456215_AMPSYN-RXN.
-    source_locator: './YeastPathways_PWY-7219.json#/facts/5; endpoint types: /individuals/0/type;
-      /individuals/9/type'
+    source_locator: '#/facts/5; endpoint types: /individuals/0/type; /individuals/9/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:12973
+    source_assertion: Directed RHEA:12974 assigns CHEBI:456215 coefficient 1 on the substrates
+      side.
+    source_locator: http://rdf.rhea-db.org/12973_L; http://rdf.rhea-db.org/Participant_12973_compound_2590/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-007
   subject: gomodel:ADENYL-KIN-RXN
   predicate: has_input
@@ -138,8 +188,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_PWY-7219
     source_assertion: The model asserts gomodel:ADENYL-KIN-RXN RO:0002233 gomodel:CHEBI_30616_ADENYL-KIN-RXN.
-    source_locator: './YeastPathways_PWY-7219.json#/facts/6; endpoint types: /individuals/0/type;
-      /individuals/6/type'
+    source_locator: '#/facts/6; endpoint types: /individuals/0/type; /individuals/6/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:12973
+    source_assertion: Directed RHEA:12974 assigns CHEBI:30616 coefficient 1 on the substrates
+      side.
+    source_locator: http://rdf.rhea-db.org/12973_L; http://rdf.rhea-db.org/Participant_12973_compound_6372/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-008
   subject: gomodel:ADENYLOSUCCINATE-SYNTHASE-RXN
   predicate: part_of
@@ -148,8 +205,10 @@ mechanistic_edges:
   - reference_id: gomodel:YeastPathways_PWY-7219
     source_assertion: The model asserts gomodel:ADENYLOSUCCINATE-SYNTHASE-RXN BFO:0000050
       gomodel:YeastPathways_PWY-7219/YeastPathways_PWY-7219.
-    source_locator: './YeastPathways_PWY-7219.json#/facts/7; endpoint types: /individuals/1/type;
-      /individuals/39/type'
+    source_locator: '#/facts/7; endpoint types: /individuals/1/type; /individuals/39/type'
+    eco_code: ECO:0000245
+  description: Source process membership, separate from enzyme assembly, catalytic sufficiency
+    or measured cellular flux.
 - id: edge-010
   subject: SGD:S000000972
   predicate: enables
@@ -158,8 +217,38 @@ mechanistic_edges:
   - reference_id: gomodel:YeastPathways_PWY-7219
     source_assertion: The model asserts gomodel:YeastPathways_PWY-7219/6a4c244800000590 RO:0002333
       gomodel:YeastPathways_PWY-7219/6a4c244800000593.
-    source_locator: './YeastPathways_PWY-7219.json#/facts/9; endpoint types: /individuals/40/type;
-      /individuals/43/type'
+    source_locator: '#/facts/9; endpoint types: /individuals/40/type; /individuals/43/type'
+    eco_code: ECO:0000245
+  - reference_id: UniProtKB:P26364
+    source_assertion: The current reviewed entry retains the exact SGD identity; source gene
+      assignment is distinguished from experimental preparation identity.
+    source_locator: /uniProtKBCrossReferences[database=SGD]; /comments
+  - reference_id: PMID:15753074
+    source_assertion: Purified short and long Adk2 forms are both active at 30 C; the longer
+      C terminus increases stability under thermal or denaturing stress.
+    source_locator: /resultList/result/0/abstractText
+  - reference_id: PMID:8537371
+    source_assertion: The tested functional AKY3 long-form allele accepts GTP and ITP but
+      not ATP as phosphate donor. Its earlier short-form inactivity conclusion is qualified
+      by the later 30 C assays.
+    source_locator: /resultList/result/0/abstractText
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: S288c P26364 is the short Adk2 reference. The 2005 indexed primary abstract
+      demonstrates activity of both purified forms at 30 C; 1995 donor-specificity tests concern
+      the functional long allele. Full construct and assay details remain unresolved.
+    evidence:
+    - reference_id: PMID:15753074
+      source_assertion: S288c P26364 is the short Adk2 reference. The 2005 indexed primary
+        abstract demonstrates activity of both purified forms at 30 C; 1995 donor-specificity
+        tests concern the functional long allele. Full construct and assay details remain
+        unresolved.
+      source_locator: /resultList/result/0/abstractText
+  description: Adk2 supports GTP-dependent AMP phosphorylation. Short and long forms differ
+    in stability; the older claim that the short form is inactive is not retained as a universal
+    property. The exact GTP equation is distinguished from broader nucleoside-triphosphate
+    specificity.
 - id: edge-011
   subject: gomodel:AMPSYN-RXN
   predicate: part_of
@@ -167,8 +256,10 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_PWY-7219
     source_assertion: The model asserts gomodel:AMPSYN-RXN BFO:0000050 gomodel:YeastPathways_PWY-7219/YeastPathways_PWY-7219.
-    source_locator: './YeastPathways_PWY-7219.json#/facts/10; endpoint types: /individuals/2/type;
-      /individuals/39/type'
+    source_locator: '#/facts/10; endpoint types: /individuals/2/type; /individuals/39/type'
+    eco_code: ECO:0000245
+  description: Source process membership, separate from enzyme assembly, catalytic sufficiency
+    or measured cellular flux.
 - id: edge-012
   subject: SGD:S000002634
   predicate: enables
@@ -176,8 +267,33 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_PWY-7219
     source_assertion: The model asserts gomodel:ADENYL-KIN-RXN RO:0002333 gomodel:YDR226W-MONOMER_ADENYL-KIN-RXN_controller.
-    source_locator: './YeastPathways_PWY-7219.json#/facts/11; endpoint types: /individuals/0/type;
-      /individuals/14/type'
+    source_locator: '#/facts/11; endpoint types: /individuals/0/type; /individuals/14/type'
+    eco_code: ECO:0000245
+  - reference_id: UniProtKB:P07170
+    source_assertion: The current reviewed entry retains the exact SGD identity; source gene
+      assignment is distinguished from experimental preparation identity.
+    source_locator: /uniProtKBCrossReferences[database=SGD]; /comments
+  - reference_id: PMID:2850178
+    source_assertion: Disruption of the historical AKY2/modern ADK1 gene removes mitochondrial
+      and most cytoplasmic ATP/AMP kinase activity; multicopy rescue restores both.
+    source_locator: 'Results: respiration and adenylate kinase activity; Table 1'
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: AH215 and AH22 x AH33 derivatives with LEU2 gene disruption or multicopy
+      rescue; Percoll mitochondrial and soluble cytoplasmic fractions. ATP and AMP each 0.5
+      mM, ADP formation and Ap5A sensitivity. These preparations differ from a purified reference
+      protein.
+    evidence:
+    - reference_id: PMID:2850178
+      source_assertion: AH215 and AH22 x AH33 derivatives with LEU2 gene disruption or multicopy
+        rescue; Percoll mitochondrial and soluble cytoplasmic fractions. ATP and AMP each
+        0.5 mM, ADP formation and Ap5A sensitivity. These preparations differ from a purified
+        reference protein.
+      source_locator: 'Methods: strains, fractionation and enzyme assays; Table 1'
+  description: Adk1 catalyzes reversible AMP + ATP exchange with two ADP molecules. Genetic
+    perturbation and compartment-fraction activity support the function; this ATP-specific
+    activity is distinct from GTP-dependent Adk2.
 - id: edge-013
   subject: gomodel:ADENYLOSUCCINATE-SYNTHASE-RXN
   predicate: has_output
@@ -185,8 +301,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_PWY-7219
     source_assertion: The model asserts gomodel:ADENYLOSUCCINATE-SYNTHASE-RXN RO:0002234 gomodel:CHEBI_15378_ADENYLOSUCCINATE-SYNTHASE-RXN.
-    source_locator: './YeastPathways_PWY-7219.json#/facts/12; endpoint types: /individuals/1/type;
-      /individuals/3/type'
+    source_locator: '#/facts/12; endpoint types: /individuals/1/type; /individuals/3/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:15753
+    source_assertion: Directed RHEA:15754 assigns CHEBI:15378 coefficient 2 on the products
+      side.
+    source_locator: http://rdf.rhea-db.org/15753_R; http://rdf.rhea-db.org/Participant_15753_compound_3249/rh:compound
+  coefficient: 2
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-015
   subject: gomodel:AMPSYN-RXN
   predicate: occurs_in
@@ -194,8 +317,10 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_PWY-7219
     source_assertion: The model asserts gomodel:AMPSYN-RXN BFO:0000066 gomodel:reaction_AMPSYN-RXN_location_lociGO_0005829.
-    source_locator: './YeastPathways_PWY-7219.json#/facts/14; endpoint types: /individuals/2/type;
-      /individuals/38/type'
+    source_locator: '#/facts/14; endpoint types: /individuals/2/type; /individuals/38/type'
+    eco_code: ECO:0000245
+  description: Native activity-location assertion with its source evidence code retained.
+    It is not an independent measurement of compartment-specific pathway flux.
 - id: edge-016
   subject: gomodel:ADENYLOSUCCINATE-SYNTHASE-RXN
   predicate: has_output
@@ -203,8 +328,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_PWY-7219
     source_assertion: The model asserts gomodel:ADENYLOSUCCINATE-SYNTHASE-RXN RO:0002234 gomodel:CHEBI_57567_ADENYLOSUCCINATE-SYNTHASE-RXN.
-    source_locator: './YeastPathways_PWY-7219.json#/facts/15; endpoint types: /individuals/1/type;
-      /individuals/11/type'
+    source_locator: '#/facts/15; endpoint types: /individuals/1/type; /individuals/11/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:15753
+    source_assertion: Directed RHEA:15754 assigns CHEBI:57567 coefficient 1 on the products
+      side.
+    source_locator: http://rdf.rhea-db.org/15753_R; http://rdf.rhea-db.org/Participant_15753_compound_3683/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-017
   subject: gomodel:ADENYLOSUCCINATE-SYNTHASE-RXN
   predicate: occurs_in
@@ -213,8 +345,10 @@ mechanistic_edges:
   - reference_id: gomodel:YeastPathways_PWY-7219
     source_assertion: The model asserts gomodel:ADENYLOSUCCINATE-SYNTHASE-RXN BFO:0000066
       gomodel:reaction_ADENYLOSUCCINATE-SYNTHASE-RXN_location_lociGO_0005829.
-    source_locator: './YeastPathways_PWY-7219.json#/facts/16; endpoint types: /individuals/1/type;
-      /individuals/37/type'
+    source_locator: '#/facts/16; endpoint types: /individuals/1/type; /individuals/37/type'
+    eco_code: ECO:0000245
+  description: Native activity-location assertion with its source evidence code retained.
+    It is not an independent measurement of compartment-specific pathway flux.
 - id: edge-018
   subject: gomodel:ADENYLOSUCCINATE-SYNTHASE-RXN
   predicate: has_input
@@ -222,8 +356,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_PWY-7219
     source_assertion: The model asserts gomodel:ADENYLOSUCCINATE-SYNTHASE-RXN RO:0002233 gomodel:CHEBI_58053_ADENYLOSUCCINATE-SYNTHASE-RXN.
-    source_locator: './YeastPathways_PWY-7219.json#/facts/17; endpoint types: /individuals/1/type;
-      /individuals/12/type'
+    source_locator: '#/facts/17; endpoint types: /individuals/1/type; /individuals/12/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:15753
+    source_assertion: Directed RHEA:15754 assigns CHEBI:58053 coefficient 1 on the substrates
+      side.
+    source_locator: http://rdf.rhea-db.org/15753_L; http://rdf.rhea-db.org/Participant_15753_compound_1663/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-019
   subject: gomodel:AMPSYN-RXN
   predicate: has_output
@@ -231,8 +372,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_PWY-7219
     source_assertion: The model asserts gomodel:AMPSYN-RXN RO:0002234 gomodel:CHEBI_456215_AMPSYN-RXN.
-    source_locator: './YeastPathways_PWY-7219.json#/facts/18; endpoint types: /individuals/2/type;
-      /individuals/9/type'
+    source_locator: '#/facts/18; endpoint types: /individuals/2/type; /individuals/9/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:16853
+    source_assertion: Directed RHEA:16854 assigns CHEBI:456215 coefficient 1 on the products
+      side.
+    source_locator: http://rdf.rhea-db.org/16853_R; http://rdf.rhea-db.org/Participant_16853_compound_2590/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-020
   subject: gomodel:ADENYLOSUCCINATE-SYNTHASE-RXN
   predicate: has_output
@@ -240,8 +388,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_PWY-7219
     source_assertion: The model asserts gomodel:ADENYLOSUCCINATE-SYNTHASE-RXN RO:0002234 gomodel:CHEBI_43474_ADENYLOSUCCINATE-SYNTHASE-RXN.
-    source_locator: './YeastPathways_PWY-7219.json#/facts/19; endpoint types: /individuals/1/type;
-      /individuals/8/type'
+    source_locator: '#/facts/19; endpoint types: /individuals/1/type; /individuals/8/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:15753
+    source_assertion: Directed RHEA:15754 assigns CHEBI:43474 coefficient 1 on the products
+      side.
+    source_locator: http://rdf.rhea-db.org/15753_R; http://rdf.rhea-db.org/Participant_15753_compound_5518/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-021
   subject: gomodel:ADENYLOSUCCINATE-SYNTHASE-RXN
   predicate: has_output
@@ -249,8 +404,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_PWY-7219
     source_assertion: The model asserts gomodel:ADENYLOSUCCINATE-SYNTHASE-RXN RO:0002234 gomodel:CHEBI_58189_ADENYLOSUCCINATE-SYNTHASE-RXN.
-    source_locator: './YeastPathways_PWY-7219.json#/facts/20; endpoint types: /individuals/1/type;
-      /individuals/13/type'
+    source_locator: '#/facts/20; endpoint types: /individuals/1/type; /individuals/13/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:15753
+    source_assertion: Directed RHEA:15754 assigns CHEBI:58189 coefficient 1 on the products
+      side.
+    source_locator: http://rdf.rhea-db.org/15753_R; http://rdf.rhea-db.org/Participant_15753_compound_4973/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-022
   subject: gomodel:ADENYL-KIN-RXN
   predicate: has_output
@@ -258,8 +420,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_PWY-7219
     source_assertion: The model asserts gomodel:ADENYL-KIN-RXN RO:0002234 gomodel:CHEBI_456216_ADENYL-KIN-RXN.
-    source_locator: './YeastPathways_PWY-7219.json#/facts/21; endpoint types: /individuals/0/type;
-      /individuals/10/type'
+    source_locator: '#/facts/21; endpoint types: /individuals/0/type; /individuals/10/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:12973
+    source_assertion: Directed RHEA:12974 assigns CHEBI:456216 coefficient 2 on the products
+      side.
+    source_locator: http://rdf.rhea-db.org/12973_R; http://rdf.rhea-db.org/Participant_12973_compound_2710/rh:compound
+  coefficient: 2
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-023
   subject: gomodel:ADENYLOSUCCINATE-SYNTHASE-RXN
   predicate: has_input
@@ -267,8 +436,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_PWY-7219
     source_assertion: The model asserts gomodel:ADENYLOSUCCINATE-SYNTHASE-RXN RO:0002233 gomodel:CHEBI_37565_ADENYLOSUCCINATE-SYNTHASE-RXN.
-    source_locator: './YeastPathways_PWY-7219.json#/facts/22; endpoint types: /individuals/1/type;
-      /individuals/7/type'
+    source_locator: '#/facts/22; endpoint types: /individuals/1/type; /individuals/7/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:15753
+    source_assertion: Directed RHEA:15754 assigns CHEBI:37565 coefficient 1 on the substrates
+      side.
+    source_locator: http://rdf.rhea-db.org/15753_L; http://rdf.rhea-db.org/Participant_15753_compound_6355/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-024
   subject: gomodel:AMPSYN-RXN
   predicate: has_input
@@ -276,8 +452,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_PWY-7219
     source_assertion: The model asserts gomodel:AMPSYN-RXN RO:0002233 gomodel:CHEBI_57567_ADENYLOSUCCINATE-SYNTHASE-RXN.
-    source_locator: './YeastPathways_PWY-7219.json#/facts/23; endpoint types: /individuals/2/type;
-      /individuals/11/type'
+    source_locator: '#/facts/23; endpoint types: /individuals/2/type; /individuals/11/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:16853
+    source_assertion: Directed RHEA:16854 assigns CHEBI:57567 coefficient 1 on the substrates
+      side.
+    source_locator: http://rdf.rhea-db.org/16853_L; http://rdf.rhea-db.org/Participant_16853_compound_3683/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-025
   subject: gomodel:ADENYLOSUCCINATE-SYNTHASE-RXN
   predicate: has_input
@@ -285,8 +468,15 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_PWY-7219
     source_assertion: The model asserts gomodel:ADENYLOSUCCINATE-SYNTHASE-RXN RO:0002233 gomodel:CHEBI_29991_ADENYLOSUCCINATE-SYNTHASE-RXN.
-    source_locator: './YeastPathways_PWY-7219.json#/facts/24; endpoint types: /individuals/1/type;
-      /individuals/5/type'
+    source_locator: '#/facts/24; endpoint types: /individuals/1/type; /individuals/5/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:15753
+    source_assertion: Directed RHEA:15754 assigns CHEBI:29991 coefficient 1 on the substrates
+      side.
+    source_locator: http://rdf.rhea-db.org/15753_L; http://rdf.rhea-db.org/Participant_15753_compound_2047/rh:compound
+  coefficient: 1
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
 - id: edge-026
   subject: gomodel:YeastPathways_PWY-7219/6a4c244800000590
   predicate: part_of
@@ -295,8 +485,10 @@ mechanistic_edges:
   - reference_id: gomodel:YeastPathways_PWY-7219
     source_assertion: The model asserts gomodel:YeastPathways_PWY-7219/6a4c244800000590 BFO:0000050
       gomodel:YeastPathways_PWY-7219/YeastPathways_PWY-7219.
-    source_locator: './YeastPathways_PWY-7219.json#/facts/25; endpoint types: /individuals/40/type;
-      /individuals/39/type'
+    source_locator: '#/facts/25; endpoint types: /individuals/40/type; /individuals/39/type'
+    eco_code: ECO:0000245
+  description: Source process membership, separate from enzyme assembly, catalytic sufficiency
+    or measured cellular flux.
 - id: edge-027
   subject: SGD:S000004351
   predicate: enables
@@ -304,122 +496,283 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_PWY-7219
     source_assertion: The model asserts gomodel:AMPSYN-RXN RO:0002333 gomodel:YLR359W-MONOMER_AMPSYN-RXN_controller.
-    source_locator: './YeastPathways_PWY-7219.json#/facts/26; endpoint types: /individuals/2/type;
-      /individuals/15/type'
+    source_locator: '#/facts/26; endpoint types: /individuals/2/type; /individuals/15/type'
+    eco_code: ECO:0000245
+  - reference_id: UniProtKB:Q05911
+    source_assertion: The current reviewed entry retains the exact SGD identity; source gene
+      assignment is distinguished from experimental preparation identity.
+    source_locator: /uniProtKBCrossReferences[database=SGD]; /comments
+  - reference_id: PMID:9335580
+    source_assertion: A YLR359W/ADE13 clone restores mutant phenotypes; bra1/bra8 extracts
+      have reduced adenylosuccinate-to-AMP activity whereas the bra9 control does not.
+    source_locator: 'Results: bra1 mutants affect adenylosuccinate lyase activity; Table 4'
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: PLY121/PLY122-derived bra1/bra8 mutants and LEU2 CEN rescue clones; crude
+      extracts from SD cultures, 50 mM TrisCl pH 8, 48 micromolar adenylosuccinate, A280 substrate-loss
+      assay. No purified S288c enzyme or direct fumarate quantification is claimed.
+    evidence:
+    - reference_id: PMID:9335580
+      source_assertion: PLY121/PLY122-derived bra1/bra8 mutants and LEU2 CEN rescue clones;
+        crude extracts from SD cultures, 50 mM TrisCl pH 8, 48 micromolar adenylosuccinate,
+        A280 substrate-loss assay. No purified S288c enzyme or direct fumarate quantification
+        is claimed.
+      source_locator: 'Methods: adenylosuccinate lyase assay; Table 1; Table 4'
+  description: Ade13 cleaves adenylosuccinate to AMP and fumarate. Gene linkage, rescue and
+    crude-extract substrate loss support this activity; its separate SAICAR lyase activity
+    is outside this record.
 - id: location-91a1b562aa6f
   subject: SGD:S000005164
   predicate: located_in
   object: GO:0005737
-  description: Physical protein location from reviewed UniProt. ECO:0000255 (HAMAP-Rule:MF_03125);
-    ECO:0000269 (PubMed:14562095)
+  description: Exact individual source annotation, with molecule and evidence grade preserved;
+    no unmeasured catalytic requirement, exclusive location or compartment-specific flux is
+    inferred.
   evidence:
   - reference_id: UniProtKB:P80210
-    source_assertion: UniProtKB:P80210 annotates location Cytoplasm (SL-0086).
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/2353/comments/1/subcellularLocations/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
-  - reference_id: UniProtKB:P80210
-    source_assertion: UniProtKB:P80210 has the exact SGD cross-reference SGD:S000005164.
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/2353/uniProtKBCrossReferences/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: 'Reviewed UniProtKB:P80210 assigns Cytoplasm to this protein. Evidence
+      codes: ECO:0000255, ECO:0000269.'
+    source_locator: /comments/8/subcellularLocations/0/location
 - id: location-a619511964fc
   subject: SGD:S000000972
   predicate: located_in
   object: GO:0005759
-  description: Physical protein location from reviewed UniProt. ECO:0000255 (HAMAP-Rule:MF_03169);
-    ECO:0000269 (PubMed:1620094)
+  description: Exact individual source annotation, with molecule and evidence grade preserved;
+    no unmeasured catalytic requirement, exclusive location or compartment-specific flux is
+    inferred.
   evidence:
   - reference_id: UniProtKB:P26364
-    source_assertion: UniProtKB:P26364 annotates location Mitochondrion matrix (SL-0170).
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/745/comments/1/subcellularLocations/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
-  - reference_id: UniProtKB:P26364
-    source_assertion: UniProtKB:P26364 has the exact SGD cross-reference SGD:S000000972.
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/745/uniProtKBCrossReferences/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: 'Reviewed UniProtKB:P26364 assigns Mitochondrion matrix to this protein.
+      Evidence codes: ECO:0000255, ECO:0000269.'
+    source_locator: /comments/4/subcellularLocations/0/location
 - id: location-9c72ff68b985
   subject: SGD:S000002634
   predicate: located_in
   object: GO:0005829
-  description: 'Physical protein location from reviewed UniProt. ECO:0000255 (HAMAP-Rule:MF_03168);
-    ECO:0000269 (PubMed:12045196); ECO:0000269 (PubMed:2850178) Source qualification: 90%
-    cytoplasmic, 10% mitochondrial'
+  description: Adk1 occurs in cytosol and mitochondrial intermembrane space under the studied
+    conditions. The paper estimates 6-8% of total activity in mitochondria; the reviewed 90/10
+    summary is not a universal localization ratio.
   evidence:
   - reference_id: UniProtKB:P07170
-    source_assertion: UniProtKB:P07170 annotates location Cytoplasm, cytosol (SL-0091).
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/157/comments/1/subcellularLocations/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
-  - reference_id: UniProtKB:P07170
-    source_assertion: UniProtKB:P07170 has the exact SGD cross-reference SGD:S000002634.
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/157/uniProtKBCrossReferences/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: 'Reviewed UniProtKB:P07170 assigns Cytoplasm, cytosol to this protein.
+      Evidence codes: ECO:0000255, ECO:0000269.'
+    source_locator: /comments/3/subcellularLocations/0/location
+  - reference_id: PMID:2850178
+    source_assertion: Fractionation, immunoblots and activity assays support simultaneous
+      cytoplasmic and mitochondrial localization, with marker controls against leakage or
+      cross-contamination.
+    source_locator: 'Figure 4; Table 1; Results: subcellular localization'
 - id: location-0f44a54831cc
   subject: SGD:S000002634
   predicate: located_in
   object: GO:0005758
-  description: 'Physical protein location from reviewed UniProt. ECO:0000255 (HAMAP-Rule:MF_03168);
-    ECO:0000269 (PubMed:12045196); ECO:0000269 (PubMed:16823961); ECO:0000269 (PubMed:22984289);
-    ECO:0000269 (PubMed:2850178) Source qualification: 90% cytoplasmic, 10% mitochondrial'
+  description: Adk1 occurs in cytosol and mitochondrial intermembrane space under the studied
+    conditions. The paper estimates 6-8% of total activity in mitochondria; the reviewed 90/10
+    summary is not a universal localization ratio.
   evidence:
   - reference_id: UniProtKB:P07170
-    source_assertion: UniProtKB:P07170 annotates location Mitochondrion intermembrane space
-      (SL-0169).
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/157/comments/1/subcellularLocations/1;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
-  - reference_id: UniProtKB:P07170
-    source_assertion: UniProtKB:P07170 has the exact SGD cross-reference SGD:S000002634.
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/157/uniProtKBCrossReferences/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: 'Reviewed UniProtKB:P07170 assigns Mitochondrion intermembrane space
+      to this protein. Evidence codes: ECO:0000255, ECO:0000269.'
+    source_locator: /comments/3/subcellularLocations/1/location
+  - reference_id: PMID:2850178
+    source_assertion: Fractionation, immunoblots and activity assays support simultaneous
+      cytoplasmic and mitochondrial localization, with marker controls against leakage or
+      cross-contamination.
+    source_locator: 'Figure 4; Table 1; Results: subcellular localization'
 - id: function-a85609c5ad19
   subject: gomodel:YeastPathways_PWY-7219/6a4c244800000590
   predicate: has_input
   object: CHEBI:37565
-  description: Reviewed ADK2 uses GTP, not ATP, to phosphorylate AMP; native instance retained.
-  evidence: &id001
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
+  evidence:
   - reference_id: UniProtKB:P26364
     source_assertion: a ribonucleoside 5'-triphosphate + AMP = a ribonucleoside 5'-diphosphate
       + ADP
-    source_locator: 'https://rest.uniprot.org/uniprotkb/P26364.json [sha256:6f63766ee236ebf46d0823f592d7405d0c8fbec5c26ef084abcdbd93762cb44d]
-      #/comments/1/reaction'
+    source_locator: /comments/1/reaction
   - reference_id: UniProtKB:P26364
     source_assertion: ADK2 has GTP:AMP and ITP:AMP phosphotransferase activity and does not
       accept ATP as phosphate donor. This branch represents its GTP reaction.
-    source_locator: 'https://rest.uniprot.org/uniprotkb/P26364.json [sha256:6f63766ee236ebf46d0823f592d7405d0c8fbec5c26ef084abcdbd93762cb44d]
-      #/comments/0/texts/0'
+    source_locator: /comments/0/texts/0
+  - reference_id: RHEA:29863
+    source_assertion: Directed RHEA:29864 assigns CHEBI:37565 coefficient 1 on the substrates
+      side.
+    source_locator: http://rdf.rhea-db.org/29863_L; http://rdf.rhea-db.org/Participant_29863_compound_6355/rh:compound
+  coefficient: 1
 - id: function-ec4f392dad87
   subject: gomodel:YeastPathways_PWY-7219/6a4c244800000590
   predicate: has_input
   object: CHEBI:456215
-  description: Reviewed ADK2 uses GTP, not ATP, to phosphorylate AMP; native instance retained.
-  evidence: *id001
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
+  evidence:
+  - reference_id: UniProtKB:P26364
+    source_assertion: a ribonucleoside 5'-triphosphate + AMP = a ribonucleoside 5'-diphosphate
+      + ADP
+    source_locator: /comments/1/reaction
+  - reference_id: UniProtKB:P26364
+    source_assertion: ADK2 has GTP:AMP and ITP:AMP phosphotransferase activity and does not
+      accept ATP as phosphate donor. This branch represents its GTP reaction.
+    source_locator: /comments/0/texts/0
+  - reference_id: RHEA:29863
+    source_assertion: Directed RHEA:29864 assigns CHEBI:456215 coefficient 1 on the substrates
+      side.
+    source_locator: http://rdf.rhea-db.org/29863_L; http://rdf.rhea-db.org/Participant_29863_compound_2590/rh:compound
+  coefficient: 1
 - id: function-e3707d72983a
   subject: gomodel:YeastPathways_PWY-7219/6a4c244800000590
   predicate: has_output
   object: CHEBI:58189
-  description: Reviewed ADK2 uses GTP, not ATP, to phosphorylate AMP; native instance retained.
-  evidence: *id001
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
+  evidence:
+  - reference_id: UniProtKB:P26364
+    source_assertion: a ribonucleoside 5'-triphosphate + AMP = a ribonucleoside 5'-diphosphate
+      + ADP
+    source_locator: /comments/1/reaction
+  - reference_id: UniProtKB:P26364
+    source_assertion: ADK2 has GTP:AMP and ITP:AMP phosphotransferase activity and does not
+      accept ATP as phosphate donor. This branch represents its GTP reaction.
+    source_locator: /comments/0/texts/0
+  - reference_id: RHEA:29863
+    source_assertion: Directed RHEA:29864 assigns CHEBI:58189 coefficient 1 on the products
+      side.
+    source_locator: http://rdf.rhea-db.org/29863_R; http://rdf.rhea-db.org/Participant_29863_compound_4973/rh:compound
+  coefficient: 1
 - id: function-d69271e04bb8
   subject: gomodel:YeastPathways_PWY-7219/6a4c244800000590
   predicate: has_output
   object: CHEBI:456216
-  description: Reviewed ADK2 uses GTP, not ATP, to phosphorylate AMP; native instance retained.
-  evidence: *id001
+  description: Balanced formal material role. Ionic protonation and coefficients are chemical
+    bookkeeping, not measured assay protonation or elementary events.
+  evidence:
+  - reference_id: UniProtKB:P26364
+    source_assertion: a ribonucleoside 5'-triphosphate + AMP = a ribonucleoside 5'-diphosphate
+      + ADP
+    source_locator: /comments/1/reaction
+  - reference_id: UniProtKB:P26364
+    source_assertion: ADK2 has GTP:AMP and ITP:AMP phosphotransferase activity and does not
+      accept ATP as phosphate donor. This branch represents its GTP reaction.
+    source_locator: /comments/0/texts/0
+  - reference_id: RHEA:29863
+    source_assertion: Directed RHEA:29864 assigns CHEBI:456216 coefficient 1 on the products
+      side.
+    source_locator: http://rdf.rhea-db.org/29863_R; http://rdf.rhea-db.org/Participant_29863_compound_2710/rh:compound
+  coefficient: 1
 - id: cofactor-df279653d2ae
   subject: SGD:S000005164
   predicate: has_cofactor
   object: CHEBI:18420
-  description: 'UniProtKB reviewed (Swiss-Prot) annotation. UniProt evidence: ECO:0000255
-    (HAMAP-Rule:MF_03125) Binds 1 Mg(2+) ion per subunit. UniProt note evidence: ECO:0000255
-    (HAMAP-Rule:MF_03125)'
+  description: Exact individual source annotation, with molecule and evidence grade preserved;
+    no unmeasured catalytic requirement, exclusive location or compartment-specific flux is
+    inferred.
   evidence:
   - reference_id: UniProtKB:P80210
-    source_assertion: UniProtKB:P80210 annotates CHEBI:18420 as a cofactor of this protein.
-    source_locator: 'https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_cofactor%2Corganism_id%2Ccc_caution
-      [sha256:1378282d22c5518215707964664b55946f468ba74a227a6ea1bbf27db69ddbc4] #/results/2353/comments/0/cofactors/0;
-      /results/2353/comments/0/note'
-  - reference_id: UniProtKB:P80210
-    source_assertion: UniProtKB:P80210 has the exact SGD cross-reference SGD:S000005164.
-    source_locator: 'https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_cofactor%2Corganism_id%2Ccc_caution
-      [sha256:1378282d22c5518215707964664b55946f468ba74a227a6ea1bbf27db69ddbc4] #/results/2353/uniProtKBCrossReferences/0'
+    source_assertion: 'Reviewed UniProtKB:P80210 assigns Mg(2+) to this protein. Evidence
+      codes: ECO:0000255.'
+    source_locator: /comments/2/cofactors/0
+    eco_code: ECO:0000255
+- id: amp-curated-001
+  subject: gomodel:ADENYLOSUCCINATE-SYNTHASE-RXN
+  predicate: provides_input_for
+  object: gomodel:AMPSYN-RXN
+  description: Chemical connection through CHEBI:57567. This does not establish physical enzyme
+    association, substrate channeling, compulsory flux or a shared compartment.
+  evidence:
+  - reference_id: RHEA:15753
+    source_assertion: The modeled upstream activity produces CHEBI:57567.
+    source_locator: http://rdf.rhea-db.org/15753_R; http://rdf.rhea-db.org/Participant_15753_compound_3683/rh:compound
+  - reference_id: RHEA:16853
+    source_assertion: The modeled downstream activity consumes the same CHEBI:57567.
+    source_locator: http://rdf.rhea-db.org/16853_L; http://rdf.rhea-db.org/Participant_16853_compound_3683/rh:compound
+- id: amp-curated-002
+  subject: gomodel:AMPSYN-RXN
+  predicate: provides_input_for
+  object: gomodel:ADENYL-KIN-RXN
+  description: Chemical connection through CHEBI:456215. This does not establish physical
+    enzyme association, substrate channeling, compulsory flux or a shared compartment.
+  evidence:
+  - reference_id: RHEA:16853
+    source_assertion: The modeled upstream activity produces CHEBI:456215.
+    source_locator: http://rdf.rhea-db.org/16853_R; http://rdf.rhea-db.org/Participant_16853_compound_2590/rh:compound
+  - reference_id: RHEA:12973
+    source_assertion: The modeled downstream activity consumes the same CHEBI:456215.
+    source_locator: http://rdf.rhea-db.org/12973_L; http://rdf.rhea-db.org/Participant_12973_compound_2590/rh:compound
+- id: amp-curated-003
+  subject: gomodel:AMPSYN-RXN
+  predicate: provides_input_for
+  object: gomodel:YeastPathways_PWY-7219/6a4c244800000590
+  description: Chemical connection through CHEBI:456215. This does not establish physical
+    enzyme association, substrate channeling, compulsory flux or a shared compartment.
+  evidence:
+  - reference_id: RHEA:16853
+    source_assertion: The modeled upstream activity produces CHEBI:456215.
+    source_locator: http://rdf.rhea-db.org/16853_R; http://rdf.rhea-db.org/Participant_16853_compound_2590/rh:compound
+  - reference_id: RHEA:29863
+    source_assertion: The modeled downstream activity consumes the same CHEBI:456215.
+    source_locator: http://rdf.rhea-db.org/29863_L; http://rdf.rhea-db.org/Participant_29863_compound_2590/rh:compound
+- id: amp-curated-004
+  subject: CHEBI:58115
+  predicate: inhibits
+  object: SGD:S000005164
+  description: Preparation-specific inhibition of Ade12 by a guanine nucleotide. The modeled
+    ionic entity represents the assay reagent; no intracellular inhibitory concentration or
+    pathway flux-control coefficient is established.
+  evidence:
+  - reference_id: PMID:8706758
+    source_assertion: GMP and GDP inhibit the purified yeast enzyme competitively with respect
+      to GTP under the reported assay conditions.
+    source_locator: 'Results: enzymatic properties, page 489'
+  endpoint_qualifiers:
+  - endpoint: object
+    kind: experimental_construct
+    description: Native yeast Ade12, aspartate-dependent GTPase assay with IMP, Hepes pH 8
+      and magnesium. Competition against GTP was measured; this is not evidence of physiological
+      feedback strength or an elementary binding mechanism.
+    evidence:
+    - reference_id: PMID:8706758
+      source_assertion: Native yeast Ade12, aspartate-dependent GTPase assay with IMP, Hepes
+        pH 8 and magnesium. Competition against GTP was measured; this is not evidence of
+        physiological feedback strength or an elementary binding mechanism.
+      source_locator: 'Methods: GTPase assay; Results: enzymatic properties'
+- id: amp-curated-005
+  subject: CHEBI:58189
+  predicate: inhibits
+  object: SGD:S000005164
+  description: Preparation-specific inhibition of Ade12 by a guanine nucleotide. The modeled
+    ionic entity represents the assay reagent; no intracellular inhibitory concentration or
+    pathway flux-control coefficient is established.
+  evidence:
+  - reference_id: PMID:8706758
+    source_assertion: GMP and GDP inhibit the purified yeast enzyme competitively with respect
+      to GTP under the reported assay conditions.
+    source_locator: 'Results: enzymatic properties, page 489'
+  endpoint_qualifiers:
+  - endpoint: object
+    kind: experimental_construct
+    description: Native yeast Ade12, aspartate-dependent GTPase assay with IMP, Hepes pH 8
+      and magnesium. Competition against GTP was measured; this is not evidence of physiological
+      feedback strength or an elementary binding mechanism.
+    evidence:
+    - reference_id: PMID:8706758
+      source_assertion: Native yeast Ade12, aspartate-dependent GTPase assay with IMP, Hepes
+        pH 8 and magnesium. Competition against GTP was measured; this is not evidence of
+        physiological feedback strength or an elementary binding mechanism.
+      source_locator: 'Methods: GTPase assay; Results: enzymatic properties'
+- id: amp-curated-006
+  subject: gomodel:YeastPathways_PWY-7219/6a4c244800000590
+  predicate: occurs_in
+  object: GO:0005759
+  description: Mitochondrial matrix context for Adk2. The chemical connection from cytosolic
+    AMP synthesis does not identify transport or establish a single-compartment pathway.
+  evidence:
+  - reference_id: PMID:15753074
+    source_assertion: The primary study describes both Adk2 forms in the mitochondrial matrix.
+    source_locator: /resultList/result/0/abstractText
+  - reference_id: UniProtKB:P26364
+    source_assertion: The reviewed short-form reference is assigned to the mitochondrial matrix.
+    source_locator: /comments/4/subcellularLocations/0/location
 source_mappings:
 - subject_id: SGD:S000005164
   subject_label: ADE12 Scer
@@ -429,7 +782,7 @@ source_mappings:
   mapping_justification: semapv:UnspecifiedMatching
   confidence: '1.0'
   source_pathway_id: gomodel:YeastPathways_PWY-7219
-  source_element_id: '#/results/2353/uniProtKBCrossReferences/0'
+  source_element_id: https://rest.uniprot.org/uniprotkb/P80210.json#/uniProtKBCrossReferences/21
 - subject_id: SGD:S000000972
   subject_label: ADK2 Scer
   predicate_id: skos:exactMatch
@@ -438,7 +791,7 @@ source_mappings:
   mapping_justification: semapv:UnspecifiedMatching
   confidence: '1.0'
   source_pathway_id: gomodel:YeastPathways_PWY-7219
-  source_element_id: '#/results/745/uniProtKBCrossReferences/0'
+  source_element_id: https://rest.uniprot.org/uniprotkb/P26364.json#/uniProtKBCrossReferences/20
 - subject_id: SGD:S000002634
   subject_label: ADK1 Scer
   predicate_id: skos:exactMatch
@@ -447,7 +800,7 @@ source_mappings:
   mapping_justification: semapv:UnspecifiedMatching
   confidence: '1.0'
   source_pathway_id: gomodel:YeastPathways_PWY-7219
-  source_element_id: '#/results/157/uniProtKBCrossReferences/0'
+  source_element_id: https://rest.uniprot.org/uniprotkb/P07170.json#/uniProtKBCrossReferences/28
 - subject_id: SGD:S000004351
   subject_label: ADE13 Scer
   predicate_id: skos:exactMatch
@@ -456,33 +809,110 @@ source_mappings:
   mapping_justification: semapv:UnspecifiedMatching
   confidence: '1.0'
   source_pathway_id: gomodel:YeastPathways_PWY-7219
-  source_element_id: '#/results/4162/uniProtKBCrossReferences/0'
+  source_element_id: https://rest.uniprot.org/uniprotkb/Q05911.json#/uniProtKBCrossReferences/19
 references:
 - id: gomodel:YeastPathways_PWY-7219
   title: GO-CAM adenosine ribonucleotides de novo biosynthesis model YeastPathways_PWY-7219
   url: https://current.geneontology.org/products/json/noctua-models-json.tgz
-  source_sha256: 7a6999245e9265f2167d6e47c7565adb17433ad26611f1a877dc79564279523b
-  source_version: Pinned Noctua JSON archive; model date 2026-07-08; member ./YeastPathways_PWY-7219.json
+  source_sha256: 0962dc16a9732f87be155dcab86c78c41dc2a066ddb21ccb4e838856df3d81d3
+  source_version: Exact native GO-CAM model from the hash-verified retained archive, model
+    date 2026-07-08; every biological individual and retained fact inspected. Source imports,
+    rule inferences and historical exclusions remain distinguishable from primary evidence.
 - id: UniProtKB:P80210
-  title: Reviewed UniProtKB P80210 location annotations
-  url: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id
-  source_version: UniProt release 2026_03
-  source_sha256: 95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+  title: Adenylosuccinate synthetase
+  url: https://rest.uniprot.org/uniprotkb/P80210.json
+  source_version: Original reviewed S288c entry 205, sequence 3, annotation 2026-11-04. Exact
+    SGD identity and scientific annotations inspected; reference identity is distinct from
+    experimental strain or construct.
+  source_sha256: 62586a1d8369f31ba1172f6c3564c88ca0b7037ea5aea75576b70ef99f13e6b7
 - id: UniProtKB:P26364
-  title: Reviewed UniProtKB P26364 location annotations
-  url: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id
-  source_version: UniProt release 2026_03
-  source_sha256: 95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+  title: GTP:AMP phosphotransferase, mitochondrial
+  url: https://rest.uniprot.org/uniprotkb/P26364.json
+  source_version: Original reviewed S288c entry 193, sequence 1, annotation 2026-11-04. Exact
+    SGD identity and scientific annotations inspected; reference identity is distinct from
+    experimental strain or construct.
+  source_sha256: 081830c556ca892e63fa765c7c92d462c9d6cddf2b3aaa6928eaa147109212f4
 - id: UniProtKB:P07170
-  title: Reviewed UniProtKB P07170 location annotations
-  url: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id
-  source_version: UniProt release 2026_03
-  source_sha256: 95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+  title: Adenylate kinase
+  url: https://rest.uniprot.org/uniprotkb/P07170.json
+  source_version: Original reviewed S288c entry 238, sequence 2, annotation 2026-11-04. Exact
+    SGD identity and scientific annotations inspected; reference identity is distinct from
+    experimental strain or construct.
+  source_sha256: 0a431605e34de3c9872330d67935298b68a7d64b6ed795b1bda484c7d60e4437
 - id: UniProtKB:Q05911
-  title: Reviewed UniProtKB Q05911 SGD cross-reference annotations
-  url: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id
-  source_version: UniProt release 2026_03
-  source_sha256: 95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+  title: Adenylosuccinate lyase
+  url: https://rest.uniprot.org/uniprotkb/Q05911.json
+  source_version: Original reviewed S288c entry 202, sequence 1, annotation 2026-11-04. Exact
+    SGD identity and scientific annotations inspected; reference identity is distinct from
+    experimental strain or construct.
+  source_sha256: 6bd4cedeb9bd4835c41a95ebf98f85bac72d18444736a6a88804d2adeb01dd69
+- id: RHEA:12973
+  source_sha256: 52180a12056e09139adddb65f0d426e22787f63f21c949928e3ff23bb361a211
+  source_version: Rhea 142 original family closure and selected direction, balanced against
+    ChEBI 255. A chemical interpretation matched to an activity is not a native exactMatch
+    or organism-specific assay.
+  title: Rhea 12973
+  url: https://www.rhea-db.org/rhea/12973
+- id: RHEA:15753
+  source_sha256: 52180a12056e09139adddb65f0d426e22787f63f21c949928e3ff23bb361a211
+  source_version: Rhea 142 original family closure and selected direction, balanced against
+    ChEBI 255. A chemical interpretation matched to an activity is not a native exactMatch
+    or organism-specific assay.
+  title: Rhea 15753
+  url: https://www.rhea-db.org/rhea/15753
+- id: RHEA:16853
+  source_sha256: 52180a12056e09139adddb65f0d426e22787f63f21c949928e3ff23bb361a211
+  source_version: Rhea 142 original family closure and selected direction, balanced against
+    ChEBI 255. A chemical interpretation matched to an activity is not a native exactMatch
+    or organism-specific assay.
+  title: Rhea 16853
+  url: https://www.rhea-db.org/rhea/16853
+- id: RHEA:29863
+  source_sha256: 52180a12056e09139adddb65f0d426e22787f63f21c949928e3ff23bb361a211
+  source_version: Rhea 142 original family closure and selected direction, balanced against
+    ChEBI 255. A chemical interpretation matched to an activity is not a native exactMatch
+    or organism-specific assay.
+  title: Rhea 29863
+  url: https://www.rhea-db.org/rhea/29863
+- id: PMID:8706758
+  source_sha256: cfb7829a997e98ead1aae460cb407b62a4ad7edc704ece64f8b861f3fcc4ada9
+  source_version: Original Wiley TDM PDF. Complete main text and Methods read; Figures 1-6
+    visually inspected. Native yeast Ade12 activity, conditional nucleotide inhibition and
+    in vitro DNA-binding effects; exact equivalence to the modern reference sequence is not
+    established.
+  title: Enzymatic properties and inhibition by single-stranded autonomously replicating sequences
+    of adenylosuccinate synthase from Saccharomyces cerevisiae.
+  url: https://pubmed.ncbi.nlm.nih.gov/8706758/
+- id: PMID:2850178
+  source_sha256: 3a6cf8bb438848d12246a0abaadba943a0475d49ff90061f6b531f70b8d7d397
+  source_version: Original Wiley TDM PDF. Complete main scientific text and Methods read;
+    original Figure 4 and Table 1 visually inspected. Historical AKY2 denotes modern ADK1,
+    with strain-specific disruption/rescue, fractionation and activity assays.
+  title: Yeast adenylate kinase is active simultaneously in mitochondria and cytoplasm and
+    is required for non-fermentative growth.
+  url: https://pubmed.ncbi.nlm.nih.gov/2850178/
+- id: PMID:9335580
+  source_sha256: 76b42f3319e8ff7bf3f7eb424e8a543d4e7a5f36ff451e0739a57c42a6eb3044
+  source_version: 'Derived publisher PDF text: identity, Methods, Table 1, BRA1/ADE13 Results
+    and Table 4 inspected. Original PDF bytes and figure pixels were not recovered. Genetic
+    linkage, rescue and crude-extract activity support the gene assignment.'
+  title: The isolation and characterization of Saccharomyces cerevisiae mutants that constitutively
+    express purine biosynthetic genes.
+  url: https://pubmed.ncbi.nlm.nih.gov/9335580/
+- id: PMID:15753074
+  source_sha256: 543dc666942a06964627191d6eb9a20441f15bcc286ac6824557ff3d71180788
+  source_version: Complete indexed primary abstract inspected. Full experimental Methods and
+    figures are not established by this artifact.
+  title: A GTP:AMP phosphotransferase, Adk2p, in Saccharomyces cerevisiae. Role of the C terminus
+    in protein folding/stabilization, thermal tolerance, and enzymatic activity.
+  url: https://pubmed.ncbi.nlm.nih.gov/15753074/
+- id: PMID:8537371
+  source_sha256: 9765fae43a131ee400d4b4eff0d7513d591d1909740f0cb9a05036ddaa53c274
+  source_version: Complete indexed primary abstract inspected. Full experimental Methods and
+    figures are not established by this artifact.
+  title: Strain-dependent occurrence of functional GTP:AMP phosphotransferase (AK3) in Saccharomyces
+    cerevisiae.
+  url: https://pubmed.ncbi.nlm.nih.gov/8537371/
 curation_history:
 - timestamp: '2026-10-05T06:05:08Z'
   curator: Codex
