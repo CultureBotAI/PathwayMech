@@ -4,11 +4,12 @@ import hashlib
 import json
 import runpy
 import subprocess
+from copy import deepcopy
 from pathlib import Path
 
 import pytest
 
-from pathwaymech.saved_maps import build_assets, json_bytes, main
+from pathwaymech.saved_maps import build_assets, json_bytes, main, staging_destination
 
 
 @pytest.fixture
@@ -71,10 +72,46 @@ def release():
             }
         ],
     }
+    text["points"].append(
+        {
+            "id": beta["id"],
+            "label": "Second label",
+            "url": beta["page"],
+            "x": 0.75,
+            "y": 0.25,
+            "taxa": None,
+        }
+    )
+    txt_source["points"].append([0.75, 0.25, 1, beta["id"]])
+    txt_source["n"] = 2
+    for identifier, x, y in [("protein-3", 0.45678, 0.91234), ("protein-2", 0.23, 0.31)]:
+        seq["proteins"].append(
+            {
+                "id": identifier,
+                "label": identifier,
+                "x": x,
+                "y": y,
+                "url": alpha["page"],
+                "pathway_urls": [alpha["page"]],
+                "pathway_labels": [alpha["label"]],
+            }
+        )
+        seq_source["points"].append(
+            {
+                "protein_id": identifier,
+                "x": x,
+                "y": y,
+                "primary_href": "old/a",
+                "records": [{"id": alpha["id"], "href": "old/a"}],
+            }
+        )
+    seq_source["n"] = 3
+    seq["pathways"][0].update(proteins=["protein-1", "protein-3", "protein-2"], x=0.2623, y=0.5408)
     return catalogue, text, seq, txt_source, seq_source
 
 
-def test_stages_committed_snapshot_only(tmp_path, release):
+@pytest.fixture
+def snapshot(tmp_path, release):
     cat, text, seq, raw_text, raw_seq = release
     repo = tmp_path / "repo"
     pages, embeds = repo / "pages", repo / "data/embeddings"
@@ -109,6 +146,13 @@ def test_stages_committed_snapshot_only(tmp_path, release):
     )
     sha = git("rev-parse", "HEAD").decode().strip()
     (pages / "map.html").write_text("uncommitted content")
+    return repo, sha
+
+
+def test_stages_committed_snapshot_only(tmp_path, release, snapshot):
+    cat, _, _, _, raw_seq = release
+    repo, sha = snapshot
+    pages, embeds = repo / "pages", repo / "data/embeddings"
     output = tmp_path / "staged"
     assert main(["--repo", str(repo), "--revision", sha, "--out", str(output)]) == 0
     index = json.loads((output / "index.json").read_bytes())
@@ -123,7 +167,8 @@ def test_stages_committed_snapshot_only(tmp_path, release):
     t, s = [json.loads((output / e["path"]).read_bytes()) for e in (text_set, sequence_set)]
     assert t["points"][0]["search_terms"] == ["Group Z"]
     assert t["points"][0]["metadata"]["has_proteins"] is True
-    assert t["coverage"]["shown"] == 1 and t["coverage"]["total"] == 2
+    assert t["coverage"]["shown"] == 2 and t["coverage"]["total"] == 2
+    assert t["points"][1]["metadata"]["taxa"] is None and t["points"][1]["search_terms"] == []
     assert (
         s["source"]["revision"] == sha
         and s["source"]["sha256"] == hashlib.sha256(json_bytes(raw_seq)).hexdigest()
@@ -136,15 +181,27 @@ def test_stages_committed_snapshot_only(tmp_path, release):
         s["coverage"][k] is None and s["coverage"]["reasons"][k]
         for k in ("embedded", "eligible", "total")
     )
-    assert s["layers"][0]["points"][0]["members"] == ["protein-1"]
+    assert s["layers"][0]["points"][0]["members"] == ["protein-1", "protein-3", "protein-2"]
     assert s["layers"][0]["parent_sha256"] == s["source"]["sha256"]
     assert s["layers"][0]["coverage"] == {"shown": 2, "total": 2}
     assert "distance" not in s["projection"]
+    assert "distance" not in t["projection"]
+    repeated = tmp_path / "repeated"
+    assert main(["--repo", str(repo), "--revision", "HEAD", "--out", str(repeated)]) == 0
+    assert [(p.name, p.read_bytes()) for p in sorted(output.iterdir())] == [
+        (p.name, p.read_bytes()) for p in sorted(repeated.iterdir())
+    ]
     for destination in (output, pages / "should-not-exist"):
         with pytest.raises(SystemExit) as rejected:
             main(["--repo", str(embeds), "--out", str(destination)])
         assert rejected.value.code == 1
     assert not (pages / "should-not-exist").exists()
+    # Existing filesystem entries are rejected before reading the release or creating any output.
+    existing_entry = tmp_path / "reserved-output"
+    existing_entry.symlink_to(tmp_path / "unallocated")
+    with pytest.raises(ValueError, match="new staging directory"):
+        staging_destination(repo, existing_entry)
+    assert existing_entry.is_symlink() and not (tmp_path / "unallocated").exists()
 
     # A self-consistent, rehashed asset must still match the catalogue denominator.
     verifier = runpy.run_path(
@@ -177,6 +234,28 @@ def test_stages_committed_snapshot_only(tmp_path, release):
         (lambda text, seq: seq["pathways"][0].update(proteins=["missing"]), "source members"),
         (lambda text, seq: seq["pathways"][0].update(y=0.6), "source members"),
         (lambda text, seq: text["points"][0].update(x=1.1), "Invalid saved coordinate"),
+        (lambda text, seq: text["points"][0].update(x=0.2), "Text records or coordinates"),
+        (lambda text, seq: text["points"].reverse(), "Text records or coordinates"),
+        (lambda text, seq: seq["proteins"].reverse(), "coordinates or destinations"),
+        (lambda text, seq: seq["pathways"][0]["proteins"].reverse(), "source members"),
+        (
+            lambda text, seq: (
+                seq["proteins"][0]["pathway_urls"].reverse(),
+                seq["proteins"][0]["pathway_labels"].reverse(),
+            ),
+            "coordinates or destinations",
+        ),
+        (
+            lambda text, seq: seq["proteins"][0].update(url="records/X_A.html"),
+            "coordinates or destinations",
+        ),
+        (lambda text, seq: seq["proteins"][0].pop("pathway_urls"), "link/member fields"),
+        (lambda text, seq: seq["pathways"][0].pop("proteins"), "link/member fields"),
+        (lambda text, seq: text["points"][0].update(proteins=["unexpected"]), "link/member fields"),
+        (lambda text, seq: text["points"][0].update(taxa="not a list"), "list of taxa"),
+        (lambda text, seq: seq.update(model="another"), "saved projection"),
+        (lambda text, seq: text.update(method="different"), "saved projection"),
+        (lambda text, seq: text.update(distance="cosine"), "normalized distance"),
     ],
 )
 def test_rejects_changed_or_synthetic_native_data(release, change, message):
@@ -184,3 +263,136 @@ def test_rejects_changed_or_synthetic_native_data(release, change, message):
     change(text, sequence)
     with pytest.raises(ValueError, match=message):
         build_assets(catalogue, text, sequence, json_bytes(raw_text), json_bytes(raw_seq), "a" * 40)
+
+
+@pytest.mark.parametrize("distance", [" ", True, 1])
+def test_invalid_distance(release, distance):
+    cat, text, seq, raw_text, raw_seq = release
+    raw_text["distance"] = distance
+    with pytest.raises(ValueError, match="recorded projection distance"):
+        build_assets(cat, text, seq, json_bytes(raw_text), json_bytes(raw_seq), "f" * 40)
+
+
+@pytest.mark.parametrize(
+    ("source", "change", "message"),
+    [
+        ("text", {"model": "  "}, "saved projection"),
+        ("sequence", {"method": 1}, "saved projection"),
+        ("text", {"n": True}, "Text records or coordinates"),
+        ("sequence", {"n_pathways_covered": True}, "Centroid coverage"),
+        ("sequence", {"eligible": 5}, "new coverage schema"),
+    ],
+)
+def test_rejects_unmapped_raw_schema(release, source, change, message):
+    cat, text, seq, raw_text, raw_seq = release
+    (raw_text if source == "text" else raw_seq).update(change)
+    with pytest.raises(ValueError, match=message):
+        build_assets(cat, text, seq, json_bytes(raw_text), json_bytes(raw_seq), "f" * 40)
+
+
+def test_staging_boundary_uses_the_resolved_public_directory(tmp_path):
+    public = tmp_path / "public"
+    public.mkdir()
+    repo = tmp_path / "checkout"
+    repo.mkdir()
+    (repo / "pages").symlink_to(public, target_is_directory=True)
+    with pytest.raises(ValueError, match="outside the public pages"):
+        staging_destination(repo, public / "output")
+    assert staging_destination(repo, tmp_path / "staged") == tmp_path / "staged"
+
+
+def test_explicit_encoder_fields_and_distance(release):
+    cat, text, seq, raw_text, raw_seq = release
+    raw_text.update(distance="cosine", dim=None, pooling=None, max_length=None)
+    text["distance"] = "cosine"
+    asset, _ = build_assets(cat, text, seq, json_bytes(raw_text), json_bytes(raw_seq), "f" * 40)
+    assert asset["encoder"] == {"model": "example-encoder"}
+    assert asset["projection"] == {"implementation": "pacmap", "distance": "cosine"}
+
+
+def test_baseline_verifies_committed_inputs_and_staged_contents(tmp_path, release, snapshot):
+    verifier = runpy.run_path(
+        str(Path(__file__).resolve().parents[1] / "scripts/adhoc/check_staged_map_baseline.py")
+    )
+    fingerprint, compare = verifier["fingerprint"], verifier["compare"]
+    cat, text, seq, raw_text, raw_seq = release
+    repo, sha = snapshot
+    output = tmp_path / "staged"
+    main(["--repo", str(repo), "--revision", sha, "--out", str(output)])
+    routes = {row["id"]: row["page"] for row in cat}
+    baseline = {"catalogue": {"count": len(cat), "record_routes_sha256": fingerprint(routes)}}
+    for kind, rows, raw in [
+        ("text", text["points"], raw_text),
+        ("proteins", seq["proteins"], raw_seq),
+        ("pathway_centroids", seq["pathways"], raw_seq),
+    ]:
+        geometries = [
+            [
+                r["id"],
+                [r["x"], r["y"]],
+                r["url"],
+                r.get("pathway_urls", r.get("proteins", [r["url"]])),
+            ]
+            for r in rows
+        ]
+        baseline[kind] = {
+            "count": len(rows),
+            "model": raw["model"],
+            "projection": raw["method"],
+            "source_sha256": hashlib.sha256(json_bytes(raw)).hexdigest(),
+            "ordered_points_sha256": fingerprint(geometries),
+            "served_point_metadata_sha256": fingerprint(rows),
+        }
+    baseline["proteins"]["points_with_multiple_destinations"] = 1
+    baseline["pathway_centroids"]["coordinate_decimals"] = 4
+    compare(output, baseline, repo)
+    manifest_path, asset_path = output / "index.json", output / "pathway-text.json"
+    original = json.loads(manifest_path.read_bytes())
+    asset = json.loads(asset_path.read_bytes())
+    for edit, message in [
+        (lambda i, a: i["sets"].append(i["sets"][0]), "Ordered map sets"),
+        (lambda i, a: i["catalogue"].update(path="elsewhere"), "Catalogue path"),
+        (lambda i, a: a["source"].update(path="elsewhere"), "coordinate path"),
+        (lambda i, a: a["projection"].update(distance="cosine"), "Git projection"),
+        (lambda i, a: a["frame"].update(y_direction="down"), "frame"),
+        (
+            lambda i, a: a["points"][0]["metadata"].update(id="unexpected"),
+            "Reserved point metadata",
+        ),
+    ]:
+        changed, item = deepcopy(original), deepcopy(asset)
+        edit(changed, item)
+        raw = json_bytes(item)
+        changed["sets"][0]["sha256"] = hashlib.sha256(raw).hexdigest()
+        asset_path.write_bytes(raw)
+        manifest_path.write_bytes(json_bytes(changed))
+        with pytest.raises(ValueError, match=message):
+            compare(output, baseline, repo)
+    asset_path.write_bytes(json_bytes(asset))
+    source_path = repo / "data/embeddings/corpus_map.json"
+    source_path.write_bytes(json_bytes({**raw_text, "method": "different"}))
+    subprocess.run(["git", "-C", str(repo), "add", "data/embeddings/corpus_map.json"], check=True)
+    subprocess.run(
+        [
+            "git",
+            "-C",
+            str(repo),
+            "-c",
+            "user.name=Fixture",
+            "-c",
+            "user.email=fixture@example.invalid",
+            "-c",
+            "commit.gpgsign=false",
+            "commit",
+            "-qm",
+            "Different source coordinate metadata",
+        ],
+        check=True,
+    )
+    later = subprocess.check_output(
+        ["git", "-C", str(repo), "rev-parse", "HEAD"], text=True
+    ).strip()
+    original["catalogue"]["revision"] = later
+    manifest_path.write_bytes(json_bytes(original))
+    with pytest.raises(ValueError, match="Git source bytes"):
+        compare(output, baseline, repo)
