@@ -87,9 +87,21 @@ def test_yeast_datp_retains_diphosphate_route_without_unenabled_class_iii_branch
     assert any(r["id"] == "PMID:6370695" for r in data["references"])
 
 
-def test_coq1_hexaprenyl_label_agrees_with_preserved_six_unit_product():
+def test_coq1_net_elongation_preserves_six_unit_product():
     data = record("hexaprenyl-diphosphate-biosynthesis")
-    activity = next(r for r in data["reactions"] if r["id"] == "gomodel:RXN3O-9805")
-    assert activity["label"] == "hexaprenyl diphosphate synthase activity"
+    activity = next(r for r in data["reactions"] if r["id"] == "RHEA:27559")
+    assert "all-trans-hexaprenyl diphosphate" in activity["label"]
     assert (activity["id"], "has_output", "CHEBI:58179") in edges(data)
     assert ("SGD:S000000207", "enables", activity["id"]) in edges(data)
+    material_roles = {
+        (edge["predicate"], edge["object"]): edge["coefficient"]
+        for edge in data["mechanistic_edges"]
+        if edge["subject"] == activity["id"]
+        and edge["predicate"] in {"has_input", "has_output"}
+    }
+    assert material_roles == {
+        ("has_input", "CHEBI:175763"): 1,  # C15 farnesyl diphosphate
+        ("has_input", "CHEBI:128769"): 3,  # Three C5 isopentenyl units
+        ("has_output", "CHEBI:58179"): 1,  # C30 hexaprenyl diphosphate
+        ("has_output", "CHEBI:33019"): 3,
+    }

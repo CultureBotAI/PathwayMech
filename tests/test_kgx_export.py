@@ -139,20 +139,22 @@ def test_kegg_reaction_class_and_explicit_generic_carriers_survive_export(tmp_pa
     )
 
 
-@pytest.mark.parametrize("path, identifier", [
-    ("epoxysqualene-biosynthesis", "gomodel:YeastPathways_PWY-5670-1/654d809000002591"),
-    ("epoxysqualene-biosynthesis", "gomodel:YeastPathways_PWY-5670-1/654d809000002611"),
+@pytest.mark.parametrize("path, identifier, category", [
+    ("epoxysqualene-biosynthesis", "CHEBI:13193", "biolink:ChemicalEntity"),
+    ("epoxysqualene-biosynthesis", "CHEBI:17499", "biolink:ChemicalEntity"),
     ("s-adenosyl-l-methionine-cycle-ii",
-     "gomodel:ba4cc2f6-35b0-45f1-a3b5-7bf7a1e71bf8_RXN-7605"),
+     "gomodel:ba4cc2f6-35b0-45f1-a3b5-7bf7a1e71bf8_RXN-7605", "biolink:NamedThing"),
     ("very-long-chain-fatty-acid-biosynthesis",
-     "gomodel:46fed9f2-cf0b-4568-b40e-557bd0cfffe5_RXN3O-9813"),
+     "gomodel:46fed9f2-cf0b-4568-b40e-557bd0cfffe5_RXN3O-9813", "biolink:NamedThing"),
 ])
-def test_unresolved_corpus_participants_are_not_exported_as_reactions(path, identifier):
+def test_chemical_and_unresolved_corpus_participants_keep_their_categories(
+    path, identifier, category
+):
     source = yaml.safe_load(Path(f"data/pathways/{path}.yaml").read_text(encoding="utf-8"))
     checked = validate_record(source)
     node = next(node for node in kgx_nodes([checked]) if node.id == identifier)
 
-    assert node.category == "biolink:NamedThing"
+    assert node.category == category
     assert any(n["id"] == identifier for n in checked.participants)
 
 
