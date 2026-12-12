@@ -41,7 +41,8 @@ def choose_filters(page, prefix, point, *, grounding=False):
 def check_bookmark(page, prefix, values, status):
     params = parse_qs(urlsplit(page.url).query)
     for name, value in values.items():
-        assert params.get(name) == [value], (name, value, params)
+        default = ["pathways"] if (prefix, name) == ("seq", "mode") else None
+        assert params.get(name, default) == [value], (name, value, params)
         control = "query" if name == "q" else name
         expect(page.locator(f"#{prefix}-{control}")).to_have_value(value)
     expect(page.locator(f"#{prefix}-status")).to_have_text(status)
@@ -95,6 +96,7 @@ def check(page, base):
     card = page.locator("article.home-card", has=page.get_by_text("Corpus text embedding map"))
     home_summary = card.locator("p").inner_text()
     card.get_by_role("link").click()
+    page.wait_for_url(urljoin(base, "map.html"), wait_until="domcontentloaded")
     points = page.locator("#corpus-map-data").evaluate("el => JSON.parse(el.textContent).points")
     projected = {point["id"] for point in points}
     assert projected <= catalogue

@@ -26,6 +26,7 @@ from check_text_map_coverage import (  # noqa: E402
 def check(page, base):
     page.goto(urljoin(base, "index.html"))
     page.locator('a[href="sequence-map.html"]').last.click()
+    page.wait_for_url(urljoin(base, "sequence-map.html"), wait_until="domcontentloaded")
     mode = page.get_by_label("Projection view")
     status = page.locator("#seq-status")
     payload = page.locator("#seq-map-data").evaluate("el => JSON.parse(el.textContent)")
@@ -41,8 +42,7 @@ def check(page, base):
     ):
         mode.select_option(view)
         filters = choose_filters(page, "seq", point)
-        if view == "proteins":
-            filters["mode"] = view
+        filters["mode"] = view
         expect(status).to_have_text(f"1 of {count} {unit} visible")
         bookmark = page.url
         params = parse_qs(urlsplit(bookmark).query)
@@ -74,7 +74,7 @@ def check(page, base):
         expect(status).to_have_text(f"{len(pathways)} of {len(pathways)} pathway centroids visible")
     for path in protein["pathway_urls"]:
         response = page.goto(urljoin(base, path))
-        assert response and response.ok and response.url == urljoin(base, path)
+        assert response and response.status in (200, 304) and response.url == urljoin(base, path)
         expect(page.locator("main #pathway-identity code")).to_have_text(by_url[path]["id"])
     width = page.viewport_size["width"]
     print(f"{width} px: both sequence bookmarks, primary links and Back passed")
