@@ -28,7 +28,7 @@ def test_home_statistics_count_records_and_deduplicate_taxa_and_references() -> 
         SimpleNamespace(taxa=[{"id": "NCBITaxon:1"}], mechanistic_edges=[{}],
                         references=[{"id": "PMID:2"}]),
     ]
-    page = _home_page(records)
+    page = _home_page(records, "Sample coverage")
 
     assert '<dt>Pathway records</dt><dd>2</dd>' in page
     assert '<dt>Taxa represented</dt><dd>1</dd>' in page
@@ -37,7 +37,7 @@ def test_home_statistics_count_records_and_deduplicate_taxa_and_references() -> 
 
 
 def test_empty_home_collection_has_zero_statistics_and_working_navigation() -> None:
-    page = _home_page([])
+    page = _home_page([], "Sample coverage")
 
     assert page.count('<dd>0</dd>') == 4
     assert page.count('<h1') == 1
@@ -90,6 +90,54 @@ def site(tmp_path: Path) -> Path:
     (tmp_path / "pages" / ".nojekyll").write_text("\n")
     assert render_pages_main([], root=tmp_path) == 0
     return tmp_path
+
+
+def test_text_map_coverage_matches_distinct_current_pathways(site: Path) -> None:
+    records = sorted((site / "data/pathways").glob("*.yaml"))
+    identifier, missing = [yaml.safe_load(record.read_text())["id"] for record in records]
+    embedding_dir = site / "data/embeddings"
+    embedding_dir.mkdir()
+    projection_path = embedding_dir / "corpus_map.json"
+    projection_path.write_text(json.dumps({
+        "model": "Example & model", "method": "pca", "dim": 4, "count": 999,
+        "points": [[0, 0, 0, identifier, "Example", "example", ""],
+                   {"id": identifier, "x": 0, "y": 0}, {"id": "X:retired", "x": 1, "y": 1},
+                   {"id": missing, "x": None, "y": 0}],
+    }))
+    original = projection_path.read_bytes()
+    assert render_pages_main([], root=site) == 0
+    for filename in ("index.html", "map.html"):
+        page = (site / "pages" / filename).read_text()
+        assert "1 of 2 pathways" in page
+        assert "Example &amp; model" in page
+        assert "4 dimensions" in page
+    assert projection_path.read_bytes() == original
+
+
+@pytest.mark.parametrize("metadata", [
+    {}, {"dim": None, "model": None, "method": None},
+    {"dim": "unknown", "model": [], "method": "  "}, {"dim": True}, {"dim": 0},
+])
+def test_text_map_renders_without_usable_embedding_metadata(site: Path, metadata: dict) -> None:
+    record = yaml.safe_load(next((site / "data/pathways").glob("*.yaml")).read_text())
+    projection_dir = site / "data/embeddings"
+    projection_dir.mkdir()
+    (projection_dir / "corpus_map.json").write_text(json.dumps({
+        **metadata, "points": [{"id": record["id"], "x": 0, "y": 0}],
+    }))
+    assert render_pages_main([], root=site) == 0
+    for filename in ("index.html", "map.html"):
+        page = (site / "pages" / filename).read_text()
+        assert "1 of 2 pathways. It shows a 2D projection of text embeddings." in page
+
+
+def test_text_map_without_saved_coordinates_labels_the_grid(site: Path) -> None:
+    for filename in ("index.html", "map.html"):
+        page = (site / "pages" / filename).read_text()
+        assert "catalogue grid" in page
+        assert "Saved text coordinates are unavailable" in page
+    payload = (site / "pages/map.html").read_text()
+    assert '"method":"catalogue-grid"' in payload
 
 
 def test_a_fresh_render_checks_clean(site: Path) -> None:
@@ -230,7 +278,7 @@ def test_map_links_follow_published_identifiers_for_both_input_shapes(tmp_path):
     (projection / "corpus_map.json").write_text(json.dumps({
         "classes": ["example"], "hrefs": {"X:1": old},
         "points": [[0, 0, 0, "X:1", "First", "example", ""],
-                   {"id": "X:2", "url": old}, {"id": "X:retired", "url": old}],
+                   {"id": "X:2", "url": old, "x": 1, "y": 0}, {"id": "X:retired", "url": old}],
     }))
     corpus = _load_or_fallback_corpus_map(records, tmp_path)
     assert [point["url"] for point in corpus["points"]] == [first, second]
