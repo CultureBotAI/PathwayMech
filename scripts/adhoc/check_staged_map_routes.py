@@ -59,7 +59,7 @@ def address(root, page, params):
 
 def parameters(url):
     parsed = urlsplit(url)
-    return parsed.path, dict(parse_qsl(parsed.query, keep_blank_values=True)), parsed.fragment
+    return parsed.path, sorted(parse_qsl(parsed.query, keep_blank_values=True)), parsed.fragment
 
 
 def native_link(page, native_name):
@@ -141,6 +141,26 @@ def compare_colors(native, shared, prefix):
               li.querySelector('.claw-map-swatch').style.backgroundColor])"""
         )
         assert actual == expected and actual, choice
+        if prefix == "map" and choice == "pathway_type":
+            assert len(actual) == 10
+            ranked = sum(int(re.search(r"\((\d+)\)$", label)[1]) for label, _ in actual)
+            overflow = shared.locator("[data-map-legend] > [data-map-overflow]")
+            expect(overflow).to_have_text(f"Remaining categories ({270 - ranked})")
+            assert 0 < ranked < 270
+            note = shared.locator(".claw-map-high-contrast-note")
+            swatches = shared.locator("[data-map-legend] .claw-map-swatch")
+            expect(swatches).to_have_count(11)
+            forced = shared.evaluate("matchMedia('(forced-colors: active)').matches")
+            for value in (True, False, forced):
+                shared.emulate_media(forced_colors="active" if value else "none")
+                if value:
+                    expect(note).to_be_visible()
+                else:
+                    expect(note).to_be_hidden()
+                expect(shared.locator("[data-map-legend] .claw-map-swatch:visible")).to_have_count(
+                    0 if value else 11
+                )
+            assert ranked + int(re.search(r"\((\d+)\)$", overflow.inner_text())[1]) == 270
         labels.append(
             {
                 "color": choice,
@@ -156,6 +176,14 @@ def check_text_history(page, base):
     page.goto(route)
     status = page.locator("[data-map-status]")
     expect(status).to_contain_text("11 matching records")
+    history_length = page.evaluate("history.length")
+    grounding = page.locator('[data-map-filter="grounding"]')
+    for value, count in (("no", 0), ("", 11)):
+        grounding.select_option(value)
+        expect(status).to_contain_text(f"{count} matching records")
+        assert dict(parameters(page.url)[1]).get("grounding", "") == value
+        assert page.evaluate("history.length") == history_length
+        native_link(page, "native-map.html")
     first = page.locator("[data-map-results] > li").first.get_by_role("link")
     record = first.evaluate("a => a.href")
     first.press("Enter")
@@ -165,10 +193,15 @@ def check_text_history(page, base):
     expect(page).to_have_url(route)
     expect(first).to_be_focused()
     history_length = page.evaluate("history.length")
-    page.locator('[data-map-filter="grounding"]').select_option("no")
-    expect(status).to_contain_text("matching record")
+    grounding.select_option("no")
+    expect(status).to_contain_text("0 matching records")
+    native_link(page, "native-map.html")
     bookmark = page.url
     assert page.evaluate("history.length") == history_length
+    page.go_forward()
+    expect(page).to_have_url(record)
+    page.go_back()
+    expect(page).to_have_url(bookmark)
     page.reload()
     expect(page.locator('[data-map-filter="grounding"]')).to_have_value("no")
     native_link(page, "native-map.html")
@@ -195,6 +228,48 @@ def check_text_history(page, base):
     expect(page.locator("#main-content")).to_be_focused()
 
 
+def check_cold_defaults(page, base):
+    for route, query, count in (
+        ("map.html", "mode=texts&mode=archived&color=pathway_type", 270),
+        ("sequence-map.html", "mode=pathways&color=pathway_type", 216),
+    ):
+        url = base + route + "?" + query + "&set=opaque&from=first&from=second#main-content"
+        page.goto(url)
+        expect(page.locator("[data-map-status]")).to_contain_text(f"{count} matching records")
+        assert page.url == url
+        page.reload()
+        expect(page.locator("[data-map-status]")).to_contain_text(f"{count} matching records")
+        assert page.url == url
+        native_link(page, "native-" + route)
+        page.get_by_role("button", name="Reset map").click()
+        expected = ["texts", "archived"] if route == "map.html" else []
+        pairs = parse_qsl(urlsplit(page.url).query)
+        assert [v for k, v in pairs if k == "mode"] == expected
+        assert [v for k, v in pairs if k == "from"] == ["first", "second"]
+        native_link(page, "native-" + route)
+
+
+def compare_sequence_rows(native, page, view):
+    expected = native.evaluate(
+        """view => JSON.parse(document.querySelector('#seq-map-data')
+        .textContent)[view].map(row => [row.id, (row.pathway_urls || [row.url])
+        .map(value => new URL(value, location.href).pathname)])""",
+        view,
+    )
+    seen = []
+    for start in range(0, len(expected), 20):
+        if start:
+            page.get_by_role("button", name="Next").click()
+        seen.extend(
+            page.locator("[data-map-results] > li").evaluate_all(
+                """items => items.map(row => [row.dataset.mapPoint, [...row.querySelectorAll('a')]
+            .map(link => new URL(link.href).pathname)])"""
+            )
+        )
+    assert seen == expected, view
+    return {"count": len(seen), "ordered_destinations_sha256": digest(json.dumps(seen).encode())}
+
+
 def check_sequence(native, page, base):
     mode = page.get_by_role("combobox", name="Projection view")
     reset = page.get_by_role("button", name="Reset map")
@@ -206,11 +281,16 @@ def check_sequence(native, page, base):
     native.goto(address(base, "native-sequence-map.html", {}))
     expect(native.locator("#seq-status")).to_contain_text("216 of 216 pathway centroids")
     colors = {"pathways": compare_colors(native, page, "seq")}
+    rows = {"pathways": compare_sequence_rows(native, page, "pathways")}
     native_link(page, "native-sequence-map.html")
+    history_length = page.evaluate("history.length")
     mode.select_option("proteins")
     native.locator("#seq-mode").select_option("proteins")
     expect(status).to_contain_text("994 matching records")
     colors["proteins"] = compare_colors(native, page, "seq")
+    rows["proteins"] = compare_sequence_rows(native, page, "proteins")
+    assert page.evaluate("history.length") == history_length
+    native_link(page, "native-sequence-map.html")
     expect(page).to_have_url(re.compile(r"[?&]mode=proteins(?:&|#|$)"))
     saved = page.url
     page.reload()
@@ -244,6 +324,18 @@ def check_sequence(native, page, base):
     expect(mode).to_have_value("pathways")
     expect(status).to_contain_text("216 matching records")
     assert parameters(page.url) == parameters(start)
+    native_link(page, "native-sequence-map.html")
+    for view in ("pathways", "proteins"):
+        for key in ("q", "type", "taxon", "grounding"):
+            url = address(base, "sequence-map.html", {"mode": view, key: "opaque"})
+            page.goto(url)
+            expect(status).to_contain_text("Unavailable in this view")
+            expect(page.locator("[data-map-results] > li")).to_have_count(0)
+            assert page.url == url
+            native_link(page, "native-sequence-map.html")
+            reset.click()
+            expect(status).to_contain_text("216 matching records")
+            assert parameters(page.url) == parameters(start)
     held = address(
         base,
         "sequence-map.html",
@@ -261,6 +353,12 @@ def check_sequence(native, page, base):
     assert parameters(page.url) == parameters(held)
     native_link(page, "native-sequence-map.html")
     expect(page.locator("[data-map-coverage]")).to_contain_text("994 shown")
+    archived_url = page.locator("#native-map").evaluate("a => a.href")
+    page.locator("#native-map").press("Enter")
+    expect(page).to_have_url(archived_url)
+    expect(page.locator("#seq-status")).to_contain_text("0 of 994")
+    page.go_back()
+    expect(status).to_contain_text("Unavailable in this view")
     reset.press("Enter")
     expect(status).to_contain_text("216 matching records")
     assert parameters(page.url) == parameters(start)
@@ -271,6 +369,10 @@ def check_sequence(native, page, base):
     )
     assert parameters(page.url) == parameters(bad)
     native_link(page, "native-sequence-map.html")
+    page.evaluate("location.hash='updated-fragment'")
+    clear = page.get_by_role("link", name="Clear projection mode")
+    clear.focus()
+    expect(clear).to_have_attribute("href", re.compile("#updated-fragment$"))
     page.get_by_role("link", name="Clear projection mode").click()
     expect(status).to_contain_text("Unavailable in this view")
     page.go_back()
@@ -280,7 +382,31 @@ def check_sequence(native, page, base):
     page.go_forward()
     expect(status).to_contain_text("Unavailable in this view")
     layout(page)
-    return colors
+    conflicting = base + "sequence-map.html?mode=pathways&mode=proteins&from=one&from=two"
+    page.goto(conflicting)
+    expect(page.get_by_role("status")).to_contain_text("unavailable for the bookmarked projection")
+    native_link(page, "native-sequence-map.html")
+    page.get_by_role("link", name="Clear projection mode").click()
+    expect(status).to_contain_text("216 matching records")
+    assert urlsplit(page.url).query == "from=one&from=two"
+    return colors, rows
+
+
+def check_degraded(context, base):
+    for suffix, status_text in (
+        ("viewer.js", "shared map could not be loaded"),
+        ("pathway-text-index.json", "Map unavailable"),
+    ):
+        page = context.new_page()
+        page.route("**/map-preview/" + suffix, lambda route: route.abort())
+        page.goto(address(base, "map.html", {}))
+        expect(page.get_by_role("status")).to_contain_text(status_text)
+        native_link(page, "native-map.html")
+        target = page.locator("#native-map").evaluate("a => a.href")
+        page.locator("#native-map").click()
+        expect(page).to_have_url(target)
+        expect(page.locator("#map-status")).to_contain_text("270 of 270")
+        page.close()
 
 
 def exercise(browser, base, width, forced, canary, screenshots):
@@ -321,6 +447,7 @@ def exercise(browser, base, width, forced, canary, screenshots):
         assert results[0]["count"] == 11
         compare_menus(native, shared)
         colors = {}
+        sequence_rows = {}
         if not canary:
             # The active text cohort stays at 11; each legend counts all 270 plotted records.
             text_case(native, shared, base, cases[0])
@@ -335,14 +462,25 @@ def exercise(browser, base, width, forced, canary, screenshots):
                     path=screenshots / f"pathway-text-{width}.png", full_page=True, scale="css"
                 )
             check_text_history(shared, base)
-            colors.update(check_sequence(native, shared, base))
+            check_cold_defaults(shared, base)
+            seq_colors, sequence_rows = check_sequence(native, shared, base)
+            colors.update(seq_colors)
+            if not forced and width == 1280:
+                check_degraded(context, base)
+                shared.emulate_media(color_scheme="dark")
+                shared.goto(address(base, "map.html", {}))
+                toggle = shared.locator("#theme-toggle")
+                expect(toggle).to_have_attribute("aria-pressed", "true")
+                toggle.click()
+                expect(toggle).to_have_attribute("aria-pressed", "false")
+                expect(shared.locator("html")).to_have_attribute("data-theme", "light")
         assert not errors, errors
         return {
             "width": width,
             "forced_colors": forced,
             "text": results,
             "colors": colors,
-            "sequence": not canary,
+            "sequence": sequence_rows,
         }
 
 

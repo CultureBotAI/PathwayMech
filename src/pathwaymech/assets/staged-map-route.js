@@ -13,60 +13,86 @@ document.querySelector('.skip-link').addEventListener('click', event => {
   main.addEventListener('blur', () => main.removeAttribute('tabindex'), {once: true});
 });
 
-function updateNativeLink() {
+let clearModeLink;
+function updateLinks() {
   archived.search = location.search;
   archived.hash = location.hash;
+  if (clearModeLink) {
+    const url = new URL(location.href);
+    url.searchParams.delete('mode');
+    clearModeLink.href = url.href;
+  }
 }
 
 function unsupportedMode() {
-  const value = new URL(location.href).searchParams.get('mode');
-  return value && !modes.has(value) ? value : '';
+  if (!modes.size) return false;
+  const values = new URL(location.href).searchParams.getAll('mode').map(value => value || 'pathways');
+  return values.some(value => !modes.has(value)) || new Set(values).size > 1;
 }
 
-updateNativeLink();
-for (const event of ['pageshow', 'popstate', 'hashchange', 'claw-map-status', 'input', 'change', 'click']) {
-  window.addEventListener(event, () => queueMicrotask(updateNativeLink));
-}
-// A browser may restore a document from its back/forward cache with a new address.
-const unsupported = unsupportedMode();
-window.addEventListener('popstate', event => {
-  if (unsupportedMode() !== unsupported) {
-    event.stopImmediatePropagation();
-    location.reload();
+function syncAtActivation(link) {
+  for (const event of ['focus', 'pointerdown', 'click', 'auxclick', 'contextmenu']) {
+    link.addEventListener(event, updateLinks);
   }
-});
+}
+syncAtActivation(archived);
+updateLinks();
+for (const event of ['claw-map-status', 'input', 'change', 'click']) {
+  window.addEventListener(event, () => queueMicrotask(updateLinks));
+}
+window.addEventListener('hashchange', updateLinks);
+const unsupported = unsupportedMode();
+for (const type of ['pageshow', 'popstate']) {
+  window.addEventListener(type, event => {
+    updateLinks();
+    if (unsupportedMode() !== unsupported) {
+      event.stopImmediatePropagation();
+      location.reload();
+    }
+  });
+}
 
 const theme = document.getElementById('theme-toggle');
-function applyTheme(value) {
+const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+let preference;
+function applyTheme() {
+  const value = preference || (systemTheme.matches ? 'dark' : 'light');
   document.documentElement.dataset.theme = value;
   theme.setAttribute('aria-pressed', String(value === 'dark'));
 }
 try {
   const value = localStorage.getItem('mech-theme');
-  if (value === 'dark' || value === 'light') applyTheme(value);
+  if (value === 'dark' || value === 'light') preference = value;
 } catch { /* The map and theme control work without local storage. */ }
+applyTheme();
+systemTheme.addEventListener('change', applyTheme);
+window.addEventListener('storage', event => {
+  if (event.key !== 'mech-theme' && event.key !== null) return;
+  preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
+  applyTheme();
+});
 theme.addEventListener('click', () => {
-  const value = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-  applyTheme(value);
-  try { localStorage.setItem('mech-theme', value); } catch { /* Session-only theme. */ }
+  preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  applyTheme();
+  try { localStorage.setItem('mech-theme', preference); } catch { /* Session-only theme. */ }
 });
 
 if (unsupported) {
   const note = document.createElement('p');
   note.setAttribute('role', 'status');
   note.textContent = 'This view is unavailable for the bookmarked projection mode.';
-  const reset = document.createElement('a');
-  const url = new URL(location.href);
-  url.searchParams.delete('mode');
-  reset.href = url.href;
-  reset.textContent = 'Clear projection mode';
-  host.replaceChildren(note, reset);
+  clearModeLink = document.createElement('a');
+  clearModeLink.textContent = 'Clear projection mode';
+  syncAtActivation(clearModeLink);
+  updateLinks();
+  host.replaceChildren(note, clearModeLink);
 } else {
   try {
     const {mountViewer} = await import('./viewer.js');
     host.setAttribute('data-claw-map', '');
-    mountViewer(host);
+    await mountViewer(host);
   } catch {
+    host.removeAttribute('data-claw-map');
     host.setAttribute('role', 'status');
     host.textContent = 'The shared map could not be loaded. Open the native map above.';
   }

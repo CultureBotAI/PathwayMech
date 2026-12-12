@@ -302,7 +302,7 @@ def test_staging_boundary_uses_the_resolved_public_directory(tmp_path):
 
 
 def test_opt_in_route_hosts_use_committed_menus_and_keep_native_bytes(
-    tmp_path, snapshot, monkeypatch
+    tmp_path, snapshot, monkeypatch, capsys
 ):
     from pathwaymech import staged_map_routes
 
@@ -330,10 +330,9 @@ def test_opt_in_route_hosts_use_committed_menus_and_keep_native_bytes(
             if prefix == "map" and key == "color":
                 choices.append(("has_proteins", "State"))
             identifier = prefix + "-" + key
-            menu = "".join(f'<option value="{v}">{label}</option>' for v, label in choices)
+            menu = "".join(f'<option value="{v}">{label}' for v, label in choices)
             native += (
-                f'<label for="{identifier}">{key}</label>'
-                f'<select id="{identifier}">{menu}</select>'
+                f'<label for="{identifier}">{key}<select id="{identifier}">{menu}</select></label>'
             ).encode()
         (pages / name).write_bytes(native)
         native_files[name] = native
@@ -350,6 +349,11 @@ def test_opt_in_route_hosts_use_committed_menus_and_keep_native_bytes(
             }
         )
     )
+    (pages / "archival-label.txt").write_bytes(b"literal $Format:%H$\n")
+    (pages / ".gitattributes").write_text(
+        "archival-label.txt export-subst\nstyle.css export-ignore\n"
+    )
+    (pages / "style.css").write_text("main { color: inherit; }\n")
     git("add", "pages", staged_map_routes.VIEWER_DIR)
     git(
         "-c",
@@ -382,15 +386,23 @@ def test_opt_in_route_hosts_use_committed_menus_and_keep_native_bytes(
 
     site = output / "PathwayMech/pages"
     assets = site / "map-preview"
+    assert (site / "archival-label.txt").read_bytes() == b"literal $Format:%H$\n"
+    assert (site / "style.css").read_bytes() == (pages / "style.css").read_bytes()
     assert (assets / "viewer.js").read_bytes() == files["viewer.js"]
     release = json.loads((assets / "release.json").read_bytes())
     assert release["source_revision"] == release["viewer"]["revision"] == sha
+    assert (
+        hashlib.sha256((assets / "route.js").read_bytes()).hexdigest() == release["route_js_sha256"]
+    )
     for name, item in release["routes"].items():
         assert (site / item["native"]).read_bytes() == native_files[name]
         assert hashlib.sha256(native_files[name]).hexdigest() == item["native_sha256"]
         assert item["index"] in (site / name).read_text()
+        modes = "pathways proteins" if name == "sequence-map.html" else ""
+        assert f'data-native-modes="{modes}"' in (site / name).read_text()
     text = json.loads((assets / "pathway-text-index.json").read_bytes())["sets"][0]
     assert text["preserve_set_param"] and text["history_mode"] == "replace"
+    assert text["preserve_mode_param"] and text["preserve_cold_url"]
     assert (assets / text["path"]).read_bytes() == (output / text["path"]).read_bytes()
     spec = text["view_profiles"]["texts"]
     assert spec["search_fields"] == ["label", "id", "metadata.taxa"]
@@ -401,6 +413,7 @@ def test_opt_in_route_hosts_use_committed_menus_and_keep_native_bytes(
     assert [item["key"] for item in spec["colors"]] == ["pathway_type", "top_taxon", "has_proteins"]
     seq = json.loads((assets / "protein-sequence-index.json").read_bytes())["sets"][0]
     assert seq["default_view"] == "pathways" and seq["reset_to_default_view"]
+    assert seq["preserve_cold_url"] and "preserve_mode_param" not in seq
     assert set(seq["view_profiles"]) == {"pathways", "proteins"}
     for view in seq["view_profiles"].values():
         assert view["search_fields"] == []
@@ -409,6 +422,76 @@ def test_opt_in_route_hosts_use_committed_menus_and_keep_native_bytes(
         staged_map_routes.NativeMenus(
             b'<select id="x"><option value="a">A</option><option value="a">A</option></select>'
         )
+    for data in [
+        b'<select><option value="">Any</option></select>',
+        b'<select id="a"><option>A</option></select>',
+        b'<select id="a"><option value="a"></option></select>',
+    ]:
+        with pytest.raises(ValueError):
+            staged_map_routes.NativeMenus(data)
+    for extra in (b'<select id="map-new"></select>', b""):
+        data = native_files["map.html"] + extra if extra else b'<select id="map-color"></select>'
+        with pytest.raises(ValueError, match="native map controls"):
+            staged_map_routes.profiles(staged_map_routes.NativeMenus(data), False)
+    with pytest.raises(ValueError, match="Unsupported native options"):
+        staged_map_routes.profiles(
+            staged_map_routes.NativeMenus(
+                native_files["map.html"].replace(b'value="yes"', b'value="other"')
+            ),
+            False,
+        )
+    # A committed release manifest with one wrong checksum fails the complete
+    # normal staging path even if its first asset and all companion pages exist.
+    (blackbox / "viewer.js").write_bytes(b"changed release bytes")
+    git("add", str(blackbox / "viewer.js"))
+    git(
+        "-c",
+        "user.name=Fixture",
+        "-c",
+        "user.email=fixture@example.invalid",
+        "-c",
+        "commit.gpgsign=false",
+        "commit",
+        "-qm",
+        "Inconsistent viewer release fixture",
+    )
+    monkeypatch.setattr(
+        staged_map_routes, "VIEWER_REVISION", git("rev-parse", "HEAD").decode().strip()
+    )
+    incomplete = tmp_path / "incomplete"
+    with pytest.raises(SystemExit) as failure:
+        main(
+            [
+                "--repo",
+                str(repo),
+                "--revision",
+                sha,
+                "--out",
+                str(incomplete),
+                "--preview-with-claw",
+                str(repo),
+            ]
+        )
+    assert not incomplete.exists()
+    assert failure.value.code == 1 and "checksum" in capsys.readouterr().err
+    for invalid, message in [
+        ([], "Unsupported shared"),
+        ({"format_version": True, "files": {}}, "Unsupported shared"),
+        ({"format_version": 1, "files": []}, "Unsupported shared"),
+        (
+            {"format_version": 1, "files": {"viewer.css": "0" * 64, "viewer.js": "0" * 64}},
+            "checksum",
+        ),
+    ]:
+        monkeypatch.setattr(
+            staged_map_routes.subprocess,
+            "check_output",
+            lambda args, d=invalid: (
+                json_bytes(d) if args[-1].endswith("release.json") else b"viewer"
+            ),
+        )
+        with pytest.raises(ValueError, match=message):
+            staged_map_routes._install_viewer(repo, assets)
 
 
 def test_explicit_encoder_fields_and_distance(release):

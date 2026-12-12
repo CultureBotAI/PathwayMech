@@ -83,7 +83,10 @@ Open `/PathwayMech/pages/map.html` for text embeddings or
 route offers the native menu order, captions and full set of 12 classes, 100
 taxon choices and both grounding states. It searches the native display label,
 record ID and listed taxa. The map's matching count tracks the selected
-records. Each color legend describes its entire plotted view.
+records. Each color legend counts the entire plotted view. When a view has
+more than ten categories, its legend lists the top ten and reports the
+remaining count separately. In high contrast, the reader lists each row's
+category and explains the monochrome display.
 
 The sequence route starts with 216 centroids. A `?mode=proteins` bookmark
 opens 994 saved protein points, with their original ordered record links.
@@ -97,9 +100,11 @@ their original pan, zoom and tooltip interactions.
 Within either route, changing a normal control replaces the current history
 entry. Opening a record creates a normal navigation. Back restores the map
 and its originating record link. Reset restores the route default and keeps
-unrelated query parameters and the fragment. Retired text-facet choices stay
+unrelated query parameters and the fragment. Opening or reloading a native
+bookmark preserves its original query string, including explicit defaults.
+The text route also preserves the host's `mode` parameter. Retired text-facet choices stay
 visible with zero matches, and an unavailable color is identified explicitly.
-An unknown mode offers a way to clear that mode. The native pages' treatment
+An unknown or conflicting sequence mode offers a way to clear it. The native pages' treatment
 of retired values can differ when restoring an old URL.
 
 The local `native-map.html` and `native-sequence-map.html` companions are the
