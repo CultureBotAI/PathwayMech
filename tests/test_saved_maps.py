@@ -2,7 +2,9 @@
 
 import hashlib
 import json
+import runpy
 import subprocess
+from pathlib import Path
 
 import pytest
 
@@ -143,6 +145,27 @@ def test_stages_committed_snapshot_only(tmp_path, release):
             main(["--repo", str(embeds), "--out", str(destination)])
         assert rejected.value.code == 1
     assert not (pages / "should-not-exist").exists()
+
+    # A self-consistent, rehashed asset must still match the catalogue denominator.
+    verifier = runpy.run_path(
+        str(Path(__file__).resolve().parents[1] / "scripts/adhoc/check_staged_map_baseline.py")
+    )
+    routes = {row["id"]: row["page"] for row in cat}
+    baseline = {
+        "catalogue": {
+            "count": len(routes),
+            "record_routes_sha256": verifier["fingerprint"](routes),
+        },
+        "text": {"count": len(t["points"])},
+    }
+    t["coverage"]["total"] = len(routes) + 1
+    text_set["coverage"] = t["coverage"]
+    altered = json_bytes(t)
+    (output / text_set["path"]).write_bytes(altered)
+    text_set["sha256"] = hashlib.sha256(altered).hexdigest()
+    (output / "index.json").write_bytes(json_bytes(index))
+    with pytest.raises(ValueError, match="text total differs"):
+        verifier["compare"](output, baseline, repo)
 
 
 @pytest.mark.parametrize(

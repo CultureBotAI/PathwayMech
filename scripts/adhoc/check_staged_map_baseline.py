@@ -26,6 +26,18 @@ def same(actual, expected, description):
         raise ValueError(f"{description} differs: got {actual!r}, expected {expected!r}")
 
 
+def check_coverage(entry, asset, kind, count, catalogue_count):
+    coverage = asset["coverage"]
+    same(entry["coverage"], coverage, kind + " index coverage")
+    same(coverage["shown"], count, kind + " plotted population")
+    same(coverage["total"], catalogue_count if kind == "text" else None, kind + " total")
+    for field in ["embedded", "eligible"] + (["total"] if kind == "proteins" else []):
+        same(coverage[field], None, kind + " " + field)
+        reason = coverage["reasons"].get(field)
+        if not isinstance(reason, str) or not reason.strip():
+            raise ValueError(f"{kind} needs a reason for unknown {field} coverage")
+
+
 def compare(bundle, baseline, repo):
     index = json.loads((bundle / "index.json").read_bytes())
     catalogue = index["catalogue"]
@@ -72,6 +84,7 @@ def compare(bundle, baseline, repo):
         data = (bundle / entry["path"]).read_bytes()
         same(digest(data), entry["sha256"], name + " asset")
         asset = json.loads(data)
+        check_coverage(entry, asset, kind, baseline[kind]["count"], len(routes))
         same(asset["source"]["sha256"], baseline[kind]["source_sha256"], name + " source")
         same(asset["source"]["revision"], catalogue["revision"], name + " release")
         same(asset["encoder"]["model"], baseline[kind]["model"], name + " model")
@@ -83,6 +96,11 @@ def compare(bundle, baseline, repo):
                 multi, baseline[kind]["points_with_multiple_destinations"], "Multi-record proteins"
             )
             (layer,) = asset["layers"]
+            same(
+                layer["coverage"],
+                {"shown": baseline["pathway_centroids"]["count"], "total": len(routes)},
+                "Centroid coverage",
+            )
             same(layer["parent_sha256"], asset["source"]["sha256"], "Centroid parent")
             same(
                 layer["coordinate_decimals"],

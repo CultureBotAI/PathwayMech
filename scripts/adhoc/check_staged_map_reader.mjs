@@ -4,12 +4,13 @@ import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {readFile} from "node:fs/promises";
 import path from "node:path";
-import {pathToFileURL} from "node:url";
 
 const [bundle, claw] = process.argv.slice(2);
 if (!bundle || !claw) throw new Error("Usage: node check_staged_map_reader.mjs BUNDLE CLAW");
 const viewer = path.resolve(claw, "src/kg_microbe_embeddings/viewer/viewer.js");
-const {readIndex, readSet} = await import(pathToFileURL(viewer));
+// The shipped .js is a browser ES module even on Node versions that default to CommonJS.
+const moduleBytes = await readFile(viewer);
+const {readIndex, readSet} = await import("data:text/javascript;base64," + moduleBytes.toString("base64"));
 const index = JSON.parse(await readFile(path.join(bundle, "index.json"), "utf8"));
 readIndex(index);
 const root = new URL("https://example.org/PathwayMech/pages/");
