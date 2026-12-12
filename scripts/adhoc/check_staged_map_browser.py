@@ -49,7 +49,7 @@ def monitor(page, errors):
     page.on("requestfailed", lambda request: errors.append(f"{request.failure} {request.url}"))
 
 
-def check(page, url, text, seq, records):
+def check(page, url, text, seq, records, forced_colors):
     errors = []
     monitor(page, errors)
 
@@ -57,6 +57,7 @@ def check(page, url, text, seq, records):
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), page.url
 
     page.goto(url)
+    assert page.evaluate("matchMedia('(forced-colors: active)').matches") == forced_colors
     coverage = page.locator("[data-map-coverage]")
     expect(coverage).to_contain_text(f"{len(text['points'])} of {len(records)} shown")
     fits()
@@ -106,7 +107,10 @@ def check(page, url, text, seq, records):
     bookmark = page.url
     assert parse_qs(urlsplit(bookmark).query) == expected_state and bookmark != url
     # A new browser context restores the URL without sharing DOM, storage or history.
-    with page.context.browser.new_context(viewport=page.viewport_size) as clean:
+    colors = "active" if forced_colors else "none"
+    with page.context.browser.new_context(
+        viewport=page.viewport_size, forced_colors=colors
+    ) as clean:
         fresh = clean.new_page()
         monitor(fresh, errors)
         fresh.goto(bookmark)
@@ -118,13 +122,26 @@ def check(page, url, text, seq, records):
     expect(mode).to_have_value(seq["view_id"])
     expect(query).to_have_value(point["id"])
     details = result.locator("details")
-    details.locator("summary").press("Enter")
+    summary = details.locator("summary")
+    summary.press("Enter")
+    expect(summary).to_be_focused()
+    expect(details).to_have_attribute("open", "")
     links = details.get_by_role("link")
     expect(links).to_have_text([link["label"] for link in point["links"]])
     hrefs = links.evaluate_all("items => items.map(a => a.href)")
     assert hrefs == [urljoin(url, link["page"]) for link in point["links"]]
     assert hrefs.count(urljoin(url, point["page"])) == 1
     fits()
+    if forced_colors:
+        assert summary.evaluate("""el => {
+            const s = getComputedStyle(el);
+            return el.matches(':focus-visible') && s.outlineStyle !== 'none' &&
+              parseFloat(s.outlineWidth) > 0 && s.outlineColor !== 'transparent';
+        }""")
+        assert links.evaluate_all("""items => items.every(el => {
+            const box = el.getBoundingClientRect();
+            return box.width > 0 && box.height > 0 && box.left >= 0 && box.right <= innerWidth;
+        })""")
     destination = next(link for link in point["links"] if link["page"] != point["page"])
     dest_index = hrefs.index(urljoin(url, destination["page"]))
     links.nth(dest_index).press("Enter")
@@ -145,7 +162,10 @@ def check(page, url, text, seq, records):
     expect(result.get_by_role("link")).to_have_text(single["links"][0]["label"])
     fits()
     assert not errors, errors
-    print(f"{page.viewport_size['width']} px: three views, secondary link, Back and reset passed")
+    print(
+        f"{page.viewport_size['width']} px ({colors} forced colors): "
+        "three views, expanded disclosure, secondary link, Back focus and reset passed"
+    )
 
 
 def main():
@@ -191,8 +211,11 @@ def main():
             thread.start()
             try:
                 with playwright.chromium.launch(channel="chrome") as browser:
-                    for width in (1280, 390):
-                        with browser.new_context(viewport={"width": width, "height": 850}) as ctx:
+                    for width, forced in ((1280, False), (390, False), (390, True)):
+                        with browser.new_context(
+                            viewport={"width": width, "height": 850},
+                            forced_colors="active" if forced else "none",
+                        ) as ctx:
                             url = f"http://127.0.0.1:{server.server_port}/PathwayMech/pages/preview.html"
                             check(
                                 ctx.new_page(),
@@ -200,6 +223,7 @@ def main():
                                 sets["pathway-text"],
                                 sets["protein-sequence"],
                                 routes,
+                                forced,
                             )
             finally:
                 server.shutdown()

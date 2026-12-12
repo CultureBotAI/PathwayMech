@@ -38,7 +38,7 @@ supply a CLAW checkout containing the saved-coordinate interface from #1449.
 Both checks run offline. Configure the eventual viewer's catalogue root to the
 PathwayMech `pages/` directory so relative record links resolve as they do in
 the native maps. The Node check verifies the shipped SHA-256 before loading the
-current self-contained browser module. [Baseline receipt](https://github.com/CultureBotAI/PathwayMech/blob/243631bf126c75c1ee8c7253d8fe8acc9e239548/reports/map-viewer-baseline.json) · [Reader contract](https://github.com/CultureBotAI/culturebotai-claw/blob/1e824f195da9b3bf20a00e20d66560700f33b6fe/docs/guides/SHARED_MAP_VIEWER.md)
+current self-contained browser module. [Baseline receipt](https://github.com/CultureBotAI/PathwayMech/blob/243631bf126c75c1ee8c7253d8fe8acc9e239548/reports/map-viewer-baseline.json) · [Reader contract](https://github.com/CultureBotAI/culturebotai-claw/blob/124edbb27304679080b3161b56c16294eb547b1c/docs/guides/SHARED_MAP_VIEWER.md)
 
 ```sh
 uv run --locked python3 scripts/adhoc/check_staged_map_baseline.py --bundle .temp/map-stage-50559c47 \
@@ -54,7 +54,8 @@ identifier, checks the focused secondary destination after Back, and opens the
 saved bookmark in a fresh browser context. Use a shared viewer build that implements
 return focus for linked records. The check covers
 desktop and mobile layout across all views, including the expanded destination
-list. The local preview serves the native record assets and verifies the viewer
+list. A 390-pixel forced-colors run also verifies keyboard focus and visible
+destination links. The local preview serves the native record assets and verifies the viewer
 and coordinate files before launching Chrome.
 
 ```sh

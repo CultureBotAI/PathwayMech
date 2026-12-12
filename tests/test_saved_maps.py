@@ -320,7 +320,17 @@ def test_baseline_verifies_committed_inputs_and_staged_contents(tmp_path, releas
     output = tmp_path / "staged"
     main(["--repo", str(repo), "--revision", sha, "--out", str(output)])
     routes = {row["id"]: row["page"] for row in cat}
-    baseline = {"catalogue": {"count": len(cat), "record_routes_sha256": fingerprint(routes)}}
+    native_pages = ("map.html", "sequence-map.html")
+    baseline = {
+        "catalogue": {"count": len(cat), "record_routes_sha256": fingerprint(routes)},
+        "source_commit": sha,
+        "source_html_sha256": {
+            name: hashlib.sha256(
+                subprocess.check_output(["git", "-C", str(repo), "show", f"{sha}:pages/{name}"])
+            ).hexdigest()
+            for name in native_pages
+        },
+    }
     for kind, rows, raw in [
         ("text", text["points"], raw_text),
         ("proteins", seq["proteins"], raw_seq),
@@ -346,6 +356,13 @@ def test_baseline_verifies_committed_inputs_and_staged_contents(tmp_path, releas
     baseline["proteins"]["points_with_multiple_destinations"] = 1
     baseline["pathway_centroids"]["coordinate_decimals"] = 4
     compare(output, baseline, repo)
+    for name in native_pages:
+        different_html = deepcopy(baseline)
+        different_html["source_html_sha256"][name] = "0" * 64
+        with pytest.raises(ValueError, match=f"Baseline HTML {name}"):
+            compare(output, different_html, repo)
+    with pytest.raises(ValueError, match="immutable baseline source commit"):
+        compare(output, {**baseline, "source_commit": "HEAD"}, repo)
     manifest_path, asset_path = output / "index.json", output / "pathway-text.json"
     original = json.loads(manifest_path.read_bytes())
     asset = json.loads(asset_path.read_bytes())
