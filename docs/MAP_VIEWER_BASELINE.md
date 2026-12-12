@@ -16,12 +16,19 @@ for the mapping between IDs and record routes. [Baseline receipt](../reports/map
 
 The original public pages matched the map payloads in PathwayMech commit
 `782f2dba25c9cace9a32858a11e023d041ca4d90` on 12 December 2026 UTC.
-The receipt can be reproduced offline from that checkout, or with copies of
-`browse.html`, `map.html` and `sequence-map.html` downloaded from that deployment.
+From a checkout containing this verifier and receipt, extract just the five inputs
+from the historical commit to reproduce the result offline. The commands below
+use a fresh directory under the repository’s ignored `.temp/`.
 
 ```sh
-python3 scripts/adhoc/check_map_viewer_baseline.py --pages pages > baseline-candidate.json
-diff -u reports/map-viewer-baseline.json baseline-candidate.json
+mkdir -p .temp
+baseline_dir=$(mktemp -d .temp/pathway-map-baseline.XXXXXX)
+git archive 782f2dba25c9cace9a32858a11e023d041ca4d90 \
+  pages/browse.html pages/map.html pages/sequence-map.html \
+  data/embeddings/corpus_map.json data/embeddings/sequence_map.json | tar -x -C "$baseline_dir"
+python3 scripts/adhoc/check_map_viewer_baseline.py --pages "$baseline_dir/pages" \
+  --embeddings "$baseline_dir/data/embeddings" > "$baseline_dir/receipt.json"
+diff -u reports/map-viewer-baseline.json "$baseline_dir/receipt.json"
 ```
 
 The browser checks exercise the live map links from the landing page in Chrome

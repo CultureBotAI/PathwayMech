@@ -4,9 +4,9 @@ Input is a rendered PathwayMech pages directory URL with a trailing slash.
 Print coverage, viewport and the HTTP status of the yeast glycolysis marker.
 """
 import argparse
-from urllib.parse import urljoin
+from urllib.parse import parse_qs, urljoin, urlsplit
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 GLYCOLYSIS = "gomodel:YeastPathways_GLYCOLYSIS"
 
@@ -17,6 +17,28 @@ def marker_position(canvas, point):
       return {x: (42 + p.x * (c.width - 84)) * bounds.width / c.width,
               y: (42 + (1 - p.y) * (c.height - 84)) * bounds.height / c.height};
     }""", point)
+
+
+def choose_filters(page, prefix, point, *, grounding=False):
+    available = page.locator(f"#{prefix}-taxon option").evaluate_all("els => els.map(e => e.value)")
+    taxon = next(t for t in point["taxa"] if t in available)
+    values = {"color": "top_taxon", "type": point["pathway_type"], "taxon": taxon}
+    if grounding:
+        values["grounding"] = "yes" if point["has_proteins"] else "no"
+    for name, value in values.items():
+        page.locator(f"#{prefix}-{name}").select_option(value)
+    page.locator(f"#{prefix}-query").fill(point["id"])
+    page.wait_for_url(lambda url: parse_qs(urlsplit(url).query).get("q") == [point["id"]])
+    return {"q": point["id"], **values}
+
+
+def check_bookmark(page, prefix, values, status):
+    params = parse_qs(urlsplit(page.url).query)
+    for name, value in values.items():
+        assert params.get(name) == [value], (name, value, params)
+        control = "query" if name == "q" else name
+        expect(page.locator(f"#{prefix}-{control}")).to_have_value(value)
+    expect(page.locator(f"#{prefix}-status")).to_have_text(status)
 
 
 def check(page, base):
@@ -35,7 +57,11 @@ def check(page, base):
     assert coverage in home_summary and coverage in page.locator(".map-intro").inner_text()
 
     point = next(point for point in points if point["id"] == GLYCOLYSIS)
-    page.get_by_role("searchbox", name="Search pathways").fill(GLYCOLYSIS)
+    filters = choose_filters(page, "map", point, grounding=True)
+    bookmark = page.url
+    status = f"1 of {len(points)} markers visible"
+    page.reload()
+    check_bookmark(page, "map", filters, status)
     canvas = page.locator("#map-canvas")
     position = marker_position(canvas, point)
     canvas.hover(position=position)
@@ -44,7 +70,15 @@ def check(page, base):
     with page.expect_response(lambda response: response.url == expected) as result:
         canvas.click(position=position)
     page.wait_for_url(expected)
-    assert result.value.status == 200 and GLYCOLYSIS in page.locator("main").inner_text()
+    assert result.value.status == 200
+    expect(page.locator("main #pathway-identity code")).to_have_text(GLYCOLYSIS)
+    page.go_back()
+    expect(page).to_have_url(bookmark)
+    check_bookmark(page, "map", filters, status)
+    page.locator("#map-reset").click()
+    assert not parse_qs(urlsplit(page.url).query)
+    total = len(points)
+    expect(page.locator("#map-status")).to_have_text(f"{total} of {total} markers visible")
     print(f"{page.viewport_size['width']} px: {coverage}; selected record HTTP 200")
 
 
