@@ -11,7 +11,6 @@ from pathlib import Path
 from urllib.parse import parse_qs, urljoin, urlsplit
 
 import yaml
-from playwright.sync_api import expect, sync_playwright
 
 FEATURES = {
     "publications": "Publication IDs",
@@ -23,11 +22,10 @@ CARDS = "#pathway-list > li[data-id]"
 YEAST_RECORD = "gomodel:YeastPathways_GLYCOLYSIS"
 
 
-def source_vectors():
+def source_vectors(directory):
     """Count document sections independently of the site generator and its data flags."""
-    directory = Path(__file__).resolve().parents[2] / "data" / "pathways"
     records = {}
-    for path in sorted(directory.glob("*.yaml")):
+    for path in sorted(path for path in directory.rglob("*.yaml") if path.is_file()):
         record = yaml.safe_load(path.read_text(encoding="utf-8"))
         assert record["id"] not in records
         present = {
@@ -73,6 +71,8 @@ def card_vectors(page):
 
 
 def check_results(page, expected, total):
+    from playwright.sync_api import expect
+
     rows = page.locator(CARDS + ":visible")
     expect(rows).to_have_count(len(expected))
     assert set(rows.evaluate_all("rows => rows.map(row => row.dataset.id)")) == expected
@@ -81,6 +81,8 @@ def check_results(page, expected, total):
 
 def check_short_desktop(page, url):
     """Exercise the sidebar while the document is halfway through a long catalogue."""
+    from playwright.sync_api import expect
+
     page.goto(url)
     ids = set(card_vectors(page))
     page.locator('[data-content-filter="gene-clusters"]').select_option("missing")
@@ -117,6 +119,8 @@ def check_short_desktop(page, url):
 
 
 def check_interaction(page, url, screenshots, source):
+    from playwright.sync_api import expect
+
     errors = []
     page.on("pageerror", lambda exc: errors.append(str(exc)))
     page.goto(url)
@@ -222,6 +226,8 @@ def check_interaction(page, url, screenshots, source):
 
 
 def check_details(page, url, source):
+    from playwright.sync_api import expect
+
     page.goto(url)
     for key in FEATURES:
         control = page.locator(f'[data-content-filter="{key}"]')
@@ -256,6 +262,8 @@ def check_details(page, url, source):
 
 
 def main():
+    from playwright.sync_api import expect, sync_playwright
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pages_url")
     parser.add_argument("--channel", default="chrome")
@@ -264,7 +272,7 @@ def main():
     if args.screenshots:
         args.screenshots.mkdir(parents=True, exist_ok=True)
     url = urljoin(args.pages_url.rstrip("/") + "/", "browse.html")
-    source = source_vectors()
+    source = source_vectors(Path(__file__).resolve().parents[2] / "data" / "pathways")
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(channel=args.channel)
         for height in (640, 720):

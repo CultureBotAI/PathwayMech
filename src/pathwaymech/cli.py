@@ -2298,9 +2298,9 @@ aria-label="2D ESM-2 sequence embedding scatter plot"></canvas>
 def _reference_url(identifier: str) -> str | None:
     """Resolve only citation namespaces with a known public source route."""
     prefix, _, local_id = identifier.partition(":")
-    if prefix == "PMID" and local_id.isdigit():
+    if prefix == "PMID" and re.fullmatch(r"[0-9]+", local_id):
         return f"https://pubmed.ncbi.nlm.nih.gov/{local_id}/"
-    if prefix == "DOI" and local_id.startswith("10.") and "/" in local_id:
+    if prefix == "DOI" and re.fullmatch(r"10\.[^/\s]+/\S+", local_id):
         return "https://doi.org/" + quote(local_id, safe="/")
     if prefix == "RHEA" and local_id.isdigit():
         return f"https://www.rhea-db.org/rhea/{local_id}"

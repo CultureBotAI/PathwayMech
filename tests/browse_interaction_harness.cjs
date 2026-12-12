@@ -9,7 +9,7 @@ rows[0].dataset = {search: rows[0].textContent,
   grounding: 'protein-grounded|curated-edges'};
 rows[1].dataset = {search: rows[1].textContent,
   content: 'publications:present|protein-grounded:unassessed|reaction-mechanisms:missing|gene-clusters:present',
-  grounding: 'gene-clusters|curated-edges'};
+  grounding: 'gene-clusters'};
 const contentFilters = ['publications', 'protein-grounded', 'reaction-mechanisms', 'gene-clusters'].map(key => {
   const control = element();
   control.dataset = {contentFilter: key};
@@ -18,10 +18,10 @@ const contentFilters = ['publications', 'protein-grounded', 'reaction-mechanisms
 const group = {querySelectorAll() { return rows; }, hidden: false};
 const elements = Object.fromEntries(['pathway-query','pathway-status','pathway-empty','pathway-search','legacy-grounding'].map(id => [id, element()]));
 const ready = [], lifecycle = {};
-global.window = {location: {href: 'https://pathway.test/browse.html', search: ''},
+global.window = {location: new URL('https://pathway.test/browse.html'),
   addEventListener(name, fn) { lifecycle[name] = fn; }};
 global.history = {replaceState(_state, _title, url) {
-  window.location.href = url.href; window.location.search = url.search;
+  window.location.href = url.href;
 }};
 global.document = {getElementById(id) { return elements[id]; },
   querySelectorAll(selector) {
@@ -47,6 +47,7 @@ assert.deepEqual(rows.map(row => row.hidden), [false, true]);
 contentFilters[3].value = 'missing'; contentFilters[3].events.change();
 assert.equal(new URL(window.location.href).searchParams.get('missing'), 'gene-clusters');
 assert.equal(new URL(window.location.href).searchParams.get('has'), 'protein-grounded');
+assert.equal(window.location.searchParams.get('grounding'), null);
 contentFilters[0].value = 'missing'; contentFilters[0].events.change();
 assert(rows.every(row => row.hidden)); assert.equal(elements['pathway-empty'].hidden, false);
 form.events.reset({preventDefault() {}});
@@ -60,7 +61,14 @@ contentFilters[1].value = ''; lifecycle.pageshow();
 assert.equal(contentFilters[1].value, 'unassessed');
 assert.deepEqual(rows.map(row => row.hidden), [true, false]);
 window.location.search = '?grounding=curated-edges'; lifecycle.pageshow();
-assert.equal(elements['legacy-grounding'].hidden, false); assert(rows.every(row => !row.hidden));
+assert.equal(elements['legacy-grounding'].hidden, false);
+assert.deepEqual(rows.map(row => row.hidden), [false, true]);
+contentFilters[0].value = 'present'; contentFilters[0].events.change();
+assert.equal(window.location.searchParams.get('grounding'), 'curated-edges');
+assert.deepEqual(rows.map(row => row.hidden), [false, true]);
 form.events.reset({preventDefault() {}});
+assert.equal(window.location.searchParams.get('grounding'), null);
+lifecycle.pageshow();
+assert(rows.every(row => !row.hidden));
 assert.equal(elements['legacy-grounding'].hidden, true);
 console.log('Literal locale-independent search and reset passed');
