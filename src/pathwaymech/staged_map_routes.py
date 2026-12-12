@@ -1,0 +1,288 @@
+"""Build an opt-in PathwayMech Pages preview with the existing public route names."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import shutil
+import subprocess
+from html import escape
+from html.parser import HTMLParser
+from importlib.resources import files
+from pathlib import Path
+
+VIEWER_REVISION = "170639fd63574d85ee2256cb31e00f9592ceef59"
+VIEWER_DIR = "src/kg_microbe_embeddings/viewer"
+
+
+class NativeMenus(HTMLParser):
+    """Read labels and ordered choices from the committed native HTML."""
+
+    def __init__(self, html: bytes):
+        super().__init__()
+        self.labels: dict[str, str] = {}
+        self.options: dict[str, dict[str, str]] = {}
+        self.select = self.label = self.option = None
+        self.label_parts: list[str] = []
+        self.option_parts: list[str] = []
+        self.feed(html.decode("utf-8"))
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if tag == "label" and "for" in values:
+            self.label = values["for"]
+            self.label_parts = []
+        elif tag == "select":
+            self.select = values.get("id")
+            if not self.select:
+                raise ValueError("Anonymous native map select")
+            if self.select in self.options:
+                raise ValueError(f"Duplicate native map control {self.select}")
+            self.options[self.select] = {}
+        elif tag == "option" and self.select is not None:
+            self._finish_option()
+            self.option = values.get("value")
+            if self.option is None:
+                raise ValueError(f"Missing native option value in {self.select}")
+            self.option_parts = []
+
+    def handle_data(self, data):
+        if self.option is not None:
+            self.option_parts.append(data)
+        elif self.label is not None and self.select is None:
+            self.label_parts.append(data)
+
+    def _finish_option(self):
+        if self.option is None:
+            return
+        choices = self.options[self.select]
+        if self.option in choices:
+            raise ValueError(f"Duplicate choice in native map control {self.select}")
+        caption = "".join(self.option_parts).strip()
+        if not caption:
+            raise ValueError(f"Missing option caption in {self.select}")
+        choices[self.option] = caption
+        self.option = None
+
+    def handle_endtag(self, tag):
+        if tag == "label" and self.label is not None:
+            if self.label in self.labels:
+                raise ValueError(f"Duplicate native map label {self.label}")
+            self.labels[self.label] = "".join(self.label_parts).strip()
+            self.label = None
+        elif tag in ("option", "select"):
+            self._finish_option()
+            if tag == "select":
+                self.select = None
+
+    def facet(self, key, field, kind):
+        control = "map-" + key
+        choices = self.options[control].copy()
+        all_label = choices.pop("", None)
+        if not all_label or not choices or (kind == "boolean" and set(choices) != {"yes", "no"}):
+            raise ValueError(f"Unsupported native options for {control}")
+        labels = {value: label for value, label in choices.items() if value != label}
+        return {
+            "key": key,
+            "field": field,
+            "kind": kind,
+            "label": self.labels[control],
+            "values": list(choices),
+            "all_label": all_label,
+            **({"value_labels": labels} if labels else {}),
+        }
+
+    def colors(self, sequence):
+        control = "seq-color" if sequence else "map-color"
+        expected = (
+            ["pathway_type", "top_taxon"]
+            if sequence
+            else ["pathway_type", "top_taxon", "has_proteins"]
+        )
+        if list(self.options[control]) != expected:
+            raise ValueError("The native map declares an unsupported color profile")
+        colors = []
+        for key, label in self.options[control].items():
+            fields, missing = [key], "Other"
+            if sequence:
+                fields, missing = (
+                    (["top_taxon", "taxon"], "Unspecified")
+                    if key == "top_taxon"
+                    else ([key], "pathway")
+                )
+            spec = {"key": key, "label": label, "fields": fields, "missing": missing}
+            if key == "has_proteins":
+                spec["boolean_labels"] = {"true": "Protein-grounded", "false": "Other"}
+            colors.append(spec)
+        return colors
+
+
+def profiles(menus, sequence):
+    prefix = "seq-" if sequence else "map-"
+    controls = {"color", "type", "taxon", "mode" if sequence else "grounding"}
+    expected = {prefix + key for key in controls}
+    if set(menus.options) != expected or not all(menus.labels.get(key) for key in expected):
+        raise ValueError("Changed or unlabelled native map controls")
+    if sequence:
+        if list(menus.options["seq-mode"]) != ["pathways", "proteins"]:
+            raise ValueError("The native sequence map declares an unsupported view")
+        profile = {
+            "search_fields": [],
+            "filters": [
+                {"key": key, "kind": "unavailable", "label": menus.labels["seq-" + key]}
+                for key in ("type", "taxon")
+            ]
+            + [{"key": "grounding", "kind": "unavailable", "label": "Protein grounding"}],
+            "colors": menus.colors(True),
+        }
+        return {view: profile for view in menus.options["seq-mode"]}
+    return {
+        "texts": {
+            "search_fields": ["label", "id", "metadata.taxa"],
+            "filters": [
+                menus.facet("type", "pathway_type", "text"),
+                menus.facet("taxon", "taxa", "terms"),
+                menus.facet("grounding", "has_proteins", "boolean"),
+            ],
+            "colors": menus.colors(False),
+        }
+    }
+
+
+def _write_json(path, value):
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def _native_pages(repo, revision, staged):
+    git = ["git", "-C", str(repo)]
+    tree = subprocess.check_output([*git, "ls-tree", "-rz", revision, "--", "pages"])
+    for item in tree.rstrip(b"\0").split(b"\0"):
+        header, raw_path = item.split(b"\t", 1)
+        mode, kind, oid = header.decode("ascii").split()
+        name = Path(raw_path.decode("utf-8"))
+        if mode not in {"100644", "100755"} or kind != "blob":
+            raise ValueError("The native Pages tree contains a non-regular file")
+        if not name.parts or name.parts[0] != "pages" or ".." in name.parts:
+            raise ValueError("Invalid native Pages path")
+        target = staged / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with target.open("xb") as output:
+            subprocess.run([*git, "cat-file", "blob", oid], stdout=output, check=True)
+
+
+def _install_viewer(claw, installed):
+    def blob(name):
+        return subprocess.check_output(
+            ["git", "-C", str(claw), "cat-file", "blob", f"{VIEWER_REVISION}:{VIEWER_DIR}/{name}"]
+        )
+
+    release = json.loads(blob("release.json"))
+    if (
+        not isinstance(release, dict)
+        or type(release.get("format_version")) is not int
+        or release.get("format_version") != 1
+        or not isinstance(release.get("files"), dict)
+        or set(release["files"]) != {"viewer.css", "viewer.js"}
+    ):
+        raise ValueError("Unsupported shared map reader release")
+    for name, checksum in release["files"].items():
+        data = blob(name)
+        if hashlib.sha256(data).hexdigest() != checksum:
+            raise ValueError(f"Wrong shared map reader checksum for {name}")
+        (installed / name).write_bytes(data)
+    return {"revision": VIEWER_REVISION, "files": release["files"]}
+
+
+def stage_routes(repo, commit, bundle, sets, claw):
+    project = bundle / "PathwayMech"
+    _native_pages(repo, commit, project)
+    pages = project / "pages"
+    installed = pages / "map-preview"
+    installed.mkdir()
+    manifest = json.loads((bundle / "index.json").read_bytes())
+    release = {"source_revision": commit, "viewer": _install_viewer(claw, installed), "routes": {}}
+    script = files("pathwaymech").joinpath("assets", "staged-map-route.js").read_bytes()
+    (installed / "route.js").write_bytes(script)
+    release["route_js_sha256"] = hashlib.sha256(script).hexdigest()
+    by_id = {item["id"]: item for item in sets}
+    if len(sets) != 2 or set(by_id) != {"pathway-text", "protein-sequence"}:
+        raise ValueError("Unexpected saved coordinate sets for the native entry routes")
+    for set_id, filename, title in (
+        ("pathway-text", "map.html", "Pathway text map"),
+        ("protein-sequence", "sequence-map.html", "Protein sequence map"),
+    ):
+        entry = by_id[set_id]
+        route = pages / filename
+        native = route.read_bytes()
+        digest = hashlib.sha256(native).hexdigest()
+        if digest != manifest["source_files"]["pages/" + filename]:
+            raise ValueError(f"The committed native map bytes differ for {filename}")
+        menus = NativeMenus(native)
+        sequence = filename == "sequence-map.html"
+        profile = profiles(menus, sequence)
+        if entry["default_view"] not in profile:
+            raise ValueError("The staged default view is absent from the native route profile")
+        index_file = set_id + "-index.json"
+        _write_json(
+            installed / index_file,
+            {
+                "format_version": 1,
+                "default_set": set_id,
+                "sets": [
+                    {
+                        **entry,
+                        "view_profiles": profile,
+                        "reset_to_default_view": True,
+                        "preserve_set_param": True,
+                        "preserve_cold_url": True,
+                        **({"preserve_mode_param": True} if not sequence else {}),
+                        "history_mode": "replace",
+                    }
+                ],
+            },
+        )
+        shutil.copyfile(bundle / entry["path"], installed / entry["path"])
+        archived = "native-" + filename
+        with (pages / archived).open("xb") as original:
+            original.write(native)
+        route.write_text(_host(title, index_file, archived, sequence), encoding="utf-8")
+        release["routes"][filename] = {
+            "native": archived,
+            "native_sha256": digest,
+            "index": index_file,
+        }
+    _write_json(installed / "release.json", release)
+
+
+def _host(title, index, native, sequence):
+    other = (
+        '<a href="map.html">Text map</a>'
+        if sequence
+        else '<a href="sequence-map.html">Sequence map</a>'
+    )
+    explanation = (
+        "<p>Browse saved positions and open linked pathway records. "
+        "The native sequence map provides search and its pathway class and organism filters.</p>"
+        if sequence
+        else ""
+    )
+    modes = "pathways proteins" if sequence else ""
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{escape(title)} | PathwayMech</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="map-preview/viewer.css"></head>
+<body><a class="skip-link" href="#main-content">Skip to main content</a>
+<header><nav aria-label="Map navigation"><a href="index.html">PathwayMech</a>
+<a href="browse.html">Browse all pathways</a>{other}
+<a href="https://culturebotai.github.io/mechs/">All Mech projects</a>
+<button type="button" id="theme-toggle" class="theme-toggle"
+ aria-label="Toggle dark mode" aria-pressed="false">Theme</button>
+</nav></header><main id="main-content"><h1>{escape(title)}</h1>
+{explanation}<p><a id="native-map" href="{native}">Open the native map with these settings</a></p>
+<noscript>The interactive map requires JavaScript.
+ <a href="browse.html">Browse the catalogue</a>.</noscript>
+<div id="map-host" data-index="map-preview/{index}" data-record-root="./"
+ data-native-modes="{modes}"></div>
+<script type="module" src="map-preview/route.js"></script></main></body></html>\n"""
