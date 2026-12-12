@@ -11,6 +11,8 @@ import yaml
 from pathwaymech.cli import (
     SiteError,
     _browse_content,
+    _browse_controls,
+    _content_vector,
     _home_page,
     _load_or_fallback_corpus_map,
     _load_or_fallback_sequence_map,
@@ -35,11 +37,33 @@ def test_record_content_checks_publication_ids_and_proteins(reference, participa
                              references=[{"id": reference}],
                              reaction_mechanisms=[], gene_clusters=[], mechanistic_edges=[{}])
     _, _, grounding = _record_facets(record)
-    assert _browse_content(record, grounding) == expected
+    states = _browse_content(record, grounding)
+    assert [key for key, state in states.items() if state == "present"] == expected
+    assert all(state == "missing" for key, state in states.items() if key not in expected)
     record.reaction_mechanisms.append({})
     record.gene_clusters.append({})
     _, _, grounding = _record_facets(record)
-    assert _browse_content(record, grounding) == [*expected, "reaction-mechanisms", "gene-clusters"]
+    states = _browse_content(record, grounding)
+    assert [key for key, state in states.items() if state == "present"] == [
+        *expected, "reaction-mechanisms", "gene-clusters",
+    ]
+
+
+def test_partial_content_assessments_have_a_distinct_rendered_state():
+    partial = SimpleNamespace(pathway_type="example", participants=[], reaction_mechanisms=None,
+                              mechanistic_edges=[])
+    _, _, grounding = _record_facets(partial)
+    states = _browse_content(partial, grounding)
+    assert states == {"publications": "unassessed", "protein-grounded": "missing",
+                      "reaction-mechanisms": "unassessed", "gene-clusters": "unassessed"}
+    strip = _content_vector(states)
+    assert "Publication IDs: not assessed" in strip and ">?Pub</span>" in strip
+    assert "Protein participants: not recorded" in strip and ">−Prot</span>" in strip
+    counts = {key: {state: int(actual == state) for state in ("present", "missing", "unassessed")}
+              for key, actual in states.items()}
+    controls = _browse_controls([], [], counts)
+    assert 'value="missing">Not recorded (0)' in controls
+    assert 'value="unassessed">Not assessed (1)' in controls
 
 
 def test_home_statistics_count_records_and_deduplicate_taxa_and_references() -> None:

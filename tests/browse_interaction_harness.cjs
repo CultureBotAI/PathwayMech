@@ -4,8 +4,12 @@ String.prototype.toLocaleLowerCase = function () { return localeLower.call(this,
 function element(text = '') { return {textContent: text, hidden: false, value: '', events: {},
   addEventListener(name, fn) { this.events[name] = fn; }, focus() { this.focused = true; }}; }
 const rows = [element('CHEBI:42 Compound'), element('CHEBI:99 Other')];
-rows[0].dataset = {search: rows[0].textContent, content: 'publications|protein-grounded', grounding: 'protein-grounded|curated-edges'};
-rows[1].dataset = {search: rows[1].textContent, content: 'publications|gene-clusters', grounding: 'gene-clusters|curated-edges'};
+rows[0].dataset = {search: rows[0].textContent,
+  content: 'publications:present|protein-grounded:present|reaction-mechanisms:missing|gene-clusters:missing',
+  grounding: 'protein-grounded|curated-edges'};
+rows[1].dataset = {search: rows[1].textContent,
+  content: 'publications:present|protein-grounded:unassessed|reaction-mechanisms:missing|gene-clusters:present',
+  grounding: 'gene-clusters|curated-edges'};
 const contentFilters = ['publications', 'protein-grounded', 'reaction-mechanisms', 'gene-clusters'].map(key => {
   const control = element();
   control.dataset = {contentFilter: key};
@@ -47,6 +51,14 @@ contentFilters[0].value = 'missing'; contentFilters[0].events.change();
 assert(rows.every(row => row.hidden)); assert.equal(elements['pathway-empty'].hidden, false);
 form.events.reset({preventDefault() {}});
 assert.equal(window.location.search, ''); assert(rows.every(row => !row.hidden));
+contentFilters[1].value = 'missing'; contentFilters[1].events.change();
+assert(rows.every(row => row.hidden), 'Unassessed must not satisfy absence');
+contentFilters[1].value = 'unassessed'; contentFilters[1].events.change();
+assert.deepEqual(rows.map(row => row.hidden), [true, false]);
+assert.equal(new URL(window.location.href).searchParams.get('unassessed'), 'protein-grounded');
+contentFilters[1].value = ''; lifecycle.pageshow();
+assert.equal(contentFilters[1].value, 'unassessed');
+assert.deepEqual(rows.map(row => row.hidden), [true, false]);
 window.location.search = '?grounding=curated-edges'; lifecycle.pageshow();
 assert.equal(elements['legacy-grounding'].hidden, false); assert(rows.every(row => !row.hidden));
 form.events.reset({preventDefault() {}});

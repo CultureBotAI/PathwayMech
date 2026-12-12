@@ -190,34 +190,47 @@ class SiteError(ValueError):
 
 # Order and keys are shared by card strips, the legend, controls and bookmarks.
 BROWSE_CONTENT = {
-    "publications": ("Pub", "Publication IDs"),
-    "protein-grounded": ("Prot", "Protein participants"),
-    "reaction-mechanisms": ("Rxn", "Detailed reaction mechanisms"),
-    "gene-clusters": ("BGC", "Biosynthetic gene clusters"),
+    "publications": ("Pub", "Publication IDs", "references"),
+    "protein-grounded": ("Prot", "Protein participants", "participants"),
+    "reaction-mechanisms": ("Rxn", "Detailed reaction mechanisms", "reaction_mechanisms"),
+    "gene-clusters": ("BGC", "Biosynthetic gene clusters", "gene_clusters"),
+}
+
+CONTENT_STATES = {
+    "present": ("+", "Present"),
+    "missing": ("−", "Not recorded"),
+    "unassessed": ("?", "Not assessed"),
 }
 
 
-def _browse_content(record: object, grounding: list[str]) -> list[str]:
+def _browse_content(record: object, grounding: list[str]) -> dict[str, str]:
+    """Validated records have full lists, including empty lists for omitted optional sections."""
     flags = set(grounding)
-    for reference in getattr(record, "references", []):
+    for reference in getattr(record, "references", None) or []:
         identifier = reference["id"]
         if identifier.startswith(("PMID:", "DOI:")) and _reference_url(identifier):
             flags.add("publications")
             break
-    return [key for key in BROWSE_CONTENT if key in flags]
+    states = {}
+    for key, (_, _, source_field) in BROWSE_CONTENT.items():
+        if getattr(record, source_field, None) is None:
+            states[key] = "unassessed"
+        else:
+            states[key] = "present" if key in flags else "missing"
+    return states
 
 
-def _content_vector(content: list[str]) -> str:
+def _content_vector(content: dict[str, str]) -> str:
     cells = []
     description = []
-    for key, (short, label) in BROWSE_CONTENT.items():
-        present = key in content
-        state = "present" if present else "missing"
-        title = f"{label}: {'present' if present else 'not recorded'}"
+    for key, (short, label, _) in BROWSE_CONTENT.items():
+        state = content[key]
+        mark, meaning = CONTENT_STATES[state]
+        title = f"{label}: {meaning.lower()}"
         description.append(title)
         cells.append(
             f'<span class="content-cell" data-feature="{key}" data-state="{state}" '
-            f'aria-hidden="true" title="{title}">{"+" if present else "−"}{short}</span>'
+            f'aria-hidden="true" title="{title}">{mark}{short}</span>'
         )
     return (f'<span class="content-vector" role="img" aria-label="{". ".join(description)}">'
             + "".join(cells) + "</span>")
@@ -234,7 +247,7 @@ def _record_facets(record: object) -> tuple[str, list[str], list[str]]:
     has_protein = any(
         str(p.get("id", "")).startswith("UniProtKB:")
         or p.get("category") in {"protein", "gene_product"}
-        for p in getattr(record, "participants", [])
+        for p in (getattr(record, "participants", None) or [])
     )
     if has_protein:
         grounding.append("protein-grounded")
@@ -256,7 +269,7 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
     rows = []
     all_kinds: set[str] = set()
     taxon_counts: dict[str, int] = {}
-    content_counts = dict.fromkeys(BROWSE_CONTENT, 0)
+    content_counts = {key: dict.fromkeys(CONTENT_STATES, 0) for key in BROWSE_CONTENT}
     for record in sorted(records, key=lambda r: (plain_label(r.label).casefold(), r.id)):
         slug = _slug(record.id)
         # Compared without case: on a case-insensitive filesystem two slugs that
@@ -268,8 +281,9 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
             )
         kind, taxa, grounding = _record_facets(record)
         content = _browse_content(record, grounding)
-        for key in content:
-            content_counts[key] += 1
+        for key, state in content.items():
+            content_counts[key][state] += 1
+        content_attr = "|".join(f"{key}:{state}" for key, state in content.items())
         all_kinds.add(kind)
         for t in taxa:
             taxon_counts[t] = taxon_counts.get(t, 0) + 1
@@ -284,7 +298,7 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
             f'<li data-search="{search}" data-label="{label_attr}" data-id="{id_attr}" '
             f'data-edges="{edge_count}" data-type="{type_attr}" '
             f'data-taxa="{taxa_attr}" data-grounding="{grounding_attr}" '
-            f'data-content="{"|".join(content)}">'
+            f'data-content="{content_attr}">'
             f'<a href="records/{slug}.html">'
             f'<strong>{label_html(record.label)}</strong>'
             f"<span>{html.escape(record.id)} — {record_kind(record)}</span>"
@@ -306,16 +320,18 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
         '<a href="index.html">PathwayMech</a> <span aria-hidden="true">/</span> '
         '<span aria-current="page">Browse pathways</span></nav>'
         '<div class="browse-layout">'
-        + _browse_controls(sorted_kinds, sorted_taxa, content_counts, len(rows))
+        + _browse_controls(sorted_kinds, sorted_taxa, content_counts)
         + '<div class="browse-results">'
         + '<section class="content-key" aria-label="Record content legend">'
         + '<strong>Record content</strong>'
-        + '<p>+ Present · − Not recorded</p><dl>'
+        + '<p>' + ' · '.join(f"{mark} {label}" for mark, label in CONTENT_STATES.values())
+        + '</p><dl>'
         + "".join(f'<div><dt>{short}</dt><dd>{label}</dd></div>'
-                  for short, label in BROWSE_CONTENT.values())
+                  for short, label, _ in BROWSE_CONTENT.values())
         + '</dl><p class="content-note">Publication IDs include PMID and DOI references.</p>'
         + '</section>'
-        + f'<ul class="record-list" id="pathway-list">{browse_body}</ul>'
+        + '<ul class="record-list" id="pathway-list" data-content-profile="pathway-v1">'
+        + browse_body + '</ul>'
         + "</div></div>"
     )
     text_map = _load_or_fallback_corpus_map(records, root)
@@ -1198,8 +1214,7 @@ aria-label="Toggle dark mode">Theme</button>
 def _browse_controls(
     kinds: list[str],
     taxa: list[str],
-    content_counts: dict[str, int],
-    total: int,
+    content_counts: dict[str, dict[str, int]],
 ) -> str:
     kind_opts = "".join(
         f'<option value="{html.escape(k, quote=True)}">{html.escape(k)}</option>'
@@ -1211,11 +1226,14 @@ def _browse_controls(
     )
     content_selects = "".join(
         f'<div class="facet-group"><label for="content-{key}">{label}</label>'
-        f'<select id="content-{key}" data-content-filter="{key}"><option value="">Either</option>'
-        f'<option value="present">Present ({content_counts[key]})</option>'
-        f'<option value="missing">Not recorded ({total - content_counts[key]})</option>'
-        '</select></div>'
-        for key, (_, label) in BROWSE_CONTENT.items()
+        f'<select id="content-{key}" data-content-filter="{key}"><option value="">Any</option>'
+        + "".join(f'<option value="{state}"'
+                  + (' disabled' if state == "unassessed" and not content_counts[key][state]
+                     else '')
+                  + f'>{meaning} ({content_counts[key][state]})</option>'
+                  for state, (_, meaning) in CONTENT_STATES.items())
+        + '</select></div>'
+        for key, (_, label, _) in BROWSE_CONTENT.items()
     )
     return f"""<aside class="facet-sidebar" aria-label="Pathway filters">
 <form id="pathway-search" class="facet-form" hidden>
@@ -1308,7 +1326,7 @@ document.addEventListener('DOMContentLoaded', function () {{
       const matchesTaxon = !taxonVal || rTaxa.includes(taxonVal);
       const content = (row.dataset.content || '').split('|');
       const matchesContent = selected.every(control =>
-        content.includes(control.dataset.contentFilter) === (control.value === 'present'));
+        content.includes(control.dataset.contentFilter + ':' + control.value));
       const matchesEdges = !requireCuratedEdges ||
         (row.dataset.grounding || '').split('|').includes('curated-edges');
       row.hidden = !(matchesTerm && matchesType && matchesTaxon && matchesContent && matchesEdges);
@@ -1352,9 +1370,10 @@ document.addEventListener('DOMContentLoaded', function () {{
     }}
     url.searchParams.delete('has');
     url.searchParams.delete('missing');
+    url.searchParams.delete('unassessed');
     contentFilters.forEach(control => {{
       if (control.value) url.searchParams.append(
-        control.value === 'present' ? 'has' : 'missing', control.dataset.contentFilter);
+        control.value === 'present' ? 'has' : control.value, control.dataset.contentFilter);
     }});
     if (requireCuratedEdges) url.searchParams.set('grounding', 'curated-edges');
     else url.searchParams.delete('grounding');
@@ -1373,13 +1392,15 @@ document.addEventListener('DOMContentLoaded', function () {{
     if (taxonFilter) taxonFilter.value = params.get('taxon') || '';
     const present = new Set(params.getAll('has'));
     const missing = new Set(params.getAll('missing'));
+    const unassessed = new Set(params.getAll('unassessed'));
     const legacy = params.get('grounding');
     if (legacy) present.add(legacy);
     requireCuratedEdges = legacy === 'curated-edges';
     legacyNote.hidden = !requireCuratedEdges;
     contentFilters.forEach(control => {{
       const key = control.dataset.contentFilter;
-      control.value = missing.has(key) ? 'missing' : present.has(key) ? 'present' : '';
+      control.value = missing.has(key) ? 'missing' : present.has(key) ? 'present'
+        : unassessed.has(key) ? 'unassessed' : '';
     }});
     if (sortSelect) sortSelect.value = params.get('sort') || 'label-asc';
     filter();
