@@ -24,6 +24,17 @@ python3 scripts/adhoc/check_map_viewer_baseline.py --pages pages > baseline-cand
 diff -u reports/map-viewer-baseline.json baseline-candidate.json
 ```
 
+The browser checks exercise the live map links from the landing page in Chrome
+at 390 and 1,280 CSS pixels. The sequence check selects both a parent protein
+with multiple record destinations and one of its pathway centroids. It checks
+the bookmarked mode and query, the record reached by clicking each marker,
+return navigation and reset.
+
+```sh
+uv run --no-project --with playwright python scripts/adhoc/check_text_map_coverage.py https://culturebotai.github.io/PathwayMech/pages/
+uv run --no-project --with playwright python scripts/adhoc/check_sequence_map_views.py https://culturebotai.github.io/PathwayMech/pages/
+```
+
 For a viewer cutover, reproduce the two ordered point populations and the
 derived layer against this receipt. Compare each coordinate in its own frame.
 The source maps give observed plotted counts. The eligible and fully embedded

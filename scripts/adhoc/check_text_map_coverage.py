@@ -11,6 +11,14 @@ from playwright.sync_api import sync_playwright
 GLYCOLYSIS = "gomodel:YeastPathways_GLYCOLYSIS"
 
 
+def marker_position(canvas, point):
+    return canvas.evaluate("""(c, p) => {
+      const bounds = c.getBoundingClientRect();
+      return {x: (42 + p.x * (c.width - 84)) * bounds.width / c.width,
+              y: (42 + (1 - p.y) * (c.height - 84)) * bounds.height / c.height};
+    }""", point)
+
+
 def check(page, base):
     page.goto(urljoin(base, "browse.html"))
     catalogue = set(page.locator("#pathway-list li[data-id]").evaluate_all(
@@ -29,11 +37,7 @@ def check(page, base):
     point = next(point for point in points if point["id"] == GLYCOLYSIS)
     page.get_by_role("searchbox", name="Search pathways").fill(GLYCOLYSIS)
     canvas = page.locator("#map-canvas")
-    position = canvas.evaluate("""(c, p) => {
-      const bounds = c.getBoundingClientRect();
-      return {x: (42 + p.x * (c.width - 84)) * bounds.width / c.width,
-              y: (42 + (1 - p.y) * (c.height - 84)) * bounds.height / c.height};
-    }""", point)
+    position = marker_position(canvas, point)
     canvas.hover(position=position)
     assert GLYCOLYSIS in page.locator("#map-tooltip").inner_text()
     expected = urljoin(base, point["url"])
