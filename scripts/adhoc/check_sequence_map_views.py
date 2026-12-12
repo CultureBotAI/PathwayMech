@@ -6,10 +6,21 @@ phone and desktop. Output is a per-viewport receipt.
 """
 
 import argparse
+import sys
+from pathlib import Path
 from urllib.parse import parse_qs, urljoin, urlsplit
 
-from check_text_map_coverage import check_bookmark, choose_filters, marker_position
 from playwright.sync_api import expect, sync_playwright
+
+# Allow python -P or PYTHONSAFEPATH without relying on the caller's working directory.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from check_text_map_coverage import (  # noqa: E402
+    check_bookmark,
+    check_marker,
+    choose_filters,
+    cold_bookmark,
+    reset_controls,
+)
 
 
 def check(page, base):
@@ -17,11 +28,12 @@ def check(page, base):
     page.locator('a[href="sequence-map.html"]').last.click()
     mode = page.get_by_label("Projection view")
     status = page.locator("#seq-status")
-    canvas = page.locator("#seq-canvas")
     payload = page.locator("#seq-map-data").evaluate("el => JSON.parse(el.textContent)")
     proteins, pathways = payload["proteins"], payload["pathways"]
     protein = next(p for p in proteins if len(p["pathway_urls"]) > 1)
-    pathway = next(p for p in pathways if protein["id"] in p["proteins"])
+    by_url = {p["url"]: p for p in pathways}
+    pathway = next(by_url[link] for link in protein["pathway_urls"] if link != protein["url"])
+    assert protein["id"] in pathway["proteins"]
 
     for view, point, count, unit in (
         ("pathways", pathway, len(pathways), "pathway centroids"),
@@ -36,30 +48,34 @@ def check(page, base):
         params = parse_qs(urlsplit(bookmark).query)
         assert params["q"] == [point["id"]] and params["color"] == ["top_taxon"]
         assert params.get("mode", ["pathways"]) == [view]
+        expected = f"1 of {count} {unit} visible"
+        cold_bookmark(page, bookmark, "seq", filters, expected)
         page.reload()
-        expect(mode).to_have_value(view)
-        check_bookmark(page, "seq", filters, f"1 of {count} {unit} visible")
-        position = marker_position(canvas, point)
-        canvas.hover(position=position)
-        expect(page.locator("#seq-tooltip")).to_contain_text(point["id"])
-        if view == "proteins":
-            for label in point["pathway_labels"]:
-                expect(page.locator("#seq-tooltip")).to_contain_text(label)
-        target = urljoin(base, point["url"])
-        with page.expect_response(lambda response, target=target: response.url == target) as result:
-            canvas.click(position=position)
-        expect(page).to_have_url(target)
-        assert result.value.status == 200
-        destination = next(p for p in pathways if p["url"] == point["url"])
-        expect(page.locator("main #pathway-identity code")).to_have_text(destination["id"])
-        page.go_back()
-        expect(page).to_have_url(bookmark)
-        expect(mode).to_have_value(view)
-        check_bookmark(page, "seq", filters, f"1 of {count} {unit} visible")
-        page.get_by_role("button", name="Reset filters & zoom").click()
-        expect(mode).to_have_value("pathways")
-        assert not parse_qs(urlsplit(page.url).query)
+        for _ in range(2):
+            expect(mode).to_have_value(view)
+            check_bookmark(page, "seq", filters, expected)
+            check_marker(
+                page,
+                base,
+                "seq",
+                point,
+                by_url[point["url"]]["id"],
+                point.get("pathway_labels", ()),
+            )
+            page.go_back()
+            expect(page).to_have_url(bookmark)
+        reset_controls(
+            page,
+            base,
+            "sequence-map.html",
+            "seq",
+            {"mode": "pathways", "query": "", "type": "", "taxon": "", "color": "pathway_type"},
+        )
         expect(status).to_have_text(f"{len(pathways)} of {len(pathways)} pathway centroids visible")
+    for path in protein["pathway_urls"]:
+        response = page.goto(urljoin(base, path))
+        assert response and response.ok and response.url == urljoin(base, path)
+        expect(page.locator("main #pathway-identity code")).to_have_text(by_url[path]["id"])
     width = page.viewport_size["width"]
     print(f"{width} px: both sequence bookmarks, primary links and Back passed")
 

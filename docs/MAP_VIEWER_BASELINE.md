@@ -3,8 +3,11 @@
 The text and protein maps use separate PaCMAP projections. The text map shows
 270 of the 330 pathways in the catalogue. The sequence map shows 994 proteins.
 Its second view places 216 pathways in that same protein coordinate system. Each
-pathway sits at the mean of its plotted member positions, rounded to four decimal
-places. Of the 994 proteins, 142 link to more than one catalogue record. Keep
+pathway sits at the mean of its plotted member positions, using Python's
+round-to-nearest, ties-to-even rule at four decimal places. The legacy canvas
+uses normalized coordinates from zero to one on both axes. The geometry hash
+treats equal numeric literals, including signed zero, as the same position.
+Of the 994 proteins, 142 link to more than one catalogue record. Keep
 both their primary destination and the ordered list of all their destinations.
 
 The machine-readable baseline records the model for each projection, the two
@@ -17,27 +20,41 @@ for the mapping between IDs and record routes. [Baseline receipt](../reports/map
 The original public pages matched the map payloads in PathwayMech commit
 `782f2dba25c9cace9a32858a11e023d041ca4d90` on 12 December 2026 UTC.
 From a checkout containing this verifier and receipt, extract just the five inputs
-from the historical commit to reproduce the result offline. The commands below
-use a fresh directory under the repository’s ignored `.temp/`.
+and the 330 record pages from the historical commit to reproduce the result
+offline. The verifier checks the input Git blobs against that commit and checks
+each record identity and displayed heading. The receipt includes SHA-256 hashes
+of the three historical HTML documents. These identify the original page
+shells even when subsequent catalogue releases retain the same map data.
 
-```sh
+The following Bash commands use an ignored temporary directory. In a shallow
+checkout that lacks the recorded revision, fetch it once with
+`git fetch --depth=1 origin 782f2dba25c9cace9a32858a11e023d041ca4d90`.
+
+```bash
+set -euo pipefail
+baseline_rev=782f2dba25c9cace9a32858a11e023d041ca4d90
+git cat-file -e "$baseline_rev^{commit}"
 mkdir -p .temp
 baseline_dir=$(mktemp -d .temp/pathway-map-baseline.XXXXXX)
-git archive 782f2dba25c9cace9a32858a11e023d041ca4d90 \
-  pages/browse.html pages/map.html pages/sequence-map.html \
+trap 'rm -r -- "$baseline_dir"' EXIT
+git archive "$baseline_rev" \
+  pages/browse.html pages/map.html pages/sequence-map.html pages/records \
   data/embeddings/corpus_map.json data/embeddings/sequence_map.json | tar -x -C "$baseline_dir"
 python3 scripts/adhoc/check_map_viewer_baseline.py --pages "$baseline_dir/pages" \
   --embeddings "$baseline_dir/data/embeddings" > "$baseline_dir/receipt.json"
 diff -u reports/map-viewer-baseline.json "$baseline_dir/receipt.json"
 ```
 
-The browser checks exercise the live map links from the landing page in Chrome
-at 390 and 1,280 CSS pixels. The sequence check selects both a parent protein
-with multiple record destinations and one of its pathway centroids. It checks
-the bookmarked mode and query, the record reached by clicking each marker,
-return navigation and reset.
+The published-data check compares the complete catalogue route map, populations,
+coordinates, memberships, destinations, model, projection and point metadata
+against the saved receipt. The Chrome checks exercise the existing links at
+390 and 1,280 CSS pixels. They open bookmarks in a fresh browser context,
+activate each marker before and after Back, verify the selected record's
+identity, and check the visible controls after Reset. The sequence check also
+opens every destination of its sampled multi-record marker.
 
 ```sh
+python3 scripts/adhoc/check_map_viewer_baseline.py --published-url https://culturebotai.github.io/PathwayMech/pages/
 uv run --no-project --with playwright python scripts/adhoc/check_text_map_coverage.py https://culturebotai.github.io/PathwayMech/pages/
 uv run --no-project --with playwright python scripts/adhoc/check_sequence_map_views.py https://culturebotai.github.io/PathwayMech/pages/
 ```

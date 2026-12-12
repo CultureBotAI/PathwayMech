@@ -3,6 +3,7 @@
 Input is a rendered PathwayMech pages directory URL with a trailing slash.
 Print coverage, viewport and the HTTP status of the yeast glycolysis marker.
 """
+
 import argparse
 from urllib.parse import parse_qs, urljoin, urlsplit
 
@@ -12,16 +13,21 @@ GLYCOLYSIS = "gomodel:YeastPathways_GLYCOLYSIS"
 
 
 def marker_position(canvas, point):
-    return canvas.evaluate("""(c, p) => {
+    return canvas.evaluate(
+        """(c, p) => {
       const bounds = c.getBoundingClientRect();
       return {x: (42 + p.x * (c.width - 84)) * bounds.width / c.width,
               y: (42 + (1 - p.y) * (c.height - 84)) * bounds.height / c.height};
-    }""", point)
+    }""",
+        point,
+    )
 
 
 def choose_filters(page, prefix, point, *, grounding=False):
     available = page.locator(f"#{prefix}-taxon option").evaluate_all("els => els.map(e => e.value)")
-    taxon = next(t for t in point["taxa"] if t in available)
+    taxon = next((t for t in point["taxa"] if t in available), None)
+    if taxon is None:
+        raise ValueError("The selected marker has no corresponding taxon control option")
     values = {"color": "top_taxon", "type": point["pathway_type"], "taxon": taxon}
     if grounding:
         values["grounding"] = "yes" if point["has_proteins"] else "no"
@@ -41,11 +47,50 @@ def check_bookmark(page, prefix, values, status):
     expect(page.locator(f"#{prefix}-status")).to_have_text(status)
 
 
+def check_marker(page, base, prefix, point, identity, labels=()):
+    canvas = page.locator(f"#{prefix}-canvas")
+    # Move away before returning to the marker, including after history restoration.
+    page.mouse.move(1, 1)
+    position = marker_position(canvas, point)
+    canvas.hover(position=position)
+    tip = page.locator(f"#{prefix}-tooltip")
+    expect(tip).to_be_visible()
+    for label in (point["id"], *labels):
+        expect(tip).to_contain_text(label)
+    target = urljoin(base, point["url"])
+    with page.expect_response(
+        lambda r: r.url == target and r.request.is_navigation_request()
+    ) as result:
+        canvas.click(position=position)
+    expect(page).to_have_url(target)
+    assert result.value.status in (200, 304)
+    expect(page.locator("main #pathway-identity code")).to_have_text(identity)
+
+
+def cold_bookmark(page, bookmark, prefix, filters, status):
+    cold = page.context.browser.new_page(viewport=page.viewport_size)
+    try:
+        cold.goto(bookmark)
+        expect(cold).to_have_url(bookmark)
+        check_bookmark(cold, prefix, filters, status)
+    finally:
+        cold.close()
+
+
+def reset_controls(page, base, route, prefix, defaults):
+    page.locator(f"#{prefix}-reset").click()
+    expect(page).to_have_url(urljoin(base, route))
+    for key, value in defaults.items():
+        expect(page.locator(f"#{prefix}-{key}")).to_have_value(value)
+
+
 def check(page, base):
     page.goto(urljoin(base, "browse.html"))
-    catalogue = set(page.locator("#pathway-list li[data-id]").evaluate_all(
-        "rows => rows.map(row => row.dataset.id)"
-    ))
+    catalogue = set(
+        page.locator("#pathway-list li[data-id]").evaluate_all(
+            "rows => rows.map(row => row.dataset.id)"
+        )
+    )
     page.goto(urljoin(base, "index.html"))
     card = page.locator("article.home-card", has=page.get_by_text("Corpus text embedding map"))
     home_summary = card.locator("p").inner_text()
@@ -60,25 +105,24 @@ def check(page, base):
     filters = choose_filters(page, "map", point, grounding=True)
     bookmark = page.url
     status = f"1 of {len(points)} markers visible"
+    check_bookmark(page, "map", filters, status)
+    cold_bookmark(page, bookmark, "map", filters, status)
     page.reload()
-    check_bookmark(page, "map", filters, status)
-    canvas = page.locator("#map-canvas")
-    position = marker_position(canvas, point)
-    canvas.hover(position=position)
-    assert GLYCOLYSIS in page.locator("#map-tooltip").inner_text()
-    expected = urljoin(base, point["url"])
-    with page.expect_response(lambda response: response.url == expected) as result:
-        canvas.click(position=position)
-    page.wait_for_url(expected)
-    assert result.value.status == 200
-    expect(page.locator("main #pathway-identity code")).to_have_text(GLYCOLYSIS)
-    page.go_back()
-    expect(page).to_have_url(bookmark)
-    check_bookmark(page, "map", filters, status)
-    page.locator("#map-reset").click()
-    assert not parse_qs(urlsplit(page.url).query)
+    for _ in range(2):
+        check_bookmark(page, "map", filters, status)
+        check_marker(page, base, "map", point, GLYCOLYSIS)
+        page.go_back()
+        expect(page).to_have_url(bookmark)
+    reset_controls(
+        page,
+        base,
+        "map.html",
+        "map",
+        {"query": "", "type": "", "taxon": "", "grounding": "", "color": "pathway_type"},
+    )
     total = len(points)
     expect(page.locator("#map-status")).to_have_text(f"{total} of {total} markers visible")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     print(f"{page.viewport_size['width']} px: {coverage}; selected record HTTP 200")
 
 
