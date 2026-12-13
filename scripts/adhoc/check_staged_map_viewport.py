@@ -58,6 +58,77 @@ def pointer_at(page, canvas, center):
     return point
 
 
+def hover_label(row):
+    return row["label"] if row["label"] == row["id"] else f"{row['label']} ({row['id']})"
+
+
+def check_drag(page, canvas, reset, rows, centers, width, height):
+    """Find an isolated record with empty space on both sides of its drag."""
+    hover = page.locator("[data-map-hover]")
+    for index, start in enumerate(centers):
+        x, y = start
+        neighbors = [center for i, center in enumerate(centers) if i != index]
+        if any(math.dist(start, center) <= 15 for center in neighbors):
+            continue
+        for dx, dy in ((28, 20), (-28, 20), (28, -20), (-28, -20)):
+            end, opposite = (x + dx, y + dy), (x - dx, y - dy)
+            if any(not (15 < a < width - 15 and 15 < b < height - 15) for a, b in (start, end)):
+                continue
+            # At 100%, the end must be empty before dragging and the start
+            # must become empty once all the source centers have translated.
+            if any(
+                math.dist(probe, center) <= 15 for probe in (end, opposite) for center in centers
+            ):
+                continue
+            label = hover_label(rows[index])
+            pointer_at(page, canvas, end)
+            expect(hover).to_be_empty()
+            pointer = pointer_at(page, canvas, start)
+            expect(hover).to_have_text(label)
+            page.mouse.down()
+            page.mouse.move(pointer[0] + dx, pointer[1] + dy, steps=5)
+            page.mouse.up()
+            pointer_at(page, canvas, start)
+            expect(hover).to_be_empty()
+            pointer_at(page, canvas, end)
+            expect(hover).to_have_text(label)
+            reset.press("Enter")
+            pointer_at(page, canvas, end)
+            expect(hover).to_be_empty()
+            pointer_at(page, canvas, start)
+            expect(hover).to_have_text(label)
+            return {"point": rows[index]["id"], "drag_css_pixels": [dx, dy]}
+    raise AssertionError(f"No isolated source point with room to drag at {width} x {height}")
+
+
+def open_with_tabs(page, reset, options, nearby, index, rows, base):
+    """Tab through the actual chooser from the last button before the canvas."""
+    reset.focus()
+    for position, neighbor in enumerate(nearby):
+        option = options.nth(position)
+        links = rows[neighbor].get("links") or [{"page": rows[neighbor]["page"]}]
+        anchors = option.get_by_role("link")
+        first = option.locator("summary") if len(links) > 1 else anchors.first
+        page.keyboard.press("Tab")
+        expect(first).to_be_focused()
+        if neighbor != index:
+            continue
+        destination = rows[index]["page"]
+        if len(links) > 1:
+            page.keyboard.press("Enter")
+            destination = next(link["page"] for link in links if link["page"] != destination)
+            for link_index, link in enumerate(links):
+                page.keyboard.press("Tab")
+                expect(anchors.nth(link_index)).to_be_focused()
+                if link["page"] == destination:
+                    break
+        expected_links = [urljoin(base, link["page"]) for link in links]
+        assert anchors.evaluate_all("els => els.map(a => a.href)") == expected_links
+        page.keyboard.press("Enter")
+        return destination
+    raise AssertionError("Selected point missing from the source chooser order")
+
+
 def check_return(page, bookmark, base, destination, identities, point_id):
     expect(page).to_have_url(urljoin(base, destination))
     expect(page.locator("main #pathway-identity code")).to_have_text(identities[destination])
@@ -99,9 +170,7 @@ def check_view(page, base, route, rows, identities, alternate, touch):
         index, nearby = hit_case(rows, centers, width, height, kind)
         row = rows[index]
         pointer = pointer_at(page, canvas, centers[index])
-        expected_hover = row["label"]
-        if row["label"] != row["id"]:
-            expected_hover += f" ({row['id']})"
+        expected_hover = hover_label(row)
         if len(nearby) > 1:
             expected_hover = f"{len(nearby)} nearby points. Click to choose."
         expect(page.locator("[data-map-hover]")).to_have_text(expected_hover)
@@ -113,15 +182,7 @@ def check_view(page, base, route, rows, identities, alternate, touch):
             expect(options).to_have_count(len(nearby))
             expected_ids = [rows[i]["id"] for i in nearby]
             assert options.evaluate_all("els => els.map(e => e.dataset.mapPoint)") == expected_ids
-            chosen = options.nth(nearby.index(index))
-            links = row.get("links") or [{"page": destination}]
-            if len(links) > 1:
-                chosen.locator("summary").press("Enter")
-                destination = next(link["page"] for link in links if link["page"] != row["page"])
-            expected_links = [urljoin(base, link["page"]) for link in links]
-            anchors = chosen.get_by_role("link")
-            assert anchors.evaluate_all("els => els.map(a => a.href)") == expected_links
-            anchors.nth(expected_links.index(urljoin(base, destination))).press("Enter")
+            destination = open_with_tabs(page, reset, options, nearby, index, rows, base)
         check_return(page, bookmark, base, destination, identities, row["id"])
         selections[kind] = {"nearby": len(nearby), "point": row["id"], "destination": destination}
         if kind == "direct" and touch:
@@ -133,16 +194,8 @@ def check_view(page, base, route, rows, identities, alternate, touch):
     reset.press("Enter")
     expect(page.locator("[data-map-zoom]")).to_have_text("Zoom 100%")
     default_centers = projected_centers(rows, width, height, 1)
-    index, _ = hit_case(rows, default_centers, width, height, "crowded")
-    pointer = pointer_at(page, canvas, default_centers[index])
-    page.mouse.down()
-    page.mouse.move(pointer[0] + 10, pointer[1] + 8, steps=5)
-    page.mouse.up()
+    selections["drag"] = check_drag(page, canvas, reset, rows, default_centers, width, height)
     expect(page).to_have_url(bookmark)
-    expect(page.locator("[data-map-viewport-status]")).to_contain_text("View center")
-    reset.press("Enter")
-    pointer_at(page, canvas, default_centers[index])
-    expect(page.locator("[data-map-hover]")).to_contain_text("nearby points")
     return {"route": route, "records": len(rows), "selections": selections}
 
 
