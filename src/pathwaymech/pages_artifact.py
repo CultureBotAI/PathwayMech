@@ -28,8 +28,10 @@ def package(repo: Path, revision: str, output: Path, claw: Path | None = None):
             stage(repo, commit, bundle, route_viewer=claw, viewport=True)
             site = bundle / "PathwayMech"
             export_pages_files(repo, commit, site, "index.html")
-        if not (site / "index.html").is_file() or not (site / "pages").is_dir():
-            raise ValueError("A Pages release must include index.html and the pages directory")
+        for name in ("index.html", "pages/index.html"):
+            entrypoint = site / name
+            if not entrypoint.is_file() or entrypoint.stat().st_size == 0:
+                raise ValueError(f"A Pages release must include a nonempty {name}")
         site.rename(output)
     return commit
 

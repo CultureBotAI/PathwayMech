@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import re
 import runpy
 import subprocess
 from copy import deepcopy
@@ -172,11 +173,26 @@ def test_native_pages_artifact_uses_committed_publish_tree(snapshot, tmp_path):
         package(repo, sha, output)
 
 
-@pytest.mark.parametrize("removed", ["index.html", "pages/sequence-map.html"])
-def test_native_pages_require_root_but_allow_absent_map(snapshot, tmp_path, removed):
+@pytest.mark.parametrize(
+    "entry,empty",
+    [
+        ("index.html", False),
+        ("index.html", True),
+        ("pages/index.html", False),
+        ("pages/index.html", True),
+        ("pages/sequence-map.html", False),
+    ],
+)
+def test_native_pages_require_nonempty_entrypoints_but_allow_absent_map(
+    snapshot, tmp_path, entry, empty
+):
     repo, _ = snapshot
     git = ["git", "-C", str(repo)]
-    subprocess.run([*git, "rm", removed], check=True)
+    if empty:
+        (repo / entry).write_bytes(b"")
+        subprocess.run([*git, "add", entry], check=True)
+    else:
+        subprocess.run([*git, "rm", entry], check=True)
     subprocess.run(
         [
             *git,
@@ -188,19 +204,19 @@ def test_native_pages_require_root_but_allow_absent_map(snapshot, tmp_path, remo
             "commit.gpgsign=false",
             "commit",
             "-qm",
-            "Remove a published file",
+            "Change a published file",
         ],
         check=True,
     )
     out = tmp_path / "missing-entry"
-    if removed == "index.html":
-        with pytest.raises(ValueError, match="index.html"):
+    if entry.endswith("index.html"):
+        with pytest.raises(ValueError, match=re.escape(entry)):
             package(repo, "HEAD", out)
         assert not out.exists()
     else:
         package(repo, "HEAD", out)
         assert (out / "pages/map.html").is_file()
-        assert not (out / removed).exists()
+        assert not (out / entry).exists()
 
 
 def test_stages_committed_snapshot_only(tmp_path, release, snapshot):
@@ -466,6 +482,11 @@ def test_opt_in_route_hosts_use_committed_menus_and_keep_native_bytes(
     for name, item in release["routes"].items():
         assert (site / item["native"]).read_bytes() == native_files[name]
         assert hashlib.sha256(native_files[name]).hexdigest() == item["native_sha256"]
+        assert hashlib.sha256((site / name).read_bytes()).hexdigest() == item["host_sha256"]
+        assert (
+            hashlib.sha256((assets / item["index"]).read_bytes()).hexdigest()
+            == item["index_sha256"]
+        )
         assert item["index"] in (site / name).read_text()
         assert ('data-map-viewport="pan-zoom"' in (site / name).read_text()) == viewport
         modes = "pathways proteins" if name == "sequence-map.html" else ""
