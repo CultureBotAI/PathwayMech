@@ -90,20 +90,22 @@ category and explains the monochrome display.
 
 The sequence route starts with 216 centroids. A `?mode=proteins` bookmark
 opens 994 saved protein points, with their original ordered record links.
-The local shared route provides projection selection, categorical color,
-legends and record navigation. Its native sequence link handles free-text
-search and class or taxon filtering. A bookmark containing one of those
-constraints keeps its URL and displays an unavailable result with zero rows.
-Open the native link to use those settings. The native maps also provide
-their original pan, zoom and tooltip interactions.
+Both views support the native free-text search and the pathway class and
+organism menus. An accession search can find the protein itself in protein mode
+and the pathways containing it in centroid mode. Each result retains its original
+record destinations. Sequence free text uses the native point label, ID, linked
+pathway labels, member protein IDs, gene symbol and scalar organism when present.
+The organism filter uses the recorded taxon list and falls back to the scalar
+organism when that list is absent. A saved empty list stays empty.
+The text map's `grounding` parameter remains unavailable on the sequence map.
 
 Within either route, changing a normal control replaces the current history
 entry. Opening a record creates a normal navigation. Back restores the map
 and its originating record link. Reset restores the route default and keeps
 unrelated query parameters and the fragment. Opening or reloading a native
 bookmark preserves its original query string, including explicit defaults.
-The text route also preserves the host's `mode` parameter. Retired text-facet choices stay
-visible with zero matches, and an unavailable color is identified explicitly.
+The text route also preserves the host's `mode` parameter. Retired class or taxon
+choices stay visible with zero matches on either route, and an unavailable color is identified explicitly.
 An unknown or conflicting sequence mode offers a way to clear it. The native pages' treatment
 of retired values can differ when restoring an old URL.
 
@@ -121,6 +123,9 @@ page bytes with their current public URLs. Omit it for an offline replay.
 python3 scripts/adhoc/check_staged_map_routes.py --preview .temp/pathway-route-preview \
   --live https://culturebotai.github.io/PathwayMech/pages/ \
   --canary --out .temp/pathway-route-canary.json
+python3 scripts/adhoc/check_staged_map_routes.py --preview .temp/pathway-route-preview \
+  --live https://culturebotai.github.io/PathwayMech/pages/ \
+  --canary sequence --out .temp/pathway-sequence-canary.json
 python3 scripts/adhoc/check_staged_map_routes.py --preview .temp/pathway-route-preview \
   --live https://culturebotai.github.io/PathwayMech/pages/ \
   --screenshots .temp/pathway-route-screens --out .temp/pathway-route-matrix.json
