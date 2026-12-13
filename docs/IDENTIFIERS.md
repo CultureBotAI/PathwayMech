@@ -1178,3 +1178,26 @@ reaction direction/material/coefficient, complex composition, pathway ordering,
 source kind and projection payload. Additive snapshot reproduction must preserve
 every older owner object and insertion order; it does not imply a fresh rebuild
 of all historical source caches.
+
+## Exact EcoCyc acetoacetate activity originals
+
+The `ecocyc-aceto-activity-xml` profile covers only the inspected EcoCyc 27.0
+`ACETOACETYL-COA-TRANSFER-ENZRXN` and `ACETYL-COA-ACETYLTRANSFER-ENZRXN`
+objects. These activities are separate from their enzymes and generic reactions.
+The exact acquired HTTPS request, ECOLI database identity and MG1655 context
+remain part of the authority metadata.
+
+The profile independently pins the SHA-256 digests of both reviewed complete
+original responses. Producer and consumer derive the label, synonyms and native
+enzyme/reaction links from those originals, retain every direct slot and replay
+the complete bytes before accepting a term. Changing upstream bytes requires
+review and an explicit profile update; a recomputed manifest hash does not admit
+an unreviewed object. The pins verify the reviewed snapshot, not cryptographic
+issuer authentication or live upstream availability.
+
+The resulting terms require `participants` with category `molecular_activity`.
+Broad contextual label rules cannot rename them or treat them as proteins or
+reaction nodes. Both boundaries reject other owners, altered projections and
+untyped downgrade attempts, including source requests that contribute no
+selected term. Source-level kinetic and regulatory annotations remain retained
+context; their experimental support is assessed separately in each graph edge.
