@@ -11,7 +11,9 @@ description: The complete two-step endogenous LipB-LipA route in E. coli K-12 tr
   are K-12, while primary biochemical abstracts generally report E. coli without independently establishing
   every strain detail. The older PathBank donor labeled acetyl-ACP is rejected. Fatty-acid synthesis,
   LplA salvage, Fe-S cluster regeneration, and downstream lipoyl-cofactor turnover are outside the two-step
-  boundary.
+  boundary. The 191-residue LipB stability result is distinguished from reported complementation. The
+  2003 LipA rescue used a Salmonella typhi gene in E. coli; it does not uniquely establish the native
+  dimer. LipB independently balances with ChEBI; LipA retains the explicit ChEBI iron-sulfur formula discrepancy.
 pathway_type: lipoate-biosynthesis-and-incorporation
 taxa:
 - id: NCBITaxon:83333
@@ -155,9 +157,16 @@ mechanistic_edges:
       are retained where the source uses a generic polypeptide.
     source_locator: http://rdf.rhea-db.org/16586 rh:substrates; http://rdf.rhea-db.org/16585_L rh:contains1
       http://rdf.rhea-db.org/Participant_16585_compound_14568; rh:compound http://rdf.rhea-db.org/Compound_14568
+  - reference_id: CHEBI:33722
+    source_assertion: ChEBI 255 gives H4Fe4S4 and charge +2, while its InChI contains no hydrogen and
+      Rhea 142 uses Fe4S4. The source representations are preserved without editing the authority or issued
+      equation.
+    source_locator: chebi33722-formula-context.json#/values; /source_snapshot; /comparison
   description: Current Rhea net equation, including its Fe(III)/ferredoxin convention; this is not a measured
     physiological electron balance. MetaCyc 22.5 instead releases Fe(II), consumes reduced ferredoxin
-    and uses six hydrons. The complete source discrepancy is retained in the curation ledger.
+    and uses six hydrons. The complete source discrepancy is retained in the curation ledger. The pinned
+    ChEBI 33722 empirical formula contains four hydrogens absent from its InChI and the Rhea formula;
+    independent formula replay therefore leaves a four-hydrogen difference for this activity.
   coefficient: 1
 - id: lipoate-edge-007
   subject: RHEA-COMP:9928
@@ -225,9 +234,16 @@ mechanistic_edges:
       are retained where the source uses a generic polypeptide.
     source_locator: http://rdf.rhea-db.org/16586 rh:products; http://rdf.rhea-db.org/16585_R rh:contains1
       http://rdf.rhea-db.org/Participant_16585_compound_14569; rh:compound http://rdf.rhea-db.org/Compound_14569
+  - reference_id: CHEBI:33722
+    source_assertion: ChEBI 255 gives H4Fe4S4 and charge +2, while its InChI contains no hydrogen and
+      Rhea 142 uses Fe4S4. The source representations are preserved without editing the authority or issued
+      equation.
+    source_locator: chebi33722-formula-context.json#/values; /source_snapshot; /comparison
   description: Current Rhea net equation, including its Fe(III)/ferredoxin convention; this is not a measured
     physiological electron balance. MetaCyc 22.5 instead releases Fe(II), consumes reduced ferredoxin
-    and uses six hydrons. The complete source discrepancy is retained in the curation ledger.
+    and uses six hydrons. The complete source discrepancy is retained in the curation ledger. The pinned
+    ChEBI 33722 empirical formula contains four hydrogens absent from its InChI and the Rhea formula;
+    independent formula replay therefore leaves a four-hydrogen difference for this activity.
   coefficient: 1
 - id: lipoate-edge-012
   subject: RHEA:16586
@@ -323,11 +339,10 @@ mechanistic_edges:
       the separate RHEA:17665 catalytic annotation is HAMAP ECO:0000255. SUBUNIT reports active monomer
       and homotrimer with ECO:0000269 PMID:15642479.
     source_locator: /organism/taxonId; /comments/0; /comments/1; /comments/4
-    assay_taxon: NCBITaxon:83333
   - reference_id: PMID:12591875
-    source_assertion: Purified E. coli LipB transfers octanoyl or lipoyl groups from ACP thioesters to
-      a pyruvate-dehydrogenase lipoyl domain. The upstream TTG start yields functional protein; the historically
-      assigned ATG yields an inactive truncated form.
+    source_assertion: The indexed abstract reports purified ACP-linked acyl transfer and calls the protein
+      from the shorter, historically assigned initiation site nonfunctional. The separate full-paper evidence
+      below qualifies that wording.
     source_locator: /resultList/result[id="12591875"]/abstractText
   - reference_id: PMID:15642479
     source_assertion: The primary abstract reports purified LipB transfer of octanoyl-ACP to apo-H protein,
@@ -342,9 +357,27 @@ mechanistic_edges:
     source_assertion: RHEA:17665 links directional member RHEA:17666; the selected left-to-right member
       is the physiological octanoyl transfer.
     source_locator: http://rdf.rhea-db.org/17665 rh:directionalReaction http://rdf.rhea-db.org/17666
+  - reference_id: DOI:10.1128/JB.185.5.1582-1589.2003
+    quote: both complemented lipB null mutants
+    source_locator: 'Original PMC HTML, Results: purification and characterization of the lipB gene product;
+      paragraph following Figure3. This complementation is reported as unpublished data.'
   description: The protein node includes the experimentally annotated active monomer; a separate stable
     external homotrimer identity was not established. Selecting physiological transfer does not deny the
-    measured reverse reaction.
+    measured reverse reaction. Purified pSJ120 His-tagged LipB transfers ACP-linked acyl groups; free
+    octanoate plus ATP was inactive in that assay. The 191-residue protein was unstable when overproduced,
+    yet both ORFs reportedly complemented lipB-null mutants. The abstract/nonfunctional wording is therefore
+    not treated as universal catalytic inactivity.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: pSJ120 N-terminal His-tagged 213-residue LipB; upstream TTG changed to ATG during cloning.
+      Nickel-chelate and ion-exchange purification; acyl-ACP transfer to an E. coli PDH-derived lipoyl
+      domain. Activity and oligomer comparisons from other preparations remain separate.
+    evidence:
+    - reference_id: DOI:10.1128/JB.185.5.1582-1589.2003
+      quote: N-terminal His-tagged versions
+      source_locator: 'Original PMC HTML, Materials and Methods: plasmid construction and purification;
+        Results and Figures4-5.'
 - id: lipoate-edge-019
   subject: MetaCyc:CPLX0-782
   predicate: catalyzes
@@ -361,10 +394,10 @@ mechanistic_edges:
       not free octanoate. Its catalytic activity links RHEA:16585 with HAMAP inference and experimental
       PMID:15157071.
     source_locator: /organism/taxonId; /comments/0; /comments/1
-    assay_taxon: NCBITaxon:83333
   - reference_id: PMID:14700636
-    source_assertion: Restoring LipA converted a deuterated octanoyl PDH domain to a lipoylated domain.
-      Octanoyl-domain and octanoyl-PDH substrates also underwent sulfur insertion in vitro.
+    source_assertion: The indexed abstract reports conversion of labeled octanoyl domain following restoration
+      of LipA and sulfur insertion into octanoyl domain and octanoyl-PDH in vitro. It does not identify
+      the rescue-gene organism.
     source_locator: /resultList/result[id="14700636"]/abstractText
   - reference_id: PMID:15157071
     source_assertion: Octanoylated glycine-cleavage H protein is a LipA substrate. Deuterium transfer
@@ -374,10 +407,24 @@ mechanistic_edges:
     source_assertion: The primary experiment identifies LipA itself as the sulfur source and finds that
       both sulfur atoms of a lipoyl group derive from the same polypeptide.
     source_locator: /resultList/result[id="15740115"]/abstractText
+  - reference_id: DOI:10.1016/j.chembiol.2003.11.016
+    quote: Salmonella typhi
+    source_locator: 'Publisher PDF web extraction, p.1300, Experimental Procedures: Plasmid Constructions.'
   description: The catalyst is the native annotated dimer, not an assertion that only dimers can function.
     Current UniProt also allows monomers. The 2004 two-polypeptide mechanistic interpretation is qualified
     by the 2005 same-polypeptide sulfur result; neither proves every formal Rhea redox participant in
-    vivo.
+    vivo. The 2003 rescue used Salmonella typhi lipA in E. coli K-12. Separate His-tagged LipA assays
+    did not establish obligatory dimerization; SAM cleavage was incompletely coupled to product.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: molecular_state
+    description: The database dimer is not uniquely established by the separate His-tagged LipA assays.
+      Rescue used Salmonella typhi LipA in E. coli K-12.
+    evidence:
+    - reference_id: DOI:10.1016/j.chembiol.2003.11.016
+      quote: hexahistidine-tagged LipA
+      source_locator: Publisher PDF web extraction, p.1300 plasmid construction and p.1301 coupled assay;
+        native CPLX0-782 component data.
 - id: lipoate-edge-020
   subject: UniProtKB:P60716
   predicate: part_of
@@ -393,9 +440,9 @@ mechanistic_edges:
     source_assertion: SUBUNIT states monomer or homodimer without an explicit evidence code; it does not
       establish a uniquely required oligomer.
     source_locator: /comments/5
-    assay_taxon: NCBITaxon:83333
   description: Two subunits in this native dimer. The record retains the source assembly without rejecting
     the monomer alternative.
+  coefficient: 2
 - id: lipoate-edge-021
   subject: UniProtKB:P60716
   predicate: has_cofactor
@@ -405,14 +452,17 @@ mechanistic_edges:
     source_assertion: COFACTOR assigns CHEBI:49883 and two [4Fe-4S] clusters per subunit, with HAMAP ECO:0000255
       and experimental ECO:0000269 PMID:15362861.
     source_locator: /comments/2/cofactors; /comments/2/note
-    assay_taxon: NCBITaxon:83333
   - reference_id: PMID:15362861
     source_assertion: E. coli LipA accommodates two distinct [4Fe-4S] clusters per polypeptide. Mutational
       and spectroscopic experiments distinguish the two cysteine-binding motifs and their requirement
       for turnover.
     source_locator: /resultList/result[id="15362861"]/abstractText
   description: CHEBI:49883 denotes the cluster class, not a fixed oxidation state. Rhea whole-carrier
-    nodes separately retain the formal cluster states used in the reaction equation.
+    nodes separately retain the formal cluster states used in the reaction equation. The 2004 abstract
+    reports wild-type protein coexpressed with an Azotobacter vinelandii isc operon and two cysteine-motif
+    triple variants. Extra iron after reconstitution included adventitious species; total iron is not
+    evidence for additional functional clusters.
+  coefficient: 2
 - id: lipoate-edge-022
   subject: UniProtKB:P60720
   predicate: located_in
@@ -423,7 +473,6 @@ mechanistic_edges:
       inferred localization, not an inspected fractionation experiment.
     source_locator: /comments/5/subcellularLocations
     eco_code: ECO:0000255
-    assay_taxon: NCBITaxon:83333
 - id: lipoate-edge-023
   subject: UniProtKB:P60716
   predicate: located_in
@@ -434,7 +483,6 @@ mechanistic_edges:
       inferred localization, not an inspected fractionation experiment.
     source_locator: /comments/6/subcellularLocations
     eco_code: ECO:0000255
-    assay_taxon: NCBITaxon:83333
 - id: lipoate-edge-024
   subject: RHEA:17666
   predicate: part_of
@@ -473,8 +521,13 @@ mechanistic_edges:
       consumed by RHEA:16586.
     source_locator: http://rdf.rhea-db.org/17665_R rh:contains1; http://rdf.rhea-db.org/16585_L rh:contains1;
       rh:compound http://rdf.rhea-db.org/Compound_9928
+  - reference_id: DOI:10.1016/j.chembiol.2003.11.016
+    quote: preformed octanoyl-E2 domain
+    source_locator: Publisher PDF web extraction, pp.1298-1299, Discussion; construct origin in Methods
+      p.1300.
   description: The route is assembly on the target protein. Neither free lipoate synthesis nor LplA-dependent
-    salvage is appended.
+    salvage is appended. Construct-scoped rescue and isolated acceptor assays support sulfur insertion
+    after octanoylation; stable LipB-LipA association was not measured.
 source_mappings:
 - subject_id: MetaCyc:EG11306-MONOMER
   subject_label: Lipoyl synthase
@@ -489,88 +542,92 @@ references:
 - id: MetaCyc:PWY0-501
   title: lipoate biosynthesis and incorporation I
   url: https://pathway.yeastgenome.org/getxml?META:PWY0-501
-  source_version: MetaCyc 22.5; complete native XML retrieved 2026-10-11 UTC
+  source_version: Original MetaCyc 22.5 XML inspected; exact historical bytes recovered.
   source_sha256: a94cb0070944764fa0d8140597ce9c8f9cfa2bd4667772ed95d47e1dfa18343b
 - id: MetaCyc:RXN0-947
   title: octanoyl transfer
   url: https://pathway.yeastgenome.org/getxml?META:RXN0-947
-  source_version: MetaCyc 22.5; complete native XML retrieved 2026-10-11 UTC
+  source_version: Original MetaCyc 22.5 XML inspected; exact historical bytes recovered.
   source_sha256: 5771ba18461be457ae5d89f0ef60e651c2fc7a49a4b94c9baaae88fcfe6ebd7b
 - id: MetaCyc:RXN0-949
   title: lipoyl synthase reaction; native redox convention
   url: https://pathway.yeastgenome.org/getxml?META:RXN0-949
-  source_version: MetaCyc 22.5; complete native XML retrieved 2026-10-11 UTC
+  source_version: Original MetaCyc 22.5 XML inspected; exact historical bytes recovered.
   source_sha256: 6cf86334548c16e9c79ce3baac56d57b97826812a1f9c450b4bcb289df1ee383
 - id: MetaCyc:CPLX0-782
   title: lipoyl synthase native dimer
   url: https://pathway.yeastgenome.org/getxml?META:CPLX0-782
-  source_version: MetaCyc 22.5; complete native XML retrieved 2026-10-11 UTC
+  source_version: Original MetaCyc 22.5 XML inspected; exact historical bytes recovered.
   source_sha256: c518f4e6a9c35e933d20bea27eee5c9f8c07bb0165d81b8383f0e9e2b25f8e0f
 - id: MetaCyc:EG11306-MONOMER
   title: LipA native subunit
   url: https://pathway.yeastgenome.org/getxml?META:EG11306-MONOMER
-  source_version: MetaCyc 22.5; complete native XML retrieved 2026-10-11 UTC
-  source_sha256: 9c6f8441af500be9320be4a4c7c579157f8ebf3f37853a8c8e8025dc8080b634
+  source_version: Original MetaCyc 22.5 XML inspected; current same-version response differs from historical
+    bytes, which remain recorded in curation provenance.
+  source_sha256: 5c211611a8ff977c64746baed8f6038fb4e5f7a999ee2fb73031ae3cf30cbfe3
 - id: MetaCyc:EG11591-MONOMER
   title: LipB native protein
   url: https://pathway.yeastgenome.org/getxml?META:EG11591-MONOMER
-  source_version: MetaCyc 22.5; complete native XML retrieved 2026-10-11 UTC
-  source_sha256: 6aa4842a5e144cf99e5e883cfdd8f6228f1ec81474347fa1e188e8da4857f24c
+  source_version: Original MetaCyc 22.5 XML inspected; current same-version response differs from historical
+    bytes, which remain recorded in curation provenance.
+  source_sha256: f794febcb79a1a4fb9a580c1ea1ec559dae2599c56333adbec0d3513164945f9
 - id: UniProtKB:P60720
   title: Octanoyltransferase
   url: https://rest.uniprot.org/uniprotkb/P60720.json
-  source_version: UniProt 2026_03; full current entry retrieved 2026-10-11 UTC
-  source_sha256: ad34e89fdedc2381f53895fbb1f7c2eaee6a3ca20e1899f97eab0a5bdc3012ca
+  source_version: Original reviewed UniProt entry 152, sequence 1; current snapshot inspected. Historical
+    snapshot metadata retained in curation provenance. Source organism is not an assay taxon.
+  source_sha256: b4e61330669323ed74025df6261072aaebb82fb7f76ba83ffb708908bd1fae40
 - id: UniProtKB:P60716
   title: Lipoyl synthase
   url: https://rest.uniprot.org/uniprotkb/P60716.json
-  source_version: UniProt 2026_03; full current entry retrieved 2026-10-11 UTC
-  source_sha256: c50683fac74d9e13ccfb51dd3e8b5c8e5e80752e3efa3287a921b27561473905
+  source_version: Original reviewed UniProt entry 164, sequence 1; current snapshot inspected. Historical
+    snapshot metadata retained in curation provenance. Source organism is not an assay taxon.
+  source_sha256: 0e35f66265911a4dc632ee72fd12f347642ad94066038c179ca116756fcf557e
 - id: PMID:12591875
   title: The Escherichia coli lipB gene encodes lipoyl (octanoyl)-acyl carrier protein:protein transferase.
   url: https://pubmed.ncbi.nlm.nih.gov/12591875/
-  source_version: 2003; primary indexed abstract inspected via Europe PMC core JSON, not full article;
-    digest covers retained response
-  source_sha256: a472b6d22088bb8303fa27ab19f3d4e4c8a1e3030a21e8b36f1fba0d7e702da7
+  source_version: Original Europe PMC indexed primary abstract inspected; historical response hash retained
+    in curation provenance. Full Methods and original figures are not established by this artifact.
+  source_sha256: 970ed0cf2289fe4f0848f0ec534b07458096d287f4a6b1ced9408b74e565b11c
 - id: PMID:14700636
   title: Assembly of the covalent linkage between lipoic acid and its cognate enzymes.
   url: https://pubmed.ncbi.nlm.nih.gov/14700636/
-  source_version: 2003; primary indexed abstract inspected via Europe PMC core JSON, not full article;
-    digest covers retained response
-  source_sha256: e11ccc42fbf832f87e65fb77cbd34056dfc7a35de461fc14910ee27be68aac6b
+  source_version: Original Europe PMC indexed primary abstract inspected; historical response hash retained
+    in curation provenance. Full Methods and original figures are not established by this artifact.
+  source_sha256: f95672b1e5e41bf0c103deb2acf746f47f79eb28e52aa53b76a7e790bbfdf695
 - id: PMID:15157071
   title: Lipoyl synthase requires two equivalents of S-adenosyl-L-methionine to synthesize one equivalent
     of lipoic acid.
   url: https://pubmed.ncbi.nlm.nih.gov/15157071/
-  source_version: 2004; primary indexed abstract inspected via Europe PMC core JSON, not full article;
-    digest covers retained response
-  source_sha256: 1b3e264d65e394390d51627c27424f8a262d4e854e106d8e09fa420766a5a536
+  source_version: Original Europe PMC indexed primary abstract inspected; historical response hash retained
+    in curation provenance. Full Methods and original figures are not established by this artifact.
+  source_sha256: 1180fda627049157a59872fa2209ea81913a4d63cfc1ed7ee7b77d14749e2b2a
 - id: PMID:15362861
   title: Escherichia coli lipoyl synthase binds two distinct [4Fe-4S] clusters per polypeptide.
   url: https://pubmed.ncbi.nlm.nih.gov/15362861/
-  source_version: 2004; primary indexed abstract inspected via Europe PMC core JSON, not full article;
-    digest covers retained response
-  source_sha256: a67a361c544956852f079e4ed3471c9ebce25db4cc65002efe94d2cdf090da3c
+  source_version: Original Europe PMC indexed primary abstract inspected; historical response hash retained
+    in curation provenance. Full Methods and original figures are not established by this artifact.
+  source_sha256: 88b7c6397330e8ee72e9bbb8dd7bf6f4565af3acdd6eca13fd2cc527b2a8a320
 - id: PMID:15642479
   title: Expression, purification, and physical characterization of Escherichia coli lipoyl(octanoyl)transferase.
   url: https://pubmed.ncbi.nlm.nih.gov/15642479/
-  source_version: 2005; primary indexed abstract inspected via Europe PMC core JSON, not full article;
-    digest covers retained response
-  source_sha256: feeb415dc45af7e45640ef7f025ac748d60d8d925c37538fcb81a5d502fa15dd
+  source_version: Original Europe PMC indexed primary abstract inspected; historical response hash retained
+    in curation provenance. Full Methods and original figures are not established by this artifact.
+  source_sha256: 0ec6d057e13937d8c5158f7dc96a90959d09b5b315ba386fa1ac3ed4a29ab552
 - id: PMID:15740115
   title: 'Mechanistic investigations of lipoic acid biosynthesis in Escherichia coli: both sulfur atoms
     in lipoic acid are contributed by the same lipoyl synthase polypeptide.'
   url: https://pubmed.ncbi.nlm.nih.gov/15740115/
-  source_version: 2005; primary indexed abstract inspected via Europe PMC core JSON, not full article;
-    digest covers retained response
-  source_sha256: 47015d23a8fc45f71d702a6e14814045ff4301c9a0bc8c1bbe2906406a12d735
+  source_version: Original Europe PMC indexed primary abstract inspected; historical response hash retained
+    in curation provenance. Full Methods and original figures are not established by this artifact.
+  source_sha256: 25a4f308644472ddec07c4bbf7dd3411b68efccbb72a120db8cc205107c6f6ab
 - id: PMID:16342964
   title: The reaction of LipB, the octanoyl-[acyl carrier protein]:protein N-octanoyltransferase of lipoic
     acid synthesis, proceeds through an acyl-enzyme intermediate.
   url: https://pubmed.ncbi.nlm.nih.gov/16342964/
-  source_version: 2005; primary indexed abstract inspected via Europe PMC core JSON, not full article;
-    digest covers retained response
-  source_sha256: b33094913a12253642bb60d6ace6773250732e89ef69285b05e18b17c4f8335c
+  source_version: Original Europe PMC indexed primary abstract inspected; historical response hash retained
+    in curation provenance. Full Methods and original figures are not established by this artifact.
+  source_sha256: fa30b9b367113a155a5e698a60b2b32b40d87b9ad7bb43aa6e0191b8defe385b
 - id: RHEA:17666
   title: Rhea directional reaction 17666
   url: https://ftp.expasy.org/databases/rhea/rdf/rhea.rdf.gz
@@ -583,3 +640,22 @@ references:
   source_version: Rhea 142, 2026-09-02; digest covers complete compressed RDF; exact triples identified
     in edge locators
   source_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+- id: DOI:10.1128/JB.185.5.1582-1589.2003
+  source_sha256: 5cfe66edf618d5583c0ad2db228c1a0423d8d21590e456d6fd0daca67f9e4598
+  source_version: Original PMC HTML scientific text, Table1 and all seven original figure images inspected;
+    full paper distinguishes unstable overproduction from reported complementation.
+  title: The Escherichia coli lipB gene encodes lipoyl (octanoyl)-acyl carrier protein:protein transferase.
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC148080/
+- id: DOI:10.1016/j.chembiol.2003.11.016
+  source_sha256: 242d7dee1a982f743b442b4906c36b1b63335ab96bbf19ac0cead90380ca855b
+  source_version: Retained web extraction of the publisher article, not original PDF bytes. Methods, results
+    and tables inspected; original figure pixels unavailable. Ambiguous OCR labels and numerical anomalies
+    are not adopted.
+  title: Assembly of the covalent linkage between lipoic acid and its cognate enzymes.
+  url: https://doi.org/10.1016/j.chembiol.2003.11.016
+- id: CHEBI:33722
+  source_sha256: ed4cf50086284244e2874b2e95ba5a5c757ff4b7d8205fdc6e06230b1f855dc4
+  source_version: Exact scientific-property projection from the pinned ChEBI 255 SQLite authority; original
+    authority hash and differing Rhea formula retained.
+  title: ChEBI 33722 iron-sulfur cluster formula and InChI
+  url: https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:33722
