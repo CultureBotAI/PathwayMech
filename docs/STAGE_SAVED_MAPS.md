@@ -196,7 +196,9 @@ python3 scripts/adhoc/check_map_pages_cutover.py --native .temp/map-rehearsal/na
   --shared .temp/map-rehearsal/shared/PathwayMech --out .temp/map-switch.json
 ```
 
-The comparison checks every existing file and both archived maps. It serves
+The comparison checks every existing file and both archived maps. It verifies
+the two shared map pages, their indexes, point files and viewer assets against
+the checksums in the package. It serves
 the native, shared and rollback artifacts successively at the same origin.
 Fresh desktop and phone-size browser sessions follow all six homepage map
 links and reopen the saved protein-view URL. The resulting JSON identifies

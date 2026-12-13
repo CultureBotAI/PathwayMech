@@ -39,7 +39,9 @@ def compare(native, shared):
     assert release["viewport"] == "pan-zoom"
     sets = {"map.html": "pathway-text", "sequence-map.html": "protein-sequence"}
     assert sets.keys() == release["routes"].keys()
-    changed = {name for name in old if old[name] != new.get(name)}
+    missing = old.keys() - new.keys()
+    assert not missing, sorted(missing)
+    changed = {name for name in old if old[name] != new[name]}
     assert changed == {"pages/map.html", "pages/sequence-map.html"}, changed
     added = new.keys() - old.keys()
     viewer = release["viewer"]["files"]
@@ -50,12 +52,15 @@ def compare(native, shared):
     for filename, checksum in {**viewer, "route.js": release["route_js_sha256"]}.items():
         assert new[assets + filename] == checksum, filename
     for name, route in release["routes"].items():
+        host = "pages/" + name
+        assert (shared / host).stat().st_size and new[host] == route["host_sha256"], host
         assert route["native"] == "native-" + name
         archive = "pages/" + route["native"]
         assert new[archive] == old["pages/" + name] == route["native_sha256"]
         set_id = sets[name]
         assert route["index"] == set_id + "-index.json"
         index = assets + route["index"]
+        assert new[index] == route["index_sha256"], index
         (entry,) = json.loads((shared / index).read_bytes())["sets"]
         assert entry["id"] == set_id and entry["path"] == set_id + ".json"
         points = assets + entry["path"]

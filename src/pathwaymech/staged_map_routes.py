@@ -259,7 +259,9 @@ def stage_routes(repo, commit, bundle, sets, claw, *, viewport=False):
         release["routes"][filename] = {
             "native": archived,
             "native_sha256": digest,
+            "host_sha256": hashlib.sha256(route.read_bytes()).hexdigest(),
             "index": index_file,
+            "index_sha256": hashlib.sha256((installed / index_file).read_bytes()).hexdigest(),
         }
     _write_json(installed / "release.json", release)
 
