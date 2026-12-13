@@ -16,6 +16,7 @@ from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit
 from urllib.request import urlopen
 
 from check_staged_map_browser import QuietHandler, monitor
+from check_staged_route_points import verify_points
 from playwright.sync_api import expect, sync_playwright
 
 
@@ -28,6 +29,7 @@ def inspect_sources(root, live):
     installed = pages / "map-preview"
     release = json.loads((installed / "release.json").read_bytes())
     bundle = json.loads((root / "index.json").read_bytes())
+    canonical_sets = {item["id"]: item for item in bundle["sets"]}
     assert release["source_revision"] == bundle["catalogue"]["revision"]
     assert set(release["routes"]) == {"map.html", "sequence-map.html"}
     assert set(release["viewer"]["files"]) == {"viewer.css", "viewer.js"}
@@ -43,19 +45,8 @@ def inspect_sources(root, live):
         assert (pages / name).read_bytes() != data
         (entry,) = json.loads((installed / item["index"]).read_bytes())["sets"]
         routed = (installed / entry["path"]).read_bytes()
-        source = (root / entry["path"]).read_bytes()
-        if routed != source:
-            assert entry["id"] == "protein-sequence"
-            expected = json.loads(source)
-            changed = 0
-            for view in [expected, *expected["layers"]]:
-                for row in view["points"]:
-                    meta = row["metadata"]
-                    if meta.get("taxa") is None and meta.get("taxon"):
-                        meta["taxa"] = [meta["taxon"]]
-                        changed += 1
-            assert changed and json.loads(routed) == expected
-        assert digest(routed) == entry["sha256"]
+        canonical = canonical_sets[entry["id"]]
+        verify_points(canonical, (root / canonical["path"]).read_bytes(), entry, routed)
     return release
 
 

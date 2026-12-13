@@ -528,6 +528,16 @@ def test_route_taxon_fallback_preserves_source_and_explicit_empty_array(tmp_path
         == hashlib.sha256(result.read_bytes()).hexdigest()
     )
     assert source.read_bytes() == canonical
+    verify_points = runpy.run_path(
+        str(Path(__file__).resolve().parents[1] / "scripts/adhoc/check_staged_route_points.py")
+    )["verify_points"]
+    original = {**config, "path": "sequence.json"}
+    routed = {**original, "sha256": hashlib.sha256(result.read_bytes()).hexdigest()}
+    verify_points(original, canonical, routed, result.read_bytes())
+    altered = json.loads(canonical)
+    del altered["layers"][0]["points"][0]["metadata"]["taxa"]
+    with pytest.raises(ValueError, match="Canonical point asset checksum"):
+        verify_points(original, json_bytes(altered), routed, result.read_bytes())
     data["points"][0]["metadata"]["taxa"] = ["A"]
     data["layers"][0]["points"][0]["metadata"]["taxa"] = ["C"]
     assert json.loads(result.read_bytes()) == data
