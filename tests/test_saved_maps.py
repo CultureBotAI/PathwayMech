@@ -416,8 +416,26 @@ def test_opt_in_route_hosts_use_committed_menus_and_keep_native_bytes(
     assert seq["preserve_cold_url"] and "preserve_mode_param" not in seq
     assert set(seq["view_profiles"]) == {"pathways", "proteins"}
     for view in seq["view_profiles"].values():
-        assert view["search_fields"] == []
-        assert all(f["kind"] == "unavailable" for f in view["filters"])
+        assert view["search_fields"] == [
+            "label",
+            "id",
+            "link_labels",
+            "members",
+            "metadata.gene_symbol",
+            "metadata.taxon",
+        ]
+        kind, organism, grounding = view["filters"]
+        assert (kind["field"], kind["kind"], kind["values"]) == (
+            "pathway_type",
+            "text",
+            ["second", "first"],
+        )
+        assert (organism["field"], organism["kind"], organism["values"]) == (
+            "taxa",
+            "terms",
+            ["A & B"],
+        )
+        assert grounding["kind"] == "unavailable"
     with pytest.raises(ValueError, match="Duplicate choice"):
         staged_map_routes.NativeMenus(
             b'<select id="x"><option value="a">A</option><option value="a">A</option></select>'
@@ -492,6 +510,39 @@ def test_opt_in_route_hosts_use_committed_menus_and_keep_native_bytes(
         )
         with pytest.raises(ValueError, match=message):
             staged_map_routes._install_viewer(repo, assets)
+
+
+def test_route_taxon_fallback_preserves_source_and_explicit_empty_array(tmp_path):
+    from pathwaymech.staged_map_routes import _install_route_points
+
+    data = {
+        "points": [{"metadata": {"taxon": "A"}}, {"metadata": {"taxon": "B", "taxa": []}}],
+        "layers": [{"points": [{"metadata": {"taxon": "C", "taxa": None}}, {"metadata": {}}]}],
+    }
+    source, result = tmp_path / "source.json", tmp_path / "installed.json"
+    source.write_bytes(json_bytes(data))
+    canonical = source.read_bytes()
+    config = {"id": "protein-sequence", "sha256": hashlib.sha256(canonical).hexdigest()}
+    assert (
+        _install_route_points(source, result, config)
+        == hashlib.sha256(result.read_bytes()).hexdigest()
+    )
+    assert source.read_bytes() == canonical
+    verify_points = runpy.run_path(
+        str(Path(__file__).resolve().parents[1] / "scripts/adhoc/check_staged_route_points.py")
+    )["verify_points"]
+    original = {**config, "path": "sequence.json"}
+    routed = {**original, "sha256": hashlib.sha256(result.read_bytes()).hexdigest()}
+    verify_points(original, canonical, routed, result.read_bytes())
+    with pytest.raises(ValueError, match="native taxon fallback"):
+        verify_points(original, canonical, original, canonical)
+    altered = json.loads(canonical)
+    del altered["layers"][0]["points"][0]["metadata"]["taxa"]
+    with pytest.raises(ValueError, match="Canonical point asset checksum"):
+        verify_points(original, json_bytes(altered), routed, result.read_bytes())
+    data["points"][0]["metadata"]["taxa"] = ["A"]
+    data["layers"][0]["points"][0]["metadata"]["taxa"] = ["C"]
+    assert json.loads(result.read_bytes()) == data
 
 
 def test_explicit_encoder_fields_and_distance(release):
