@@ -132,10 +132,10 @@ Add `--preview-viewport` to build both routes with the navigation candidate from
 [CLAW #1477](https://github.com/CultureBotAI/culturebotai-claw/pull/1477).
 The CLI reads the JS and CSS from the pinned Git object and records their digests,
 the revision and the enabled viewport mode in `PathwayMech/pages/map-preview/release.json`.
-In a CLAW clone, fetch the PR head if the pinned object is missing.
+If the CLAW clone lacks the candidate commit, fetch its full revision.
 
 ```sh
-git -C "$CLAW_CHECKOUT" fetch origin refs/pull/1477/head
+git -C "$CLAW_CHECKOUT" fetch origin 5284e0f5c6727d7d17a44f7c81a37d441772b415
 uv run --locked pathwaymech-stage-saved-maps \
   --revision 50559c477d1b0e26b5b4de515d8b6ab29dda5e77 \
   --preview-with-claw "$CLAW_CHECKOUT" --preview-viewport --out .temp/device-preview
@@ -151,8 +151,8 @@ sequence route. Record the device, OS, browser, assistive technology and viewer
 revision alongside the observed result for each action.
 
 - On a physical high-density touch display, select an isolated point and open its
-  record. On a cluster, select a record from the list. Check page scrolling and
-  pinch, pan the plot, zoom, then reset and select a point again.
+  record. On a cluster, select a record from the list. Check that page scrolling
+  and pinch work. Use the pan and zoom buttons, then reset and select a point again.
 - With a screen reader, navigate to the viewport controls by name. Activate zoom,
   pan and reset. Check the spoken status, then open a record from the list and
   use Back. Confirm the reader returns to the originating link. In protein mode,
@@ -162,3 +162,5 @@ Record physical and assistive-technology results in the
 [deployment checklist](https://github.com/CultureBotAI/PathwayMech/issues/925).
 The [December 13 Chrome receipt](../reports/map-viewport-chrome-20261213.json) records three views at
 1,280, 390 and 320 CSS pixels. The two narrow contexts use emulated displays.
+The 320-pixel run enables forced colors and checks navigation, hit targets,
+keyboard focus and layout. Visual contrast and spoken feedback require separate checks.

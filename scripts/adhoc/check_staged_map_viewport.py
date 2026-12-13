@@ -19,41 +19,57 @@ from check_staged_map_routes import inspect_sources
 from playwright.sync_api import expect, sync_playwright
 
 
-def projected_centers(points, width, height, zoom):
+def projected_centers(points, width, height, zoom, offset=(0, 0)):
     # The staged coordinates share a unit-square frame, positive Y up. Work
     # from that source independently of the canvas's painted marks/hit list.
     span = (min(width, height) - 36) * zoom
     return [
-        ((row["x"] - 0.5) * span + width / 2, (0.5 - row["y"]) * span + height / 2)
+        (
+            (row["x"] - 0.5) * span + width * (0.5 + offset[0]),
+            (0.5 - row["y"]) * span + height * (0.5 + offset[1]),
+        )
         for row in points
     ]
 
 
-def hit_case(rows, centers, width, height, kind):
+def find_hit(rows, centers, width, height, kind, exclude=None):
     """Pick an unambiguous test location, clear of marker-hit rounding boundaries."""
     for index, (x, y) in enumerate(centers):
+        if index == exclude:
+            continue
         if not (15 <= x <= width - 15 and 15 <= y <= height - 15):
             continue
         distances = [math.hypot(a - x, b - y) for a, b in centers]
         if any(10.5 <= distance <= 13.5 for distance in distances):
             continue
         nearby = [i for i, distance in enumerate(distances) if distance < 12]
-        if kind == "direct" and len(nearby) == 1 and len(rows[index].get("links", [])) <= 1:
+        multiple_links = len(rows[index].get("links", [])) > 1
+        if kind == "direct" and len(nearby) == 1 and not multiple_links:
             return index, nearby
-        if kind == "crowded" and 2 <= len(nearby) <= 8:
+        if kind == "crowded" and 2 <= len(nearby) <= 8 and not multiple_links:
             return index, nearby
-        if kind == "alternate" and len(rows[index].get("links", [])) > 1:
+        if kind == "alternate" and len(nearby) == 1 and multiple_links:
             return index, nearby
-    raise AssertionError(f"No {kind} case at {width} x {height}")
+    return None
 
 
-def pointer_at(page, canvas, center):
+def hit_case(rows, centers, width, height, kind, exclude=None):
+    hit = find_hit(rows, centers, width, height, kind, exclude)
+    assert hit is not None, f"No {kind} case at {width} x {height}"
+    return hit
+
+
+def canvas_point(canvas, center):
     canvas.scroll_into_view_if_needed()
     x, y = canvas.evaluate(
         """c => {const r = c.getBoundingClientRect();
         return [r.left + c.clientLeft, r.top + c.clientTop];}"""
     )
-    point = x + center[0], y + center[1]
+    return x + center[0], y + center[1]
+
+
+def pointer_at(page, canvas, center):
+    point = canvas_point(canvas, center)
     page.mouse.move(*point)
     return point
 
@@ -62,11 +78,66 @@ def hover_label(row):
     return row["label"] if row["label"] == row["id"] else f"{row['label']} ({row['id']})"
 
 
+def layout(page):
+    width, scroll = page.evaluate(
+        "() => [document.documentElement.clientWidth, document.documentElement.scrollWidth]"
+    )
+    assert width == page.viewport_size["width"] and scroll <= width, (width, scroll, page.url)
+
+
+def reset_viewport(page, reset):
+    reset.press("Enter")
+    expect(reset).to_be_focused()
+    expect(page.locator("[data-map-zoom]")).to_have_text("Zoom 100%")
+    expect(page.locator("[data-map-viewport-status]")).to_have_text("Viewport centered. Zoom 100%.")
+    layout(page)
+
+
+def check_toolbar(page, canvas, controls, reset, rows, width, height):
+    zoom_in = controls.get_by_role("button", name="Zoom in")
+    zoom_out = controls.get_by_role("button", name="Zoom out")
+    zoom_in.press("Enter")
+    expect(page.locator("[data-map-zoom]")).to_have_text("Zoom 150%")
+    zoom_out.press("Enter")
+    expect(page.locator("[data-map-zoom]")).to_have_text("Zoom 100%")
+    # Pan left is next in the tab order after Zoom out.
+    page.keyboard.press("Tab")
+    expect(controls.get_by_role("button", name="Pan left")).to_be_focused()
+    for direction, offset in (
+        ("left", (0.2, 0)),
+        ("right", (-0.2, 0)),
+        ("up", (0, 0.2)),
+        ("down", (0, -0.2)),
+    ):
+        controls.get_by_role("button", name="Pan " + direction).press("Enter")
+        expect(page.locator("[data-map-viewport-status]")).to_have_text(
+            f"View center 20% {direction}."
+        )
+        centers = projected_centers(rows, width, height, 1, offset)
+        # Even when a panned, dense protein map has no isolated record in the
+        # frame, the exact source IDs of a nearby group distinguish its geometry.
+        index, nearby = hit_case(rows, centers, width, height, "crowded")
+        point = pointer_at(page, canvas, centers[index])
+        expect(page.locator("[data-map-hover]")).to_have_text(
+            f"{len(nearby)} nearby points. Click to choose."
+        )
+        page.mouse.click(*point)
+        selected = page.locator("[data-map-selected] > [data-map-point]")
+        expect(selected).to_have_count(len(nearby))
+        assert selected.evaluate_all("els => els.map(e => e.dataset.mapPoint)") == [
+            rows[i]["id"] for i in nearby
+        ]
+        layout(page)
+        reset_viewport(page, reset)
+
+
 def check_drag(page, canvas, reset, rows, centers, width, height):
     """Find an isolated record with empty space on both sides of its drag."""
     hover = page.locator("[data-map-hover]")
     for index, start in enumerate(centers):
         x, y = start
+        if len(rows[index].get("links", [])) > 1:
+            continue
         neighbors = [center for i, center in enumerate(centers) if i != index]
         if any(math.dist(start, center) <= 15 for center in neighbors):
             continue
@@ -92,7 +163,7 @@ def check_drag(page, canvas, reset, rows, centers, width, height):
             expect(hover).to_be_empty()
             pointer_at(page, canvas, end)
             expect(hover).to_have_text(label)
-            reset.press("Enter")
+            reset_viewport(page, reset)
             pointer_at(page, canvas, end)
             expect(hover).to_be_empty()
             pointer_at(page, canvas, start)
@@ -116,6 +187,7 @@ def open_with_tabs(page, reset, options, nearby, index, rows, base):
         destination = rows[index]["page"]
         if len(links) > 1:
             page.keyboard.press("Enter")
+            layout(page)
             destination = next(link["page"] for link in links if link["page"] != destination)
             for link_index, link in enumerate(links):
                 page.keyboard.press("Tab")
@@ -129,7 +201,7 @@ def open_with_tabs(page, reset, options, nearby, index, rows, base):
     raise AssertionError("Selected point missing from the source chooser order")
 
 
-def check_return(page, bookmark, base, destination, identities, point_id):
+def check_return(page, bookmark, base, destination, identities, point_id, zoom):
     expect(page).to_have_url(urljoin(base, destination))
     expect(page.locator("main #pathway-identity code")).to_have_text(identities[destination])
     page.go_back()
@@ -138,7 +210,7 @@ def check_return(page, bookmark, base, destination, identities, point_id):
     expect(focused).to_be_in_viewport()
     assert focused.evaluate("a => a.href") == urljoin(base, destination)
     assert focused.evaluate("a => a.closest('[data-map-point]').dataset.mapPoint") == point_id
-    expect(page.locator("[data-map-zoom]")).to_have_text("Zoom 150%")
+    expect(page.locator("[data-map-zoom]")).to_have_text(f"Zoom {math.floor(100 * zoom + 0.5)}%")
 
 
 def check_view(page, base, route, rows, identities, alternate, touch):
@@ -149,31 +221,38 @@ def check_view(page, base, route, rows, identities, alternate, touch):
     expect(controls).to_be_visible()
     canvas = page.locator("[data-map-canvas]")
     width, height = canvas.evaluate("c => [c.clientWidth, c.clientHeight]")
-    assert canvas.evaluate("c => c.width === Math.round(c.clientWidth * devicePixelRatio)")
-    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-    # Reach the pan button by tabbing from the preceding zoom button. Check
-    # keyboard activation, feedback and reset before testing saved positions.
-    controls.get_by_role("button", name="Zoom out").focus()
-    page.keyboard.press("Tab")
-    left = controls.get_by_role("button", name="Pan left")
-    expect(left).to_be_focused()
-    page.keyboard.press("Enter")
-    expect(page.locator("[data-map-viewport-status]")).to_contain_text("20% left")
+    assert canvas.evaluate("""c => c.width === Math.round(c.clientWidth * devicePixelRatio)
+        && c.height === Math.round(c.clientHeight * devicePixelRatio)""")
+    layout(page)
     reset = controls.get_by_role("button", name="Reset viewport")
-    reset.press("Enter")
-    expect(reset).to_be_focused()
+    check_toolbar(page, canvas, controls, reset, rows, width, height)
     controls.get_by_role("button", name="Zoom in").press("Enter")
     expect(page.locator("[data-map-zoom]")).to_have_text("Zoom 150%")
-    centers = projected_centers(rows, width, height, 1.5)
     selections = {}
     for kind in ["direct", "crowded", "alternate"] if alternate else ["direct", "crowded"]:
-        index, nearby = hit_case(rows, centers, width, height, kind)
+        offset = (0, 0.2) if kind == "direct" else (0, 0)
+        if kind == "direct":
+            controls.get_by_role("button", name="Pan up").press("Enter")
+            expect(page.locator("[data-map-viewport-status]")).to_have_text("View center 20% up.")
+        zoom = 1.5
+        centers = projected_centers(rows, width, height, zoom, offset)
+        hit = find_hit(rows, centers, width, height, kind)
+        # In the narrowest protein plot every multi-destination marker is
+        # crowded at 150%. Zoom until a real isolated example is in frame.
+        while kind == "alternate" and hit is None and zoom < 8:
+            controls.get_by_role("button", name="Zoom in").press("Enter")
+            zoom = min(8, zoom * 1.5)
+            centers = projected_centers(rows, width, height, zoom, offset)
+            hit = find_hit(rows, centers, width, height, kind)
+        assert hit is not None, f"No {kind} case at {width} × {height}, zoom {zoom}"
+        index, nearby = hit
         row = rows[index]
         pointer = pointer_at(page, canvas, centers[index])
         expected_hover = hover_label(row)
         if len(nearby) > 1:
             expected_hover = f"{len(nearby)} nearby points. Click to choose."
         expect(page.locator("[data-map-hover]")).to_have_text(expected_hover)
+        layout(page)
         page.mouse.click(*pointer)
         destination = row["page"]
         if kind != "direct":
@@ -182,17 +261,39 @@ def check_view(page, base, route, rows, identities, alternate, touch):
             expect(options).to_have_count(len(nearby))
             expected_ids = [rows[i]["id"] for i in nearby]
             assert options.evaluate_all("els => els.map(e => e.dataset.mapPoint)") == expected_ids
+            layout(page)
             destination = open_with_tabs(page, reset, options, nearby, index, rows, base)
-        check_return(page, bookmark, base, destination, identities, row["id"])
-        selections[kind] = {"nearby": len(nearby), "point": row["id"], "destination": destination}
-        if kind == "direct" and touch:
-            # Chrome's touch-input API exercises the touch handler; it cannot
-            # assess hit accuracy or screen-reader gestures on a real phone.
-            page.touchscreen.tap(*pointer_at(page, canvas, centers[index]))
-            check_return(page, bookmark, base, destination, identities, row["id"])
-            selections["emulated_tap"] = row["id"]
-    reset.press("Enter")
-    expect(page.locator("[data-map-zoom]")).to_have_text("Zoom 100%")
+        check_return(page, bookmark, base, destination, identities, row["id"], zoom)
+        selections[kind] = {
+            "nearby": len(nearby),
+            "point": row["id"],
+            "destination": destination,
+            "zoom": zoom,
+        }
+        layout(page)
+        if kind == "direct":
+            # Check the restored hit against the independently panned geometry.
+            # A reader restoring only zoom would hover a different location.
+            pointer_at(page, canvas, centers[index])
+            expect(page.locator("[data-map-hover]")).to_have_text(expected_hover)
+            selections[kind]["return_offset"] = list(offset)
+            selections[kind]["return_status"] = page.locator(
+                "[data-map-viewport-status]"
+            ).inner_text()
+            if touch:
+                tap_index, _ = hit_case(rows, centers, width, height, "direct", exclude=index)
+                tapped = rows[tap_index]
+                page.mouse.move(0, 0)
+                tap_point = canvas_point(canvas, centers[tap_index])
+                expect(page.locator("[data-map-hover]")).to_be_empty()
+                page.touchscreen.tap(*tap_point)
+                check_return(page, bookmark, base, tapped["page"], identities, tapped["id"], zoom)
+                selections["emulated_tap"] = tapped["id"]
+            controls.get_by_role("button", name="Pan down").press("Enter")
+            expect(page.locator("[data-map-viewport-status]")).to_have_text(
+                "View center at origin."
+            )
+    reset_viewport(page, reset)
     default_centers = projected_centers(rows, width, height, 1)
     selections["drag"] = check_drag(page, canvas, reset, rows, default_centers, width, height)
     expect(page).to_have_url(bookmark)
