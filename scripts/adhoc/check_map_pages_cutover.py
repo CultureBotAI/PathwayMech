@@ -34,22 +34,34 @@ def digests(site):
 
 def compare(native, shared):
     old, new = digests(native), digests(shared)
-    release = json.loads((shared / "pages/map-preview/release.json").read_bytes())
+    assets = "pages/map-preview/"
+    release = json.loads((shared / assets / "release.json").read_bytes())
     assert release["viewport"] == "pan-zoom"
-    assert {"map.html", "sequence-map.html"} == set(release["routes"])
+    sets = {"map.html": "pathway-text", "sequence-map.html": "protein-sequence"}
+    assert sets.keys() == release["routes"].keys()
     changed = {name for name in old if old[name] != new.get(name)}
     assert changed == {"pages/map.html", "pages/sequence-map.html"}, changed
     added = new.keys() - old.keys()
+    viewer = release["viewer"]["files"]
+    assert set(viewer) == {"viewer.js", "viewer.css"}
+    expected = {
+        assets + filename for filename in ("viewer.js", "viewer.css", "route.js", "release.json")
+    }
+    for filename, checksum in {**viewer, "route.js": release["route_js_sha256"]}.items():
+        assert new[assets + filename] == checksum, filename
     for name, route in release["routes"].items():
+        assert route["native"] == "native-" + name
         archive = "pages/" + route["native"]
-        assert archive in added and new[archive] == old["pages/" + name] == route["native_sha256"]
-    assert not any(
-        not (
-            path.startswith("pages/map-preview/")
-            or path in {"pages/native-map.html", "pages/native-sequence-map.html"}
-        )
-        for path in added
-    )
+        assert new[archive] == old["pages/" + name] == route["native_sha256"]
+        set_id = sets[name]
+        assert route["index"] == set_id + "-index.json"
+        index = assets + route["index"]
+        (entry,) = json.loads((shared / index).read_bytes())["sets"]
+        assert entry["id"] == set_id and entry["path"] == set_id + ".json"
+        points = assets + entry["path"]
+        assert new[points] == entry["sha256"], points
+        expected.update((archive, index, points))
+    assert added == expected, added ^ expected
     assert new["index.html"] == old["index.html"]
     return {
         "source": release["source_revision"],

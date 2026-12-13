@@ -172,10 +172,11 @@ def test_native_pages_artifact_uses_committed_publish_tree(snapshot, tmp_path):
         package(repo, sha, output)
 
 
-def test_incomplete_site_is_not_published(snapshot, tmp_path):
+@pytest.mark.parametrize("removed", ["index.html", "pages/sequence-map.html"])
+def test_native_pages_require_root_but_allow_absent_map(snapshot, tmp_path, removed):
     repo, _ = snapshot
     git = ["git", "-C", str(repo)]
-    subprocess.run([*git, "rm", "index.html"], check=True)
+    subprocess.run([*git, "rm", removed], check=True)
     subprocess.run(
         [
             *git,
@@ -187,14 +188,19 @@ def test_incomplete_site_is_not_published(snapshot, tmp_path):
             "commit.gpgsign=false",
             "commit",
             "-qm",
-            "Remove the root redirect",
+            "Remove a published file",
         ],
         check=True,
     )
     out = tmp_path / "missing-entry"
-    with pytest.raises(ValueError, match="index.html"):
+    if removed == "index.html":
+        with pytest.raises(ValueError, match="index.html"):
+            package(repo, "HEAD", out)
+        assert not out.exists()
+    else:
         package(repo, "HEAD", out)
-    assert not out.exists()
+        assert (out / "pages/map.html").is_file()
+        assert not (out / removed).exists()
 
 
 def test_stages_committed_snapshot_only(tmp_path, release, snapshot):
