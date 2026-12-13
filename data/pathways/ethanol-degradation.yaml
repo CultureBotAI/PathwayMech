@@ -1,8 +1,27 @@
 id: gomodel:YeastPathways_PWY3O-4300
 label: ethanol degradation
-description: Ethanol degradation in Saccharomyces cerevisiae S288C uses alcohol dehydrogenase,
-  aldehyde dehydrogenase, and acetyl-CoA ligase activities to oxidize ethanol through acetaldehyde
-  and acetate to acetyl-CoA.
+description: 'Ethanol degradation to acetaldehyde, acetate and acetyl-CoA in Saccharomyces
+  cerevisiae. Independent directional chemistry corrects both acetyl-CoA synthetase outputs
+  to diphosphate(3-) and sets aldehyde oxidation to produce two protons. Issued activity identities
+  are preserved.
+
+
+  W303 deletion physiology supports ethanol assimilation through ADH1, ADH2 or ADH3 under
+  the tested conditions. The experiment deletes four genes among ADH1-5, not all other alcohol
+  dehydrogenases. A direct ADH3-to-cytosolic-aldehyde-oxidation handoff is removed because
+  metabolite transport is unidentified.
+
+
+  Purified recombinant ALD3 provides direct acetaldehyde oxidation evidence as an alternative
+  catalyst of the existing non-acetylating activity. ALD2 retains computational and family-level
+  support; purified ALD3 evidence is not transferred to ALD2. ACS1/ACS2 are supported by isozyme-resolved
+  cell extracts and ethanol growth with explicit strain and assay scope.
+
+
+  Shared-intermediate edges describe conditional cytosolic contributions, not channeling or
+  compartment-specific flux. Exact allele transfer, individual ALD2 substrate activity and
+  mitochondrial/nuclear transport remain unresolved. This record is not an exhaustive ALD-isozyme
+  inventory; ALD4/ALD5/ALD6 routes require separate curation.'
 pathway_type: alcohol-degradation
 taxa:
 - id: NCBITaxon:559292
@@ -29,8 +48,8 @@ participants:
 - id: GO:0006068
   label: ethanol catabolic process
   category: biological_process
-- id: CHEBI:29888
-  label: diphosphoric acid
+- id: CHEBI:33019
+  label: diphosphate(3-)
   category: small_molecule
 - id: CHEBI:16236
   label: ethanol
@@ -86,25 +105,34 @@ participants:
 - id: CHEBI:29105
   label: zinc(2+)
   category: cofactor
+- id: SGD:S000004779
+  label: ALD3
+  category: protein
 reactions:
 - id: gomodel:ACETATE--COA-LIGASE-RXN
-  label: acetate + ATP + coenzyme A -> acetyl-CoA + AMP + diphosphate
+  label: acetate + ATP + coenzyme A -> acetyl-CoA + AMP + diphosphate(3-)
   category: molecular_activity
+  direction: left_to_right
 - id: gomodel:ALCOHOL-DEHYDROG-RXN
-  label: ethanol + NAD<sup>+</sup> <=> acetaldehyde + NADH + H<SUP>+</SUP>
+  label: ethanol + NAD(+) -> acetaldehyde + NADH + H(+)
   category: molecular_activity
+  direction: left_to_right
 - id: gomodel:RXN66-3
-  label: acetaldehyde + NAD<sup>+</sup> + H<sub>2</sub>O -> acetate + NADH + 2 H<SUP>+</SUP>
+  label: acetaldehyde + NAD(+) + H2O -> acetate + NADH + 2 H(+)
   category: molecular_activity
+  direction: left_to_right
 - id: gomodel:YeastPathways_PWY3O-4300/6a4c244800003293
-  label: acetyl-CoA synthetase activity
+  label: acetate + ATP + coenzyme A -> acetyl-CoA + AMP + diphosphate(3-)
   category: molecular_activity
+  direction: left_to_right
 - id: gomodel:YeastPathways_PWY3O-4300/6a4c244800003312
-  label: alcohol dehydrogenase (NAD+) activity
+  label: ethanol + NAD(+) -> acetaldehyde + NADH + H(+)
   category: molecular_activity
+  direction: left_to_right
 - id: gomodel:YeastPathways_PWY3O-4300/6a4c244800003332
-  label: alcohol dehydrogenase (NAD+) activity
+  label: ethanol + NAD(+) -> acetaldehyde + NADH + H(+)
   category: molecular_activity
+  direction: left_to_right
 mechanistic_edges:
 - id: edge-001
   subject: SGD:S000004143
@@ -116,6 +144,28 @@ mechanistic_edges:
       RO:0002333 gomodel:YeastPathways_PWY3O-4300/6a4c244800003300.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/0; endpoint types: /individuals/48/type;
       /individuals/54/type'
+    eco_code: ECO:0000245
+  - reference_id: UniProtKB:P52910
+    source_assertion: P52910 explicitly cross-references SGD:S000004143.
+    source_locator: /uniProtKBCrossReferences/21
+  - &id001
+    reference_id: PMID:8910545
+    source_assertion: TableI measures acetate/ATP-dependent acetyl-CoA synthetase activity
+      in cell-free extracts of GG621 acs1::APT1, retaining ACS2.
+    source_locator: TableI; Experimental Procedures, Strains and growth conditions and Enzyme
+      assays
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: T2-3D-derived diploid GG621 acs1::APT1; native untagged remaining ACS2. Ethanol-limited
+      aerobic chemostat30C,pH5,D0.10/h; cell-free assay30C,pH7.7 with acetate,ATP,CoA,Mg.
+      Coupled NAD/malate enzymes are detection reagents. Exact S288C allele transfer unresolved.
+    evidence:
+    - *id001
+  description: Direct isozyme-resolved extract activity supports acetate activation. Both
+    isozymes support ethanol growth under tested conditions; aerobic/anaerobic labels are
+    not absolute requirements. Protein locations do not identify compartment-specific acetyl-CoA
+    flux.
 - id: edge-004
   subject: gomodel:ALCOHOL-DEHYDROG-RXN
   predicate: has_output
@@ -125,6 +175,14 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:ALCOHOL-DEHYDROG-RXN RO:0002234 gomodel:CHEBI_15343_ALCOHOL-DEHYDROG-RXN.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/3; endpoint types: /individuals/1/type;
       /individuals/2/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:25290
+    source_assertion: RHEA:25291 specifies coefficient 1 CHEBI:15343 among its products.
+    source_locator: http://rdf.rhea-db.org/25290_R rh:contains1 http://rdf.rhea-db.org/Participant_25290_compound_3952;
+      rh:compound http://rdf.rhea-db.org/Compound_3952
+  coefficient: 1
+  description: Balanced material role in the selected catabolic direction; direction does
+    not establish measured isozyme flux or thermodynamic irreversibility.
 - id: edge-005
   subject: SGD:S000004918
   predicate: enables
@@ -135,6 +193,27 @@ mechanistic_edges:
       RO:0002333 gomodel:YeastPathways_PWY3O-4300/6a4c244800003321.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/4; endpoint types: /individuals/66/type;
       /individuals/71/type'
+    eco_code: ECO:0000245
+  - reference_id: UniProtKB:P00331
+    source_assertion: P00331 explicitly cross-references SGD:S000004918.
+    source_locator: /uniProtKBCrossReferences/21
+  - &id002
+    reference_id: PMID:22094012
+    source_assertion: Figure5 shows ethanol assimilation and growth in Q2, with ADH2 remaining
+      among ADH1-5; Q4 and Q5 fail to grow on ethanol under these conditions.
+    source_locator: Table1 genotypes; Figure5; Methods, Cultivation conditions; Results, Ethanol
+      as substrate
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: W303-1A MATa-derived Q2 carries four deletions among ADH1-5 and native untagged
+      ADH2. SFA1/ADH6/ADH7 were not deleted. Aerobic defined medium,7g/L ethanol,30C,pH5.5.
+      Whole-cell physiology and RT-qPCR, not purified S288C enzyme or a transport assay.
+    evidence:
+    - *id002
+  description: Whole-cell evidence supports ethanol oxidation in the stated deletion background.
+    The NAD-dependent reaction chemistry is independently balanced. Mitochondrial ADH3 remains
+    unconnected to cytosolic aldehyde oxidation until transport is identified.
 - id: edge-006
   subject: gomodel:RXN66-3
   predicate: provides_input_for
@@ -144,6 +223,18 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:RXN66-3 RO:0002413 gomodel:YeastPathways_PWY3O-4300/6a4c244800003293.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/5; endpoint types: /individuals/17/type;
       /individuals/48/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:25294
+    source_assertion: RHEA:25295 specifies coefficient 1 CHEBI:30089 among its products.
+    source_locator: http://rdf.rhea-db.org/25294_R rh:contains1 http://rdf.rhea-db.org/Participant_25294_compound_6051;
+      rh:compound http://rdf.rhea-db.org/Compound_6051
+  - reference_id: RHEA:23176
+    source_assertion: RHEA:23177 specifies coefficient 1 CHEBI:30089 among its substrates.
+    source_locator: http://rdf.rhea-db.org/23176_L rh:contains1 http://rdf.rhea-db.org/Participant_23176_compound_6051;
+      rh:compound http://rdf.rhea-db.org/Compound_6051
+  description: Conditional shared-intermediate supply between the cytosolic contributions
+    of these activities. No physical channeling, enzyme complex, measured pair-specific flux
+    or mitochondrial/nuclear transport inferred.
 - id: edge-007
   subject: gomodel:YeastPathways_PWY3O-4300/6a4c244800003332
   predicate: has_output
@@ -154,6 +245,14 @@ mechanistic_edges:
       RO:0002234 gomodel:YeastPathways_PWY3O-4300/6a4c244800003336.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/6; endpoint types: /individuals/82/type;
       /individuals/86/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:25290
+    source_assertion: RHEA:25291 specifies coefficient 1 CHEBI:15378 among its products.
+    source_locator: http://rdf.rhea-db.org/25290_R rh:contains1 http://rdf.rhea-db.org/Participant_25290_compound_3249;
+      rh:compound http://rdf.rhea-db.org/Compound_3249
+  coefficient: 1
+  description: Balanced material role in the selected catabolic direction; direction does
+    not establish measured isozyme flux or thermodynamic irreversibility.
 - id: edge-008
   subject: gomodel:ALCOHOL-DEHYDROG-RXN
   predicate: provides_input_for
@@ -163,6 +262,18 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:ALCOHOL-DEHYDROG-RXN RO:0002413 gomodel:RXN66-3.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/7; endpoint types: /individuals/1/type;
       /individuals/17/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:25290
+    source_assertion: RHEA:25291 specifies coefficient 1 CHEBI:15343 among its products.
+    source_locator: http://rdf.rhea-db.org/25290_R rh:contains1 http://rdf.rhea-db.org/Participant_25290_compound_3952;
+      rh:compound http://rdf.rhea-db.org/Compound_3952
+  - reference_id: RHEA:25294
+    source_assertion: RHEA:25295 specifies coefficient 1 CHEBI:15343 among its substrates.
+    source_locator: http://rdf.rhea-db.org/25294_L rh:contains1 http://rdf.rhea-db.org/Participant_25294_compound_3952;
+      rh:compound http://rdf.rhea-db.org/Compound_3952
+  description: Conditional shared-intermediate supply between the cytosolic contributions
+    of these activities. No physical channeling, enzyme complex, measured pair-specific flux
+    or mitochondrial/nuclear transport inferred.
 - id: edge-009
   subject: gomodel:RXN66-3
   predicate: has_output
@@ -172,6 +283,14 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:RXN66-3 RO:0002234 gomodel:CHEBI_57945_RXN66-3.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/8; endpoint types: /individuals/17/type;
       /individuals/16/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:25294
+    source_assertion: RHEA:25295 specifies coefficient 1 CHEBI:57945 among its products.
+    source_locator: http://rdf.rhea-db.org/25294_R rh:contains1 http://rdf.rhea-db.org/Participant_25294_compound_1650;
+      rh:compound http://rdf.rhea-db.org/Compound_1650
+  coefficient: 1
+  description: Balanced material role in the selected catabolic direction; direction does
+    not establish measured isozyme flux or thermodynamic irreversibility.
 - id: edge-010
   subject: gomodel:RXN66-3
   predicate: has_output
@@ -181,6 +300,14 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:RXN66-3 RO:0002234 gomodel:CHEBI_30089_RXN66-3.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/9; endpoint types: /individuals/17/type;
       /individuals/8/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:25294
+    source_assertion: RHEA:25295 specifies coefficient 1 CHEBI:30089 among its products.
+    source_locator: http://rdf.rhea-db.org/25294_R rh:contains1 http://rdf.rhea-db.org/Participant_25294_compound_6051;
+      rh:compound http://rdf.rhea-db.org/Compound_6051
+  coefficient: 1
+  description: Balanced material role in the selected catabolic direction; direction does
+    not establish measured isozyme flux or thermodynamic irreversibility.
 - id: edge-011
   subject: gomodel:ACETATE--COA-LIGASE-RXN
   predicate: has_input
@@ -190,15 +317,26 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:ACETATE--COA-LIGASE-RXN RO:0002233 gomodel:CHEBI_30089_RXN66-3.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/10; endpoint types: /individuals/0/type;
       /individuals/8/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:23176
+    source_assertion: RHEA:23177 specifies coefficient 1 CHEBI:30089 among its substrates.
+    source_locator: http://rdf.rhea-db.org/23176_L rh:contains1 http://rdf.rhea-db.org/Participant_23176_compound_6051;
+      rh:compound http://rdf.rhea-db.org/Compound_6051
+  coefficient: 1
+  description: Balanced material role in the selected catabolic direction; direction does
+    not establish measured isozyme flux or thermodynamic irreversibility.
 - id: edge-014
   subject: gomodel:ACETATE--COA-LIGASE-RXN
   predicate: has_output
-  object: CHEBI:29888
+  object: CHEBI:33019
   evidence:
-  - reference_id: gomodel:YeastPathways_PWY3O-4300
-    source_assertion: The model asserts gomodel:ACETATE--COA-LIGASE-RXN RO:0002234 gomodel:CHEBI_29888_ACETATE--COA-LIGASE-RXN.
-    source_locator: './YeastPathways_PWY3O-4300.json#/facts/13; endpoint types: /individuals/0/type;
-      /individuals/7/type'
+  - reference_id: RHEA:23176
+    source_assertion: RHEA:23177 specifies coefficient 1 CHEBI:33019 among its products.
+    source_locator: http://rdf.rhea-db.org/23176_R rh:contains1 http://rdf.rhea-db.org/Participant_23176_compound_2106;
+      rh:compound http://rdf.rhea-db.org/Compound_2106
+  coefficient: 1
+  description: Balanced material role in the selected catabolic direction; direction does
+    not establish measured isozyme flux or thermodynamic irreversibility.
 - id: edge-015
   subject: gomodel:YeastPathways_PWY3O-4300/6a4c244800003332
   predicate: has_input
@@ -209,6 +347,14 @@ mechanistic_edges:
       RO:0002233 gomodel:YeastPathways_PWY3O-4300/6a4c244800003334.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/14; endpoint types: /individuals/82/type;
       /individuals/84/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:25290
+    source_assertion: RHEA:25291 specifies coefficient 1 CHEBI:16236 among its substrates.
+    source_locator: http://rdf.rhea-db.org/25290_L rh:contains1 http://rdf.rhea-db.org/Participant_25290_compound_1552;
+      rh:compound http://rdf.rhea-db.org/Compound_1552
+  coefficient: 1
+  description: Balanced material role in the selected catabolic direction; direction does
+    not establish measured isozyme flux or thermodynamic irreversibility.
 - id: edge-016
   subject: gomodel:YeastPathways_PWY3O-4300/6a4c244800003332
   predicate: has_input
@@ -219,6 +365,14 @@ mechanistic_edges:
       RO:0002233 gomodel:YeastPathways_PWY3O-4300/6a4c244800003333.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/15; endpoint types: /individuals/82/type;
       /individuals/83/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:25290
+    source_assertion: RHEA:25291 specifies coefficient 1 CHEBI:57540 among its substrates.
+    source_locator: http://rdf.rhea-db.org/25290_L rh:contains1 http://rdf.rhea-db.org/Participant_25290_compound_3484;
+      rh:compound http://rdf.rhea-db.org/Compound_3484
+  coefficient: 1
+  description: Balanced material role in the selected catabolic direction; direction does
+    not establish measured isozyme flux or thermodynamic irreversibility.
 - id: edge-017
   subject: gomodel:RXN66-3
   predicate: has_input
@@ -228,6 +382,14 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:RXN66-3 RO:0002233 gomodel:CHEBI_57540_RXN66-3.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/16; endpoint types: /individuals/17/type;
       /individuals/14/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:25294
+    source_assertion: RHEA:25295 specifies coefficient 1 CHEBI:57540 among its substrates.
+    source_locator: http://rdf.rhea-db.org/25294_L rh:contains1 http://rdf.rhea-db.org/Participant_25294_compound_3484;
+      rh:compound http://rdf.rhea-db.org/Compound_3484
+  coefficient: 1
+  description: Balanced material role in the selected catabolic direction; direction does
+    not establish measured isozyme flux or thermodynamic irreversibility.
 - id: edge-018
   subject: gomodel:YeastPathways_PWY3O-4300/6a4c244800003312
   predicate: has_output
@@ -238,6 +400,14 @@ mechanistic_edges:
       RO:0002234 gomodel:YeastPathways_PWY3O-4300/6a4c244800003315.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/17; endpoint types: /individuals/66/type;
       /individuals/69/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:25290
+    source_assertion: RHEA:25291 specifies coefficient 1 CHEBI:15378 among its products.
+    source_locator: http://rdf.rhea-db.org/25290_R rh:contains1 http://rdf.rhea-db.org/Participant_25290_compound_3249;
+      rh:compound http://rdf.rhea-db.org/Compound_3249
+  coefficient: 1
+  description: Balanced material role in the selected catabolic direction; direction does
+    not establish measured isozyme flux or thermodynamic irreversibility.
 - id: edge-020
   subject: gomodel:RXN66-3
   predicate: has_output
@@ -247,6 +417,14 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:RXN66-3 RO:0002234 gomodel:CHEBI_15378_RXN66-3.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/19; endpoint types: /individuals/17/type;
       /individuals/5/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:25294
+    source_assertion: RHEA:25295 specifies coefficient 2 CHEBI:15378 among its products.
+    source_locator: http://rdf.rhea-db.org/25294_R rh:contains2 http://rdf.rhea-db.org/Participant_25294_compound_3249;
+      rh:compound http://rdf.rhea-db.org/Compound_3249
+  coefficient: 2
+  description: Balanced material role in the selected catabolic direction; direction does
+    not establish measured isozyme flux or thermodynamic irreversibility.
 - id: edge-022
   subject: gomodel:ALCOHOL-DEHYDROG-RXN
   predicate: part_of
@@ -256,6 +434,7 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:ALCOHOL-DEHYDROG-RXN BFO:0000050 gomodel:YeastPathways_PWY3O-4300/YeastPathways_PWY3O-4300.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/21; endpoint types: /individuals/1/type;
       /individuals/45/type'
+    eco_code: ECO:0000245
 - id: edge-023
   subject: gomodel:YeastPathways_PWY3O-4300/6a4c244800003312
   predicate: has_output
@@ -266,6 +445,14 @@ mechanistic_edges:
       RO:0002234 gomodel:CHEBI_15343_ALCOHOL-DEHYDROG-RXN.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/22; endpoint types: /individuals/66/type;
       /individuals/2/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:25290
+    source_assertion: RHEA:25291 specifies coefficient 1 CHEBI:15343 among its products.
+    source_locator: http://rdf.rhea-db.org/25290_R rh:contains1 http://rdf.rhea-db.org/Participant_25290_compound_3952;
+      rh:compound http://rdf.rhea-db.org/Compound_3952
+  coefficient: 1
+  description: Balanced material role in the selected catabolic direction; direction does
+    not establish measured isozyme flux or thermodynamic irreversibility.
 - id: edge-025
   subject: gomodel:ALCOHOL-DEHYDROG-RXN
   predicate: has_input
@@ -275,6 +462,14 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:ALCOHOL-DEHYDROG-RXN RO:0002233 gomodel:CHEBI_57540_ALCOHOL-DEHYDROG-RXN.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/24; endpoint types: /individuals/1/type;
       /individuals/13/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:25290
+    source_assertion: RHEA:25291 specifies coefficient 1 CHEBI:57540 among its substrates.
+    source_locator: http://rdf.rhea-db.org/25290_L rh:contains1 http://rdf.rhea-db.org/Participant_25290_compound_3484;
+      rh:compound http://rdf.rhea-db.org/Compound_3484
+  coefficient: 1
+  description: Balanced material role in the selected catabolic direction; direction does
+    not establish measured isozyme flux or thermodynamic irreversibility.
 - id: edge-026
   subject: gomodel:YeastPathways_PWY3O-4300/6a4c244800003293
   predicate: has_output
@@ -285,6 +480,14 @@ mechanistic_edges:
       RO:0002234 gomodel:YeastPathways_PWY3O-4300/6a4c244800003298.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/25; endpoint types: /individuals/48/type;
       /individuals/53/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:23176
+    source_assertion: RHEA:23177 specifies coefficient 1 CHEBI:57288 among its products.
+    source_locator: http://rdf.rhea-db.org/23176_R rh:contains1 http://rdf.rhea-db.org/Participant_23176_compound_4271;
+      rh:compound http://rdf.rhea-db.org/Compound_4271
+  coefficient: 1
+  description: Balanced material role in the selected catabolic direction; direction does
+    not establish measured isozyme flux or thermodynamic irreversibility.
 - id: edge-027
   subject: gomodel:ACETATE--COA-LIGASE-RXN
   predicate: has_output
@@ -294,6 +497,14 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:ACETATE--COA-LIGASE-RXN RO:0002234 gomodel:CHEBI_456215_ACETATE--COA-LIGASE-RXN.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/26; endpoint types: /individuals/0/type;
       /individuals/10/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:23176
+    source_assertion: RHEA:23177 specifies coefficient 1 CHEBI:456215 among its products.
+    source_locator: http://rdf.rhea-db.org/23176_R rh:contains1 http://rdf.rhea-db.org/Participant_23176_compound_2590;
+      rh:compound http://rdf.rhea-db.org/Compound_2590
+  coefficient: 1
+  description: Balanced material role in the selected catabolic direction; direction does
+    not establish measured isozyme flux or thermodynamic irreversibility.
 - id: edge-028
   subject: gomodel:RXN66-3
   predicate: provides_input_for
@@ -303,6 +514,18 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:RXN66-3 RO:0002413 gomodel:ACETATE--COA-LIGASE-RXN.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/27; endpoint types: /individuals/17/type;
       /individuals/0/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:25294
+    source_assertion: RHEA:25295 specifies coefficient 1 CHEBI:30089 among its products.
+    source_locator: http://rdf.rhea-db.org/25294_R rh:contains1 http://rdf.rhea-db.org/Participant_25294_compound_6051;
+      rh:compound http://rdf.rhea-db.org/Compound_6051
+  - reference_id: RHEA:23176
+    source_assertion: RHEA:23177 specifies coefficient 1 CHEBI:30089 among its substrates.
+    source_locator: http://rdf.rhea-db.org/23176_L rh:contains1 http://rdf.rhea-db.org/Participant_23176_compound_6051;
+      rh:compound http://rdf.rhea-db.org/Compound_6051
+  description: Conditional shared-intermediate supply between the cytosolic contributions
+    of these activities. No physical channeling, enzyme complex, measured pair-specific flux
+    or mitochondrial/nuclear transport inferred.
 - id: edge-029
   subject: gomodel:ACETATE--COA-LIGASE-RXN
   predicate: has_output
@@ -312,6 +535,14 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:ACETATE--COA-LIGASE-RXN RO:0002234 gomodel:CHEBI_57288_ACETATE--COA-LIGASE-RXN.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/28; endpoint types: /individuals/0/type;
       /individuals/12/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:23176
+    source_assertion: RHEA:23177 specifies coefficient 1 CHEBI:57288 among its products.
+    source_locator: http://rdf.rhea-db.org/23176_R rh:contains1 http://rdf.rhea-db.org/Participant_23176_compound_4271;
+      rh:compound http://rdf.rhea-db.org/Compound_4271
+  coefficient: 1
+  description: Balanced material role in the selected catabolic direction; direction does
+    not establish measured isozyme flux or thermodynamic irreversibility.
 - id: edge-030
   subject: gomodel:YeastPathways_PWY3O-4300/6a4c244800003332
   predicate: part_of
@@ -322,6 +553,7 @@ mechanistic_edges:
       BFO:0000050 gomodel:YeastPathways_PWY3O-4300/YeastPathways_PWY3O-4300.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/29; endpoint types: /individuals/82/type;
       /individuals/45/type'
+    eco_code: ECO:0000245
 - id: edge-031
   subject: gomodel:RXN66-3
   predicate: has_input
@@ -331,6 +563,14 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:RXN66-3 RO:0002233 gomodel:CHEBI_15343_ALCOHOL-DEHYDROG-RXN.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/30; endpoint types: /individuals/17/type;
       /individuals/2/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:25294
+    source_assertion: RHEA:25295 specifies coefficient 1 CHEBI:15343 among its substrates.
+    source_locator: http://rdf.rhea-db.org/25294_L rh:contains1 http://rdf.rhea-db.org/Participant_25294_compound_3952;
+      rh:compound http://rdf.rhea-db.org/Compound_3952
+  coefficient: 1
+  description: Balanced material role in the selected catabolic direction; direction does
+    not establish measured isozyme flux or thermodynamic irreversibility.
 - id: edge-032
   subject: gomodel:ACETATE--COA-LIGASE-RXN
   predicate: occurs_in
@@ -340,6 +580,9 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:ACETATE--COA-LIGASE-RXN BFO:0000066 gomodel:reaction_ACETATE--COA-LIGASE-RXN_location_lociGO_0005829.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/31; endpoint types: /individuals/0/type;
       /individuals/42/type'
+    eco_code: ECO:0000245
+  description: Activity context imported from computational GO-CAM. Physical protein localization
+    is separate evidence; this assertion does not supply an uncharacterized transport step.
 - id: edge-033
   subject: gomodel:RXN66-3
   predicate: part_of
@@ -349,6 +592,7 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:RXN66-3 BFO:0000050 gomodel:YeastPathways_PWY3O-4300/YeastPathways_PWY3O-4300.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/32; endpoint types: /individuals/17/type;
       /individuals/45/type'
+    eco_code: ECO:0000245
 - id: edge-034
   subject: gomodel:YeastPathways_PWY3O-4300/6a4c244800003293
   predicate: has_input
@@ -359,6 +603,14 @@ mechanistic_edges:
       RO:0002233 gomodel:YeastPathways_PWY3O-4300/6a4c244800003295.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/33; endpoint types: /individuals/48/type;
       /individuals/50/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:23176
+    source_assertion: RHEA:23177 specifies coefficient 1 CHEBI:30616 among its substrates.
+    source_locator: http://rdf.rhea-db.org/23176_L rh:contains1 http://rdf.rhea-db.org/Participant_23176_compound_6372;
+      rh:compound http://rdf.rhea-db.org/Compound_6372
+  coefficient: 1
+  description: Balanced material role in the selected catabolic direction; direction does
+    not establish measured isozyme flux or thermodynamic irreversibility.
 - id: edge-035
   subject: gomodel:ACETATE--COA-LIGASE-RXN
   predicate: has_input
@@ -368,16 +620,26 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:ACETATE--COA-LIGASE-RXN RO:0002233 gomodel:CHEBI_57287_ACETATE--COA-LIGASE-RXN.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/34; endpoint types: /individuals/0/type;
       /individuals/11/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:23176
+    source_assertion: RHEA:23177 specifies coefficient 1 CHEBI:57287 among its substrates.
+    source_locator: http://rdf.rhea-db.org/23176_L rh:contains1 http://rdf.rhea-db.org/Participant_23176_compound_1264;
+      rh:compound http://rdf.rhea-db.org/Compound_1264
+  coefficient: 1
+  description: Balanced material role in the selected catabolic direction; direction does
+    not establish measured isozyme flux or thermodynamic irreversibility.
 - id: edge-036
   subject: gomodel:YeastPathways_PWY3O-4300/6a4c244800003293
   predicate: has_output
-  object: CHEBI:29888
+  object: CHEBI:33019
   evidence:
-  - reference_id: gomodel:YeastPathways_PWY3O-4300
-    source_assertion: The model asserts gomodel:YeastPathways_PWY3O-4300/6a4c244800003293
-      RO:0002234 gomodel:YeastPathways_PWY3O-4300/6a4c244800003296.
-    source_locator: './YeastPathways_PWY3O-4300.json#/facts/35; endpoint types: /individuals/48/type;
-      /individuals/51/type'
+  - reference_id: RHEA:23176
+    source_assertion: RHEA:23177 specifies coefficient 1 CHEBI:33019 among its products.
+    source_locator: http://rdf.rhea-db.org/23176_R rh:contains1 http://rdf.rhea-db.org/Participant_23176_compound_2106;
+      rh:compound http://rdf.rhea-db.org/Compound_2106
+  coefficient: 1
+  description: Balanced material role in the selected catabolic direction; direction does
+    not establish measured isozyme flux or thermodynamic irreversibility.
 - id: edge-038
   subject: gomodel:YeastPathways_PWY3O-4300/6a4c244800003332
   predicate: has_output
@@ -388,6 +650,14 @@ mechanistic_edges:
       RO:0002234 gomodel:CHEBI_15343_ALCOHOL-DEHYDROG-RXN.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/37; endpoint types: /individuals/82/type;
       /individuals/2/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:25290
+    source_assertion: RHEA:25291 specifies coefficient 1 CHEBI:15343 among its products.
+    source_locator: http://rdf.rhea-db.org/25290_R rh:contains1 http://rdf.rhea-db.org/Participant_25290_compound_3952;
+      rh:compound http://rdf.rhea-db.org/Compound_3952
+  coefficient: 1
+  description: Balanced material role in the selected catabolic direction; direction does
+    not establish measured isozyme flux or thermodynamic irreversibility.
 - id: edge-040
   subject: gomodel:ACETATE--COA-LIGASE-RXN
   predicate: has_input
@@ -397,6 +667,14 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:ACETATE--COA-LIGASE-RXN RO:0002233 gomodel:CHEBI_30616_ACETATE--COA-LIGASE-RXN.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/39; endpoint types: /individuals/0/type;
       /individuals/9/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:23176
+    source_assertion: RHEA:23177 specifies coefficient 1 CHEBI:30616 among its substrates.
+    source_locator: http://rdf.rhea-db.org/23176_L rh:contains1 http://rdf.rhea-db.org/Participant_23176_compound_6372;
+      rh:compound http://rdf.rhea-db.org/Compound_6372
+  coefficient: 1
+  description: Balanced material role in the selected catabolic direction; direction does
+    not establish measured isozyme flux or thermodynamic irreversibility.
 - id: edge-041
   subject: gomodel:ALCOHOL-DEHYDROG-RXN
   predicate: has_output
@@ -406,6 +684,14 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:ALCOHOL-DEHYDROG-RXN RO:0002234 gomodel:CHEBI_57945_ALCOHOL-DEHYDROG-RXN.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/40; endpoint types: /individuals/1/type;
       /individuals/15/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:25290
+    source_assertion: RHEA:25291 specifies coefficient 1 CHEBI:57945 among its products.
+    source_locator: http://rdf.rhea-db.org/25290_R rh:contains1 http://rdf.rhea-db.org/Participant_25290_compound_1650;
+      rh:compound http://rdf.rhea-db.org/Compound_1650
+  coefficient: 1
+  description: Balanced material role in the selected catabolic direction; direction does
+    not establish measured isozyme flux or thermodynamic irreversibility.
 - id: edge-042
   subject: gomodel:ALCOHOL-DEHYDROG-RXN
   predicate: has_input
@@ -415,6 +701,14 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:ALCOHOL-DEHYDROG-RXN RO:0002233 gomodel:CHEBI_16236_ALCOHOL-DEHYDROG-RXN.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/41; endpoint types: /individuals/1/type;
       /individuals/6/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:25290
+    source_assertion: RHEA:25291 specifies coefficient 1 CHEBI:16236 among its substrates.
+    source_locator: http://rdf.rhea-db.org/25290_L rh:contains1 http://rdf.rhea-db.org/Participant_25290_compound_1552;
+      rh:compound http://rdf.rhea-db.org/Compound_1552
+  coefficient: 1
+  description: Balanced material role in the selected catabolic direction; direction does
+    not establish measured isozyme flux or thermodynamic irreversibility.
 - id: edge-043
   subject: gomodel:YeastPathways_PWY3O-4300/6a4c244800003293
   predicate: has_input
@@ -425,6 +719,14 @@ mechanistic_edges:
       RO:0002233 gomodel:CHEBI_30089_RXN66-3.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/42; endpoint types: /individuals/48/type;
       /individuals/8/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:23176
+    source_assertion: RHEA:23177 specifies coefficient 1 CHEBI:30089 among its substrates.
+    source_locator: http://rdf.rhea-db.org/23176_L rh:contains1 http://rdf.rhea-db.org/Participant_23176_compound_6051;
+      rh:compound http://rdf.rhea-db.org/Compound_6051
+  coefficient: 1
+  description: Balanced material role in the selected catabolic direction; direction does
+    not establish measured isozyme flux or thermodynamic irreversibility.
 - id: edge-044
   subject: SGD:S000004780
   predicate: enables
@@ -434,6 +736,19 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:RXN66-3 RO:0002333 gomodel:YeastPathways_PWY3O-4300/6690711d00000772.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/43; endpoint types: /individuals/17/type;
       /individuals/130/type'
+    eco_code: ECO:0000245
+  - reference_id: UniProtKB:P47771
+    source_assertion: P47771 explicitly cross-references SGD:S000004780.
+    source_locator: /uniProtKBCrossReferences/18
+  - reference_id: PMID:10407263
+    quote: lower specific growth rates than the wild-type
+    source_locator: Original article p.838 (PDF p.10), Phenotype of ald2 ald3 double mutants,
+      first paragraph; purified Ald3 activity is reported separately on p.837
+  description: Retained computational ALD2 assignment has family-level deletion support and
+    a generic aldehyde-dehydrogenase annotation. Inspected purified acetaldehyde evidence
+    is for ALD3; exact individual ALD2 acetaldehyde turnover remains unresolved. Native source
+    acetylating GO class is not propagated. The ald2 ald3 double deletion reduces growth on
+    ethanol; the purified acetaldehyde-oxidizing enzyme in this study is Ald3.
 - id: edge-045
   subject: gomodel:YeastPathways_PWY3O-4300/6a4c244800003332
   predicate: has_output
@@ -444,6 +759,14 @@ mechanistic_edges:
       RO:0002234 gomodel:YeastPathways_PWY3O-4300/6a4c244800003335.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/44; endpoint types: /individuals/82/type;
       /individuals/85/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:25290
+    source_assertion: RHEA:25291 specifies coefficient 1 CHEBI:57945 among its products.
+    source_locator: http://rdf.rhea-db.org/25290_R rh:contains1 http://rdf.rhea-db.org/Participant_25290_compound_1650;
+      rh:compound http://rdf.rhea-db.org/Compound_1650
+  coefficient: 1
+  description: Balanced material role in the selected catabolic direction; direction does
+    not establish measured isozyme flux or thermodynamic irreversibility.
 - id: edge-047
   subject: gomodel:YeastPathways_PWY3O-4300/6a4c244800003312
   predicate: occurs_in
@@ -454,6 +777,9 @@ mechanistic_edges:
       BFO:0000066 gomodel:YeastPathways_PWY3O-4300/6a4c244800003322.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/46; endpoint types: /individuals/66/type;
       /individuals/72/type'
+    eco_code: ECO:0000245
+  description: Activity context imported from computational GO-CAM. Physical protein localization
+    is separate evidence; this assertion does not supply an uncharacterized transport step.
 - id: edge-048
   subject: gomodel:ACETATE--COA-LIGASE-RXN
   predicate: part_of
@@ -463,6 +789,7 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:ACETATE--COA-LIGASE-RXN BFO:0000050 gomodel:YeastPathways_PWY3O-4300/YeastPathways_PWY3O-4300.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/47; endpoint types: /individuals/0/type;
       /individuals/45/type'
+    eco_code: ECO:0000245
 - id: edge-049
   subject: gomodel:YeastPathways_PWY3O-4300/6a4c244800003293
   predicate: occurs_in
@@ -473,16 +800,9 @@ mechanistic_edges:
       BFO:0000066 gomodel:YeastPathways_PWY3O-4300/6a4c244800003301.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/48; endpoint types: /individuals/48/type;
       /individuals/55/type'
-- id: edge-050
-  subject: gomodel:YeastPathways_PWY3O-4300/6a4c244800003332
-  predicate: provides_input_for
-  object: gomodel:RXN66-3
-  evidence:
-  - reference_id: gomodel:YeastPathways_PWY3O-4300
-    source_assertion: The model asserts gomodel:YeastPathways_PWY3O-4300/6a4c244800003332
-      RO:0002413 gomodel:RXN66-3.
-    source_locator: './YeastPathways_PWY3O-4300.json#/facts/49; endpoint types: /individuals/82/type;
-      /individuals/17/type'
+    eco_code: ECO:0000245
+  description: Activity context imported from computational GO-CAM. Physical protein localization
+    is separate evidence; this assertion does not supply an uncharacterized transport step.
 - id: edge-051
   subject: SGD:S000005446
   predicate: enables
@@ -492,6 +812,27 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:ALCOHOL-DEHYDROG-RXN RO:0002333 gomodel:YOL086C-MONOMER_ALCOHOL-DEHYDROG-RXN_controller.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/50; endpoint types: /individuals/1/type;
       /individuals/19/type'
+    eco_code: ECO:0000245
+  - reference_id: UniProtKB:P00330
+    source_assertion: P00330 explicitly cross-references SGD:S000005446.
+    source_locator: /uniProtKBCrossReferences/31
+  - &id003
+    reference_id: PMID:22094012
+    source_assertion: Figure5 shows ethanol assimilation and growth in Q1, with ADH1 remaining
+      among ADH1-5; Q4 and Q5 fail to grow on ethanol under these conditions.
+    source_locator: Table1 genotypes; Figure5; Methods, Cultivation conditions; Results, Ethanol
+      as substrate
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: W303-1A MATa-derived Q1 carries four deletions among ADH1-5 and native untagged
+      ADH1. SFA1/ADH6/ADH7 were not deleted. Aerobic defined medium,7g/L ethanol,30C,pH5.5.
+      Whole-cell physiology and RT-qPCR, not purified S288C enzyme or a transport assay.
+    evidence:
+    - *id003
+  description: Whole-cell evidence supports ethanol oxidation in the stated deletion background.
+    The NAD-dependent reaction chemistry is independently balanced. Mitochondrial ADH3 remains
+    unconnected to cytosolic aldehyde oxidation until transport is identified.
 - id: edge-053
   subject: SGD:S000004688
   predicate: enables
@@ -502,6 +843,27 @@ mechanistic_edges:
       RO:0002333 gomodel:YeastPathways_PWY3O-4300/6a4c244800003339.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/52; endpoint types: /individuals/82/type;
       /individuals/87/type'
+    eco_code: ECO:0000245
+  - reference_id: UniProtKB:P07246
+    source_assertion: P07246 explicitly cross-references SGD:S000004688.
+    source_locator: /uniProtKBCrossReferences/21
+  - &id004
+    reference_id: PMID:22094012
+    source_assertion: Figure5 shows ethanol assimilation and growth in Q3, with ADH3 remaining
+      among ADH1-5; Q4 and Q5 fail to grow on ethanol under these conditions.
+    source_locator: Table1 genotypes; Figure5; Methods, Cultivation conditions; Results, Ethanol
+      as substrate
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: W303-1A MATa-derived Q3 carries four deletions among ADH1-5 and native untagged
+      ADH3. SFA1/ADH6/ADH7 were not deleted. Aerobic defined medium,7g/L ethanol,30C,pH5.5.
+      Whole-cell physiology and RT-qPCR, not purified S288C enzyme or a transport assay.
+    evidence:
+    - *id004
+  description: Whole-cell evidence supports ethanol oxidation in the stated deletion background.
+    The NAD-dependent reaction chemistry is independently balanced. Mitochondrial ADH3 remains
+    unconnected to cytosolic aldehyde oxidation until transport is identified.
 - id: edge-054
   subject: gomodel:ALCOHOL-DEHYDROG-RXN
   predicate: has_output
@@ -511,6 +873,14 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:ALCOHOL-DEHYDROG-RXN RO:0002234 gomodel:CHEBI_15378_ALCOHOL-DEHYDROG-RXN.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/53; endpoint types: /individuals/1/type;
       /individuals/4/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:25290
+    source_assertion: RHEA:25291 specifies coefficient 1 CHEBI:15378 among its products.
+    source_locator: http://rdf.rhea-db.org/25290_R rh:contains1 http://rdf.rhea-db.org/Participant_25290_compound_3249;
+      rh:compound http://rdf.rhea-db.org/Compound_3249
+  coefficient: 1
+  description: Balanced material role in the selected catabolic direction; direction does
+    not establish measured isozyme flux or thermodynamic irreversibility.
 - id: edge-055
   subject: gomodel:YeastPathways_PWY3O-4300/6a4c244800003312
   predicate: provides_input_for
@@ -521,6 +891,18 @@ mechanistic_edges:
       RO:0002413 gomodel:RXN66-3.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/54; endpoint types: /individuals/66/type;
       /individuals/17/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:25290
+    source_assertion: RHEA:25291 specifies coefficient 1 CHEBI:15343 among its products.
+    source_locator: http://rdf.rhea-db.org/25290_R rh:contains1 http://rdf.rhea-db.org/Participant_25290_compound_3952;
+      rh:compound http://rdf.rhea-db.org/Compound_3952
+  - reference_id: RHEA:25294
+    source_assertion: RHEA:25295 specifies coefficient 1 CHEBI:15343 among its substrates.
+    source_locator: http://rdf.rhea-db.org/25294_L rh:contains1 http://rdf.rhea-db.org/Participant_25294_compound_3952;
+      rh:compound http://rdf.rhea-db.org/Compound_3952
+  description: Conditional shared-intermediate supply between the cytosolic contributions
+    of these activities. No physical channeling, enzyme complex, measured pair-specific flux
+    or mitochondrial/nuclear transport inferred.
 - id: edge-057
   subject: gomodel:YeastPathways_PWY3O-4300/6a4c244800003312
   predicate: has_input
@@ -531,6 +913,14 @@ mechanistic_edges:
       RO:0002233 gomodel:YeastPathways_PWY3O-4300/6a4c244800003314.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/56; endpoint types: /individuals/66/type;
       /individuals/68/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:25290
+    source_assertion: RHEA:25291 specifies coefficient 1 CHEBI:16236 among its substrates.
+    source_locator: http://rdf.rhea-db.org/25290_L rh:contains1 http://rdf.rhea-db.org/Participant_25290_compound_1552;
+      rh:compound http://rdf.rhea-db.org/Compound_1552
+  coefficient: 1
+  description: Balanced material role in the selected catabolic direction; direction does
+    not establish measured isozyme flux or thermodynamic irreversibility.
 - id: edge-058
   subject: gomodel:YeastPathways_PWY3O-4300/6a4c244800003312
   predicate: has_output
@@ -541,6 +931,14 @@ mechanistic_edges:
       RO:0002234 gomodel:YeastPathways_PWY3O-4300/6a4c244800003316.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/57; endpoint types: /individuals/66/type;
       /individuals/70/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:25290
+    source_assertion: RHEA:25291 specifies coefficient 1 CHEBI:57945 among its products.
+    source_locator: http://rdf.rhea-db.org/25290_R rh:contains1 http://rdf.rhea-db.org/Participant_25290_compound_1650;
+      rh:compound http://rdf.rhea-db.org/Compound_1650
+  coefficient: 1
+  description: Balanced material role in the selected catabolic direction; direction does
+    not establish measured isozyme flux or thermodynamic irreversibility.
 - id: edge-059
   subject: gomodel:RXN66-3
   predicate: has_input
@@ -550,6 +948,14 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:RXN66-3 RO:0002233 gomodel:CHEBI_15377_RXN66-3.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/58; endpoint types: /individuals/17/type;
       /individuals/3/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:25294
+    source_assertion: RHEA:25295 specifies coefficient 1 CHEBI:15377 among its substrates.
+    source_locator: http://rdf.rhea-db.org/25294_L rh:contains1 http://rdf.rhea-db.org/Participant_25294_compound_1283;
+      rh:compound http://rdf.rhea-db.org/Compound_1283
+  coefficient: 1
+  description: Balanced material role in the selected catabolic direction; direction does
+    not establish measured isozyme flux or thermodynamic irreversibility.
 - id: edge-060
   subject: gomodel:YeastPathways_PWY3O-4300/6a4c244800003312
   predicate: has_input
@@ -560,6 +966,14 @@ mechanistic_edges:
       RO:0002233 gomodel:YeastPathways_PWY3O-4300/6a4c244800003313.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/59; endpoint types: /individuals/66/type;
       /individuals/67/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:25290
+    source_assertion: RHEA:25291 specifies coefficient 1 CHEBI:57540 among its substrates.
+    source_locator: http://rdf.rhea-db.org/25290_L rh:contains1 http://rdf.rhea-db.org/Participant_25290_compound_3484;
+      rh:compound http://rdf.rhea-db.org/Compound_3484
+  coefficient: 1
+  description: Balanced material role in the selected catabolic direction; direction does
+    not establish measured isozyme flux or thermodynamic irreversibility.
 - id: edge-062
   subject: gomodel:ALCOHOL-DEHYDROG-RXN
   predicate: occurs_in
@@ -569,6 +983,9 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:ALCOHOL-DEHYDROG-RXN BFO:0000066 gomodel:reaction_ALCOHOL-DEHYDROG-RXN_location_lociGO_0005829.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/61; endpoint types: /individuals/1/type;
       /individuals/43/type'
+    eco_code: ECO:0000245
+  description: Activity context imported from computational GO-CAM. Physical protein localization
+    is separate evidence; this assertion does not supply an uncharacterized transport step.
 - id: edge-065
   subject: SGD:S000000050
   predicate: enables
@@ -578,6 +995,28 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:ACETATE--COA-LIGASE-RXN RO:0002333 gomodel:YAL054C-MONOMER_ACETATE--COA-LIGASE-RXN_controller.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/64; endpoint types: /individuals/0/type;
       /individuals/18/type'
+    eco_code: ECO:0000245
+  - reference_id: UniProtKB:Q01574
+    source_assertion: Q01574 explicitly cross-references SGD:S000000050.
+    source_locator: /uniProtKBCrossReferences/22
+  - &id005
+    reference_id: PMID:8910545
+    source_assertion: TableI measures acetate/ATP-dependent acetyl-CoA synthetase activity
+      in cell-free extracts of GG625 acs2::Tn5ble, retaining ACS1.
+    source_locator: TableI; Experimental Procedures, Strains and growth conditions and Enzyme
+      assays
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: T2-3D-derived diploid GG625 acs2::Tn5ble; native untagged remaining ACS1.
+      Ethanol-limited aerobic chemostat30C,pH5,D0.10/h; cell-free assay30C,pH7.7 with acetate,ATP,CoA,Mg.
+      Coupled NAD/malate enzymes are detection reagents. Exact S288C allele transfer unresolved.
+    evidence:
+    - *id005
+  description: Direct isozyme-resolved extract activity supports acetate activation. Both
+    isozymes support ethanol growth under tested conditions; aerobic/anaerobic labels are
+    not absolute requirements. Protein locations do not identify compartment-specific acetyl-CoA
+    flux.
 - id: edge-068
   subject: gomodel:YeastPathways_PWY3O-4300/6a4c244800003312
   predicate: part_of
@@ -588,6 +1027,7 @@ mechanistic_edges:
       BFO:0000050 gomodel:YeastPathways_PWY3O-4300/YeastPathways_PWY3O-4300.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/67; endpoint types: /individuals/66/type;
       /individuals/45/type'
+    eco_code: ECO:0000245
 - id: edge-070
   subject: gomodel:YeastPathways_PWY3O-4300/6a4c244800003293
   predicate: has_input
@@ -598,6 +1038,14 @@ mechanistic_edges:
       RO:0002233 gomodel:YeastPathways_PWY3O-4300/6a4c244800003294.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/69; endpoint types: /individuals/48/type;
       /individuals/49/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:23176
+    source_assertion: RHEA:23177 specifies coefficient 1 CHEBI:57287 among its substrates.
+    source_locator: http://rdf.rhea-db.org/23176_L rh:contains1 http://rdf.rhea-db.org/Participant_23176_compound_1264;
+      rh:compound http://rdf.rhea-db.org/Compound_1264
+  coefficient: 1
+  description: Balanced material role in the selected catabolic direction; direction does
+    not establish measured isozyme flux or thermodynamic irreversibility.
 - id: edge-072
   subject: gomodel:YeastPathways_PWY3O-4300/6a4c244800003293
   predicate: part_of
@@ -608,6 +1056,7 @@ mechanistic_edges:
       BFO:0000050 gomodel:YeastPathways_PWY3O-4300/YeastPathways_PWY3O-4300.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/71; endpoint types: /individuals/48/type;
       /individuals/45/type'
+    eco_code: ECO:0000245
 - id: edge-073
   subject: gomodel:RXN66-3
   predicate: occurs_in
@@ -617,6 +1066,9 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:RXN66-3 BFO:0000066 gomodel:reaction_RXN66-3_location_lociGO_0005829.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/72; endpoint types: /individuals/17/type;
       /individuals/44/type'
+    eco_code: ECO:0000245
+  description: Activity context imported from computational GO-CAM. Physical protein localization
+    is separate evidence; this assertion does not supply an uncharacterized transport step.
 - id: edge-074
   subject: gomodel:YeastPathways_PWY3O-4300/6a4c244800003293
   predicate: has_output
@@ -627,204 +1079,238 @@ mechanistic_edges:
       RO:0002234 gomodel:YeastPathways_PWY3O-4300/6a4c244800003297.
     source_locator: './YeastPathways_PWY3O-4300.json#/facts/73; endpoint types: /individuals/48/type;
       /individuals/52/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:23176
+    source_assertion: RHEA:23177 specifies coefficient 1 CHEBI:456215 among its products.
+    source_locator: http://rdf.rhea-db.org/23176_R rh:contains1 http://rdf.rhea-db.org/Participant_23176_compound_2590;
+      rh:compound http://rdf.rhea-db.org/Compound_2590
+  coefficient: 1
+  description: Balanced material role in the selected catabolic direction; direction does
+    not establish measured isozyme flux or thermodynamic irreversibility.
 - id: location-5400ff38586f
   subject: SGD:S000004143
   predicate: located_in
   object: GO:0005737
-  description: 'Physical protein location from reviewed UniProt. evidence code not specified
-    by source Source qualification: Predominantly nuclear'
+  description: Physical protein localization annotation; some source experiments use tagged
+    proteins. This does not establish pathway-specific flux or transport. ACS2 is predominantly
+    nuclear.
   evidence:
   - reference_id: UniProtKB:P52910
-    source_assertion: UniProtKB:P52910 annotates location Cytoplasm (SL-0086).
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/2080/comments/1/subcellularLocations/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: P52910 explicitly cross-references SGD:S000004143.
+    source_locator: /uniProtKBCrossReferences/21
   - reference_id: UniProtKB:P52910
-    source_assertion: UniProtKB:P52910 has the exact SGD cross-reference SGD:S000004143.
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/2080/uniProtKBCrossReferences/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: P52910 has SL-0086 location annotation; evidence unspecified.
+    source_locator: /comments/4/subcellularLocations
 - id: location-ffad779418cf
   subject: SGD:S000004143
   predicate: located_in
   object: GO:0005634
-  description: 'Physical protein location from reviewed UniProt. evidence code not specified
-    by source Source qualification: Predominantly nuclear'
+  description: Physical protein localization annotation; some source experiments use tagged
+    proteins. This does not establish pathway-specific flux or transport. ACS2 is predominantly
+    nuclear.
   evidence:
   - reference_id: UniProtKB:P52910
-    source_assertion: UniProtKB:P52910 annotates location Nucleus (SL-0191).
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/2080/comments/1/subcellularLocations/1;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: P52910 explicitly cross-references SGD:S000004143.
+    source_locator: /uniProtKBCrossReferences/21
   - reference_id: UniProtKB:P52910
-    source_assertion: UniProtKB:P52910 has the exact SGD cross-reference SGD:S000004143.
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/2080/uniProtKBCrossReferences/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: P52910 has SL-0191 location annotation; evidence unspecified.
+    source_locator: /comments/4/subcellularLocations
 - id: location-83d9f7cee755
   subject: SGD:S000004918
   predicate: located_in
   object: GO:0005737
-  description: Physical protein location from reviewed UniProt. ECO:0000269 (PubMed:14562095);
-    ECO:0000269 (PubMed:2937632)
+  description: Physical protein localization annotation; some source experiments use tagged
+    proteins. This does not establish pathway-specific flux or transport.
   evidence:
   - reference_id: UniProtKB:P00331
-    source_assertion: UniProtKB:P00331 annotates location Cytoplasm (SL-0086).
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/23/comments/1/subcellularLocations/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: P00331 explicitly cross-references SGD:S000004918.
+    source_locator: /uniProtKBCrossReferences/21
   - reference_id: UniProtKB:P00331
-    source_assertion: UniProtKB:P00331 has the exact SGD cross-reference SGD:S000004918.
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/23/uniProtKBCrossReferences/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: P00331 has SL-0086 location annotation; evidence ECO:0000269.
+    source_locator: /comments/9/subcellularLocations
+    eco_code: ECO:0000269
 - id: location-3b70e1ade62c
   subject: SGD:S000004780
   predicate: located_in
   object: GO:0005737
-  description: Physical protein location from reviewed UniProt. ECO:0000269 (PubMed:11914276)
+  description: Physical protein localization annotation; some source experiments use tagged
+    proteins. This does not establish pathway-specific flux or transport.
   evidence:
   - reference_id: UniProtKB:P47771
-    source_assertion: UniProtKB:P47771 annotates location Cytoplasm (SL-0086).
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/3891/comments/1/subcellularLocations/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: P47771 explicitly cross-references SGD:S000004780.
+    source_locator: /uniProtKBCrossReferences/18
   - reference_id: UniProtKB:P47771
-    source_assertion: UniProtKB:P47771 has the exact SGD cross-reference SGD:S000004780.
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/3891/uniProtKBCrossReferences/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: P47771 has SL-0086 location annotation; evidence ECO:0000269.
+    source_locator: /comments/3/subcellularLocations
+    eco_code: ECO:0000269
 - id: location-7f1495b92dc9
   subject: SGD:S000005446
   predicate: located_in
   object: GO:0005737
-  description: Physical protein location from reviewed UniProt. ECO:0000269 (PubMed:2937632)
+  description: Physical protein localization annotation; some source experiments use tagged
+    proteins. This does not establish pathway-specific flux or transport.
   evidence:
   - reference_id: UniProtKB:P00330
-    source_assertion: UniProtKB:P00330 annotates location Cytoplasm (SL-0086).
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/22/comments/1/subcellularLocations/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: P00330 explicitly cross-references SGD:S000005446.
+    source_locator: /uniProtKBCrossReferences/31
   - reference_id: UniProtKB:P00330
-    source_assertion: UniProtKB:P00330 has the exact SGD cross-reference SGD:S000005446.
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/22/uniProtKBCrossReferences/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: P00330 has SL-0086 location annotation; evidence ECO:0000269.
+    source_locator: /comments/17/subcellularLocations
+    eco_code: ECO:0000269
 - id: location-36703d5e93fc
   subject: SGD:S000004688
   predicate: located_in
   object: GO:0005759
-  description: Physical protein location from reviewed UniProt. ECO:0000269 (PubMed:1101965);
-    ECO:0000269 (PubMed:2188098); ECO:0000269 (PubMed:2943982)
+  description: Physical protein localization annotation; some source experiments use tagged
+    proteins. This does not establish pathway-specific flux or transport.
   evidence:
   - reference_id: UniProtKB:P07246
-    source_assertion: UniProtKB:P07246 annotates location Mitochondrion matrix (SL-0170).
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/161/comments/1/subcellularLocations/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: P07246 explicitly cross-references SGD:S000004688.
+    source_locator: /uniProtKBCrossReferences/21
   - reference_id: UniProtKB:P07246
-    source_assertion: UniProtKB:P07246 has the exact SGD cross-reference SGD:S000004688.
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/161/uniProtKBCrossReferences/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: P07246 has SL-0170 location annotation; evidence ECO:0000269.
+    source_locator: /comments/9/subcellularLocations
+    eco_code: ECO:0000269
 - id: location-b5d74d4cb0f4
   subject: SGD:S000004688
   predicate: located_in
   object: GO:0005743
-  description: Physical protein location from reviewed UniProt. ECO:0000269 (PubMed:2937632)
+  description: Physical protein localization annotation; some source experiments use tagged
+    proteins. This does not establish pathway-specific flux or transport.
   evidence:
   - reference_id: UniProtKB:P07246
-    source_assertion: UniProtKB:P07246 annotates location Mitochondrion inner membrane (SL-0168).
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/161/comments/1/subcellularLocations/1;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: P07246 explicitly cross-references SGD:S000004688.
+    source_locator: /uniProtKBCrossReferences/21
   - reference_id: UniProtKB:P07246
-    source_assertion: UniProtKB:P07246 has the exact SGD cross-reference SGD:S000004688.
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/161/uniProtKBCrossReferences/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: P07246 has SL-0168 location annotation; evidence ECO:0000269.
+    source_locator: /comments/9/subcellularLocations
+    eco_code: ECO:0000269
 - id: location-ff27508b3837
   subject: SGD:S000000050
   predicate: located_in
   object: GO:0005737
-  description: Physical protein location from reviewed UniProt. evidence code not specified
-    by source
+  description: Physical protein localization annotation; some source experiments use tagged
+    proteins. This does not establish pathway-specific flux or transport.
   evidence:
   - reference_id: UniProtKB:Q01574
-    source_assertion: UniProtKB:Q01574 annotates location Cytoplasm (SL-0086).
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/2393/comments/1/subcellularLocations/1;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: Q01574 explicitly cross-references SGD:S000000050.
+    source_locator: /uniProtKBCrossReferences/22
   - reference_id: UniProtKB:Q01574
-    source_assertion: UniProtKB:Q01574 has the exact SGD cross-reference SGD:S000000050.
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/2393/uniProtKBCrossReferences/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: Q01574 has SL-0086 location annotation; evidence unspecified.
+    source_locator: /comments/3/subcellularLocations
 - id: location-9ed766a3234c
   subject: SGD:S000000050
   predicate: located_in
   object: GO:0005739
-  description: Physical protein location from reviewed UniProt. evidence code not specified
-    by source
+  description: Physical protein localization annotation; some source experiments use tagged
+    proteins. This does not establish pathway-specific flux or transport.
   evidence:
   - reference_id: UniProtKB:Q01574
-    source_assertion: UniProtKB:Q01574 annotates location Mitochondrion (SL-0173).
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/2393/comments/1/subcellularLocations/2;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: Q01574 explicitly cross-references SGD:S000000050.
+    source_locator: /uniProtKBCrossReferences/22
   - reference_id: UniProtKB:Q01574
-    source_assertion: UniProtKB:Q01574 has the exact SGD cross-reference SGD:S000000050.
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/2393/uniProtKBCrossReferences/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: Q01574 has SL-0173 location annotation; evidence unspecified.
+    source_locator: /comments/3/subcellularLocations
 - id: location-e954824b2d2d
   subject: SGD:S000000050
   predicate: located_in
   object: GO:0005634
-  description: Physical protein location from reviewed UniProt. evidence code not specified
-    by source
+  description: Physical protein localization annotation; some source experiments use tagged
+    proteins. This does not establish pathway-specific flux or transport.
   evidence:
   - reference_id: UniProtKB:Q01574
-    source_assertion: UniProtKB:Q01574 annotates location Nucleus (SL-0191).
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/2393/comments/1/subcellularLocations/3;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: Q01574 explicitly cross-references SGD:S000000050.
+    source_locator: /uniProtKBCrossReferences/22
   - reference_id: UniProtKB:Q01574
-    source_assertion: UniProtKB:Q01574 has the exact SGD cross-reference SGD:S000000050.
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/2393/uniProtKBCrossReferences/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: Q01574 has SL-0191 location annotation; evidence unspecified.
+    source_locator: /comments/3/subcellularLocations
 - id: cofactor-ea44646ed080
   subject: SGD:S000004918
   predicate: has_cofactor
   object: CHEBI:29105
-  description: 'UniProtKB reviewed (Swiss-Prot) annotation. UniProt evidence: ECO:0000250
-    (UniProtKB:P00330) Binds 2 Zn(2+) ions per subunit. UniProt note evidence: ECO:0000250
-    (UniProtKB:P00330)'
+  description: Source-scoped cofactor annotation; similarity support remains distinct from
+    direct measurement. Assay supplementation does not prove occupancy.
   evidence:
   - reference_id: UniProtKB:P00331
-    source_assertion: UniProtKB:P00331 annotates CHEBI:29105 as a cofactor of this protein.
-    source_locator: 'https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_cofactor%2Corganism_id%2Ccc_caution
-      [sha256:1378282d22c5518215707964664b55946f468ba74a227a6ea1bbf27db69ddbc4] #/results/23/comments/0/cofactors/0;
-      /results/23/comments/0/note'
+    source_assertion: P00331 explicitly cross-references SGD:S000004918.
+    source_locator: /uniProtKBCrossReferences/21
   - reference_id: UniProtKB:P00331
-    source_assertion: UniProtKB:P00331 has the exact SGD cross-reference SGD:S000004918.
-    source_locator: 'https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_cofactor%2Corganism_id%2Ccc_caution
-      [sha256:1378282d22c5518215707964664b55946f468ba74a227a6ea1bbf27db69ddbc4] #/results/23/uniProtKBCrossReferences/0'
+    source_assertion: P00331 annotates CHEBI:29105 as cofactor; evidence ECO:0000250.
+    source_locator: /comments/6/cofactors; /comments/6/note
+    eco_code: ECO:0000250
 - id: cofactor-d020d7cd99ba
   subject: SGD:S000005446
   predicate: has_cofactor
   object: CHEBI:29105
-  description: 'UniProtKB reviewed (Swiss-Prot) annotation. UniProt evidence: ECO:0000269
-    (PubMed:25157460); ECO:0000269 (PubMed:26743849) Binds 2 Zn(2+) ions per subunit. UniProt
-    note evidence: ECO:0000269 (PubMed:25157460); ECO:0000269 (PubMed:26743849)'
+  description: Source-scoped cofactor annotation; similarity support remains distinct from
+    direct measurement. Assay supplementation does not prove occupancy.
   evidence:
   - reference_id: UniProtKB:P00330
-    source_assertion: UniProtKB:P00330 annotates CHEBI:29105 as a cofactor of this protein.
-    source_locator: 'https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_cofactor%2Corganism_id%2Ccc_caution
-      [sha256:1378282d22c5518215707964664b55946f468ba74a227a6ea1bbf27db69ddbc4] #/results/22/comments/0/cofactors/0;
-      /results/22/comments/0/note'
+    source_assertion: P00330 explicitly cross-references SGD:S000005446.
+    source_locator: /uniProtKBCrossReferences/31
   - reference_id: UniProtKB:P00330
-    source_assertion: UniProtKB:P00330 has the exact SGD cross-reference SGD:S000005446.
-    source_locator: 'https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_cofactor%2Corganism_id%2Ccc_caution
-      [sha256:1378282d22c5518215707964664b55946f468ba74a227a6ea1bbf27db69ddbc4] #/results/22/uniProtKBCrossReferences/0'
+    source_assertion: P00330 annotates CHEBI:29105 as cofactor; evidence ECO:0000269.
+    source_locator: /comments/13/cofactors; /comments/13/note
+    eco_code: ECO:0000269
 - id: cofactor-738cd0b35ac6
   subject: SGD:S000004688
   predicate: has_cofactor
   object: CHEBI:29105
-  description: 'UniProtKB reviewed (Swiss-Prot) annotation. UniProt evidence: ECO:0000250
-    (UniProtKB:P00330) Binds 2 Zn(2+) ions per subunit. UniProt note evidence: ECO:0000250
-    (UniProtKB:P00330)'
+  description: Source-scoped cofactor annotation; similarity support remains distinct from
+    direct measurement. Assay supplementation does not prove occupancy.
   evidence:
   - reference_id: UniProtKB:P07246
-    source_assertion: UniProtKB:P07246 annotates CHEBI:29105 as a cofactor of this protein.
-    source_locator: 'https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_cofactor%2Corganism_id%2Ccc_caution
-      [sha256:1378282d22c5518215707964664b55946f468ba74a227a6ea1bbf27db69ddbc4] #/results/161/comments/0/cofactors/0;
-      /results/161/comments/0/note'
+    source_assertion: P07246 explicitly cross-references SGD:S000004688.
+    source_locator: /uniProtKBCrossReferences/21
   - reference_id: UniProtKB:P07246
-    source_assertion: UniProtKB:P07246 has the exact SGD cross-reference SGD:S000004688.
-    source_locator: 'https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_cofactor%2Corganism_id%2Ccc_caution
-      [sha256:1378282d22c5518215707964664b55946f468ba74a227a6ea1bbf27db69ddbc4] #/results/161/uniProtKBCrossReferences/0'
+    source_assertion: P07246 annotates CHEBI:29105 as cofactor; evidence ECO:0000250.
+    source_locator: /comments/6/cofactors; /comments/6/note
+    eco_code: ECO:0000250
+- id: added-ald3-enables
+  subject: SGD:S000004779
+  predicate: enables
+  object: gomodel:RXN66-3
+  evidence:
+  - reference_id: UniProtKB:P54114
+    source_assertion: P54114 explicitly cross-references SGD:S000004779.
+    source_locator: /uniProtKBCrossReferences/17
+  - reference_id: PMID:10407263
+    quote: Recombinant Ald3p exhibited acetaldehyde-NAD+ oxidoreductase activity
+    source_locator: Original article p.837 (PDF p.9), ALD3 encodes a NAD+-dependent aldehyde
+      dehydrogenase; expression/purification Methods on p.832
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: Yeast ALD3 donor strain unspecified; pYEX-4T-1 GST fusion induced by copper
+      in DY150. Glutathione affinity purification and thrombin tag removal. Assay25C,Tris
+      pH8,DTT,NAD and acetaldehyde. Exact S288C allele equivalence unresolved; not an ALD2
+      assay.
+    evidence:
+    - reference_id: PMID:10407263
+      source_assertion: Purified recombinant Ald3 oxidizes acetaldehyde with NAD; NADP gives
+        about10% of NAD-supported activity. The purified protein is Ald3, not Ald2.
+      source_locator: Printed pp832 and835, Ald3 expression/purification and enzymatic activity;
+        Table1 nomenclature
+  description: Direct purified Ald3 supports non-acetylating acetaldehyde oxidation. Ald2
+    and Ald3 are alternative catalysts of this existing chemistry activity, not a required
+    complex. Historical ALD gene aliases are resolved by ORF/accession; no K/Mg cofactor added
+    from assay buffer. Purified recombinant Ald3 oxidizes acetaldehyde with NAD; NADP gives
+    about10% of NAD-supported activity. The purified protein is Ald3, not Ald2.
+- id: location-P54114-0005737
+  subject: SGD:S000004779
+  predicate: located_in
+  object: GO:0005737
+  evidence:
+  - reference_id: UniProtKB:P54114
+    source_assertion: P54114 explicitly cross-references SGD:S000004779.
+    source_locator: /uniProtKBCrossReferences/17
+  - reference_id: UniProtKB:P54114
+    source_assertion: P54114 has SL-0086 location annotation; evidence ECO:0000250.
+    source_locator: /comments/3/subcellularLocations
+    eco_code: ECO:0000250
+  description: Physical protein localization annotation; some source experiments use tagged
+    proteins. This does not establish pathway-specific flux or transport. ALD3 cytoplasmic
+    location is similarity-supported.
 source_mappings:
 - subject_id: SGD:S000004143
   subject_label: ACS2 Scer
@@ -834,7 +1320,7 @@ source_mappings:
   mapping_justification: semapv:UnspecifiedMatching
   confidence: '1.0'
   source_pathway_id: gomodel:YeastPathways_PWY3O-4300
-  source_element_id: '#/results/2080/uniProtKBCrossReferences/0'
+  source_element_id: https://rest.uniprot.org/uniprotkb/P52910.json#/uniProtKBCrossReferences/21
 - subject_id: SGD:S000004918
   subject_label: ADH2 Scer
   predicate_id: skos:exactMatch
@@ -843,7 +1329,7 @@ source_mappings:
   mapping_justification: semapv:UnspecifiedMatching
   confidence: '1.0'
   source_pathway_id: gomodel:YeastPathways_PWY3O-4300
-  source_element_id: '#/results/23/uniProtKBCrossReferences/0'
+  source_element_id: https://rest.uniprot.org/uniprotkb/P00331.json#/uniProtKBCrossReferences/21
 - subject_id: SGD:S000004780
   subject_label: ALD2 Scer
   predicate_id: skos:exactMatch
@@ -852,7 +1338,7 @@ source_mappings:
   mapping_justification: semapv:UnspecifiedMatching
   confidence: '1.0'
   source_pathway_id: gomodel:YeastPathways_PWY3O-4300
-  source_element_id: '#/results/3891/uniProtKBCrossReferences/0'
+  source_element_id: https://rest.uniprot.org/uniprotkb/P47771.json#/uniProtKBCrossReferences/18
 - subject_id: SGD:S000005446
   subject_label: ADH1 Scer
   predicate_id: skos:exactMatch
@@ -861,7 +1347,7 @@ source_mappings:
   mapping_justification: semapv:UnspecifiedMatching
   confidence: '1.0'
   source_pathway_id: gomodel:YeastPathways_PWY3O-4300
-  source_element_id: '#/results/22/uniProtKBCrossReferences/0'
+  source_element_id: https://rest.uniprot.org/uniprotkb/P00330.json#/uniProtKBCrossReferences/31
 - subject_id: SGD:S000004688
   subject_label: ADH3 Scer
   predicate_id: skos:exactMatch
@@ -870,7 +1356,7 @@ source_mappings:
   mapping_justification: semapv:UnspecifiedMatching
   confidence: '1.0'
   source_pathway_id: gomodel:YeastPathways_PWY3O-4300
-  source_element_id: '#/results/161/uniProtKBCrossReferences/0'
+  source_element_id: https://rest.uniprot.org/uniprotkb/P07246.json#/uniProtKBCrossReferences/21
 - subject_id: SGD:S000000050
   subject_label: ACS1 Scer
   predicate_id: skos:exactMatch
@@ -879,53 +1365,137 @@ source_mappings:
   mapping_justification: semapv:UnspecifiedMatching
   confidence: '1.0'
   source_pathway_id: gomodel:YeastPathways_PWY3O-4300
-  source_element_id: '#/results/2393/uniProtKBCrossReferences/0'
+  source_element_id: https://rest.uniprot.org/uniprotkb/Q01574.json#/uniProtKBCrossReferences/22
+- subject_id: SGD:S000004779
+  subject_label: ALD3
+  predicate_id: skos:exactMatch
+  object_id: UniProtKB:P54114
+  object_label: Aldehyde dehydrogenase [NAD(P)+] 2
+  mapping_justification: semapv:UnspecifiedMatching
+  confidence: '1.0'
+  source_pathway_id: gomodel:YeastPathways_PWY3O-4300
+  source_element_id: https://rest.uniprot.org/uniprotkb/P54114.json#/uniProtKBCrossReferences/17
 references:
 - id: gomodel:YeastPathways_PWY3O-4300
   title: 'SGD GO-CAM ethanol degradation - imported from: Saccharomyces Genome Database'
   url: https://current.geneontology.org/products/json/noctua-models-json.tgz
   source_sha256: 7a6999245e9265f2167d6e47c7565adb17433ad26611f1a877dc79564279523b
-  source_version: Pinned Noctua JSON archive; model date 2026-07-15; member ./YeastPathways_PWY3O-4300.json
+  source_version: Exact original Noctua archive; complete model metadata, individual payloads,
+    fact/evidence pairs inspected. Retained native facts replayed exactly. Computational ECO0000245/GO_REF0000123
+    assertions do not establish purified enzyme specificity. Wrong diphosphoric-acid endpoints
+    are corrected with originals archived in provenance.
 - id: UniProtKB:P52910
-  title: Reviewed UniProtKB P52910 location annotations
-  url: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id
-  source_version: UniProt release 2026_03
-  source_sha256: 95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+  title: Reviewed P52910 identity and enzyme annotations
+  url: https://rest.uniprot.org/uniprotkb/P52910.json
+  source_sha256: 8a549693fe33154ea5058a2ca7e5e7d507779b40cc68b2e9e22a69803e92badf
+  source_version: Exact individual UniProt JSON entry version 195. All selected scientific
+    fields read or reused by exact original hash. S288C identifier mapping is distinct from
+    experimental donor/host; direct, similarity and unspecified evidence remain distinguishable.
 - id: UniProtKB:P00331
-  title: Reviewed UniProtKB P00331 location annotations
-  url: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id
-  source_version: UniProt release 2026_03
-  source_sha256: 95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+  title: Reviewed P00331 identity and enzyme annotations
+  url: https://rest.uniprot.org/uniprotkb/P00331.json
+  source_sha256: bd965e7606ec92960bffdbde8cfaece0d4e9f63eb4cdbc778ebd1b0ee07dff0a
+  source_version: Exact individual UniProt JSON entry version 219. All selected scientific
+    fields read or reused by exact original hash. S288C identifier mapping is distinct from
+    experimental donor/host; direct, similarity and unspecified evidence remain distinguishable.
 - id: UniProtKB:P10127
-  title: Reviewed UniProtKB P10127 location annotations
-  url: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id
-  source_version: UniProt release 2026_03
-  source_sha256: 95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+  title: Reviewed P10127 identity and enzyme annotations
+  url: https://rest.uniprot.org/uniprotkb/P10127.json
+  source_sha256: e17b4a3281a77859f6716fb9072a8282ceffe3efb7ebbaf208589f1c18573cfd
+  source_version: Exact individual UniProt JSON entry version 194. All selected scientific
+    fields read or reused by exact original hash. S288C identifier mapping is distinct from
+    experimental donor/host; direct, similarity and unspecified evidence remain distinguishable.
 - id: UniProtKB:P47771
-  title: Reviewed UniProtKB P47771 location annotations
-  url: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id
-  source_version: UniProt release 2026_03
-  source_sha256: 95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+  title: Reviewed P47771 identity and enzyme annotations
+  url: https://rest.uniprot.org/uniprotkb/P47771.json
+  source_sha256: 36de5c28317838b97c4b142e49744202be04249d2f800db77d88cc54ed5fd96b
+  source_version: Exact individual UniProt JSON entry version 197. All selected scientific
+    fields read or reused by exact original hash. S288C identifier mapping is distinct from
+    experimental donor/host; direct, similarity and unspecified evidence remain distinguishable.
 - id: UniProtKB:P00330
-  title: Reviewed UniProtKB P00330 location annotations
-  url: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id
-  source_version: UniProt release 2026_03
-  source_sha256: 95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+  title: Reviewed P00330 identity and enzyme annotations
+  url: https://rest.uniprot.org/uniprotkb/P00330.json
+  source_sha256: e2519c06af995910acd4c1dd61da51efa6f91345107bc443d6d10d953ffc6827
+  source_version: Exact individual UniProt JSON entry version 240. All selected scientific
+    fields read or reused by exact original hash. S288C identifier mapping is distinct from
+    experimental donor/host; direct, similarity and unspecified evidence remain distinguishable.
 - id: UniProtKB:P07246
-  title: Reviewed UniProtKB P07246 location annotations
-  url: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id
-  source_version: UniProt release 2026_03
-  source_sha256: 95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+  title: Reviewed P07246 identity and enzyme annotations
+  url: https://rest.uniprot.org/uniprotkb/P07246.json
+  source_sha256: b5b0b572319caff70d91d2eb95aa313a57a626868dd9c416ab818ba6bba6ef35
+  source_version: Exact individual UniProt JSON entry version 216. All selected scientific
+    fields read or reused by exact original hash. S288C identifier mapping is distinct from
+    experimental donor/host; direct, similarity and unspecified evidence remain distinguishable.
 - id: UniProtKB:Q01574
-  title: Reviewed UniProtKB Q01574 location annotations
-  url: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id
-  source_version: UniProt release 2026_03
-  source_sha256: 95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+  title: Reviewed Q01574 identity and enzyme annotations
+  url: https://rest.uniprot.org/uniprotkb/Q01574.json
+  source_sha256: c5ff07a5a2d28c2b47677d855d36296a4280985902c1e59c7231eff962912f82
+  source_version: Exact individual UniProt JSON entry version 211. All selected scientific
+    fields read or reused by exact original hash. S288C identifier mapping is distinct from
+    experimental donor/host; direct, similarity and unspecified evidence remain distinguishable.
 - id: UniProtKB:P38113
-  title: Reviewed UniProtKB P38113 location annotations
-  url: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id
-  source_version: UniProt release 2026_03
-  source_sha256: 95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+  title: Reviewed P38113 identity and enzyme annotations
+  url: https://rest.uniprot.org/uniprotkb/P38113.json
+  source_sha256: a19cdee97684d2e8ab44d85aeb4ecc4963b0701ae80d5028ceb5a19aa7d06845
+  source_version: Exact individual UniProt JSON entry version 189. All selected scientific
+    fields read or reused by exact original hash. S288C identifier mapping is distinct from
+    experimental donor/host; direct, similarity and unspecified evidence remain distinguishable.
+- id: PMID:8910545
+  title: The two acetyl-coenzyme A synthetases of Saccharomyces cerevisiae differ with respect
+    to kinetic properties and transcriptional regulation.
+  url: https://doi.org/10.1074/jbc.271.46.28953
+  source_sha256: b222f72f51a2ee1817c6335f8671224ec68a929208c43f9472c423af826e77dd
+  source_version: Original repository publisher PDF. Main text pp28953-28958 and TablesI-III/Figures1,2,4
+    pixels read. T2-3D-derived ACS deletion strains, cell-free extracts and ethanol-limited
+    cultures; not purified enzymes or exact S288C allele assays. Figure3 pixels uninspected.
+- id: PMID:10407263
+  title: A proposal for nomenclature of aldehyde dehydrogenases in Saccharomyces cerevisiae
+    and characterization of the stress-inducible ALD2 and ALD3 genes.
+  url: https://doi.org/10.1002/(SICI)1097-0061(199907)15:10A<829::AID-YEA423>3.0.CO;2-9
+  source_sha256: 75b6677592ceb2b95db16accb4b72851080354e6fb53328b5cfb86ad384b25c4
+  source_version: Original Wiley TDM PDF, pp829-840 main text and Table1/Figures4,5 pixels
+    read. Purified ALD3, not ALD2, supports acetaldehyde oxidation; ALD2/3 double-deletion
+    genetics is family-level evidence. Figures1-3 pixels and full bibliography not inspected.
+- id: PMID:22094012
+  title: Molecular and physiological aspects of alcohol dehydrogenases in the ethanol metabolism
+    of Saccharomyces cerevisiae.
+  url: https://doi.org/10.1111/j.1567-1364.2011.00760.x
+  source_sha256: 169c09ca45ba81eba4769418047ea883678b75a056c9e1acb4fa3d89e052adec
+  source_version: Original Wiley TDM PDF. Selected introduction, Methods, ethanol Results/Discussion
+    and Table1/Figure5 pixels inspected. W303 quadruple deletions among ADH1-5 support ethanol
+    assimilation with remaining ADH1,ADH2,ADH3. SFA1/ADH6/ADH7 were not deleted. Remaining
+    glucose-specific results and unselected pixels not fully read.
+- id: UniProtKB:P54114
+  title: Reviewed P54114 identity and enzyme annotations
+  url: https://rest.uniprot.org/uniprotkb/P54114.json
+  source_sha256: 21cdcae7adf9759f94bcfd056e53ddc1c645bc23a6a9329b20b072b2354c1b3c
+  source_version: Exact individual UniProt JSON entry version 187. All selected scientific
+    fields read or reused by exact original hash. S288C identifier mapping is distinct from
+    experimental donor/host; direct, similarity and unspecified evidence remain distinguishable.
+- id: RHEA:23176
+  title: RHEA:23176 verified reaction chemistry
+  url: https://ftp.expasy.org/databases/rhea/rdf/rhea.rdf.gz
+  source_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  source_version: Original Rhea142 RDF. Exact directional material coefficients and independent
+    ChEBI255 elemental/charge balances inspected. Generic Rhea10738 supports aldehyde-reduction
+    proton chemistry only. Balanced equations do not establish exact isozyme specificity or
+    physiological flux.
+- id: RHEA:25290
+  title: RHEA:25290 verified reaction chemistry
+  url: https://ftp.expasy.org/databases/rhea/rdf/rhea.rdf.gz
+  source_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  source_version: Original Rhea142 RDF. Exact directional material coefficients and independent
+    ChEBI255 elemental/charge balances inspected. Generic Rhea10738 supports aldehyde-reduction
+    proton chemistry only. Balanced equations do not establish exact isozyme specificity or
+    physiological flux.
+- id: RHEA:25294
+  title: RHEA:25294 verified reaction chemistry
+  url: https://ftp.expasy.org/databases/rhea/rdf/rhea.rdf.gz
+  source_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  source_version: Original Rhea142 RDF. Exact directional material coefficients and independent
+    ChEBI255 elemental/charge balances inspected. Generic Rhea10738 supports aldehyde-reduction
+    proton chemistry only. Balanced equations do not establish exact isozyme specificity or
+    physiological flux.
 curation_history:
 - timestamp: '2026-10-05T06:05:08Z'
   curator: Codex
