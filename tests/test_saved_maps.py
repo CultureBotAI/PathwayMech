@@ -534,6 +534,8 @@ def test_route_taxon_fallback_preserves_source_and_explicit_empty_array(tmp_path
     original = {**config, "path": "sequence.json"}
     routed = {**original, "sha256": hashlib.sha256(result.read_bytes()).hexdigest()}
     verify_points(original, canonical, routed, result.read_bytes())
+    with pytest.raises(ValueError, match="native taxon fallback"):
+        verify_points(original, canonical, original, canonical)
     altered = json.loads(canonical)
     del altered["layers"][0]["points"][0]["metadata"]["taxa"]
     with pytest.raises(ValueError, match="Canonical point asset checksum"):

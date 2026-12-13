@@ -16,10 +16,10 @@ def verify_points(canonical_entry, canonical, routed_entry, routed):
         raise ValueError("Canonical point asset checksum differs from the saved-map index")
     if hashlib.sha256(routed).hexdigest() != routed_entry["sha256"]:
         raise ValueError("Routed point asset checksum differs from the route index")
-    if routed == canonical:
-        return
     if routed_entry["id"] != "protein-sequence":
-        raise ValueError("Only sequence points may differ from canonical data")
+        if routed != canonical:
+            raise ValueError("Only sequence points may differ from canonical data")
+        return
     expected = json.loads(canonical)
     changed = False
     for view in [expected, *expected["layers"]]:
@@ -28,5 +28,7 @@ def verify_points(canonical_entry, canonical, routed_entry, routed):
             if meta.get("taxa") is None and meta.get("taxon"):
                 meta["taxa"] = [meta["taxon"]]
                 changed = True
-    if not changed or json.loads(routed) != expected:
+    if changed and json.loads(routed) != expected:
         raise ValueError("Routed sequence points differ from the native taxon fallback")
+    if not changed and routed != canonical:
+        raise ValueError("Sequence points with no taxon fallback must retain canonical bytes")
