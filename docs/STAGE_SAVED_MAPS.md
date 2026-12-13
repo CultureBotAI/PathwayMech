@@ -164,3 +164,48 @@ The [December 13 Chrome receipt](../reports/map-viewport-chrome-20261213.json) r
 1,280, 390 and 320 CSS pixels. The two narrow contexts use emulated displays.
 The 320-pixel run enables forced colors and checks navigation, hit targets,
 keyboard focus and layout. Visual contrast and spoken feedback require separate checks.
+
+## Rehearse the public switch and rollback
+
+The Pages publisher packages the committed root redirect and the complete
+`pages/` tree using `pathwaymech-package-pages`. Its default is the native
+renderer. The device-testing workflow builds that artifact and a second one
+with the shared renderer. Download `pathwaymech-map-rehearsal` from the
+workflow run and extract it, or build the same two trees locally:
+
+```sh
+uv run --locked pathwaymech-check-pages
+uv run --locked pathwaymech-package-pages --out .temp/map-rehearsal/native/PathwayMech
+uv run --locked pathwaymech-package-pages --out .temp/map-rehearsal/shared/PathwayMech \
+  --shared-with-claw "$CLAW_CHECKOUT"
+```
+
+Both packages should use the same PathwayMech commit. Pass `--revision` to
+package a particular commit. Each site goes in a new directory. Serve either
+`native/` or `shared/` as the HTTP root, then open `/PathwayMech/`. The
+project redirect, landing-page links and record pages use their public paths.
+The shared artifact also includes the original maps as `pages/native-map.html`
+and `pages/native-sequence-map.html`.
+
+Run the Chrome comparison from a Python environment with Playwright installed:
+
+```sh
+python3 scripts/adhoc/check_map_pages_cutover.py --native .temp/map-rehearsal/native/PathwayMech \
+  --shared .temp/map-rehearsal/shared/PathwayMech --canary --out .temp/map-switch-canary.json
+python3 scripts/adhoc/check_map_pages_cutover.py --native .temp/map-rehearsal/native/PathwayMech \
+  --shared .temp/map-rehearsal/shared/PathwayMech --out .temp/map-switch.json
+```
+
+The comparison checks every existing file and both archived maps. It serves
+the native, shared and rollback artifacts successively at the same origin.
+Fresh desktop and phone-size browser sessions follow all six homepage map
+links and reopen the saved protein-view URL. The resulting JSON identifies
+the source, viewer and file digests.
+
+For an approved switch, have the normal publisher check out the pinned CLAW
+release and pass its path with `--shared-with-claw` in the existing packaging
+step. Keep the existing main-build and site-freshness checks. For rollback,
+restore the default invocation in that step and rebuild from the then-current
+PathwayMech commit so later catalogue edits are retained. After either
+deployment, verify the project redirect, both public map URLs and the protein
+bookmark against the artifact from that deployment.

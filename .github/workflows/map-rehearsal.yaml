@@ -1,0 +1,50 @@
+name: Package maps for device testing
+
+on:  # yamllint disable-line rule:truthy
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/map-rehearsal.yaml"
+      - ".github/workflows/pages.yaml"
+      - "src/pathwaymech/pages_artifact.py"
+      - "src/pathwaymech/saved_maps.py"
+      - "src/pathwaymech/staged_map_routes.py"
+      - "src/pathwaymech/assets/staged-map-route.js"
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.13"
+      - name: Check the native build and read the pinned viewer revision
+        id: viewer
+        run: |
+          uv run --locked pathwaymech-check-pages
+          uv run --locked python -c 'from pathwaymech.staged_map_routes import VIEWPORT_REVISION; print(f"revision={VIEWPORT_REVISION}")' >> "$GITHUB_OUTPUT"
+      - name: Check out the pinned CLAW release
+        uses: actions/checkout@v4
+        with:
+          repository: CultureBotAI/culturebotai-claw
+          ref: ${{ steps.viewer.outputs.revision }}
+          path: .temp/claw
+          persist-credentials: false
+      - name: Build native and shared artifacts from the same PathwayMech commit
+        run: |
+          target="$RUNNER_TEMP/map-rehearsal"
+          uv run --locked pathwaymech-package-pages --out "$target/native/PathwayMech"
+          uv run --locked pathwaymech-package-pages --out "$target/shared/PathwayMech" --shared-with-claw .temp/claw
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pathwaymech-map-rehearsal
+          path: ${{ runner.temp }}/map-rehearsal
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 14

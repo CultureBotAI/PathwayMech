@@ -155,16 +155,17 @@ def _write_json(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def _native_pages(repo, revision, staged):
+def export_pages_files(repo, revision, staged, *paths):
+    """Copy the published static files from Git without applying export attributes."""
     git = ["git", "-C", str(repo)]
-    tree = subprocess.check_output([*git, "ls-tree", "-rz", revision, "--", "pages"])
-    for item in tree.rstrip(b"\0").split(b"\0"):
+    tree = subprocess.check_output([*git, "ls-tree", "-rz", revision, "--", *paths])
+    for item in tree.split(b"\0")[:-1]:
         header, raw_path = item.split(b"\t", 1)
         mode, kind, oid = header.decode("ascii").split()
         name = Path(raw_path.decode("utf-8"))
         if mode not in {"100644", "100755"} or kind != "blob":
             raise ValueError("The native Pages tree contains a non-regular file")
-        if not name.parts or name.parts[0] != "pages" or ".." in name.parts:
+        if (name != Path("index.html") and name.parts[:1] != ("pages",)) or ".." in name.parts:
             raise ValueError("Invalid native Pages path")
         target = staged / name
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -197,7 +198,7 @@ def _install_viewer(claw, installed, revision):
 
 def stage_routes(repo, commit, bundle, sets, claw, *, viewport=False):
     project = bundle / "PathwayMech"
-    _native_pages(repo, commit, project)
+    export_pages_files(repo, commit, project, "pages")
     pages = project / "pages"
     installed = pages / "map-preview"
     installed.mkdir()

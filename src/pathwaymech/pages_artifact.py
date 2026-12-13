@@ -1,0 +1,67 @@
+"""Package the published project root and Pages tree from one Git revision."""
+
+import argparse
+import subprocess
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from pathwaymech.saved_maps import stage, staging_destination
+from pathwaymech.staged_map_routes import export_pages_files
+
+
+def package(repo: Path, revision: str, output: Path, claw: Path | None = None):
+    git = ["git", "-C", str(repo)]
+    repo = Path(subprocess.check_output([*git, "rev-parse", "--show-toplevel"], text=True).strip())
+    commit = subprocess.check_output(
+        [*git, "rev-parse", "--verify", "--end-of-options", revision + "^{commit}"], text=True
+    ).strip()
+    output = staging_destination(repo, output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=output.parent) as temp:
+        work = Path(temp)
+        if claw is None:
+            site = work / "site"
+            site.mkdir()
+            export_pages_files(repo, commit, site, "index.html", "pages")
+        else:
+            bundle = work / "bundle"
+            stage(repo, commit, bundle, route_viewer=claw, viewport=True)
+            site = bundle / "PathwayMech"
+            export_pages_files(repo, commit, site, "index.html")
+        for entry in (
+            "index.html",
+            "pages/index.html",
+            "pages/map.html",
+            "pages/sequence-map.html",
+        ):
+            if not (site / entry).is_file() or (site / entry).stat().st_size == 0:
+                raise ValueError(f"Missing or empty Pages entry: {entry}")
+        site.rename(output)
+    return commit
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repo", type=Path, default=Path.cwd())
+    parser.add_argument("--revision", default="HEAD", help="PathwayMech commit to package")
+    parser.add_argument("--out", type=Path, required=True, help="New site artifact directory")
+    parser.add_argument(
+        "--shared-with-claw",
+        type=Path,
+        metavar="CHECKOUT",
+        help="Install the pinned shared viewer on both map URLs",
+    )
+    args = parser.parse_args(argv)
+    try:
+        commit = package(args.repo, args.revision, args.out, args.shared_with_claw)
+    except (
+        OSError,
+        ValueError,
+        KeyError,
+        TypeError,
+        IndexError,
+        subprocess.CalledProcessError,
+    ) as err:
+        parser.exit(1, f"Cannot package Pages: {err}\n")
+    renderer = "shared" if args.shared_with_claw else "native"
+    print(f"Packaged {renderer} maps from {commit} at {args.out}")

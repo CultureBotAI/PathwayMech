@@ -9,6 +9,7 @@ from pathlib import Path
 
 import pytest
 
+from pathwaymech.pages_artifact import package
 from pathwaymech.saved_maps import build_assets, json_bytes, main, staging_destination
 
 
@@ -117,6 +118,8 @@ def snapshot(tmp_path, release):
     pages, embeds = repo / "pages", repo / "data/embeddings"
     pages.mkdir(parents=True)
     embeds.mkdir(parents=True)
+    (repo / "index.html").write_text('<a href="pages/index.html">Open the catalogue</a>')
+    (pages / "index.html").write_text('<a href="map.html">Text map</a>')
     (pages / "pathway_index.json").write_bytes(json_bytes({"records": cat}))
     for filename, element, value in [
         ("map.html", "corpus-map-data", text),
@@ -147,6 +150,51 @@ def snapshot(tmp_path, release):
     sha = git("rev-parse", "HEAD").decode().strip()
     (pages / "map.html").write_text("uncommitted content")
     return repo, sha
+
+
+def test_native_pages_artifact_uses_committed_publish_tree(snapshot, tmp_path):
+    repo, sha = snapshot
+    (repo / "pages/untracked.html").write_text("unpublished")
+    (repo / "index.html").write_text("unpublished edit")
+    output = tmp_path / "artifact"
+    assert package(repo, sha, output) == sha
+    files = {str(path.relative_to(output)) for path in output.rglob("*") if path.is_file()}
+    committed = subprocess.check_output(
+        ["git", "-C", str(repo), "ls-tree", "-r", "--name-only", sha, "--", "index.html", "pages"],
+        text=True,
+    ).splitlines()
+    assert files == set(committed)
+    for name in committed:
+        assert (output / name).read_bytes() == subprocess.check_output(
+            ["git", "-C", str(repo), "show", f"{sha}:{name}"]
+        )
+    with pytest.raises(ValueError, match="new staging directory"):
+        package(repo, sha, output)
+
+
+def test_incomplete_site_is_not_published(snapshot, tmp_path):
+    repo, _ = snapshot
+    git = ["git", "-C", str(repo)]
+    subprocess.run([*git, "rm", "index.html"], check=True)
+    subprocess.run(
+        [
+            *git,
+            "-c",
+            "user.name=Fixture",
+            "-c",
+            "user.email=fixture@example.invalid",
+            "-c",
+            "commit.gpgsign=false",
+            "commit",
+            "-qm",
+            "Remove the root redirect",
+        ],
+        check=True,
+    )
+    out = tmp_path / "missing-entry"
+    with pytest.raises(ValueError, match="index.html"):
+        package(repo, "HEAD", out)
+    assert not out.exists()
 
 
 def test_stages_committed_snapshot_only(tmp_path, release, snapshot):
@@ -396,6 +444,16 @@ def test_opt_in_route_hosts_use_committed_menus_and_keep_native_bytes(
     release = json.loads((assets / "release.json").read_bytes())
     assert release["source_revision"] == release["viewer"]["revision"] == sha
     assert release.get("viewport") == ("pan-zoom" if viewport else None)
+    if viewport:
+        artifact = tmp_path / "shared-site"
+        assert package(repo, sha, artifact, claw=repo) == sha
+        assert {p.name for p in artifact.iterdir()} == {"index.html", "pages"}
+        assert (artifact / "index.html").read_bytes() == git("show", f"{sha}:index.html")
+        for expected in site.rglob("*"):
+            if expected.is_file():
+                assert (
+                    artifact / "pages" / expected.relative_to(site)
+                ).read_bytes() == expected.read_bytes()
     assert (
         hashlib.sha256((assets / "route.js").read_bytes()).hexdigest() == release["route_js_sha256"]
     )
