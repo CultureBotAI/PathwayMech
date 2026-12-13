@@ -128,14 +128,14 @@ python3 scripts/adhoc/check_staged_map_routes.py --preview .temp/pathway-route-p
 
 ## Test pointer, keyboard and touch navigation
 
-Add `--preview-viewport` to build both routes with the navigation candidate from
+Add `--preview-viewport` to build both routes with the navigation controls released in
 [CLAW #1477](https://github.com/CultureBotAI/culturebotai-claw/pull/1477).
 The CLI reads the JS and CSS from the pinned Git object and records their digests,
 the revision and the enabled viewport mode in `PathwayMech/pages/map-preview/release.json`.
-If the CLAW clone lacks the candidate commit, fetch its full revision.
+If the CLAW clone lacks the release commit, fetch its full revision.
 
 ```sh
-git -C "$CLAW_CHECKOUT" fetch origin 5284e0f5c6727d7d17a44f7c81a37d441772b415
+git -C "$CLAW_CHECKOUT" fetch origin 06c0bbc4a87e0a663372b4c99e1447215135ebda
 uv run --locked pathwaymech-stage-saved-maps \
   --revision 50559c477d1b0e26b5b4de515d8b6ab29dda5e77 \
   --preview-with-claw "$CLAW_CHECKOUT" --preview-viewport --out .temp/device-preview
