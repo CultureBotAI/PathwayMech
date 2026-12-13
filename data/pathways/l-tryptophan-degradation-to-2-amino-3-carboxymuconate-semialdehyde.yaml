@@ -1,10 +1,26 @@
 id: gomodel:YeastPathways_PWY-5651
 label: L-tryptophan degradation to 2-amino-3-carboxymuconate semialdehyde
-description: L-tryptophan degradation to 2-amino-3-carboxymuconate semialdehyde in Saccharomyces
-  cerevisiae S288C oxidizes L-tryptophan to N-formyl-L-kynurenine, hydrolyzes N-formyl-L-kynurenine
-  to L-kynurenine through BNA7 arylformamidase activity, hydroxylates L-kynurenine to 3-hydroxy-L-kynurenine,
-  hydrolyzes 3-hydroxy-L-kynurenine to 3-hydroxyanthranilate, and oxidizes 3-hydroxyanthranilate
-  to cis,cis-2-amino-3-(3-oxoprop-1-enyl)but-2-enedioate.
+description: 'The Saccharomyces cerevisiae kynurenine pathway converts L-tryptophan through
+  BNA2, BNA7, BNA4, BNA5 and BNA1 to cis,cis-2-amino-3-carboxymuconate semialdehyde. BNA3
+  is not a formamidase catalyst in this graph. All five native equations balance elements
+  and charge. BNA1 retains CHEBI:994 plus H(+), a valid protonation convention distinct from
+  Rhea CHEBI:77612. The boundary remains the semialdehyde, without adding spontaneous quinolinate
+  or downstream NAD synthesis.
+
+
+  Direct Bna4 hydroxylation and FAD evidence come from a codon-optimized C-terminal deletion
+  expressed in E. coli; full-length membrane orientation remains unresolved. Bna1 cell-free/genetic
+  evidence is distinct from a nickel-bound structural construct with Asp47, while current
+  P47096 has Gly47. Nickel from affinity purification and modeled catalytic intermediates
+  are not asserted as native mechanism.
+
+
+  BNA7 formamidase identity is supported by biochemical/genetic abstract evidence; exact methods
+  remain uninspected. BNA5 assignment to the hydroxylated substrate and PLP is rule-supported
+  and still needs exact primary turnover evidence. Heme for BNA2 is similarity-supported.
+  Two conditional cytosolic material connections and two broader pathway-order edges avoid
+  inventing transfer across the Bna4 membrane boundary. These source, construct and compartment
+  limits remain open.'
 pathway_type: amino-acid-degradation
 taxa:
 - id: NCBITaxon:559292
@@ -96,20 +112,26 @@ participants:
   category: cofactor
 reactions:
 - id: gomodel:1.13.11.6-RXN
-  label: 3-hydroxyanthranilate 3,4-dioxygenase activity
+  label: 3-hydroxyanthranilate + O2 -> cis,cis-2-amino-3-(3-oxoprop-1-enyl)but-2-enedioate
+    + H(+)
   category: molecular_activity
+  direction: left_to_right
 - id: gomodel:3-HYDROXY-KYNURENINASE-RXN
-  label: kynureninase activity
+  label: 3-hydroxy-L-kynurenine + H2O -> 3-hydroxyanthranilate + L-alanine + H(+)
   category: molecular_activity
+  direction: left_to_right
 - id: gomodel:KYNURENINE-3-MONOOXYGENASE-RXN
-  label: kynurenine 3-monooxygenase activity
+  label: L-kynurenine + NADPH + O2 + H(+) -> 3-hydroxy-L-kynurenine + NADP(+) + H2O
   category: molecular_activity
+  direction: left_to_right
 - id: gomodel:RXN-8665
-  label: indoleamine 2,3-dioxygenase activity
+  label: L-tryptophan + O2 -> N-formyl-L-kynurenine
   category: molecular_activity
+  direction: left_to_right
 - id: gomodel:YeastPathways_PWY-5651/6a4c244800001147
-  label: arylformamidase activity (BNA7)
+  label: N-formyl-L-kynurenine + H2O -> L-kynurenine + formate + H(+)
   category: molecular_activity
+  direction: left_to_right
 mechanistic_edges:
 - id: edge-001
   subject: gomodel:YeastPathways_PWY-5651/6a4c244800001147
@@ -121,6 +143,14 @@ mechanistic_edges:
       gomodel:YeastPathways_PWY-5651/6a4c244800001149.
     source_locator: './YeastPathways_PWY-5651.json#/facts/0; endpoint types: /individuals/70/type;
       /individuals/72/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:13009
+    source_assertion: RHEA:13010 specifies coefficient 1 CHEBI:15740 among its products.
+    source_locator: http://rdf.rhea-db.org/13009_R rh:contains1 http://rdf.rhea-db.org/Participant_13009_compound_3001;
+      rh:compound http://rdf.rhea-db.org/Compound_3001
+  coefficient: 1
+  description: Exact balanced material role in the selected pathway direction; this does not
+    establish thermodynamic irreversibility, native net flux or individual isozyme specificity.
 - id: edge-002
   subject: gomodel:YeastPathways_PWY-5651/6a4c244800001147
   predicate: has_input
@@ -131,6 +161,14 @@ mechanistic_edges:
       gomodel:YeastPathways_PWY-5651/6a4c244800001148.
     source_locator: './YeastPathways_PWY-5651.json#/facts/1; endpoint types: /individuals/70/type;
       /individuals/71/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:13009
+    source_assertion: RHEA:13010 specifies coefficient 1 CHEBI:15377 among its substrates.
+    source_locator: http://rdf.rhea-db.org/13009_L rh:contains1 http://rdf.rhea-db.org/Participant_13009_compound_1283;
+      rh:compound http://rdf.rhea-db.org/Compound_1283
+  coefficient: 1
+  description: Exact balanced material role in the selected pathway direction; this does not
+    establish thermodynamic irreversibility, native net flux or individual isozyme specificity.
 - id: edge-003
   subject: gomodel:RXN-8665
   predicate: occurs_in
@@ -140,6 +178,9 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:RXN-8665 BFO:0000066 gomodel:reaction_RXN-8665_location_lociGO_0005829.
     source_locator: './YeastPathways_PWY-5651.json#/facts/2; endpoint types: /individuals/22/type;
       /individuals/66/type'
+    eco_code: ECO:0000245
+  description: Computational GO-CAM activity context. Physical protein localization is separate
+    evidence; this assertion alone does not establish transport or compartment-specific flux.
 - id: edge-004
   subject: gomodel:1.13.11.6-RXN
   predicate: has_output
@@ -149,6 +190,16 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:1.13.11.6-RXN RO:0002234 gomodel:CHEBI_15378_1.13.11.6-RXN.
     source_locator: './YeastPathways_PWY-5651.json#/facts/3; endpoint types: /individuals/67/type;
       /individuals/4/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:17953
+    source_assertion: RHEA:17954 specifies coefficient 1 CHEBI:77612 among its products.
+    source_locator: http://rdf.rhea-db.org/17953_R rh:contains1 http://rdf.rhea-db.org/Participant_17953_compound_9449;
+      rh:compound http://rdf.rhea-db.org/Compound_9449
+  coefficient: 1
+  description: 'Retained balanced native product convention: CHEBI:994 (C7H5NO5,charge -2)
+    plus H(+) corresponds by protonation to Rhea CHEBI:77612 (C7H6NO5,charge -1). Rhea does
+    not directly assert this individual output. No endpoint replacement or unbalanced-reaction
+    claim is made.'
 - id: edge-005
   subject: gomodel:KYNURENINE-3-MONOOXYGENASE-RXN
   predicate: has_output
@@ -159,6 +210,14 @@ mechanistic_edges:
       gomodel:CHEBI_58125_KYNURENINE-3-MONOOXYGENASE-RXN.
     source_locator: './YeastPathways_PWY-5651.json#/facts/4; endpoint types: /individuals/21/type;
       /individuals/17/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:20545
+    source_assertion: RHEA:20546 specifies coefficient 1 CHEBI:58125 among its products.
+    source_locator: http://rdf.rhea-db.org/20545_R rh:contains1 http://rdf.rhea-db.org/Participant_20545_compound_3128;
+      rh:compound http://rdf.rhea-db.org/Compound_3128
+  coefficient: 1
+  description: Exact balanced material role in the selected pathway direction; this does not
+    establish thermodynamic irreversibility, native net flux or individual isozyme specificity.
 - id: edge-006
   subject: gomodel:3-HYDROXY-KYNURENINASE-RXN
   predicate: part_of
@@ -168,6 +227,7 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:3-HYDROXY-KYNURENINASE-RXN BFO:0000050 gomodel:YeastPathways_PWY-5651/YeastPathways_PWY-5651.
     source_locator: './YeastPathways_PWY-5651.json#/facts/5; endpoint types: /individuals/68/type;
       /individuals/69/type'
+    eco_code: ECO:0000245
 - id: edge-007
   subject: gomodel:3-HYDROXY-KYNURENINASE-RXN
   predicate: occurs_in
@@ -177,6 +237,9 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:3-HYDROXY-KYNURENINASE-RXN BFO:0000066 gomodel:reaction_3-HYDROXY-KYNURENINASE-RXN_location_lociGO_0005829.
     source_locator: './YeastPathways_PWY-5651.json#/facts/6; endpoint types: /individuals/68/type;
       /individuals/63/type'
+    eco_code: ECO:0000245
+  description: Computational GO-CAM activity context. Physical protein localization is separate
+    evidence; this assertion alone does not establish transport or compartment-specific flux.
 - id: edge-009
   subject: gomodel:3-HYDROXY-KYNURENINASE-RXN
   predicate: has_input
@@ -186,6 +249,14 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:3-HYDROXY-KYNURENINASE-RXN RO:0002233 gomodel:CHEBI_15377_3-HYDROXY-KYNURENINASE-RXN.
     source_locator: './YeastPathways_PWY-5651.json#/facts/8; endpoint types: /individuals/68/type;
       /individuals/1/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:25143
+    source_assertion: RHEA:25144 specifies coefficient 1 CHEBI:15377 among its substrates.
+    source_locator: http://rdf.rhea-db.org/25143_L rh:contains1 http://rdf.rhea-db.org/Participant_25143_compound_1283;
+      rh:compound http://rdf.rhea-db.org/Compound_1283
+  coefficient: 1
+  description: Exact balanced material role in the selected pathway direction; this does not
+    establish thermodynamic irreversibility, native net flux or individual isozyme specificity.
 - id: edge-010
   subject: gomodel:YeastPathways_PWY-5651/6a4c244800001147
   predicate: has_output
@@ -196,6 +267,14 @@ mechanistic_edges:
       gomodel:YeastPathways_PWY-5651/6a4c244800001150.
     source_locator: './YeastPathways_PWY-5651.json#/facts/9; endpoint types: /individuals/70/type;
       /individuals/73/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:13009
+    source_assertion: RHEA:13010 specifies coefficient 1 CHEBI:15378 among its products.
+    source_locator: http://rdf.rhea-db.org/13009_R rh:contains1 http://rdf.rhea-db.org/Participant_13009_compound_3249;
+      rh:compound http://rdf.rhea-db.org/Compound_3249
+  coefficient: 1
+  description: Exact balanced material role in the selected pathway direction; this does not
+    establish thermodynamic irreversibility, native net flux or individual isozyme specificity.
 - id: edge-011
   subject: gomodel:KYNURENINE-3-MONOOXYGENASE-RXN
   predicate: part_of
@@ -206,6 +285,7 @@ mechanistic_edges:
       gomodel:YeastPathways_PWY-5651/YeastPathways_PWY-5651.
     source_locator: './YeastPathways_PWY-5651.json#/facts/10; endpoint types: /individuals/21/type;
       /individuals/69/type'
+    eco_code: ECO:0000245
 - id: edge-012
   subject: SGD:S000003786
   predicate: enables
@@ -215,6 +295,29 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:1.13.11.6-RXN RO:0002333 gomodel:YJR025C-MONOMER_1.13.11.6-RXN_controller.
     source_locator: './YeastPathways_PWY-5651.json#/facts/11; endpoint types: /individuals/67/type;
       /individuals/25/type'
+    eco_code: ECO:0000245
+  - reference_id: UniProtKB:P47096
+    source_assertion: P47096 explicitly cross-references SGD:S000003786.
+    source_locator: /uniProtKBCrossReferences/22
+  - reference_id: UniProtKB:P47096
+    source_assertion: P47096 assigns RHEA:17953 catalytic activity; evidence ECO:0000255,
+      ECO:0000269.
+    source_locator: /comments/1/reaction
+  - reference_id: PMID:9539135
+    quote: activity is proportional to the copy number
+    source_locator: /resultList/result/0/abstractText
+  - reference_id: PMID:16522801
+    quote: Gly47 reported for this gene sequence does not fit to Asp47
+    source_locator: Results and Discussion, Overall structure of the Y3HAO homodimer, first
+      paragraph; Materials and methods, Identification of the metal ion
+  description: Cell-free activity and genetics support BNA1. The 2006 structural construct
+    has Asp47 while current P47096 has Gly47; exact allele equivalence is unresolved. Purification-derived
+    nickel does not establish physiological nickel catalysis, and modeled intermediates are
+    not experimental reaction steps. YJR025c deletion causes nicotinic-acid auxotrophy, and
+    cell-free 3-hydroxyanthranilate dioxygenase activity follows gene copy number. The nickel-bound
+    recombinant structure contains Asp47, whereas the reported database sequence contains
+    Gly47. The authors attribute nickel occupancy to apparent introduction during affinity
+    purification.
 - id: edge-013
   subject: gomodel:1.13.11.6-RXN
   predicate: has_output
@@ -224,6 +327,16 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:1.13.11.6-RXN RO:0002234 gomodel:CHEBI_994_1.13.11.6-RXN.
     source_locator: './YeastPathways_PWY-5651.json#/facts/12; endpoint types: /individuals/67/type;
       /individuals/20/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:17953
+    source_assertion: RHEA:17954 specifies coefficient 1 CHEBI:77612 among its products.
+    source_locator: http://rdf.rhea-db.org/17953_R rh:contains1 http://rdf.rhea-db.org/Participant_17953_compound_9449;
+      rh:compound http://rdf.rhea-db.org/Compound_9449
+  coefficient: 1
+  description: 'Retained balanced native product convention: CHEBI:994 (C7H5NO5,charge -2)
+    plus H(+) corresponds by protonation to Rhea CHEBI:77612 (C7H6NO5,charge -1). Rhea does
+    not directly assert this individual output. No endpoint replacement or unbalanced-reaction
+    claim is made.'
 - id: edge-014
   subject: gomodel:3-HYDROXY-KYNURENINASE-RXN
   predicate: has_output
@@ -233,6 +346,14 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:3-HYDROXY-KYNURENINASE-RXN RO:0002234 gomodel:CHEBI_15378_3-HYDROXY-KYNURENINASE-RXN.
     source_locator: './YeastPathways_PWY-5651.json#/facts/13; endpoint types: /individuals/68/type;
       /individuals/5/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:25143
+    source_assertion: RHEA:25144 specifies coefficient 1 CHEBI:15378 among its products.
+    source_locator: http://rdf.rhea-db.org/25143_R rh:contains1 http://rdf.rhea-db.org/Participant_25143_compound_3249;
+      rh:compound http://rdf.rhea-db.org/Compound_3249
+  coefficient: 1
+  description: Exact balanced material role in the selected pathway direction; this does not
+    establish thermodynamic irreversibility, native net flux or individual isozyme specificity.
 - id: edge-015
   subject: SGD:S000000194
   predicate: enables
@@ -243,6 +364,36 @@ mechanistic_edges:
       gomodel:YBL098W-MONOMER_KYNURENINE-3-MONOOXYGENASE-RXN_controller.
     source_locator: './YeastPathways_PWY-5651.json#/facts/14; endpoint types: /individuals/21/type;
       /individuals/23/type'
+    eco_code: ECO:0000245
+  - reference_id: UniProtKB:P38169
+    source_assertion: P38169 explicitly cross-references SGD:S000000194.
+    source_locator: /uniProtKBCrossReferences/28
+  - reference_id: UniProtKB:P38169
+    source_assertion: P38169 assigns RHEA:20545 catalytic activity; evidence ECO:0000255,
+      ECO:0000269.
+    source_locator: /comments/1/reaction
+  - reference_id: PMID:23575632
+    quote: generated authentic 3HK in HPLC-based assays
+    source_locator: Main body paragraph 4; Figure 1b caption; Methods, yeast KMO cloning and
+      enzyme assays
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: Synthetic codon-optimized BNA4 explicitly identified as P38169, pET15b/pET24b
+      in E. coli BL21(DE3). ΔKMO-394 deletes residues 394-460. Ni-affinity purification; tagless
+      crystals also reported, but activity tag state unresolved. HPLC verifies 3HK; not a
+      native full-length membrane assay.
+    evidence:
+    - reference_id: PMID:23575632
+      source_assertion: The engineered yeast ΔKMO-394 protein generates authentic 3-hydroxykynurenine
+        in an HPLC assay; crystal models contain bound FAD.
+      source_locator: Main text paragraphs 4-5; Figure 1b caption; Methods, Gene isolation
+        and protein purification
+  description: Direct activity of the stated C-terminal deletion supports kynurenine hydroxylation.
+    Full-length membrane orientation and pair-specific metabolite transfer remain unresolved.
+    Modeled substrate positioning and homolog-based oxygen chemistry are not represented as
+    observed intermediates. The engineered yeast ΔKMO-394 protein generates authentic 3-hydroxykynurenine
+    in an HPLC assay; crystal models contain bound FAD.
 - id: edge-016
   subject: gomodel:3-HYDROXY-KYNURENINASE-RXN
   predicate: has_input
@@ -252,6 +403,14 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:3-HYDROXY-KYNURENINASE-RXN RO:0002233 gomodel:CHEBI_58125_KYNURENINE-3-MONOOXYGENASE-RXN.
     source_locator: './YeastPathways_PWY-5651.json#/facts/15; endpoint types: /individuals/68/type;
       /individuals/17/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:25143
+    source_assertion: RHEA:25144 specifies coefficient 1 CHEBI:58125 among its substrates.
+    source_locator: http://rdf.rhea-db.org/25143_L rh:contains1 http://rdf.rhea-db.org/Participant_25143_compound_3128;
+      rh:compound http://rdf.rhea-db.org/Compound_3128
+  coefficient: 1
+  description: Exact balanced material role in the selected pathway direction; this does not
+    establish thermodynamic irreversibility, native net flux or individual isozyme specificity.
 - id: edge-017
   subject: gomodel:RXN-8665
   predicate: has_input
@@ -261,6 +420,14 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:RXN-8665 RO:0002233 gomodel:CHEBI_57912_RXN-8665.
     source_locator: './YeastPathways_PWY-5651.json#/facts/16; endpoint types: /individuals/22/type;
       /individuals/14/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:24536
+    source_assertion: RHEA:24537 specifies coefficient 1 CHEBI:57912 among its substrates.
+    source_locator: http://rdf.rhea-db.org/24536_L rh:contains1 http://rdf.rhea-db.org/Participant_24536_compound_4647;
+      rh:compound http://rdf.rhea-db.org/Compound_4647
+  coefficient: 1
+  description: Exact balanced material role in the selected pathway direction; this does not
+    establish thermodynamic irreversibility, native net flux or individual isozyme specificity.
 - id: edge-019
   subject: gomodel:RXN-8665
   predicate: has_input
@@ -270,6 +437,14 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:RXN-8665 RO:0002233 gomodel:CHEBI_15379_RXN-8665.
     source_locator: './YeastPathways_PWY-5651.json#/facts/18; endpoint types: /individuals/22/type;
       /individuals/10/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:24536
+    source_assertion: RHEA:24537 specifies coefficient 1 CHEBI:15379 among its substrates.
+    source_locator: http://rdf.rhea-db.org/24536_L rh:contains1 http://rdf.rhea-db.org/Participant_24536_compound_1198;
+      rh:compound http://rdf.rhea-db.org/Compound_1198
+  coefficient: 1
+  description: Exact balanced material role in the selected pathway direction; this does not
+    establish thermodynamic irreversibility, native net flux or individual isozyme specificity.
 - id: edge-020
   subject: gomodel:1.13.11.6-RXN
   predicate: part_of
@@ -279,6 +454,7 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:1.13.11.6-RXN BFO:0000050 gomodel:YeastPathways_PWY-5651/YeastPathways_PWY-5651.
     source_locator: './YeastPathways_PWY-5651.json#/facts/19; endpoint types: /individuals/67/type;
       /individuals/69/type'
+    eco_code: ECO:0000245
 - id: edge-021
   subject: SGD:S000003839
   predicate: enables
@@ -288,6 +464,22 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:RXN-8665 RO:0002333 gomodel:YJR078W-MONOMER_RXN-8665_controller.
     source_locator: './YeastPathways_PWY-5651.json#/facts/20; endpoint types: /individuals/22/type;
       /individuals/26/type'
+    eco_code: ECO:0000245
+  - reference_id: UniProtKB:P47125
+    source_assertion: P47125 explicitly cross-references SGD:S000003839.
+    source_locator: /uniProtKBCrossReferences/18
+  - reference_id: UniProtKB:P47125
+    source_assertion: P47125 assigns RHEA:24536 catalytic activity; evidence ECO:0000269.
+    source_locator: /comments/2/reaction
+    eco_code: ECO:0000269
+  - reference_id: PMID:21170645
+    quote: Saccharomyces cerevisiae has only one IDO gene
+    source_locator: /resultList/result/0/abstractText
+  description: Source-scoped L-tryptophan oxidation assignment. Current UniProt links direct
+    catalytic annotation to PMID:21170645, but the primary full methods and exact Sc construct
+    were not acquired. Heme assignment is similarity-supported; A. oryzae isoform measurements
+    are not transferred. The study characterizes fungal indoleamine 2,3-dioxygenases, including
+    the single S. cerevisiae enzyme.
 - id: edge-022
   subject: gomodel:KYNURENINE-3-MONOOXYGENASE-RXN
   predicate: has_input
@@ -298,6 +490,14 @@ mechanistic_edges:
       gomodel:CHEBI_57783_KYNURENINE-3-MONOOXYGENASE-RXN.
     source_locator: './YeastPathways_PWY-5651.json#/facts/21; endpoint types: /individuals/21/type;
       /individuals/13/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:20545
+    source_assertion: RHEA:20546 specifies coefficient 1 CHEBI:57783 among its substrates.
+    source_locator: http://rdf.rhea-db.org/20545_L rh:contains1 http://rdf.rhea-db.org/Participant_20545_compound_3438;
+      rh:compound http://rdf.rhea-db.org/Compound_3438
+  coefficient: 1
+  description: Exact balanced material role in the selected pathway direction; this does not
+    establish thermodynamic irreversibility, native net flux or individual isozyme specificity.
 - id: edge-023
   subject: gomodel:YeastPathways_PWY-5651/6a4c244800001147
   predicate: occurs_in
@@ -308,6 +508,9 @@ mechanistic_edges:
       gomodel:YeastPathways_PWY-5651/6a4c244800001153.
     source_locator: './YeastPathways_PWY-5651.json#/facts/22; endpoint types: /individuals/70/type;
       /individuals/75/type'
+    eco_code: ECO:0000245
+  description: Computational GO-CAM activity context. Physical protein localization is separate
+    evidence; this assertion alone does not establish transport or compartment-specific flux.
 - id: edge-025
   subject: gomodel:RXN-8665
   predicate: part_of
@@ -317,6 +520,7 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:RXN-8665 BFO:0000050 gomodel:YeastPathways_PWY-5651/YeastPathways_PWY-5651.
     source_locator: './YeastPathways_PWY-5651.json#/facts/24; endpoint types: /individuals/22/type;
       /individuals/69/type'
+    eco_code: ECO:0000245
 - id: edge-026
   subject: SGD:S000002836
   predicate: enables
@@ -327,13 +531,28 @@ mechanistic_edges:
       gomodel:YeastPathways_PWY-5651/6a4c244800001152.
     source_locator: './YeastPathways_PWY-5651.json#/facts/25; endpoint types: /individuals/70/type;
       /individuals/74/type'
+    eco_code: ECO:0000245
   - reference_id: UniProtKB:Q04066
     source_assertion: UniProt Q04066 assigns N-formyl-L-kynurenine hydrolysis to BNA7, with
       experimental support from PMID:18205391.
     source_locator: 'https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_catalytic_activity%2Ccc_function%2Ccc_caution%2Corganism_id
       [sha256:9600fe7f1e55a4f51554b244607a706b1604904dc71de8960b2f399bf75b0c7c] #/results/4112/comments/0'
-  description: PMID:18205391 experimentally rejects BNA3 as formylkynurenine formamidase and
-    identifies BNA7. The independently represented BNA7 reaction is retained.
+  - reference_id: UniProtKB:Q04066
+    source_assertion: Q04066 explicitly cross-references SGD:S000002836.
+    source_locator: /uniProtKBCrossReferences/20
+  - reference_id: UniProtKB:Q04066
+    source_assertion: Q04066 assigns RHEA:13009 catalytic activity; evidence ECO:0000255,
+      ECO:0000269.
+    source_locator: /comments/1/reaction
+  - reference_id: PMID:18205391
+    quote: is the yeast FKF
+    source_locator: /resultList/result/0/abstractText
+  description: BNA7 is the supported formamidase. BNA3 is retained only as historical reference
+    provenance and is not restored as a catalyst. The inspected abstract does not resolve
+    donor, expression host, tag or complete assay conditions; active-site residue roles remain
+    rule-based annotations. Biochemical and genetic evidence identifies YDR428C/BNA7 as the
+    true kynurenine formamidase; the authors identify Bna3 as most likely a kynurenine aminotransferase
+    instead.
 - id: edge-027
   subject: gomodel:KYNURENINE-3-MONOOXYGENASE-RXN
   predicate: has_input
@@ -344,6 +563,14 @@ mechanistic_edges:
       gomodel:CHEBI_15378_KYNURENINE-3-MONOOXYGENASE-RXN.
     source_locator: './YeastPathways_PWY-5651.json#/facts/26; endpoint types: /individuals/21/type;
       /individuals/7/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:20545
+    source_assertion: RHEA:20546 specifies coefficient 1 CHEBI:15378 among its substrates.
+    source_locator: http://rdf.rhea-db.org/20545_L rh:contains1 http://rdf.rhea-db.org/Participant_20545_compound_3249;
+      rh:compound http://rdf.rhea-db.org/Compound_3249
+  coefficient: 1
+  description: Exact balanced material role in the selected pathway direction; this does not
+    establish thermodynamic irreversibility, native net flux or individual isozyme specificity.
 - id: edge-028
   subject: gomodel:1.13.11.6-RXN
   predicate: has_input
@@ -353,6 +580,14 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:1.13.11.6-RXN RO:0002233 gomodel:CHEBI_36559_3-HYDROXY-KYNURENINASE-RXN.
     source_locator: './YeastPathways_PWY-5651.json#/facts/27; endpoint types: /individuals/67/type;
       /individuals/12/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:17953
+    source_assertion: RHEA:17954 specifies coefficient 1 CHEBI:36559 among its substrates.
+    source_locator: http://rdf.rhea-db.org/17953_L rh:contains1 http://rdf.rhea-db.org/Participant_17953_compound_3600;
+      rh:compound http://rdf.rhea-db.org/Compound_3600
+  coefficient: 1
+  description: Exact balanced material role in the selected pathway direction; this does not
+    establish thermodynamic irreversibility, native net flux or individual isozyme specificity.
 - id: edge-030
   subject: gomodel:KYNURENINE-3-MONOOXYGENASE-RXN
   predicate: has_input
@@ -363,6 +598,14 @@ mechanistic_edges:
       gomodel:CHEBI_15379_KYNURENINE-3-MONOOXYGENASE-RXN.
     source_locator: './YeastPathways_PWY-5651.json#/facts/29; endpoint types: /individuals/21/type;
       /individuals/9/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:20545
+    source_assertion: RHEA:20546 specifies coefficient 1 CHEBI:15379 among its substrates.
+    source_locator: http://rdf.rhea-db.org/20545_L rh:contains1 http://rdf.rhea-db.org/Participant_20545_compound_1198;
+      rh:compound http://rdf.rhea-db.org/Compound_1198
+  coefficient: 1
+  description: Exact balanced material role in the selected pathway direction; this does not
+    establish thermodynamic irreversibility, native net flux or individual isozyme specificity.
 - id: edge-031
   subject: gomodel:3-HYDROXY-KYNURENINASE-RXN
   predicate: has_output
@@ -372,6 +615,14 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:3-HYDROXY-KYNURENINASE-RXN RO:0002234 gomodel:CHEBI_36559_3-HYDROXY-KYNURENINASE-RXN.
     source_locator: './YeastPathways_PWY-5651.json#/facts/30; endpoint types: /individuals/68/type;
       /individuals/12/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:25143
+    source_assertion: RHEA:25144 specifies coefficient 1 CHEBI:36559 among its products.
+    source_locator: http://rdf.rhea-db.org/25143_R rh:contains1 http://rdf.rhea-db.org/Participant_25143_compound_3600;
+      rh:compound http://rdf.rhea-db.org/Compound_3600
+  coefficient: 1
+  description: Exact balanced material role in the selected pathway direction; this does not
+    establish thermodynamic irreversibility, native net flux or individual isozyme specificity.
 - id: edge-035
   subject: gomodel:KYNURENINE-3-MONOOXYGENASE-RXN
   predicate: has_output
@@ -382,6 +633,14 @@ mechanistic_edges:
       gomodel:CHEBI_58349_KYNURENINE-3-MONOOXYGENASE-RXN.
     source_locator: './YeastPathways_PWY-5651.json#/facts/34; endpoint types: /individuals/21/type;
       /individuals/18/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:20545
+    source_assertion: RHEA:20546 specifies coefficient 1 CHEBI:58349 among its products.
+    source_locator: http://rdf.rhea-db.org/20545_R rh:contains1 http://rdf.rhea-db.org/Participant_20545_compound_5188;
+      rh:compound http://rdf.rhea-db.org/Compound_5188
+  coefficient: 1
+  description: Exact balanced material role in the selected pathway direction; this does not
+    establish thermodynamic irreversibility, native net flux or individual isozyme specificity.
 - id: edge-036
   subject: gomodel:YeastPathways_PWY-5651/6a4c244800001147
   predicate: has_input
@@ -392,6 +651,14 @@ mechanistic_edges:
       gomodel:CHEBI_58629_RXN-8665.
     source_locator: './YeastPathways_PWY-5651.json#/facts/35; endpoint types: /individuals/70/type;
       /individuals/19/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:13009
+    source_assertion: RHEA:13010 specifies coefficient 1 CHEBI:58629 among its substrates.
+    source_locator: http://rdf.rhea-db.org/13009_L rh:contains1 http://rdf.rhea-db.org/Participant_13009_compound_3837;
+      rh:compound http://rdf.rhea-db.org/Compound_3837
+  coefficient: 1
+  description: Exact balanced material role in the selected pathway direction; this does not
+    establish thermodynamic irreversibility, native net flux or individual isozyme specificity.
 - id: edge-037
   subject: SGD:S000004221
   predicate: enables
@@ -401,6 +668,22 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:3-HYDROXY-KYNURENINASE-RXN RO:0002333 gomodel:YLR231C-MONOMER_3-HYDROXY-KYNURENINASE-RXN_controller.
     source_locator: './YeastPathways_PWY-5651.json#/facts/36; endpoint types: /individuals/68/type;
       /individuals/27/type'
+    eco_code: ECO:0000245
+  - reference_id: UniProtKB:Q05979
+    source_assertion: Q05979 explicitly cross-references SGD:S000004221.
+    source_locator: /uniProtKBCrossReferences/18
+  - reference_id: UniProtKB:Q05979
+    source_assertion: Q05979 assigns RHEA:25143 catalytic activity; evidence ECO:0000255.
+    source_locator: /comments/2/reaction
+    eco_code: ECO:0000255
+  - reference_id: PMID:12062417
+    quote: BNA5 (YLR231c) and BNA6 (YFR047c)
+    source_locator: /resultList/result/0/abstractText
+  description: BNA5 pathway involvement has genetic support; the exact 3-hydroxy-L-kynurenine
+    equation and PLP cofactor are HAMAP-rule annotations in current UniProt. Inspected abstract
+    does not isolate purified activity on this specific hydroxylated substrate. Exact substrate/construct
+    evidence remains unresolved. The study identifies BNA5 as a kynureninase and tests NAD
+    biosynthesis genetically.
 - id: edge-038
   subject: gomodel:KYNURENINE-3-MONOOXYGENASE-RXN
   predicate: has_input
@@ -411,6 +694,14 @@ mechanistic_edges:
       gomodel:CHEBI_57959_ARYLFORMAMIDASE-RXN.
     source_locator: './YeastPathways_PWY-5651.json#/facts/37; endpoint types: /individuals/21/type;
       /individuals/15/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:20545
+    source_assertion: RHEA:20546 specifies coefficient 1 CHEBI:57959 among its substrates.
+    source_locator: http://rdf.rhea-db.org/20545_L rh:contains1 http://rdf.rhea-db.org/Participant_20545_compound_2138;
+      rh:compound http://rdf.rhea-db.org/Compound_2138
+  coefficient: 1
+  description: Exact balanced material role in the selected pathway direction; this does not
+    establish thermodynamic irreversibility, native net flux or individual isozyme specificity.
 - id: edge-041
   subject: gomodel:1.13.11.6-RXN
   predicate: occurs_in
@@ -420,6 +711,9 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:1.13.11.6-RXN BFO:0000066 gomodel:reaction_1.13.11.6-RXN_location_lociGO_0005829.
     source_locator: './YeastPathways_PWY-5651.json#/facts/40; endpoint types: /individuals/67/type;
       /individuals/62/type'
+    eco_code: ECO:0000245
+  description: Computational GO-CAM activity context. Physical protein localization is separate
+    evidence; this assertion alone does not establish transport or compartment-specific flux.
 - id: edge-042
   subject: gomodel:3-HYDROXY-KYNURENINASE-RXN
   predicate: has_output
@@ -429,6 +723,14 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:3-HYDROXY-KYNURENINASE-RXN RO:0002234 gomodel:CHEBI_57972_3-HYDROXY-KYNURENINASE-RXN.
     source_locator: './YeastPathways_PWY-5651.json#/facts/41; endpoint types: /individuals/68/type;
       /individuals/16/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:25143
+    source_assertion: RHEA:25144 specifies coefficient 1 CHEBI:57972 among its products.
+    source_locator: http://rdf.rhea-db.org/25143_R rh:contains1 http://rdf.rhea-db.org/Participant_25143_compound_3361;
+      rh:compound http://rdf.rhea-db.org/Compound_3361
+  coefficient: 1
+  description: Exact balanced material role in the selected pathway direction; this does not
+    establish thermodynamic irreversibility, native net flux or individual isozyme specificity.
 - id: edge-043
   subject: gomodel:1.13.11.6-RXN
   predicate: has_input
@@ -438,6 +740,14 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:1.13.11.6-RXN RO:0002233 gomodel:CHEBI_15379_1.13.11.6-RXN.
     source_locator: './YeastPathways_PWY-5651.json#/facts/42; endpoint types: /individuals/67/type;
       /individuals/8/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:17953
+    source_assertion: RHEA:17954 specifies coefficient 1 CHEBI:15379 among its substrates.
+    source_locator: http://rdf.rhea-db.org/17953_L rh:contains1 http://rdf.rhea-db.org/Participant_17953_compound_1198;
+      rh:compound http://rdf.rhea-db.org/Compound_1198
+  coefficient: 1
+  description: Exact balanced material role in the selected pathway direction; this does not
+    establish thermodynamic irreversibility, native net flux or individual isozyme specificity.
 - id: edge-044
   subject: gomodel:KYNURENINE-3-MONOOXYGENASE-RXN
   predicate: has_output
@@ -448,6 +758,14 @@ mechanistic_edges:
       gomodel:CHEBI_15377_KYNURENINE-3-MONOOXYGENASE-RXN.
     source_locator: './YeastPathways_PWY-5651.json#/facts/43; endpoint types: /individuals/21/type;
       /individuals/3/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:20545
+    source_assertion: RHEA:20546 specifies coefficient 1 CHEBI:15377 among its products.
+    source_locator: http://rdf.rhea-db.org/20545_R rh:contains1 http://rdf.rhea-db.org/Participant_20545_compound_1283;
+      rh:compound http://rdf.rhea-db.org/Compound_1283
+  coefficient: 1
+  description: Exact balanced material role in the selected pathway direction; this does not
+    establish thermodynamic irreversibility, native net flux or individual isozyme specificity.
 - id: edge-045
   subject: gomodel:YeastPathways_PWY-5651/6a4c244800001147
   predicate: part_of
@@ -467,6 +785,14 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:RXN-8665 RO:0002234 gomodel:CHEBI_58629_RXN-8665.
     source_locator: './YeastPathways_PWY-5651.json#/facts/45; endpoint types: /individuals/22/type;
       /individuals/19/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:24536
+    source_assertion: RHEA:24537 specifies coefficient 1 CHEBI:58629 among its products.
+    source_locator: http://rdf.rhea-db.org/24536_R rh:contains1 http://rdf.rhea-db.org/Participant_24536_compound_3837;
+      rh:compound http://rdf.rhea-db.org/Compound_3837
+  coefficient: 1
+  description: Exact balanced material role in the selected pathway direction; this does not
+    establish thermodynamic irreversibility, native net flux or individual isozyme specificity.
 - id: edge-047
   subject: gomodel:YeastPathways_PWY-5651/6a4c244800001147
   predicate: has_output
@@ -477,139 +803,223 @@ mechanistic_edges:
       gomodel:CHEBI_57959_ARYLFORMAMIDASE-RXN.
     source_locator: './YeastPathways_PWY-5651.json#/facts/46; endpoint types: /individuals/70/type;
       /individuals/15/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:13009
+    source_assertion: RHEA:13010 specifies coefficient 1 CHEBI:57959 among its products.
+    source_locator: http://rdf.rhea-db.org/13009_R rh:contains1 http://rdf.rhea-db.org/Participant_13009_compound_2138;
+      rh:compound http://rdf.rhea-db.org/Compound_2138
+  coefficient: 1
+  description: Exact balanced material role in the selected pathway direction; this does not
+    establish thermodynamic irreversibility, native net flux or individual isozyme specificity.
 - id: location-48cbb8390a67
   subject: SGD:S000003786
   predicate: located_in
   object: GO:0005737
-  description: Physical protein location from reviewed UniProt. ECO:0000255 (HAMAP-Rule:MF_03019);
-    ECO:0000269 (PubMed:14562095)
+  description: Physical protein localization annotation. Tagged-protein localization does
+    not establish pathway flux, enzyme orientation or metabolite transport.
   evidence:
   - reference_id: UniProtKB:P47096
-    source_assertion: UniProtKB:P47096 annotates location Cytoplasm (SL-0086).
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/1960/comments/1/subcellularLocations/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: P47096 explicitly cross-references SGD:S000003786.
+    source_locator: /uniProtKBCrossReferences/22
   - reference_id: UniProtKB:P47096
-    source_assertion: UniProtKB:P47096 has the exact SGD cross-reference SGD:S000003786.
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/1960/uniProtKBCrossReferences/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: P47096 has SL-0086 location annotation; evidence ECO:0000255, ECO:0000269.
+    source_locator: /comments/5/subcellularLocations
 - id: location-272322ebd032
   subject: SGD:S000003786
   predicate: located_in
   object: GO:0005634
-  description: Physical protein location from reviewed UniProt. ECO:0000269 (PubMed:14562095)
+  description: Physical protein localization annotation. Tagged-protein localization does
+    not establish pathway flux, enzyme orientation or metabolite transport.
   evidence:
   - reference_id: UniProtKB:P47096
-    source_assertion: UniProtKB:P47096 annotates location Nucleus (SL-0191).
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/1960/comments/1/subcellularLocations/1;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: P47096 explicitly cross-references SGD:S000003786.
+    source_locator: /uniProtKBCrossReferences/22
   - reference_id: UniProtKB:P47096
-    source_assertion: UniProtKB:P47096 has the exact SGD cross-reference SGD:S000003786.
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/1960/uniProtKBCrossReferences/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: P47096 has SL-0191 location annotation; evidence ECO:0000269.
+    source_locator: /comments/5/subcellularLocations
+    eco_code: ECO:0000269
 - id: location-815c04a28bf2
   subject: SGD:S000000194
   predicate: located_in
   object: GO:0005741
-  description: Physical protein location from reviewed UniProt. ECO:0000255 (HAMAP-Rule:MF_03018);
-    ECO:0000269 (PubMed:14562095); ECO:0000269 (PubMed:14576278); ECO:0000269 (PubMed:16407407)
+  description: Physical protein localization annotation. Tagged-protein localization does
+    not establish pathway flux, enzyme orientation or metabolite transport. The outer-membrane
+    annotation does not specify the active-site-facing compartment.
   evidence:
   - reference_id: UniProtKB:P38169
-    source_assertion: UniProtKB:P38169 annotates location Mitochondrion outer membrane (SL-0172).
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/1305/comments/1/subcellularLocations/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: P38169 explicitly cross-references SGD:S000000194.
+    source_locator: /uniProtKBCrossReferences/28
   - reference_id: UniProtKB:P38169
-    source_assertion: UniProtKB:P38169 has the exact SGD cross-reference SGD:S000000194.
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/1305/uniProtKBCrossReferences/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: P38169 has SL-0172 location annotation; evidence ECO:0000255, ECO:0000269.
+    source_locator: /comments/4/subcellularLocations
 - id: location-e46b6915d6ad
   subject: SGD:S000004221
   predicate: located_in
   object: GO:0005737
-  description: Physical protein location from reviewed UniProt. ECO:0000255 (HAMAP-Rule:MF_03017);
-    ECO:0000269 (PubMed:14562095)
+  description: Physical protein localization annotation. Tagged-protein localization does
+    not establish pathway flux, enzyme orientation or metabolite transport.
   evidence:
   - reference_id: UniProtKB:Q05979
-    source_assertion: UniProtKB:Q05979 annotates location Cytoplasm (SL-0086).
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/2700/comments/1/subcellularLocations/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: Q05979 explicitly cross-references SGD:S000004221.
+    source_locator: /uniProtKBCrossReferences/18
   - reference_id: UniProtKB:Q05979
-    source_assertion: UniProtKB:Q05979 has the exact SGD cross-reference SGD:S000004221.
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/2700/uniProtKBCrossReferences/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: Q05979 has SL-0086 location annotation; evidence ECO:0000255, ECO:0000269.
+    source_locator: /comments/8/subcellularLocations
 - id: location-4261ed5b3e5f
   subject: SGD:S000004221
   predicate: located_in
   object: GO:0005634
-  description: Physical protein location from reviewed UniProt. ECO:0000269 (PubMed:14562095)
+  description: Physical protein localization annotation. Tagged-protein localization does
+    not establish pathway flux, enzyme orientation or metabolite transport.
   evidence:
   - reference_id: UniProtKB:Q05979
-    source_assertion: UniProtKB:Q05979 annotates location Nucleus (SL-0191).
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/2700/comments/1/subcellularLocations/1;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: Q05979 explicitly cross-references SGD:S000004221.
+    source_locator: /uniProtKBCrossReferences/18
   - reference_id: UniProtKB:Q05979
-    source_assertion: UniProtKB:Q05979 has the exact SGD cross-reference SGD:S000004221.
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/2700/uniProtKBCrossReferences/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: Q05979 has SL-0191 location annotation; evidence ECO:0000269.
+    source_locator: /comments/8/subcellularLocations
+    eco_code: ECO:0000269
 - id: cofactor-aad2d86e86e3
   subject: SGD:S000003786
   predicate: has_cofactor
   object: CHEBI:29033
-  description: 'UniProtKB reviewed (Swiss-Prot) annotation. UniProt evidence: not specified'
+  description: Source-scoped cofactor annotation; similarity, rule-based and ungraded support
+    remain distinct from direct occupancy measurements. The inspected nickel-bound Asp47 structure
+    does not directly verify physiological Fe2+ occupancy of the current Gly47 sequence; no
+    nickel cofactor is added. The recombinant Y3HAO structure contains nickel at metal sites;
+    the authors attribute this to apparent introduction during Ni-affinity purification.
   evidence:
   - reference_id: UniProtKB:P47096
-    source_assertion: UniProtKB:P47096 annotates CHEBI:29033 as a cofactor of this protein.
-    source_locator: 'https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_cofactor%2Corganism_id%2Ccc_caution
-      [sha256:1378282d22c5518215707964664b55946f468ba74a227a6ea1bbf27db69ddbc4] #/results/1960/comments/0/cofactors/0'
+    source_assertion: P47096 explicitly cross-references SGD:S000003786.
+    source_locator: /uniProtKBCrossReferences/22
   - reference_id: UniProtKB:P47096
-    source_assertion: UniProtKB:P47096 has the exact SGD cross-reference SGD:S000003786.
-    source_locator: 'https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_cofactor%2Corganism_id%2Ccc_caution
-      [sha256:1378282d22c5518215707964664b55946f468ba74a227a6ea1bbf27db69ddbc4] #/results/1960/uniProtKBCrossReferences/0'
+    source_assertion: P47096 annotates CHEBI:29033 cofactor; evidence unspecified.
+    source_locator: /comments/2/cofactors
+  - reference_id: PMID:16522801
+    quote: apparently introduced during the
+    source_locator: Materials and methods, Identification of the metal ion; Results and Discussion,
+      metal-site interpretation
 - id: cofactor-cdba6ef334fc
   subject: SGD:S000000194
   predicate: has_cofactor
   object: CHEBI:57692
-  description: 'UniProtKB reviewed (Swiss-Prot) annotation. UniProt evidence: ECO:0000269
-    (PubMed:29429898)'
+  description: Source-scoped cofactor annotation; similarity, rule-based and ungraded support
+    remain distinct from direct occupancy measurements. The yeast ΔKMO-394 crystal model contains
+    a bound FAD cofactor.
   evidence:
   - reference_id: UniProtKB:P38169
-    source_assertion: UniProtKB:P38169 annotates CHEBI:57692 as a cofactor of this protein.
-    source_locator: 'https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_cofactor%2Corganism_id%2Ccc_caution
-      [sha256:1378282d22c5518215707964664b55946f468ba74a227a6ea1bbf27db69ddbc4] #/results/1305/comments/0/cofactors/0'
+    source_assertion: P38169 explicitly cross-references SGD:S000000194.
+    source_locator: /uniProtKBCrossReferences/28
   - reference_id: UniProtKB:P38169
-    source_assertion: UniProtKB:P38169 has the exact SGD cross-reference SGD:S000000194.
-    source_locator: 'https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_cofactor%2Corganism_id%2Ccc_caution
-      [sha256:1378282d22c5518215707964664b55946f468ba74a227a6ea1bbf27db69ddbc4] #/results/1305/uniProtKBCrossReferences/0'
+    source_assertion: P38169 annotates CHEBI:57692 cofactor; evidence ECO:0000269.
+    source_locator: /comments/2/cofactors
+    eco_code: ECO:0000269
+  - reference_id: PMID:23575632
+    quote: and the bound FAD cofactor
+    source_locator: Main body paragraph 5; Figure 2 caption
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: Codon-optimized P38169 BNA4 deletion 394-460 expressed in BL21(DE3); FAD
+      supplied during purification. Tagged and tagless crystal preparations are described.
+      Structural occupancy does not establish physiological stoichiometry of full-length mitochondrial
+      Bna4.
+    evidence:
+    - reference_id: PMID:23575632
+      source_assertion: The yeast ΔKMO-394 crystal model contains a bound FAD cofactor.
+      source_locator: Main text paragraph 5; Figure 2 caption
 - id: cofactor-ca929e808ce7
   subject: SGD:S000003839
   predicate: has_cofactor
   object: CHEBI:30413
-  description: 'UniProtKB reviewed (Swiss-Prot) annotation. UniProt evidence: ECO:0000250
-    Binds 1 heme group per subunit. UniProt note evidence: ECO:0000250'
+  description: Source-scoped cofactor annotation; similarity, rule-based and ungraded support
+    remain distinct from direct occupancy measurements.
   evidence:
   - reference_id: UniProtKB:P47125
-    source_assertion: UniProtKB:P47125 annotates CHEBI:30413 as a cofactor of this protein.
-    source_locator: 'https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_cofactor%2Corganism_id%2Ccc_caution
-      [sha256:1378282d22c5518215707964664b55946f468ba74a227a6ea1bbf27db69ddbc4] #/results/3878/comments/0/cofactors/0;
-      /results/3878/comments/0/note'
+    source_assertion: P47125 explicitly cross-references SGD:S000003839.
+    source_locator: /uniProtKBCrossReferences/18
   - reference_id: UniProtKB:P47125
-    source_assertion: UniProtKB:P47125 has the exact SGD cross-reference SGD:S000003839.
-    source_locator: 'https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_cofactor%2Corganism_id%2Ccc_caution
-      [sha256:1378282d22c5518215707964664b55946f468ba74a227a6ea1bbf27db69ddbc4] #/results/3878/uniProtKBCrossReferences/0'
+    source_assertion: P47125 annotates CHEBI:30413 cofactor; evidence ECO:0000250.
+    source_locator: /comments/3/cofactors
+    eco_code: ECO:0000250
 - id: cofactor-6a3f18ce590a
   subject: SGD:S000004221
   predicate: has_cofactor
   object: CHEBI:597326
-  description: 'UniProtKB reviewed (Swiss-Prot) annotation. UniProt evidence: ECO:0000255
-    (HAMAP-Rule:MF_03017)'
+  description: Source-scoped cofactor annotation; similarity, rule-based and ungraded support
+    remain distinct from direct occupancy measurements.
   evidence:
   - reference_id: UniProtKB:Q05979
-    source_assertion: UniProtKB:Q05979 annotates CHEBI:597326 as a cofactor of this protein.
-    source_locator: 'https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_cofactor%2Corganism_id%2Ccc_caution
-      [sha256:1378282d22c5518215707964664b55946f468ba74a227a6ea1bbf27db69ddbc4] #/results/2700/comments/0/cofactors/0'
+    source_assertion: Q05979 explicitly cross-references SGD:S000004221.
+    source_locator: /uniProtKBCrossReferences/18
   - reference_id: UniProtKB:Q05979
-    source_assertion: UniProtKB:Q05979 has the exact SGD cross-reference SGD:S000004221.
-    source_locator: 'https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_cofactor%2Corganism_id%2Ccc_caution
-      [sha256:1378282d22c5518215707964664b55946f468ba74a227a6ea1bbf27db69ddbc4] #/results/2700/uniProtKBCrossReferences/0'
+    source_assertion: Q05979 annotates CHEBI:597326 cofactor; evidence ECO:0000255.
+    source_locator: /comments/3/cofactors
+    eco_code: ECO:0000255
+- id: bna2-to-bna7
+  subject: gomodel:RXN-8665
+  predicate: provides_input_for
+  object: gomodel:YeastPathways_PWY-5651/6a4c244800001147
+  evidence:
+  - reference_id: RHEA:24536
+    source_assertion: RHEA:24537 specifies coefficient 1 CHEBI:58629 among its products.
+    source_locator: http://rdf.rhea-db.org/24536_R rh:contains1 http://rdf.rhea-db.org/Participant_24536_compound_3837;
+      rh:compound http://rdf.rhea-db.org/Compound_3837
+  - reference_id: RHEA:13009
+    source_assertion: RHEA:13010 specifies coefficient 1 CHEBI:58629 among its substrates.
+    source_locator: http://rdf.rhea-db.org/13009_L rh:contains1 http://rdf.rhea-db.org/Participant_13009_compound_3837;
+      rh:compound http://rdf.rhea-db.org/Compound_3837
+  description: Conditional shared-intermediate supply between the annotated cytosolic contributions.
+    No physical channeling, pair-specific flux or transport between nucleus and cytosol is
+    asserted.
+- id: bna7-to-bna4
+  subject: gomodel:YeastPathways_PWY-5651/6a4c244800001147
+  predicate: causally_upstream_of
+  object: gomodel:KYNURENINE-3-MONOOXYGENASE-RXN
+  evidence:
+  - reference_id: RHEA:13009
+    source_assertion: RHEA:13010 specifies coefficient 1 CHEBI:57959 among its products.
+    source_locator: http://rdf.rhea-db.org/13009_R rh:contains1 http://rdf.rhea-db.org/Participant_13009_compound_2138;
+      rh:compound http://rdf.rhea-db.org/Compound_2138
+  - reference_id: RHEA:20545
+    source_assertion: RHEA:20546 specifies coefficient 1 CHEBI:57959 among its substrates.
+    source_locator: http://rdf.rhea-db.org/20545_L rh:contains1 http://rdf.rhea-db.org/Participant_20545_compound_2138;
+      rh:compound http://rdf.rhea-db.org/Compound_2138
+  description: Biochemical pathway order supported by matching product/substrate identities.
+    Bna4 outer-membrane orientation is unresolved, so this is not a direct material-transfer
+    or transport edge.
+- id: bna4-to-bna5
+  subject: gomodel:KYNURENINE-3-MONOOXYGENASE-RXN
+  predicate: causally_upstream_of
+  object: gomodel:3-HYDROXY-KYNURENINASE-RXN
+  evidence:
+  - reference_id: RHEA:20545
+    source_assertion: RHEA:20546 specifies coefficient 1 CHEBI:58125 among its products.
+    source_locator: http://rdf.rhea-db.org/20545_R rh:contains1 http://rdf.rhea-db.org/Participant_20545_compound_3128;
+      rh:compound http://rdf.rhea-db.org/Compound_3128
+  - reference_id: RHEA:25143
+    source_assertion: RHEA:25144 specifies coefficient 1 CHEBI:58125 among its substrates.
+    source_locator: http://rdf.rhea-db.org/25143_L rh:contains1 http://rdf.rhea-db.org/Participant_25143_compound_3128;
+      rh:compound http://rdf.rhea-db.org/Compound_3128
+  description: Biochemical pathway order supported by matching product/substrate identities.
+    Bna4 outer-membrane orientation is unresolved, so this is not a direct material-transfer
+    or transport edge.
+- id: bna5-to-bna1
+  subject: gomodel:3-HYDROXY-KYNURENINASE-RXN
+  predicate: provides_input_for
+  object: gomodel:1.13.11.6-RXN
+  evidence:
+  - reference_id: RHEA:25143
+    source_assertion: RHEA:25144 specifies coefficient 1 CHEBI:36559 among its products.
+    source_locator: http://rdf.rhea-db.org/25143_R rh:contains1 http://rdf.rhea-db.org/Participant_25143_compound_3600;
+      rh:compound http://rdf.rhea-db.org/Compound_3600
+  - reference_id: RHEA:17953
+    source_assertion: RHEA:17954 specifies coefficient 1 CHEBI:36559 among its substrates.
+    source_locator: http://rdf.rhea-db.org/17953_L rh:contains1 http://rdf.rhea-db.org/Participant_17953_compound_3600;
+      rh:compound http://rdf.rhea-db.org/Compound_3600
+  description: Conditional shared-intermediate supply between the annotated cytosolic contributions.
+    No physical channeling, pair-specific flux or transport between nucleus and cytosol is
+    asserted.
 source_mappings:
 - subject_id: SGD:S000003786
   subject_label: BNA1 Scer
@@ -619,7 +1029,7 @@ source_mappings:
   mapping_justification: semapv:UnspecifiedMatching
   confidence: '1.0'
   source_pathway_id: gomodel:YeastPathways_PWY-5651
-  source_element_id: '#/results/1960/uniProtKBCrossReferences/0'
+  source_element_id: https://rest.uniprot.org/uniprotkb/P47096.json#/uniProtKBCrossReferences/22
 - subject_id: SGD:S000000194
   subject_label: BNA4 Scer
   predicate_id: skos:exactMatch
@@ -628,7 +1038,7 @@ source_mappings:
   mapping_justification: semapv:UnspecifiedMatching
   confidence: '1.0'
   source_pathway_id: gomodel:YeastPathways_PWY-5651
-  source_element_id: '#/results/1305/uniProtKBCrossReferences/0'
+  source_element_id: https://rest.uniprot.org/uniprotkb/P38169.json#/uniProtKBCrossReferences/28
 - subject_id: SGD:S000003839
   subject_label: BNA2 Scer
   predicate_id: skos:exactMatch
@@ -637,7 +1047,7 @@ source_mappings:
   mapping_justification: semapv:UnspecifiedMatching
   confidence: '1.0'
   source_pathway_id: gomodel:YeastPathways_PWY-5651
-  source_element_id: '#/results/3878/uniProtKBCrossReferences/0'
+  source_element_id: https://rest.uniprot.org/uniprotkb/P47125.json#/uniProtKBCrossReferences/18
 - subject_id: SGD:S000002836
   subject_label: BNA7 Scer
   predicate_id: skos:exactMatch
@@ -646,7 +1056,7 @@ source_mappings:
   mapping_justification: semapv:UnspecifiedMatching
   confidence: '1.0'
   source_pathway_id: gomodel:YeastPathways_PWY-5651
-  source_element_id: '#/results/4112/uniProtKBCrossReferences/0'
+  source_element_id: https://rest.uniprot.org/uniprotkb/Q04066.json#/uniProtKBCrossReferences/20
 - subject_id: SGD:S000004221
   subject_label: BNA5 Scer
   predicate_id: skos:exactMatch
@@ -655,43 +1065,160 @@ source_mappings:
   mapping_justification: semapv:UnspecifiedMatching
   confidence: '1.0'
   source_pathway_id: gomodel:YeastPathways_PWY-5651
-  source_element_id: '#/results/2700/uniProtKBCrossReferences/0'
+  source_element_id: https://rest.uniprot.org/uniprotkb/Q05979.json#/uniProtKBCrossReferences/18
 references:
 - id: gomodel:YeastPathways_PWY-5651
   title: GO-CAM L-tryptophan degradation model YeastPathways_PWY-5651
   url: https://current.geneontology.org/products/json/noctua-models-json.tgz
   source_sha256: 7a6999245e9265f2167d6e47c7565adb17433ad26611f1a877dc79564279523b
-  source_version: Pinned Noctua JSON archive; model date 2026-07-10; member ./YeastPathways_PWY-5651.json
+  source_version: Exact original Noctua archive; whole selected model metadata, individuals
+    and fact/evidence pairs inspected and replayed. GO_REF:0000123/ECO:0000245 denotes computational
+    assertions. One retained fact has no evidence individual; no ECO code is imputed to it.
+    Native and modified facts remain separately traceable.
 - id: UniProtKB:P47096
-  title: Reviewed UniProtKB P47096 location annotations
-  url: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id
-  source_version: UniProt release 2026_03
-  source_sha256: 95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+  title: Reviewed P47096 identity and mechanistic annotations
+  url: https://rest.uniprot.org/uniprotkb/P47096.json
+  source_sha256: 6768903bb664ee1f9ff09c4e4d15034c2581a8742beed9795dee25cdb734961a
+  source_version: Exact individual UniProt JSON entry version 197. Selected identity, sequence,
+    functional, catalytic, cofactor, location, feature and reference fields inspected. Evidence
+    grades remain source-specific. Exact S288C mapping does not prove equivalence to each
+    experimental construct.
 - id: UniProtKB:P38169
-  title: Reviewed UniProtKB P38169 location annotations
-  url: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id
-  source_version: UniProt release 2026_03
-  source_sha256: 95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+  title: Reviewed P38169 identity and mechanistic annotations
+  url: https://rest.uniprot.org/uniprotkb/P38169.json
+  source_sha256: ee466987bc611f3e58770fece67eb16a8f1a0e06bf9e59cac8a0576fa5cf0692
+  source_version: Exact individual UniProt JSON entry version 205. Selected identity, sequence,
+    functional, catalytic, cofactor, location, feature and reference fields inspected. Evidence
+    grades remain source-specific. Exact S288C mapping does not prove equivalence to each
+    experimental construct.
 - id: UniProtKB:P47039
-  title: Reviewed UniProtKB P47039 location annotations
-  url: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id
-  source_version: UniProt release 2026_03
-  source_sha256: 95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+  title: Reviewed P47039 identity and mechanistic annotations
+  url: https://rest.uniprot.org/uniprotkb/P47039.json
+  source_sha256: 497e21fe5ab119afb3023c8b59ada8080c23b8beb57393c1ff918375e87feb57
+  source_version: Exact individual UniProt JSON entry version 203. Selected identity, sequence,
+    functional, catalytic, cofactor, location, feature and reference fields inspected. Evidence
+    grades remain source-specific. Exact S288C mapping does not prove equivalence to each
+    experimental construct.
 - id: UniProtKB:Q05979
-  title: Reviewed UniProtKB Q05979 location annotations
-  url: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id
-  source_version: UniProt release 2026_03
-  source_sha256: 95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+  title: Reviewed Q05979 identity and mechanistic annotations
+  url: https://rest.uniprot.org/uniprotkb/Q05979.json
+  source_sha256: 281e509a9975d630de6ac4dfdce42013ced0d9581b63625e7db2241da4951c6a
+  source_version: Exact individual UniProt JSON entry version 185. Selected identity, sequence,
+    functional, catalytic, cofactor, location, feature and reference fields inspected. Evidence
+    grades remain source-specific. Exact S288C mapping does not prove equivalence to each
+    experimental construct.
 - id: UniProtKB:Q04066
-  title: 'Reviewed UniProt Q04066: catalytic-function assertions'
-  url: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_catalytic_activity%2Ccc_function%2Ccc_caution%2Corganism_id
-  source_version: '2026_03'
-  source_sha256: 9600fe7f1e55a4f51554b244607a706b1604904dc71de8960b2f399bf75b0c7c
+  title: Reviewed Q04066 identity and mechanistic annotations
+  url: https://rest.uniprot.org/uniprotkb/Q04066.json
+  source_sha256: b1eba72cd4274b8d44a5d7ee32e5621b5c992f65efcef2505b6c69c3c809e1d7
+  source_version: Exact individual UniProt JSON entry version 167. Selected identity, sequence,
+    functional, catalytic, cofactor, location, feature and reference fields inspected. Evidence
+    grades remain source-specific. Exact S288C mapping does not prove equivalence to each
+    experimental construct.
 - id: UniProtKB:P47125
-  title: UniProtKB P47125 cofactor annotations
-  url: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_cofactor%2Corganism_id%2Ccc_caution
-  source_version: '2026_03'
-  source_sha256: 1378282d22c5518215707964664b55946f468ba74a227a6ea1bbf27db69ddbc4
+  title: Reviewed P47125 identity and mechanistic annotations
+  url: https://rest.uniprot.org/uniprotkb/P47125.json
+  source_sha256: 81b36b31650254830d701e9b01b23d5d3255c3d665003ea54c82db8684082c1b
+  source_version: Exact individual UniProt JSON entry version 179. Selected identity, sequence,
+    functional, catalytic, cofactor, location, feature and reference fields inspected. Evidence
+    grades remain source-specific. Exact S288C mapping does not prove equivalence to each
+    experimental construct.
+- id: PMID:9539135
+  title: The yeast gene YJR025c encodes a 3-hydroxyanthranilic acid dioxygenase and is involved
+    in nicotinic acid biosynthesis.
+  url: https://doi.org/10.1016/s0014-5793(98)00153-7
+  source_sha256: 578eab2436ba53fb1559184985b42d560b55adec278868024e5196c31400f986
+  source_version: Original Europe PMC core JSON; complete abstract and metadata inspected.
+    Full text unavailable or not selected; strain, construct and assay details absent from
+    the abstract remain unresolved.
+- id: PMID:18205391
+  title: Identification of formyl kynurenine formamidase and kynurenine aminotransferase from
+    Saccharomyces cerevisiae using crystallographic, bioinformatic and biochemical evidence.
+  url: https://doi.org/10.1021/bi701172v
+  source_sha256: 3002dd9a76ddf1735dd61a517b0283a552ed2a81aceeb83b432faf8c8706c7df
+  source_version: Original Europe PMC core JSON; complete abstract and metadata inspected.
+    Full text unavailable or not selected; strain, construct and assay details absent from
+    the abstract remain unresolved.
+- id: PMID:21170645
+  title: Molecular evolution and characterization of fungal indoleamine 2,3-dioxygenases.
+  url: https://doi.org/10.1007/s00239-010-9412-5
+  source_sha256: f1a3cc9b5ca7df4b25873d6ad7ae85d8be09241f6179dbe5edea6a6cc41af6c8
+  source_version: Original Europe PMC core JSON; complete abstract and metadata inspected.
+    Full text unavailable or not selected; strain, construct and assay details absent from
+    the abstract remain unresolved.
+- id: PMID:12062417
+  title: Aerobic and anaerobic NAD+ metabolism in Saccharomyces cerevisiae.
+  url: https://doi.org/10.1016/s0014-5793(02)02585-1
+  source_sha256: 0a29b7b4c1f38ed2c0963a40035aa540c96ea825d9ab50abb356c8ef197881ef
+  source_version: Original Europe PMC core JSON; complete abstract and metadata inspected.
+    Full text unavailable or not selected; strain, construct and assay details absent from
+    the abstract remain unresolved.
+- id: PMID:29429898
+  title: Structural Basis for Inhibitor-Induced Hydrogen Peroxide Production by Kynurenine
+    3-Monooxygenase.
+  url: https://doi.org/10.1016/j.chembiol.2018.01.008
+  source_sha256: 4548a53e5bac9733b8f07bb6bb04264f5865bf9d665f3115414c880dd0035651
+  source_version: Original Europe PMC core JSON; complete abstract and metadata inspected.
+    Full text unavailable or not selected; strain, construct and assay details absent from
+    the abstract remain unresolved.
+- id: PMID:23575632
+  title: Structural basis of kynurenine 3-monooxygenase inhibition.
+  url: https://doi.org/10.1038/nature12039
+  source_sha256: 6f9c23c9d11d8e53a4cfbc10ba4fc2ef0795ab22e5da03b21d53d22ec9d94f11
+  source_version: Original Europe PMC XML. All main text, four figure captions and Table 1
+    text inspected; figure pixels and supplements unread. Codon-optimized P38169 BNA4 in BL21(DE3),
+    active C-terminal deletion 394-460; HPLC verifies 3-hydroxykynurenine. Tagless crystallization
+    also reported; activity assay tag state not fully resolved. Substrate placement is modeled.
+- id: PMID:16522801
+  title: 'Crystal structure of 3-hydroxyanthranilic acid 3,4-dioxygenase from Saccharomyces
+    cerevisiae: a special subgroup of the type III extradiol dioxygenases.'
+  url: https://doi.org/10.1110/ps.051967906
+  source_sha256: 8b4eb02784c534b7398978e062800345f60b20989bfcfc2cfdff523d52f78efb
+  source_version: Original PMC article HTML. Main text through Materials and Methods and figure
+    captions inspected; Table 1 image, figure pixels and supplements unread. N-terminal 6His
+    BNA1 in BL21(DE3), genomic donor unspecified. Nickel introduced during affinity purification;
+    Asp47 structure differs from current P47096 Gly47. Mechanistic substrate placement is
+    modeled, not an observed intermediate.
+- id: RHEA:13009
+  title: RHEA:13009 verified reaction chemistry
+  url: https://ftp.expasy.org/databases/rhea/rdf/rhea.rdf.gz
+  source_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  source_version: Original Rhea 142 RDF; selected directional material roles and ChEBI 255
+    elemental/charge balances inspected. BNA1 native CHEBI:994 plus H(+) differs in protonation
+    from CHEBI:77612 and independently balances; native endpoints are retained. Chemistry
+    does not establish catalyst specificity or flux.
+- id: RHEA:17953
+  title: RHEA:17953 verified reaction chemistry
+  url: https://ftp.expasy.org/databases/rhea/rdf/rhea.rdf.gz
+  source_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  source_version: Original Rhea 142 RDF; selected directional material roles and ChEBI 255
+    elemental/charge balances inspected. BNA1 native CHEBI:994 plus H(+) differs in protonation
+    from CHEBI:77612 and independently balances; native endpoints are retained. Chemistry
+    does not establish catalyst specificity or flux.
+- id: RHEA:20545
+  title: RHEA:20545 verified reaction chemistry
+  url: https://ftp.expasy.org/databases/rhea/rdf/rhea.rdf.gz
+  source_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  source_version: Original Rhea 142 RDF; selected directional material roles and ChEBI 255
+    elemental/charge balances inspected. BNA1 native CHEBI:994 plus H(+) differs in protonation
+    from CHEBI:77612 and independently balances; native endpoints are retained. Chemistry
+    does not establish catalyst specificity or flux.
+- id: RHEA:24536
+  title: RHEA:24536 verified reaction chemistry
+  url: https://ftp.expasy.org/databases/rhea/rdf/rhea.rdf.gz
+  source_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  source_version: Original Rhea 142 RDF; selected directional material roles and ChEBI 255
+    elemental/charge balances inspected. BNA1 native CHEBI:994 plus H(+) differs in protonation
+    from CHEBI:77612 and independently balances; native endpoints are retained. Chemistry
+    does not establish catalyst specificity or flux.
+- id: RHEA:25143
+  title: RHEA:25143 verified reaction chemistry
+  url: https://ftp.expasy.org/databases/rhea/rdf/rhea.rdf.gz
+  source_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  source_version: Original Rhea 142 RDF; selected directional material roles and ChEBI 255
+    elemental/charge balances inspected. BNA1 native CHEBI:994 plus H(+) differs in protonation
+    from CHEBI:77612 and independently balances; native endpoints are retained. Chemistry
+    does not establish catalyst specificity or flux.
 curation_history:
 - timestamp: '2026-10-05T06:05:08Z'
   curator: Codex

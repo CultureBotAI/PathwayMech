@@ -1,8 +1,23 @@
 id: gomodel:YeastPathways_PWY3O-4
 label: carnitine shuttle
-description: The carnitine shuttle in Saccharomyces cerevisiae S288C uses CAT2, YAT1, and
-  YAT2 carnitine O-acetyltransferase activities to interconvert acetyl-CoA and (R)-carnitine
-  with O-acetyl-L-carnitine and coenzyme A.
+description: 'The Saccharomyces cerevisiae carnitine shuttle interconverts acetyl-CoA and
+  acetylcarnitine. CAT2 mitochondrial and peroxisomal forms are distinguished, and Crc1 supplies
+  an explicitly scoped inner-membrane carnitine/acetylcarnitine exchange. All acetyltransferase
+  equations retain balanced native endpoints; transport uses the issued GO molecular function,
+  specialized to the acetyl substrate.
+
+
+  YAT1 has mitochondrial association/activity evidence, but exact inner versus outer membrane
+  topology conflicts across sources. Its location is therefore stated conservatively. YAT2
+  retains a visibly disputed computational catalyst assignment: an older whole-cell extract
+  assay was positive, whereas repeated later assays were below detection. Genetic requirement
+  does not resolve intrinsic catalytic activity; its downstream causal handoff is removed.
+
+
+  Two conditional connections join Crc1 exchange with matrix-side CAT2 chemistry. Existing
+  broad pathway ordering does not identify peroxisomal exit or outer-mitochondrial transfer.
+  Engineered 2016 outward flux is not generalized to unmodified S288C. Transport boundaries,
+  YAT2 catalysis and exact experimental allele equivalence remain evidence-limited.'
 pathway_type: carnitine-shuttle
 taxa:
 - id: NCBITaxon:559292
@@ -44,21 +59,36 @@ participants:
 - id: GO:0005737
   label: cytoplasm
   category: cellular_component
+- id: SGD:S000005626
+  label: CRC1
+  category: protein
+- id: GO:0005759
+  label: mitochondrial matrix
+  category: cellular_component
+- id: GO:0005739
+  label: mitochondrion
+  category: cellular_component
 reactions:
 - id: gomodel:CARNITINE-O-ACETYLTRANSFERASE-RXN
-  label: L-carnitine + acetyl-CoA <=> <i>O</i>-acetyl-L-carnitine + coenzyme A
+  label: (R)-carnitine + acetyl-CoA -> O-acetyl-L-carnitine + coenzyme A
   category: molecular_activity
+  direction: left_to_right
 - id: gomodel:RXN3O-37
-  label: L-carnitine<SUB>[mitochondrial lumen]</SUB> + acetyl-CoA<SUB>[mitochondrial lumen]</SUB>
-    <- <i>O</i>-acetyl-L-carnitine<SUB>[mitochondrial lumen]</SUB> + coenzyme A<SUB>[mitochondrial
-    lumen]</SUB>
+  label: O-acetyl-L-carnitine + coenzyme A -> (R)-carnitine + acetyl-CoA
   category: molecular_activity
+  direction: left_to_right
 - id: gomodel:YeastPathways_PWY3O-4/6a46ef0600000733
-  label: carnitine O-acetyltransferase activity
+  label: (R)-carnitine + acetyl-CoA -> O-acetyl-L-carnitine + coenzyme A
   category: molecular_activity
+  direction: left_to_right
 - id: gomodel:YeastPathways_PWY3O-4/6a46ef0600000742
-  label: carnitine O-acetyltransferase activity
+  label: (R)-carnitine + acetyl-CoA -> O-acetyl-L-carnitine + coenzyme A
   category: molecular_activity
+  direction: left_to_right
+- id: GO:0005476
+  label: L-carnitine:O-acyl-L-carnitine antiporter activity
+  category: molecular_activity
+  direction: left_to_right
 mechanistic_edges:
 - id: edge-001
   subject: SGD:S000004506
@@ -70,6 +100,41 @@ mechanistic_edges:
       gomodel:YML042W-MONOMER_CARNITINE-O-ACETYLTRANSFERASE-RXN_controller.
     source_locator: './YeastPathways_PWY3O-4.json#/facts/0; endpoint types: /individuals/0/type;
       /individuals/10/type'
+    eco_code: ECO:0000245
+  - reference_id: UniProtKB:P32796
+    source_assertion: P32796 explicitly cross-references SGD:S000004506.
+    source_locator: /uniProtKBCrossReferences/18
+  - reference_id: UniProtKB:P32796
+    source_assertion: P32796 assigns RHEA:21136 catalytic activity; evidence ECO:0000269.
+    source_locator: /comments/1/reaction
+    eco_code: ECO:0000269
+  - reference_id: PMID:7628448
+    quote: Both proteins are encoded by the same gene
+    source_locator: /resultList/result/0/abstractText
+  - reference_id: PMID:8420957
+    quote: acetylcarnitine content
+    source_locator: /resultList/result/0/abstractText
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: molecular_state
+    description: Peroxisomal P32796-2 molecular form from current UniProt alternative-initiation
+      annotation. Exact Met23 start is curator-inferred. Original 1993 sequence conflicts
+      and uninspected full primary methods prevent an exact experimental S288C allele claim.
+    evidence:
+    - &id003
+      reference_id: UniProtKB:P32796
+      source_assertion: P32796 has mitochondrial and peroxisomal isoforms; mitochondrial orientation
+        is matrix-side.
+      source_locator: /comments/2; /comments/3; /comments/4
+    - reference_id: PMID:7628448
+      source_assertion: A single yeast CAT gene supplies mitochondrial and peroxisomal carnitine
+        acetyltransferases, with targeting influenced by alternative initiation/transcripts.
+      source_locator: /resultList/result/0/abstractText
+  description: Conditional peroxisomal acetylcarnitine formation by CAT2. Isoform assignment
+    is separate from reversible reaction chemistry and does not establish measured compartment-specific
+    flux. A single yeast CAT gene supplies mitochondrial and peroxisomal carnitine acetyltransferases,
+    with targeting influenced by alternative initiation/transcripts. CAT disruption reduces
+    carnitine acetyltransferase activity and acetylcarnitine levels.
 - id: edge-002
   subject: gomodel:YeastPathways_PWY3O-4/6a46ef0600000742
   predicate: has_input
@@ -80,6 +145,15 @@ mechanistic_edges:
       gomodel:YeastPathways_PWY3O-4/6a46ef0600000744.
     source_locator: './YeastPathways_PWY3O-4.json#/facts/1; endpoint types: /individuals/33/type;
       /individuals/35/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:21136
+    source_assertion: RHEA:21137 specifies coefficient 1 CHEBI:57288 among its substrates.
+    source_locator: http://rdf.rhea-db.org/21136_L rh:contains1 http://rdf.rhea-db.org/Participant_21136_compound_4271;
+      rh:compound http://rdf.rhea-db.org/Compound_4271
+  coefficient: 1
+  description: Exact balanced material role in the selected pathway direction; this does not
+    establish thermodynamic irreversibility, native net flux or individual isozyme specificity.
+    The YAT2 catalyst assignment for this otherwise valid chemistry remains disputed.
 - id: edge-003
   subject: SGD:S000000080
   predicate: enables
@@ -90,6 +164,21 @@ mechanistic_edges:
       gomodel:YeastPathways_PWY3O-4/6a46ef0600000739.
     source_locator: './YeastPathways_PWY3O-4.json#/facts/2; endpoint types: /individuals/26/type;
       /individuals/31/type'
+    eco_code: ECO:0000245
+  - reference_id: UniProtKB:P80235
+    source_assertion: P80235 explicitly cross-references SGD:S000000080.
+    source_locator: /uniProtKBCrossReferences/19
+  - reference_id: UniProtKB:P80235
+    source_assertion: P80235 assigns RHEA:21136 catalytic activity; evidence unspecified.
+    source_locator: /comments/1/reaction
+  - reference_id: PMID:8262985
+    quote: binds to mitochondria in a protease-sensitive location
+    source_locator: /resultList/result/0/abstractText
+  description: YAT1 assignment has mitochondrial fraction/activity evidence, while current
+    catalytic annotation has no explicit evidence grade. Exact inner versus outer membrane
+    placement conflicts across sources. No purified native S288C kinetic claim or membrane
+    transfer is inferred. YAT1 disruption decreases carnitine acetyltransferase activity of
+    intact mitochondria; the in-vitro mitochondrial association is protease-sensitive.
 - id: edge-004
   subject: gomodel:YeastPathways_PWY3O-4/6a46ef0600000742
   predicate: has_input
@@ -100,6 +189,15 @@ mechanistic_edges:
       gomodel:YeastPathways_PWY3O-4/6a46ef0600000743.
     source_locator: './YeastPathways_PWY3O-4.json#/facts/3; endpoint types: /individuals/33/type;
       /individuals/34/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:21136
+    source_assertion: RHEA:21137 specifies coefficient 1 CHEBI:16347 among its substrates.
+    source_locator: http://rdf.rhea-db.org/21136_L rh:contains1 http://rdf.rhea-db.org/Participant_21136_compound_4231;
+      rh:compound http://rdf.rhea-db.org/Compound_4231
+  coefficient: 1
+  description: Exact balanced material role in the selected pathway direction; this does not
+    establish thermodynamic irreversibility, native net flux or individual isozyme specificity.
+    The YAT2 catalyst assignment for this otherwise valid chemistry remains disputed.
 - id: edge-005
   subject: gomodel:YeastPathways_PWY3O-4/6a46ef0600000742
   predicate: has_output
@@ -110,6 +208,15 @@ mechanistic_edges:
       gomodel:YeastPathways_PWY3O-4/6a46ef0600000746.
     source_locator: './YeastPathways_PWY3O-4.json#/facts/4; endpoint types: /individuals/33/type;
       /individuals/37/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:21136
+    source_assertion: RHEA:21137 specifies coefficient 1 CHEBI:57589 among its products.
+    source_locator: http://rdf.rhea-db.org/21136_R rh:contains1 http://rdf.rhea-db.org/Participant_21136_compound_3938;
+      rh:compound http://rdf.rhea-db.org/Compound_3938
+  coefficient: 1
+  description: Exact balanced material role in the selected pathway direction; this does not
+    establish thermodynamic irreversibility, native net flux or individual isozyme specificity.
+    The YAT2 catalyst assignment for this otherwise valid chemistry remains disputed.
 - id: edge-006
   subject: gomodel:YeastPathways_PWY3O-4/6a46ef0600000742
   predicate: has_output
@@ -120,6 +227,15 @@ mechanistic_edges:
       gomodel:YeastPathways_PWY3O-4/6a46ef0600000745.
     source_locator: './YeastPathways_PWY3O-4.json#/facts/5; endpoint types: /individuals/33/type;
       /individuals/36/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:21136
+    source_assertion: RHEA:21137 specifies coefficient 1 CHEBI:57287 among its products.
+    source_locator: http://rdf.rhea-db.org/21136_R rh:contains1 http://rdf.rhea-db.org/Participant_21136_compound_1264;
+      rh:compound http://rdf.rhea-db.org/Compound_1264
+  coefficient: 1
+  description: Exact balanced material role in the selected pathway direction; this does not
+    establish thermodynamic irreversibility, native net flux or individual isozyme specificity.
+    The YAT2 catalyst assignment for this otherwise valid chemistry remains disputed.
 - id: edge-007
   subject: gomodel:CARNITINE-O-ACETYLTRANSFERASE-RXN
   predicate: part_of
@@ -130,6 +246,7 @@ mechanistic_edges:
       gomodel:YeastPathways_PWY3O-4/YeastPathways_PWY3O-4.
     source_locator: './YeastPathways_PWY3O-4.json#/facts/6; endpoint types: /individuals/0/type;
       /individuals/25/type'
+    eco_code: ECO:0000245
 - id: edge-008
   subject: gomodel:RXN3O-37
   predicate: has_input
@@ -139,6 +256,14 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:RXN3O-37 RO:0002233 gomodel:CHEBI_57589_RXN3O-37.
     source_locator: './YeastPathways_PWY3O-4.json#/facts/7; endpoint types: /individuals/9/type;
       /individuals/8/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:21136
+    source_assertion: RHEA:21138 specifies coefficient 1 CHEBI:57589 among its substrates.
+    source_locator: http://rdf.rhea-db.org/21136_R rh:contains1 http://rdf.rhea-db.org/Participant_21136_compound_3938;
+      rh:compound http://rdf.rhea-db.org/Compound_3938
+  coefficient: 1
+  description: Exact balanced material role in the selected pathway direction; this does not
+    establish thermodynamic irreversibility, native net flux or individual isozyme specificity.
 - id: edge-009
   subject: gomodel:YeastPathways_PWY3O-4/6a46ef0600000742
   predicate: part_of
@@ -149,6 +274,9 @@ mechanistic_edges:
       gomodel:YeastPathways_PWY3O-4/YeastPathways_PWY3O-4.
     source_locator: './YeastPathways_PWY3O-4.json#/facts/8; endpoint types: /individuals/33/type;
       /individuals/25/type'
+    eco_code: ECO:0000245
+  description: Imported pathway membership for a disputed YAT2 catalytic assignment; not proof
+    of intrinsic acetyltransferase activity.
 - id: edge-010
   subject: gomodel:YeastPathways_PWY3O-4/6a46ef0600000733
   predicate: has_input
@@ -159,6 +287,14 @@ mechanistic_edges:
       gomodel:YeastPathways_PWY3O-4/6a46ef0600000735.
     source_locator: './YeastPathways_PWY3O-4.json#/facts/9; endpoint types: /individuals/26/type;
       /individuals/28/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:21136
+    source_assertion: RHEA:21137 specifies coefficient 1 CHEBI:57288 among its substrates.
+    source_locator: http://rdf.rhea-db.org/21136_L rh:contains1 http://rdf.rhea-db.org/Participant_21136_compound_4271;
+      rh:compound http://rdf.rhea-db.org/Compound_4271
+  coefficient: 1
+  description: Exact balanced material role in the selected pathway direction; this does not
+    establish thermodynamic irreversibility, native net flux or individual isozyme specificity.
 - id: edge-011
   subject: SGD:S000000826
   predicate: enables
@@ -169,6 +305,40 @@ mechanistic_edges:
       gomodel:YeastPathways_PWY3O-4/6a46ef0600000749.
     source_locator: './YeastPathways_PWY3O-4.json#/facts/10; endpoint types: /individuals/33/type;
       /individuals/38/type'
+    eco_code: ECO:0000245
+  - reference_id: UniProtKB:P40017
+    source_assertion: P40017 explicitly cross-references SGD:S000000826.
+    source_locator: /uniProtKBCrossReferences/17
+  - reference_id: UniProtKB:P40017
+    source_assertion: P40017 assigns RHEA:21136 catalytic activity; evidence ECO:0000305.
+    source_locator: /comments/1/reaction
+    eco_code: ECO:0000305
+  - &id001
+    reference_id: PMID:11329169
+    source_assertion: Figure 3 compares FY23 and yat2-deletion whole-cell extracts prepared
+      from equal cell numbers; the deletion lowers the reported carnitine acetyltransferase
+      readout.
+    source_locator: Printed p593 Figure 3 and legend; Methods, Carnitine acetyltransferase
+      assay
+  - &id002
+    reference_id: PMID:27143389
+    source_assertion: YAT2 and YAT2(P58R) single-copy and multicopy expression assays are
+      below 0.01 micromol/mg/min; an ethanol-grown cat2 yat1 deletion strain is also below
+      detection.
+    source_locator: Table 4; Results, Yat2 activity; Discussion, earlier assay normalization
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: 2001 FY23 whole-cell extracts after 3% ethanol growth, equal cell numbers
+      and coupled UV assay, without protein normalization. 2016 CEN.PK single/multicopy YAT2
+      or P58R and ethanol-grown cat2Δyat1Δ assays were negative. No purified active Yat2 demonstrated.
+    evidence:
+    - *id001
+    - *id002
+  description: Disputed computational catalyst assignment retained with explicit opposing
+    evidence. Genetic requirement and the 2001 extract readout do not isolate intrinsic Yat2
+    catalysis; repeated 2016 assays were negative. Instability, regulatory and heteromeric
+    explanations remain hypotheses. The downstream causal handoff is removed.
 - id: edge-013
   subject: gomodel:YeastPathways_PWY3O-4/6a46ef0600000733
   predicate: has_output
@@ -179,6 +349,14 @@ mechanistic_edges:
       gomodel:YeastPathways_PWY3O-4/6a46ef0600000737.
     source_locator: './YeastPathways_PWY3O-4.json#/facts/12; endpoint types: /individuals/26/type;
       /individuals/30/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:21136
+    source_assertion: RHEA:21137 specifies coefficient 1 CHEBI:57589 among its products.
+    source_locator: http://rdf.rhea-db.org/21136_R rh:contains1 http://rdf.rhea-db.org/Participant_21136_compound_3938;
+      rh:compound http://rdf.rhea-db.org/Compound_3938
+  coefficient: 1
+  description: Exact balanced material role in the selected pathway direction; this does not
+    establish thermodynamic irreversibility, native net flux or individual isozyme specificity.
 - id: edge-014
   subject: gomodel:YeastPathways_PWY3O-4/6a46ef0600000733
   predicate: has_output
@@ -189,6 +367,14 @@ mechanistic_edges:
       gomodel:YeastPathways_PWY3O-4/6a46ef0600000736.
     source_locator: './YeastPathways_PWY3O-4.json#/facts/13; endpoint types: /individuals/26/type;
       /individuals/29/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:21136
+    source_assertion: RHEA:21137 specifies coefficient 1 CHEBI:57287 among its products.
+    source_locator: http://rdf.rhea-db.org/21136_R rh:contains1 http://rdf.rhea-db.org/Participant_21136_compound_1264;
+      rh:compound http://rdf.rhea-db.org/Compound_1264
+  coefficient: 1
+  description: Exact balanced material role in the selected pathway direction; this does not
+    establish thermodynamic irreversibility, native net flux or individual isozyme specificity.
 - id: edge-015
   subject: gomodel:RXN3O-37
   predicate: part_of
@@ -198,6 +384,7 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:RXN3O-37 BFO:0000050 gomodel:YeastPathways_PWY3O-4/YeastPathways_PWY3O-4.
     source_locator: './YeastPathways_PWY3O-4.json#/facts/14; endpoint types: /individuals/9/type;
       /individuals/25/type'
+    eco_code: ECO:0000245
 - id: edge-016
   subject: gomodel:YeastPathways_PWY3O-4/6a46ef0600000733
   predicate: part_of
@@ -208,6 +395,7 @@ mechanistic_edges:
       gomodel:YeastPathways_PWY3O-4/YeastPathways_PWY3O-4.
     source_locator: './YeastPathways_PWY3O-4.json#/facts/15; endpoint types: /individuals/26/type;
       /individuals/25/type'
+    eco_code: ECO:0000245
 - id: edge-017
   subject: gomodel:CARNITINE-O-ACETYLTRANSFERASE-RXN
   predicate: has_output
@@ -218,6 +406,14 @@ mechanistic_edges:
       gomodel:CHEBI_57287_CARNITINE-O-ACETYLTRANSFERASE-RXN.
     source_locator: './YeastPathways_PWY3O-4.json#/facts/16; endpoint types: /individuals/0/type;
       /individuals/3/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:21136
+    source_assertion: RHEA:21137 specifies coefficient 1 CHEBI:57287 among its products.
+    source_locator: http://rdf.rhea-db.org/21136_R rh:contains1 http://rdf.rhea-db.org/Participant_21136_compound_1264;
+      rh:compound http://rdf.rhea-db.org/Compound_1264
+  coefficient: 1
+  description: Exact balanced material role in the selected pathway direction; this does not
+    establish thermodynamic irreversibility, native net flux or individual isozyme specificity.
 - id: edge-018
   subject: gomodel:YeastPathways_PWY3O-4/6a46ef0600000733
   predicate: causally_upstream_of
@@ -228,6 +424,10 @@ mechanistic_edges:
       gomodel:RXN3O-37.
     source_locator: './YeastPathways_PWY3O-4.json#/facts/17; endpoint types: /individuals/26/type;
       /individuals/9/type'
+    eco_code: ECO:0000245
+  description: Broad computational pathway ordering with membrane-transfer gaps. This edge
+    does not assert direct substrate channeling or identify peroxisomal/outer-mitochondrial
+    transport.
 - id: edge-019
   subject: gomodel:CARNITINE-O-ACETYLTRANSFERASE-RXN
   predicate: has_output
@@ -238,6 +438,14 @@ mechanistic_edges:
       gomodel:CHEBI_57589_CARNITINE-O-ACETYLTRANSFERASE-RXN.
     source_locator: './YeastPathways_PWY3O-4.json#/facts/18; endpoint types: /individuals/0/type;
       /individuals/7/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:21136
+    source_assertion: RHEA:21137 specifies coefficient 1 CHEBI:57589 among its products.
+    source_locator: http://rdf.rhea-db.org/21136_R rh:contains1 http://rdf.rhea-db.org/Participant_21136_compound_3938;
+      rh:compound http://rdf.rhea-db.org/Compound_3938
+  coefficient: 1
+  description: Exact balanced material role in the selected pathway direction; this does not
+    establish thermodynamic irreversibility, native net flux or individual isozyme specificity.
 - id: edge-020
   subject: gomodel:RXN3O-37
   predicate: has_output
@@ -247,6 +455,14 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:RXN3O-37 RO:0002234 gomodel:CHEBI_16347_RXN3O-37.
     source_locator: './YeastPathways_PWY3O-4.json#/facts/19; endpoint types: /individuals/9/type;
       /individuals/2/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:21136
+    source_assertion: RHEA:21138 specifies coefficient 1 CHEBI:16347 among its products.
+    source_locator: http://rdf.rhea-db.org/21136_L rh:contains1 http://rdf.rhea-db.org/Participant_21136_compound_4231;
+      rh:compound http://rdf.rhea-db.org/Compound_4231
+  coefficient: 1
+  description: Exact balanced material role in the selected pathway direction; this does not
+    establish thermodynamic irreversibility, native net flux or individual isozyme specificity.
 - id: edge-021
   subject: gomodel:CARNITINE-O-ACETYLTRANSFERASE-RXN
   predicate: has_input
@@ -257,6 +473,14 @@ mechanistic_edges:
       gomodel:CHEBI_16347_CARNITINE-O-ACETYLTRANSFERASE-RXN.
     source_locator: './YeastPathways_PWY3O-4.json#/facts/20; endpoint types: /individuals/0/type;
       /individuals/1/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:21136
+    source_assertion: RHEA:21137 specifies coefficient 1 CHEBI:16347 among its substrates.
+    source_locator: http://rdf.rhea-db.org/21136_L rh:contains1 http://rdf.rhea-db.org/Participant_21136_compound_4231;
+      rh:compound http://rdf.rhea-db.org/Compound_4231
+  coefficient: 1
+  description: Exact balanced material role in the selected pathway direction; this does not
+    establish thermodynamic irreversibility, native net flux or individual isozyme specificity.
 - id: edge-022
   subject: gomodel:YeastPathways_PWY3O-4/6a46ef0600000733
   predicate: has_input
@@ -267,6 +491,13 @@ mechanistic_edges:
       gomodel:YeastPathways_PWY3O-4/6a46ef0600000734.
     source_locator: './YeastPathways_PWY3O-4.json#/facts/21; endpoint types: /individuals/26/type;
       /individuals/27/type'
+  - reference_id: RHEA:21136
+    source_assertion: RHEA:21137 specifies coefficient 1 CHEBI:16347 among its substrates.
+    source_locator: http://rdf.rhea-db.org/21136_L rh:contains1 http://rdf.rhea-db.org/Participant_21136_compound_4231;
+      rh:compound http://rdf.rhea-db.org/Compound_4231
+  coefficient: 1
+  description: Exact balanced material role in the selected pathway direction; this does not
+    establish thermodynamic irreversibility, native net flux or individual isozyme specificity.
 - id: edge-023
   subject: gomodel:CARNITINE-O-ACETYLTRANSFERASE-RXN
   predicate: has_input
@@ -277,6 +508,14 @@ mechanistic_edges:
       gomodel:CHEBI_57288_CARNITINE-O-ACETYLTRANSFERASE-RXN.
     source_locator: './YeastPathways_PWY3O-4.json#/facts/22; endpoint types: /individuals/0/type;
       /individuals/5/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:21136
+    source_assertion: RHEA:21137 specifies coefficient 1 CHEBI:57288 among its substrates.
+    source_locator: http://rdf.rhea-db.org/21136_L rh:contains1 http://rdf.rhea-db.org/Participant_21136_compound_4271;
+      rh:compound http://rdf.rhea-db.org/Compound_4271
+  coefficient: 1
+  description: Exact balanced material role in the selected pathway direction; this does not
+    establish thermodynamic irreversibility, native net flux or individual isozyme specificity.
 - id: edge-024
   subject: SGD:S000004506
   predicate: enables
@@ -286,16 +525,37 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:RXN3O-37 RO:0002333 gomodel:YML042W-MONOMER_RXN3O-37_controller.
     source_locator: './YeastPathways_PWY3O-4.json#/facts/23; endpoint types: /individuals/9/type;
       /individuals/11/type'
-- id: edge-026
-  subject: gomodel:YeastPathways_PWY3O-4/6a46ef0600000742
-  predicate: causally_upstream_of
-  object: gomodel:RXN3O-37
-  evidence:
-  - reference_id: gomodel:YeastPathways_PWY3O-4
-    source_assertion: The model asserts gomodel:YeastPathways_PWY3O-4/6a46ef0600000742 RO:0002411
-      gomodel:RXN3O-37.
-    source_locator: './YeastPathways_PWY3O-4.json#/facts/25; endpoint types: /individuals/33/type;
-      /individuals/9/type'
+    eco_code: ECO:0000245
+  - reference_id: UniProtKB:P32796
+    source_assertion: P32796 explicitly cross-references SGD:S000004506.
+    source_locator: /uniProtKBCrossReferences/18
+  - reference_id: UniProtKB:P32796
+    source_assertion: P32796 assigns RHEA:21136 catalytic activity; evidence ECO:0000269.
+    source_locator: /comments/1/reaction
+    eco_code: ECO:0000269
+  - reference_id: PMID:7628448
+    quote: Both proteins are encoded by the same gene
+    source_locator: /resultList/result/0/abstractText
+  - reference_id: PMID:8420957
+    quote: acetylcarnitine content
+    source_locator: /resultList/result/0/abstractText
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: molecular_state
+    description: Mitochondrial P32796-1 molecular form from current UniProt alternative-initiation
+      annotation. Exact Met23 start is curator-inferred. Original 1993 sequence conflicts
+      and uninspected full primary methods prevent an exact experimental S288C allele claim.
+    evidence:
+    - *id003
+    - reference_id: PMID:7628448
+      source_assertion: A single yeast CAT gene supplies mitochondrial and peroxisomal carnitine
+        acetyltransferases, with targeting influenced by alternative initiation/transcripts.
+      source_locator: /resultList/result/0/abstractText
+  description: Conditional matrix-side acetyl-CoA regeneration by CAT2. Isoform assignment
+    is separate from reversible reaction chemistry and does not establish measured compartment-specific
+    flux. A single yeast CAT gene supplies mitochondrial and peroxisomal carnitine acetyltransferases,
+    with targeting influenced by alternative initiation/transcripts. CAT disruption reduces
+    carnitine acetyltransferase activity and acetylcarnitine levels.
 - id: edge-027
   subject: gomodel:RXN3O-37
   predicate: has_output
@@ -305,6 +565,14 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:RXN3O-37 RO:0002234 gomodel:CHEBI_57288_RXN3O-37.
     source_locator: './YeastPathways_PWY3O-4.json#/facts/26; endpoint types: /individuals/9/type;
       /individuals/6/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:21136
+    source_assertion: RHEA:21138 specifies coefficient 1 CHEBI:57288 among its products.
+    source_locator: http://rdf.rhea-db.org/21136_L rh:contains1 http://rdf.rhea-db.org/Participant_21136_compound_4271;
+      rh:compound http://rdf.rhea-db.org/Compound_4271
+  coefficient: 1
+  description: Exact balanced material role in the selected pathway direction; this does not
+    establish thermodynamic irreversibility, native net flux or individual isozyme specificity.
 - id: edge-028
   subject: gomodel:YeastPathways_PWY3O-4/6a46ef0600000742
   predicate: occurs_in
@@ -315,6 +583,9 @@ mechanistic_edges:
       gomodel:YeastPathways_PWY3O-4/6a46ef0600000750.
     source_locator: './YeastPathways_PWY3O-4.json#/facts/27; endpoint types: /individuals/33/type;
       /individuals/39/type'
+    eco_code: ECO:0000245
+  description: Computational GO-CAM activity context. Physical protein localization is separate
+    evidence; this assertion alone does not establish transport or compartment-specific flux.
 - id: edge-029
   subject: gomodel:CARNITINE-O-ACETYLTRANSFERASE-RXN
   predicate: causally_upstream_of
@@ -325,6 +596,10 @@ mechanistic_edges:
       gomodel:RXN3O-37.
     source_locator: './YeastPathways_PWY3O-4.json#/facts/28; endpoint types: /individuals/0/type;
       /individuals/9/type'
+    eco_code: ECO:0000245
+  description: Broad computational pathway ordering with membrane-transfer gaps. This edge
+    does not assert direct substrate channeling or identify peroxisomal/outer-mitochondrial
+    transport.
 - id: edge-030
   subject: gomodel:RXN3O-37
   predicate: has_input
@@ -334,69 +609,259 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:RXN3O-37 RO:0002233 gomodel:CHEBI_57287_RXN3O-37.
     source_locator: './YeastPathways_PWY3O-4.json#/facts/29; endpoint types: /individuals/9/type;
       /individuals/4/type'
+    eco_code: ECO:0000245
+  - reference_id: RHEA:21136
+    source_assertion: RHEA:21138 specifies coefficient 1 CHEBI:57287 among its substrates.
+    source_locator: http://rdf.rhea-db.org/21136_R rh:contains1 http://rdf.rhea-db.org/Participant_21136_compound_1264;
+      rh:compound http://rdf.rhea-db.org/Compound_1264
+  coefficient: 1
+  description: Exact balanced material role in the selected pathway direction; this does not
+    establish thermodynamic irreversibility, native net flux or individual isozyme specificity.
 - id: location-059db5a07874
   subject: SGD:S000004506
   predicate: located_in
   object: GO:0005743
-  description: 'Physical protein location from reviewed UniProt. evidence code not specified
-    by source; molecular form: Isoform Mitochondrial. Topology: Peripheral membrane protein.
-    Orientation: Matrix side.'
+  description: Physical protein localization annotation. Tagged-protein localization does
+    not establish pathway flux, enzyme orientation or metabolite transport.
   evidence:
   - reference_id: UniProtKB:P32796
-    source_assertion: 'UniProtKB:P32796 annotates location Mitochondrion inner membrane (SL-0168);
-      molecular form: Isoform Mitochondrial.'
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/1002/comments/1/subcellularLocations/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: P32796 explicitly cross-references SGD:S000004506.
+    source_locator: /uniProtKBCrossReferences/18
   - reference_id: UniProtKB:P32796
-    source_assertion: UniProtKB:P32796 has the exact SGD cross-reference SGD:S000004506.
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/1002/uniProtKBCrossReferences/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: P32796 has SL-0168 location annotation; evidence unspecified.
+    source_locator: /comments/2/subcellularLocations
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: molecular_state
+    description: Mitochondrial P32796-1, peripheral and matrix-facing. Exact initiation-site
+      assignment and physiological distribution depend on source and condition.
+    evidence:
+    - *id003
 - id: location-04748433cb18
   subject: SGD:S000004506
   predicate: located_in
   object: GO:0005777
-  description: 'Physical protein location from reviewed UniProt. ECO:0000269 (PubMed:7628448);
-    molecular form: Isoform Peroxisomal.'
+  description: Physical protein localization annotation. Tagged-protein localization does
+    not establish pathway flux, enzyme orientation or metabolite transport.
   evidence:
   - reference_id: UniProtKB:P32796
-    source_assertion: 'UniProtKB:P32796 annotates location Peroxisome (SL-0204); molecular
-      form: Isoform Peroxisomal.'
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/1002/comments/2/subcellularLocations/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: P32796 explicitly cross-references SGD:S000004506.
+    source_locator: /uniProtKBCrossReferences/18
   - reference_id: UniProtKB:P32796
-    source_assertion: UniProtKB:P32796 has the exact SGD cross-reference SGD:S000004506.
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/1002/uniProtKBCrossReferences/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: P32796 has SL-0204 location annotation; evidence ECO:0000269.
+    source_locator: /comments/3/subcellularLocations
+    eco_code: ECO:0000269
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: molecular_state
+    description: Peroxisomal P32796-2 produced by alternative initiation. Exact initiation-site
+      assignment and physiological distribution depend on source and condition.
+    evidence:
+    - *id003
 - id: location-302dac6a15dc
   subject: SGD:S000000080
   predicate: located_in
-  object: GO:0005743
-  description: 'Physical protein location from reviewed UniProt. evidence code not specified
-    by source Topology: Peripheral membrane protein. Orientation: Intermembrane side.'
+  object: GO:0005739
+  description: Conservative mitochondrial association. Original primary evidence supports
+    outer association while current ungraded annotation states inner membrane; precise membrane
+    topology remains unresolved. Yat1 associates with mitochondria in vivo and in vitro; the
+    in-vitro association is protease-sensitive.
   evidence:
   - reference_id: UniProtKB:P80235
-    source_assertion: UniProtKB:P80235 annotates location Mitochondrion inner membrane (SL-0168).
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/4032/comments/1/subcellularLocations/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: P80235 explicitly cross-references SGD:S000000080.
+    source_locator: /uniProtKBCrossReferences/19
+  - reference_id: PMID:8262985
+    quote: binds to mitochondria in a protease-sensitive location
+    source_locator: /resultList/result/0/abstractText
   - reference_id: UniProtKB:P80235
-    source_assertion: UniProtKB:P80235 has the exact SGD cross-reference SGD:S000000080.
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/4032/uniProtKBCrossReferences/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: P80235 currently has an ungraded inner-membrane, intermembrane-side
+      annotation.
+    source_locator: /comments/3/subcellularLocations
 - id: location-d83c0d11c76d
   subject: SGD:S000000826
   predicate: located_in
   object: GO:0005737
-  description: Physical protein location from reviewed UniProt. ECO:0000269 (PubMed:14562095);
-    ECO:0000269 (PubMed:18427809)
+  description: Physical protein localization annotation. Tagged-protein localization does
+    not establish pathway flux, enzyme orientation or metabolite transport.
   evidence:
   - reference_id: UniProtKB:P40017
-    source_assertion: UniProtKB:P40017 annotates location Cytoplasm (SL-0086).
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/3704/comments/1/subcellularLocations/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: P40017 explicitly cross-references SGD:S000000826.
+    source_locator: /uniProtKBCrossReferences/17
   - reference_id: UniProtKB:P40017
-    source_assertion: UniProtKB:P40017 has the exact SGD cross-reference SGD:S000000826.
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/3704/uniProtKBCrossReferences/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: P40017 has SL-0086 location annotation; evidence ECO:0000269.
+    source_locator: /comments/3/subcellularLocations
+    eco_code: ECO:0000269
+- id: crc1-enables
+  subject: SGD:S000005626
+  predicate: enables
+  object: GO:0005476
+  evidence:
+  - reference_id: UniProtKB:Q12289
+    source_assertion: Q12289 explicitly cross-references SGD:S000005626.
+    source_locator: /uniProtKBCrossReferences/21
+  - reference_id: PMID:10622748
+    quote: carnitine, acetylcarnitine, propionylcarnitine
+    source_locator: /resultList/result/0/abstractText
+  - reference_id: UniProtKB:Q12289
+    source_assertion: Q12289 assigns GO:0005476 with IDA evidence from PMID:10545096.
+    source_locator: /uniProtKBCrossReferences/37
+    eco_code: ECO:0000314
+  description: Direct reconstitution supports carrier activity. The selected exchange direction
+    imports acetyl moieties into the mitochondrial matrix; reversibility and native net flux
+    depend on conditions. Outer membrane and peroxisome transfer are not supplied by this
+    edge. Purified recombinant C-terminally His-tagged yeast Crc1 reconstituted into liposomes
+    transports carnitine, acetylcarnitine and propionylcarnitine.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: Crc1 overexpressed in S. cerevisiae with a C-terminal His tag, isolated from
+      mitochondria, nickel-affinity purified and reconstituted in liposomes. Abstract-level
+      methods only; exact donor/host, tag length, assay conditions and S288C allele equivalence
+      remain unresolved.
+    evidence:
+    - reference_id: PMID:10622748
+      source_assertion: Purified recombinant C-terminally His-tagged yeast Crc1 reconstituted
+        into liposomes transports carnitine, acetylcarnitine and propionylcarnitine.
+      source_locator: /resultList/result/0/abstractText
+- id: crc1-substrates-16347
+  subject: GO:0005476
+  predicate: has_input
+  object: CHEBI:16347
+  evidence:
+  - &id004
+    reference_id: GO:0005476
+    source_assertion: The definition exchanges mitochondrial carnitine for cytoplasmic O-acyl-L-carnitine.
+    source_locator: /results/0/definition/text
+  - reference_id: PMID:10622748
+    quote: carnitine, acetylcarnitine, propionylcarnitine
+    source_locator: /resultList/result/0/abstractText
+  description: Selected acetylcarnitine specialization of the generic exchange definition;
+    this occurrence is at the mitochondrial matrix. Same chemical identity on both sides represents
+    transport. Coefficient 1 follows the definition, not a new stoichiometric measurement.
+    No outer membrane crossing is asserted. Purified recombinant C-terminally His-tagged yeast
+    Crc1 reconstituted into liposomes transports carnitine, acetylcarnitine and propionylcarnitine.
+  coefficient: 1
+- id: crc1-substrates-57589
+  subject: GO:0005476
+  predicate: has_input
+  object: CHEBI:57589
+  evidence:
+  - *id004
+  - reference_id: PMID:10622748
+    quote: carnitine, acetylcarnitine, propionylcarnitine
+    source_locator: /resultList/result/0/abstractText
+  description: Selected acetylcarnitine specialization of the generic exchange definition;
+    this occurrence is at the extramatrix side. Same chemical identity on both sides represents
+    transport. Coefficient 1 follows the definition, not a new stoichiometric measurement.
+    No outer membrane crossing is asserted. Purified recombinant C-terminally His-tagged yeast
+    Crc1 reconstituted into liposomes transports carnitine, acetylcarnitine and propionylcarnitine.
+  coefficient: 1
+- id: crc1-products-16347
+  subject: GO:0005476
+  predicate: has_output
+  object: CHEBI:16347
+  evidence:
+  - *id004
+  - reference_id: PMID:10622748
+    quote: carnitine, acetylcarnitine, propionylcarnitine
+    source_locator: /resultList/result/0/abstractText
+  description: Selected acetylcarnitine specialization of the generic exchange definition;
+    this occurrence is at the extramatrix side. Same chemical identity on both sides represents
+    transport. Coefficient 1 follows the definition, not a new stoichiometric measurement.
+    No outer membrane crossing is asserted. Purified recombinant C-terminally His-tagged yeast
+    Crc1 reconstituted into liposomes transports carnitine, acetylcarnitine and propionylcarnitine.
+  coefficient: 1
+- id: crc1-products-57589
+  subject: GO:0005476
+  predicate: has_output
+  object: CHEBI:57589
+  evidence:
+  - *id004
+  - reference_id: PMID:10622748
+    quote: carnitine, acetylcarnitine, propionylcarnitine
+    source_locator: /resultList/result/0/abstractText
+  description: Selected acetylcarnitine specialization of the generic exchange definition;
+    this occurrence is at the mitochondrial matrix. Same chemical identity on both sides represents
+    transport. Coefficient 1 follows the definition, not a new stoichiometric measurement.
+    No outer membrane crossing is asserted. Purified recombinant C-terminally His-tagged yeast
+    Crc1 reconstituted into liposomes transports carnitine, acetylcarnitine and propionylcarnitine.
+  coefficient: 1
+- id: crc1-location
+  subject: SGD:S000005626
+  predicate: located_in
+  object: GO:0005743
+  evidence:
+  - reference_id: UniProtKB:Q12289
+    source_assertion: Q12289 explicitly cross-references SGD:S000005626.
+    source_locator: /uniProtKBCrossReferences/21
+  - reference_id: UniProtKB:Q12289
+    source_assertion: Q12289 assigns mitochondrial inner membrane GO:0005743 with IDA evidence
+      from PMID:10545096.
+    source_locator: /uniProtKBCrossReferences/35
+    eco_code: ECO:0000314
+  description: Physical protein localization annotation; does not identify the route across
+    the mitochondrial outer membrane.
+- id: crc1-activity-location
+  subject: GO:0005476
+  predicate: occurs_in
+  object: GO:0005743
+  evidence:
+  - *id004
+  - reference_id: UniProtKB:Q12289
+    source_assertion: Q12289 carries inner-membrane and carnitine antiporter GO annotations.
+    source_locator: /uniProtKBCrossReferences/35; /uniProtKBCrossReferences/37
+  description: Activity placement inferred from the annotated carrier and exchange function;
+    exact topology of the reconstituted preparation is not established here.
+- id: cat2-peroxisomal-activity
+  subject: gomodel:CARNITINE-O-ACETYLTRANSFERASE-RXN
+  predicate: occurs_in
+  object: GO:0005777
+  evidence:
+  - *id003
+  description: Conditional peroxisomal CAT2 contribution; current isoform annotation supports
+    this placement. Peroxisomal acetylcarnitine export is not identified.
+- id: cat2-matrix-activity
+  subject: gomodel:RXN3O-37
+  predicate: occurs_in
+  object: GO:0005759
+  evidence:
+  - *id003
+  description: Conditional mitochondrial CAT2 contribution on the matrix side of the inner
+    membrane; does not claim that CAT2 is freely soluble in the matrix.
+- id: crc1-to-cat2
+  subject: GO:0005476
+  predicate: provides_input_for
+  object: gomodel:RXN3O-37
+  evidence:
+  - *id004
+  - reference_id: PMID:10622748
+    quote: carnitine, acetylcarnitine, propionylcarnitine
+    source_locator: /resultList/result/0/abstractText
+  - reference_id: RHEA:21136
+    source_assertion: RHEA:21138 specifies coefficient 1 CHEBI:57589 among its substrates.
+    source_locator: http://rdf.rhea-db.org/21136_R rh:contains1 http://rdf.rhea-db.org/Participant_21136_compound_3938;
+      rh:compound http://rdf.rhea-db.org/Compound_3938
+  description: Conditional matrix-side substrate supply between Crc1 exchange and mitochondrial
+    CAT2. No physical channeling, measured pair-specific flux, or outer-membrane/peroxisome
+    crossing is asserted. Purified recombinant C-terminally His-tagged yeast Crc1 reconstituted
+    into liposomes transports carnitine, acetylcarnitine and propionylcarnitine.
+- id: cat2-carnitine-return
+  subject: gomodel:RXN3O-37
+  predicate: provides_input_for
+  object: GO:0005476
+  evidence:
+  - *id004
+  - reference_id: PMID:10622748
+    quote: carnitine, acetylcarnitine, propionylcarnitine
+    source_locator: /resultList/result/0/abstractText
+  - reference_id: RHEA:21136
+    source_assertion: RHEA:21138 specifies coefficient 1 CHEBI:16347 among its products.
+    source_locator: http://rdf.rhea-db.org/21136_L rh:contains1 http://rdf.rhea-db.org/Participant_21136_compound_4231;
+      rh:compound http://rdf.rhea-db.org/Compound_4231
+  description: Conditional matrix-side substrate supply between Crc1 exchange and mitochondrial
+    CAT2. No physical channeling, measured pair-specific flux, or outer-membrane/peroxisome
+    crossing is asserted. Purified recombinant C-terminally His-tagged yeast Crc1 reconstituted
+    into liposomes transports carnitine, acetylcarnitine and propionylcarnitine.
 source_mappings:
 - subject_id: SGD:S000004506
   subject_label: CAT2 Scer
@@ -406,7 +871,7 @@ source_mappings:
   mapping_justification: semapv:UnspecifiedMatching
   confidence: '1.0'
   source_pathway_id: gomodel:YeastPathways_PWY3O-4
-  source_element_id: '#/results/1002/uniProtKBCrossReferences/0'
+  source_element_id: https://rest.uniprot.org/uniprotkb/P32796.json#/uniProtKBCrossReferences/18
 - subject_id: SGD:S000000080
   subject_label: YAT1 Scer
   predicate_id: skos:exactMatch
@@ -415,7 +880,7 @@ source_mappings:
   mapping_justification: semapv:UnspecifiedMatching
   confidence: '1.0'
   source_pathway_id: gomodel:YeastPathways_PWY3O-4
-  source_element_id: '#/results/4032/uniProtKBCrossReferences/0'
+  source_element_id: https://rest.uniprot.org/uniprotkb/P80235.json#/uniProtKBCrossReferences/19
 - subject_id: SGD:S000000826
   subject_label: YAT2 Scer
   predicate_id: skos:exactMatch
@@ -424,28 +889,121 @@ source_mappings:
   mapping_justification: semapv:UnspecifiedMatching
   confidence: '1.0'
   source_pathway_id: gomodel:YeastPathways_PWY3O-4
-  source_element_id: '#/results/3704/uniProtKBCrossReferences/0'
+  source_element_id: https://rest.uniprot.org/uniprotkb/P40017.json#/uniProtKBCrossReferences/17
+- subject_id: SGD:S000005626
+  subject_label: CRC1
+  predicate_id: skos:exactMatch
+  object_id: UniProtKB:Q12289
+  object_label: Mitochondrial carnitine carrier
+  mapping_justification: semapv:UnspecifiedMatching
+  confidence: '1.0'
+  source_pathway_id: gomodel:YeastPathways_PWY3O-4
+  source_element_id: https://rest.uniprot.org/uniprotkb/Q12289.json#/uniProtKBCrossReferences/21
 references:
 - id: gomodel:YeastPathways_PWY3O-4
   title: 'SGD GO-CAM carnitine shuttle - imported from: Saccharomyces Genome Database'
   url: https://current.geneontology.org/products/json/noctua-models-json.tgz
   source_sha256: 7a6999245e9265f2167d6e47c7565adb17433ad26611f1a877dc79564279523b
-  source_version: Pinned Noctua JSON archive; model date 2026-07-06; member ./YeastPathways_PWY3O-4.json
+  source_version: Exact original Noctua archive; whole selected model metadata, individuals
+    and fact/evidence pairs inspected and replayed. GO_REF:0000123/ECO:0000245 denotes computational
+    assertions. One retained fact has no evidence individual; no ECO code is imputed to it.
+    Native and modified facts remain separately traceable.
 - id: UniProtKB:P32796
-  title: Reviewed UniProtKB P32796 location annotations
-  url: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id
-  source_version: UniProt release 2026_03
-  source_sha256: 95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+  title: Reviewed P32796 identity and mechanistic annotations
+  url: https://rest.uniprot.org/uniprotkb/P32796.json
+  source_sha256: 717133392614b96c97f4865e363465aeec8ca1c60da21a65ef63b7222135a7e6
+  source_version: Exact individual UniProt JSON entry version 205. Selected identity, sequence,
+    functional, catalytic, cofactor, location, feature and reference fields inspected. Evidence
+    grades remain source-specific. Exact S288C mapping does not prove equivalence to each
+    experimental construct.
 - id: UniProtKB:P80235
-  title: Reviewed UniProtKB P80235 location annotations
-  url: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id
-  source_version: UniProt release 2026_03
-  source_sha256: 95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+  title: Reviewed P80235 identity and mechanistic annotations
+  url: https://rest.uniprot.org/uniprotkb/P80235.json
+  source_sha256: 924a32a9bcec388131a16aae963be5384d238aef8b8c60f1395706e61903ffc4
+  source_version: Exact individual UniProt JSON entry version 199. Selected identity, sequence,
+    functional, catalytic, cofactor, location, feature and reference fields inspected. Evidence
+    grades remain source-specific. Exact S288C mapping does not prove equivalence to each
+    experimental construct.
 - id: UniProtKB:P40017
-  title: Reviewed UniProtKB P40017 location annotations
-  url: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id
-  source_version: UniProt release 2026_03
-  source_sha256: 95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+  title: Reviewed P40017 identity and mechanistic annotations
+  url: https://rest.uniprot.org/uniprotkb/P40017.json
+  source_sha256: c51011f37bd928b4b23025451ba4c5520229e3e5f50aa684825db9eeaa595839
+  source_version: Exact individual UniProt JSON entry version 174. Selected identity, sequence,
+    functional, catalytic, cofactor, location, feature and reference fields inspected. Evidence
+    grades remain source-specific. Exact S288C mapping does not prove equivalence to each
+    experimental construct.
+- id: PMID:8420957
+  title: Cloning and sequencing of a cDNA encoding Saccharomyces cerevisiae carnitine acetyltransferase.
+    Use of the cDNA in gene disruption studies.
+  url: https://doi.org/10.1016/s0021-9258(18)53928-4
+  source_sha256: 2c8cf9aedfffaf672b08cc8876dac4af349046d31a14326cc7037e57d1742778
+  source_version: Original Europe PMC core JSON; complete abstract and metadata inspected.
+    Full text unavailable or not selected; strain, construct and assay details absent from
+    the abstract remain unresolved.
+- id: PMID:7628448
+  title: Peroxisomal and mitochondrial carnitine acetyltransferases of Saccharomyces cerevisiae
+    are encoded by a single gene.
+  url: https://doi.org/10.1002/j.1460-2075.1995.tb07353.x
+  source_sha256: 648647293e4f884bd254e2a132a17c0925aff9e692dc99e836e0938e8af3cc8d
+  source_version: Original Europe PMC core JSON; complete abstract and metadata inspected.
+    Full text unavailable or not selected; strain, construct and assay details absent from
+    the abstract remain unresolved.
+- id: PMID:8262985
+  title: The ethanol-inducible YAT1 gene from yeast encodes a presumptive mitochondrial outer
+    carnitine acetyltransferase.
+  url: https://doi.org/10.1016/s0021-9258(19)74266-5
+  source_sha256: 8facda63b1231059d0bd1df7b9775d8259e00b765c3495ce91394e296609d75d
+  source_version: Original Europe PMC core JSON; complete abstract and metadata inspected.
+    Full text unavailable or not selected; strain, construct and assay details absent from
+    the abstract remain unresolved.
+- id: PMID:10622748
+  title: Identification of the mitochondrial carnitine carrier in Saccharomyces cerevisiae.
+  url: https://doi.org/10.1016/s0014-5793(99)01555-0
+  source_sha256: 1d02913b486b6a76d9390ceaaa90714ac21c5d648e8974d33f95447f1bdfc90a
+  source_version: Original Europe PMC core JSON; complete abstract and metadata inspected.
+    Full text unavailable or not selected; strain, construct and assay details absent from
+    the abstract remain unresolved.
+- id: PMID:11329169
+  title: 'Carnitine-dependent metabolic activities in Saccharomyces cerevisiae: three carnitine
+    acetyltransferases are essential in a carnitine-dependent strain.'
+  url: https://doi.org/10.1002/yea.712
+  source_sha256: 2344b2792988f580bb14340b7ea48b9c970163f1becd365ac5d48012b4256a14
+  source_version: Original Wiley TDM PDF. All main text pp585-595 and Table 1/Figures 3,4
+    pixels inspected. FY23 deletion genetics and whole-cell extracts support the proposed
+    shuttle; YAT2 assay uses equal cell counts without protein normalization. YAT1/YAT2 library
+    donor strain is unspecified; precise Yat2 location and two membrane transfers are unresolved.
+- id: PMID:27143389
+  title: Requirements for Carnitine Shuttle-Mediated Translocation of Mitochondrial Acetyl
+    Moieties to the Yeast Cytosol.
+  url: https://doi.org/10.1128/mbio.00520-16
+  source_sha256: a92c79588c269d7df1b0766ee19c53b2a059ea593e25cfc461ee44b5d7bdb5c9
+  source_version: Original Europe PMC full-text XML. All main text, Tables 1-4 and figure
+    captions inspected; pixels and supplements unread. CEN.PK-derived engineered/evolved strains
+    demonstrate outward shuttle operation under selected conditions. Repeated YAT2 assays
+    were below detection; regulatory and heteromeric explanations are hypotheses.
+- id: GO:0005476
+  title: L-carnitine:O-acyl-L-carnitine antiporter activity
+  url: https://www.ebi.ac.uk/QuickGO/services/ontology/go/terms/GO:0005476
+  source_sha256: 6036b51e1d0a4c5693a56bd15c62266b59bd6fc943936cb639f699eebd80cef5
+  source_version: 'Whole QuickGO response inspected: active issued molecular function and
+    generic carnitine/acyl-carnitine exchange definition. Acetylcarnitine is the selected
+    Crc1 substrate, supported separately by the transport abstract. GO-cited papers and RHEA:49924
+    were not inspected.'
+- id: UniProtKB:Q12289
+  title: Reviewed Q12289 identity and mechanistic annotations
+  url: https://rest.uniprot.org/uniprotkb/Q12289.json
+  source_sha256: d45624dd4fbcdbc9dde401f3d52d2f082c989ae028a27c5140a8179b166c540f
+  source_version: Exact individual UniProt JSON entry version 182. Selected identity, sequence,
+    functional, catalytic, cofactor, location, feature and reference fields inspected. Evidence
+    grades remain source-specific. Exact S288C mapping does not prove equivalence to each
+    experimental construct.
+- id: RHEA:21136
+  title: RHEA:21136 verified reaction chemistry
+  url: https://ftp.expasy.org/databases/rhea/rdf/rhea.rdf.gz
+  source_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  source_version: Original Rhea 142 RDF; selected directional material roles and ChEBI 255
+    elemental/charge balances inspected. CAT2 matrix reaction uses reverse RHEA:21138. Chemistry
+    does not establish catalyst specificity or flux.
 curation_history:
 - timestamp: '2026-10-05T06:05:08Z'
   curator: Codex
