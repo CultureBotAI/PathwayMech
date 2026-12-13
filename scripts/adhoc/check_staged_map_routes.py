@@ -407,10 +407,22 @@ def check_sequence(native, page, base):
         return {pathways: centroid.id + '  ' + centroid.proteins[0],
                 proteins: protein.id + ' ' + protein.pathway_labels[0]};
     }""")
+    scalar_fields = native.evaluate("""() => {
+        const points = [...window.nativeSequence.pathways, ...window.nativeSequence.proteins];
+        return Object.fromEntries(['taxon', 'gene_symbol'].map(key => {
+            const values = points.map(p => p[key]).filter(v => typeof v === 'string' && v.trim());
+            return [key, {populated: values.length, query: values[0] || null}];
+        }));
+    }""")
+    assert scalar_fields["taxon"]["populated"] > 0
+    rows["scalar_search_fields"] = scalar_fields
     for view in ("pathways", "proteins"):
         boundary = sequence_case(native, page, base, view, {"q": boundary_queries[view]})
         assert boundary["count"] > 0
         cases.append(boundary)
+        for sample in scalar_fields.values():
+            if sample["query"]:
+                cases.append(sequence_case(native, page, base, view, {"q": sample["query"]}))
         for constraints in (
             {"q": "uNiPrOtKb:P07650"},
             {"q": "nucleotide"},

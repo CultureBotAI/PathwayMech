@@ -95,6 +95,9 @@ organism menus. An accession search can find the protein itself in protein mode
 and the pathways containing it in centroid mode. Each result retains its original
 record destinations. Sequence free text uses the native point label, ID, linked
 pathway labels, member protein IDs, gene symbol and scalar organism when present.
+The browser receipt records the number of populated scalar organisms and gene
+symbols and tests a native bookmark for each populated field in both views.
+The current release has 994 scalar organisms and no populated gene symbols.
 The organism filter uses the recorded taxon list and falls back to the scalar
 organism when that list is absent. A saved empty list stays empty.
 The text map's `grounding` parameter remains unavailable on the sequence map.
