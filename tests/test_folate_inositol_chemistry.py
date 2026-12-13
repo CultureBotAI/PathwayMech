@@ -30,9 +30,12 @@ def test_folate_dehydrogenases_do_not_consume_and_produce_the_same_folate():
         "gomodel:YeastPathways_PWY3O-697/6a4c244800005484",
     ):
         role = sides(record, activity)
-        assert "CHEBI:20502" in role["has_input"]
+        # RHEA:22893 / RHEA:22813 use the stereospecific dianion,
+        # not the stereochemically unspecified neutral acid CHEBI:20502.
+        assert "CHEBI:15636" in role["has_input"]
         assert "CHEBI:57455" in role["has_output"]
-        assert "CHEBI:20502" not in role["has_output"]
+        assert "CHEBI:15636" not in role["has_output"]
+        assert "CHEBI:20502" not in role["has_input"] | role["has_output"]
     for activity in (
         "gomodel:METHENYLTHFCYCLOHYDRO-RXN",
         "gomodel:YeastPathways_PWY3O-697/6a4c244800005468",
@@ -51,7 +54,9 @@ def test_met13_and_met12_keep_their_distinct_cofactor_specificity():
 
 def test_retained_folate_material_flow_has_actual_shared_intermediate():
     record = load("folate-interconversions")
-    folates = {"CHEBI:20502", "CHEBI:57455", "CHEBI:57451", "CHEBI:67016", "CHEBI:134413"}
+    # The retained handoffs carry methylene-THF(2-) or dihydrofolate(2-).
+    # Shared water or pyridine nucleotides cannot satisfy this assertion.
+    folates = {"CHEBI:15636", "CHEBI:57451"}
     edges = [e for e in record["mechanistic_edges"] if e["predicate"] == "provides_input_for"]
     assert len(edges) == 3
     for edge in edges:
