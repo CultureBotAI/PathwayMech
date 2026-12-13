@@ -303,8 +303,17 @@ def staging_destination(repo: Path, output: Path) -> Path:
     return output.resolve()
 
 
-def stage(repo: Path, revision: str, output: Path, *, route_viewer: Path | None = None):
+def stage(
+    repo: Path,
+    revision: str,
+    output: Path,
+    *,
+    route_viewer: Path | None = None,
+    viewport: bool = False,
+):
     """Read a single committed snapshot and publish its complete staging directory atomically."""
+    if viewport and route_viewer is None:
+        raise ValueError("--preview-viewport requires --preview-with-claw CHECKOUT")
 
     def git(*args):
         return subprocess.check_output(["git", "-C", str(repo), *args])
@@ -375,7 +384,7 @@ def stage(repo: Path, revision: str, output: Path, *, route_viewer: Path | None 
             )
         )
         if route_viewer is not None:
-            stage_routes(repo, commit, staged, sets, route_viewer)
+            stage_routes(repo, commit, staged, sets, route_viewer, viewport=viewport)
         staged.rename(output)
     return commit
 
@@ -393,9 +402,20 @@ def main(argv=None):
         metavar="CHECKOUT",
         help="Also stage the two local Pages entry routes using a pinned shared reader",
     )
+    parser.add_argument(
+        "--preview-viewport",
+        action="store_true",
+        help="Use the pinned pan-and-zoom candidate on both local preview routes",
+    )
     args = parser.parse_args(argv)
     try:
-        commit = stage(args.repo, args.revision, args.out, route_viewer=args.preview_with_claw)
+        commit = stage(
+            args.repo,
+            args.revision,
+            args.out,
+            route_viewer=args.preview_with_claw,
+            viewport=args.preview_viewport,
+        )
     except (
         OSError,
         ValueError,
