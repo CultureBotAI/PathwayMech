@@ -12,6 +12,7 @@ from importlib.resources import files
 from pathlib import Path
 
 VIEWER_REVISION = "170639fd63574d85ee2256cb31e00f9592ceef59"
+VIEWPORT_REVISION = "06c0bbc4a87e0a663372b4c99e1447215135ebda"
 VIEWER_DIR = "src/kg_microbe_embeddings/viewer"
 
 
@@ -171,10 +172,10 @@ def _native_pages(repo, revision, staged):
             subprocess.run([*git, "cat-file", "blob", oid], stdout=output, check=True)
 
 
-def _install_viewer(claw, installed):
+def _install_viewer(claw, installed, revision):
     def blob(name):
         return subprocess.check_output(
-            ["git", "-C", str(claw), "cat-file", "blob", f"{VIEWER_REVISION}:{VIEWER_DIR}/{name}"]
+            ["git", "-C", str(claw), "cat-file", "blob", f"{revision}:{VIEWER_DIR}/{name}"]
         )
 
     release = json.loads(blob("release.json"))
@@ -191,17 +192,24 @@ def _install_viewer(claw, installed):
         if hashlib.sha256(data).hexdigest() != checksum:
             raise ValueError(f"Wrong shared map reader checksum for {name}")
         (installed / name).write_bytes(data)
-    return {"revision": VIEWER_REVISION, "files": release["files"]}
+    return {"revision": revision, "files": release["files"]}
 
 
-def stage_routes(repo, commit, bundle, sets, claw):
+def stage_routes(repo, commit, bundle, sets, claw, *, viewport=False):
     project = bundle / "PathwayMech"
     _native_pages(repo, commit, project)
     pages = project / "pages"
     installed = pages / "map-preview"
     installed.mkdir()
     manifest = json.loads((bundle / "index.json").read_bytes())
-    release = {"source_revision": commit, "viewer": _install_viewer(claw, installed), "routes": {}}
+    revision = VIEWPORT_REVISION if viewport else VIEWER_REVISION
+    release = {
+        "source_revision": commit,
+        "viewer": _install_viewer(claw, installed, revision),
+        "routes": {},
+    }
+    if viewport:
+        release["viewport"] = "pan-zoom"
     script = files("pathwaymech").joinpath("assets", "staged-map-route.js").read_bytes()
     (installed / "route.js").write_bytes(script)
     release["route_js_sha256"] = hashlib.sha256(script).hexdigest()
@@ -246,7 +254,7 @@ def stage_routes(repo, commit, bundle, sets, claw):
         archived = "native-" + filename
         with (pages / archived).open("xb") as original:
             original.write(native)
-        route.write_text(_host(title, index_file, archived, sequence), encoding="utf-8")
+        route.write_text(_host(title, index_file, archived, sequence, viewport), encoding="utf-8")
         release["routes"][filename] = {
             "native": archived,
             "native_sha256": digest,
@@ -255,7 +263,7 @@ def stage_routes(repo, commit, bundle, sets, claw):
     _write_json(installed / "release.json", release)
 
 
-def _host(title, index, native, sequence):
+def _host(title, index, native, sequence, viewport):
     other = (
         '<a href="map.html">Text map</a>'
         if sequence
@@ -268,6 +276,7 @@ def _host(title, index, native, sequence):
         else ""
     )
     modes = "pathways proteins" if sequence else ""
+    viewport_attribute = ' data-map-viewport="pan-zoom"' if viewport else ""
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -284,5 +293,5 @@ def _host(title, index, native, sequence):
 <noscript>The interactive map requires JavaScript.
  <a href="browse.html">Browse the catalogue</a>.</noscript>
 <div id="map-host" data-index="map-preview/{index}" data-record-root="./"
- data-native-modes="{modes}"></div>
+ data-native-modes="{modes}"{viewport_attribute}></div>
 <script type="module" src="map-preview/route.js"></script></main></body></html>\n"""

@@ -301,8 +301,9 @@ def test_staging_boundary_uses_the_resolved_public_directory(tmp_path):
     assert staging_destination(repo, tmp_path / "staged") == tmp_path / "staged"
 
 
+@pytest.mark.parametrize("viewport", [False, True])
 def test_opt_in_route_hosts_use_committed_menus_and_keep_native_bytes(
-    tmp_path, snapshot, monkeypatch, capsys
+    tmp_path, snapshot, monkeypatch, capsys, viewport
 ):
     from pathwaymech import staged_map_routes
 
@@ -367,7 +368,9 @@ def test_opt_in_route_hosts_use_committed_menus_and_keep_native_bytes(
         "Opaque native route fixture",
     )
     sha = git("rev-parse", "HEAD").decode().strip()
-    monkeypatch.setattr(staged_map_routes, "VIEWER_REVISION", sha)
+    revision_setting = "VIEWPORT_REVISION" if viewport else "VIEWER_REVISION"
+    monkeypatch.setattr(staged_map_routes, revision_setting, sha)
+    viewport_args = ["--preview-viewport"] if viewport else []
     (blackbox / "viewer.js").write_text("Dirty viewer")
     (pages / "map.html").write_text("Dirty native map")
     output = tmp_path / "preview"
@@ -381,6 +384,7 @@ def test_opt_in_route_hosts_use_committed_menus_and_keep_native_bytes(
             str(output),
             "--preview-with-claw",
             str(repo),
+            *viewport_args,
         ]
     )
 
@@ -391,6 +395,7 @@ def test_opt_in_route_hosts_use_committed_menus_and_keep_native_bytes(
     assert (assets / "viewer.js").read_bytes() == files["viewer.js"]
     release = json.loads((assets / "release.json").read_bytes())
     assert release["source_revision"] == release["viewer"]["revision"] == sha
+    assert release.get("viewport") == ("pan-zoom" if viewport else None)
     assert (
         hashlib.sha256((assets / "route.js").read_bytes()).hexdigest() == release["route_js_sha256"]
     )
@@ -398,6 +403,7 @@ def test_opt_in_route_hosts_use_committed_menus_and_keep_native_bytes(
         assert (site / item["native"]).read_bytes() == native_files[name]
         assert hashlib.sha256(native_files[name]).hexdigest() == item["native_sha256"]
         assert item["index"] in (site / name).read_text()
+        assert ('data-map-viewport="pan-zoom"' in (site / name).read_text()) == viewport
         modes = "pathways proteins" if name == "sequence-map.html" else ""
         assert f'data-native-modes="{modes}"' in (site / name).read_text()
     text = json.loads((assets / "pathway-text-index.json").read_bytes())["sets"][0]
@@ -456,7 +462,7 @@ def test_opt_in_route_hosts_use_committed_menus_and_keep_native_bytes(
         "Inconsistent viewer release fixture",
     )
     monkeypatch.setattr(
-        staged_map_routes, "VIEWER_REVISION", git("rev-parse", "HEAD").decode().strip()
+        staged_map_routes, revision_setting, git("rev-parse", "HEAD").decode().strip()
     )
     incomplete = tmp_path / "incomplete"
     with pytest.raises(SystemExit) as failure:
@@ -470,6 +476,7 @@ def test_opt_in_route_hosts_use_committed_menus_and_keep_native_bytes(
                 str(incomplete),
                 "--preview-with-claw",
                 str(repo),
+                *viewport_args,
             ]
         )
     assert not incomplete.exists()
@@ -491,7 +498,16 @@ def test_opt_in_route_hosts_use_committed_menus_and_keep_native_bytes(
             ),
         )
         with pytest.raises(ValueError, match=message):
-            staged_map_routes._install_viewer(repo, assets)
+            staged_map_routes._install_viewer(repo, assets, sha)
+
+
+def test_viewport_preview_requires_reader(tmp_path, capsys):
+    output = tmp_path / "preview"
+    with pytest.raises(SystemExit) as error:
+        main(["--out", str(output), "--preview-viewport"])
+    assert error.value.code == 1
+    assert "--preview-with-claw" in capsys.readouterr().err
+    assert not output.exists()
 
 
 def test_explicit_encoder_fields_and_distance(release):

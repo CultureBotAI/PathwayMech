@@ -125,3 +125,42 @@ python3 scripts/adhoc/check_staged_map_routes.py --preview .temp/pathway-route-p
   --live https://culturebotai.github.io/PathwayMech/pages/ \
   --screenshots .temp/pathway-route-screens --out .temp/pathway-route-matrix.json
 ```
+
+## Test pointer, keyboard and touch navigation
+
+Add `--preview-viewport` to build both routes with the navigation controls released in
+[CLAW #1477](https://github.com/CultureBotAI/culturebotai-claw/pull/1477).
+The CLI reads the JS and CSS from the pinned Git object and records their digests,
+the revision and the enabled viewport mode in `PathwayMech/pages/map-preview/release.json`.
+If the CLAW clone lacks the release commit, fetch its full revision.
+
+```sh
+git -C "$CLAW_CHECKOUT" fetch origin 06c0bbc4a87e0a663372b4c99e1447215135ebda
+uv run --locked pathwaymech-stage-saved-maps \
+  --revision 50559c477d1b0e26b5b4de515d8b6ab29dda5e77 \
+  --preview-with-claw "$CLAW_CHECKOUT" --preview-viewport --out .temp/device-preview
+python3 scripts/adhoc/check_staged_map_viewport.py --preview .temp/device-preview \
+  --canary --out .temp/viewport-canary.json
+python3 scripts/adhoc/check_staged_map_viewport.py --preview .temp/device-preview \
+  --out .temp/viewport-matrix.json
+```
+
+For a device pass, open the staged `/PathwayMech/pages/map.html` and
+`/PathwayMech/pages/sequence-map.html`, including `?mode=proteins` on the
+sequence route. Record the device, OS, browser, assistive technology and viewer
+revision alongside the observed result for each action.
+
+- On a physical high-density touch display, select an isolated point and open its
+  record. On a cluster, select a record from the list. Check that page scrolling
+  and pinch work. Use the pan and zoom buttons, then reset and select a point again.
+- With a screen reader, navigate to the viewport controls by name. Activate zoom,
+  pan and reset. Check the spoken status, then open a record from the list and
+  use Back. Confirm the reader returns to the originating link. In protein mode,
+  also follow a secondary pathway destination and check the return.
+
+Record physical and assistive-technology results in the
+[deployment checklist](https://github.com/CultureBotAI/PathwayMech/issues/925).
+The [December 13 Chrome receipt](../reports/map-viewport-chrome-20261213.json) records three views at
+1,280, 390 and 320 CSS pixels. The two narrow contexts use emulated displays.
+The 320-pixel run enables forced colors and checks navigation, hit targets,
+keyboard focus and layout. Visual contrast and spoken feedback require separate checks.
