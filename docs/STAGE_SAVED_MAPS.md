@@ -216,3 +216,20 @@ from the Pages publishing workflow. Keep the native site-freshness check and
 the successful-main-build guard. Rebuild from the current PathwayMech commit
 so later catalogue edits are retained. Check both public map URLs and the
 saved protein bookmark against the resulting native package.
+
+## Verify the published shared maps
+
+Download the `github-pages` artifact from the successful **Publish Pages** run.
+Use the published main commit SHA as `PUBLISHED_SHA`. The run page lists
+both the commit and the artifact. Extract the site's tar archive and keep the
+project URL's trailing slash. Run the canary first, then the full browser check.
+
+```sh
+gh run download "$PAGES_RUN" -R CultureBotAI/PathwayMech -n github-pages -D .temp/published-archive
+mkdir -p .temp/published-site
+tar -xf .temp/published-archive/artifact.tar -C .temp/published-site
+python3 scripts/adhoc/check_published_maps.py --site https://culturebotai.github.io/PathwayMech/ \
+  --artifact .temp/published-site --revision "$PUBLISHED_SHA" --canary --out .temp/published-canary.json
+python3 scripts/adhoc/check_published_maps.py --site https://culturebotai.github.io/PathwayMech/ \
+  --artifact .temp/published-site --revision "$PUBLISHED_SHA" --out .temp/published-maps.json
+```
