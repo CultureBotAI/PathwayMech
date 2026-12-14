@@ -119,18 +119,16 @@ and the shared reader. Building this preview writes only under the requested
 output directory.
 
 To check one actual text cohort and then exercise the full route matrix, use
-Python Playwright with Chrome installed. Pass `--live` to compare the native
-page bytes with their current public URLs. Omit it for an offline replay.
+Python Playwright with Chrome installed. These checks compare the shared viewer
+with the native pages in the staged bundle. The optional `--live` argument
+expects a server that serves the original native files at both map URLs.
 
 ```sh
 python3 scripts/adhoc/check_staged_map_routes.py --preview .temp/pathway-route-preview \
-  --live https://culturebotai.github.io/PathwayMech/pages/ \
   --canary --out .temp/pathway-route-canary.json
 python3 scripts/adhoc/check_staged_map_routes.py --preview .temp/pathway-route-preview \
-  --live https://culturebotai.github.io/PathwayMech/pages/ \
   --canary sequence --out .temp/pathway-sequence-canary.json
 python3 scripts/adhoc/check_staged_map_routes.py --preview .temp/pathway-route-preview \
-  --live https://culturebotai.github.io/PathwayMech/pages/ \
   --screenshots .temp/pathway-route-screens --out .temp/pathway-route-matrix.json
 ```
 
@@ -175,11 +173,12 @@ keyboard focus and layout. Visual contrast and spoken feedback require separate 
 
 ## Rehearse the public switch and rollback
 
-The Pages publisher packages the committed root redirect and the complete
-`pages/` tree using `pathwaymech-package-pages`. Its default is the native
-renderer. The device-testing workflow builds that artifact and a second one
-with the shared renderer. Download `pathwaymech-map-rehearsal` from the
-workflow run and extract it, or build the same two trees locally:
+The Pages publisher checks the committed native site against its source records.
+It fetches the pinned CLAW release and runs `pathwaymech-package-pages` with
+`--shared-with-claw` to publish the shared text and sequence maps. The package
+also includes the root redirect, catalogue, record pages and native map archives.
+The device-testing workflow builds both native and shared artifacts. Download
+`pathwaymech-map-rehearsal` from that workflow or build the two trees locally.
 
 ```sh
 uv run --locked pathwaymech-check-pages
@@ -212,10 +211,8 @@ Fresh desktop and phone-size browser sessions follow all six homepage map
 links and reopen the saved protein-view URL. The resulting JSON identifies
 the source, viewer and file digests.
 
-For an approved switch, have the normal publisher check out the pinned CLAW
-release and pass its path with `--shared-with-claw` in the existing packaging
-step. Keep the existing main-build and site-freshness checks. For rollback,
-restore the default invocation in that step and rebuild from the then-current
-PathwayMech commit so later catalogue edits are retained. After either
-deployment, verify the project redirect, both public map URLs and the protein
-bookmark against the artifact from that deployment.
+For a rollback, remove the CLAW checkout and the `--shared-with-claw` argument
+from the Pages publishing workflow. Keep the native site-freshness check and
+the successful-main-build guard. Rebuild from the current PathwayMech commit
+so later catalogue edits are retained. Check both public map URLs and the
+saved protein bookmark against the resulting native package.

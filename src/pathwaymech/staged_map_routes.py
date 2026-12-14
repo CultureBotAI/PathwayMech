@@ -283,7 +283,8 @@ def stage_routes(repo, commit, bundle, sets, claw, *, viewport=False):
         archived = "native-" + filename
         with (pages / archived).open("xb") as original:
             original.write(native)
-        route.write_text(_host(title, index_file, archived, sequence, viewport), encoding="utf-8")
+        asset = json.loads((installed / entry["path"]).read_bytes())
+        route.write_text(_host(title, index_file, archived, asset, viewport), encoding="utf-8")
         release["routes"][filename] = {
             "native": archived,
             "native_sha256": digest,
@@ -294,18 +295,34 @@ def stage_routes(repo, commit, bundle, sets, claw, *, viewport=False):
     _write_json(installed / "release.json", release)
 
 
-def _host(title, index, native, sequence, viewport):
+def _host(title, index, native, asset, viewport):
+    sequence = asset["modality"] == "sequence"
+    coverage = asset["coverage"]
+    shown = coverage["shown"]
+    model = escape(asset["encoder"]["model"])
+    method = asset["projection"]["implementation"]
+    projection = "PaCMAP" if method.casefold() == "pacmap" else escape(method)
     other = (
         '<a href="map.html">Text map</a>'
         if sequence
         else '<a href="sequence-map.html">Sequence map</a>'
     )
-    explanation = (
-        "<p>Each pathway centroid is the mean position of its plotted proteins. "
-        "An individual protein can link to several pathways.</p>"
-        if sequence
-        else ""
-    )
+    if sequence:
+        coverage = next(layer["coverage"] for layer in asset["layers"] if layer["id"] == "pathways")
+        dim = asset["encoder"].get("dim")
+        dimensions = f" ({escape(str(dim))} dimensions)" if dim is not None else ""
+        explanation = (
+            f"This {projection} projection shows {shown:,} proteins embedded with "
+            f"<code>{model}</code>{dimensions}. Protein coordinates cover "
+            f"{coverage['shown']:,} of {coverage['total']:,} pathways. "
+            "Each pathway centroid is the mean position of its plotted proteins. "
+            "An individual protein can link to several pathways."
+        )
+    else:
+        explanation = (
+            f"The text map covers {shown:,} of {coverage['total']:,} pathways. "
+            f"It shows a 2D {projection} projection of <code>{model}</code> text embeddings."
+        )
     modes = "pathways proteins" if sequence else ""
     viewport_attribute = ' data-map-viewport="pan-zoom"' if viewport else ""
     return f"""<!doctype html>
@@ -320,7 +337,8 @@ def _host(title, index, native, sequence, viewport):
 <button type="button" id="theme-toggle" class="theme-toggle"
  aria-label="Toggle dark mode" aria-pressed="false">Theme</button>
 </nav></header><main id="main-content"><h1>{escape(title)}</h1>
-{explanation}<p><a id="native-map" href="{native}">Open the native map with these settings</a></p>
+<p class="map-intro">{explanation}</p>
+<p><a id="native-map" href="{native}">Open the native map with these settings</a></p>
 <noscript>The interactive map requires JavaScript.
  <a href="browse.html">Browse the catalogue</a>.</noscript>
 <div id="map-host" data-index="map-preview/{index}" data-record-root="./"

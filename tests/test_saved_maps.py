@@ -464,6 +464,12 @@ def test_opt_in_route_hosts_use_committed_menus_and_keep_native_bytes(
     assert (site / "style.css").read_bytes() == (pages / "style.css").read_bytes()
     assert (assets / "viewer.js").read_bytes() == files["viewer.js"]
     release = json.loads((assets / "release.json").read_bytes())
+    text_host = (site / "map.html").read_text()
+    sequence_host = (site / "sequence-map.html").read_text()
+    assert "The text map covers 2 of 2 pathways." in text_host
+    assert "2D PaCMAP projection of <code>example-encoder</code> text embeddings" in text_host
+    assert "3 proteins embedded with <code>example-encoder</code>" in sequence_host
+    assert "Protein coordinates cover 2 of 2 pathways" in sequence_host
     assert release["source_revision"] == release["viewer"]["revision"] == sha
     assert release.get("viewport") == ("pan-zoom" if viewport else None)
     if viewport:
