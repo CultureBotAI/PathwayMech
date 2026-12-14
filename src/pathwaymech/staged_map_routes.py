@@ -77,8 +77,8 @@ class NativeMenus(HTMLParser):
             if tag == "select":
                 self.select = None
 
-    def facet(self, key, field, kind):
-        control = "map-" + key
+    def facet(self, key, field, kind, prefix="map-"):
+        control = prefix + key
         choices = self.options[control].copy()
         all_label = choices.pop("", None)
         if not all_label or not choices or (kind == "boolean" and set(choices) != {"yes", "no"}):
@@ -129,12 +129,20 @@ def profiles(menus, sequence):
         if list(menus.options["seq-mode"]) != ["pathways", "proteins"]:
             raise ValueError("The native sequence map declares an unsupported view")
         profile = {
-            "search_fields": [],
+            # Native matches() joins all six fields, including empty positions.
+            "search_fields": [
+                "label",
+                "id",
+                "link_labels",
+                "members",
+                "metadata.gene_symbol",
+                "metadata.taxon",
+            ],
             "filters": [
-                {"key": key, "kind": "unavailable", "label": menus.labels["seq-" + key]}
-                for key in ("type", "taxon")
-            ]
-            + [{"key": "grounding", "kind": "unavailable", "label": "Protein grounding"}],
+                menus.facet("type", "pathway_type", "text", prefix),
+                menus.facet("taxon", "taxa", "terms", prefix),
+                {"key": "grounding", "kind": "unavailable", "label": "Protein grounding"},
+            ],
             "colors": menus.colors(True),
         }
         return {view: profile for view in menus.options["seq-mode"]}
@@ -153,6 +161,25 @@ def profiles(menus, sequence):
 
 def _write_json(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def _install_route_points(source, destination, entry):
+    if entry["id"] == "protein-sequence":
+        points = json.loads(source.read_bytes())
+        normalized = False
+        for view in [points, *points["layers"]]:
+            for row in view["points"]:
+                metadata = row["metadata"]
+                # In native JavaScript an empty taxa array is truthy. Only an
+                # absent/null array falls back to the scalar organism.
+                if metadata.get("taxa") is None and metadata.get("taxon"):
+                    metadata["taxa"] = [metadata["taxon"]]
+                    normalized = True
+        if normalized:
+            _write_json(destination, points)
+            return hashlib.sha256(destination.read_bytes()).hexdigest()
+    shutil.copyfile(source, destination)
+    return entry["sha256"]
 
 
 def export_pages_files(repo, revision, staged, *paths):
@@ -233,6 +260,7 @@ def stage_routes(repo, commit, bundle, sets, claw, *, viewport=False):
         if entry["default_view"] not in profile:
             raise ValueError("The staged default view is absent from the native route profile")
         index_file = set_id + "-index.json"
+        points_sha = _install_route_points(bundle / entry["path"], installed / entry["path"], entry)
         _write_json(
             installed / index_file,
             {
@@ -241,6 +269,7 @@ def stage_routes(repo, commit, bundle, sets, claw, *, viewport=False):
                 "sets": [
                     {
                         **entry,
+                        "sha256": points_sha,
                         "view_profiles": profile,
                         "reset_to_default_view": True,
                         "preserve_set_param": True,
@@ -251,7 +280,6 @@ def stage_routes(repo, commit, bundle, sets, claw, *, viewport=False):
                 ],
             },
         )
-        shutil.copyfile(bundle / entry["path"], installed / entry["path"])
         archived = "native-" + filename
         with (pages / archived).open("xb") as original:
             original.write(native)
@@ -273,8 +301,8 @@ def _host(title, index, native, sequence, viewport):
         else '<a href="sequence-map.html">Sequence map</a>'
     )
     explanation = (
-        "<p>Browse saved positions and open linked pathway records. "
-        "The native sequence map provides search and its pathway class and organism filters.</p>"
+        "<p>Each pathway centroid is the mean position of its plotted proteins. "
+        "An individual protein can link to several pathways.</p>"
         if sequence
         else ""
     )
