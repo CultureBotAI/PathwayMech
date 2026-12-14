@@ -83,4 +83,10 @@ def test_air_carboxylation_has_bacterial_primary_evidence():
         if e["subject"] == "EC:4.1.1.21" and e["predicate"] == "catalyzes"
     )
     assert edge["object"] == "RHEA:10794"
-    assert any(e["reference_id"] == "PMID:21548610" for e in edge["evidence"])
+    # The original supplement directly assays the forward reaction; the indexed
+    # main-article abstract alone does not describe those experimental details.
+    assert any(
+        e["reference_id"] == "DOI:10.1021/bi102033a.s001"
+        and "Figure S3" in e["source_locator"]
+        for e in edge["evidence"]
+    )

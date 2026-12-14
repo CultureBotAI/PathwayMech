@@ -1,11 +1,10 @@
 id: Reactome:R-MTU-879325
-label: mycothiol S-conjugate catabolism
-description: Mycobacterium tuberculosis Mca hydrolyzes mycothiol S-conjugates to an N-acetyl-L-cysteine
-  S-conjugate and glucosaminyl-inositol. The formal class equation retains the conjugated
-  substituent. Recombinant protein binds iron or zinc depending on expression medium and oxygen
-  exposure; physiological iron preference is an inference. The retained Reactome zinc assembly
-  describes one supported metal-bound form, while incorrect free-mycothiol and acetylcysteine
-  source endpoints remain corrected.
+label: mycothiol and S-conjugate catabolism
+description: Mycobacterium tuberculosis Mca hydrolyzes mycothiol S-conjugates and also has
+  weaker activity on free mycothiol. The two reactions have separate identities and balanced
+  chemical states. The source free-mycothiol reaction is retained with its product corrected
+  to N-acetyl-L-cysteine. Recombinant iron or zinc binding depends on preparation conditions;
+  physiological metal occupancy and free-mycothiol turnover remain unresolved.
 pathway_type: biopax-pathway
 taxa:
 - id: NCBITaxon:1773
@@ -38,9 +37,23 @@ participants:
 - id: CHEBI:29033
   label: iron(2+)
   category: cofactor
+- id: CHEBI:16768
+  label: mycothiol
+  category: small_molecule
+- id: CHEBI:28939
+  label: N-acetyl-L-cysteine
+  category: small_molecule
+- id: CHEBI:52283
+  label: 1D-myo-inositol 2-amino-2-deoxy-alpha-D-glucopyranoside
+  category: small_molecule
 reactions:
 - id: Reactome:R-MTU-879281
-  label: Mca hydrolyzes mycothiol S-conjugates to mercapturic-acid conjugates and glucosaminyl-inositol
+  label: Mca hydrolyzes free mycothiol to N-acetyl-L-cysteine and glucosaminyl-inositol
+  category: molecular_activity
+  direction: left_to_right
+- id: RHEA:36544
+  label: mycothiol S-conjugate + H2O => an N-acetyl-L-cysteine-S-conjugate + 1D-myo-inositol
+    2-amino-2-deoxy-alpha-D-glucopyranoside
   category: molecular_activity
   direction: left_to_right
 mechanistic_edges:
@@ -53,17 +66,10 @@ mechanistic_edges:
     source_assertion: BioPAX BiochemicalReaction1 lists H2O on its left side with LEFT-TO-RIGHT
       conversionDirection.
     source_locator: '#BiochemicalReaction1/bp:left/#SmallMolecule2'
-  - reference_id: RHEA:36543
-    source_assertion: The approved directional equation RHEA:36544 assigns coefficient 1 to
-      CHEBI:15377 on the substrates side. Ionic formulas and charge balance, with R/X substituents
-      retained where present.
-    source_locator: rdf:Description[@rdf:about="http://rdf.rhea-db.org/36543_L"]/contains1;
-      rdf:Description[@rdf:about="http://rdf.rhea-db.org/Participant_36543_compound_1283"]/compound
   coefficient: 1
-  description: Material role and integer coefficient checked against the approved directional
-    Rhea equation and independent ChEBI formula/charge. R and X, where present, are conserved
-    class variables, not fixed chemical identities; no intracellular concentration or flux
-    is inferred.
+  description: Water is consumed in the source free-mycothiol hydrolysis. Unit material coefficients
+    give a neutral-state equation independently balanced against ChEBI255; these formal coefficients
+    do not claim measured intracellular stoichiometry or a dominant protonation state.
 - id: causal-review-2
   subject: Reactome:R-MTU-879281
   predicate: occurs_in
@@ -82,26 +88,26 @@ mechanistic_edges:
     source_assertion: BioPAX Catalysis1 identifies mca:Zn2+ as the controller of BiochemicalReaction1.
     source_locator: '#Catalysis1/bp:controller/#Complex1; bp:controlled/#BiochemicalReaction1'
   - reference_id: PMID:14556638
-    source_assertion: The primary abstract reports recombinant M. tuberculosis Rv1082 expressed
-      in E. coli, hydrolysis of mycothiol S-conjugates, and 1.4 +/-0.1 zinc equivalents in
-      purified protein. Its native-zinc interpretation is qualified by later expression/purification
-      experiments.
-    source_locator: resultList.result[0].abstractText
-  description: The BioPAX zinc-bound assembly catalyzes conjugate hydrolysis. Catalysis1 controlType
-    ACTIVATION denotes catalytic control, not an independent regulatory-activation edge. Zinc
-    binding in purified protein does not establish exclusive native metal occupancy.
+    quote: cleavage of MSH by Mca
+    source_locator: Web-indexed primary text pp.12072-12073, MSH as a Substrate and Inhibitor;
+      lines537-569. Discussion p.12075, lines743-761, distinguishes the in-vitro reaction
+      from possible cellular turnover.
+  description: The source zinc-containing complex controls free-mycothiol hydrolysis; ACTIVATION
+    denotes catalysis. Purified recombinant enzyme hydrolyzed free MSH with nonlinear kinetics.
+    Zinc content does not establish exclusive native occupancy or one-zinc stoichiometry.
+    Cellular turnover remains an inference.
   endpoint_qualifiers:
   - endpoint: subject
     kind: experimental_construct
-    description: Recombinant M. tuberculosis Rv1082 expressed as soluble protein in E. coli.
-      The inspected abstract reports zinc content and 14 substrate assays; full-length construct
-      boundaries, affinity tags and exact assay conditions remain unverified.
+    description: M. tuberculosis H37Rv (NCTC7416) Rv1082, pET16b NcoI/BamHI insert, expressed
+      in E. coli BL21(DE3) without His tag. Protein was purified by ammonium-sulfate fractionation,
+      hydroxyapatite and phenyl-Sepharose chromatography. The complete expressed insert sequence
+      remains unverified.
     evidence:
     - reference_id: PMID:14556638
-      source_assertion: Recombinant M. tuberculosis Rv1082 expressed as soluble protein in
-        E. coli. The inspected abstract reports zinc content and 14 substrate assays; full-length
-        construct boundaries, affinity tags and exact assay conditions remain unverified.
-      source_locator: resultList.result[0].abstractText
+      quote: without a His tag
+      source_locator: Web-indexed primary text pp.12068-12070, Cloning and Expression, Purification,
+        and Results; indexed lines155-176,212-263,367-379.
 - id: causal-review-4
   subject: CHEBI:15377
   predicate: located_in
@@ -167,12 +173,11 @@ mechanistic_edges:
 - id: causal-review-10
   subject: CHEBI:59633
   predicate: consumes
-  object: Reactome:R-MTU-879281
+  object: RHEA:36544
   evidence:
   - reference_id: UniProtKB:P9WJN1
-    source_assertion: The complete reviewed Mca entry assigns RHEA:36543 and the mycothiol
-      S-conjugate, S-substituted N-acetyl-L-cysteinate and glucosaminyl-inositol endpoints.
-      The retained Reactome free-mycothiol/S-acetylcysteine endpoints conflict with this chemistry.
+    source_assertion: The reviewed Mca entry assigns RHEA:36543 with mycothiol S-conjugate,
+      S-substituted N-acetyl-L-cysteinate and glucosaminyl-inositol endpoints.
     source_locator: $.comments[1].reaction; $.organism; $.sequence
   - reference_id: RHEA:36543
     source_assertion: The approved directional equation RHEA:36544 assigns coefficient 1 to
@@ -181,19 +186,17 @@ mechanistic_edges:
     source_locator: rdf:Description[@rdf:about="http://rdf.rhea-db.org/36543_L"]/contains1;
       rdf:Description[@rdf:about="http://rdf.rhea-db.org/Participant_36543_compound_8036"]/compound
   coefficient: 1
-  description: Corrected conjugate-class endpoint retained despite the current Reactome export
-    still naming free mycothiol and S-acetyl-L-cysteine. Rhea 36544 and independent ChEBI
-    formulas support unit coefficients and preservation of the same S-substituent; no particular
-    xenobiotic is asserted.
+  description: Conjugate-class endpoint of the separate RHEA:36544 activity. The same sulfur
+    substituent is conserved; unit coefficients and ionic balance follow Rhea142 and ChEBI255.
+    Free mycothiol hydrolysis remains a distinct reaction.
 - id: causal-review-11
-  subject: Reactome:R-MTU-879281
+  subject: RHEA:36544
   predicate: produces
   object: CHEBI:58718
   evidence:
   - reference_id: UniProtKB:P9WJN1
-    source_assertion: The complete reviewed Mca entry assigns RHEA:36543 and the mycothiol
-      S-conjugate, S-substituted N-acetyl-L-cysteinate and glucosaminyl-inositol endpoints.
-      The retained Reactome free-mycothiol/S-acetylcysteine endpoints conflict with this chemistry.
+    source_assertion: The reviewed Mca entry assigns RHEA:36543 with mycothiol S-conjugate,
+      S-substituted N-acetyl-L-cysteinate and glucosaminyl-inositol endpoints.
     source_locator: $.comments[1].reaction; $.organism; $.sequence
   - reference_id: RHEA:36543
     source_assertion: The approved directional equation RHEA:36544 assigns coefficient 1 to
@@ -202,19 +205,17 @@ mechanistic_edges:
     source_locator: rdf:Description[@rdf:about="http://rdf.rhea-db.org/36543_R"]/contains1;
       rdf:Description[@rdf:about="http://rdf.rhea-db.org/Participant_36543_compound_2601"]/compound
   coefficient: 1
-  description: Corrected conjugate-class endpoint retained despite the current Reactome export
-    still naming free mycothiol and S-acetyl-L-cysteine. Rhea 36544 and independent ChEBI
-    formulas support unit coefficients and preservation of the same S-substituent; no particular
-    xenobiotic is asserted.
+  description: Conjugate-class endpoint of the separate RHEA:36544 activity. The same sulfur
+    substituent is conserved; unit coefficients and ionic balance follow Rhea142 and ChEBI255.
+    Free mycothiol hydrolysis remains a distinct reaction.
 - id: causal-review-12
-  subject: Reactome:R-MTU-879281
+  subject: RHEA:36544
   predicate: produces
   object: CHEBI:58886
   evidence:
   - reference_id: UniProtKB:P9WJN1
-    source_assertion: The complete reviewed Mca entry assigns RHEA:36543 and the mycothiol
-      S-conjugate, S-substituted N-acetyl-L-cysteinate and glucosaminyl-inositol endpoints.
-      The retained Reactome free-mycothiol/S-acetylcysteine endpoints conflict with this chemistry.
+    source_assertion: The reviewed Mca entry assigns RHEA:36543 with mycothiol S-conjugate,
+      S-substituted N-acetyl-L-cysteinate and glucosaminyl-inositol endpoints.
     source_locator: $.comments[1].reaction; $.organism; $.sequence
   - reference_id: RHEA:36543
     source_assertion: The approved directional equation RHEA:36544 assigns coefficient 1 to
@@ -223,10 +224,9 @@ mechanistic_edges:
     source_locator: rdf:Description[@rdf:about="http://rdf.rhea-db.org/36543_R"]/contains1;
       rdf:Description[@rdf:about="http://rdf.rhea-db.org/Participant_36543_compound_5924"]/compound
   coefficient: 1
-  description: Corrected conjugate-class endpoint retained despite the current Reactome export
-    still naming free mycothiol and S-acetyl-L-cysteine. Rhea 36544 and independent ChEBI
-    formulas support unit coefficients and preservation of the same S-substituent; no particular
-    xenobiotic is asserted.
+  description: Conjugate-class endpoint of the separate RHEA:36544 activity. The same sulfur
+    substituent is conserved; unit coefficients and ionic balance follow Rhea142 and ChEBI255.
+    Free mycothiol hydrolysis remains a distinct reaction.
 - id: cofactor-94cc0fadb93c
   subject: UniProtKB:P9WJN1
   predicate: has_cofactor
@@ -234,6 +234,10 @@ mechanistic_edges:
   description: Conditional iron cofactor supported by recombinant anaerobic purification.
     Native physiological preference is the authors inference; no universal one-iron occupancy,
     macrophage metal switching or experimentally resolved binding-site residues are asserted.
+    The Table 2 values are recombinant Halo-tag pull-down measurements and vary with medium
+    or supplementation; they do not directly establish metal occupancy in native mycobacteria.
+    The separate His-MBP preparation supplied positive protein controls in Figure 4A; its
+    identity was checked with 22% MtMca peptide coverage.
   evidence:
   - reference_id: UniProtKB:P9WJN1
     source_assertion: The complete reviewed entry annotates Fe(2+) as a cofactor with experimental
@@ -241,39 +245,42 @@ mechanistic_edges:
       zinc-use statements remain explicitly interpretive.
     source_locator: $.comments[2].cofactors[0]; $.comments[2].note
   - reference_id: PMID:26044118
-    source_assertion: Table 2 reports anaerobically purified MtMca from chemically defined
-      medium containing 0.66 +/-0.23 Fe/protein and 0.11 +/-0.08 Zn/protein; results vary
-      with medium/supplementation. These recombinant measurements do not directly establish
-      metal occupancy in native mycobacteria.
-    source_locator: Original PDF pp.759-760, Table2 and Results; Methods pp.756-758
+    source_assertion: 'Table 2, Mt Mca/CDM row, anaerobic columns: Fe2+/enzyme 0.66 +/- 0.23
+      and Zn2+/enzyme 0.11 +/- 0.08. Footnotes a, c and d specify mean and SD of three replicate
+      experiments, anaerobic purification, and chemically defined medium without added metal
+      supplements.'
+    source_locator: Original PDF p.762, Table 2, Mt Mca/CDM row and footnotes a, c, d; p.759,
+      Halo-tag pulldown experiments.
   endpoint_qualifiers:
   - endpoint: subject
     kind: experimental_construct
-    description: M. tuberculosis genomic DNA from ATCC, strain/catalog unspecified; E. coli
-      BL21(DE3), His-MBP and Halo fusion constructs with TEV cleavage. MtMca identity checked
-      by 22% mass-spectrometric peptide coverage. Table 2 compares expression/purification
-      conditions.
+    description: M. tuberculosis genomic DNA from ATCC, strain/catalog unspecified. Table
+      2 used pFN18K N-terminal Halo-Mca expressed in E. coli BL21(DE3), captured on HaloLink
+      resin and released by TEV cleavage. Medium, supplementation and oxygen exposure define
+      the preparation; His-MBP was a separate control.
     evidence:
     - reference_id: PMID:26044118
-      source_assertion: M. tuberculosis genomic DNA from ATCC, strain/catalog unspecified;
-        E. coli BL21(DE3), His-MBP and Halo fusion constructs with TEV cleavage. MtMca identity
-        checked by 22% mass-spectrometric peptide coverage. Table 2 compares expression/purification
-        conditions.
-      source_locator: Original PDF pp.756-760, Methods and Table2
+      source_locator: Original PDF p.757, General procedures and Cloning; p.758, His-MBP preparation
+        and 22% MtMca peptide coverage; p.759, Halo-tag pulldown experiments; pp.760-761,
+        Figure 4A and Results identifying His-MBP controls; p.762, Table 2.
+      quote: BL21(DE3) cells were transformed with pHalo-Mca
 - id: mca-conditional-zinc-cofactor
   subject: UniProtKB:P9WJN1
   predicate: has_cofactor
   object: CHEBI:29105
   description: Zinc binding is conditional on recombinant expression and purification conditions.
     It is measured in aerobic LB and favored with zinc supplementation; not every aerobic
-    medium gives stoichiometric zinc, and native-cell occupancy remains unresolved.
+    medium gives stoichiometric zinc, and native-cell occupancy remains unresolved. The separate
+    His-MBP preparation supplied positive protein controls in Figure 4A; its identity was
+    checked with 22% MtMca peptide coverage.
   evidence:
   - reference_id: PMID:26044118
-    source_assertion: Table 2 reports MtMca expressed and purified aerobically in LB with
-      0.96 +/-0.02 Zn/protein and 0.03 +/-0.03 Fe/protein. Aerobic chemically defined medium
-      without zinc gives variable iron occupancy; oxygen alone does not define a universal
-      zinc form.
-    source_locator: Original PDF pp.759-760, Table2 and Results
+    source_assertion: 'Table 2, Mt Mca/LB row, aerobic columns: Zn2+/enzyme 0.96 +/- 0.02
+      and Fe2+/enzyme 0.03 +/- 0.03. Footnotes a and b specify mean and SD of three replicate
+      experiments and aerobic purification. The Mt Mca/CDM row reports variable aerobic iron
+      content; footnote e gives the observed Fe2+/enzyme range 0.13-2.4.'
+    source_locator: Original PDF p.762, Table 2, Mt Mca/LB and Mt Mca/CDM rows and footnotes
+      a, b, e; pp.760-761, Mca cofactor preferences change with environmental conditions.
   - reference_id: UniProtKB:P9WJN1
     source_assertion: The complete reviewed cofactor note describes zinc binding under aerobic
       conditions, citing the 2003 and 2015 studies. The original2015 experiments qualify this
@@ -282,15 +289,98 @@ mechanistic_edges:
   endpoint_qualifiers:
   - endpoint: subject
     kind: experimental_construct
-    description: M. tuberculosis genomic DNA from ATCC, strain/catalog unspecified; recombinant
-      E. coli BL21(DE3) expression with His-MBP/Halo constructs and TEV cleavage. Metal measurements
-      depend on medium, supplementation and oxygen exposure.
+    description: M. tuberculosis genomic DNA from ATCC, strain/catalog unspecified. Table
+      2 used pFN18K N-terminal Halo-Mca expressed in E. coli BL21(DE3), captured on HaloLink
+      resin and released by TEV cleavage. Medium, supplementation and oxygen exposure define
+      the preparation; His-MBP was a separate control.
     evidence:
     - reference_id: PMID:26044118
-      source_assertion: M. tuberculosis genomic DNA from ATCC, strain/catalog unspecified;
-        recombinant E. coli BL21(DE3) expression with His-MBP/Halo constructs and TEV cleavage.
-        Metal measurements depend on medium, supplementation and oxygen exposure.
-      source_locator: Original PDF pp.756-760, Methods and Table2
+      source_locator: Original PDF p.757, General procedures and Cloning; p.758, His-MBP preparation
+        and 22% MtMca peptide coverage; p.759, Halo-tag pulldown experiments; pp.760-761,
+        Figure 4A and Results identifying His-MBP controls; p.762, Table 2.
+      quote: BL21(DE3) cells were transformed with pHalo-Mca
+- id: mca-free-mycothiol-input
+  subject: CHEBI:16768
+  predicate: consumes
+  object: Reactome:R-MTU-879281
+  evidence:
+  - reference_id: Reactome:R-MTU-879325
+    source_assertion: BioPAX BiochemicalReaction1 lists SmallMolecule1 on its left; SmallMoleculeReference1
+      and UnificationXref2 identify CHEBI:16768, free mycothiol.
+    source_locator: '#BiochemicalReaction1/bp:left/#SmallMolecule1; #SmallMoleculeReference1;
+      #UnificationXref2'
+  description: Retains the issued free-mycothiol substrate identity. Independent neutral-state
+    formula balance supports the unit coefficient.
+  coefficient: 1
+- id: mca-free-nacetylcysteine-output
+  subject: Reactome:R-MTU-879281
+  predicate: produces
+  object: CHEBI:28939
+  evidence:
+  - reference_id: PMID:14556638
+    quote: production of AcCys
+    source_locator: 'Web-indexed primary text p.12073, lines560-564: AcCys arises from MSH
+      hydrolysis, distinguished from AcCySmB production. AcCys is defined as N-acetylcysteine
+      on p.12067; Discussion p.12075, lines743-761.'
+  description: Corrects the source S-acetyl-L-cysteine positional isomer to N-acetyl-L-cysteine;
+    the neutral-state equation balances with one product molecule.
+  coefficient: 1
+- id: mca-free-glcnins-output
+  subject: Reactome:R-MTU-879281
+  predicate: produces
+  object: CHEBI:52283
+  evidence:
+  - reference_id: Reactome:R-MTU-879325
+    source_assertion: BioPAX BiochemicalReaction1 lists SmallMolecule4 on its right; SmallMoleculeReference4
+      and UnificationXref12 identify neutral CHEBI:52283.
+    source_locator: '#BiochemicalReaction1/bp:right/#SmallMolecule4; #SmallMoleculeReference4;
+      #UnificationXref12'
+  description: Neutral glucosaminyl-inositol balances the free-MSH reaction. The conjugate
+    equation separately retains its protonated form; no dominant assay protonation state is
+    inferred.
+  coefficient: 1
+- id: mca-conjugate-water-input
+  subject: CHEBI:15377
+  predicate: consumes
+  object: RHEA:36544
+  evidence:
+  - reference_id: RHEA:36543
+    source_assertion: The approved directional equation RHEA:36544 assigns coefficient 1 to
+      CHEBI:15377 on the substrates side. Ionic formulas and charge balance, with R/X substituents
+      retained where present.
+    source_locator: rdf:Description[@rdf:about="http://rdf.rhea-db.org/36543_L"]/contains1;
+      rdf:Description[@rdf:about="http://rdf.rhea-db.org/Participant_36543_compound_1283"]/compound
+  description: Water belongs to the independently defined conjugate-class reaction with unit
+    coefficient; free-MSH hydrolysis is separate.
+  coefficient: 1
+- id: mca-conjugate-catalysis
+  subject: UniProtKB:P9WJN1
+  predicate: catalyzes
+  object: RHEA:36544
+  evidence:
+  - reference_id: PMID:14556638
+    quote: amide bond
+    source_locator: Web-indexed primary text p.12067 abstract lines5-17; p.12069 Enzymatic
+      Assays lines177-204; pp.12071-12073 substrate-specificity Results and Table2 transcription.
+  - reference_id: UniProtKB:P9WJN1
+    source_assertion: The complete reviewed entry assigns Mca catalytic activity to RHEA:36543,
+      whose left-to-right family member is RHEA:36544.
+    source_locator: $.comments[1].reaction
+  description: Recombinant Mca hydrolyzes conjugate substrates. Representative assays used
+    50 mM HEPES pH 7.5, 50 mM NaCl, 0.1 mM DTT at 37 C. Activities vary among conjugates;
+    neither a universal rate nor physiological detoxification flux is inferred.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: M. tuberculosis H37Rv (NCTC7416) Rv1082, pET16b NcoI/BamHI insert, expressed
+      in E. coli BL21(DE3) without His tag. Protein was purified by ammonium-sulfate fractionation,
+      hydroxyapatite and phenyl-Sepharose chromatography. The complete expressed insert sequence
+      remains unverified.
+    evidence:
+    - reference_id: PMID:14556638
+      quote: without a His tag
+      source_locator: Web-indexed primary text pp.12068-12070, Cloning and Expression, Purification,
+        and Results; indexed lines155-176,212-263,367-379.
 source_mappings:
 - subject_id: UniProt:P9WJN1
   subject_label: mca
@@ -305,23 +395,24 @@ references:
 - id: Reactome:R-MTU-879281
   title: Reactome Mca hydrolysis activity in the parent BioPAX export
   url: https://reactome.org/ReactomeRESTfulAPI/RESTfulWS/biopaxExporter/Level3/879325
-  source_version: Reactome BioPAX97; fresh original export retrieved 2026-12-11, all69 objects
-    inspected. New bytes replace the unrecovered historical hash retained in history. Export
-    chemical errors are documented, not readopted.
+  source_version: Original Reactome BioPAX97 export, acquired 2026-12-11 and previously inspected
+    in full. Its free-mycothiol reaction identity is retained; the S-acetyl-L-cysteine product
+    is corrected using primary evidence. Separate conjugate chemistry is assigned to RHEA:36544.
   source_sha256: 2743eeed8ab54a303eabeff3fef69c46dc493f0ba9340ede9cd72e2c287fb9e0
 - id: PMID:14556638
   title: Characterization of Mycobacterium tuberculosis mycothiol S-conjugate amidase.
-  url: https://pubmed.ncbi.nlm.nih.gov/14556638/
-  source_version: Original Europe PMC core metadata and primary abstract only. Recombinant
-    M. tuberculosis Rv1082 in E. coli; conjugate hydrolysis and purified-protein zinc measured.
-    Full ACS article not acquired; no uninspected exact assay or construct details adopted.
-  source_sha256: eae423ad2f48ac0adee01c59c5e7b48a6700326d372714fa7710381426f4f0bf
+  url: https://med-fom-avgaylab.sites.olt.ubc.ca/files/2018/04/bi030080u.pdf
+  source_version: Complete web-indexed ten-page article text with page/line locators; original
+    PDF bytes and figure pixels unavailable. Methods, Results and Discussion inspected. H37Rv
+    NCTC7416, pET16b without His tag; free-MSH hydrolysis distinguished from conjugate hydrolysis
+    and physiological inference.
+  source_sha256: 6aeb45653c2a00b119783af60c7dd8da8f2bd27897b3fdf1a2ae884ad1220696
 - id: Reactome:R-MTU-879325
   title: Reactome mycothiol catabolism BioPAX pathway
   url: https://reactome.org/ReactomeRESTfulAPI/RESTfulWS/biopaxExporter/Level3/879325
-  source_version: Reactome BioPAX97; fresh original export retrieved 2026-12-11, all69 objects
-    inspected. New bytes replace the unrecovered historical hash retained in history. Export
-    chemical errors are documented, not readopted.
+  source_version: Original Reactome BioPAX97 export, acquired 2026-12-11 and previously inspected
+    in full. Its free-mycothiol reaction identity is retained; the S-acetyl-L-cysteine product
+    is corrected using primary evidence. Separate conjugate chemistry is assigned to RHEA:36544.
   source_sha256: 2743eeed8ab54a303eabeff3fef69c46dc493f0ba9340ede9cd72e2c287fb9e0
 - id: UniProtKB:P9WJN1
   title: Mycothiol S-conjugate amidase

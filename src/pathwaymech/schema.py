@@ -24,6 +24,12 @@ _ECO_CODE = re.compile(r"^ECO:[0-9]{7}(?![\s\S])")
 # Reference-only Handle subset: numeric dot-separated prefix and a simple ASCII
 # suffix. This deliberately does not cover every syntax the Handle system allows.
 _HANDLE_REFERENCE = re.compile(r"hdl:[0-9]+(?:\.[0-9]+)*/[A-Za-z0-9][A-Za-z0-9._-]*")
+# Reference-only German NBN subset: lowercase alphanumeric namespace segments,
+# then an ASCII alphanumeric/hyphen suffix of at least two characters ending
+# in a digit. Syntax admission does not verify issuance or the check digit.
+_URN_NBN_DE_REFERENCE = re.compile(
+    r"urn:nbn:de:[a-z0-9]+(?::[a-z0-9]+)*-[A-Za-z0-9][A-Za-z0-9-]*[0-9]"
+)
 _SOURCE_XML_EVIDENCE_TAGS = {
     "Anchor",
     "DataNode",
@@ -395,6 +401,9 @@ def _validate_references(value: Any, errors: list[str]) -> set[str]:
             if reference_id.startswith("hdl:"):
                 if not _HANDLE_REFERENCE.fullmatch(reference_id):
                     errors.append(f"{path}.id must use the supported Handle reference syntax")
+            elif reference_id.startswith("urn:"):
+                if not _URN_NBN_DE_REFERENCE.fullmatch(reference_id):
+                    errors.append(f"{path}.id must use the supported German NBN reference syntax")
             else:
                 _validate_curie(reference_id, f"{path}.id", errors)
             ids.add(reference_id)
