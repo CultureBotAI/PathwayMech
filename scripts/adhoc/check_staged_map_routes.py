@@ -16,6 +16,7 @@ from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit
 from urllib.request import urlopen
 
 from check_staged_map_browser import QuietHandler, monitor
+from check_staged_route_points import verify_points
 from playwright.sync_api import expect, sync_playwright
 
 
@@ -28,6 +29,7 @@ def inspect_sources(root, live):
     installed = pages / "map-preview"
     release = json.loads((installed / "release.json").read_bytes())
     bundle = json.loads((root / "index.json").read_bytes())
+    canonical_sets = {item["id"]: item for item in bundle["sets"]}
     assert release["source_revision"] == bundle["catalogue"]["revision"]
     assert set(release["routes"]) == {"map.html", "sequence-map.html"}
     assert set(release["viewer"]["files"]) == {"viewer.css", "viewer.js"}
@@ -42,8 +44,9 @@ def inspect_sources(root, live):
                 assert response.read() == data, name
         assert (pages / name).read_bytes() != data
         (entry,) = json.loads((installed / item["index"]).read_bytes())["sets"]
-        assert (installed / entry["path"]).read_bytes() == (root / entry["path"]).read_bytes()
-        assert digest((installed / entry["path"]).read_bytes()) == entry["sha256"]
+        routed = (installed / entry["path"]).read_bytes()
+        canonical = canonical_sets[entry["id"]]
+        verify_points(canonical, (root / canonical["path"]).read_bytes(), entry, routed)
     return release
 
 
@@ -111,9 +114,9 @@ def text_case(native, shared, base, constraints):
     return {"count": len(rows), "ordered_rows_sha256": digest(json.dumps(rows).encode())}
 
 
-def compare_menus(native, shared):
-    for name in ("type", "taxon", "grounding"):
-        original = native.locator("#map-" + name + " option").evaluate_all(
+def compare_menus(native, shared, prefix="map"):
+    for name in ("type", "taxon") if prefix == "seq" else ("type", "taxon", "grounding"):
+        original = native.locator("#" + prefix + "-" + name + " option").evaluate_all(
             "opts => opts.map(o => [o.value, o.textContent])"
         )
         actual = shared.locator(f'[data-map-filter="{name}"] option').evaluate_all(
@@ -251,13 +254,14 @@ def check_cold_defaults(page, base):
 
 def compare_sequence_rows(native, page, view):
     expected = native.evaluate(
-        """view => JSON.parse(document.querySelector('#seq-map-data')
-        .textContent)[view].map(row => [row.id, (row.pathway_urls || [row.url])
+        """view => window.nativeSequence[view].filter(row => row._active).map(row =>
+        [row.id, (row.pathway_urls || [row.url])
         .map(value => new URL(value, location.href).pathname)])""",
         view,
     )
     seen = []
-    for start in range(0, len(expected), 20):
+    expect(page.locator("[data-map-status]")).to_contain_text(f"{len(expected)} matching records")
+    for start in range(0, max(1, len(expected)), 20):
         if start:
             page.get_by_role("button", name="Next").click()
         seen.extend(
@@ -268,6 +272,74 @@ def compare_sequence_rows(native, page, view):
         )
     assert seen == expected, view
     return {"count": len(seen), "ordered_destinations_sha256": digest(json.dumps(seen).encode())}
+
+
+def sequence_case(native, page, base, view, constraints):
+    params = {"mode": view, **constraints}
+    native.goto(address(base, "native-sequence-map.html", params))
+    expect(native.locator("#seq-status")).to_contain_text("visible")
+    url = address(base, "sequence-map.html", params)
+    page.goto(url)
+    expect(page.get_by_role("combobox", name="Projection view")).to_have_value(view)
+    for key in ("type", "taxon"):
+        expect(native.locator("#seq-" + key)).to_have_value(params.get(key, ""))
+        expect(page.locator(f'[data-map-filter="{key}"]')).to_have_value(params.get(key, ""))
+    expect(page.get_by_role("searchbox")).to_have_value(params.get("q", ""))
+    result = compare_sequence_rows(native, page, view)
+    assert page.url == url
+    native_link(page, "native-sequence-map.html")
+    layout(page)
+    return {"view": view, "constraints": constraints, **result}
+
+
+def sequence_canary(native, page, base):
+    result = sequence_case(native, page, base, "pathways", {"q": "UniProtKB:P07650"})
+    assert result["count"] == 2
+    return result
+
+
+def check_sequence_filter_history(native, page, base):
+    """Edit a live cohort, change view, follow a filtered record, then reopen the bookmark."""
+    taxon = "Escherichia coli (strain K12)"
+    params = {"mode": "proteins", "taxon": taxon}
+    sequence_case(native, page, base, "proteins", {"taxon": taxon})
+    history = page.evaluate("history.length")
+    for key, value in (
+        ("q", "UniProtKB:P07650"),
+        ("type", "nucleotide-metabolism"),
+        ("mode", "pathways"),
+    ):
+        if key == "q":
+            native.locator("#seq-query").fill(value)
+            page.get_by_role("searchbox").fill(value)
+        else:
+            native.locator("#seq-" + key).select_option(value)
+            control = (
+                page.get_by_role("combobox", name="Projection view")
+                if key == "mode"
+                else page.locator('[data-map-filter="type"]')
+            )
+            control.select_option(value)
+        params[key] = value
+        observed = compare_sequence_rows(native, page, params["mode"])
+        assert observed["count"] > 0
+        assert page.evaluate("history.length") == history
+        native_link(page, "native-sequence-map.html")
+        assert parameters(page.url)[1:] == parameters(native.url)[1:]
+    bookmark = page.url
+    first = page.locator("[data-map-results] > li").first
+    record_id = first.get_attribute("data-map-point")
+    link = first.get_by_role("link")
+    link.press("Enter")
+    expect(page.locator("#pathway-identity code")).to_have_text(record_id)
+    page.go_back()
+    expect(page).to_have_url(bookmark)
+    expect(link).to_be_focused()
+    assert compare_sequence_rows(native, page, "pathways") == observed
+    page.reload()
+    expect(page).to_have_url(bookmark)
+    assert compare_sequence_rows(native, page, "pathways") == observed
+    return observed
 
 
 def check_sequence(native, page, base):
@@ -281,6 +353,7 @@ def check_sequence(native, page, base):
     native.goto(address(base, "native-sequence-map.html", {}))
     expect(native.locator("#seq-status")).to_contain_text("216 of 216 pathway centroids")
     colors = {"pathways": compare_colors(native, page, "seq")}
+    compare_menus(native, page, "seq")
     rows = {"pathways": compare_sequence_rows(native, page, "pathways")}
     native_link(page, "native-sequence-map.html")
     history_length = page.evaluate("history.length")
@@ -325,17 +398,62 @@ def check_sequence(native, page, base):
     expect(status).to_contain_text("216 matching records")
     assert parameters(page.url) == parameters(start)
     native_link(page, "native-sequence-map.html")
+    cases = [sequence_canary(native, page, base)]
+    # Span field boundaries so a query built from a set of terms or from the
+    # wrong label order cannot pass a collection of single-word checks.
+    boundary_queries = native.evaluate("""() => {
+        const centroid = window.nativeSequence.pathways[0];
+        const protein = window.nativeSequence.proteins[0];
+        return {pathways: centroid.id + '  ' + centroid.proteins[0],
+                proteins: protein.id + ' ' + protein.pathway_labels[0]};
+    }""")
+    scalar_fields = native.evaluate("""() => {
+        const points = [...window.nativeSequence.pathways, ...window.nativeSequence.proteins];
+        return Object.fromEntries(['taxon', 'gene_symbol'].map(key => {
+            const values = points.map(p => p[key]).filter(v => typeof v === 'string' && v.trim());
+            return [key, {populated: values.length, query: values[0] || null}];
+        }));
+    }""")
+    assert scalar_fields["taxon"]["populated"] > 0
+    rows["scalar_search_fields"] = scalar_fields
     for view in ("pathways", "proteins"):
-        for key in ("q", "type", "taxon", "grounding"):
-            url = address(base, "sequence-map.html", {"mode": view, key: "opaque"})
-            page.goto(url)
-            expect(status).to_contain_text("Unavailable in this view")
-            expect(page.locator("[data-map-results] > li")).to_have_count(0)
-            assert page.url == url
-            native_link(page, "native-sequence-map.html")
-            reset.click()
-            expect(status).to_contain_text("216 matching records")
-            assert parameters(page.url) == parameters(start)
+        boundary = sequence_case(native, page, base, view, {"q": boundary_queries[view]})
+        assert boundary["count"] > 0
+        cases.append(boundary)
+        for sample in scalar_fields.values():
+            if sample["query"]:
+                cases.append(sequence_case(native, page, base, view, {"q": sample["query"]}))
+        for constraints in (
+            {"q": "uNiPrOtKb:P07650"},
+            {"q": "nucleotide"},
+            {"type": "nucleotide-metabolism"},
+            {"taxon": "Escherichia coli (strain K12)"},
+            {
+                "q": "nucleotide",
+                "type": "nucleotide-metabolism",
+                "taxon": "Escherichia coli (strain K12)",
+            },
+            {"q": "no-such-record"},
+        ):
+            cases.append(sequence_case(native, page, base, view, constraints))
+        # The sequence map has no native grounding control.
+        url = address(base, "sequence-map.html", {"mode": view, "grounding": "yes"})
+        page.goto(url)
+        expect(status).to_contain_text("Unavailable in this view")
+        expect(page.locator("[data-map-results] > li")).to_have_count(0)
+        assert page.url == url
+        native_link(page, "native-sequence-map.html")
+        reset.click()
+        expect(status).to_contain_text("216 matching records")
+        assert parameters(page.url) == parameters(start)
+        retired = address(base, "sequence-map.html", {"mode": view, "taxon": "retired taxon"})
+        page.goto(retired)
+        expect(status).to_contain_text("0 matching records")
+        expect(page.locator('[data-map-filter="taxon"]')).to_have_value("retired taxon")
+        assert page.url == retired
+        native_link(page, "native-sequence-map.html")
+    rows["filtered"] = cases
+    rows["edited"] = check_sequence_filter_history(native, page, base)
     held = address(
         base,
         "sequence-map.html",
@@ -374,13 +492,13 @@ def check_sequence(native, page, base):
     clear.focus()
     expect(clear).to_have_attribute("href", re.compile("#updated-fragment$"))
     page.get_by_role("link", name="Clear projection mode").click()
-    expect(status).to_contain_text("Unavailable in this view")
+    expect(status).to_contain_text("0 matching records")
     page.go_back()
     expect(page.get_by_role("status")).to_contain_text(
         "unavailable for the bookmarked projection mode"
     )
     page.go_forward()
-    expect(status).to_contain_text("Unavailable in this view")
+    expect(status).to_contain_text("0 matching records")
     layout(page)
     conflicting = base + "sequence-map.html?mode=pathways&mode=proteins&from=one&from=two"
     page.goto(conflicting)
@@ -425,8 +543,14 @@ def exercise(browser, base, width, forced, canary, screenshots):
           const data = parse.apply(this, args);
           if (data && Array.isArray(data.points) && typeof data.count === 'number')
             window.nativeMap = data;
+          if (data && Array.isArray(data.proteins) && Array.isArray(data.pathways))
+            window.nativeSequence = data;
           return data;
         };""")
+        if canary == "sequence":
+            result = sequence_canary(native, shared, base)
+            assert not errors, errors
+            return {"width": width, "forced_colors": forced, "sequence": result}
         cases = [{"taxon": "Saccharomyces cerevisiae"}]
         if not canary:
             cases.extend(
@@ -488,7 +612,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--preview", type=Path, required=True)
     parser.add_argument("--live", help="Existing public native Pages root for a byte comparison")
-    parser.add_argument("--canary", action="store_true", help="Check one 11-record text cohort")
+    parser.add_argument(
+        "--canary",
+        nargs="?",
+        const="text",
+        choices=["text", "sequence"],
+        help="Check a single text or sequence cohort at desktop width",
+    )
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument(
         "--screenshots", type=Path, help="Save the desktop and narrow text-map views"
@@ -519,7 +649,7 @@ def main():
         "source": release["source_revision"],
         "viewer": release["viewer"],
         "live_native_root": args.live,
-        "canary": args.canary,
+        "canary": bool(args.canary),
         "checks": checks,
     }
     args.out.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")

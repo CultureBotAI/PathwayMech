@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import re
 import runpy
 import subprocess
 from copy import deepcopy
@@ -9,6 +10,7 @@ from pathlib import Path
 
 import pytest
 
+from pathwaymech.pages_artifact import package
 from pathwaymech.saved_maps import build_assets, json_bytes, main, staging_destination
 
 
@@ -117,6 +119,8 @@ def snapshot(tmp_path, release):
     pages, embeds = repo / "pages", repo / "data/embeddings"
     pages.mkdir(parents=True)
     embeds.mkdir(parents=True)
+    (repo / "index.html").write_text('<a href="pages/index.html">Open the catalogue</a>')
+    (pages / "index.html").write_text('<a href="map.html">Text map</a>')
     (pages / "pathway_index.json").write_bytes(json_bytes({"records": cat}))
     for filename, element, value in [
         ("map.html", "corpus-map-data", text),
@@ -147,6 +151,72 @@ def snapshot(tmp_path, release):
     sha = git("rev-parse", "HEAD").decode().strip()
     (pages / "map.html").write_text("uncommitted content")
     return repo, sha
+
+
+def test_native_pages_artifact_uses_committed_publish_tree(snapshot, tmp_path):
+    repo, sha = snapshot
+    (repo / "pages/untracked.html").write_text("unpublished")
+    (repo / "index.html").write_text("unpublished edit")
+    output = tmp_path / "artifact"
+    assert package(repo, sha, output) == sha
+    files = {str(path.relative_to(output)) for path in output.rglob("*") if path.is_file()}
+    committed = subprocess.check_output(
+        ["git", "-C", str(repo), "ls-tree", "-r", "--name-only", sha, "--", "index.html", "pages"],
+        text=True,
+    ).splitlines()
+    assert files == set(committed)
+    for name in committed:
+        assert (output / name).read_bytes() == subprocess.check_output(
+            ["git", "-C", str(repo), "show", f"{sha}:{name}"]
+        )
+    with pytest.raises(ValueError, match="new staging directory"):
+        package(repo, sha, output)
+
+
+@pytest.mark.parametrize(
+    "entry,empty",
+    [
+        ("index.html", False),
+        ("index.html", True),
+        ("pages/index.html", False),
+        ("pages/index.html", True),
+        ("pages/sequence-map.html", False),
+    ],
+)
+def test_native_pages_require_nonempty_entrypoints_but_allow_absent_map(
+    snapshot, tmp_path, entry, empty
+):
+    repo, _ = snapshot
+    git = ["git", "-C", str(repo)]
+    if empty:
+        (repo / entry).write_bytes(b"")
+        subprocess.run([*git, "add", entry], check=True)
+    else:
+        subprocess.run([*git, "rm", entry], check=True)
+    subprocess.run(
+        [
+            *git,
+            "-c",
+            "user.name=Fixture",
+            "-c",
+            "user.email=fixture@example.invalid",
+            "-c",
+            "commit.gpgsign=false",
+            "commit",
+            "-qm",
+            "Change a published file",
+        ],
+        check=True,
+    )
+    out = tmp_path / "missing-entry"
+    if entry.endswith("index.html"):
+        with pytest.raises(ValueError, match=re.escape(entry)):
+            package(repo, "HEAD", out)
+        assert not out.exists()
+    else:
+        package(repo, "HEAD", out)
+        assert (out / "pages/map.html").is_file()
+        assert not (out / entry).exists()
 
 
 def test_stages_committed_snapshot_only(tmp_path, release, snapshot):
@@ -394,14 +464,35 @@ def test_opt_in_route_hosts_use_committed_menus_and_keep_native_bytes(
     assert (site / "style.css").read_bytes() == (pages / "style.css").read_bytes()
     assert (assets / "viewer.js").read_bytes() == files["viewer.js"]
     release = json.loads((assets / "release.json").read_bytes())
+    text_host = (site / "map.html").read_text()
+    sequence_host = (site / "sequence-map.html").read_text()
+    assert "The text map covers 2 of 2 pathways." in text_host
+    assert "2D PaCMAP projection of <code>example-encoder</code> text embeddings" in text_host
+    assert "3 proteins embedded with <code>example-encoder</code>" in sequence_host
+    assert "Protein coordinates cover 2 of 2 pathways" in sequence_host
     assert release["source_revision"] == release["viewer"]["revision"] == sha
     assert release.get("viewport") == ("pan-zoom" if viewport else None)
+    if viewport:
+        artifact = tmp_path / "shared-site"
+        assert package(repo, sha, artifact, claw=repo) == sha
+        assert {p.name for p in artifact.iterdir()} == {"index.html", "pages"}
+        assert (artifact / "index.html").read_bytes() == git("show", f"{sha}:index.html")
+        for expected in site.rglob("*"):
+            if expected.is_file():
+                assert (
+                    artifact / "pages" / expected.relative_to(site)
+                ).read_bytes() == expected.read_bytes()
     assert (
         hashlib.sha256((assets / "route.js").read_bytes()).hexdigest() == release["route_js_sha256"]
     )
     for name, item in release["routes"].items():
         assert (site / item["native"]).read_bytes() == native_files[name]
         assert hashlib.sha256(native_files[name]).hexdigest() == item["native_sha256"]
+        assert hashlib.sha256((site / name).read_bytes()).hexdigest() == item["host_sha256"]
+        assert (
+            hashlib.sha256((assets / item["index"]).read_bytes()).hexdigest()
+            == item["index_sha256"]
+        )
         assert item["index"] in (site / name).read_text()
         assert ('data-map-viewport="pan-zoom"' in (site / name).read_text()) == viewport
         modes = "pathways proteins" if name == "sequence-map.html" else ""
@@ -422,8 +513,26 @@ def test_opt_in_route_hosts_use_committed_menus_and_keep_native_bytes(
     assert seq["preserve_cold_url"] and "preserve_mode_param" not in seq
     assert set(seq["view_profiles"]) == {"pathways", "proteins"}
     for view in seq["view_profiles"].values():
-        assert view["search_fields"] == []
-        assert all(f["kind"] == "unavailable" for f in view["filters"])
+        assert view["search_fields"] == [
+            "label",
+            "id",
+            "link_labels",
+            "members",
+            "metadata.gene_symbol",
+            "metadata.taxon",
+        ]
+        kind, organism, grounding = view["filters"]
+        assert (kind["field"], kind["kind"], kind["values"]) == (
+            "pathway_type",
+            "text",
+            ["second", "first"],
+        )
+        assert (organism["field"], organism["kind"], organism["values"]) == (
+            "taxa",
+            "terms",
+            ["A & B"],
+        )
+        assert grounding["kind"] == "unavailable"
     with pytest.raises(ValueError, match="Duplicate choice"):
         staged_map_routes.NativeMenus(
             b'<select id="x"><option value="a">A</option><option value="a">A</option></select>'
@@ -508,6 +617,39 @@ def test_viewport_preview_requires_reader(tmp_path, capsys):
     assert error.value.code == 1
     assert "--preview-with-claw" in capsys.readouterr().err
     assert not output.exists()
+
+
+def test_route_taxon_fallback_preserves_source_and_explicit_empty_array(tmp_path):
+    from pathwaymech.staged_map_routes import _install_route_points
+
+    data = {
+        "points": [{"metadata": {"taxon": "A"}}, {"metadata": {"taxon": "B", "taxa": []}}],
+        "layers": [{"points": [{"metadata": {"taxon": "C", "taxa": None}}, {"metadata": {}}]}],
+    }
+    source, result = tmp_path / "source.json", tmp_path / "installed.json"
+    source.write_bytes(json_bytes(data))
+    canonical = source.read_bytes()
+    config = {"id": "protein-sequence", "sha256": hashlib.sha256(canonical).hexdigest()}
+    assert (
+        _install_route_points(source, result, config)
+        == hashlib.sha256(result.read_bytes()).hexdigest()
+    )
+    assert source.read_bytes() == canonical
+    verify_points = runpy.run_path(
+        str(Path(__file__).resolve().parents[1] / "scripts/adhoc/check_staged_route_points.py")
+    )["verify_points"]
+    original = {**config, "path": "sequence.json"}
+    routed = {**original, "sha256": hashlib.sha256(result.read_bytes()).hexdigest()}
+    verify_points(original, canonical, routed, result.read_bytes())
+    with pytest.raises(ValueError, match="native taxon fallback"):
+        verify_points(original, canonical, original, canonical)
+    altered = json.loads(canonical)
+    del altered["layers"][0]["points"][0]["metadata"]["taxa"]
+    with pytest.raises(ValueError, match="Canonical point asset checksum"):
+        verify_points(original, json_bytes(altered), routed, result.read_bytes())
+    data["points"][0]["metadata"]["taxa"] = ["A"]
+    data["layers"][0]["points"][0]["metadata"]["taxa"] = ["C"]
+    assert json.loads(result.read_bytes()) == data
 
 
 def test_explicit_encoder_fields_and_distance(release):

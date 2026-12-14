@@ -77,8 +77,8 @@ class NativeMenus(HTMLParser):
             if tag == "select":
                 self.select = None
 
-    def facet(self, key, field, kind):
-        control = "map-" + key
+    def facet(self, key, field, kind, prefix="map-"):
+        control = prefix + key
         choices = self.options[control].copy()
         all_label = choices.pop("", None)
         if not all_label or not choices or (kind == "boolean" and set(choices) != {"yes", "no"}):
@@ -129,12 +129,20 @@ def profiles(menus, sequence):
         if list(menus.options["seq-mode"]) != ["pathways", "proteins"]:
             raise ValueError("The native sequence map declares an unsupported view")
         profile = {
-            "search_fields": [],
+            # Native matches() joins all six fields, including empty positions.
+            "search_fields": [
+                "label",
+                "id",
+                "link_labels",
+                "members",
+                "metadata.gene_symbol",
+                "metadata.taxon",
+            ],
             "filters": [
-                {"key": key, "kind": "unavailable", "label": menus.labels["seq-" + key]}
-                for key in ("type", "taxon")
-            ]
-            + [{"key": "grounding", "kind": "unavailable", "label": "Protein grounding"}],
+                menus.facet("type", "pathway_type", "text", prefix),
+                menus.facet("taxon", "taxa", "terms", prefix),
+                {"key": "grounding", "kind": "unavailable", "label": "Protein grounding"},
+            ],
             "colors": menus.colors(True),
         }
         return {view: profile for view in menus.options["seq-mode"]}
@@ -155,16 +163,36 @@ def _write_json(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def _native_pages(repo, revision, staged):
+def _install_route_points(source, destination, entry):
+    if entry["id"] == "protein-sequence":
+        points = json.loads(source.read_bytes())
+        normalized = False
+        for view in [points, *points["layers"]]:
+            for row in view["points"]:
+                metadata = row["metadata"]
+                # In native JavaScript an empty taxa array is truthy. Only an
+                # absent/null array falls back to the scalar organism.
+                if metadata.get("taxa") is None and metadata.get("taxon"):
+                    metadata["taxa"] = [metadata["taxon"]]
+                    normalized = True
+        if normalized:
+            _write_json(destination, points)
+            return hashlib.sha256(destination.read_bytes()).hexdigest()
+    shutil.copyfile(source, destination)
+    return entry["sha256"]
+
+
+def export_pages_files(repo, revision, staged, *paths):
+    """Copy the published static files from Git without applying export attributes."""
     git = ["git", "-C", str(repo)]
-    tree = subprocess.check_output([*git, "ls-tree", "-rz", revision, "--", "pages"])
-    for item in tree.rstrip(b"\0").split(b"\0"):
+    tree = subprocess.check_output([*git, "ls-tree", "-rz", revision, "--", *paths])
+    for item in tree.split(b"\0")[:-1]:
         header, raw_path = item.split(b"\t", 1)
         mode, kind, oid = header.decode("ascii").split()
         name = Path(raw_path.decode("utf-8"))
         if mode not in {"100644", "100755"} or kind != "blob":
             raise ValueError("The native Pages tree contains a non-regular file")
-        if not name.parts or name.parts[0] != "pages" or ".." in name.parts:
+        if (name != Path("index.html") and name.parts[:1] != ("pages",)) or ".." in name.parts:
             raise ValueError("Invalid native Pages path")
         target = staged / name
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -197,7 +225,7 @@ def _install_viewer(claw, installed, revision):
 
 def stage_routes(repo, commit, bundle, sets, claw, *, viewport=False):
     project = bundle / "PathwayMech"
-    _native_pages(repo, commit, project)
+    export_pages_files(repo, commit, project, "pages")
     pages = project / "pages"
     installed = pages / "map-preview"
     installed.mkdir()
@@ -232,6 +260,7 @@ def stage_routes(repo, commit, bundle, sets, claw, *, viewport=False):
         if entry["default_view"] not in profile:
             raise ValueError("The staged default view is absent from the native route profile")
         index_file = set_id + "-index.json"
+        points_sha = _install_route_points(bundle / entry["path"], installed / entry["path"], entry)
         _write_json(
             installed / index_file,
             {
@@ -240,6 +269,7 @@ def stage_routes(repo, commit, bundle, sets, claw, *, viewport=False):
                 "sets": [
                     {
                         **entry,
+                        "sha256": points_sha,
                         "view_profiles": profile,
                         "reset_to_default_view": True,
                         "preserve_set_param": True,
@@ -250,31 +280,49 @@ def stage_routes(repo, commit, bundle, sets, claw, *, viewport=False):
                 ],
             },
         )
-        shutil.copyfile(bundle / entry["path"], installed / entry["path"])
         archived = "native-" + filename
         with (pages / archived).open("xb") as original:
             original.write(native)
-        route.write_text(_host(title, index_file, archived, sequence, viewport), encoding="utf-8")
+        asset = json.loads((installed / entry["path"]).read_bytes())
+        route.write_text(_host(title, index_file, archived, asset, viewport), encoding="utf-8")
         release["routes"][filename] = {
             "native": archived,
             "native_sha256": digest,
+            "host_sha256": hashlib.sha256(route.read_bytes()).hexdigest(),
             "index": index_file,
+            "index_sha256": hashlib.sha256((installed / index_file).read_bytes()).hexdigest(),
         }
     _write_json(installed / "release.json", release)
 
 
-def _host(title, index, native, sequence, viewport):
+def _host(title, index, native, asset, viewport):
+    sequence = asset["modality"] == "sequence"
+    coverage = asset["coverage"]
+    shown = coverage["shown"]
+    model = escape(asset["encoder"]["model"])
+    method = asset["projection"]["implementation"]
+    projection = "PaCMAP" if method.casefold() == "pacmap" else escape(method)
     other = (
         '<a href="map.html">Text map</a>'
         if sequence
         else '<a href="sequence-map.html">Sequence map</a>'
     )
-    explanation = (
-        "<p>Browse saved positions and open linked pathway records. "
-        "The native sequence map provides search and its pathway class and organism filters.</p>"
-        if sequence
-        else ""
-    )
+    if sequence:
+        coverage = next(layer["coverage"] for layer in asset["layers"] if layer["id"] == "pathways")
+        dim = asset["encoder"].get("dim")
+        dimensions = f" ({escape(str(dim))} dimensions)" if dim is not None else ""
+        explanation = (
+            f"This {projection} projection shows {shown:,} proteins embedded with "
+            f"<code>{model}</code>{dimensions}. Protein coordinates cover "
+            f"{coverage['shown']:,} of {coverage['total']:,} pathways. "
+            "Each pathway centroid is the mean position of its plotted proteins. "
+            "An individual protein can link to several pathways."
+        )
+    else:
+        explanation = (
+            f"The text map covers {shown:,} of {coverage['total']:,} pathways. "
+            f"It shows a 2D {projection} projection of <code>{model}</code> text embeddings."
+        )
     modes = "pathways proteins" if sequence else ""
     viewport_attribute = ' data-map-viewport="pan-zoom"' if viewport else ""
     return f"""<!doctype html>
@@ -289,7 +337,8 @@ def _host(title, index, native, sequence, viewport):
 <button type="button" id="theme-toggle" class="theme-toggle"
  aria-label="Toggle dark mode" aria-pressed="false">Theme</button>
 </nav></header><main id="main-content"><h1>{escape(title)}</h1>
-{explanation}<p><a id="native-map" href="{native}">Open the native map with these settings</a></p>
+<p class="map-intro">{explanation}</p>
+<p><a id="native-map" href="{native}">Open the native map with these settings</a></p>
 <noscript>The interactive map requires JavaScript.
  <a href="browse.html">Browse the catalogue</a>.</noscript>
 <div id="map-host" data-index="map-preview/{index}" data-record-root="./"

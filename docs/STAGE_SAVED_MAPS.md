@@ -90,20 +90,25 @@ category and explains the monochrome display.
 
 The sequence route starts with 216 centroids. A `?mode=proteins` bookmark
 opens 994 saved protein points, with their original ordered record links.
-The local shared route provides projection selection, categorical color,
-legends and record navigation. Its native sequence link handles free-text
-search and class or taxon filtering. A bookmark containing one of those
-constraints keeps its URL and displays an unavailable result with zero rows.
-Open the native link to use those settings. The native maps also provide
-their original pan, zoom and tooltip interactions.
+Both views support the native free-text search and the pathway class and
+organism menus. An accession search can find the protein itself in protein mode
+and the pathways containing it in centroid mode. Each result retains its original
+record destinations. Sequence free text uses the native point label, ID, linked
+pathway labels, member protein IDs, gene symbol and scalar organism when present.
+The browser receipt records the number of populated scalar organisms and gene
+symbols and tests a native bookmark for each populated field in both views.
+The current release has 994 scalar organisms and no populated gene symbols.
+The organism filter uses the recorded taxon list and falls back to the scalar
+organism when that list is absent. A saved empty list stays empty.
+The text map's `grounding` parameter remains unavailable on the sequence map.
 
 Within either route, changing a normal control replaces the current history
 entry. Opening a record creates a normal navigation. Back restores the map
 and its originating record link. Reset restores the route default and keeps
 unrelated query parameters and the fragment. Opening or reloading a native
 bookmark preserves its original query string, including explicit defaults.
-The text route also preserves the host's `mode` parameter. Retired text-facet choices stay
-visible with zero matches, and an unavailable color is identified explicitly.
+The text route also preserves the host's `mode` parameter. Retired class or taxon
+choices stay visible with zero matches on either route, and an unavailable color is identified explicitly.
 An unknown or conflicting sequence mode offers a way to clear it. The native pages' treatment
 of retired values can differ when restoring an old URL.
 
@@ -114,15 +119,16 @@ and the shared reader. Building this preview writes only under the requested
 output directory.
 
 To check one actual text cohort and then exercise the full route matrix, use
-Python Playwright with Chrome installed. Pass `--live` to compare the native
-page bytes with their current public URLs. Omit it for an offline replay.
+Python Playwright with Chrome installed. These checks compare the shared viewer
+with the native pages in the staged bundle. The optional `--live` argument
+expects a server that serves the original native files at both map URLs.
 
 ```sh
 python3 scripts/adhoc/check_staged_map_routes.py --preview .temp/pathway-route-preview \
-  --live https://culturebotai.github.io/PathwayMech/pages/ \
   --canary --out .temp/pathway-route-canary.json
 python3 scripts/adhoc/check_staged_map_routes.py --preview .temp/pathway-route-preview \
-  --live https://culturebotai.github.io/PathwayMech/pages/ \
+  --canary sequence --out .temp/pathway-sequence-canary.json
+python3 scripts/adhoc/check_staged_map_routes.py --preview .temp/pathway-route-preview \
   --screenshots .temp/pathway-route-screens --out .temp/pathway-route-matrix.json
 ```
 
@@ -164,3 +170,67 @@ The [December 13 Chrome receipt](../reports/map-viewport-chrome-20261213.json) r
 1,280, 390 and 320 CSS pixels. The two narrow contexts use emulated displays.
 The 320-pixel run enables forced colors and checks navigation, hit targets,
 keyboard focus and layout. Visual contrast and spoken feedback require separate checks.
+
+## Rehearse the public switch and rollback
+
+The Pages publisher checks the committed native site against its source records.
+It fetches the pinned CLAW release and runs `pathwaymech-package-pages` with
+`--shared-with-claw` to publish the shared text and sequence maps. The package
+also includes the root redirect, catalogue, record pages and native map archives.
+The device-testing workflow builds both native and shared artifacts. Download
+`pathwaymech-map-rehearsal` from that workflow or build the two trees locally.
+
+```sh
+uv run --locked pathwaymech-check-pages
+uv run --locked pathwaymech-package-pages --out .temp/map-rehearsal/native/PathwayMech
+uv run --locked pathwaymech-package-pages --out .temp/map-rehearsal/shared/PathwayMech \
+  --shared-with-claw "$CLAW_CHECKOUT"
+```
+
+Both packages should use the same PathwayMech commit. Pass `--revision` to
+package a particular commit. Each site goes in a new directory. Serve either
+`native/` or `shared/` as the HTTP root, then open `/PathwayMech/`. The
+project redirect, landing-page links and record pages use their public paths.
+The shared artifact also includes the original maps as `pages/native-map.html`
+and `pages/native-sequence-map.html`.
+
+Run the Chrome comparison from a Python environment with Playwright installed:
+
+```sh
+python3 scripts/adhoc/check_map_pages_cutover.py --native .temp/map-rehearsal/native/PathwayMech \
+  --shared .temp/map-rehearsal/shared/PathwayMech --canary --out .temp/map-switch-canary.json
+python3 scripts/adhoc/check_map_pages_cutover.py --native .temp/map-rehearsal/native/PathwayMech \
+  --shared .temp/map-rehearsal/shared/PathwayMech --out .temp/map-switch.json
+```
+
+The comparison checks every existing file and both archived maps. It verifies
+the two shared map pages, their indexes, point files and viewer assets against
+the checksums in the package. It serves
+the native, shared and rollback artifacts successively at the same origin.
+Fresh desktop and phone-size browser sessions follow all six homepage map
+links and reopen the saved protein-view URL. The resulting JSON identifies
+the source, viewer and file digests.
+
+For a rollback, remove the CLAW checkout and the `--shared-with-claw` argument
+from the Pages publishing workflow. Keep the native site-freshness check and
+the successful-main-build guard. Rebuild from the current PathwayMech commit
+so later catalogue edits are retained. Check both public map URLs and the
+saved protein bookmark against the resulting native package.
+
+## Verify the published shared maps
+
+Download the `github-pages` artifact from the successful **Publish Pages** run.
+Set `PAGES_RUN` to the run ID and `PUBLISHED_SHA` to the **Published
+PathwayMech source commit** in that run's job summary. The publisher selects
+main's current successful build, which can advance after the workflow is
+triggered. Extract the site's tar archive, then run the canary and full check.
+
+```sh
+gh run download "$PAGES_RUN" -R CultureBotAI/PathwayMech -n github-pages -D .temp/published-archive
+mkdir -p .temp/published-site
+tar -xf .temp/published-archive/artifact.tar -C .temp/published-site
+python3 scripts/adhoc/check_published_maps.py --site https://culturebotai.github.io/PathwayMech/ \
+  --artifact .temp/published-site --revision "$PUBLISHED_SHA" --canary --out .temp/published-canary.json
+python3 scripts/adhoc/check_published_maps.py --site https://culturebotai.github.io/PathwayMech/ \
+  --artifact .temp/published-site --revision "$PUBLISHED_SHA" --out .temp/published-maps.json
+```
