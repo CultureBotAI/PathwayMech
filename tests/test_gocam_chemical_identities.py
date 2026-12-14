@@ -61,9 +61,9 @@ def test_psa1_uses_triphosphate_donor_and_diphosphate_leaving_group():
 
 def test_arg2_and_arg7_acetyl_glutamate_labels_have_located_independent_evidence():
     data = record("l-arginine-biosynthesis-ii-acetyl-cycle")
-    for aid in [
-        "gomodel:N-ACETYLTRANSFER-RXN",
-        "gomodel:YeastPathways_ARGSYNBSUB-PWY/6a4c244800000704",
+    for aid, protein in [
+        ("gomodel:N-ACETYLTRANSFER-RXN", "P40360"),
+        ("gomodel:YeastPathways_ARGSYNBSUB-PWY/6a4c244800000704", "Q04728"),
     ]:
         node = next(n for n in data["reactions"] if n["id"] == aid)
         assert "glutamate" in node["label"] and "methionine" not in node["label"]
@@ -73,9 +73,31 @@ def test_arg2_and_arg7_acetyl_glutamate_labels_have_located_independent_evidence
             if e["predicate"] == "enables" and e["object"] == aid
         )
         assert any(
-            "RHEA:24292" in ev.get("source_assertion", "") and "/reaction" in ev["source_locator"]
+            ev["reference_id"] == f"UniProtKB:{protein}"
+            and "acetylglutamate" in ev.get("source_assertion", "").lower()
+            and ev["source_locator"].startswith(
+                f"https://rest.uniprot.org/uniprotkb/{protein}.json#/comments/"
+            )
             for ev in edge["evidence"]
         )
+        material_roles = [
+            e for e in data["mechanistic_edges"]
+            if e["subject"] == aid and e["predicate"] in {"has_input", "has_output"}
+        ]
+        assert {(e["predicate"], e["object"]): e["coefficient"] for e in material_roles} == {
+            ("has_input", "CHEBI:29985"): 1,  # L-glutamate
+            ("has_input", "CHEBI:57288"): 1,  # Acetyl-CoA
+            ("has_output", "CHEBI:44337"): 1,  # N-acetyl-L-glutamate
+            ("has_output", "CHEBI:57287"): 1,  # Coenzyme A
+            ("has_output", "CHEBI:15378"): 1,
+        }
+        # Formal reaction evidence belongs to the chemical roles, independently of the catalyst.
+        assert all(any(
+            ev["reference_id"] == "RHEA:24293"
+            and "http://rdf.rhea-db.org/24293" in ev["source_locator"]
+            and "http://rdf.rhea-db.org/Compound_" in ev["source_locator"]
+            for ev in role["evidence"]
+        ) for role in material_roles)
 
 
 def test_yeast_datp_retains_diphosphate_route_without_unenabled_class_iii_branch():
