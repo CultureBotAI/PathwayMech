@@ -1,8 +1,14 @@
 id: gomodel:YeastPathways_FASYN-ELONG2-PWY
 label: fatty acid elongation
-description: Fatty acid elongation in Saccharomyces cerevisiae S288C uses CEM1, OAR1, FAS1, and FAS2 to
-  condense and reduce acyl-carrier protein intermediates through 3-oxoacyl-[acp], (3R)-3-hydroxyacyl-[acyl-carrier-protein],
-  enoyl-[acp], palmitoyl-[acp], and palmitoyl-CoA, then uses TES1 to hydrolyze palmitoyl-CoA to palmitate.
+description: Saccharomyces cerevisiae fatty-acid elongation is represented by a cytosolic FAS1/FAS2 ACP
+  cycle and a separate mitochondrial CEM1/OAR1 two-step fragment. The mitochondrial fragment is incomplete
+  and is not connected to cytosolic FAS reactions by an inferred transport step. The FAS cycle distinguishes
+  oxoacyl, (3R)-hydroxyacyl, (2E)-enoyl and 2,3-saturated ACP-bound states, with malonyl-ACP as the two-carbon
+  donor. Palmitoyl transfer to CoA is a terminal C16 example, not the product of every round. TES1 palmitoyl-CoA
+  hydrolysis is retained only as a separate source-derived ancillary activity; it is not established as
+  the terminal biosynthetic step. The inspected TES1 paper supports peroxisomal acyl-CoA thioesterase
+  activity and a proposed CoA-recycling role, with a decanoyl-CoA fusion-protein assay rather than direct
+  proof of the modeled palmitoyl substrate.
 pathway_type: fatty-acid-elongation
 taxa:
 - id: NCBITaxon:559292
@@ -11,12 +17,6 @@ participants:
 - id: GO:0030497
   label: fatty acid elongation
   category: biological_process
-- id: CHEBI:2393
-  label: acetoacetyl-[acp]
-  category: protein
-- id: CHEBI:13534
-  label: acyl-carrier protein
-  category: protein
 - id: CHEBI:15378
   label: hydron
   category: small_molecule
@@ -38,17 +38,11 @@ participants:
 - id: CHEBI:15377
   label: water
   category: small_molecule
-- id: CHEBI:84648
-  label: (3R)-3-hydroxyacyl-[acyl-carrier-protein]
-  category: protein
 - id: SGD:S000000863
   label: CEM1 Scer
   category: protein
 - id: SGD:S000001665
   label: FAS1 Scer
-  category: protein
-- id: CHEBI:16018
-  label: acyl-[acyl-carrier protein]
   category: protein
 - id: CHEBI:57287
   label: coenzyme A(4-)
@@ -74,26 +68,55 @@ participants:
 - id: GO:0005777
   label: peroxisome
   category: cellular_component
+- id: RHEA-COMP:9685
+  label: holo-[ACP]
+  category: protein
+- id: RHEA-COMP:9916
+  label: a 3-oxoacyl-[ACP]
+  category: protein
+- id: RHEA-COMP:14125
+  label: a fatty acyl-[ACP]
+  category: protein
+- id: RHEA-COMP:9623
+  label: malonyl-[ACP]
+  category: protein
+- id: RHEA-COMP:9945
+  label: a (3R)-hydroxyacyl-[ACP]
+  category: protein
+- id: RHEA-COMP:9925
+  label: a (2E)-enoyl-[ACP]
+  category: protein
+- id: RHEA-COMP:9926
+  label: a 2,3-saturated acyl-[ACP]
+  category: protein
+- id: CHEBI:17621
+  label: FMN
+  category: cofactor
 reactions:
 - id: gomodel:3-HYDROXYDECANOYL-ACP-DEHYDR-RXN
   label: a (3<i>R</i>)-3-hydroxyacyl-[acyl-carrier protein] -> a <i>trans</i>-2-enoyl-[acyl-carrier protein]
     + H<sub>2</sub>O
   category: molecular_activity
+  direction: left_to_right
 - id: gomodel:3-OXOACYL-ACP-REDUCT-RXN
   label: a (3<i>R</i>)-3-hydroxyacyl-[acyl-carrier protein] + NADP<sup>+</sup> ← a 3-oxoacyl-[acp] + NADPH
     + H<SUP>+</SUP>
   category: molecular_activity
+  direction: right_to_left
 - id: gomodel:3-OXOACYL-ACP-SYNTH-RXN
   label: a 2,3,4-saturated fatty acyl-[acp] + a malonyl-[acp] + H<SUP>+</SUP> -> acyl-carrier protein
     + a 3-oxoacyl-[acp] + CO<SUB>2</SUB>
   category: molecular_activity
+  direction: left_to_right
 - id: gomodel:ENOYL-ACP-REDUCT-NADPH-RXN
   label: a 2,3,4-saturated fatty acyl-[acp] + NADP<sup>+</sup> ← a <i>trans</i>-2-enoyl-[acyl-carrier
     protein] + NADPH + H<SUP>+</SUP>
   category: molecular_activity
+  direction: right_to_left
 - id: gomodel:PALMITOYL-COA-HYDROLASE-RXN
   label: palmitoyl-CoA + H<sub>2</sub>O -> palmitate + coenzyme A + H<SUP>+</SUP>
   category: molecular_activity
+  direction: left_to_right
 - id: gomodel:RXN3O-9780
   label: a palmitoyl-[acp] + coenzyme A -> palmitoyl-CoA + acyl-carrier protein
   category: molecular_activity
@@ -116,22 +139,46 @@ mechanistic_edges:
 - id: edge-002
   subject: gomodel:3-OXOACYL-ACP-REDUCT-RXN
   predicate: has_input
-  object: CHEBI:2393
+  object: RHEA-COMP:9916
   evidence:
   - reference_id: gomodel:YeastPathways_FASYN-ELONG2-PWY
     source_assertion: The model asserts gomodel:3-OXOACYL-ACP-REDUCT-RXN RO:0002233 gomodel:B-KETOACYL-ACP_3-OXOACYL-ACP-SYNTH-RXN.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/1; endpoint types: /individuals/66/type;
       /individuals/0/type'
+  - reference_id: RHEA:17399
+    source_assertion: The approved directional Rhea reaction lists RHEA-COMP:9916 as substrate with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/17399; http://rdf.rhea-db.org/17397_R; http://rdf.rhea-db.org/Participant_17397_compound_9916;
+      http://rdf.rhea-db.org/Compound_9916
+  coefficient: 1
+  description: Selected chemical role, coefficient 1. The historical GO-CAM assertion is retained as imported
+    provenance; the independently inspected Rhea role governs the curated chemical endpoint. Generic chain
+    classes do not establish activity on every chain length or physical transfer between compartments.
+    The curated input/output roles select the chemical flux corresponding to RHEA:17399. Historical source
+    labels and identifiers are retained; a left arrow in an imported label refers to its written equation,
+    not reversed biosynthetic flux.
 - id: edge-003
   subject: gomodel:YeastPathways_FASYN-ELONG2-PWY/6a4c244800003411
   predicate: has_output
-  object: CHEBI:13534
+  object: RHEA-COMP:9685
   evidence:
   - reference_id: gomodel:YeastPathways_FASYN-ELONG2-PWY
     source_assertion: The model asserts gomodel:YeastPathways_FASYN-ELONG2-PWY/6a4c244800003411 RO:0002234
       gomodel:YeastPathways_FASYN-ELONG2-PWY/6a4c244800003414.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/2; endpoint types: /individuals/74/type;
       /individuals/77/type'
+  - reference_id: RHEA:22837
+    source_assertion: The approved directional Rhea reaction lists RHEA-COMP:9685 as product with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/22837; http://rdf.rhea-db.org/22836_R; http://rdf.rhea-db.org/Participant_22836_compound_9685;
+      http://rdf.rhea-db.org/Compound_9685
+  coefficient: 1
+  description: Selected chemical role, coefficient 1. The historical GO-CAM assertion is retained as imported
+    provenance; the independently inspected Rhea role governs the curated chemical endpoint. Generic chain
+    classes do not establish activity on every chain length or physical transfer between compartments.
+    The curated input/output roles select the chemical flux corresponding to RHEA:22837. Historical source
+    labels and identifiers are retained; a left arrow in an imported label refers to its written equation,
+    not reversed biosynthetic flux.
 - id: edge-004
   subject: gomodel:3-OXOACYL-ACP-REDUCT-RXN
   predicate: provides_input_for
@@ -141,15 +188,19 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:3-OXOACYL-ACP-REDUCT-RXN RO:0002413 gomodel:3-HYDROXYDECANOYL-ACP-DEHYDR-RXN.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/3; endpoint types: /individuals/66/type;
       /individuals/65/type'
-- id: edge-005
-  subject: gomodel:PALMITOYL-COA-HYDROLASE-RXN
-  predicate: part_of
-  object: GO:0030497
-  evidence:
-  - reference_id: gomodel:YeastPathways_FASYN-ELONG2-PWY
-    source_assertion: The model asserts gomodel:PALMITOYL-COA-HYDROLASE-RXN BFO:0000050 gomodel:YeastPathways_FASYN-ELONG2-PWY/YeastPathways_FASYN-ELONG2-PWY.
-    source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/4; endpoint types: /individuals/18/type;
-      /individuals/68/type'
+  - reference_id: RHEA:17399
+    source_assertion: The approved directional Rhea reaction lists RHEA-COMP:9945 as product with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/17399; http://rdf.rhea-db.org/17397_L; http://rdf.rhea-db.org/Participant_17397_compound_9945;
+      http://rdf.rhea-db.org/Compound_9945
+  - reference_id: RHEA:13098
+    source_assertion: The approved directional Rhea reaction lists RHEA-COMP:9945 as substrate with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/13098; http://rdf.rhea-db.org/13097_L; http://rdf.rhea-db.org/Participant_13097_compound_9945;
+      http://rdf.rhea-db.org/Compound_9945
+  description: Same-compartment chemical handoff through the stated ACP-bound intermediate; the cytosolic
+    assembly-bound carrier and mitochondrial carrier pools are distinct. The shared class identifier is
+    not evidence of inter-organelle transport.
 - id: edge-006
   subject: gomodel:YeastPathways_FASYN-ELONG2-PWY/6a4c244800003411
   predicate: has_input
@@ -160,6 +211,15 @@ mechanistic_edges:
       gomodel:YeastPathways_FASYN-ELONG2-PWY/6a4c244800003412.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/5; endpoint types: /individuals/74/type;
       /individuals/75/type'
+  - reference_id: RHEA:22837
+    source_assertion: The approved directional Rhea reaction lists CHEBI:15378 as substrate with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/22837; http://rdf.rhea-db.org/22836_L; http://rdf.rhea-db.org/Participant_22836_compound_3249;
+      http://rdf.rhea-db.org/Compound_3249
+  coefficient: 1
+  description: Selected chemical role, coefficient 1. The historical GO-CAM assertion is retained as imported
+    provenance; the independently inspected Rhea role governs the curated chemical endpoint. Generic chain
+    classes do not establish activity on every chain length or physical transfer between compartments.
 - id: edge-007
   subject: gomodel:ENOYL-ACP-REDUCT-NADPH-RXN
   predicate: provides_input_for
@@ -169,6 +229,9 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:ENOYL-ACP-REDUCT-NADPH-RXN RO:0002413 gomodel:RXN3O-9780.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/6; endpoint types: /individuals/16/type;
       /individuals/19/type'
+  description: 'Conditional terminal C16 handoff: the generic enoyl-reduction product includes palmitoyl-ACP
+    only in the appropriate final round. The unchanged GO-CAM link does not mean every reduction produces
+    C16 or that ACP-bound cargo is freely diffusible.'
 - id: edge-008
   subject: gomodel:ENOYL-ACP-REDUCT-NADPH-RXN
   predicate: has_output
@@ -178,6 +241,18 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:ENOYL-ACP-REDUCT-NADPH-RXN RO:0002234 gomodel:CHEBI_58349_ENOYL-ACP-REDUCT-NADPH-RXN.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/7; endpoint types: /individuals/16/type;
       /individuals/14/type'
+  - reference_id: RHEA:22566
+    source_assertion: The approved directional Rhea reaction lists CHEBI:58349 as product with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/22566; http://rdf.rhea-db.org/22564_L; http://rdf.rhea-db.org/Participant_22564_compound_5188;
+      http://rdf.rhea-db.org/Compound_5188
+  coefficient: 1
+  description: Selected chemical role, coefficient 1. The historical GO-CAM assertion is retained as imported
+    provenance; the independently inspected Rhea role governs the curated chemical endpoint. Generic chain
+    classes do not establish activity on every chain length or physical transfer between compartments.
+    The curated input/output roles select the chemical flux corresponding to RHEA:22566. Historical source
+    labels and identifiers are retained; a left arrow in an imported label refers to its written equation,
+    not reversed biosynthetic flux.
 - id: edge-009
   subject: gomodel:3-OXOACYL-ACP-REDUCT-RXN
   predicate: occurs_in
@@ -196,6 +271,25 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:3-OXOACYL-ACP-REDUCT-RXN RO:0002333 gomodel:YPL231W-MONOMER_3-OXOACYL-ACP-REDUCT-RXN_controller.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/9; endpoint types: /individuals/66/type;
       /individuals/25/type'
+  - reference_id: UniProtKB:P19097
+    source_assertion: FUNCTION assigns the FAS alpha subunit ACP, 3-oxoacyl-ACP reductase and 3-oxoacyl-ACP
+      synthase domains in long-chain fatty-acid synthesis.
+    source_locator: https://rest.uniprot.org/uniprotkb/P19097.json#/comments/0
+  - &id001
+    reference_id: UniProtKB:P19097
+    source_assertion: SUBUNIT annotates an alpha6 beta6 assembly of the multifunctional FAS subunits.
+    source_locator: https://rest.uniprot.org/uniprotkb/P19097.json#/comments/5
+  description: The source-specific GO-CAM activity assignment is retained and compared with the independently
+    inspected current protein annotation. A database annotation or cited paper title is not itself a direct
+    assay of every modeled chain length.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: molecular_state
+    description: The named protein contributes its catalytic domain within the cytosolic alpha6 beta6
+      fatty-acid synthase assembly. The edge does not assert isolated-subunit turnover or a free diffusible
+      ACP substrate.
+    evidence:
+    - *id001
 - id: edge-011
   subject: SGD:S000001538
   predicate: enables
@@ -206,6 +300,15 @@ mechanistic_edges:
       gomodel:YeastPathways_FASYN-ELONG2-PWY/6a4c244800003433.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/10; endpoint types: /individuals/90/type;
       /individuals/94/type'
+  - reference_id: UniProtKB:P35731
+    source_assertion: FUNCTION assigns involvement in mitochondrial fatty-acid biosynthesis, with ECO:0000250
+      and ECO:0000269 linked to PMID:9388293.
+    source_locator: https://rest.uniprot.org/uniprotkb/P35731.json#/comments/0
+  description: The source-specific GO-CAM activity assignment is retained and compared with the independently
+    inspected current protein annotation. A database annotation or cited paper title is not itself a direct
+    assay of every modeled chain length. Mitochondrial OAR1 is a separate enzyme from the FAS2 reductase
+    domain. PMID:9388293 was inspected only as an abstract supporting a mitochondrial FAS interpretation;
+    it does not supply a purified OAR1 assay.
 - id: edge-012
   subject: gomodel:ENOYL-ACP-REDUCT-NADPH-RXN
   predicate: part_of
@@ -224,6 +327,18 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:PALMITOYL-COA-HYDROLASE-RXN RO:0002234 gomodel:CHEBI_7896_PALMITOYL-COA-HYDROLASE-RXN.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/12; endpoint types: /individuals/18/type;
       /individuals/15/type'
+  - reference_id: RHEA:16646
+    source_assertion: The approved directional Rhea reaction lists CHEBI:7896 as product with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/16646; http://rdf.rhea-db.org/16645_R; http://rdf.rhea-db.org/Participant_16645_compound_6261;
+      http://rdf.rhea-db.org/Compound_6261
+  coefficient: 1
+  description: Selected chemical role, coefficient 1. The historical GO-CAM assertion is retained as imported
+    provenance; the independently inspected Rhea role governs the curated chemical endpoint. Generic chain
+    classes do not establish activity on every chain length or physical transfer between compartments.
+    The curated input/output roles select the chemical flux corresponding to RHEA:16646. Historical source
+    labels and identifiers are retained; a left arrow in an imported label refers to its written equation,
+    not reversed biosynthetic flux.
 - id: edge-014
   subject: gomodel:ENOYL-ACP-REDUCT-NADPH-RXN
   predicate: occurs_in
@@ -242,6 +357,15 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:3-OXOACYL-ACP-REDUCT-RXN RO:0002234 gomodel:CHEBI_58349_3-OXOACYL-ACP-REDUCT-RXN.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/14; endpoint types: /individuals/66/type;
       /individuals/13/type'
+  - reference_id: RHEA:17399
+    source_assertion: The approved directional Rhea reaction lists CHEBI:58349 as product with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/17399; http://rdf.rhea-db.org/17397_L; http://rdf.rhea-db.org/Participant_17397_compound_5188;
+      http://rdf.rhea-db.org/Compound_5188
+  coefficient: 1
+  description: Selected chemical role, coefficient 1. The historical GO-CAM assertion is retained as imported
+    provenance; the independently inspected Rhea role governs the curated chemical endpoint. Generic chain
+    classes do not establish activity on every chain length or physical transfer between compartments.
 - id: edge-016
   subject: gomodel:RXN3O-9780
   predicate: occurs_in
@@ -260,24 +384,57 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:PALMITOYL-COA-HYDROLASE-RXN RO:0002233 gomodel:CHEBI_15377_PALMITOYL-COA-HYDROLASE-RXN.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/16; endpoint types: /individuals/18/type;
       /individuals/2/type'
+  - reference_id: RHEA:16646
+    source_assertion: The approved directional Rhea reaction lists CHEBI:15377 as substrate with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/16646; http://rdf.rhea-db.org/16645_L; http://rdf.rhea-db.org/Participant_16645_compound_1283;
+      http://rdf.rhea-db.org/Compound_1283
+  coefficient: 1
+  description: Selected chemical role, coefficient 1. The historical GO-CAM assertion is retained as imported
+    provenance; the independently inspected Rhea role governs the curated chemical endpoint. Generic chain
+    classes do not establish activity on every chain length or physical transfer between compartments.
 - id: edge-018
   subject: gomodel:3-OXOACYL-ACP-SYNTH-RXN
   predicate: has_output
-  object: CHEBI:13534
+  object: RHEA-COMP:9685
   evidence:
   - reference_id: gomodel:YeastPathways_FASYN-ELONG2-PWY
     source_assertion: The model asserts gomodel:3-OXOACYL-ACP-SYNTH-RXN RO:0002234 gomodel:YeastPathways_FASYN-ELONG2-PWY/6690711d00001620.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/17; endpoint types: /individuals/67/type;
       /individuals/111/type'
+  - reference_id: RHEA:22837
+    source_assertion: The approved directional Rhea reaction lists RHEA-COMP:9685 as product with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/22837; http://rdf.rhea-db.org/22836_R; http://rdf.rhea-db.org/Participant_22836_compound_9685;
+      http://rdf.rhea-db.org/Compound_9685
+  coefficient: 1
+  description: Selected chemical role, coefficient 1. The historical GO-CAM assertion is retained as imported
+    provenance; the independently inspected Rhea role governs the curated chemical endpoint. Generic chain
+    classes do not establish activity on every chain length or physical transfer between compartments.
+    The curated input/output roles select the chemical flux corresponding to RHEA:22837. Historical source
+    labels and identifiers are retained; a left arrow in an imported label refers to its written equation,
+    not reversed biosynthetic flux.
 - id: edge-019
   subject: gomodel:3-HYDROXYDECANOYL-ACP-DEHYDR-RXN
   predicate: has_input
-  object: CHEBI:84648
+  object: RHEA-COMP:9945
   evidence:
   - reference_id: gomodel:YeastPathways_FASYN-ELONG2-PWY
     source_assertion: The model asserts gomodel:3-HYDROXYDECANOYL-ACP-DEHYDR-RXN RO:0002233 gomodel:OH-ACYL-ACP_3-OXOACYL-ACP-REDUCT-RXN.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/18; endpoint types: /individuals/65/type;
       /individuals/17/type'
+  - reference_id: RHEA:13098
+    source_assertion: The approved directional Rhea reaction lists RHEA-COMP:9945 as substrate with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/13098; http://rdf.rhea-db.org/13097_L; http://rdf.rhea-db.org/Participant_13097_compound_9945;
+      http://rdf.rhea-db.org/Compound_9945
+  coefficient: 1
+  description: Selected chemical role, coefficient 1. The historical GO-CAM assertion is retained as imported
+    provenance; the independently inspected Rhea role governs the curated chemical endpoint. Generic chain
+    classes do not establish activity on every chain length or physical transfer between compartments.
+    The curated input/output roles select the chemical flux corresponding to RHEA:13098. Historical source
+    labels and identifiers are retained; a left arrow in an imported label refers to its written equation,
+    not reversed biosynthetic flux.
 - id: edge-020
   subject: SGD:S000000863
   predicate: enables
@@ -287,6 +444,16 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:3-OXOACYL-ACP-SYNTH-RXN RO:0002333 gomodel:YER061C-MONOMER_3-OXOACYL-ACP-SYNTH-RXN_controller.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/19; endpoint types: /individuals/67/type;
       /individuals/21/type'
+  - reference_id: UniProtKB:P39525
+    source_assertion: FUNCTION tentatively assigns synthesis of a specialized fatty-acid-related molecule
+      required for mitochondrial respiration and states an essential role in oxygen uptake and cytochromes
+      A and B.
+    source_locator: https://rest.uniprot.org/uniprotkb/P39525.json#/comments/0
+  description: The source-specific GO-CAM activity assignment is retained and compared with the independently
+    inspected current protein annotation. A database annotation or cited paper title is not itself a direct
+    assay of every modeled chain length. CEM1 remains a source-assigned mitochondrial condensation activity.
+    The inspected current FUNCTION annotation and PMID:8412701 abstract are tentative and emphasize respiratory
+    phenotypes; purified-enzyme turnover and full mitochondrial-cycle reconstruction remain evidence gaps.
 - id: edge-021
   subject: gomodel:3-HYDROXYDECANOYL-ACP-DEHYDR-RXN
   predicate: occurs_in
@@ -305,15 +472,25 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:RXN3O-9780 RO:0002333 gomodel:YKL182W-MONOMER_RXN3O-9780_controller.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/22; endpoint types: /individuals/19/type;
       /individuals/24/type'
-- id: edge-024
-  subject: gomodel:3-OXOACYL-ACP-SYNTH-RXN
-  predicate: provides_input_for
-  object: gomodel:3-OXOACYL-ACP-REDUCT-RXN
-  evidence:
-  - reference_id: gomodel:YeastPathways_FASYN-ELONG2-PWY
-    source_assertion: The model asserts gomodel:3-OXOACYL-ACP-SYNTH-RXN RO:0002413 gomodel:3-OXOACYL-ACP-REDUCT-RXN.
-    source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/23; endpoint types: /individuals/67/type;
-      /individuals/66/type'
+  - reference_id: UniProtKB:P07149
+    source_assertion: FUNCTION assigns the FAS beta subunit acyl-transfer, enoyl-ACP reduction and hydroxyacyl-ACP
+      dehydration domains; the overall synthesis uses NADPH.
+    source_locator: https://rest.uniprot.org/uniprotkb/P07149.json#/comments/0
+  - &id002
+    reference_id: UniProtKB:P07149
+    source_assertion: SUBUNIT annotates an alpha6 beta6 assembly of the multifunctional FAS subunits.
+    source_locator: https://rest.uniprot.org/uniprotkb/P07149.json#/comments/7
+  description: The source-specific GO-CAM activity assignment is retained and compared with the independently
+    inspected current protein annotation. A database annotation or cited paper title is not itself a direct
+    assay of every modeled chain length.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: molecular_state
+    description: The named protein contributes its catalytic domain within the cytosolic alpha6 beta6
+      fatty-acid synthase assembly. The edge does not assert isolated-subunit turnover or a free diffusible
+      ACP substrate.
+    evidence:
+    - *id002
 - id: edge-025
   subject: gomodel:RXN3O-9780
   predicate: part_of
@@ -343,6 +520,19 @@ mechanistic_edges:
       gomodel:3-OXOACYL-ACP-REDUCT-RXN.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/26; endpoint types: /individuals/74/type;
       /individuals/66/type'
+  - reference_id: RHEA:22837
+    source_assertion: The approved directional Rhea reaction lists RHEA-COMP:9916 as product with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/22837; http://rdf.rhea-db.org/22836_R; http://rdf.rhea-db.org/Participant_22836_compound_9916;
+      http://rdf.rhea-db.org/Compound_9916
+  - reference_id: RHEA:17399
+    source_assertion: The approved directional Rhea reaction lists RHEA-COMP:9916 as substrate with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/17399; http://rdf.rhea-db.org/17397_R; http://rdf.rhea-db.org/Participant_17397_compound_9916;
+      http://rdf.rhea-db.org/Compound_9916
+  description: Same-compartment chemical handoff through the stated ACP-bound intermediate; the cytosolic
+    assembly-bound carrier and mitochondrial carrier pools are distinct. The shared class identifier is
+    not evidence of inter-organelle transport.
 - id: edge-028
   subject: gomodel:YeastPathways_FASYN-ELONG2-PWY/6a4c244800003411
   predicate: occurs_in
@@ -362,15 +552,33 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:3-OXOACYL-ACP-SYNTH-RXN RO:0002233 gomodel:CHEBI_15378_3-OXOACYL-ACP-SYNTH-RXN.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/28; endpoint types: /individuals/67/type;
       /individuals/4/type'
+  - reference_id: RHEA:22837
+    source_assertion: The approved directional Rhea reaction lists CHEBI:15378 as substrate with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/22837; http://rdf.rhea-db.org/22836_L; http://rdf.rhea-db.org/Participant_22836_compound_3249;
+      http://rdf.rhea-db.org/Compound_3249
+  coefficient: 1
+  description: Selected chemical role, coefficient 1. The historical GO-CAM assertion is retained as imported
+    provenance; the independently inspected Rhea role governs the curated chemical endpoint. Generic chain
+    classes do not establish activity on every chain length or physical transfer between compartments.
 - id: edge-030
   subject: gomodel:3-OXOACYL-ACP-SYNTH-RXN
   predicate: has_output
-  object: CHEBI:2393
+  object: RHEA-COMP:9916
   evidence:
   - reference_id: gomodel:YeastPathways_FASYN-ELONG2-PWY
     source_assertion: The model asserts gomodel:3-OXOACYL-ACP-SYNTH-RXN RO:0002234 gomodel:B-KETOACYL-ACP_3-OXOACYL-ACP-SYNTH-RXN.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/29; endpoint types: /individuals/67/type;
       /individuals/0/type'
+  - reference_id: RHEA:22837
+    source_assertion: The approved directional Rhea reaction lists RHEA-COMP:9916 as product with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/22837; http://rdf.rhea-db.org/22836_R; http://rdf.rhea-db.org/Participant_22836_compound_9916;
+      http://rdf.rhea-db.org/Compound_9916
+  coefficient: 1
+  description: Selected chemical role, coefficient 1. The historical GO-CAM assertion is retained as imported
+    provenance; the independently inspected Rhea role governs the curated chemical endpoint. Generic chain
+    classes do not establish activity on every chain length or physical transfer between compartments.
 - id: edge-031
   subject: gomodel:PALMITOYL-COA-HYDROLASE-RXN
   predicate: has_output
@@ -380,15 +588,33 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:PALMITOYL-COA-HYDROLASE-RXN RO:0002234 gomodel:CHEBI_15378_PALMITOYL-COA-HYDROLASE-RXN.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/30; endpoint types: /individuals/18/type;
       /individuals/6/type'
+  - reference_id: RHEA:16646
+    source_assertion: The approved directional Rhea reaction lists CHEBI:15378 as product with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/16646; http://rdf.rhea-db.org/16645_R; http://rdf.rhea-db.org/Participant_16645_compound_3249;
+      http://rdf.rhea-db.org/Compound_3249
+  coefficient: 1
+  description: Selected chemical role, coefficient 1. The historical GO-CAM assertion is retained as imported
+    provenance; the independently inspected Rhea role governs the curated chemical endpoint. Generic chain
+    classes do not establish activity on every chain length or physical transfer between compartments.
 - id: edge-032
   subject: gomodel:3-HYDROXYDECANOYL-ACP-DEHYDR-RXN
   predicate: has_output
-  object: CHEBI:16018
+  object: RHEA-COMP:9925
   evidence:
   - reference_id: gomodel:YeastPathways_FASYN-ELONG2-PWY
     source_assertion: The model asserts gomodel:3-HYDROXYDECANOYL-ACP-DEHYDR-RXN RO:0002234 gomodel:TRANS-D2-ENOYL-ACP_3-HYDROXYDECANOYL-ACP-DEHYDR-RXN.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/31; endpoint types: /individuals/65/type;
       /individuals/20/type'
+  - reference_id: RHEA:13098
+    source_assertion: The approved directional Rhea reaction lists RHEA-COMP:9925 as product with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/13098; http://rdf.rhea-db.org/13097_R; http://rdf.rhea-db.org/Participant_13097_compound_9925;
+      http://rdf.rhea-db.org/Compound_9925
+  coefficient: 1
+  description: Selected chemical role, coefficient 1. The historical GO-CAM assertion is retained as imported
+    provenance; the independently inspected Rhea role governs the curated chemical endpoint. Generic chain
+    classes do not establish activity on every chain length or physical transfer between compartments.
 - id: edge-034
   subject: gomodel:PALMITOYL-COA-HYDROLASE-RXN
   predicate: has_output
@@ -398,26 +624,34 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:PALMITOYL-COA-HYDROLASE-RXN RO:0002234 gomodel:CHEBI_57287_PALMITOYL-COA-HYDROLASE-RXN.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/33; endpoint types: /individuals/18/type;
       /individuals/8/type'
+  - reference_id: RHEA:16646
+    source_assertion: The approved directional Rhea reaction lists CHEBI:57287 as product with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/16646; http://rdf.rhea-db.org/16645_R; http://rdf.rhea-db.org/Participant_16645_compound_1264;
+      http://rdf.rhea-db.org/Compound_1264
+  coefficient: 1
+  description: Selected chemical role, coefficient 1. The historical GO-CAM assertion is retained as imported
+    provenance; the independently inspected Rhea role governs the curated chemical endpoint. Generic chain
+    classes do not establish activity on every chain length or physical transfer between compartments.
 - id: edge-035
   subject: gomodel:YeastPathways_FASYN-ELONG2-PWY/6a4c244800003411
   predicate: has_output
-  object: CHEBI:2393
+  object: RHEA-COMP:9916
   evidence:
   - reference_id: gomodel:YeastPathways_FASYN-ELONG2-PWY
     source_assertion: The model asserts gomodel:YeastPathways_FASYN-ELONG2-PWY/6a4c244800003411 RO:0002234
       gomodel:B-KETOACYL-ACP_3-OXOACYL-ACP-SYNTH-RXN.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/34; endpoint types: /individuals/74/type;
       /individuals/0/type'
-- id: edge-036
-  subject: gomodel:YeastPathways_FASYN-ELONG2-PWY/6a4c244800003428
-  predicate: provides_input_for
-  object: gomodel:3-HYDROXYDECANOYL-ACP-DEHYDR-RXN
-  evidence:
-  - reference_id: gomodel:YeastPathways_FASYN-ELONG2-PWY
-    source_assertion: The model asserts gomodel:YeastPathways_FASYN-ELONG2-PWY/6a4c244800003428 RO:0002413
-      gomodel:3-HYDROXYDECANOYL-ACP-DEHYDR-RXN.
-    source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/35; endpoint types: /individuals/90/type;
-      /individuals/65/type'
+  - reference_id: RHEA:22837
+    source_assertion: The approved directional Rhea reaction lists RHEA-COMP:9916 as product with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/22837; http://rdf.rhea-db.org/22836_R; http://rdf.rhea-db.org/Participant_22836_compound_9916;
+      http://rdf.rhea-db.org/Compound_9916
+  coefficient: 1
+  description: Selected chemical role, coefficient 1. The historical GO-CAM assertion is retained as imported
+    provenance; the independently inspected Rhea role governs the curated chemical endpoint. Generic chain
+    classes do not establish activity on every chain length or physical transfer between compartments.
 - id: edge-037
   subject: gomodel:3-OXOACYL-ACP-REDUCT-RXN
   predicate: has_input
@@ -427,6 +661,15 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:3-OXOACYL-ACP-REDUCT-RXN RO:0002233 gomodel:CHEBI_15378_3-OXOACYL-ACP-REDUCT-RXN.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/36; endpoint types: /individuals/66/type;
       /individuals/3/type'
+  - reference_id: RHEA:17399
+    source_assertion: The approved directional Rhea reaction lists CHEBI:15378 as substrate with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/17399; http://rdf.rhea-db.org/17397_R; http://rdf.rhea-db.org/Participant_17397_compound_3249;
+      http://rdf.rhea-db.org/Compound_3249
+  coefficient: 1
+  description: Selected chemical role, coefficient 1. The historical GO-CAM assertion is retained as imported
+    provenance; the independently inspected Rhea role governs the curated chemical endpoint. Generic chain
+    classes do not establish activity on every chain length or physical transfer between compartments.
 - id: edge-038
   subject: gomodel:3-HYDROXYDECANOYL-ACP-DEHYDR-RXN
   predicate: has_output
@@ -436,6 +679,15 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:3-HYDROXYDECANOYL-ACP-DEHYDR-RXN RO:0002234 gomodel:CHEBI_15377_3-HYDROXYDECANOYL-ACP-DEHYDR-RXN.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/37; endpoint types: /individuals/65/type;
       /individuals/1/type'
+  - reference_id: RHEA:13098
+    source_assertion: The approved directional Rhea reaction lists CHEBI:15377 as product with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/13098; http://rdf.rhea-db.org/13097_R; http://rdf.rhea-db.org/Participant_13097_compound_1283;
+      http://rdf.rhea-db.org/Compound_1283
+  coefficient: 1
+  description: Selected chemical role, coefficient 1. The historical GO-CAM assertion is retained as imported
+    provenance; the independently inspected Rhea role governs the curated chemical endpoint. Generic chain
+    classes do not establish activity on every chain length or physical transfer between compartments.
 - id: edge-039
   subject: gomodel:3-OXOACYL-ACP-REDUCT-RXN
   predicate: has_input
@@ -445,6 +697,15 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:3-OXOACYL-ACP-REDUCT-RXN RO:0002233 gomodel:CHEBI_57783_3-OXOACYL-ACP-REDUCT-RXN.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/38; endpoint types: /individuals/66/type;
       /individuals/11/type'
+  - reference_id: RHEA:17399
+    source_assertion: The approved directional Rhea reaction lists CHEBI:57783 as substrate with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/17399; http://rdf.rhea-db.org/17397_R; http://rdf.rhea-db.org/Participant_17397_compound_3438;
+      http://rdf.rhea-db.org/Compound_3438
+  coefficient: 1
+  description: Selected chemical role, coefficient 1. The historical GO-CAM assertion is retained as imported
+    provenance; the independently inspected Rhea role governs the curated chemical endpoint. Generic chain
+    classes do not establish activity on every chain length or physical transfer between compartments.
 - id: edge-040
   subject: gomodel:YeastPathways_FASYN-ELONG2-PWY/6a4c244800003411
   predicate: has_output
@@ -455,6 +716,15 @@ mechanistic_edges:
       gomodel:YeastPathways_FASYN-ELONG2-PWY/6a4c244800003415.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/39; endpoint types: /individuals/74/type;
       /individuals/78/type'
+  - reference_id: RHEA:22837
+    source_assertion: The approved directional Rhea reaction lists CHEBI:16526 as product with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/22837; http://rdf.rhea-db.org/22836_R; http://rdf.rhea-db.org/Participant_22836_compound_4391;
+      http://rdf.rhea-db.org/Compound_4391
+  coefficient: 1
+  description: Selected chemical role, coefficient 1. The historical GO-CAM assertion is retained as imported
+    provenance; the independently inspected Rhea role governs the curated chemical endpoint. Generic chain
+    classes do not establish activity on every chain length or physical transfer between compartments.
 - id: edge-041
   subject: gomodel:RXN3O-9780
   predicate: has_output
@@ -468,16 +738,32 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:RXN3O-9780 RO:0002234 gomodel:CHEBI_57379_RXN3O-9780.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/48; endpoint types: /individuals/19/type;
       /individuals/10/type'
+  coefficient: 1
+  description: Unit coefficient from the native RXN3O-9780 transfer equation (individual19 rdfs:label).
+    This formal terminal C16 transfer is distinct from TES1 hydrolysis; its complete ACP backbone is not
+    represented by the ChEBI variable-group formula.
 - id: edge-042
   subject: gomodel:YeastPathways_FASYN-ELONG2-PWY/6a4c244800003428
   predicate: has_input
-  object: CHEBI:2393
+  object: RHEA-COMP:9916
   evidence:
   - reference_id: gomodel:YeastPathways_FASYN-ELONG2-PWY
     source_assertion: The model asserts gomodel:YeastPathways_FASYN-ELONG2-PWY/6a4c244800003428 RO:0002233
       gomodel:B-KETOACYL-ACP_3-OXOACYL-ACP-SYNTH-RXN.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/41; endpoint types: /individuals/90/type;
       /individuals/0/type'
+  - reference_id: RHEA:17399
+    source_assertion: The approved directional Rhea reaction lists RHEA-COMP:9916 as substrate with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/17399; http://rdf.rhea-db.org/17397_R; http://rdf.rhea-db.org/Participant_17397_compound_9916;
+      http://rdf.rhea-db.org/Compound_9916
+  coefficient: 1
+  description: Selected chemical role, coefficient 1. The historical GO-CAM assertion is retained as imported
+    provenance; the independently inspected Rhea role governs the curated chemical endpoint. Generic chain
+    classes do not establish activity on every chain length or physical transfer between compartments.
+    The curated input/output roles select the chemical flux corresponding to RHEA:17399. Historical source
+    labels and identifiers are retained; a left arrow in an imported label refers to its written equation,
+    not reversed biosynthetic flux.
 - id: edge-043
   subject: gomodel:3-OXOACYL-ACP-SYNTH-RXN
   predicate: provides_input_for
@@ -487,6 +773,19 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:3-OXOACYL-ACP-SYNTH-RXN RO:0002413 gomodel:YeastPathways_FASYN-ELONG2-PWY/6a4c244800003428.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/42; endpoint types: /individuals/67/type;
       /individuals/90/type'
+  - reference_id: RHEA:22837
+    source_assertion: The approved directional Rhea reaction lists RHEA-COMP:9916 as product with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/22837; http://rdf.rhea-db.org/22836_R; http://rdf.rhea-db.org/Participant_22836_compound_9916;
+      http://rdf.rhea-db.org/Compound_9916
+  - reference_id: RHEA:17399
+    source_assertion: The approved directional Rhea reaction lists RHEA-COMP:9916 as substrate with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/17399; http://rdf.rhea-db.org/17397_R; http://rdf.rhea-db.org/Participant_17397_compound_9916;
+      http://rdf.rhea-db.org/Compound_9916
+  description: Same-compartment chemical handoff through the stated ACP-bound intermediate; the cytosolic
+    assembly-bound carrier and mitochondrial carrier pools are distinct. The shared class identifier is
+    not evidence of inter-organelle transport.
 - id: edge-045
   subject: gomodel:ENOYL-ACP-REDUCT-NADPH-RXN
   predicate: has_input
@@ -496,6 +795,15 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:ENOYL-ACP-REDUCT-NADPH-RXN RO:0002233 gomodel:CHEBI_57783_ENOYL-ACP-REDUCT-NADPH-RXN.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/44; endpoint types: /individuals/16/type;
       /individuals/12/type'
+  - reference_id: RHEA:22566
+    source_assertion: The approved directional Rhea reaction lists CHEBI:57783 as substrate with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/22566; http://rdf.rhea-db.org/22564_R; http://rdf.rhea-db.org/Participant_22564_compound_3438;
+      http://rdf.rhea-db.org/Compound_3438
+  coefficient: 1
+  description: Selected chemical role, coefficient 1. The historical GO-CAM assertion is retained as imported
+    provenance; the independently inspected Rhea role governs the curated chemical endpoint. Generic chain
+    classes do not establish activity on every chain length or physical transfer between compartments.
 - id: edge-046
   subject: SGD:S000001665
   predicate: enables
@@ -505,6 +813,27 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:ENOYL-ACP-REDUCT-NADPH-RXN RO:0002333 gomodel:YKL182W-MONOMER_ENOYL-ACP-REDUCT-NADPH-RXN_controller.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/45; endpoint types: /individuals/16/type;
       /individuals/23/type'
+  - reference_id: UniProtKB:P07149
+    source_assertion: FUNCTION assigns the FAS beta subunit acyl-transfer, enoyl-ACP reduction and hydroxyacyl-ACP
+      dehydration domains; the overall synthesis uses NADPH.
+    source_locator: https://rest.uniprot.org/uniprotkb/P07149.json#/comments/0
+  - &id003
+    reference_id: UniProtKB:P07149
+    source_assertion: SUBUNIT annotates an alpha6 beta6 assembly of the multifunctional FAS subunits.
+    source_locator: https://rest.uniprot.org/uniprotkb/P07149.json#/comments/7
+  description: The source-specific GO-CAM activity assignment is retained and compared with the independently
+    inspected current protein annotation. A database annotation or cited paper title is not itself a direct
+    assay of every modeled chain length. The current beta-subunit catalytic annotation links an NADH Rhea
+    reaction, whereas the native equation, overall FUNCTION annotation and inspected 2007 article use
+    NADPH. The NADPH chemical projection is retained with this source conflict explicit.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: molecular_state
+    description: The named protein contributes its catalytic domain within the cytosolic alpha6 beta6
+      fatty-acid synthase assembly. The edge does not assert isolated-subunit turnover or a free diffusible
+      ACP substrate.
+    evidence:
+    - *id003
 - id: edge-047
   subject: gomodel:PALMITOYL-COA-HYDROLASE-RXN
   predicate: has_input
@@ -514,16 +843,34 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:PALMITOYL-COA-HYDROLASE-RXN RO:0002233 gomodel:CHEBI_57379_RXN3O-9780.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/46; endpoint types: /individuals/18/type;
       /individuals/10/type'
+  - reference_id: RHEA:16646
+    source_assertion: The approved directional Rhea reaction lists CHEBI:57379 as substrate with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/16646; http://rdf.rhea-db.org/16645_L; http://rdf.rhea-db.org/Participant_16645_compound_5152;
+      http://rdf.rhea-db.org/Compound_5152
+  coefficient: 1
+  description: Selected chemical role, coefficient 1. The historical GO-CAM assertion is retained as imported
+    provenance; the independently inspected Rhea role governs the curated chemical endpoint. Generic chain
+    classes do not establish activity on every chain length or physical transfer between compartments.
 - id: edge-048
   subject: gomodel:YeastPathways_FASYN-ELONG2-PWY/6a4c244800003411
   predicate: has_input
-  object: CHEBI:16018
+  object: RHEA-COMP:14125
   evidence:
   - reference_id: gomodel:YeastPathways_FASYN-ELONG2-PWY
     source_assertion: The model asserts gomodel:YeastPathways_FASYN-ELONG2-PWY/6a4c244800003411 RO:0002233
       gomodel:YeastPathways_FASYN-ELONG2-PWY/6a4c244800003413.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/47; endpoint types: /individuals/74/type;
       /individuals/76/type'
+  - reference_id: RHEA:22837
+    source_assertion: The approved directional Rhea reaction lists RHEA-COMP:14125 as substrate with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/22837; http://rdf.rhea-db.org/22836_L; http://rdf.rhea-db.org/Participant_22836_compound_14125;
+      http://rdf.rhea-db.org/Compound_14125
+  coefficient: 1
+  description: Selected chemical role, coefficient 1. The historical GO-CAM assertion is retained as imported
+    provenance; the independently inspected Rhea role governs the curated chemical endpoint. Generic chain
+    classes do not establish activity on every chain length or physical transfer between compartments.
 - id: edge-049
   subject: gomodel:RXN3O-9780
   predicate: has_input
@@ -533,6 +880,10 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:RXN3O-9780 RO:0002233 gomodel:CHEBI_57287_RXN3O-9780.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/49; endpoint types: /individuals/19/type;
       /individuals/9/type'
+  coefficient: 1
+  description: Unit coefficient from the native RXN3O-9780 transfer equation (individual19 rdfs:label).
+    This formal terminal C16 transfer is distinct from TES1 hydrolysis; its complete ACP backbone is not
+    represented by the ChEBI variable-group formula.
 - id: edge-050
   subject: gomodel:RXN3O-9780
   predicate: has_input
@@ -542,15 +893,10 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:RXN3O-9780 RO:0002233 gomodel:YeastPathways_FASYN-ELONG2-PWY/6690711d00001629.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/50; endpoint types: /individuals/19/type;
       /individuals/113/type'
-- id: edge-051
-  subject: gomodel:RXN3O-9780
-  predicate: provides_input_for
-  object: gomodel:PALMITOYL-COA-HYDROLASE-RXN
-  evidence:
-  - reference_id: gomodel:YeastPathways_FASYN-ELONG2-PWY
-    source_assertion: The model asserts gomodel:RXN3O-9780 RO:0002413 gomodel:PALMITOYL-COA-HYDROLASE-RXN.
-    source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/51; endpoint types: /individuals/19/type;
-      /individuals/18/type'
+  coefficient: 1
+  description: Unit coefficient from the native RXN3O-9780 transfer equation (individual19 rdfs:label).
+    This formal terminal C16 transfer is distinct from TES1 hydrolysis; its complete ACP backbone is not
+    represented by the ChEBI variable-group formula.
 - id: edge-052
   subject: gomodel:YeastPathways_FASYN-ELONG2-PWY/6a4c244800003428
   predicate: has_output
@@ -561,6 +907,15 @@ mechanistic_edges:
       gomodel:YeastPathways_FASYN-ELONG2-PWY/6a4c244800003431.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/52; endpoint types: /individuals/90/type;
       /individuals/93/type'
+  - reference_id: RHEA:17399
+    source_assertion: The approved directional Rhea reaction lists CHEBI:58349 as product with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/17399; http://rdf.rhea-db.org/17397_L; http://rdf.rhea-db.org/Participant_17397_compound_5188;
+      http://rdf.rhea-db.org/Compound_5188
+  coefficient: 1
+  description: Selected chemical role, coefficient 1. The historical GO-CAM assertion is retained as imported
+    provenance; the independently inspected Rhea role governs the curated chemical endpoint. Generic chain
+    classes do not establish activity on every chain length or physical transfer between compartments.
 - id: edge-053
   subject: gomodel:ENOYL-ACP-REDUCT-NADPH-RXN
   predicate: has_input
@@ -570,6 +925,15 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:ENOYL-ACP-REDUCT-NADPH-RXN RO:0002233 gomodel:CHEBI_15378_ENOYL-ACP-REDUCT-NADPH-RXN.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/53; endpoint types: /individuals/16/type;
       /individuals/5/type'
+  - reference_id: RHEA:22566
+    source_assertion: The approved directional Rhea reaction lists CHEBI:15378 as substrate with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/22566; http://rdf.rhea-db.org/22564_R; http://rdf.rhea-db.org/Participant_22564_compound_3249;
+      http://rdf.rhea-db.org/Compound_3249
+  coefficient: 1
+  description: Selected chemical role, coefficient 1. The historical GO-CAM assertion is retained as imported
+    provenance; the independently inspected Rhea role governs the curated chemical endpoint. Generic chain
+    classes do not establish activity on every chain length or physical transfer between compartments.
 - id: edge-054
   subject: SGD:S000006152
   predicate: enables
@@ -580,44 +944,80 @@ mechanistic_edges:
       gomodel:YeastPathways_FASYN-ELONG2-PWY/6a4c244800003417.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/54; endpoint types: /individuals/74/type;
       /individuals/79/type'
+  - reference_id: UniProtKB:P19097
+    source_assertion: FUNCTION assigns the FAS alpha subunit ACP, 3-oxoacyl-ACP reductase and 3-oxoacyl-ACP
+      synthase domains in long-chain fatty-acid synthesis.
+    source_locator: https://rest.uniprot.org/uniprotkb/P19097.json#/comments/0
+  - &id004
+    reference_id: UniProtKB:P19097
+    source_assertion: SUBUNIT annotates an alpha6 beta6 assembly of the multifunctional FAS subunits.
+    source_locator: https://rest.uniprot.org/uniprotkb/P19097.json#/comments/5
+  description: The source-specific GO-CAM activity assignment is retained and compared with the independently
+    inspected current protein annotation. A database annotation or cited paper title is not itself a direct
+    assay of every modeled chain length.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: molecular_state
+    description: The named protein contributes its catalytic domain within the cytosolic alpha6 beta6
+      fatty-acid synthase assembly. The edge does not assert isolated-subunit turnover or a free diffusible
+      ACP substrate.
+    evidence:
+    - *id004
 - id: edge-055
   subject: gomodel:ENOYL-ACP-REDUCT-NADPH-RXN
   predicate: has_output
-  object: CHEBI:16018
+  object: RHEA-COMP:9926
   evidence:
   - reference_id: gomodel:YeastPathways_FASYN-ELONG2-PWY
     source_assertion: The model asserts gomodel:ENOYL-ACP-REDUCT-NADPH-RXN RO:0002234 gomodel:YeastPathways_FASYN-ELONG2-PWY/6690711d00001631.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/55; endpoint types: /individuals/16/type;
       /individuals/115/type'
+  - reference_id: RHEA:22566
+    source_assertion: The approved directional Rhea reaction lists RHEA-COMP:9926 as product with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/22566; http://rdf.rhea-db.org/22564_L; http://rdf.rhea-db.org/Participant_22564_compound_9926;
+      http://rdf.rhea-db.org/Compound_9926
+  coefficient: 1
+  description: Selected chemical role, coefficient 1. The historical GO-CAM assertion is retained as imported
+    provenance; the independently inspected Rhea role governs the curated chemical endpoint. Generic chain
+    classes do not establish activity on every chain length or physical transfer between compartments.
 - id: edge-056
   subject: gomodel:YeastPathways_FASYN-ELONG2-PWY/6a4c244800003428
   predicate: has_output
-  object: CHEBI:84648
+  object: RHEA-COMP:9945
   evidence:
   - reference_id: gomodel:YeastPathways_FASYN-ELONG2-PWY
     source_assertion: The model asserts gomodel:YeastPathways_FASYN-ELONG2-PWY/6a4c244800003428 RO:0002234
       gomodel:OH-ACYL-ACP_3-OXOACYL-ACP-REDUCT-RXN.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/56; endpoint types: /individuals/90/type;
       /individuals/17/type'
+  - reference_id: RHEA:17399
+    source_assertion: The approved directional Rhea reaction lists RHEA-COMP:9945 as product with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/17399; http://rdf.rhea-db.org/17397_L; http://rdf.rhea-db.org/Participant_17397_compound_9945;
+      http://rdf.rhea-db.org/Compound_9945
+  coefficient: 1
+  description: Selected chemical role, coefficient 1. The historical GO-CAM assertion is retained as imported
+    provenance; the independently inspected Rhea role governs the curated chemical endpoint. Generic chain
+    classes do not establish activity on every chain length or physical transfer between compartments.
 - id: edge-057
   subject: gomodel:3-OXOACYL-ACP-SYNTH-RXN
   predicate: has_input
-  object: CHEBI:16018
+  object: RHEA-COMP:14125
   evidence:
   - reference_id: gomodel:YeastPathways_FASYN-ELONG2-PWY
     source_assertion: The model asserts gomodel:3-OXOACYL-ACP-SYNTH-RXN RO:0002233 gomodel:YeastPathways_FASYN-ELONG2-PWY/6690711d00001614.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/57; endpoint types: /individuals/67/type;
       /individuals/109/type'
-- id: edge-058
-  subject: gomodel:YeastPathways_FASYN-ELONG2-PWY/6a4c244800003411
-  predicate: provides_input_for
-  object: gomodel:YeastPathways_FASYN-ELONG2-PWY/6a4c244800003428
-  evidence:
-  - reference_id: gomodel:YeastPathways_FASYN-ELONG2-PWY
-    source_assertion: The model asserts gomodel:YeastPathways_FASYN-ELONG2-PWY/6a4c244800003411 RO:0002413
-      gomodel:YeastPathways_FASYN-ELONG2-PWY/6a4c244800003428.
-    source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/58; endpoint types: /individuals/74/type;
-      /individuals/90/type'
+  - reference_id: RHEA:22837
+    source_assertion: The approved directional Rhea reaction lists RHEA-COMP:14125 as substrate with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/22837; http://rdf.rhea-db.org/22836_L; http://rdf.rhea-db.org/Participant_22836_compound_14125;
+      http://rdf.rhea-db.org/Compound_14125
+  coefficient: 1
+  description: Selected chemical role, coefficient 1. The historical GO-CAM assertion is retained as imported
+    provenance; the independently inspected Rhea role governs the curated chemical endpoint. Generic chain
+    classes do not establish activity on every chain length or physical transfer between compartments.
 - id: edge-059
   subject: gomodel:YeastPathways_FASYN-ELONG2-PWY/6a4c244800003428
   predicate: has_input
@@ -628,6 +1028,15 @@ mechanistic_edges:
       gomodel:YeastPathways_FASYN-ELONG2-PWY/6a4c244800003430.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/59; endpoint types: /individuals/90/type;
       /individuals/92/type'
+  - reference_id: RHEA:17399
+    source_assertion: The approved directional Rhea reaction lists CHEBI:57783 as substrate with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/17399; http://rdf.rhea-db.org/17397_R; http://rdf.rhea-db.org/Participant_17397_compound_3438;
+      http://rdf.rhea-db.org/Compound_3438
+  coefficient: 1
+  description: Selected chemical role, coefficient 1. The historical GO-CAM assertion is retained as imported
+    provenance; the independently inspected Rhea role governs the curated chemical endpoint. Generic chain
+    classes do not establish activity on every chain length or physical transfer between compartments.
 - id: edge-060
   subject: gomodel:YeastPathways_FASYN-ELONG2-PWY/6a4c244800003411
   predicate: part_of
@@ -650,12 +1059,21 @@ mechanistic_edges:
 - id: edge-062
   subject: gomodel:ENOYL-ACP-REDUCT-NADPH-RXN
   predicate: has_input
-  object: CHEBI:16018
+  object: RHEA-COMP:9925
   evidence:
   - reference_id: gomodel:YeastPathways_FASYN-ELONG2-PWY
     source_assertion: The model asserts gomodel:ENOYL-ACP-REDUCT-NADPH-RXN RO:0002233 gomodel:TRANS-D2-ENOYL-ACP_3-HYDROXYDECANOYL-ACP-DEHYDR-RXN.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/62; endpoint types: /individuals/16/type;
       /individuals/20/type'
+  - reference_id: RHEA:22566
+    source_assertion: The approved directional Rhea reaction lists RHEA-COMP:9925 as substrate with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/22566; http://rdf.rhea-db.org/22564_R; http://rdf.rhea-db.org/Participant_22564_compound_9925;
+      http://rdf.rhea-db.org/Compound_9925
+  coefficient: 1
+  description: Selected chemical role, coefficient 1. The historical GO-CAM assertion is retained as imported
+    provenance; the independently inspected Rhea role governs the curated chemical endpoint. Generic chain
+    classes do not establish activity on every chain length or physical transfer between compartments.
 - id: edge-063
   subject: gomodel:3-OXOACYL-ACP-SYNTH-RXN
   predicate: has_output
@@ -665,15 +1083,33 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:3-OXOACYL-ACP-SYNTH-RXN RO:0002234 gomodel:CHEBI_16526_3-OXOACYL-ACP-SYNTH-RXN.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/63; endpoint types: /individuals/67/type;
       /individuals/7/type'
+  - reference_id: RHEA:22837
+    source_assertion: The approved directional Rhea reaction lists CHEBI:16526 as product with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/22837; http://rdf.rhea-db.org/22836_R; http://rdf.rhea-db.org/Participant_22836_compound_4391;
+      http://rdf.rhea-db.org/Compound_4391
+  coefficient: 1
+  description: Selected chemical role, coefficient 1. The historical GO-CAM assertion is retained as imported
+    provenance; the independently inspected Rhea role governs the curated chemical endpoint. Generic chain
+    classes do not establish activity on every chain length or physical transfer between compartments.
 - id: edge-064
   subject: gomodel:3-OXOACYL-ACP-REDUCT-RXN
   predicate: has_output
-  object: CHEBI:84648
+  object: RHEA-COMP:9945
   evidence:
   - reference_id: gomodel:YeastPathways_FASYN-ELONG2-PWY
     source_assertion: The model asserts gomodel:3-OXOACYL-ACP-REDUCT-RXN RO:0002234 gomodel:OH-ACYL-ACP_3-OXOACYL-ACP-REDUCT-RXN.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/64; endpoint types: /individuals/66/type;
       /individuals/17/type'
+  - reference_id: RHEA:17399
+    source_assertion: The approved directional Rhea reaction lists RHEA-COMP:9945 as product with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/17399; http://rdf.rhea-db.org/17397_L; http://rdf.rhea-db.org/Participant_17397_compound_9945;
+      http://rdf.rhea-db.org/Compound_9945
+  coefficient: 1
+  description: Selected chemical role, coefficient 1. The historical GO-CAM assertion is retained as imported
+    provenance; the independently inspected Rhea role governs the curated chemical endpoint. Generic chain
+    classes do not establish activity on every chain length or physical transfer between compartments.
 - id: edge-065
   subject: gomodel:YeastPathways_FASYN-ELONG2-PWY/6a4c244800003428
   predicate: has_input
@@ -684,6 +1120,15 @@ mechanistic_edges:
       gomodel:YeastPathways_FASYN-ELONG2-PWY/6a4c244800003429.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/65; endpoint types: /individuals/90/type;
       /individuals/91/type'
+  - reference_id: RHEA:17399
+    source_assertion: The approved directional Rhea reaction lists CHEBI:15378 as substrate with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/17399; http://rdf.rhea-db.org/17397_R; http://rdf.rhea-db.org/Participant_17397_compound_3249;
+      http://rdf.rhea-db.org/Compound_3249
+  coefficient: 1
+  description: Selected chemical role, coefficient 1. The historical GO-CAM assertion is retained as imported
+    provenance; the independently inspected Rhea role governs the curated chemical endpoint. Generic chain
+    classes do not establish activity on every chain length or physical transfer between compartments.
 - id: edge-066
   subject: gomodel:3-HYDROXYDECANOYL-ACP-DEHYDR-RXN
   predicate: part_of
@@ -702,6 +1147,26 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:3-HYDROXYDECANOYL-ACP-DEHYDR-RXN RO:0002333 gomodel:YKL182W-MONOMER_3-HYDROXYDECANOYL-ACP-DEHYDR-RXN_controller.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/67; endpoint types: /individuals/65/type;
       /individuals/22/type'
+  - reference_id: UniProtKB:P07149
+    source_assertion: FUNCTION assigns the FAS beta subunit acyl-transfer, enoyl-ACP reduction and hydroxyacyl-ACP
+      dehydration domains; the overall synthesis uses NADPH.
+    source_locator: https://rest.uniprot.org/uniprotkb/P07149.json#/comments/0
+  - &id005
+    reference_id: UniProtKB:P07149
+    source_assertion: SUBUNIT annotates an alpha6 beta6 assembly of the multifunctional FAS subunits.
+    source_locator: https://rest.uniprot.org/uniprotkb/P07149.json#/comments/7
+  description: The source-specific GO-CAM activity assignment is retained and compared with the independently
+    inspected current protein annotation. A database annotation or cited paper title is not itself a direct
+    assay of every modeled chain length. The imported type GO:0141148 denotes NADPH enoyl reduction and
+    conflicts with the source dehydration equation; the curated activity follows dehydration chemistry.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: molecular_state
+    description: The named protein contributes its catalytic domain within the cytosolic alpha6 beta6
+      fatty-acid synthase assembly. The edge does not assert isolated-subunit turnover or a free diffusible
+      ACP substrate.
+    evidence:
+    - *id005
 - id: edge-068
   subject: gomodel:3-HYDROXYDECANOYL-ACP-DEHYDR-RXN
   predicate: provides_input_for
@@ -711,6 +1176,19 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:3-HYDROXYDECANOYL-ACP-DEHYDR-RXN RO:0002413 gomodel:ENOYL-ACP-REDUCT-NADPH-RXN.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/68; endpoint types: /individuals/65/type;
       /individuals/16/type'
+  - reference_id: RHEA:13098
+    source_assertion: The approved directional Rhea reaction lists RHEA-COMP:9925 as product with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/13098; http://rdf.rhea-db.org/13097_R; http://rdf.rhea-db.org/Participant_13097_compound_9925;
+      http://rdf.rhea-db.org/Compound_9925
+  - reference_id: RHEA:22566
+    source_assertion: The approved directional Rhea reaction lists RHEA-COMP:9925 as substrate with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/22566; http://rdf.rhea-db.org/22564_R; http://rdf.rhea-db.org/Participant_22564_compound_9925;
+      http://rdf.rhea-db.org/Compound_9925
+  description: Same-compartment chemical handoff through the stated ACP-bound intermediate; the cytosolic
+    assembly-bound carrier and mitochondrial carrier pools are distinct. The shared class identifier is
+    not evidence of inter-organelle transport.
 - id: edge-069
   subject: SGD:S000003780
   predicate: enables
@@ -720,6 +1198,17 @@ mechanistic_edges:
     source_assertion: The model asserts gomodel:PALMITOYL-COA-HYDROLASE-RXN RO:0002333 gomodel:YeastPathways_FASYN-ELONG2-PWY/67c10cc400000547.
     source_locator: './YeastPathways_FASYN-ELONG2-PWY.json#/facts/69; endpoint types: /individuals/18/type;
       /individuals/117/type'
+  - reference_id: UniProtKB:P41903
+    source_assertion: FUNCTION assigns acyl-CoA hydrolysis to free fatty acid and CoASH and a contribution
+      to growth on fatty acids; it cites PMID:10092594.
+    source_locator: https://rest.uniprot.org/uniprotkb/P41903.json#/comments/0
+  description: The source-specific GO-CAM activity assignment is retained and compared with the independently
+    inspected current protein annotation. A database annotation or cited paper title is not itself a direct
+    assay of every modeled chain length. The GO-CAM cites PMID:10092594 for TES1. The inspected paper
+    directly assayed an MBP fusion with n-decanoyl-CoA; its broader thioesterase and peroxisomal observations
+    do not independently prove the palmitoyl-specific reaction or a terminal biosynthetic role. The imported
+    type GO:0008474 denotes palmitoyl-protein hydrolysis, whereas this equation describes palmitoyl-CoA
+    hydrolysis. TES1 substrate-specific support remains limited.
 - id: location-63bbf8dc67a8
   subject: SGD:S000001538
   predicate: located_in
@@ -727,13 +1216,13 @@ mechanistic_edges:
   description: Physical protein location from reviewed UniProt. ECO:0000269 (PubMed:14562095)
   evidence:
   - reference_id: UniProtKB:P35731
-    source_assertion: UniProtKB:P35731 annotates location Mitochondrion (SL-0173).
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/3494/comments/1/subcellularLocations/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: The reviewed SUBCELLULAR LOCATION annotation lists Mitochondrion for this protein.
+      Its experimental or inferred evidence codes remain attached to the exact source location object.
+    source_locator: https://rest.uniprot.org/uniprotkb/P35731.json#/comments/3/subcellularLocations/0
   - reference_id: UniProtKB:P35731
-    source_assertion: UniProtKB:P35731 has the exact SGD cross-reference SGD:S000001538.
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/3494/uniProtKBCrossReferences/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: The reviewed SUBCELLULAR LOCATION annotation lists Mitochondrion for this protein.
+      Its experimental or inferred evidence codes remain attached to the exact source location object.
+    source_locator: https://rest.uniprot.org/uniprotkb/P35731.json#/comments/3/subcellularLocations/0
 - id: location-ba1599cacb33
   subject: SGD:S000000863
   predicate: located_in
@@ -742,27 +1231,44 @@ mechanistic_edges:
     (PubMed:16823961)
   evidence:
   - reference_id: UniProtKB:P39525
-    source_assertion: UniProtKB:P39525 annotates location Mitochondrion (SL-0173).
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/4662/comments/1/subcellularLocations/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: The reviewed SUBCELLULAR LOCATION annotation lists Mitochondrion for this protein.
+      Its experimental or inferred evidence codes remain attached to the exact source location object.
+    source_locator: https://rest.uniprot.org/uniprotkb/P39525.json#/comments/2/subcellularLocations/0
   - reference_id: UniProtKB:P39525
-    source_assertion: UniProtKB:P39525 has the exact SGD cross-reference SGD:S000000863.
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/4662/uniProtKBCrossReferences/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: The reviewed SUBCELLULAR LOCATION annotation lists Mitochondrion for this protein.
+      Its experimental or inferred evidence codes remain attached to the exact source location object.
+    source_locator: https://rest.uniprot.org/uniprotkb/P39525.json#/comments/2/subcellularLocations/0
 - id: location-3677ecc5d882
   subject: SGD:S000003780
   predicate: located_in
   object: GO:0005777
-  description: Physical protein location from reviewed UniProt. ECO:0000269 (PubMed:10092594)
+  description: Physical protein location from reviewed UniProt. ECO:0000269 (PubMed:10092594) The inspected
+    paper used GFP targeting in FY86 with a PEX3-dependent control and biochemical fractionation of oleate-grown
+    cells. Its proposed intraperoxisomal CoASH-recycling role is a hypothesis.
   evidence:
   - reference_id: UniProtKB:P41903
-    source_assertion: UniProtKB:P41903 annotates location Peroxisome (SL-0204).
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/1826/comments/1/subcellularLocations/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: The reviewed SUBCELLULAR LOCATION annotation lists Peroxisome for this protein.
+      Its experimental or inferred evidence codes remain attached to the exact source location object.
+    source_locator: https://rest.uniprot.org/uniprotkb/P41903.json#/comments/2/subcellularLocations/0
   - reference_id: UniProtKB:P41903
-    source_assertion: UniProtKB:P41903 has the exact SGD cross-reference SGD:S000003780.
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/1826/uniProtKBCrossReferences/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: The reviewed SUBCELLULAR LOCATION annotation lists Peroxisome for this protein.
+      Its experimental or inferred evidence codes remain attached to the exact source location object.
+    source_locator: https://rest.uniprot.org/uniprotkb/P41903.json#/comments/2/subcellularLocations/0
+  - reference_id: PMID:10092594
+    quote: targets GFP to peroxisomes
+    source_locator: Figure 3 caption and localization methods; N-terminal GFP-YJR019C in FY86 and its
+      pex3 derivative
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: N-terminal GFP-YJR019C/TES1 expressed from pGFP-YJR019C in FY86 and its pex3 derivative;
+      24 h in minimal medium lacking uracil followed by 24 h in oleate medium. Confocal and phase-contrast
+      microscopy assess the tagged reporter, with native protein fractionation as separate corroboration.
+    evidence:
+    - reference_id: PMID:10092594
+      quote: targets GFP to peroxisomes
+      source_locator: Figure 3 caption and localization methods; N-terminal GFP-YJR019C in FY86 and its
+        pex3 derivative
 - id: location-4ecbcd26d07c
   subject: gomodel:YeastPathways_FASYN-ELONG2-PWY/6a4c244800003428
   predicate: occurs_in
@@ -771,10 +1277,91 @@ mechanistic_edges:
     (PubMed:9388293). Alternative isoenzymes may function elsewhere.
   evidence:
   - reference_id: UniProtKB:P35731
-    source_assertion: UniProtKB:P35731 describes the corresponding catalytic function in the mitochondrion;
-      this projection applies to the activity enabled by SGD:S000001538.
-    source_locator: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id#/results/3494/comments/0/texts/0;
-      sha256=95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+    source_assertion: FUNCTION assigns involvement in mitochondrial fatty-acid biosynthesis, with ECO:0000250
+      and ECO:0000269 linked to PMID:9388293.
+    source_locator: https://rest.uniprot.org/uniprotkb/P35731.json#/comments/0
+- id: curated-role-001
+  subject: gomodel:3-OXOACYL-ACP-SYNTH-RXN
+  predicate: has_input
+  object: RHEA-COMP:9623
+  coefficient: 1
+  description: Missing formal material role restored from the independently inspected directional equation.
+    Coefficient applies to this reaction occurrence, not to the number of elongation rounds.
+  evidence:
+  - reference_id: RHEA:22837
+    source_assertion: The approved directional Rhea reaction lists RHEA-COMP:9623 as substrate with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/22837; http://rdf.rhea-db.org/22836_L; http://rdf.rhea-db.org/Participant_22836_compound_9623;
+      http://rdf.rhea-db.org/Compound_9623
+- id: curated-role-002
+  subject: gomodel:YeastPathways_FASYN-ELONG2-PWY/6a4c244800003411
+  predicate: has_input
+  object: RHEA-COMP:9623
+  coefficient: 1
+  description: Missing formal material role restored from the independently inspected directional equation.
+    Coefficient applies to this reaction occurrence, not to the number of elongation rounds.
+  evidence:
+  - reference_id: RHEA:22837
+    source_assertion: The approved directional Rhea reaction lists RHEA-COMP:9623 as substrate with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/22837; http://rdf.rhea-db.org/22836_L; http://rdf.rhea-db.org/Participant_22836_compound_9623;
+      http://rdf.rhea-db.org/Compound_9623
+- id: curated-location-001
+  subject: gomodel:3-OXOACYL-ACP-SYNTH-RXN
+  predicate: occurs_in
+  object: GO:0005739
+  description: Compartment projection for the source-assigned CEM1 activity from mitochondrial localization
+    and its tentative respiratory fatty-acid-related function. This does not establish a fully characterized
+    mitochondrial synthase reaction.
+  evidence:
+  - reference_id: UniProtKB:P39525
+    source_assertion: FUNCTION tentatively assigns synthesis of a specialized fatty-acid-related molecule
+      required for mitochondrial respiration and states an essential role in oxygen uptake and cytochromes
+      A and B.
+    source_locator: https://rest.uniprot.org/uniprotkb/P39525.json#/comments/0
+  - reference_id: UniProtKB:P39525
+    source_assertion: SUBCELLULAR LOCATION assigns CEM1 to the mitochondrion; cited global-localization
+      experiments were not independently inspected at the individual-protein level.
+    source_locator: https://rest.uniprot.org/uniprotkb/P39525.json#/comments/2
+- id: curated-fmn-cofactor
+  subject: SGD:S000001665
+  predicate: has_cofactor
+  object: CHEBI:17621
+  description: FMN is the bound flavin cofactor of the FAS beta-subunit enoyl-reductase domain in the
+    inspected purified FAS structure. The generic FMN identity does not specify a measured bound protonation
+    state, redox occupancy or free-FMN consumption.
+  evidence:
+  - reference_id: PMID:17448991
+    quote: shows a bound FMN
+    source_locator: Results, ER domain paragraph; author-uploaded text lines 1030-1058 and Figure 1B description
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: molecular_state
+    description: Beta subunit within purified S. cerevisiae FAS assembly from log-phase cells; 4 Å crystal
+      structure. Approximately half the residues were modeled as polyalanine and extra C-terminal density
+      was unresolved, so modern residue coordinates are not inferred.
+    evidence:
+    - reference_id: PMID:17448991
+      quote: shows a bound FMN
+      source_locator: Results, ER domain paragraph; author-uploaded text lines 1030-1058 and Figure 1B
+        description
+- id: curated-transfer-acp
+  subject: gomodel:RXN3O-9780
+  predicate: has_output
+  object: RHEA-COMP:9685
+  coefficient: 1
+  description: The native transfer equation releases one ACP carrier after transferring palmitoyl cargo
+    to CoA. The curated endpoint specifies the unloaded phosphopantetheinylated carrier, not apo-ACP or
+    a free pantetheine residue.
+  evidence:
+  - reference_id: gomodel:YeastPathways_FASYN-ELONG2-PWY
+    source_assertion: The RXN3O-9780 label gives palmitoyl-ACP + coenzyme A -> palmitoyl-CoA + acyl-carrier
+      protein; its explicit ACP product is absent from the imported output facts.
+    source_locator: ./YeastPathways_FASYN-ELONG2-PWY.json#/individuals/19/annotations; rdfs:label
+  - reference_id: RHEA:22837
+    source_assertion: The Rhea compound denotes holo-[ACP] as a GenericPolypeptide with an O-(pantetheine-4-phosphoryl)-L-serine
+      reactive part; it is an unloaded carrier, not the isolated reactive residue.
+    source_locator: http://rdf.rhea-db.org/Compound_9685; http://rdf.rhea-db.org/Compound_9685_rp1
 source_mappings:
 - subject_id: SGD:S000006152
   subject_label: FAS2 Scer
@@ -784,7 +1371,7 @@ source_mappings:
   mapping_justification: semapv:UnspecifiedMatching
   confidence: '1.0'
   source_pathway_id: gomodel:YeastPathways_FASYN-ELONG2-PWY
-  source_element_id: '#/results/490/uniProtKBCrossReferences/0'
+  source_element_id: https://rest.uniprot.org/uniprotkb/P19097.json#/uniProtKBCrossReferences/87
 - subject_id: SGD:S000001538
   subject_label: OAR1 Scer
   predicate_id: skos:exactMatch
@@ -793,7 +1380,7 @@ source_mappings:
   mapping_justification: semapv:UnspecifiedMatching
   confidence: '1.0'
   source_pathway_id: gomodel:YeastPathways_FASYN-ELONG2-PWY
-  source_element_id: '#/results/3494/uniProtKBCrossReferences/0'
+  source_element_id: https://rest.uniprot.org/uniprotkb/P35731.json#/uniProtKBCrossReferences/22
 - subject_id: SGD:S000000863
   subject_label: CEM1 Scer
   predicate_id: skos:exactMatch
@@ -802,7 +1389,7 @@ source_mappings:
   mapping_justification: semapv:UnspecifiedMatching
   confidence: '1.0'
   source_pathway_id: gomodel:YeastPathways_FASYN-ELONG2-PWY
-  source_element_id: '#/results/4662/uniProtKBCrossReferences/0'
+  source_element_id: https://rest.uniprot.org/uniprotkb/P39525.json#/uniProtKBCrossReferences/18
 - subject_id: SGD:S000001665
   subject_label: FAS1 Scer
   predicate_id: skos:exactMatch
@@ -811,7 +1398,7 @@ source_mappings:
   mapping_justification: semapv:UnspecifiedMatching
   confidence: '1.0'
   source_pathway_id: gomodel:YeastPathways_FASYN-ELONG2-PWY
-  source_element_id: '#/results/156/uniProtKBCrossReferences/0'
+  source_element_id: https://rest.uniprot.org/uniprotkb/P07149.json#/uniProtKBCrossReferences/87
 - subject_id: SGD:S000003780
   subject_label: TES1 Scer
   predicate_id: skos:exactMatch
@@ -820,7 +1407,81 @@ source_mappings:
   mapping_justification: semapv:UnspecifiedMatching
   confidence: '1.0'
   source_pathway_id: gomodel:YeastPathways_FASYN-ELONG2-PWY
-  source_element_id: '#/results/1826/uniProtKBCrossReferences/0'
+  source_element_id: https://rest.uniprot.org/uniprotkb/P41903.json#/uniProtKBCrossReferences/22
+- subject_id: gomodel:3-OXOACYL-ACP-SYNTH-RXN
+  subject_label: a 2,3,4-saturated fatty acyl-[acp] + a malonyl-[acp] + H<SUP>+</SUP> -> acyl-carrier
+    protein + a 3-oxoacyl-[acp] + CO<SUB>2</SUB>
+  predicate_id: skos:exactMatch
+  object_id: RHEA:22837
+  object_label: a fatty acyl-[ACP] + malonyl-[ACP] + H(+) => a 3-oxoacyl-[ACP] + holo-[ACP] + CO2
+  mapping_justification: semapv:ManualMappingCuration
+  confidence: '1.0'
+  source_pathway_id: gomodel:YeastPathways_FASYN-ELONG2-PWY
+  source_element_id: http://rdf.rhea-db.org/22837; formal chemistry after explicitly documented endpoint
+    repair; generic substrate scope
+- subject_id: gomodel:YeastPathways_FASYN-ELONG2-PWY/6a4c244800003411
+  subject_label: 3-oxoacyl-[acyl-carrier-protein] synthase activity
+  predicate_id: skos:exactMatch
+  object_id: RHEA:22837
+  object_label: a fatty acyl-[ACP] + malonyl-[ACP] + H(+) => a 3-oxoacyl-[ACP] + holo-[ACP] + CO2
+  mapping_justification: semapv:ManualMappingCuration
+  confidence: '1.0'
+  source_pathway_id: gomodel:YeastPathways_FASYN-ELONG2-PWY
+  source_element_id: http://rdf.rhea-db.org/22837; formal chemistry after explicitly documented endpoint
+    repair; generic substrate scope
+- subject_id: gomodel:3-OXOACYL-ACP-REDUCT-RXN
+  subject_label: a (3<i>R</i>)-3-hydroxyacyl-[acyl-carrier protein] + NADP<sup>+</sup> ← a 3-oxoacyl-[acp]
+    + NADPH + H<SUP>+</SUP>
+  predicate_id: skos:exactMatch
+  object_id: RHEA:17399
+  object_label: a 3-oxoacyl-[ACP] + NADPH + H(+) => a (3R)-hydroxyacyl-[ACP] + NADP(+)
+  mapping_justification: semapv:ManualMappingCuration
+  confidence: '1.0'
+  source_pathway_id: gomodel:YeastPathways_FASYN-ELONG2-PWY
+  source_element_id: http://rdf.rhea-db.org/17399; formal chemistry after explicitly documented endpoint
+    repair; generic substrate scope
+- subject_id: gomodel:YeastPathways_FASYN-ELONG2-PWY/6a4c244800003428
+  subject_label: 3-oxoacyl-[acyl-carrier-protein] reductase (NADPH) activity
+  predicate_id: skos:exactMatch
+  object_id: RHEA:17399
+  object_label: a 3-oxoacyl-[ACP] + NADPH + H(+) => a (3R)-hydroxyacyl-[ACP] + NADP(+)
+  mapping_justification: semapv:ManualMappingCuration
+  confidence: '1.0'
+  source_pathway_id: gomodel:YeastPathways_FASYN-ELONG2-PWY
+  source_element_id: http://rdf.rhea-db.org/17399; formal chemistry after explicitly documented endpoint
+    repair; generic substrate scope
+- subject_id: gomodel:3-HYDROXYDECANOYL-ACP-DEHYDR-RXN
+  subject_label: a (3<i>R</i>)-3-hydroxyacyl-[acyl-carrier protein] -> a <i>trans</i>-2-enoyl-[acyl-carrier
+    protein] + H<sub>2</sub>O
+  predicate_id: skos:exactMatch
+  object_id: RHEA:13098
+  object_label: a (3R)-hydroxyacyl-[ACP] => a (2E)-enoyl-[ACP] + H2O
+  mapping_justification: semapv:ManualMappingCuration
+  confidence: '1.0'
+  source_pathway_id: gomodel:YeastPathways_FASYN-ELONG2-PWY
+  source_element_id: http://rdf.rhea-db.org/13098; formal chemistry after explicitly documented endpoint
+    repair; generic substrate scope
+- subject_id: gomodel:ENOYL-ACP-REDUCT-NADPH-RXN
+  subject_label: a 2,3,4-saturated fatty acyl-[acp] + NADP<sup>+</sup> ← a <i>trans</i>-2-enoyl-[acyl-carrier
+    protein] + NADPH + H<SUP>+</SUP>
+  predicate_id: skos:exactMatch
+  object_id: RHEA:22566
+  object_label: a (2E)-enoyl-[ACP] + NADPH + H(+) => a 2,3-saturated acyl-[ACP] + NADP(+)
+  mapping_justification: semapv:ManualMappingCuration
+  confidence: '1.0'
+  source_pathway_id: gomodel:YeastPathways_FASYN-ELONG2-PWY
+  source_element_id: http://rdf.rhea-db.org/22566; formal chemistry after explicitly documented endpoint
+    repair; generic substrate scope
+- subject_id: gomodel:PALMITOYL-COA-HYDROLASE-RXN
+  subject_label: palmitoyl-CoA + H<sub>2</sub>O -> palmitate + coenzyme A + H<SUP>+</SUP>
+  predicate_id: skos:exactMatch
+  object_id: RHEA:16646
+  object_label: hexadecanoyl-CoA + H2O => hexadecanoate + CoA + H(+)
+  mapping_justification: semapv:ManualMappingCuration
+  confidence: '1.0'
+  source_pathway_id: gomodel:YeastPathways_FASYN-ELONG2-PWY
+  source_element_id: http://rdf.rhea-db.org/16646; formal chemistry after explicitly documented endpoint
+    repair; generic substrate scope
 references:
 - id: gomodel:YeastPathways_FASYN-ELONG2-PWY
   title: SGD GO-CAM fatty acid elongation pathway FASYN-ELONG2-PWY
@@ -828,30 +1489,84 @@ references:
   source_sha256: 7a6999245e9265f2167d6e47c7565adb17433ad26611f1a877dc79564279523b
   source_version: Pinned Noctua JSON archive; model date 2026-07-15; member ./YeastPathways_FASYN-ELONG2-PWY.json
 - id: UniProtKB:P35731
-  title: Reviewed UniProtKB P35731 location annotations
-  url: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id
-  source_version: UniProt release 2026_03
-  source_sha256: 95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+  title: Reviewed UniProtKB P35731 identity, function and location annotations
+  url: https://rest.uniprot.org/uniprotkb/P35731.json
+  source_version: Entry version 188; sequence version 1; annotation update 2026-11-04; exact per-entry
+    JSON, not the unrecovered historical batch response
+  source_sha256: d24b0e35c1fa604f135e5df9321a5b642beb4a7bde796299b4c46b66e3c52670
 - id: UniProtKB:P39525
-  title: Reviewed UniProtKB P39525 location annotations
-  url: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id
-  source_version: UniProt release 2026_03
-  source_sha256: 95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+  title: Reviewed UniProtKB P39525 identity, function and location annotations
+  url: https://rest.uniprot.org/uniprotkb/P39525.json
+  source_version: Entry version 174; sequence version 1; annotation update 2026-11-04; exact per-entry
+    JSON, not the unrecovered historical batch response
+  source_sha256: e90acf46b296a5272f37a284087f60d6873bb131a78fc419a8e57d2f7bc51272
 - id: UniProtKB:P41903
-  title: Reviewed UniProtKB P41903 location annotations
-  url: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id
-  source_version: UniProt release 2026_03
-  source_sha256: 95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+  title: Reviewed UniProtKB P41903 identity, function and location annotations
+  url: https://rest.uniprot.org/uniprotkb/P41903.json
+  source_version: Entry version 195; sequence version 1; annotation update 2026-11-04; exact per-entry
+    JSON, not the unrecovered historical batch response
+  source_sha256: 565e67ba18329848dda258da48883a7e03ccb0f0f7b90dca0d2a080ef2d2608e
 - id: UniProtKB:P19097
-  title: Reviewed UniProtKB P19097 SGD cross-reference annotations
-  url: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id
-  source_version: UniProt release 2026_03
-  source_sha256: 95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+  title: Reviewed UniProtKB P19097 identity, function and location annotations
+  url: https://rest.uniprot.org/uniprotkb/P19097.json
+  source_version: Entry version 243; sequence version 2; annotation update 2026-11-04; exact per-entry
+    JSON, not the unrecovered historical batch response
+  source_sha256: 303eb1b345d9ca13d2da0638334e96901de9494f82b03bbfc8d13b13467f6aa6
 - id: UniProtKB:P07149
-  title: Reviewed UniProtKB P07149 SGD cross-reference annotations
-  url: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_subcellular_location%2Ccc_function%2Ccc_caution%2Corganism_id
-  source_version: UniProt release 2026_03
-  source_sha256: 95f72dcc644358c480e0e59f996cf88533558b5fa4256460a030e0a1eaf9678d
+  title: Reviewed UniProtKB P07149 identity, function and location annotations
+  url: https://rest.uniprot.org/uniprotkb/P07149.json
+  source_version: Entry version 232; sequence version 2; annotation update 2026-11-04; exact per-entry
+    JSON, not the unrecovered historical batch response
+  source_sha256: 7bcbabece4bf67409fe1b633d8d03416a3aedf719e9071422f60bec07330bde1
+- id: RHEA:22837
+  title: a fatty acyl-[ACP] + malonyl-[ACP] + H(+) => a 3-oxoacyl-[ACP] + holo-[ACP] + CO2
+  url: https://www.rhea-db.org/rhea/22837
+  source_version: Rhea release 142; inspected directional RDF subject and explicit side coefficients
+  source_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+- id: RHEA:17399
+  title: a 3-oxoacyl-[ACP] + NADPH + H(+) => a (3R)-hydroxyacyl-[ACP] + NADP(+)
+  url: https://www.rhea-db.org/rhea/17399
+  source_version: Rhea release 142; inspected directional RDF subject and explicit side coefficients
+  source_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+- id: RHEA:13098
+  title: a (3R)-hydroxyacyl-[ACP] => a (2E)-enoyl-[ACP] + H2O
+  url: https://www.rhea-db.org/rhea/13098
+  source_version: Rhea release 142; inspected directional RDF subject and explicit side coefficients
+  source_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+- id: RHEA:22566
+  title: a (2E)-enoyl-[ACP] + NADPH + H(+) => a 2,3-saturated acyl-[ACP] + NADP(+)
+  url: https://www.rhea-db.org/rhea/22566
+  source_version: Rhea release 142; inspected directional RDF subject and explicit side coefficients
+  source_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+- id: RHEA:16646
+  title: hexadecanoyl-CoA + H2O => hexadecanoate + CoA + H(+)
+  url: https://www.rhea-db.org/rhea/16646
+  source_version: Rhea release 142; inspected directional RDF subject and explicit side coefficients
+  source_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+- id: PMID:10092594
+  title: Identification of peroxisomal acyl-CoA thioesterases in yeast and humans.
+  url: https://pubmed.ncbi.nlm.nih.gov/10092594/
+  source_version: Original article PDF; whole scientific text inspected; peroxisomal localization, MBP
+    fusion decanoyl-CoA assay and growth phenotypes
+  source_sha256: 07e0ec4c8dd61081b305cfc114a6a466c3326f440b9e6b4843c51491e5f4c6a3
+- id: PMID:17448991
+  title: The crystal structure of yeast fatty acid synthase, a cellular machine with eight active sites
+    working together.
+  url: https://pubmed.ncbi.nlm.nih.gov/17448991/
+  source_version: 'Author-uploaded web text: selected structural Results, reaction-pathway discussion
+    and Methods inspected; original PDF unavailable; no coordinate-residue remapping from the approximately
+    50% polyalanine model'
+- id: PMID:9388293
+  title: Two genes of the putative mitochondrial fatty acid synthase in the genome of Saccharomyces cerevisiae.
+  url: https://pubmed.ncbi.nlm.nih.gov/9388293/
+  source_version: Europe PMC indexed abstract only; no direct purified-enzyme mechanism established
+  source_sha256: 0e7bdeacdc17b0081ae74b8b5c76477c9721ca5199f0024e8c87bc7401826945
+- id: PMID:8412701
+  title: Identification of a new nuclear gene (CEM1) encoding a protein homologous to a beta-keto-acyl
+    synthase which is essential for mitochondrial respiration in Saccharomyces cerevisiae.
+  url: https://pubmed.ncbi.nlm.nih.gov/8412701/
+  source_version: Europe PMC indexed abstract only; no direct purified-enzyme mechanism established
+  source_sha256: 8322c7054a9aebeea119772805d3e651b2fab0b017e7a1b1c26b0b385d35ef17
 curation_history:
 - timestamp: '2026-10-05T06:05:08Z'
   curator: Codex
