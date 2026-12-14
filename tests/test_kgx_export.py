@@ -16,6 +16,7 @@ from pathwaymech.kgx import (
     _tsv,
     kgx_edges,
     kgx_nodes,
+    render_kgx,
     write_kgx,
 )
 from pathwaymech.schema import ALLOWED_EDGE_PREDICATES, PathwayRecord, validate_record
@@ -210,6 +211,24 @@ def test_write_kgx_uses_lf_tsv_with_stable_headers(tmp_path: Path) -> None:
         rows = list(csv.DictReader(stream, delimiter="\t"))
     assert len(rows) == 2
     assert all(tuple(row) == EDGE_COLUMNS and row["endpoint_qualifiers"] == "" for row in rows)
+
+
+@pytest.mark.parametrize("coefficient", [1, 2, 8])
+def test_explicit_coefficient_and_unspecified_value_survive_both_exports(
+    tmp_path: Path, coefficient: int,
+) -> None:
+    source = record()
+    source.mechanistic_edges[0]["coefficient"] = coefficient
+    exported = kgx_edges([source])
+    assert exported[0].coefficient == coefficient
+    assert exported[1].coefficient is None
+    _, path = write_kgx([source], tmp_path)
+    page_download = render_kgx([source])["edges.tsv"]
+    assert path.read_text() == page_download
+    rows = list(csv.DictReader(io.StringIO(page_download), delimiter="\t"))
+    assert [row["coefficient"] for row in rows] == [str(coefficient), ""]
+    # A missing coefficient is unknown; the exporter must not silently assign one.
+    assert "coefficient" not in source.mechanistic_edges[1]
 
 
 def test_tsv_empty_terminal_fields_round_trip_without_changing_populated_cells() -> None:

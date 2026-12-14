@@ -227,6 +227,11 @@ export as well as generated pages: molecular activities, cellular components,
 and biological processes must retain their distinct categories, and structured
 assertions must not render as block quotations.
 
+KGX edges include the native positive integer `coefficient` when declared.
+An empty cell means the record does not specify a coefficient; it does not
+imply one. Both CLI exports and page downloads preserve this field without
+changing edge identities.
+
 KGX edges preserve the complete evidence array and cited reference metadata as
 JSON, alongside the edge description. This retains alternative-cofactor notes,
 evidence codes, source locations, versions, and artifact hashes. KGX nodes retain
