@@ -220,9 +220,10 @@ saved protein bookmark against the resulting native package.
 ## Verify the published shared maps
 
 Download the `github-pages` artifact from the successful **Publish Pages** run.
-Use the published main commit SHA as `PUBLISHED_SHA`. The run page lists
-both the commit and the artifact. Extract the site's tar archive and keep the
-project URL's trailing slash. Run the canary first, then the full browser check.
+Set `PAGES_RUN` to the run ID and `PUBLISHED_SHA` to the **Published
+PathwayMech source commit** in that run's job summary. The publisher selects
+main's current successful build, which can advance after the workflow is
+triggered. Extract the site's tar archive, then run the canary and full check.
 
 ```sh
 gh run download "$PAGES_RUN" -R CultureBotAI/PathwayMech -n github-pages -D .temp/published-archive
