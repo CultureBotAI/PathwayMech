@@ -1,18 +1,18 @@
 id: gomodel:YeastPathways_PWY3O-17
 label: thiamine biosynthesis
-description: 'The Saccharomyces GO-CAM model contains Thi20/Thi21 kinase alternatives, Thi4 ADT synthesis,
+description: The Saccharomyces GO-CAM model contains Thi20/Thi21 kinase alternatives, Thi4 ADT synthesis,
   a bounded THI13-family pyrimidine-forming activity, Thi6 TMP synthesis and Thi80 pyrophosphorylation.
   Eight activity instances match six unique balanced Rhea reactions; ionic diphosphate and whole Thi4
   cysteine/dehydroalanine protein states are explicit. The ADT-to-thiazole-phosphate conversion is a balanced
   aggregate with no assigned enzyme. Purified recombinant Cto1/YCR015C supports TMP-phosphatase catalytic
-  capability, with construct and magnesium-containing assay context retained. Its physiological de novo
-  role remains unresolved: the reported BY4741 deletion did not significantly increase TMP, and cellular
-  localization is unknown. The imported Pho3 evidence concerns separate periplasmic use of external thiamine
-  phosphates. THI13 retains only supported family-level PLP/histidine-to-HMP-P roles, with unresolved
-  products and redox balance; the older complete Rhea equation conflicts with newer THI5 work and is not
-  restored. Imported activity locations, reviewed protein annotations, direct Saccharomyces experiments
-  and Candida homolog studies remain distinct. Material continuity is modeled without asserting channeling
-  or measured whole-pathway flux.'
+  capability, with both magnesium and manganese supporting turnover in separate titrations. The LoQAtE
+  atlas assigns GFP-tagged Cto1 to the cytosol. The BY4741 deletion did not significantly increase cellular
+  TMP, leaving its physiological contribution to de novo synthesis unresolved. The imported Pho3 evidence
+  concerns separate periplasmic use of external thiamine phosphates. THI13 retains only supported family-level
+  PLP/histidine-to-HMP-P roles, with unresolved products and redox balance; the older complete Rhea equation
+  conflicts with newer THI5 work and is not restored. Imported activity locations, reviewed protein annotations,
+  direct Saccharomyces experiments and Candida homolog studies remain distinct. Material continuity is
+  modeled without asserting channeling or measured whole-pathway flux.
 pathway_type: cofactor-biosynthesis
 taxa:
 - id: NCBITaxon:559292
@@ -132,6 +132,9 @@ participants:
 - id: UniProtKB:P25616
   label: Cold tolerance protein 1
   category: protein
+- id: CHEBI:29035
+  label: manganese(2+)
+  category: cofactor
 reactions:
 - id: gomodel:OHMETPYRKIN-RXN
   label: hydroxymethylpyrimidine kinase activity
@@ -1438,10 +1441,20 @@ mechanistic_edges:
     source_assertion: The CTO1 GO overview says cellular location is unknown; the cellular-component annotation
       uses GO:0005575 with ND evidence.
     source_locator: $.go_overview.paragraph; $.go_overview.manual_cellular_component_terms[0]
-  description: The source pathway presumes cytosolic TMP dephosphorylation. Cto1/YCR015C has in vitro
-    catalytic capability, but SGD reports its cellular location unknown. A native cytosolic catalyst and
-    physiological pathway role remain unresolved; the imported Pho3 experiment instead concerns periplasmic
-    salvage.
+  - reference_id: PMID:24150937
+    source_assertion: YCR015C is assigned to the cytosol in all six localization columns. The control
+      median GFP intensity is 21.01.
+    source_locator: 'Sheet1: A2586, B2586, D2586, F2586, K2586, P2586, U2586, V2586, AA2586; compare the
+      row 1 column headings.'
+  - reference_id: DOI:10.1074/jbc.M115.657916
+    source_assertion: The original plot compares thiamine, TMP and TPP in BY4741 and its ycr015c deletion
+      derivative. TMP values are close, and the paper reports no significant increase. The figure displays
+      means and SEM from three independent cultures.
+    source_locator: 'Supplementary Figure 2: caption p. 2 and whole-cell HPLC bar plot p. 4; first, second
+      and third paired bars.'
+  description: The pathway model places TMP dephosphorylation in the cytosol. LoQAtE independently places
+    tagged Cto1 in that compartment. Recombinant Cto1 hydrolyzes TMP, but the BY4741 deletion comparison
+    leaves its role in native de novo thiamine synthesis unresolved. Pho3 concerns periplasmic salvage.
 - id: edge-085
   subject: gomodel:YeastPathways_PWY3O-17/6a4c244800007660
   predicate: provides_input_for
@@ -1805,10 +1818,10 @@ mechanistic_edges:
   subject: UniProtKB:P25616
   predicate: enables
   object: gomodel:RXNQT-4191
-  description: Cto1/YCR015C has directly measured recombinant TMP-phosphatase activity. The preparation
-    has reported apparent Km 0.019 ± 0.002 mM in the specified assay. A separate BY4741 deletion experiment
-    did not significantly increase cellular TMP; a physiological de novo role remains unresolved. This
-    is catalytic capability, not an exclusive or obligatory cytosolic pathway assignment.
+  description: Purified recombinant Cto1 hydrolyzed TMP with apparent Km 0.019 ± 0.002 mM. A separate
+    whole-cell experiment found no significant rise in TMP after deletion of YCR015C in BY4741 grown without
+    added thiamine. Cytosolic localization of the tagged protein and the biochemical capacity support
+    a candidate role, while responsibility for physiological de novo flux remains unresolved.
   evidence:
   - reference_id: PMID:26071590
     quote: our screens with purified YCR015C revealed the presence of high phosphatase activity against
@@ -1819,6 +1832,12 @@ mechanistic_edges:
     source_assertion: The reviewed entry identifies CTO1/YCR015C and SGD:S000000608 and carries GO:0042131
       thiamine phosphate phosphatase activity with IDA evidence linked to PMID:26071590.
     source_locator: $.genes[0]; $.uniProtKBCrossReferences[database="SGD"]; $.uniProtKBCrossReferences[database="GO"][id="GO:0042131"]
+  - reference_id: DOI:10.1074/jbc.M115.657916
+    source_assertion: The original plot compares thiamine, TMP and TPP in BY4741 and its ycr015c deletion
+      derivative. TMP values are close, and the paper reports no significant increase. The figure displays
+      means and SEM from three independent cultures.
+    source_locator: 'Supplementary Figure 2: caption p. 2 and whole-cell HPLC bar plot p. 4; first, second
+      and third paired bars.'
   endpoint_qualifiers:
   - endpoint: subject
     kind: experimental_construct
@@ -1831,6 +1850,93 @@ mechanistic_edges:
       quote: modified pET15b vector
       source_locator: 'Original PMC HTML #sec5; expression/purification #sec16; kinetic-table #T2 caption
         and YCR015C row.'
+- id: cto1-gfp-cytosol
+  subject: UniProtKB:P25616
+  predicate: located_in
+  object: GO:0005829
+  description: LoQAtE assigns GFP-tagged Cto1 to the cytosol in control medium, DTT, peroxide, nitrogen
+    starvation and both genetic backgrounds reported for this protein. The image-based assignment establishes
+    the distribution of this fusion in the screened conditions.
+  evidence:
+  - reference_id: PMID:24150937
+    source_assertion: YCR015C is assigned to the cytosol in all six localization columns. The control
+      median GFP intensity is 21.01.
+    source_locator: 'Sheet1: A2586, B2586, D2586, F2586, K2586, P2586, U2586, V2586, AA2586; compare the
+      row 1 column headings.'
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: C-terminal GFP fusion expressed from the natural promoter in the yeast GFP collection.
+      The atlas reports localization of the tagged protein without an accompanying TMP turnover measurement.
+    evidence:
+    - reference_id: DOI:10.1093/nar/gkt933
+      quote: tagged with a C’ terminal GFP under their natural promoter
+      source_locator: LoQAtE paper, p. D726, Introduction, GFP library design.
+    - reference_id: PMID:24150937
+      source_assertion: YCR015C is assigned to the cytosol in all six localization columns. The control
+        median GFP intensity is 21.01.
+      source_locator: 'Sheet1: A2586, B2586, D2586, F2586, K2586, P2586, U2586, V2586, AA2586; compare
+        the row 1 column headings.'
+- id: cto1-tmp-assay-mg
+  subject: UniProtKB:P25616
+  predicate: has_cofactor
+  object: CHEBI:18420
+  description: Mg²⁺ supports thiamine monophosphate hydrolysis by purified recombinant yeast Cto1 in the
+    metal titration. The apparent metal Kd was 0.003 ± 0.001 mM and the fitted maximum activity was 13.3
+    ± 0.9 µmol min⁻¹ mg⁻¹. The experiment measures activation in vitro and leaves the metal bound in living
+    yeast unresolved.
+  evidence:
+  - reference_id: DOI:10.1074/jbc.M115.657916
+    source_assertion: The YCR015C row gives Mg²⁺ as the variable metal with thiamine-P held constant,
+      apparent Kd 0.003 ± 0.001 mM, and Vmax 13.3 ± 0.9 µmol min⁻¹ mg⁻¹.
+    source_locator: Supplementary Table 6, pp. 12–13, column headings, YCR015C row 9 and notes a–b. Metal
+      saturation was measured with substrate held constant.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: Recombinant yeast YCR015C from the modified pET15b expression construct, affinity-purified
+      after expression in E. coli. The two metal titrations were separate experiments. Physiological occupancy
+      and binding stoichiometry are unknown.
+    evidence:
+    - reference_id: PMID:26071590
+      quote: modified pET15b vector
+      source_locator: 'Original PMC HTML #sec5; expression/purification #sec16; kinetic-table #T2 caption
+        and YCR015C row.'
+    - reference_id: DOI:10.1074/jbc.M115.657916
+      source_assertion: The YCR015C row gives Mg²⁺ as the variable metal with thiamine-P held constant,
+        apparent Kd 0.003 ± 0.001 mM, and Vmax 13.3 ± 0.9 µmol min⁻¹ mg⁻¹.
+      source_locator: Supplementary Table 6, pp. 12–13, column headings, YCR015C row 9 and notes a–b.
+        Metal saturation was measured with substrate held constant.
+- id: cto1-tmp-assay-mn
+  subject: UniProtKB:P25616
+  predicate: has_cofactor
+  object: CHEBI:29035
+  description: Mn²⁺ supports thiamine monophosphate hydrolysis by purified recombinant yeast Cto1 in the
+    metal titration. The apparent metal Kd was 0.0010 ± 0.0006 mM and the fitted maximum activity was
+    8.9 ± 0.7 µmol min⁻¹ mg⁻¹. The experiment measures activation in vitro and leaves the metal bound
+    in living yeast unresolved.
+  evidence:
+  - reference_id: DOI:10.1074/jbc.M115.657916
+    source_assertion: The YCR015C row gives Mn²⁺ as the variable metal with thiamine-P held constant,
+      apparent Kd 0.0010 ± 0.0006 mM, and Vmax 8.9 ± 0.7 µmol min⁻¹ mg⁻¹.
+    source_locator: Supplementary Table 6, pp. 12–13, column headings, YCR015C row 9 and notes a–b. Metal
+      saturation was measured with substrate held constant.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: Recombinant yeast YCR015C from the modified pET15b expression construct, affinity-purified
+      after expression in E. coli. The two metal titrations were separate experiments. Physiological occupancy
+      and binding stoichiometry are unknown.
+    evidence:
+    - reference_id: PMID:26071590
+      quote: modified pET15b vector
+      source_locator: 'Original PMC HTML #sec5; expression/purification #sec16; kinetic-table #T2 caption
+        and YCR015C row.'
+    - reference_id: DOI:10.1074/jbc.M115.657916
+      source_assertion: The YCR015C row gives Mn²⁺ as the variable metal with thiamine-P held constant,
+        apparent Kd 0.0010 ± 0.0006 mM, and Vmax 8.9 ± 0.7 µmol min⁻¹ mg⁻¹.
+      source_locator: Supplementary Table 6, pp. 12–13, column headings, YCR015C row 9 and notes a–b.
+        Metal saturation was measured with substrate held constant.
 source_mappings:
 - subject_id: SGD:S000006179
   subject_label: THI21 Scer
@@ -2112,9 +2218,9 @@ references:
   title: 'Functional Diversity of Haloacid Dehalogenase Superfamily Phosphatases from Saccharomyces cerevisiae:
     Biochemical, Structural, and Evolutionary Insights'
   url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4513125/
-  source_version: Original public PMC HTML. Selected Methods, substrate-screening and YCR015C results,
-    kinetic table HTML T2 and Figure2 inspected. Figure2 original pixels inspected separately. Supplementary
-    Figure2 and Tables5/6 were not inspected; negative deletion result is the main-text report.
+  source_version: Original public PMC article. Methods, Figure 2, substrate and metal screens, YCR015C
+    results and the kinetic table (HTML T2) were inspected. The separately archived publisher supplement
+    contains the deletion-strain plot and the substrate and metal saturation tables.
   source_sha256: 973ac481b87ca0eebefd4a72fb4f2da2d16224bb923c2b072a64d382970365b4
 - id: UniProtKB:P25616
   title: Cold tolerance protein 1
@@ -2130,6 +2236,25 @@ references:
     P25616 link and GO overview inspected. The overview explicitly reports cellular location unknown;
     no date_last_reviewed field is treated as whole-record freshness.
   source_sha256: 01be04147c52446b3b42c48f8d7d0fa52cdb0205ba97f7748d0938f3d87e3e62
+- id: DOI:10.1074/jbc.M115.657916
+  title: Kuznetsova et al. (2015), supplementary material for yeast HAD phosphatase assays
+  url: https://ars.els-cdn.com/content/image/1-s2.0-S0021925820423452-mmc1.pdf
+  source_sha256: faf9a10cb04812ad4a33664e0715d8be507ba9fc3df914434062617c7ac6b43b
+  source_version: Original publisher supplementary PDF, pp. 2, 4, 6, 9 and 12–13. Figure 2 and Tables
+    2, 5 and 6 were inspected separately from the main article.
+- id: PMID:24150937
+  title: Breker et al., LoQAtE yeast proteome summary workbook
+  url: https://www.weizmann.ac.il/molgen/loqate/sites/molgen.loqate/files/proteomesummarylatestversion.xlsx
+  source_sha256: 9ad7901893ba0cc015d941a9f25540f041d9131f59bf1b92dd8f83000a0e43e7
+  source_version: Original workbook linked from the Weizmann Institute LoQAtE downloads page. Sheet1,
+    header row 1 and YCR015C row 2586. The six localization fields and the available fluorescence intensity
+    fields were inspected.
+- id: DOI:10.1093/nar/gkt933
+  title: Breker et al., LoQAtE localization and quantitation atlas of the yeast proteome
+  url: https://doi.org/10.1093/nar/gkt933
+  source_sha256: cd7208baef193038737d86f83a5c589d8fdda3ca52aceeccb7fb0471a4eb86ca
+  source_version: Original LoQAtE authors’ copy of the published Nucleic Acids Research article, pp. D726–D730.
+    The library design and localization scoring distinguish tagged protein microscopy from pathway activity.
 curation_history:
 - timestamp: '2026-10-05T06:05:08Z'
   curator: Codex

@@ -1,14 +1,15 @@
 id: gomodel:YeastPathways_PWY-6147
 label: 6-hydroxymethyl-dihydropterin diphosphate biosynthesis I
 description: The S288C GO-CAM model describes five transformations from GTP to (7,8-dihydropterin-6-yl)methyl
-  diphosphate(3-). Selected Rhea chemistry supplies exact charged species and coefficients,
-  correcting two neutral imported endpoints. FOL2 supplies GTP cyclohydrolase activity; FOL1
-  supplies aldolase and diphosphokinase activities supported by yeast and heterologous extract
-  assays with explicit strain and construct scope. The two intervening phosphatase catalysts
-  remain anonymous. Retained upstream cytosolic activity assertions are computational. Fol1
-  mitochondrial-membrane localization does not establish the compartments of its catalytic
-  activities, inner versus outer membrane, or intervening transport. Downstream dihydropteroate
-  synthesis is outside this pathway.
+  diphosphate(3-). Selected Rhea chemistry supplies exact charged species and coefficients, correcting
+  two neutral imported endpoints. Loss of detectable GTP cyclohydrolase activity after FOL2 disruption
+  links Fol2 to the first reaction. One chromosomal Fol2-GFP screen scored cytoplasm and nucleus in the
+  ATCC 201388 collection. The LoQAtE atlas scored cytosol in its screened backgrounds. FOL1 supplies aldolase
+  and diphosphokinase activities supported by yeast and heterologous extract assays with explicit strain
+  and construct scope. The two intervening phosphatase catalysts remain anonymous. Retained upstream cytosolic
+  activity assertions are computational. Fol1 mitochondrial-membrane localization does not establish the
+  compartments of its catalytic activities, inner versus outer membrane, or intervening transport. Downstream
+  dihydropteroate synthesis is outside this pathway.
 pathway_type: folate-biosynthesis
 taxa:
 - id: NCBITaxon:559292
@@ -80,6 +81,12 @@ participants:
 - id: CHEBI:18420
   label: magnesium(2+)
   category: cofactor
+- id: GO:0005737
+  label: cytoplasm
+  category: cellular_component
+- id: GO:0005634
+  label: nucleus
+  category: cellular_component
 reactions:
 - id: gomodel:DIHYDRONEOPTERIN-MONO-P-DEPHOS-RXN
   label: 7,8-dihydroneopterin 3'-phosphate phosphomonoester hydrolysis
@@ -430,19 +437,39 @@ mechanistic_edges:
   evidence:
   - reference_id: gomodel:YeastPathways_PWY-6147
     source_assertion: The model asserts gomodel:GTP-CYCLOHYDRO-I-RXN RO:0002333 gomodel:YGR267C-MONOMER_GTP-CYCLOHYDRO-I-RXN_controller.
-    source_locator: './YeastPathways_PWY-6147.json#/facts/22; endpoint types: /individuals/19/type;
-      /individuals/23/type'
+    source_locator: './YeastPathways_PWY-6147.json#/facts/22; endpoint types: /individuals/19/type; /individuals/23/type'
     eco_code: ECO:0000245
   - reference_id: UniProtKB:P51601
     source_assertion: P51601 explicitly cross-references SGD:S000003499.
     source_locator: /uniProtKBCrossReferences[database="SGD"][id="S000003499"]
   - reference_id: UniProtKB:P51601
-    source_assertion: FOL2 catalyzes formation of dihydroneopterin triphosphate from GTP;
-      the catalytic annotation cross-references RHEA:17473.
+    source_assertion: FOL2 catalyzes formation of dihydroneopterin triphosphate from GTP; the catalytic
+      annotation cross-references RHEA:17473.
     source_locator: /comments[commentType="FUNCTION"]; /comments[commentType="CATALYTIC ACTIVITY"]/reaction
-  description: Imported FOL2 activity assignment, corroborated by the reviewed FOL2 identity
-    and GTP cyclohydrolase annotation; the selected primary FOL2 study was available only
-    as an abstract.
+  - reference_id: PMID:8573145
+    source_locator: Europe PMC core record, author abstract, gene replacement and identification of FOL2.
+    source_assertion: The FOL2 knockout had no detectable specific GTP cyclohydrolase I activity and acquired
+      recessive folinic-acid auxotrophy.
+  - reference_id: NCBIProtein:CAA63975.1
+    source_locator: GenBank X94314.1 source strain and clone fields, CDS protein_id, db_xref and translation,
+      citing PMID 8573145.
+    source_assertion: The FY1679 genomic clone encodes CAA63975.1. Its 243 translated residues match the
+      reviewed S288C P51601 sequence, and the CDS cross-references SGD:S000003499.
+  - reference_id: PMID:10049741
+    source_locator: NLM XML MedlineCitation/Article/Abstract/AbstractText, wild-type heterologous genes
+      and folE-3x comparison.
+    source_assertion: Wild-type E. coli folE and human GTP cyclohydrolase I cDNA each restored folate
+      prototrophy in the yeast fol2 mutant. The bacterial folE-3x allele failed to complement.
+  - reference_id: PMID:17220358
+    source_locator: Materials and Methods, Escherichia coli and Yeast Strains; Results, Folate Synthesis
+      from Dihydropterins or PtCH2OH in Yeast; Figure 7.
+    source_assertion: The 971/6a fol2:HIS3 strain stopped growing after successive passages in unsupplemented
+      medium. Dihydropterins sustained growth. Among oxidized pterins, 6-hydroxymethylpterin consistently
+      rescued growth. The corresponding wild type was 971/6c.
+  description: Yeast FOL2 encodes GTP cyclohydrolase I. Gene replacement abolished detectable specific
+    activity and caused folinic-acid auxotrophy. The sequence submitted from the FY1679 clone matches
+    S288C P51601 at all 243 residues. Heterologous complementation and rescue by downstream pterins independently
+    support the pathway assignment. The growth assays do not measure enzymatic turnover.
 - id: edge-024
   subject: gomodel:GTP-CYCLOHYDRO-I-RXN
   predicate: has_output
@@ -828,6 +855,109 @@ mechanistic_edges:
       from UniProtKB:P0AC13.
     source_locator: /comments[commentType="COFACTOR"]/cofactors
     eco_code: ECO:0000250
+- id: fol2-gfp-cytoplasm-2003
+  subject: SGD:S000003499
+  predicate: located_in
+  object: GO:0005737
+  description: Huh et al. assigned the Fol2-GFP signal to the cytoplasm and nucleus in the ATCC 201388
+    collection. Cytoplasm is the original screen’s category.
+  evidence:
+  - reference_id: DOI:10.1038/nature02026
+    source_locator: FOL2/YGR267C, initial and final localization fields o3514I0/I1 and o3514F0/F1. The
+      colocalization row is empty.
+    source_assertion: The initial and final calls for FOL2 are cytoplasm and nucleus. Both call links
+      display the same image field. The record carries no separate RFP colocalization result.
+  - reference_id: PMID:14562095
+    source_locator: Methods pp. 690–691, Construction of GFP-tagged strains and Microscopic imaging of
+      GFP-tagged strains.
+    source_assertion: The study tagged chromosomal proteins at the C terminus in the ATCC 201388 parent
+      and imaged the GFP fusions in growing yeast.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: C-terminal Fol2-GFP at the chromosomal locus in the ATCC 201388 yeast collection. This
+      microscopy experiment records protein distribution in growing cells. The site of catalysis was not
+      measured.
+    evidence:
+    - reference_id: PMID:14562095
+      source_locator: Methods pp. 690–691, Construction of GFP-tagged strains and Microscopic imaging
+        of GFP-tagged strains.
+      source_assertion: The study tagged chromosomal proteins at the C terminus in the ATCC 201388 parent
+        and imaged the GFP fusions in growing yeast.
+    - reference_id: DOI:10.1038/nature02026
+      source_locator: FOL2/YGR267C, initial and final localization fields o3514I0/I1 and o3514F0/F1. The
+        colocalization row is empty.
+      source_assertion: The initial and final calls for FOL2 are cytoplasm and nucleus. Both call links
+        display the same image field. The record carries no separate RFP colocalization result.
+- id: fol2-gfp-nucleus-2003
+  subject: SGD:S000003499
+  predicate: located_in
+  object: GO:0005634
+  description: Huh et al. scored a nuclear component of the Fol2-GFP signal in addition to the cytoplasmic
+    component. The exact-locus record carries the same initial and final calls. This observation concerns
+    the tagged protein in this collection.
+  evidence:
+  - reference_id: DOI:10.1038/nature02026
+    source_locator: FOL2/YGR267C, initial and final localization fields o3514I0/I1 and o3514F0/F1. The
+      colocalization row is empty.
+    source_assertion: The initial and final calls for FOL2 are cytoplasm and nucleus. Both call links
+      display the same image field. The record carries no separate RFP colocalization result.
+  - reference_id: PMID:14562095
+    source_locator: Methods pp. 690–691, Construction of GFP-tagged strains and Microscopic imaging of
+      GFP-tagged strains.
+    source_assertion: The study tagged chromosomal proteins at the C terminus in the ATCC 201388 parent
+      and imaged the GFP fusions in growing yeast.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: C-terminal Fol2-GFP at the chromosomal locus in the ATCC 201388 yeast collection. This
+      microscopy experiment records protein distribution in growing cells. The site of catalysis was not
+      measured.
+    evidence:
+    - reference_id: PMID:14562095
+      source_locator: Methods pp. 690–691, Construction of GFP-tagged strains and Microscopic imaging
+        of GFP-tagged strains.
+      source_assertion: The study tagged chromosomal proteins at the C terminus in the ATCC 201388 parent
+        and imaged the GFP fusions in growing yeast.
+    - reference_id: DOI:10.1038/nature02026
+      source_locator: FOL2/YGR267C, initial and final localization fields o3514I0/I1 and o3514F0/F1. The
+        colocalization row is empty.
+      source_assertion: The initial and final calls for FOL2 are cytoplasm and nucleus. Both call links
+        display the same image field. The record carries no separate RFP colocalization result.
+- id: fol2-gfp-cytosol-loqate
+  subject: SGD:S000003499
+  predicate: located_in
+  object: GO:0005829
+  description: The LoQAtE microscopy workbook assigns Fol2-GFP to the cytosol in the control and all five
+    reported perturbation or genetic-background columns. This score and the earlier cytoplasm and nucleus
+    calls come from separate screens.
+  evidence:
+  - reference_id: PMID:24150937
+    source_locator: Original proteomesummary workbook, Sheet1 A949/B949 and F949, K949, P949, U949, V949,
+      AA949 with column headers in row 1.
+    source_assertion: The FOL2/YGR267C row scores cytosol for control, DTT, peroxide, starvation, Pup2-DAmP
+      and MA3. The control median GFP intensity is 52.81.
+  - reference_id: DOI:10.1093/nar/gkt933
+    source_locator: Atlas introduction, p. D726, yeast GFP collection and microscopy scoring; Figure 1.
+    source_assertion: The atlas visualized yeast proteins carrying C-terminal GFP under their natural
+      promoters. The assigned locations concern the fluorescent proteins in the screened backgrounds.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: C-terminal Fol2-GFP expressed from its natural promoter in the yeast GFP collection used
+      for the LoQAtE screens. The readout was fluorescence localization, without a compartment-resolved
+      GTP turnover assay.
+    evidence:
+    - reference_id: DOI:10.1093/nar/gkt933
+      source_locator: Atlas introduction, p. D726, yeast GFP collection and microscopy scoring; Figure
+        1.
+      source_assertion: The atlas visualized yeast proteins carrying C-terminal GFP under their natural
+        promoters. The assigned locations concern the fluorescent proteins in the screened backgrounds.
+    - reference_id: PMID:24150937
+      source_locator: Original proteomesummary workbook, Sheet1 A949/B949 and F949, K949, P949, U949,
+        V949, AA949 with column headers in row 1.
+      source_assertion: The FOL2/YGR267C row scores cytosol for control, DTT, peroxide, starvation, Pup2-DAmP
+        and MA3. The control median GFP intensity is 52.81.
 source_mappings:
 - subject_id: SGD:S000003499
   subject_label: FOL2 Scer
@@ -932,6 +1062,55 @@ references:
     results and selected discussion inspected. Yeast and E. coli extract assays, the historical
     864-residue ORF, GFP constructs and CEN.PK2/W303 experimental context remain qualified;
     no purified native S288C assay inferred.
+- id: PMID:8573145
+  title: Disruption of the GTP-cyclohydrolase I gene in Saccharomyces cerevisiae.
+  url: https://pubmed.ncbi.nlm.nih.gov/8573145/
+  source_sha256: 46a8f06212799be2c75918068336fd1689211f0ab4078c7d80096c721efc1780
+  source_version: Author abstract in the retained Europe PMC core record. The abstract reports gene replacement,
+    loss of detectable specific activity and folinic-acid auxotrophy.
+- id: NCBIProtein:CAA63975.1
+  title: Submitted yeast FY1679 FOL2 translation CAA63975.1
+  url: https://www.ncbi.nlm.nih.gov/nuccore/X94314.1
+  source_sha256: 3673f605861a55b3071c69b4d12f6b61e844aa4804c2101c31103aea1eed7bfb
+  source_version: GenBank X94314.1 original genomic submission. CDS translation CAA63975.1 and the FY1679
+    clone source were checked against the retained P51601 sequence.
+- id: PMID:10049741
+  title: Complementation of the fol2 deletion in Saccharomyces cerevisiae by human and Escherichia coli
+    genes encoding GTP cyclohydrolase I.
+  url: https://pubmed.ncbi.nlm.nih.gov/10049741/
+  source_sha256: 7e570759be9689c51e338f3252783edd00285ea118dd95d326cd172cb19e72ab
+  source_version: Author abstract in the original NLM PubMed XML. The tested readout was rescue of the
+    yeast fol2 deletion by heterologous GTP cyclohydrolase I.
+- id: PMID:17220358
+  title: Pterin and Folate Salvage. Plants and Escherichia coli Lack Capacity to Reduce Oxidized Pterins
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC1820931/
+  source_sha256: 3efb86e2722d1c5a5075a8d4370c95c1f6cb71596d09e6f4d7f5d7409439927e
+  source_version: Original article. Yeast strain genotypes, growth assays, Figure 7 and its caption were
+    inspected separately from the plant and bacterial experiments.
+- id: PMID:14562095
+  title: Global analysis of protein localization in budding yeast
+  url: https://doi.org/10.1038/nature02026
+  source_sha256: 664a4205db1726d46b115fa5a856b3683da811f2a0112ba26d4bada34d40f65c
+  source_version: Complete Huh et al. primary paper. Methods pp. 690–691 distinguish the ATCC 201388 yeast
+    GFP collection from the separate reference-marker strain.
+- id: DOI:10.1038/nature02026
+  title: Huh et al. Yeast GFP Fusion Localization Database, FOL2/YGR267C
+  url: https://yeastgfp.yeastgenome.org/getOrf.php?orf=YGR267C
+  source_sha256: 2b360ddaa25980db350966357c3d6cc4d2dbb332bac83d7d8948ec65500f9e06
+  source_version: Original locus-specific deposition for the 2003 study. First-pass and final calls, the
+    empty colocalization row, and the linked image were inspected.
+- id: PMID:24150937
+  title: Breker et al. LoQAtE yeast proteome summary workbook
+  url: https://www.weizmann.ac.il/molgen/loqate/sites/molgen.loqate/files/proteomesummarylatestversion.xlsx
+  source_sha256: 9ad7901893ba0cc015d941a9f25540f041d9131f59bf1b92dd8f83000a0e43e7
+  source_version: Original Weizmann Institute workbook. Sheet1 row 949 identifies FOL2/YGR267C; six independently
+    labeled condition or background columns supply the scored localization.
+- id: DOI:10.1093/nar/gkt933
+  title: LoQAtE, Localization and Quantitation Atlas of the yeast proteome
+  url: https://doi.org/10.1093/nar/gkt933
+  source_sha256: cd7208baef193038737d86f83a5c589d8fdda3ca52aceeccb7fb0471a4eb86ca
+  source_version: Original atlas publication. The C-terminal fluorescent tag was expressed under the natural
+    promoter. Localization is a microscopy classification.
 curation_history:
 - timestamp: '2026-10-05T06:05:08Z'
   curator: Codex
