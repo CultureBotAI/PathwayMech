@@ -66,6 +66,7 @@ CASES = {
         "role", "x"
     ),
     "an undeclared edge key": lambda r: _edge(r).__setitem__("weight", 1),
+    "an invalid edge knowledge level": lambda r: _edge(r).__setitem__("knowledge_level", "uncertain"),
     "an undeclared evidence key": lambda r: _evidence(r).__setitem__("page", 3),
     "a predicate outside the enum": lambda r: _edge(r).__setitem__("predicate", "causes"),
     "a node CURIE with an unknown prefix": lambda r: r["participants"][0].__setitem__(

@@ -101,6 +101,13 @@ missing qualification, a plausible but wrong role, or changed construct wording.
 
 ## Evidence and provenance
 
+An edge can set `knowledge_level: prediction` when a source proposes a specific
+mechanistic assignment from indirect evidence, such as an enzyme-family comparison.
+Record the supporting observation and the inference in the edge evidence and description.
+The page labels the prediction and the KGX edge carries it in `knowledge_level`.
+`knowledge_assertion` is the existing export default for an omitted level.
+See the [Biolink knowledge levels](https://biolink.github.io/biolink-model/KnowledgeLevelEnum/).
+
 Each evidence item cites a declared reference and contains exactly one of:
 
 - `quote`: a short, verbatim source excerpt, at most 400 characters;

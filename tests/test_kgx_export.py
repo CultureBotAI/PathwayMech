@@ -66,6 +66,18 @@ def record() -> PathwayRecord:
     )
 
 
+def test_edge_knowledge_level_survives_export_and_display() -> None:
+    from pathwaymech.cli import _record_page
+
+    item = record()
+    item.mechanistic_edges[0]["knowledge_level"] = "prediction"
+    rows = list(csv.DictReader(io.StringIO(render_kgx([item])["edges.tsv"]), delimiter="\t"))
+    assert [row["knowledge_level"] for row in rows] == ["prediction", "knowledge_assertion"]
+    page = _record_page(item, "data/pathways/example.yaml")
+    assert '<strong class="mechanism-status">Prediction</strong>' in page
+    assert '>prediction</text>' in page
+
+
 def test_every_local_predicate_has_a_kgx_curie() -> None:
     assert set(LOCAL_PREDICATE_CURIES) == ALLOWED_EDGE_PREDICATES
 

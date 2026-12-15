@@ -2234,6 +2234,9 @@ def _record_page(record: object, source_path: str | None = None,
     rows = []
     for edge_number, edge in enumerate(record.mechanistic_edges, 1):
         description = html.escape(edge.get("description", ""))
+        if "knowledge_level" in edge:
+            level = html.escape(edge["knowledge_level"].replace("_", " ").capitalize())
+            description = f'<strong class="mechanism-status">{level}</strong> {description}'
         for mechanism in getattr(record, "reaction_mechanisms", []):
             if (mechanism["relation_to_source"] == "alternative_interpretation"
                     and mechanism["source_reaction_id"] in {edge["subject"], edge["object"]}):

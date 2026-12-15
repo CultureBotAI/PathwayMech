@@ -208,6 +208,7 @@ def kgx_edges(records: list[PathwayRecord]) -> list[KgxEdge]:
                     subject=edge["subject"],
                     predicate=predicate,
                     object=edge["object"],
+                    knowledge_level=edge.get("knowledge_level", "knowledge_assertion"),
                     source_records="|".join(source_records),
                     description=edge.get("description", ""),
                     coefficient=edge.get("coefficient"),

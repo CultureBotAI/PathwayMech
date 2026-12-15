@@ -345,6 +345,8 @@ def display_graph_html(
         lines = (textwrap.wrap(label, 20) if "coefficient" in edge else [label])
         if edge.get("assertion_status"):
             lines.append(edge["assertion_status"])
+        if "knowledge_level" in edge:
+            lines.append(edge["knowledge_level"].replace("_", " "))
         if edge.get("source_reported"):
             lines.append("source-reported")
         edge_labels.append(lines)
@@ -427,6 +429,8 @@ def display_graph_html(
         native_subject = edge.get("_native_subject", subject)
         native_object = edge.get("_native_object", obj)
         detail = f'{nodes[subject]["label"]} — {predicate_label} → {nodes[obj]["label"]}'
+        if "knowledge_level" in edge:
+            detail += "; " + edge["knowledge_level"].replace("_", " ")
         for qualifier in edge.get("endpoint_qualifiers", []):
             detail += "; " + qualifier["endpoint"] + " " + _qualifier_detail(qualifier)
         if edge.get("description"):
