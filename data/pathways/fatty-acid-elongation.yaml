@@ -1,14 +1,18 @@
 id: gomodel:YeastPathways_FASYN-ELONG2-PWY
 label: fatty acid elongation
 description: Saccharomyces cerevisiae fatty-acid elongation is represented by a cytosolic FAS1/FAS2 ACP
-  cycle and a separate mitochondrial CEM1/OAR1 two-step fragment. The mitochondrial fragment is incomplete
-  and is not connected to cytosolic FAS reactions by an inferred transport step. The FAS cycle distinguishes
-  oxoacyl, (3R)-hydroxyacyl, (2E)-enoyl and 2,3-saturated ACP-bound states, with malonyl-ACP as the two-carbon
-  donor. Palmitoyl transfer to CoA is a terminal C16 example, not the product of every round. TES1 palmitoyl-CoA
-  hydrolysis is retained only as a separate source-derived ancillary activity; it is not established as
-  the terminal biosynthetic step. The inspected TES1 paper supports peroxisomal acyl-CoA thioesterase
-  activity and a proposed CoA-recycling role, with a decanoyl-CoA fusion-protein assay rather than direct
-  proof of the modeled palmitoyl substrate.
+  cycle and a separate mitochondrial CEM1/OAR1/HTD2/ETR1 sequence. Htd2 and Etr1 extend the mitochondrial
+  sequence through dehydration and NADPH-dependent enoyl reduction. Their inspected primary assays used
+  CoA thioesters; ACP placement combines genetic complementation, localization and structured functional
+  annotations with independently verified Rhea chemistry. This does not establish native whole-cycle flux,
+  initiation or a universal chain range. No transport link to the cytosolic FAS activities is inferred.
+  The FAS cycle distinguishes oxoacyl, (3R)-hydroxyacyl, (2E)-enoyl and 2,3-saturated ACP-bound states,
+  with malonyl-ACP as the two-carbon donor. Palmitoyl transfer to CoA is a terminal C16 example, not the
+  product of every round. TES1 remains a separate ancillary hydrolysis activity. An inspected 2009 substrate
+  panel supports palmitoyl-CoA turnover by a purified MBP-Pte1 fusion, without establishing terminal biosynthetic
+  release or native peroxisomal flux. Primary isotope tracing supports NADPH use by the tested baker's-yeast
+  FAS preparation; the conflicting modern beta-subunit NADH cross-reference and exact preparation-to-sequence
+  correspondence remain explicit.
 pathway_type: fatty-acid-elongation
 taxa:
 - id: NCBITaxon:559292
@@ -92,6 +96,12 @@ participants:
 - id: CHEBI:17621
   label: FMN
   category: cofactor
+- id: UniProtKB:P38790
+  label: Hydroxyacyl-thioester dehydratase type 2, mitochondrial
+  category: protein
+- id: UniProtKB:P38071
+  label: Enoyl-[acyl-carrier-protein] reductase, mitochondrial
+  category: protein
 reactions:
 - id: gomodel:3-HYDROXYDECANOYL-ACP-DEHYDR-RXN
   label: a (3<i>R</i>)-3-hydroxyacyl-[acyl-carrier protein] -> a <i>trans</i>-2-enoyl-[acyl-carrier protein]
@@ -126,6 +136,14 @@ reactions:
 - id: gomodel:YeastPathways_FASYN-ELONG2-PWY/6a4c244800003428
   label: 3-oxoacyl-[acyl-carrier-protein] reductase (NADPH) activity
   category: molecular_activity
+- id: RHEA:13098
+  label: a (3R)-hydroxyacyl-[ACP] => a (2E)-enoyl-[ACP] + H2O
+  category: molecular_activity
+  direction: left_to_right
+- id: RHEA:22566
+  label: a (2E)-enoyl-[ACP] + NADPH + H(+) => a 2,3-saturated acyl-[ACP] + NADP(+)
+  category: molecular_activity
+  direction: right_to_left
 mechanistic_edges:
 - id: edge-001
   subject: gomodel:3-OXOACYL-ACP-REDUCT-RXN
@@ -821,19 +839,30 @@ mechanistic_edges:
     reference_id: UniProtKB:P07149
     source_assertion: SUBUNIT annotates an alpha6 beta6 assembly of the multifunctional FAS subunits.
     source_locator: https://rest.uniprot.org/uniprotkb/P07149.json#/comments/7
-  description: The source-specific GO-CAM activity assignment is retained and compared with the independently
-    inspected current protein annotation. A database annotation or cited paper title is not itself a direct
-    assay of every modeled chain length. The current beta-subunit catalytic annotation links an NADH Rhea
-    reaction, whereas the native equation, overall FUNCTION annotation and inspected 2007 article use
-    NADPH. The NADPH chemical projection is retained with this source conflict explicit.
+  - reference_id: PMID:338601
+    quote: HB hydrogen of NADPH was also used for enoyl reductase.
+    source_locator: Original PDF p.1325, abstract item3; pp.1326-1329, purification, isotope-tracing Results
+      and Figures1-5
+  description: The GO-CAM activity assignment and current FASbeta FUNCTION/SUBUNIT annotations are retained.
+    The 1977 purified baker's-yeast FAS isotope-tracing study supports NADPH-derived hydrogen at the enoyl-reduction
+    step. It does not identify the preparation as current S288c sequence or measure isolated beta-domain
+    turnover, quantitative NADH exclusion or every chain length. The current beta-subunit catalytic annotation
+    still links an NADH Rhea reaction, conflicting with the modeled NADPH equation, overall FUNCTION annotation
+    and inspected 1977/2007 papers. Retain that database conflict while strengthening the experimental
+    basis for the NADPH projection.
   endpoint_qualifiers:
   - endpoint: subject
     kind: molecular_state
-    description: The named protein contributes its catalytic domain within the cytosolic alpha6 beta6
-      fatty-acid synthase assembly. The edge does not assert isolated-subunit turnover or a free diffusible
-      ACP substrate.
+    description: The FAS1 domain acts within the cytosolic alpha6 beta6 complex, not as an isolated subunit
+      on free ACP. The 1977 evidence used purified baker's-yeast FAS and labelled NADPH with product GC-MS.
+      Its strain/sequence was unspecified; it does not verify the current S288c instance or isolated FAS1
+      turnover.
     evidence:
     - *id003
+    - reference_id: PMID:338601
+      quote: HB hydrogen of NADPH was also used for enoyl reductase.
+      source_locator: Original PDF p.1325, abstract item3; pp.1326-1329, purification, isotope-tracing
+        Results and Figures1-5
 - id: edge-047
   subject: gomodel:PALMITOYL-COA-HYDROLASE-RXN
   predicate: has_input
@@ -1202,23 +1231,35 @@ mechanistic_edges:
     source_assertion: FUNCTION assigns acyl-CoA hydrolysis to free fatty acid and CoASH and a contribution
       to growth on fatty acids; it cites PMID:10092594.
     source_locator: https://rest.uniprot.org/uniprotkb/P41903.json#/comments/0
-  description: The source-specific GO-CAM activity assignment is retained and compared with the independently
-    inspected current protein annotation. A database annotation or cited paper title is not itself a direct
-    assay of every modeled chain length. The GO-CAM cites PMID:10092594 for TES1. The inspected paper
-    directly assayed an MBP fusion with n-decanoyl-CoA; its broader thioesterase and peroxisomal observations
-    do not independently prove the palmitoyl-specific reaction or a terminal biosynthetic role. The imported
-    type GO:0008474 denotes palmitoyl-protein hydrolysis, whereas this equation describes palmitoyl-CoA
-    hydrolysis. TES1 substrate-specific support remains limited.
+  - reference_id: PMID:19830908
+    quote: C16, hexadecanoyl-CoA (palmitoyl-CoA)
+    source_locator: Original PMC author manuscript Figure3 caption P25 and original Figure3 image C16
+      bar; Methods2.5-2.6 P10-P12; Results3.2 P15
+  description: The 2009 substrate panel shows palmitoyl-CoA hydrolysis by purified MBP-Pte1 expressed
+    in E. coli. Activity with C16 is lower than with several short/medium-chain substrates. The DTNB assay
+    detects released thiol; the exact product equation remains separately grounded in Rhea rather than
+    direct palmitate identification. The earlier 1999 paper assayed a decanoyl-CoA substrate. Neither
+    experiment establishes TES1 as a terminal fatty-acid synthesis enzyme or measures native peroxisomal
+    palmitoyl flux. The imported GO:0008474 type denotes palmitoyl-protein hydrolysis and conflicts with
+    this CoA reaction; that upstream type is not treated as evidence of protein depalmitoylation.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: Purified MBP-Pte1 expressed in E. coli from the previously described pMBP-PTE1 plasmid;
+      amylose-affinity purification. Figure3 used 30 micromolar palmitoyl-CoA, 0.67 microgram fusion and
+      a DTNB readout at pH8.0. Exact donor strain/sequence and the preparation-specific induction condition
+      are not resolved.
+    evidence:
+    - reference_id: PMID:19830908
+      quote: C16, hexadecanoyl-CoA (palmitoyl-CoA)
+      source_locator: Original PMC author manuscript Figure3 caption P25 and original Figure3 image C16
+        bar; Methods2.5-2.6 P10-P12; Results3.2 P15
 - id: location-63bbf8dc67a8
   subject: SGD:S000001538
   predicate: located_in
   object: GO:0005739
   description: Physical protein location from reviewed UniProt. ECO:0000269 (PubMed:14562095)
   evidence:
-  - reference_id: UniProtKB:P35731
-    source_assertion: The reviewed SUBCELLULAR LOCATION annotation lists Mitochondrion for this protein.
-      Its experimental or inferred evidence codes remain attached to the exact source location object.
-    source_locator: https://rest.uniprot.org/uniprotkb/P35731.json#/comments/3/subcellularLocations/0
   - reference_id: UniProtKB:P35731
     source_assertion: The reviewed SUBCELLULAR LOCATION annotation lists Mitochondrion for this protein.
       Its experimental or inferred evidence codes remain attached to the exact source location object.
@@ -1234,10 +1275,6 @@ mechanistic_edges:
     source_assertion: The reviewed SUBCELLULAR LOCATION annotation lists Mitochondrion for this protein.
       Its experimental or inferred evidence codes remain attached to the exact source location object.
     source_locator: https://rest.uniprot.org/uniprotkb/P39525.json#/comments/2/subcellularLocations/0
-  - reference_id: UniProtKB:P39525
-    source_assertion: The reviewed SUBCELLULAR LOCATION annotation lists Mitochondrion for this protein.
-      Its experimental or inferred evidence codes remain attached to the exact source location object.
-    source_locator: https://rest.uniprot.org/uniprotkb/P39525.json#/comments/2/subcellularLocations/0
 - id: location-3677ecc5d882
   subject: SGD:S000003780
   predicate: located_in
@@ -1246,10 +1283,6 @@ mechanistic_edges:
     paper used GFP targeting in FY86 with a PEX3-dependent control and biochemical fractionation of oleate-grown
     cells. Its proposed intraperoxisomal CoASH-recycling role is a hypothesis.
   evidence:
-  - reference_id: UniProtKB:P41903
-    source_assertion: The reviewed SUBCELLULAR LOCATION annotation lists Peroxisome for this protein.
-      Its experimental or inferred evidence codes remain attached to the exact source location object.
-    source_locator: https://rest.uniprot.org/uniprotkb/P41903.json#/comments/2/subcellularLocations/0
   - reference_id: UniProtKB:P41903
     source_assertion: The reviewed SUBCELLULAR LOCATION annotation lists Peroxisome for this protein.
       Its experimental or inferred evidence codes remain attached to the exact source location object.
@@ -1362,6 +1395,290 @@ mechanistic_edges:
     source_assertion: The Rhea compound denotes holo-[ACP] as a GenericPolypeptide with an O-(pantetheine-4-phosphoryl)-L-serine
       reactive part; it is an unloaded carrier, not the isolated reactive residue.
     source_locator: http://rdf.rhea-db.org/Compound_9685; http://rdf.rhea-db.org/Compound_9685_rp1
+- id: mitochondrial-13098-material-01
+  subject: RHEA:13098
+  predicate: has_input
+  object: RHEA-COMP:9945
+  coefficient: 1
+  evidence:
+  - reference_id: RHEA:13098
+    source_assertion: The approved directional Rhea reaction lists RHEA-COMP:9945 as substrate with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/13098; http://rdf.rhea-db.org/13097_L; http://rdf.rhea-db.org/Participant_13097_compound_9945;
+      http://rdf.rhea-db.org/Compound_9945
+  description: Exact directional Rhea chemical role for the separate mitochondrial activity. Generic whole-ACP
+    classes and coefficients describe chemistry, not demonstrated turnover at every chain length. Protein
+    assignment and CoA-surrogate assay limits are recorded on the enabling edge.
+- id: mitochondrial-13098-material-02
+  subject: RHEA:13098
+  predicate: has_output
+  object: RHEA-COMP:9925
+  coefficient: 1
+  evidence:
+  - reference_id: RHEA:13098
+    source_assertion: The approved directional Rhea reaction lists RHEA-COMP:9925 as product with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/13098; http://rdf.rhea-db.org/13097_R; http://rdf.rhea-db.org/Participant_13097_compound_9925;
+      http://rdf.rhea-db.org/Compound_9925
+  description: Exact directional Rhea chemical role for the separate mitochondrial activity. Generic whole-ACP
+    classes and coefficients describe chemistry, not demonstrated turnover at every chain length. Protein
+    assignment and CoA-surrogate assay limits are recorded on the enabling edge.
+- id: mitochondrial-13098-material-03
+  subject: RHEA:13098
+  predicate: has_output
+  object: CHEBI:15377
+  coefficient: 1
+  evidence:
+  - reference_id: RHEA:13098
+    source_assertion: The approved directional Rhea reaction lists CHEBI:15377 as product with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/13098; http://rdf.rhea-db.org/13097_R; http://rdf.rhea-db.org/Participant_13097_compound_1283;
+      http://rdf.rhea-db.org/Compound_1283
+  description: Exact directional Rhea chemical role for the separate mitochondrial activity. Generic whole-ACP
+    classes and coefficients describe chemistry, not demonstrated turnover at every chain length. Protein
+    assignment and CoA-surrogate assay limits are recorded on the enabling edge.
+- id: mitochondrial-22566-material-01
+  subject: RHEA:22566
+  predicate: has_output
+  object: CHEBI:58349
+  coefficient: 1
+  evidence:
+  - reference_id: RHEA:22566
+    source_assertion: The approved directional Rhea reaction lists CHEBI:58349 as product with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/22566; http://rdf.rhea-db.org/22564_L; http://rdf.rhea-db.org/Participant_22564_compound_5188;
+      http://rdf.rhea-db.org/Compound_5188
+  description: Exact directional Rhea chemical role for the separate mitochondrial activity. Generic whole-ACP
+    classes and coefficients describe chemistry, not demonstrated turnover at every chain length. Protein
+    assignment and CoA-surrogate assay limits are recorded on the enabling edge.
+- id: mitochondrial-22566-material-02
+  subject: RHEA:22566
+  predicate: has_input
+  object: CHEBI:57783
+  coefficient: 1
+  evidence:
+  - reference_id: RHEA:22566
+    source_assertion: The approved directional Rhea reaction lists CHEBI:57783 as substrate with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/22566; http://rdf.rhea-db.org/22564_R; http://rdf.rhea-db.org/Participant_22564_compound_3438;
+      http://rdf.rhea-db.org/Compound_3438
+  description: Exact directional Rhea chemical role for the separate mitochondrial activity. Generic whole-ACP
+    classes and coefficients describe chemistry, not demonstrated turnover at every chain length. Protein
+    assignment and CoA-surrogate assay limits are recorded on the enabling edge.
+- id: mitochondrial-22566-material-03
+  subject: RHEA:22566
+  predicate: has_input
+  object: CHEBI:15378
+  coefficient: 1
+  evidence:
+  - reference_id: RHEA:22566
+    source_assertion: The approved directional Rhea reaction lists CHEBI:15378 as substrate with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/22566; http://rdf.rhea-db.org/22564_R; http://rdf.rhea-db.org/Participant_22564_compound_3249;
+      http://rdf.rhea-db.org/Compound_3249
+  description: Exact directional Rhea chemical role for the separate mitochondrial activity. Generic whole-ACP
+    classes and coefficients describe chemistry, not demonstrated turnover at every chain length. Protein
+    assignment and CoA-surrogate assay limits are recorded on the enabling edge.
+- id: mitochondrial-22566-material-04
+  subject: RHEA:22566
+  predicate: has_output
+  object: RHEA-COMP:9926
+  coefficient: 1
+  evidence:
+  - reference_id: RHEA:22566
+    source_assertion: The approved directional Rhea reaction lists RHEA-COMP:9926 as product with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/22566; http://rdf.rhea-db.org/22564_L; http://rdf.rhea-db.org/Participant_22564_compound_9926;
+      http://rdf.rhea-db.org/Compound_9926
+  description: Exact directional Rhea chemical role for the separate mitochondrial activity. Generic whole-ACP
+    classes and coefficients describe chemistry, not demonstrated turnover at every chain length. Protein
+    assignment and CoA-surrogate assay limits are recorded on the enabling edge.
+- id: mitochondrial-22566-material-05
+  subject: RHEA:22566
+  predicate: has_input
+  object: RHEA-COMP:9925
+  coefficient: 1
+  evidence:
+  - reference_id: RHEA:22566
+    source_assertion: The approved directional Rhea reaction lists RHEA-COMP:9925 as substrate with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/22566; http://rdf.rhea-db.org/22564_R; http://rdf.rhea-db.org/Participant_22564_compound_9925;
+      http://rdf.rhea-db.org/Compound_9925
+  description: Exact directional Rhea chemical role for the separate mitochondrial activity. Generic whole-ACP
+    classes and coefficients describe chemistry, not demonstrated turnover at every chain length. Protein
+    assignment and CoA-surrogate assay limits are recorded on the enabling edge.
+- id: mitochondrial-htd2-enables
+  subject: UniProtKB:P38790
+  predicate: enables
+  object: RHEA:13098
+  evidence:
+  - reference_id: UniProtKB:P38790
+    source_assertion: The reviewed HTD2/YHR067W entry assigns mitochondrial 3-hydroxyacyl-thioester dehydratase
+      function in fatty-acid biosynthesis, citing PMID:15387819. It has no catalytic-reaction object.
+    source_locator: https://rest.uniprot.org/uniprotkb/P38790.json#/comments/0
+  - reference_id: PMID:15387819
+    quote: YHR067w encodes a protein with hydratase 2 activity
+    source_locator: Publisher PDF journal pp.1411-1412, hydratase-2 Results; pp.1417-1418, assays and
+      extract preparation
+  description: Mitochondrial ACP dehydration is the pathway assignment supported by functional replacement
+    and the reviewed annotation. The primary biochemical assay measured CoA hydration in mitochondrial
+    extracts, not purified Htd2 ACP dehydration. This is separate from the cytosolic FAS1/FAS2 activity;
+    the assay auxiliary dehydrogenase does not imply an Htd2 NAD cofactor.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: CTA1-driven YHR067W overexpression in BY4741; mitochondrial soluble-extract assay used
+      trans-2-decenoyl-CoA and an auxiliary (3R)-hydroxyacyl-CoA dehydrogenase readout. Not purified Htd2
+      or a direct ACP-dehydration assay.
+    evidence:
+    - reference_id: PMID:15387819
+      quote: YHR067w encodes a protein with hydratase 2 activity
+      source_locator: Publisher PDF journal pp.1411-1412, hydratase-2 Results; pp.1417-1418, assays and
+        extract preparation
+- id: mitochondrial-etr1-enables
+  subject: UniProtKB:P38071
+  predicate: enables
+  object: RHEA:22566
+  evidence:
+  - reference_id: UniProtKB:P38071
+    source_assertion: The reviewed ETR1/YBR026C entry assigns NADPH-dependent trans-2-enoyl thioester
+      reduction in mitochondrial fatty-acid synthesis and an inferred generic ACP reaction, RHEA:22564.
+      Distinct CoA reactions are annotated separately.
+    source_locator: https://rest.uniprot.org/uniprotkb/P38071.json#/comments/0; /comments/1; /comments/2;
+      /comments/3
+  - reference_id: PMID:11509667
+    quote: novel NADPH-dependent 2-enoyl thioester reductases
+    source_locator: Preserved repository text L100; enzyme comparison L68-L69 and assay methods L45,L52
+  description: The yeast Etr1/Ybr026p assignment combines NADPH-dependent CoA reduction, mitochondrial
+    FabI rescue and an inferred UniProt ACP reaction. Direction is selected independently from Rhea. Candida-specific
+    NADH exclusion and oligomer measurements are not transferred to yeast. Historical processing and sequence-version
+    differences do not establish every construct as current S288c sequence.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: BJ1991-derived YBR026C expressed from the CTA1 promoter in the deletion strain; purified
+      Ybr026p was assayed with CoA thioesters and NADPH. Mitochondrial ACP placement includes FabI complementation
+      and structured annotation, not direct native ACP-cycle flux.
+    evidence:
+    - reference_id: PMID:11509667
+      quote: novel NADPH-dependent 2-enoyl thioester reductases
+      source_locator: Preserved repository text L100; enzyme comparison L68-L69 and assay methods L45,L52
+- id: mitochondrial-p38790-location
+  subject: UniProtKB:P38790
+  predicate: located_in
+  object: GO:0005739
+  evidence:
+  - reference_id: UniProtKB:P38790
+    source_assertion: The reviewed HTD2 entry assigns mitochondrial localization, including experimental
+      support linked to PMID:15387819.
+    source_locator: https://rest.uniprot.org/uniprotkb/P38790.json#/comments/1
+  description: 'Structured protein localization. The inspected primary work used expression constructs:
+    Htd2 protein-A fusion imaging and Etr1 immunolocalization or targeting variants. These observations
+    do not establish identical behavior for every untagged endogenous preparation.'
+- id: mitochondrial-p38790-activity-location
+  subject: RHEA:13098
+  predicate: occurs_in
+  object: GO:0005739
+  evidence:
+  - reference_id: UniProtKB:P38790
+    source_assertion: The reviewed HTD2 entry assigns mitochondrial localization, including experimental
+      support linked to PMID:15387819.
+    source_locator: https://rest.uniprot.org/uniprotkb/P38790.json#/comments/1
+  - reference_id: UniProtKB:P38790
+    source_assertion: The reviewed HTD2/YHR067W entry assigns mitochondrial 3-hydroxyacyl-thioester dehydratase
+      function in fatty-acid biosynthesis, citing PMID:15387819. It has no catalytic-reaction object.
+    source_locator: https://rest.uniprot.org/uniprotkb/P38790.json#/comments/0
+  description: Mitochondrial activity scope follows the assigned enzyme location and pathway function.
+    This local activity is distinct from the cytosolic activity having the same chemical transformation.
+- id: mitochondrial-p38790-pathway
+  subject: RHEA:13098
+  predicate: part_of
+  object: GO:0030497
+  evidence:
+  - reference_id: UniProtKB:P38790
+    source_assertion: The reviewed HTD2/YHR067W entry assigns mitochondrial 3-hydroxyacyl-thioester dehydratase
+      function in fatty-acid biosynthesis, citing PMID:15387819. It has no catalytic-reaction object.
+    source_locator: https://rest.uniprot.org/uniprotkb/P38790.json#/comments/0
+  description: Elongation-step membership inferred from the source-assigned mitochondrial fatty-acid synthesis
+    function and chemical role; it is not evidence of complete native pathway flux.
+- id: mitochondrial-p38071-location
+  subject: UniProtKB:P38071
+  predicate: located_in
+  object: GO:0005739
+  evidence:
+  - reference_id: UniProtKB:P38071
+    source_assertion: The reviewed ETR1 entry assigns mitochondrial-matrix localization, including experimental
+      support linked to PMID:11509667.
+    source_locator: https://rest.uniprot.org/uniprotkb/P38071.json#/comments/5
+  description: 'Structured protein localization. The inspected primary work used expression constructs:
+    Htd2 protein-A fusion imaging and Etr1 immunolocalization or targeting variants. These observations
+    do not establish identical behavior for every untagged endogenous preparation.'
+- id: mitochondrial-p38071-activity-location
+  subject: RHEA:22566
+  predicate: occurs_in
+  object: GO:0005739
+  evidence:
+  - reference_id: UniProtKB:P38071
+    source_assertion: The reviewed ETR1 entry assigns mitochondrial-matrix localization, including experimental
+      support linked to PMID:11509667.
+    source_locator: https://rest.uniprot.org/uniprotkb/P38071.json#/comments/5
+  - reference_id: UniProtKB:P38071
+    source_assertion: The reviewed ETR1/YBR026C entry assigns NADPH-dependent trans-2-enoyl thioester
+      reduction in mitochondrial fatty-acid synthesis and an inferred generic ACP reaction, RHEA:22564.
+      Distinct CoA reactions are annotated separately.
+    source_locator: https://rest.uniprot.org/uniprotkb/P38071.json#/comments/0; /comments/1; /comments/2;
+      /comments/3
+  description: Mitochondrial activity scope follows the assigned enzyme location and pathway function.
+    This local activity is distinct from the cytosolic activity having the same chemical transformation.
+- id: mitochondrial-p38071-pathway
+  subject: RHEA:22566
+  predicate: part_of
+  object: GO:0030497
+  evidence:
+  - reference_id: UniProtKB:P38071
+    source_assertion: The reviewed ETR1/YBR026C entry assigns NADPH-dependent trans-2-enoyl thioester
+      reduction in mitochondrial fatty-acid synthesis and an inferred generic ACP reaction, RHEA:22564.
+      Distinct CoA reactions are annotated separately.
+    source_locator: https://rest.uniprot.org/uniprotkb/P38071.json#/comments/0; /comments/1; /comments/2;
+      /comments/3
+  description: Elongation-step membership inferred from the source-assigned mitochondrial fatty-acid synthesis
+    function and chemical role; it is not evidence of complete native pathway flux.
+- id: mitochondrial-sequence-1
+  subject: gomodel:YeastPathways_FASYN-ELONG2-PWY/6a4c244800003428
+  predicate: provides_input_for
+  object: RHEA:13098
+  evidence:
+  - reference_id: RHEA:17399
+    source_assertion: The approved directional Rhea reaction lists RHEA-COMP:9945 as product with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/17399; http://rdf.rhea-db.org/17397_L; http://rdf.rhea-db.org/Participant_17397_compound_9945;
+      http://rdf.rhea-db.org/Compound_9945
+  - reference_id: RHEA:13098
+    source_assertion: The approved directional Rhea reaction lists RHEA-COMP:9945 as substrate with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/13098; http://rdf.rhea-db.org/13097_L; http://rdf.rhea-db.org/Participant_13097_compound_9945;
+      http://rdf.rhea-db.org/Compound_9945
+  description: The same whole-ACP intermediate, RHEA-COMP:9945, is the upstream product and downstream
+    substrate in the mitochondrial sequence. This is chemical continuity within the source-assigned pathway,
+    not a measured enzyme channel or in vivo flux.
+- id: mitochondrial-sequence-2
+  subject: RHEA:13098
+  predicate: provides_input_for
+  object: RHEA:22566
+  evidence:
+  - reference_id: RHEA:13098
+    source_assertion: The approved directional Rhea reaction lists RHEA-COMP:9925 as product with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/13098; http://rdf.rhea-db.org/13097_R; http://rdf.rhea-db.org/Participant_13097_compound_9925;
+      http://rdf.rhea-db.org/Compound_9925
+  - reference_id: RHEA:22566
+    source_assertion: The approved directional Rhea reaction lists RHEA-COMP:9925 as substrate with coefficient
+      1.
+    source_locator: http://rdf.rhea-db.org/22566; http://rdf.rhea-db.org/22564_R; http://rdf.rhea-db.org/Participant_22564_compound_9925;
+      http://rdf.rhea-db.org/Compound_9925
+  description: The same whole-ACP intermediate, RHEA-COMP:9925, is the upstream product and downstream
+    substrate in the mitochondrial sequence. This is chemical continuity within the source-assigned pathway,
+    not a measured enzyme channel or in vivo flux.
 source_mappings:
 - subject_id: SGD:S000006152
   subject_label: FAS2 Scer
@@ -1567,6 +1884,43 @@ references:
   url: https://pubmed.ncbi.nlm.nih.gov/8412701/
   source_version: Europe PMC indexed abstract only; no direct purified-enzyme mechanism established
   source_sha256: 8322c7054a9aebeea119772805d3e651b2fab0b017e7a1b1c26b0b385d35ef17
+- id: UniProtKB:P38790
+  title: Hydroxyacyl-thioester dehydratase type 2, mitochondrial
+  url: https://rest.uniprot.org/uniprotkb/P38790.json
+  source_version: Entry 156; sequence 1; annotation 2026-11-04; retrieved 2026-12-14
+  source_sha256: 5527c1ecbff54cff5a111b23be3228930c78acf73af938a15f33fb8d88a57ad9
+- id: UniProtKB:P38071
+  title: Enoyl-[acyl-carrier-protein] reductase, mitochondrial
+  url: https://rest.uniprot.org/uniprotkb/P38071.json
+  source_version: Entry 198; sequence 3; annotation 2026-11-04; retrieved 2026-12-14
+  source_sha256: c508bcc24a35a8b3798c84eb4d24e7593435173e77e0627cd983a935e08f5860
+- id: PMID:15387819
+  title: Htd2p/Yhr067p is a yeast 3-hydroxyacyl-ACP dehydratase essential for mitochondrial function and
+    morphology
+  url: https://doi.org/10.1111/j.1365-2958.2004.04191.x
+  source_version: Original publisher PDF recovered through LBNL Wiley TDM; complete scientific text and
+    figures inspected
+  source_sha256: 3e81db2f9199bd0171e1a830e0b1d56c312dca385758f66b97c20d872c0b7583
+- id: PMID:11509667
+  title: Candida tropicalis Etr1p and Saccharomyces cerevisiae Ybr026p (Mrf1′p), 2-Enoyl Thioester Reductases
+    Essential for Mitochondrial Respiratory Competence
+  url: https://doi.org/10.1128/MCB.21.18.6243-6253.2001
+  source_version: Public repository scientific text preserved in web-tool responses; original publisher
+    PDF and figure pixels not recovered
+  source_sha256: 0c244485e2c25e423c5418ae9dfe8fd626300a20958ff589586342efd64a0500
+- id: PMID:338601
+  title: Origin of Hydrogen Atoms in the Fatty Acids Synthesized with Yeast Fatty Acid Synthetase
+  url: https://doi.org/10.1093/oxfordjournals.jbchem.a131820
+  source_version: Original 1977 J-STAGE PDF; all five pages, scientific text and Figures1-5 inspected;
+    baker's-yeast preparation scope
+  source_sha256: b07c0f5535a8566e3a78c2635429d085511ede394d81bdf940d6689f55f55ec7
+- id: PMID:19830908
+  title: Oleate beta-oxidation in yeast involves thioesterase but not Yor180c protein that is not a dienoyl-CoA
+    isomerase
+  url: https://doi.org/10.1016/j.bbalip.2009.01.026
+  source_version: Original PMC author-manuscript HTML; complete scientific text, tables and captions read;
+    original Figure3 pixels inspected; publisher PDF not recovered
+  source_sha256: 9d28c1e89180fbb25b096340b1928f7f54bf82dc650b10ed32653ed67487e3e1
 curation_history:
 - timestamp: '2026-10-05T06:05:08Z'
   curator: Codex
