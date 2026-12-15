@@ -129,12 +129,12 @@ description: 'This record represents the complete current PathBank SMP0002097 ma
   envelope unspecified.
 
 
-  The source distinguishes unlocalized and cytosolic spermidine/SAM/MTR instances, and cytosolic from
-  periplasmic MTR. These native states remain distinct. Connections between a produced unlocalized metabolite
-  and a later cytosolic pool are explicit curation inferences of pathway continuity, not measured translocation
-  or substrate channeling. The SAM interface has an output-marked cytosolic SAM state and generic Interaction
-  553236, with no enzyme or complete chemical sides; it is represented as a pathway interface and does
-  not import the entire adjacent SAM-biosynthesis pathway.
+  PathBank distinguishes unlocalized, cytosolic and periplasmic chemical instances. PathWhiz draws the
+  Pfs product and Transport511 input at the same MTR node. The BioPAX transport assigns a cytosolic input
+  and a periplasmic output. The SAM-biosynthesis interface marks a cytosolic SAM output. SpeD consumes
+  SAM at a separate node of unspecified location. In MC4100, proteomics recovered SpeD and SAM synthetase
+  in the cytosolic fraction. Neither protein recovery nor the culture-medium MTR measurement traces a
+  direct handoff across these states.
 
 
   Chemical identities are checked against selected ChEBI 255 statements and the full native structures;
@@ -1072,9 +1072,11 @@ mechanistic_edges:
   subject: PathBank:SMP0002097/Reactions/5167
   predicate: provides_input_for
   object: PathBank:SMP0002097/Transports/511
-  description: Curated chemical continuity through MTR. Where the native unlocalized product and cytosolic
-    input are distinct, their pool connection is an inference, not an extra measured transport or channeling
-    event.
+  description: PathWhiz links Pfs to the modeled transport through one drawn MTR node. The Pfs product
+    and transport input both use compound-location 71448, which has no assigned biological state. The
+    transport record assigns its left side to the cytosol. The paired BioPAX encoding distinguishes the
+    unlocalized Pfs product from that cytosolic input. MTR recovery in culture medium leaves the route
+    across the envelope unmeasured.
   evidence:
   - reference_id: PathBank:SMP0002097
     source_locator: /rdf:RDF/*[@rdf:ID='Reactions/5167']/bp:right
@@ -1083,6 +1085,16 @@ mechanistic_edges:
     source_locator: /rdf:RDF/*[@rdf:ID='Transports/511']/bp:left
     source_assertion: Transports/511 consumes the corresponding named intermediate; the exact source physical
       instance is retained.
+  - reference_id: PathBank:PW002085
+    source_locator: reaction-visualization 20729 / reaction-compound-visualization 80541 and transport-visualization
+      965 / transport-compound-visualization 2361
+    source_assertion: Reaction 5167 assigns compound-location 71448 to its right side. Transport 511 assigns
+      the same compound-location to its left side.
+  - reference_id: PathBank:PW002085
+    source_locator: compound-location 71448; transport 511 / transport-element 650; biological-states
+      108 and 107
+    source_assertion: Compound-location 71448 identifies compound 855 and has a nil biological-state-id.
+      Transport element 650 takes compound 855 from state 108 (cytosol) to state 107 (periplasm).
 - id: sam-pathway-interface
   subject: PathBank:SMP0000857
   predicate: part_of
@@ -1105,8 +1117,9 @@ mechanistic_edges:
   subject: PathBank:SMP0002097/SubPathwayInteractions/553236
   predicate: has_output
   object: PathBank:SMP0002097/Compound/PW_C000921_Cytosol
-  description: The participant is separately marked SubPathwayOutput. No left side, enzyme, energy balance
-    or additional chemical equation is inferred.
+  description: The SAM-biosynthesis interface outputs cytosolic SAM. PathWhiz subpathway 553236 assigns
+    output 552219 to state 117 and drawing node 13486000. SpeD reaction 5165 separately consumes SAM at
+    drawing node 71434, whose biological state is unspecified.
   evidence:
   - reference_id: PathBank:SMP0002097
     source_locator: /rdf:RDF/*[@rdf:ID='SubPathwayInteractions/553236']/bp:participant
@@ -1114,19 +1127,12 @@ mechanistic_edges:
   - reference_id: PathBank:SMP0002097
     source_locator: /rdf:RDF/*[@rdf:ID='Compound/PW_C000921_Cytosol']/bp:name
     source_assertion: The cytosolic SAM instance carries the native name SubPathwayOutput.
-- id: sam-interface-continuity
-  subject: PathBank:SMP0002097/SubPathwayInteractions/553236
-  predicate: provides_input_for
-  object: PathBank:SMP0002097/Reactions/5165
-  description: Inferred pathway continuity between an output-marked cytosolic SAM pool and the native
-    unlocalized SpeD input; not physical channeling.
-  evidence:
-  - reference_id: PathBank:SMP0002097
-    source_locator: /rdf:RDF/*[@rdf:ID='Compound/PW_C000921_Cytosol']/bp:entityReference
-    source_assertion: The interface output refers to the same SAM chemical reference as the SpeD input.
-  - reference_id: PathBank:SMP0002097
-    source_locator: /rdf:RDF/*[@rdf:ID='Compound/PW_C000921']/bp:entityReference
-    source_assertion: The SpeD input is the separate unlocalized SAM instance.
+  - reference_id: PathBank:PW002085
+    source_locator: sub-pathway 553236 / sub-pathway-output 552219; sub-pathway-compound-visualization
+      541674; reaction-compound-visualization 80526; compound-locations 13486000 and 71434
+    source_assertion: The subpathway output is compound 921 in state 117. Its visual uses compound-location
+      13486000. Reaction 5165 draws its SAM input at compound-location 71434, which has no biological
+      state.
 - id: gss-hydrolysis-role-1
   subject: CHEBI:57835
   predicate: consumes
@@ -1238,6 +1244,27 @@ mechanistic_edges:
     source_locator: /rdf:RDF/bp:SmallMolecule[@rdf:ID='Compound/PW_C000855']/bp:displayName and bp:entityReference
     source_assertion: The source names this unlocalized small-molecule instance 5-Methylthioribose. Its
       separate cytosolic and periplasmic instances refer to the same CompoundReference/PW_C000855.
+- id: sped-mc4100-cytosolic-fraction
+  subject: UniProtKB:P0A7F6
+  predicate: located_in
+  object: PathBank:SMP0002097/CellularLocation/Cytosol
+  description: Mass spectrometry detected SpeD in the cytosolic fraction of exponentially grown E. coli
+    MC4100. The same dataset recovered SAM synthetase MetK. These measurements locate the proteins at
+    fraction resolution; they do not distinguish the maturation state of SpeD or measure SAM transfer.
+  evidence:
+  - reference_id: DOI:10.1186/1471-2164-9-102
+    source_locator: Supplementary Table S2 (Additional file 2), Sheet1, row 411, columns A–E; MetK comparison
+      row 126.
+    source_assertion: SPED_ECOLI (P09159) has 10 observed parent ions in the MC4100 cytosolic protein
+      dataset. METK_ECOLI (P04384) has 27.
+  - reference_id: PMID:18304323
+    source_locator: Methods, Preparation of E. coli cytosolic lysate, pp. 12–13; Results, final pooled
+      rich/minimal dataset (Table S2).
+    source_assertion: The authors prepared the cytosolic lysate from MC4100 spheroplasts and used chromatographic
+      fractionation and tandem mass spectrometry to identify proteins.
+  - reference_id: UniProtKB:P0A7F6
+    source_locator: Swiss-Prot primaryAccession P0A7F6, secondaryAccessions P09159, organism.taxonId 83333.
+    source_assertion: The K-12 SpeD entry retains P09159 as its secondary accession.
 source_mappings:
 - subject_id: UniProt:P0A7F6
   subject_label: S-adenosylmethionine decarboxylase proenzyme
@@ -1618,3 +1645,15 @@ references:
   source_version: QuickGO term-service response, inspected 2026-12-15. The active cellular-component term
     describes space exterior to the outermost structure of the cell.
   source_sha256: 76d6529047cd0d6de6c3562e2a0f5175d2b251ef2e20204bca953079fbaa4f6b
+- id: PMID:18304323
+  title: Protein abundance profiling of the Escherichia coli cytosol.
+  url: https://pubmed.ncbi.nlm.nih.gov/18304323/
+  source_version: Publisher original research PDF (2008), Methods pp. 12–13 and Results for MC4100 cytosolic
+    fraction and combined rich/minimal proteomics. Supplementary Table S2 is separately bound by DOI.
+  source_sha256: f046cf56e678e298ad420e6d130306663768a4d09c053c29441f11b0d7f2d599
+- id: DOI:10.1186/1471-2164-9-102
+  title: Protein abundance profiling of the Escherichia coli cytosol. Supplementary Table S2.
+  url: https://static-content.springer.com/esm/art%3A10.1186%2F1471-2164-9-102/MediaObjects/12864_2008_1296_MOESM2_ESM.xls
+  source_version: Publisher Additional file 2, original Excel workbook. Sheet1 rows 126 and 411 list MetK
+    and SpeD in MC4100 cytosolic preparations; the Swiss-Prot SpeD accession is P09159.
+  source_sha256: 99661bdd916d25344a85bdd2c15eb459cea9e1511a29c6f1d123517e492137b0
