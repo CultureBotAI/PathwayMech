@@ -156,16 +156,34 @@ Source-specific scientific review must still reject unrepresented transport
 and verify every source term, coefficient, material identity and assay scope.
 
 An `alternative_interpretation` preserves a distinct mechanistic equation and
-requires `source_conflicts`. Each conflict identifies a whole unmatched
+requires complete evidence-bearing differences from the original. Each
+`source_conflicts` entry identifies a whole unmatched
 `source_participant_id` and `interpreted_participant_id`, the same `side`
 (`inputs` or `outputs`), their equal positive integer `coefficient`, `kind`
 (`stereo`, `constitution` or `microstate`), `status` (`unresolved`,
 `proposed_revision` or `supported_revision`), rationale and evidence. Compare
 input and output boundaries separately. Every difference must be covered
-exactly once. Shared-ID coefficient changes, additions, deletions, partial
-coverage and invented counterparts are rejected. This is a statement of
+exactly once. Identity substitutions cannot cover shared-ID coefficient changes
+or invent counterpart chemicals. This is a statement of
 disagreement, not chemical equivalence or an exact mapping. A supported
 revision still needs independent primary/issuer evidence, not just a valid enum.
+
+An optional `source_quantity_changes` list records quantity changes, additions
+or removals for an identified chemical on one selected equation side. Each entry
+requires `participant_id`, `side`, `source_coefficient`,
+`interpreted_coefficient`, `status`, `rationale` and `evidence`. Coefficients are
+exact nonnegative integers; zero means absent on that side. They must differ and
+match the original source and calculated detailed net equation exactly.
+Use the same status values as identity conflicts, and distinguish experimentally
+measured stoichiometry from a formal equation inferred using specified ionic
+states. Evidence and chemical balance remain separate requirements.
+
+Identity conflicts and quantity changes together must cover every difference
+exactly once without overlap, duplicate terms, or unreported changes. Neither
+kind rewrites the issued reaction, creates biological IDs or declares chemical
+equivalence. A decomposition cannot contain either kind of source difference.
+Both kinds appear with their evidence in static pages and remain in exported
+mechanism context.
 
 Unobserved states without verified identities belong in optional step
 `hypotheses`: description, `status: proposed` and evidence. These are visibly

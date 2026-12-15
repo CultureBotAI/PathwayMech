@@ -154,6 +154,7 @@ def validate_reaction_mechanisms(
                 "steps",
                 "edges",
                 "source_conflicts",
+                "source_quantity_changes",
             },
             path,
         ):
@@ -333,6 +334,8 @@ def validate_reaction_mechanisms(
         if mechanism.get("relation_to_source") == "decomposition":
             if "source_conflicts" in mechanism:
                 errors.append(f"{path} decomposition cannot have source_conflicts")
+            if "source_quantity_changes" in mechanism:
+                errors.append(f"{path} decomposition cannot have source_quantity_changes")
             if source != interpreted:
                 errors.append(f"{path} decomposition does not match the exact source equation")
         elif mechanism.get("relation_to_source") == "alternative_interpretation":
@@ -416,23 +419,55 @@ def _validate_conflicts(
     text,
     evidence,
 ):
-    """Only whole-term, same-side, equal-quantity substitutions are supported."""
+    """Reconcile identity substitutions and explicit, exact quantity differences."""
+    changed = {side: set() for side in source}
+    changes = (
+        entries(mechanism["source_quantity_changes"], f"{path}.source_quantity_changes")
+        if "source_quantity_changes" in mechanism else []
+    )
+    for ci, change in enumerate(changes):
+        cp = f"{path}.source_quantity_changes[{ci}]"
+        if not closed(change, {"participant_id", "side", "source_coefficient",
+                               "interpreted_coefficient", "status", "rationale", "evidence"}, cp):
+            continue
+        choice(change, "side", {"inputs", "outputs"}, cp)
+        choice(change, "status", {"unresolved", "proposed_revision", "supported_revision"}, cp)
+        text(change, "rationale", cp)
+        evidence(change, cp)
+        side, node = change.get("side"), change.get("participant_id")
+        if not isinstance(side, str) or side not in source:
+            continue
+        if not isinstance(node, str) or node not in source[side].keys() | interpreted[side].keys():
+            errors.append(f"{cp}.participant_id must identify a term on the selected side")
+            continue
+        if node in changed[side]:
+            errors.append(f"{cp} repeats a quantity change term")
+        changed[side].add(node)
+        actual = (source[side].get(node, 0), interpreted[side].get(node, 0))
+        stated = (change.get("source_coefficient"), change.get("interpreted_coefficient"))
+        if any(type(quantity) is not int or quantity < 0 for quantity in stated):
+            errors.append(f"{cp} coefficients must be nonnegative integers")
+        elif stated != actual or stated[0] == stated[1]:
+            errors.append(f"{cp} must state the exact unequal source and interpreted coefficients")
     expected = {
         side: {
-            "source": {n: c for n, c in source[side].items() if n not in interpreted[side]},
-            "interpreted": {n: c for n, c in interpreted[side].items() if n not in source[side]},
+            "source": {n: c for n, c in source[side].items()
+                       if n not in interpreted[side] and n not in changed[side]},
+            "interpreted": {n: c for n, c in interpreted[side].items()
+                            if n not in source[side] and n not in changed[side]},
         }
         for side in source
     }
     for side in source:
         for node in source[side].keys() & interpreted[side].keys():
-            if source[side][node] != interpreted[side][node]:
+            if source[side][node] != interpreted[side][node] and node not in changed[side]:
                 errors.append(
                     f"{path} cannot disguise a shared term's coefficient change "
                     "as a source substitution"
                 )
     covered = {side: {"source": {}, "interpreted": {}} for side in source}
-    conflicts = entries(mechanism.get("source_conflicts"), f"{path}.source_conflicts")
+    conflicts = (entries(mechanism["source_conflicts"], f"{path}.source_conflicts")
+                 if "source_conflicts" in mechanism else [])
     for ci, conflict in enumerate(conflicts):
         cp = f"{path}.source_conflicts[{ci}]"
         if not closed(
@@ -471,8 +506,10 @@ def _validate_conflicts(
                 errors.append(f"{cp} repeats a source conflict term")
             if valid_quantity:
                 covered[side][role][identifier] = conflict["coefficient"]
-    if covered != expected or not any(v for side in expected.values() for v in side.values()):
+    if covered != expected or not (
+        any(v for side in expected.values() for v in side.values()) or any(changed.values())
+    ):
         errors.append(
-            f"{path}.source_conflicts must cover every boundary difference exactly "
-            "once with equal coefficients on the same side"
+            f"{path} source conflicts and quantity changes must cover every boundary difference "
+            "exactly once; identity substitutions require equal coefficients on the same side"
         )
