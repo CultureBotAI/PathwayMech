@@ -12,7 +12,7 @@ from collections.abc import Callable, Iterator
 from typing import Any
 
 _KEY = re.compile(r"[a-z][a-z0-9_-]{0,63}")
-_CHEMICAL = {"chemical_entity", "small_molecule", "lipid", "polymer", "cofactor"}
+_MATERIAL = {"chemical_entity", "small_molecule", "lipid", "polymer", "cofactor", "protein"}
 _STATUS = {"supported", "inferred", "proposed"}
 _PREDICATES = {
     "consumes",
@@ -181,9 +181,10 @@ def validate_reaction_mechanisms(
                     if not closed(term, {"participant_id", "coefficient"}, tp):
                         continue
                     identifier = term.get("participant_id")
-                    if kind(identifier, "participants") not in _CHEMICAL:
+                    if kind(identifier, "participants") not in _MATERIAL:
                         errors.append(
-                            f"{tp}.participant_id must be one declared chemical participant"
+                            f"{tp}.participant_id must be one declared "
+                            "molecular material participant"
                         )
                     if coefficient(term, tp) and isinstance(identifier, str):
                         if identifier in source[side]:
@@ -287,7 +288,7 @@ def validate_reaction_mechanisms(
                 valid = (
                     material[0] == "node_id"
                     and step[0] == "step_key"
-                    and kind(material[1], "participants") in _CHEMICAL
+                    and kind(material[1], "participants") in _MATERIAL
                 )
                 if coefficient(edge, ep) and valid:
                     term_key = (step[1], material[1], predicate)

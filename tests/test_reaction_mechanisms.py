@@ -185,7 +185,7 @@ def test_shared_id_quantity_change_cannot_be_hidden_as_substitution():
         lambda r: _mechanism(r)["edges"].append(copy.deepcopy(_mechanism(r)["edges"][0])),
         lambda r: _mechanism(r).update(source_reaction_id=r["id"]),
         lambda r: r["participants"].append(copy.deepcopy(r["participants"][0])),
-        lambda r: r["participants"][0].update(category="protein"),
+        lambda r: r["participants"][0].update(category="gene"),
         lambda r: _mechanism(r)["edges"][4].update(subject={"node_id": "CHEBI:1"}),
         lambda r: _mechanism(r)["edges"][0].update(object={"node_id": "CHEBI:2"}),
         lambda r: _mechanism(r)["edges"][0].update(coefficient=2),
@@ -316,3 +316,55 @@ def test_empty_extension_preserves_existing_kgx_rows():
     new = validate_record(raw)
     assert kgx_nodes([old]) == kgx_nodes([new])
     assert kgx_edges([old]) == kgx_edges([new])
+
+
+def _protein_state_record():
+    """Synthetic molecular states exercise exact identity, not biological truth."""
+    raw = _record()
+    m = _mechanism(raw)
+    for node, label, side, predicate in [
+        ("RHEA-COMP:10001", "reduced test protein", "inputs", "consumes"),
+        ("RHEA-COMP:10000", "oxidized test protein", "outputs", "produces"),
+    ]:
+        raw["participants"].append({"id": node, "label": label, "category": "protein"})
+        m["source_equation"][side].append({"participant_id": node, "coefficient": 2})
+        m["edges"].append(_edge(
+            "state_" + side,
+            {"node_id": node} if side == "inputs" else {"step_key": "first"},
+            predicate,
+            {"step_key": "first"} if side == "inputs" else {"node_id": node},
+            coefficient=2,
+        ))
+    return raw
+
+
+def test_whole_protein_material_states_preserve_identity_and_quantity(closed_checker):
+    raw = _protein_state_record()
+    parsed = validate_record(raw)
+    assert asdict(parsed)["reaction_mechanisms"] == raw["reaction_mechanisms"]
+    assert not closed_checker.validate(raw, TARGET_CLASS).results
+    net = mechanism_equation(_mechanism(raw))
+    assert {"participant_id": "RHEA-COMP:10001", "coefficient": 2} in net["inputs"]
+    assert {"participant_id": "RHEA-COMP:10000", "coefficient": 2} in net["outputs"]
+
+
+@pytest.mark.parametrize("mutation", ["quantity", "conflation", "omission"])
+def test_protein_material_boundaries_reject_incomplete_state_accounting(mutation):
+    raw = _protein_state_record()
+    m = _mechanism(raw)
+    if mutation == "quantity":
+        m["edges"][-1]["coefficient"] = 1
+    elif mutation == "conflation":
+        m["edges"][-1]["object"]["node_id"] = "RHEA-COMP:10001"
+    else:
+        m["edges"].pop()
+    with pytest.raises(ValidationError, match="exact source equation"):
+        validate_record(raw)
+
+
+@pytest.mark.parametrize("category", ["gene", "cellular_component", "biological_process"])
+def test_nonmaterial_categories_remain_excluded_from_source_terms(category):
+    raw = _protein_state_record()
+    raw["participants"][-1]["category"] = category
+    with pytest.raises(ValidationError, match="molecular material participant"):
+        validate_record(raw)

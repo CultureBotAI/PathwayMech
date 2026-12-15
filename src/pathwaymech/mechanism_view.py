@@ -100,14 +100,14 @@ def mechanism_views(
                 ]
         if mechanism.get("source_quantity_changes"):
             pieces.append('<h3>Quantity differences from the source</h3>'
-                          '<p>A coefficient of zero means the chemical is absent on that '
+                          '<p>A coefficient of zero means the material is absent on that '
                           'equation side. The issued source equation remains unchanged.</p>')
             for index, change in enumerate(mechanism["source_quantity_changes"], 1):
                 pieces += [
                     '<article class="mechanism-quantity-change" '
                     f'id="{anchor("quantity-change", str(index))}">',
                     f'<h4>Quantity difference {_badge(change["status"])}</h4>',
-                    '<p><strong>Chemical:</strong> ' + chemical(change["participant_id"])
+                    '<p><strong>Material:</strong> ' + chemical(change["participant_id"])
                     + f'<br>Selected equation side: {html.escape(change["side"])}; '
                     f'source coefficient: {change["source_coefficient"]}; '
                     f'interpreted coefficient: {change["interpreted_coefficient"]}.</p>',

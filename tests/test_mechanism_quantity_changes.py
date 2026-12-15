@@ -182,7 +182,7 @@ def test_quantity_evidence_is_visible_escaped_and_retained_in_kgx(checker):
         "Quantity differences from the source",
         "source coefficient: 2",
         "interpreted coefficient: 1",
-        "zero means the chemical is absent",
+        "zero means the material is absent",
         "supported revision",
         "Quantity evidence only",
         "Table 1",

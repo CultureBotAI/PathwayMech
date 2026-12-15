@@ -132,9 +132,13 @@ reaction accession as an isolated enzymatic step.
 A step has a key, label, description, evidence and `assertion_status` of
 `supported`, `inferred` or `proposed`. Nested edges have their own status and
 evidence. Their typed endpoints contain exactly one `node_id` or `step_key`.
-Material edges use `consumes` (chemical to step) or `produces` (step to chemical)
-with a positive integer coefficient. `catalyzes`/`enables` connect a declared
-protein or complex to a step; `provides_input_for`/`precedes` connect distinct
+Material edges use `consumes` (molecular participant to step) or `produces`
+(step to molecular participant) with a positive integer coefficient. Permitted
+material categories are chemical entity, small molecule, lipid, polymer, cofactor
+and protein. Whole-protein substrate or product states keep their exact identifiers;
+a reactive cluster alone is not an alias for its protein. A protein material role
+does not imply an enzyme role. Genes, processes and compartments are not material
+terms. `catalyzes`/`enables` connect a declared protein or complex to a step; `provides_input_for`/`precedes` connect distinct
 steps; `occurs_in` connects a step to a cellular component. A local key cannot
 escape into a top-level biological edge or an identifier mapping. Construct
 qualifiers retain the existing protein/complex-only, endpoint-specific rules.
@@ -169,8 +173,8 @@ disagreement, not chemical equivalence or an exact mapping. A supported
 revision still needs independent primary/issuer evidence, not just a valid enum.
 
 An optional `source_quantity_changes` list records quantity changes, additions
-or removals for an identified chemical on one selected equation side. Each entry
-requires `participant_id`, `side`, `source_coefficient`,
+or removals for an identified molecular participant on one selected equation side.
+Each entry requires `participant_id`, `side`, `source_coefficient`,
 `interpreted_coefficient`, `status`, `rationale` and `evidence`. Coefficients are
 exact nonnegative integers; zero means absent on that side. They must differ and
 match the original source and calculated detailed net equation exactly.
