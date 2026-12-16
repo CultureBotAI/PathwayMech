@@ -356,7 +356,7 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
     files["downloads/manifest.json"] = json.dumps(manifest, indent=2) + "\n"
     files["index.html"] = _home_page(records, map_description, fingerprint)
     files["pathway_index.json"] = pathway_index_json(records)
-    # Shared viewer pinned to ProteinTraitsMech 837b033a5b4e941263944fc7a6e529e8969546ca.
+    # Shared viewer pinned to ProteinTraitsMech 9352c9602571c3e74a8eecfc0b5a45dbd8f11bc5.
     tree_source = Path(__file__).with_name("mech_tree")
     for asset in (
         "mech-tree.css", "mech-tree.js", "portable-adapter.js", "pathway-tree.js", "LICENSE-CODE",

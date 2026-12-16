@@ -5,12 +5,14 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || "playwright");
 
 async function main() {
   const base = new URL(process.argv[2]);
+  if (!base.pathname.endsWith("/")) base.pathname += "/";
   const browser = await chromium.launch({channel: process.env.PLAYWRIGHT_CHANNEL || "chrome"});
   const page = await browser.newPage({viewport: {width: 320, height: 900}});
   const errors = [];
   const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
   page.on("pageerror", error => errors.push(error.message));
   page.on("response", response => { if (response.status() >= 400) errors.push(response.url()); });
+  page.on("requestfailed", request => { if (request.failure()?.errorText !== "net::ERR_ABORTED") errors.push(request.url()); });
   try {
     await page.goto(new URL("index.html", base).href);
     const treeURL = new URL("pathway-tree.html", base);
@@ -42,7 +44,7 @@ async function main() {
     assert.equal(destination, new URL(row.page, base).href);
     const deepLink = page.url();
     await Promise.all([page.waitForURL(destination), full.click()]);
-    assert.ok((await page.request.get(destination)).ok());
+    await page.getByRole("heading", {level: 1, name: row.label, exact: true}).waitFor();
     await page.goBack();
     await full.waitFor();
     assert.equal(await page.locator(".mt-primary-id").textContent(), id);
