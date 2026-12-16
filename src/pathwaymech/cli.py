@@ -358,12 +358,15 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
     files["pathway_index.json"] = pathway_index_json(records)
     # Shared viewer pinned to ProteinTraitsMech 837b033a5b4e941263944fc7a6e529e8969546ca.
     tree_source = Path(__file__).with_name("mech_tree")
-    for asset in ("mech-tree.css", "mech-tree.js", "portable-adapter.js", "pathway-tree.js", "LICENSE-CODE"):
+    for asset in (
+        "mech-tree.css", "mech-tree.js", "portable-adapter.js", "pathway-tree.js", "LICENSE-CODE",
+    ):
         files["mech-tree/" + asset] = (tree_source / asset).read_text(encoding="utf-8")
     files["pathway-tree.html"] = _page(
         "Pathway tree",
         '<p>Browse pathways by identifier source and recorded pathway type.</p>'
-        '<div id="pathway-tree"></div><noscript><a href="browse.html">Browse all pathways</a></noscript>',
+        '<div id="pathway-tree"></div><noscript>'
+        '<a href="browse.html">Browse all pathways</a></noscript>',
         extra_head='<link rel="stylesheet" href="mech-tree/mech-tree.css">\n' +
         "\n".join(f'<script defer src="mech-tree/{name}"></script>'
                 for name in ("mech-tree.js", "portable-adapter.js", "pathway-tree.js")),
