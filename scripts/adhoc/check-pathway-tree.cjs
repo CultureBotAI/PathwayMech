@@ -23,9 +23,30 @@ async function main() {
     const category = page.locator(".mt-chart-link").first();
     await category.waitFor();
     assert.ok(await fits());
+    const theme = page.locator("#theme-toggle");
+    await page.emulateMedia({colorScheme: "light"});
+    await theme.press("Enter");
+    assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
+    await page.reload();
+    await category.waitFor();
+    assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
+    await theme.click();
+    assert.equal(await page.locator("html").getAttribute("data-theme"), "light");
     const {records} = await (await page.request.get(new URL("pathway_index.json", base).href)).json();
+    assert.equal(new Set(records.map(row => row.id)).size, records.length);
     const sources = records.map(row => row.id.indexOf(":") > 0 ? row.id.split(":")[0] : "Source unassigned");
     assert.equal(await page.locator(".mt-branch").count(), new Set(sources).size);
+    const expected = new Map();
+    records.forEach((row, index) => {
+      const key = JSON.stringify([sources[index], row.pathway_type || "No recorded pathway type"]);
+      expected.set(key, (expected.get(key) || 0) + 1);
+    });
+    const actual = await page.locator(".mt-category").evaluateAll(links => links.map(link => {
+      const params = new URLSearchParams(link.hash.slice(1));
+      return [JSON.stringify([params.get("group"), params.get("category")]),
+        Number(link.querySelector(".mt-count").textContent.replaceAll(",", ""))];
+    }));
+    assert.deepEqual(actual.sort(), [...expected].sort());
 
     await category.focus();
     await page.keyboard.press("Enter");
@@ -60,7 +81,32 @@ async function main() {
     assert.ok(await page.locator("#main-content").evaluate(main => main === document.activeElement));
     assert.equal(await page.locator(".mt-primary-id").textContent(), id);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    const lookup = page.locator(".mt-lookup input");
+    await lookup.fill("missing:unknown");
+    await lookup.press("Enter");
+    await page.getByText("This identifier has no local record.").waitFor();
+    await page.locator(".mt-back").click();
+    await full.waitFor();
+    assert.equal(page.url(), deepLink);
+    await lookup.fill(id);
+    await lookup.press("Enter");
+    await full.waitFor();
+    assert.equal(await page.locator(".mt-primary-id").textContent(), id);
     assert.deepEqual(errors, []);
+    // Force paging and a transient outage without changing the published data.
+    const probe = await browser.newPage();
+    const rows = Array.from({length: 51}, (_, n) => ({
+      id: "Test:" + String(n).padStart(2, "0"), pathway_type: "Test", page: "index.html",
+    }));
+    await probe.route("**/pathway_index.json", route => route.fulfill({json: {records: rows}}));
+    await probe.route("**/pathway_index.json", route => route.fulfill({status: 503}), {times: 1});
+    await probe.goto(treeURL.href);
+    await probe.getByRole("button", {name: "Retry"}).click();
+    await probe.locator(".mt-chart-link").first().click();
+    await probe.getByRole("link", {name: "Next", exact: true}).first().click();
+    await probe.locator(".mt-id").filter({hasText: "Test:50"}).waitFor();
+    assert.equal(await probe.locator(".mt-record").count(), 1);
+    await probe.close();
     console.log("Verified Pathway tree, " + id + ", native record, history and direct link.");
   } finally { await browser.close(); }
 }

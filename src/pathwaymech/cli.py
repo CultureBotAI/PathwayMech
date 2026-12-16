@@ -269,6 +269,8 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
     files: dict[str, str] = {}
     claimed: dict[str, str] = {}
     rows = []
+    if len({record.id for record in records}) != len(records):
+        raise SiteError("Duplicate pathway identifier in the catalogue")
     all_kinds: set[str] = set()
     taxon_counts: dict[str, int] = {}
     content_counts = {key: dict.fromkeys(CONTENT_STATES, 0) for key in BROWSE_CONTENT}
@@ -368,7 +370,7 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
         ' <span aria-hidden="true">/</span> <span aria-current="page">Pathway tree</span></nav>'
         '<p>Browse pathways by identifier source and recorded pathway type.</p>'
         '<div id="pathway-tree"></div><noscript><p>'
-        '<a href="browse.html">Browse all pathways</a> without JavaScript.</p></noscript>',
+        '<a href="browse.html">Browse all pathways</a> without JavaScript.</p></noscript>' + _theme_script(),
         extra_head='<link rel="stylesheet" href="mech-tree/mech-tree.css">\n' +
         "\n".join(f'<script defer src="mech-tree/{name}"></script>'
                 for name in ("mech-tree.js", "portable-adapter.js", "pathway-tree.js")),
@@ -475,7 +477,12 @@ ESM-2 sequence embedding coordinates (JSON)</a>.</p>
     </section>
     <footer class="home-footer">Part of the CultureBotAI Mech knowledge bases.
       <a href="https://culturebotai.github.io/mechs/">Explore all Mech projects</a>
-    </footer>
+    </footer>{_theme_script()}"""
+    return _page("PathwayMech", body, homepage=True)
+
+
+def _theme_script() -> str:
+    return f"""
     <script>
     (function () {{
       try {{
@@ -497,7 +504,6 @@ ESM-2 sequence embedding coordinates (JSON)</a>.</p>
       }}
     }}());
     </script>"""
-    return _page("PathwayMech", body, homepage=True)
 
 
 def _files_under(pages: Path) -> set[str]:
