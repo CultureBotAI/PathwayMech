@@ -364,9 +364,11 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
         files["mech-tree/" + asset] = (tree_source / asset).read_text(encoding="utf-8")
     files["pathway-tree.html"] = _page(
         "Pathway tree",
+        '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">PathwayMech</a>'
+        ' <span aria-hidden="true">/</span> <span aria-current="page">Pathway tree</span></nav>'
         '<p>Browse pathways by identifier source and recorded pathway type.</p>'
-        '<div id="pathway-tree"></div><noscript>'
-        '<a href="browse.html">Browse all pathways</a></noscript>',
+        '<div id="pathway-tree"></div><noscript><p>'
+        '<a href="browse.html">Browse all pathways</a> without JavaScript.</p></noscript>',
         extra_head='<link rel="stylesheet" href="mech-tree/mech-tree.css">\n' +
         "\n".join(f'<script defer src="mech-tree/{name}"></script>'
                 for name in ("mech-tree.js", "portable-adapter.js", "pathway-tree.js")),
@@ -417,12 +419,12 @@ href="sequence-map.html">Sequence map (ESM-2 pLM)</a>
     </section>
     <section class="home-explore" aria-labelledby="explore-title">
       <h2 id="explore-title">Explore PathwayMech</h2>
-      <p><a href="pathway-tree.html">Explore the pathway tree</a></p>
       <p class="home-section-intro">Find a pathway, explore embedding spaces, \
 follow its evidence, or contribute a record.</p>
       <div class="home-cards">
         <article class="home-card">
           <h3>Pathway browser</h3>
+          <p><a href="pathway-tree.html">Explore the pathway tree</a></p>
           <p>Filter and search the published collection by pathway class, \
 organism, protein grounding, or identifier.</p>
           <a href="browse.html">Browse pathway records <span aria-hidden="true">→</span></a>
