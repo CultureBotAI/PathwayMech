@@ -370,7 +370,8 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
         ' <span aria-hidden="true">/</span> <span aria-current="page">Pathway tree</span></nav>'
         '<p>Browse pathways by identifier source and recorded pathway type.</p>'
         '<div id="pathway-tree"></div><noscript><p>'
-        '<a href="browse.html">Browse all pathways</a> without JavaScript.</p></noscript>' + _theme_script(),
+        '<a href="browse.html">Browse all pathways</a> without JavaScript.</p></noscript>'
+        + _theme_script(),
         extra_head='<link rel="stylesheet" href="mech-tree/mech-tree.css">\n' +
         "\n".join(f'<script defer src="mech-tree/{name}"></script>'
                 for name in ("mech-tree.js", "portable-adapter.js", "pathway-tree.js")),
@@ -482,27 +483,27 @@ ESM-2 sequence embedding coordinates (JSON)</a>.</p>
 
 
 def _theme_script() -> str:
-    return f"""
+    return """
     <script>
-    (function () {{
-      try {{
+    (function () {
+      try {
         var saved = localStorage.getItem('mech-theme');
-        if (saved === 'dark' || saved === 'light') {{
+        if (saved === 'dark' || saved === 'light') {
           document.documentElement.setAttribute('data-theme', saved);
-        }}
-      }} catch (e) {{}}
+        }
+      } catch (e) {}
       var btn = document.getElementById('theme-toggle');
-      if (btn) {{
-        btn.addEventListener('click', function () {{
+      if (btn) {
+        btn.addEventListener('click', function () {
           var cur = document.documentElement.getAttribute('data-theme');
           var mq = window.matchMedia('(prefers-color-scheme: dark)').matches;
           var isDark = cur ? cur === 'dark' : mq;
           var next = isDark ? 'light' : 'dark';
           document.documentElement.setAttribute('data-theme', next);
-          try {{ localStorage.setItem('mech-theme', next); }} catch (e) {{}}
-        }});
-      }}
-    }}());
+          try { localStorage.setItem('mech-theme', next); } catch (e) {}
+        });
+      }
+    }());
     </script>"""
 
 

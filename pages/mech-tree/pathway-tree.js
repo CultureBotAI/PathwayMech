@@ -13,7 +13,8 @@
     if (!response.ok) throw Error("Could not load pathway catalogue");
     const {records} = await response.json();
     return createPortableTree({records: records.map(row => ({
-      id: row.id, label: row.label || row.id, group: /^([^:]+):/.exec(row.id)?.[1] || "Source unassigned",
+      id: row.id, label: (row.display_label ?? row.label) || row.id,
+      group: /^([^:]+):/.exec(row.id)?.[1] || "Source unassigned",
       categories: [row.pathway_type || "No recorded pathway type"], url: row.page,
     }))});
   }

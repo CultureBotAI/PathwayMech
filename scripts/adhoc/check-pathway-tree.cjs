@@ -65,7 +65,7 @@ async function main() {
     assert.equal(destination, new URL(row.page, base).href);
     const deepLink = page.url();
     await Promise.all([page.waitForURL(destination), full.click()]);
-    await page.getByRole("heading", {level: 1, name: row.label, exact: true}).waitFor();
+    await page.getByRole("heading", {level: 1, name: row.display_label ?? row.label, exact: true}).waitFor();
     await page.goBack();
     await full.waitFor();
     assert.equal(await page.locator(".mt-primary-id").textContent(), id);
@@ -88,10 +88,13 @@ async function main() {
     await page.locator(".mt-back").click();
     await full.waitFor();
     assert.equal(page.url(), deepLink);
-    await lookup.fill(id);
+    const other = records.find(record => record.id !== id);
+    await lookup.fill(other.id);
     await lookup.press("Enter");
+    await page.waitForURL(url => new URLSearchParams(url.hash.slice(1)).get("record") === other.id);
     await full.waitFor();
-    assert.equal(await page.locator(".mt-primary-id").textContent(), id);
+    assert.equal(await page.locator(".mt-primary-id").textContent(), other.id);
+    assert.equal(await full.getAttribute("href"), new URL(other.page, base).href);
     assert.deepEqual(errors, []);
     // Force paging and a transient outage without changing the published data.
     const probe = await browser.newPage();

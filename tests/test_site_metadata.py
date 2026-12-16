@@ -23,7 +23,10 @@ def record(**changes):
 
 
 def test_tree_entry_points_assets_and_theme():
-    files = render_site([record()])
+    files = render_site([record(label="<i>A</i> pathway")])
+    row = json.loads(files["pathway_index.json"])["records"][0]
+    assert row["label"] == "<i>A</i> pathway"
+    assert row["display_label"] == "A pathway"
     tree = files["pathway-tree.html"]
     for page in ("index.html", "browse.html"):
         assert 'href="pathway-tree.html"' in files[page]
