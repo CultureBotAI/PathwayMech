@@ -269,6 +269,8 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
     files: dict[str, str] = {}
     claimed: dict[str, str] = {}
     rows = []
+    if len({record.id for record in records}) != len(records):
+        raise SiteError("Duplicate pathway identifier in the catalogue")
     all_kinds: set[str] = set()
     taxon_counts: dict[str, int] = {}
     content_counts = {key: dict.fromkeys(CONTENT_STATES, 0) for key in BROWSE_CONTENT}
@@ -321,6 +323,7 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
         '<nav class="breadcrumb" aria-label="Breadcrumb">'
         '<a href="index.html">PathwayMech</a> <span aria-hidden="true">/</span> '
         '<span aria-current="page">Browse pathways</span></nav>'
+        '<p><a href="pathway-tree.html">Explore the pathway tree</a></p>'
         '<div class="browse-layout">'
         + _browse_controls(sorted_kinds, sorted_taxa, content_counts)
         + '<div class="browse-results">'
@@ -355,6 +358,24 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
     files["downloads/manifest.json"] = json.dumps(manifest, indent=2) + "\n"
     files["index.html"] = _home_page(records, map_description, fingerprint)
     files["pathway_index.json"] = pathway_index_json(records)
+    # Shared viewer pinned to ProteinTraitsMech 9352c9602571c3e74a8eecfc0b5a45dbd8f11bc5.
+    tree_source = Path(__file__).with_name("mech_tree")
+    for asset in (
+        "mech-tree.css", "mech-tree.js", "portable-adapter.js", "pathway-tree.js", "LICENSE-CODE",
+    ):
+        files["mech-tree/" + asset] = (tree_source / asset).read_text(encoding="utf-8")
+    files["pathway-tree.html"] = _page(
+        "Pathway tree",
+        '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">PathwayMech</a>'
+        ' <span aria-hidden="true">/</span> <span aria-current="page">Pathway tree</span></nav>'
+        '<p>Browse pathways by identifier source and recorded pathway type.</p>'
+        '<div id="pathway-tree"></div><noscript><p>'
+        '<a href="browse.html">Browse all pathways</a> without JavaScript.</p></noscript>'
+        + _theme_script(),
+        extra_head='<link rel="stylesheet" href="mech-tree/mech-tree.css">\n' +
+        "\n".join(f'<script defer src="mech-tree/{name}"></script>'
+                for name in ("mech-tree.js", "portable-adapter.js", "pathway-tree.js")),
+    )
     for name in ("pathway-network.css", "pathway-network.js"):
         files[f"assets/{name}"] = (Path(__file__).parent / "assets" / name).read_text()
     return files
@@ -406,6 +427,7 @@ follow its evidence, or contribute a record.</p>
       <div class="home-cards">
         <article class="home-card">
           <h3>Pathway browser</h3>
+          <p><a href="pathway-tree.html">Explore the pathway tree</a></p>
           <p>Filter and search the published collection by pathway class, \
 organism, protein grounding, or identifier.</p>
           <a href="browse.html">Browse pathway records <span aria-hidden="true">→</span></a>
@@ -456,29 +478,33 @@ ESM-2 sequence embedding coordinates (JSON)</a>.</p>
     </section>
     <footer class="home-footer">Part of the CultureBotAI Mech knowledge bases.
       <a href="https://culturebotai.github.io/mechs/">Explore all Mech projects</a>
-    </footer>
+    </footer>{_theme_script()}"""
+    return _page("PathwayMech", body, homepage=True)
+
+
+def _theme_script() -> str:
+    return """
     <script>
-    (function () {{
-      try {{
+    (function () {
+      try {
         var saved = localStorage.getItem('mech-theme');
-        if (saved === 'dark' || saved === 'light') {{
+        if (saved === 'dark' || saved === 'light') {
           document.documentElement.setAttribute('data-theme', saved);
-        }}
-      }} catch (e) {{}}
+        }
+      } catch (e) {}
       var btn = document.getElementById('theme-toggle');
-      if (btn) {{
-        btn.addEventListener('click', function () {{
+      if (btn) {
+        btn.addEventListener('click', function () {
           var cur = document.documentElement.getAttribute('data-theme');
           var mq = window.matchMedia('(prefers-color-scheme: dark)').matches;
           var isDark = cur ? cur === 'dark' : mq;
           var next = isDark ? 'light' : 'dark';
           document.documentElement.setAttribute('data-theme', next);
-          try {{ localStorage.setItem('mech-theme', next); }} catch (e) {{}}
-        }});
-      }}
-    }}());
+          try { localStorage.setItem('mech-theme', next); } catch (e) {}
+        });
+      }
+    }());
     </script>"""
-    return _page("PathwayMech", body, homepage=True)
 
 
 def _files_under(pages: Path) -> set[str]:

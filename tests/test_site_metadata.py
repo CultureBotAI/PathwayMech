@@ -5,7 +5,9 @@ import io
 import json
 from dataclasses import replace
 
-from pathwaymech.cli import _record_page, _reference_url, render_site
+import pytest
+
+from pathwaymech.cli import SiteError, _record_page, _reference_url, render_site
 from pathwaymech.kgx import write_kgx
 from pathwaymech.schema import PathwayRecord
 from pathwaymech.site_display import label_html, load_site_history, plain_label
@@ -18,6 +20,26 @@ def record(**changes):
         participants=[], reactions=[], mechanistic_edges=[], references=[],
     )
     return replace(base, **changes)
+
+
+def test_tree_entry_points_assets_and_theme():
+    files = render_site([record(label="<i>A</i> pathway")])
+    row = json.loads(files["pathway_index.json"])["records"][0]
+    assert row["label"] == "<i>A</i> pathway"
+    assert row["display_label"] == "A pathway"
+    tree = files["pathway-tree.html"]
+    for page in ("index.html", "browse.html"):
+        assert 'href="pathway-tree.html"' in files[page]
+    for name in ("mech-tree.css", "mech-tree.js", "portable-adapter.js", "pathway-tree.js"):
+        assert "mech-tree/" + name in tree
+        assert files["mech-tree/" + name].strip()
+    assert files["mech-tree/LICENSE-CODE"].strip()
+    assert "getElementById('theme-toggle')" in tree
+
+
+def test_duplicate_tree_identifiers_are_rejected():
+    with pytest.raises(SiteError, match="Duplicate pathway identifier"):
+        render_site([record(), record(label="Another label")])
 
 
 def test_browse_sorts_visible_labels_then_ids_and_searches_only_names_and_ids():
