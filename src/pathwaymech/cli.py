@@ -321,6 +321,7 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
         '<nav class="breadcrumb" aria-label="Breadcrumb">'
         '<a href="index.html">PathwayMech</a> <span aria-hidden="true">/</span> '
         '<span aria-current="page">Browse pathways</span></nav>'
+        '<p><a href="pathway-tree.html">Explore the pathway tree</a></p>'
         '<div class="browse-layout">'
         + _browse_controls(sorted_kinds, sorted_taxa, content_counts)
         + '<div class="browse-results">'
@@ -355,6 +356,18 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
     files["downloads/manifest.json"] = json.dumps(manifest, indent=2) + "\n"
     files["index.html"] = _home_page(records, map_description, fingerprint)
     files["pathway_index.json"] = pathway_index_json(records)
+    # Shared viewer pinned to ProteinTraitsMech 837b033a5b4e941263944fc7a6e529e8969546ca.
+    tree_source = Path(__file__).with_name("mech_tree")
+    for asset in ("mech-tree.css", "mech-tree.js", "portable-adapter.js", "pathway-tree.js", "LICENSE-CODE"):
+        files["mech-tree/" + asset] = (tree_source / asset).read_text(encoding="utf-8")
+    files["pathway-tree.html"] = _page(
+        "Pathway tree",
+        '<p>Browse pathways by identifier source and recorded pathway type.</p>'
+        '<div id="pathway-tree"></div><noscript><a href="browse.html">Browse all pathways</a></noscript>',
+        extra_head='<link rel="stylesheet" href="mech-tree/mech-tree.css">\n' +
+        "\n".join(f'<script defer src="mech-tree/{name}"></script>'
+                for name in ("mech-tree.js", "portable-adapter.js", "pathway-tree.js")),
+    )
     for name in ("pathway-network.css", "pathway-network.js"):
         files[f"assets/{name}"] = (Path(__file__).parent / "assets" / name).read_text()
     return files
@@ -401,6 +414,7 @@ href="sequence-map.html">Sequence map (ESM-2 pLM)</a>
     </section>
     <section class="home-explore" aria-labelledby="explore-title">
       <h2 id="explore-title">Explore PathwayMech</h2>
+      <p><a href="pathway-tree.html">Explore the pathway tree</a></p>
       <p class="home-section-intro">Find a pathway, explore embedding spaces, \
 follow its evidence, or contribute a record.</p>
       <div class="home-cards">
