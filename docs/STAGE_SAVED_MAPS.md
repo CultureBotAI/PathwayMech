@@ -151,6 +151,10 @@ python3 scripts/adhoc/check_staged_map_viewport.py --preview .temp/device-previe
   --out .temp/viewport-matrix.json
 ```
 
+Use `--canary proteins` to exercise the desktop protein view alone. That
+view checks a protein with the most destinations in the frozen source. It
+tabs to the final link, opens the pathway and checks focus on Back.
+
 For a device pass, open the staged `/PathwayMech/pages/map.html` and
 `/PathwayMech/pages/sequence-map.html`, including `?mode=proteins` on the
 sequence route. Record the device, OS, browser, assistive technology and viewer

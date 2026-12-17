@@ -1,4 +1,4 @@
-"""Exercise the two PathwayMech preview URLs in Chrome for #925, 2026-12-13.
+"""Exercise the two PathwayMech preview URLs in Chrome for #925 and #967, 2026-12-13.
 
 Input: the viewport-enabled Pages preview and its saved coordinates. Output:
 a JSON receipt of pointer, keyboard, record-identity and Back checks per view.
@@ -172,7 +172,7 @@ def check_drag(page, canvas, reset, rows, centers, width, height):
     raise AssertionError(f"No isolated source point with room to drag at {width} x {height}")
 
 
-def open_with_tabs(page, reset, options, nearby, index, rows, base):
+def open_with_tabs(page, reset, options, nearby, index, rows, base, *, last=False):
     """Tab through the actual chooser from the last button before the canvas."""
     reset.focus()
     for position, neighbor in enumerate(nearby):
@@ -188,11 +188,18 @@ def open_with_tabs(page, reset, options, nearby, index, rows, base):
         if len(links) > 1:
             page.keyboard.press("Enter")
             layout(page)
-            destination = next(link["page"] for link in links if link["page"] != destination)
+            target_index = (
+                len(links) - 1
+                if last
+                else next(i for i, link in enumerate(links) if link["page"] != destination)
+            )
+            destination = links[target_index]["page"]
             for link_index, link in enumerate(links):
                 page.keyboard.press("Tab")
-                expect(anchors.nth(link_index)).to_be_focused()
-                if link["page"] == destination:
+                anchor = anchors.nth(link_index)
+                expect(anchor).to_be_focused()
+                assert anchor.evaluate("a => a.href") == urljoin(base, link["page"])
+                if link_index == target_index:
                     break
         expected_links = [urljoin(base, link["page"]) for link in links]
         assert anchors.evaluate_all("els => els.map(a => a.href)") == expected_links
@@ -211,6 +218,27 @@ def check_return(page, bookmark, base, destination, identities, point_id, zoom):
     assert focused.evaluate("a => a.href") == urljoin(base, destination)
     assert focused.evaluate("a => a.closest('[data-map-point]').dataset.mapPoint") == point_id
     expect(page.locator("[data-map-zoom]")).to_have_text(f"Zoom {math.floor(100 * zoom + 0.5)}%")
+
+
+def check_last_destination(page, base, bookmark, rows, identities, reset, canvas, centers):
+    """Open the final source-ordered link of a longest chooser at the reset viewport."""
+    index = max(range(len(rows)), key=lambda i: len(rows[i].get("links", [])))
+    row = rows[index]
+    links = row["links"]
+    assert len(links) >= 3, "The source fixture must include a longer protein chooser"
+    page.mouse.click(*pointer_at(page, canvas, centers[index]))
+    options = page.locator("[data-map-selected] > [data-map-point]")
+    target = page.locator(f"[data-map-selected] > [data-map-point={json.dumps(row['id'])}]")
+    expect(target).to_be_visible()
+    selected_ids = options.evaluate_all("els => els.map(e => e.dataset.mapPoint)")
+    nearby = [i for i, source in enumerate(rows) if source["id"] in selected_ids]
+    assert row["id"] in selected_ids and selected_ids == [rows[i]["id"] for i in nearby]
+    destination = open_with_tabs(page, reset, options, nearby, index, rows, base, last=True)
+    assert destination == links[-1]["page"]
+    check_return(page, bookmark, base, destination, identities, row["id"], 1)
+    expect(target.get_by_role("link")).to_have_count(len(links))
+    expect(target.get_by_role("link").last).to_be_focused()
+    return {"point": row["id"], "destination": destination, "link_count": len(links)}
 
 
 def check_view(page, base, route, rows, identities, alternate, touch):
@@ -295,6 +323,10 @@ def check_view(page, base, route, rows, identities, alternate, touch):
             )
     reset_viewport(page, reset)
     default_centers = projected_centers(rows, width, height, 1)
+    if alternate:
+        selections["last_destination"] = check_last_destination(
+            page, base, bookmark, rows, identities, reset, canvas, default_centers
+        )
     selections["drag"] = check_drag(page, canvas, reset, rows, default_centers, width, height)
     expect(page).to_have_url(bookmark)
     return {"route": route, "records": len(rows), "selections": selections}
@@ -304,7 +336,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--preview", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--canary", action="store_true", help="Visit the desktop text route only")
+    parser.add_argument(
+        "--canary",
+        nargs="?",
+        const="text",
+        choices=("text", "proteins"),
+        help="Visit one desktop view (text by default)",
+    )
     args = parser.parse_args()
     release = inspect_sources(args.preview, live=None)
     if release.get("viewport") != "pan-zoom":
@@ -318,16 +356,15 @@ def main():
     assert text["frame"] == sequence["frame"] == unit_frame
     (centroids,) = sequence["layers"]
     assert centroids["id"] == "pathways"
-    views = [("map.html", text["points"], False)]
-    sizes = [(1280, 1, False)]
-    if not args.canary:
-        views.extend(
-            [
-                ("sequence-map.html", centroids["points"], False),
-                ("sequence-map.html?mode=proteins", sequence["points"], True),
-            ]
-        )
-        sizes.extend([(390, 3, False), (320, 2, True)])
+    views = [
+        ("map.html", text["points"], False),
+        ("sequence-map.html", centroids["points"], False),
+        ("sequence-map.html?mode=proteins", sequence["points"], True),
+    ]
+    sizes = [(1280, 1, False), (390, 3, False), (320, 2, True)]
+    if args.canary:
+        views = [views[-1] if args.canary == "proteins" else views[0]]
+        sizes = sizes[:1]
     receipt = {"viewer": release["viewer"], "source": release["source_revision"], "contexts": []}
     with ThreadingHTTPServer(
         ("127.0.0.1", 0), partial(QuietHandler, directory=args.preview)
