@@ -60,7 +60,7 @@ Each of these 37 graphs includes evidence for a material input or product and fo
 
 | Pathway | What the evidence establishes and what remains open | Scientific review |
 |---|---|---|
-| [nitrate reduction I (denitrification)](../../../data/pathways/nitrate-reduction-i-denitrification.yaml) | Five of 28 original MetaCyc 27.0 XML files have been verified. The recovered nitric oxide entry matches the chemical identifier cited on both edges. The 23 outstanding files include the original reaction record for RXN-11236. [Source recovery](denitrification-xml-recovery.json) | [Review](../../../reviews/structured/20261215T143113Z-nitrate-denitrification-vectorial-equation-source/review.md) |
+| [nitrate reduction I (denitrification)](../../../data/pathways/nitrate-reduction-i-denitrification.yaml) | Seven of 28 original MetaCyc 27.0 XML files have been verified. The recovered files confirm [nitric oxide identity](denitrification-xml-recovery.json) and [two cytochrome class names](denitrification-class-xml-recovery.json) across six citations. The 21 outstanding files include the reaction record for RXN-11236. | [Review](../../../reviews/structured/20261215T143113Z-nitrate-denitrification-vectorial-equation-source/review.md) |
 
 
 ## Open minor findings in pathways that passed with limitations
