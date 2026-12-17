@@ -1,0 +1,159 @@
+"""Exercise historical receipt and published-document validation with catalogue fixtures."""
+
+import importlib.util
+import json
+from pathlib import Path
+
+import pytest
+
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts/adhoc/check_map_viewer_baseline.py"
+spec = importlib.util.spec_from_file_location("map_viewer_baseline", SCRIPT)
+baseline = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(baseline)
+
+
+def payload(tag, data):
+    return f'<script id="{tag}" type="application/json">{json.dumps(data)}</script>'
+
+
+def test_catalogue_routes_are_scoped_and_complete():
+    row = '<li data-id="A"><ul><li>annotation</li></ul><a href="records/a.html">A</a></li>'
+    outside = '<li data-id="outside"><a href="records/outside.html">outside</a></li>'
+    assert baseline.PublishedPage(outside + '<ul id="pathway-list">' + row + "</ul>").routes == {
+        "A": "records/a.html"
+    }
+    for invalid in (
+        '<li data-id="A"></li>',
+        row + row,
+        row.replace("</a>", '</a><a href="records/b.html">B</a>'),
+    ):
+        with pytest.raises(ValueError):
+            baseline.PublishedPage('<ul id="pathway-list">' + invalid + "</ul>")
+
+
+def test_coordinates_accept_equivalent_numbers_and_reject_outside_domain():
+    assert (
+        len(
+            {
+                baseline.fingerprint(baseline.coordinates(x, y))
+                for x, y in ((0, 1), (0.0, 1.0), (-0.0, 1.0))
+            }
+        )
+        == 1
+    )
+    for invalid in (True, -0.01, 1.01, float("inf"), float("nan")):
+        with pytest.raises(ValueError):
+            baseline.coordinates(invalid, 0.5)
+
+
+@pytest.fixture
+def site(tmp_path, monkeypatch):
+    # Historical Git authenticity is exercised on the real archive; these files are synthetic.
+    monkeypatch.setattr(baseline, "historical_files", lambda files: None)
+    (tmp_path / "records").mkdir()
+    ids = ["A", "B"]
+    urls = ["records/a.html", "records/b.html"]
+    items = []
+    for key, route in zip(ids, urls, strict=True):
+        items.append(f'<li data-id="{key}"><a href="{route}">{key}</a></li>')
+        (tmp_path / route).write_text(
+            f'<h1>{key}</h1><p id="pathway-identity"><code>{key}</code></p>'
+        )
+    browse = '<ul id="pathway-list">' + "".join(items) + "</ul>"
+    fields = {"model": "fixture", "method": "projection"}
+    text = {
+        **fields,
+        "count": 1,
+        "points": [
+            {"id": "A", "x": 0, "y": 1, "label": "A", "url": urls[0], "pathway_type": "group"}
+        ],
+    }
+    sequence = {
+        **fields,
+        "protein_count": 1,
+        "pathway_count": 2,
+        "proteins": [
+            {
+                "id": "P",
+                "x": 0.5,
+                "y": 0.5,
+                "label": "P",
+                "url": urls[0],
+                "pathway_urls": urls,
+                "pathway_labels": ids,
+                "pathway_type": "group",
+                "taxon": "Unspecified",
+            }
+        ],
+        "pathways": [
+            {"id": key, "label": key, "x": 0.5, "y": 0.5, "url": url, "proteins": ["P"]}
+            for key, url in zip(ids, urls, strict=True)
+        ],
+    }
+    (tmp_path / "browse.html").write_text(browse)
+    (tmp_path / "map.html").write_text(payload("corpus-map-data", text))
+    (tmp_path / "sequence-map.html").write_text(payload("seq-map-data", sequence))
+    (tmp_path / "corpus_map.json").write_text(
+        json.dumps({**fields, "n": 1, "points": [[0, 1, 0, "A", "A"]], "classes": ["group"]})
+    )
+    (tmp_path / "sequence_map.json").write_text(
+        json.dumps(
+            {
+                **fields,
+                "n": 1,
+                "n_pathways_covered": 2,
+                "points": [
+                    {
+                        "protein_id": "P",
+                        "x": 0.5,
+                        "y": 0.5,
+                        "class": "group",
+                        "label": "P",
+                        "primary_href": urls[0],
+                        "records": [
+                            {"id": key, "href": url} for key, url in zip(ids, urls, strict=True)
+                        ],
+                    }
+                ],
+            }
+        )
+    )
+    return tmp_path
+
+
+def test_published_geometry_and_membership_require_independent_receipt(site):
+    receipt = baseline.read_baseline(site, site)
+    documents = {name: (site / name).read_text() for name in baseline.PAGE_NAMES}
+    baseline.compare_published(documents, receipt)
+    body = json.loads(baseline.PublishedPage(documents["map.html"]).payloads["corpus-map-data"])
+    body["points"][0]["x"] = 0.25
+    documents["map.html"] = payload("corpus-map-data", body)
+    with pytest.raises(ValueError, match="geometry"):
+        baseline.compare_published(documents, receipt)
+    body["points"] = []
+    body["count"] = 0
+    documents["map.html"] = payload("corpus-map-data", body)
+    with pytest.raises(ValueError, match="geometry"):
+        baseline.compare_published(documents, receipt)
+
+
+@pytest.mark.parametrize("case", ["unmapped", "ambiguous", "unknown alias", "incorrect identity"])
+def test_mismatched_sources_fail_before_receipt(site, case):
+    if case == "unmapped":
+        path = site / "corpus_map.json"
+        data = json.loads(path.read_text())
+        data["points"].append([0, 1, 0, "absent", "absent"])
+    elif case == "incorrect identity":
+        (site / "records/a.html").write_text(
+            '<h1>A</h1><p id="pathway-identity"><code>B</code></p>'
+        )
+    else:
+        path = site / "sequence_map.json"
+        data = json.loads(path.read_text())
+        data["points"][0]["records"][1]["href"] = (
+            "records/a.html" if case == "ambiguous" else "records/unknown.html"
+        )
+    if case != "incorrect identity":
+        path.write_text(json.dumps(data))
+    with pytest.raises(ValueError):
+        baseline.read_baseline(site, site)
