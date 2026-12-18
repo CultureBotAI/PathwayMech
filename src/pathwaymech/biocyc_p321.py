@@ -2,7 +2,8 @@
 
 These bounded source profiles establish issuing identities, not enzyme activity,
 assembly stoichiometry, physiological donors or organism-specific gene identity.
-Original XML is retained as base64 bytes and reparsed using its declared encoding.
+Original XML is embedded and reparsed, except for the four archived Pim pairs.
+Their original digests and projected identity fields are verified together.
 """
 
 from __future__ import annotations
@@ -62,6 +63,46 @@ FRAMES = {
 PROTECTED = {"MetaCyc:" + frame: kind for kind in P321_KINDS for frame in FRAMES[kind]}
 PROTECTED["MetaCyc:P321-PWY"] = "metacyc-pathway-xml"
 GENES = {"G-545": ("badD", "MONOMER-888", "O07460"), "G-550": ("badH", "MONOMER-893", "O07457")}
+
+
+# These four gene/product pairs already have lossless originals in the next-266
+# evidence archive. Pin each original SHA-256 together with its identity fields
+# so standalone snapshots can verify the projection without a second raw copy.
+PIM_IDENTITY_DIGESTS = {
+    "G-58823": "a5678849a77a55ec0384df8bfa163052df519de4bcf00eb5a0ceba9c06f964c0",
+    "MONOMER-20676": "1b426fb73df85861beb57077959edfc3a6ac5af4742fec635e34a2c134bdc5c5",
+    "G-58824": "3c5b6b4c25695ccfa25f655db8e41cbe7e4d1bfd2a767241c5006f11ce9f5ed4",
+    "MONOMER-20677": "f89c252320350eea5fbf522f0a7494f24d0e5542ddd48c77694e642e9577aa42",
+    "G-58825": "34c7056e83b92b6231f397683da0a2211d3bb65ca74b655b00e960e112acbba6",
+    "MONOMER-20678": "93c74e1ae47debbd2e32710953d451ed56e219aaddb158f42a563d5df0296458",
+    "G-58826": "1225691b77a1e3f271201c4c36498118ada57ac66a2ccbed2bde812c3d149d2a",
+    "MONOMER-20679": "acdbcb362354612f1c9f215c263c58e036efc2bcb3096430fea6c36b9013b4ed",
+}
+PROTECTED.update(
+    {"MetaCyc:" + frame: GENE_KIND for frame in PIM_IDENTITY_DIGESTS if frame.startswith("G-")}
+)
+
+
+def _pim_document(entity: ET.Element, frame: str, kind: str) -> dict:
+    """Extract identity from an archived Pim gene or its reciprocal product."""
+    label, synonyms = direct_names(entity, frame)
+    projection = {"label": label, "synonyms": synonyms}
+    if kind == GENE_KIND:
+        (product,) = reference_list(entity, "product", "Protein")
+        projection.update(
+            locus=scalar(entity, "accession-1", True), product={"id": product["id"]}
+        )
+    else:
+        (gene,) = refs(entity, "gene", "META", "Gene", is_class=False)
+        (uniprot,) = [
+            link.findtext("dblink-oid")
+            for link in entity.findall("dblink")
+            if link.findtext("dblink-db") == "UNIPROT"
+        ]
+        projection.update(
+            gene={"id": gene["id"]}, uniprot=uniprot, species=species(entity)["id"]
+        )
+    return {"id": "MetaCyc:" + frame, "projection": projection}
 
 
 def original_bytes(encoded: str) -> bytes:
@@ -512,6 +553,8 @@ def project(entity: ET.Element, frame: str, kind: str) -> dict:
 def document(body: bytes, source: dict, kind: str) -> dict:
     tag = "Gene" if kind == GENE_KIND else "Reaction" if kind == ETF_REACTION_KIND else "Protein"
     root, entity, frame = envelope(body, source, tag, kind == ETF_CLASS_KIND)
+    if frame in PIM_IDENTITY_DIGESTS and kind in {GENE_KIND, "product"}:
+        return _pim_document(entity, frame, kind)
     return {
         "id": "MetaCyc:" + frame,
         "original_base64": base64.b64encode(body).decode("ascii"),
@@ -547,6 +590,19 @@ def p321_metadata(entry: dict, cache_dir: Path) -> dict:
 
 
 def restore(doc: dict, source: dict, kind: str) -> None:
+    if kind in {GENE_KIND, "product"}:
+        frame = provenance(source, "META")
+        if frame in PIM_IDENTITY_DIGESTS:
+            require(
+                source["version"] == "27.0" and (kind == GENE_KIND) == frame.startswith("G-"),
+                "invalid Pim release or role",
+            )
+            claim = json.dumps([source["sha256"], doc], sort_keys=True).encode()
+            require(
+                hashlib.sha256(claim).hexdigest() == PIM_IDENTITY_DIGESTS[frame],
+                "archived Pim original or identity mismatch",
+            )
+            return
     keys(
         doc,
         {"id", "original_base64", "root_attributes", "metadata_xml", "projection"},
