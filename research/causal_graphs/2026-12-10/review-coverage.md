@@ -1,6 +1,6 @@
 # Microbial causal graph review
 
-All 285 microbial pathway records have a native causal graph and a completed scientific self-review at commit `d230f140a16414ffcb54ff81dacc3cea5fcee1a1`. The curation changed 285 pathway records. The [starting inventory](inventory.json.gz) contained 14,871 directed edges. The reviewed records contain 16,940 top-level mechanistic edges with 34,050 evidence entries attached directly to them. Of these edges, 240 are explicitly labeled as predictions. The [record-by-record index](checkpoint.json) links each pathway file to its scientific review.
+All 285 microbial pathway records have a native causal graph and a completed scientific self-review at commit `66ffaddb956bfe7bac98f22dfecb5b282e96c84e`. The curation changed 285 pathway records. The [starting inventory](inventory.json.gz) contained 14,871 directed edges. The reviewed records contain 16,947 top-level mechanistic edges with 34,155 evidence entries attached directly to them. Of these edges, 243 are explicitly labeled as predictions. The [record-by-record index](checkpoint.json) links each pathway file to its scientific review.
 
 In yeast, mitochondrial proteomics identifies lipoylated Lys102 on Gcv3. In *Escherichia coli* B, a crystal structure identifies two magnesium sites on ligand-bound glutathione synthetase. The graph distinguishes those structural observations from activity measured in a separate enzyme preparation. [Yeast folate interconversions](../../../data/pathways/folate-interconversions.yaml) · [Bacterial glutathione biosynthesis](../../../data/pathways/glutathione-biosynthesis.yaml)
 
@@ -8,7 +8,7 @@ In yeast, mitochondrial proteomics identifies lipoylated Lys102 on Gcv3. In *Esc
 
 Of the 37 records marked as needing further curation, 17 still lack direct support for a required pathway connection. In 19, the evidence supports the principal route at its stated resolution, while narrower questions about individual assignments remain open. One record has an unresolved discrepancy between versions of a source reaction.
 
-Each of these 37 graphs includes evidence for a material input or product and for a catalyst or other enabling participant. Together they contain 3,629 edges, including 179 predictions.
+Each of these 37 graphs includes evidence for a material input or product and for a catalyst or other enabling participant. Together they contain 3,636 edges, including 182 predictions.
 
 ## A required pathway connection remains open
 
@@ -30,7 +30,7 @@ Each of these 37 graphs includes evidence for a material input or product and fo
 | [petrobactin biosynthesis](../../../data/pathways/petrobactin-biosynthesis.yaml) | The saved graph contains a source-defined carrier-maturation prerequisite. Its physiological catalytic connection in the scoped organism remains unresolved; other source-supported assembly assertions stand. | [Review](../../../reviews/structured/20261213T161720Z-petrobactin-bacteria-causal-graph/review.md) |
 | [salvage pathways of pyrimidine ribonucleotides](../../../data/pathways/salvage-pathways-of-pyrimidine-ribonucleotides.yaml) | Yeast extracts distinguish cytidine salvage through uridine and through cytosine. UMP inhibited its own formation in a yeast fraction. Cytidine inhibited uridine hydrolysis noncompetitively. The catalyst for GTP-dependent cytidine phosphorylation and native ATP-dependent CMP turnover by Ura6 remain unresolved. | [Review](../../../reviews/structured/20261218T044944Z-yeast-pyrimidine-hydrolysis-and-feedback/review.md) |
 | [thiamine biosynthesis](../../../data/pathways/thiamine-biosynthesis.yaml) | Yeast Thi6 accepts thiazole phosphate and HMP-PP. Thi20 and Thi21 each support TMP formation with Thi6, and a Thi80 preparation used thiamine but failed to use TMP. Thi13 chemistry, ADT conversion and the physiological TMP phosphatase remain unresolved. | [Review](../../../reviews/structured/20261217T052925Z-thiamin-thi6-thi80/review.md) |
-| [Ubiquinol-6 biosynthesis from 4-hydroxybenzoate](../../../data/pathways/ubiquinol-6-biosynthesis-from-4-hydroxybenzoate.yaml) | Isolated yeast mitochondria converted a carboxylated methoxyhexaprenylbenzoate precursor to oxidized Q6. In a separate NCYC 74 preparation, tracer chromatography identified a labeled fraction consistent with the proposed free phenol. Its immediate formation from the methoxylated acid, its onward conversion to Q6 and the order of the native C1 steps remain unresolved. | [Review](../../../reviews/structured/20261216T011652Z-yeast-ncyc74-mitochondrial-methoxyphenol/review.md) |
+| [Ubiquinol-6 biosynthesis from 4-hydroxybenzoate](../../../data/pathways/ubiquinol-6-biosynthesis-from-4-hydroxybenzoate.yaml) | Yeast mitochondria converted the methoxylated precursor to Q6. In BY4742 cells, inhibiting the Coq8 V202C,M303C variant increased labeled hexaprenylhydroxybenzoate and nearly abolished new Q6 synthesis. The native C1 reaction order and donor remain open. Three diagram transfers remain predictions. | [Review](../../../reviews/structured/20261218T135732Z-yeast-coq8-and-c1-transfers/review.md) |
 
 ## The principal route is supported and a narrower finding remains
 
