@@ -39,7 +39,20 @@ description: 'The complete source-defined seven-step aerobic Box route converts 
   source orientation; their displayed labels and material edges already express the selected physiological
   direction. Chemical balance does not identify the KB740 catalyst for the lower isomerization, hydration,
   dehydrogenation or thiolysis steps. Inspected EbN1 systems-level expression/model evidence (PMID36445109)
-  does not supply those missing strain-specific biochemical assignments.'
+  does not supply those missing strain-specific biochemical assignments.
+
+
+  In KB740, carbon-source comparisons support a benzoate response of boxA through boxD. The transcript
+  measurements do not identify a direct inducer. The BoxA study reports one FAD and two [4Fe-4S] clusters
+  per reductase subunit. Four structures of tagged BoxB show two iron atoms per chain. BoxC increases
+  the rate of benzoyl-CoA consumption in the reconstituted system. Product-dependent inactivation remains
+  an interpretation of the trapping experiments.
+
+
+  The protein and DNA evidence places BoxB at ORF 12 and BoxA at ORF 13 despite the reversed names in
+  one figure caption. ORF 14 encodes AAN39378.1, a candidate for the terminal thiolysis. The ORF 11 product
+  is BoxC. The graph retains the proposed lower sequence and separates it from measured transfer through
+  the semialdehyde.'
 pathway_type: degradation
 taxa:
 - id: NCBITaxon:59406
@@ -159,6 +172,15 @@ participants:
 - id: UniProtKB:Q13WK4
   label: 3,4-dehydroadipyl-CoA semialdehyde dehydrogenase
   category: protein
+- id: CHEBI:24875
+  label: iron cation
+  category: cofactor
+- id: CHEBI:16150
+  label: benzoate
+  category: small_molecule
+- id: NCBIProtein:AAN39378.1
+  label: 3-ketoadipyl-CoA thiolase [Aromatoleum evansii]
+  category: protein
 reactions:
 - id: RHEA:48313
   label: benzoyl-CoA + NADPH + O2 + H(+) => 2,3-epoxy-2,3-dihydrobenzoyl-CoA + NADP(+) + H2O
@@ -194,9 +216,9 @@ mechanistic_edges:
   predicate: consumes
   object: RHEA:48313
   coefficient: 1
-  description: Formal coefficient 1; native material BENZOYLCOA, native slot left, pathway traversal L2R.
-    This material edge represents the source-defined pathway equation, not a characterized catalyst or
-    organism assignment.
+  description: BoxAB consumes benzoyl-CoA. The substrate-limited series approached one NADPH oxidized per
+    benzoyl-CoA. All four chains in 3PM5 contain bound benzoyl-CoA. The crystal identifies the substrate
+    site, while the solution assay establishes turnover.
   evidence:
   - reference_id: MetaCyc:RXN-2401
     source_assertion: The native RXN-2401 reaction lists BENZOYLCOA with coefficient 1 on its left side.
@@ -205,14 +227,30 @@ mechanistic_edges:
     source_assertion: RHEA:48313 lists coefficient 1 for CHEBI:57369 on its substrates side.
     source_locator: http://rdf.rhea-db.org/48313; http://rdf.rhea-db.org/48312_L; http://rdf.rhea-db.org/contains1;
       http://rdf.rhea-db.org/Participant_48312_compound_1419
+  - reference_id: PMID:20452977
+    source_locator: 'Table 1, all three rows, caption and Methods, #sec12.'
+    source_assertion: NADPH oxidation after BoxA blank correction was 0.102 and 0.052 mM at 0.100 and 0.050
+      mM limiting benzoyl-CoA. With 0.400 mM substrate and oxygen limiting it was 0.235 mM. The assay included
+      tagged BoxC.
+  - reference_id: DOI:10.2210/pdb3pm5/pdb
+    source_locator: 3PM5 mmCIF, _entity_poly, _struct_ref_seq, _struct_ref_seq_dif and _atom_site. Author
+      chains A, B, C, D, FE residues 1001 and 1002.
+    source_assertion: The 2.3 Å model spans Q9AIX7 residues 1–473 plus an eight-residue C-terminal tag.
+      Each chain has two modeled iron atoms and benzoyl-CoA (BYC). The iron pairs are 3.335–3.735 Å apart
+      across the 4 chains.
+  - reference_id: PMID:21632537
+    source_locator: 'Fig. 2B–D and caption, Table 1 and Results, #sec19–22.'
+    source_assertion: The active site contains two irons. The malonate and substrate complexes differ in
+      ligand arrangement. Panel C shows the substrate density. The oxygen and epoxide drawn in panel D are
+      models.
 - id: chem002
   subject: CHEBI:57783
   predicate: consumes
   object: RHEA:48313
   coefficient: 1
-  description: Formal coefficient 1; native material NADPH, native slot left, pathway traversal L2R. This
-    material edge represents the source-defined pathway equation, not a characterized catalyst or organism
-    assignment.
+  description: The coupled assay followed NADPH loss at 377 nm and subtracted background oxidation by BoxA.
+    With BoxC removing product, NADPH consumption tracked the limiting concentration of benzoyl-CoA or dissolved
+    oxygen.
   evidence:
   - reference_id: MetaCyc:RXN-2401
     source_assertion: The native RXN-2401 reaction lists NADPH with coefficient 1 on its left side.
@@ -221,6 +259,15 @@ mechanistic_edges:
     source_assertion: RHEA:48313 lists coefficient 1 for CHEBI:57783 on its substrates side.
     source_locator: http://rdf.rhea-db.org/48313; http://rdf.rhea-db.org/48312_L; http://rdf.rhea-db.org/contains1;
       http://rdf.rhea-db.org/Participant_48312_compound_3438
+  - reference_id: PMID:20452977
+    source_locator: 'Table 1, all three rows, caption and Methods, #sec12.'
+    source_assertion: NADPH oxidation after BoxA blank correction was 0.102 and 0.052 mM at 0.100 and 0.050
+      mM limiting benzoyl-CoA. With 0.400 mM substrate and oxygen limiting it was 0.235 mM. The assay included
+      tagged BoxC.
+  - reference_id: PMID:20452977
+    source_locator: 'Experimental Procedures, #sec12, NADPH oxidation, 377 nm baseline correction. Compare
+      Table 1 caption.'
+    quote: blank reaction
 - id: chem003
   subject: CHEBI:15378
   predicate: consumes
@@ -242,9 +289,8 @@ mechanistic_edges:
   predicate: consumes
   object: RHEA:48313
   coefficient: 1
-  description: Formal coefficient 1; native material OXYGEN-MOLECULE, native slot left, pathway traversal
-    L2R. This material edge represents the source-defined pathway equation, not a characterized catalyst
-    or organism assignment.
+  description: Dioxygen supplies the oxygen retained in the BoxAB product. The corrected isotope distribution
+    and the oxygen-limited NADPH assay support one O₂ per conversion.
   evidence:
   - reference_id: MetaCyc:RXN-2401
     source_assertion: The native RXN-2401 reaction lists OXYGEN-MOLECULE with coefficient 1 on its left
@@ -254,14 +300,24 @@ mechanistic_edges:
     source_assertion: RHEA:48313 lists coefficient 1 for CHEBI:15379 on its substrates side.
     source_locator: http://rdf.rhea-db.org/48313; http://rdf.rhea-db.org/48312_L; http://rdf.rhea-db.org/contains1;
       http://rdf.rhea-db.org/Participant_48312_compound_1198
+  - reference_id: PMID:20452977
+    source_locator: Fig. 3, Table 2, BoxAB columns at 888.14 and 890.15 and footnotes a–b.
+    source_assertion: With 50% labeled gas, the corrected light and heavy signals are 53% and 47%. With
+      50% labeled water the heavy signal is below detection. The authors correct for two carbon-13 atoms
+      contributing at the heavier mass.
+  - reference_id: PMID:20452977
+    source_locator: 'Table 1, all three rows, caption and Methods, #sec12.'
+    source_assertion: NADPH oxidation after BoxA blank correction was 0.102 and 0.052 mM at 0.100 and 0.050
+      mM limiting benzoyl-CoA. With 0.400 mM substrate and oxygen limiting it was 0.235 mM. The assay included
+      tagged BoxC.
 - id: chem005
   subject: RHEA:48313
   predicate: produces
   object: CHEBI:88118
   coefficient: 1
-  description: Formal coefficient 1; native material CYCLOHEX-13-DIENE-56-DIHYDROXY-1-CARBO, native slot
-    right, pathway traversal L2R. This material edge represents the source-defined pathway equation, not
-    a characterized catalyst or organism assignment.
+  description: BoxAB releases a monooxygenated product. Mass, isotope incorporation and derivatization after
+    isolation support an epoxide despite the legacy MetaCyc frame name. The stereochemistry proposed from
+    the substrate pose remains a model.
   evidence:
   - reference_id: MetaCyc:RXN-2401
     source_assertion: The native RXN-2401 reaction lists CYCLOHEX-13-DIENE-56-DIHYDROXY-1-CARBO with coefficient
@@ -271,14 +327,32 @@ mechanistic_edges:
     source_assertion: RHEA:48313 lists coefficient 1 for CHEBI:88118 on its products side.
     source_locator: http://rdf.rhea-db.org/48313; http://rdf.rhea-db.org/48312_R; http://rdf.rhea-db.org/contains1;
       http://rdf.rhea-db.org/Participant_48312_compound_12059
+  - reference_id: PMID:20452977
+    source_locator: 'Fig. 1A–B, HPLC and mass of the 7 min product. See Results, #sec22.'
+    source_assertion: The 7 min peak gives m/z 888.144, consistent with benzoyl-CoA plus one oxygen atom.
+      The 910.127 peak is assigned to its sodium adduct.
+  - reference_id: PMID:20452977
+    source_locator: Fig. 3, Table 2, BoxAB columns at 888.14 and 890.15 and footnotes a–b.
+    source_assertion: With 50% labeled gas, the corrected light and heavy signals are 53% and 47%. With
+      50% labeled water the heavy signal is below detection. The authors correct for two carbon-13 atoms
+      contributing at the heavier mass.
+  - reference_id: PMID:20452977
+    source_locator: 'Fig. 5B and D, HPLC time course and DTC adduct mass. Results, #sec26, derivative prepared
+      after isolation.'
+    source_assertion: Conversion stalls with BoxAB alone. Adding the epoxide trap DTC permits completion
+      and gives an adduct at m/z 1037.177. Treating the isolated product with DTC gives the same derivative.
+  - reference_id: PMID:21632537
+    source_locator: 'Fig. 2B–D and caption, Table 1 and Results, #sec19–22.'
+    source_assertion: The active site contains two irons. The malonate and substrate complexes differ in
+      ligand arrangement. Panel C shows the substrate density. The oxygen and epoxide drawn in panel D are
+      models.
 - id: chem006
   subject: RHEA:48313
   predicate: produces
   object: CHEBI:58349
   coefficient: 1
-  description: Formal coefficient 1; native material NADP, native slot right, pathway traversal L2R. This
-    material edge represents the source-defined pathway equation, not a characterized catalyst or organism
-    assignment.
+  description: NADP+ is the oxidation product in the balanced equation. The limiting-substrate experiments
+    quantified NADPH disappearance. They provide indirect support for the NADP+ yield.
   evidence:
   - reference_id: MetaCyc:RXN-2401
     source_assertion: The native RXN-2401 reaction lists NADP with coefficient 1 on its right side.
@@ -287,14 +361,22 @@ mechanistic_edges:
     source_assertion: RHEA:48313 lists coefficient 1 for CHEBI:58349 on its products side.
     source_locator: http://rdf.rhea-db.org/48313; http://rdf.rhea-db.org/48312_R; http://rdf.rhea-db.org/contains1;
       http://rdf.rhea-db.org/Participant_48312_compound_5188
+  - reference_id: PMID:20452977
+    source_locator: 'Table 1, all three rows, caption and Methods, #sec12.'
+    source_assertion: NADPH oxidation after BoxA blank correction was 0.102 and 0.052 mM at 0.100 and 0.050
+      mM limiting benzoyl-CoA. With 0.400 mM substrate and oxygen limiting it was 0.235 mM. The assay included
+      tagged BoxC.
+  - reference_id: PMID:20452977
+    source_locator: 'Experimental Procedures, #sec12, NADPH oxidation, 377 nm baseline correction. Compare
+      Table 1 caption.'
+    quote: blank reaction
 - id: chem007
   subject: RHEA:48313
   predicate: produces
   object: CHEBI:15377
   coefficient: 1
-  description: Formal coefficient 1; native material WATER, native slot right, pathway traversal L2R.
-    This material edge represents the source-defined pathway equation, not a characterized catalyst or
-    organism assignment.
+  description: The net equation assigns one water to reduction of the second oxygen atom. The label experiment
+    tracked the oxygen retained by the organic product. It did not directly quantify released water.
   evidence:
   - reference_id: MetaCyc:RXN-2401
     source_assertion: The native RXN-2401 reaction lists WATER with coefficient 1 on its right side.
@@ -303,24 +385,41 @@ mechanistic_edges:
     source_assertion: RHEA:48313 lists coefficient 1 for CHEBI:15377 on its products side.
     source_locator: http://rdf.rhea-db.org/48313; http://rdf.rhea-db.org/48312_R; http://rdf.rhea-db.org/contains1;
       http://rdf.rhea-db.org/Participant_48312_compound_1283
+  - reference_id: PMID:20452977
+    source_locator: 'Results, #sec26, oxygen balance preceding the DTC experiment.'
+    quote: released as H2O
+  - reference_id: PMID:20452977
+    source_locator: Fig. 3, Table 2, BoxAB columns at 888.14 and 890.15 and footnotes a–b.
+    source_assertion: With 50% labeled gas, the corrected light and heavy signals are 53% and 47%. With
+      50% labeled water the heavy signal is below detection. The authors correct for two carbon-13 atoms
+      contributing at the heavier mass.
 - id: chem008
   subject: RHEA:48313
   predicate: part_of
   object: MetaCyc:PWY-1361
-  description: Membership in the complete source-defined seven-step route. The lower route remains less
-    characterized; membership is not proof of a purified catalyst.
+  description: The KB740 boxA insertion strain failed to grow with benzoate as sole carbon source. This
+    phenotype supports pathway involvement. The biochemical assignment rests on reconstituted BoxAB, since
+    an insertion can affect neighboring genes.
   evidence:
   - reference_id: MetaCyc:PWY-1361
     source_assertion: The native PWY-1361 reaction list includes RXN-2401.
     source_locator: ptools-xml/Pathway[@frameid="PWY-1361"]/reaction-list/Reaction[@frameid="RXN-2401"]
+  - reference_id: PMID:12399500
+    source_locator: 'Results, BoxA mutant and expression of BoxA, #sec25, insertional inactivation.'
+    quote: failed to grow
+  - reference_id: NCBIProtein:AAN39377.1
+    source_locator: GBSet/GBSeq[3], GBSeq_accession-version, GBSeq_sequence and source and CDS qualifiers
+      (db_xref and coded_by).
+    source_assertion: GenPept links AAN39377.1 to taxon 59406 and AF548005.1 at 14919..16163. The 414-residue
+      translation matches the complete sequence of Q9AIX6.
 - id: chem009
   subject: CHEBI:88118
   predicate: consumes
   object: RHEA:48309
   coefficient: 1
-  description: Formal coefficient 1; native material CYCLOHEX-13-DIENE-56-DIHYDROXY-1-CARBO, native slot
-    left, pathway traversal L2R. This material edge represents the source-defined pathway equation, not
-    a characterized catalyst or organism assignment.
+  description: BoxC accepts the product released by BoxAB. Its corrected identity is 2,3-epoxybenzoyl-CoA.
+    The published trapping and transfer experiments leave the possible participation of an oxepin tautomer
+    unresolved.
   evidence:
   - reference_id: MetaCyc:RXN-11054
     source_assertion: The native RXN-11054 reaction lists CYCLOHEX-13-DIENE-56-DIHYDROXY-1-CARBO with
@@ -330,14 +429,30 @@ mechanistic_edges:
     source_assertion: RHEA:48309 lists coefficient 1 for CHEBI:88118 on its substrates side.
     source_locator: http://rdf.rhea-db.org/48309; http://rdf.rhea-db.org/48308_L; http://rdf.rhea-db.org/contains1;
       http://rdf.rhea-db.org/Participant_48308_compound_12059
+  - reference_id: PMID:20452977
+    source_locator: 'Fig. 5B and D, HPLC time course and DTC adduct mass. Results, #sec26, derivative prepared
+      after isolation.'
+    source_assertion: Conversion stalls with BoxAB alone. Adding the epoxide trap DTC permits completion
+      and gives an adduct at m/z 1037.177. Treating the isolated product with DTC gives the same derivative.
+  - reference_id: PMID:20452977
+    source_locator: 'Fig. 1A–B, HPLC and mass of the 7 min product. See Results, #sec22.'
+    source_assertion: The 7 min peak gives m/z 888.144, consistent with benzoyl-CoA plus one oxygen atom.
+      The 910.127 peak is assigned to its sodium adduct.
+  - reference_id: PMID:15916608
+    source_locator: Gescher et al., p. 1592, oxygen-independent cleavage of the isolated BoxAB product by
+      MBP-BoxC.
+    quote: molecular oxygen was not involved
+  - reference_id: PMID:20452977
+    source_locator: 'Introduction, #sec1, net conversion by BoxC and Discussion, #sec32, proposed ring opening.'
+    quote: two molecules of water
 - id: chem010
   subject: CHEBI:15377
   predicate: consumes
   object: RHEA:48309
   coefficient: 2
-  description: Formal coefficient 2; native material WATER, native slot left, pathway traversal L2R. This
-    material edge represents the source-defined pathway equation, not a characterized catalyst or organism
-    assignment.
+  description: Two waters enter the net hydrolytic cleavage of the epoxide. Cleavage of the preformed substrate
+    proceeded without molecular oxygen. Exchange of carbonyl oxygen limits atom tracing from the isolated
+    aldehyde.
   evidence:
   - reference_id: MetaCyc:RXN-11054
     source_assertion: The native RXN-11054 reaction lists WATER with coefficient 2 on its left side.
@@ -346,14 +461,27 @@ mechanistic_edges:
     source_assertion: RHEA:48309 lists coefficient 2 for CHEBI:15377 on its substrates side.
     source_locator: http://rdf.rhea-db.org/48309; http://rdf.rhea-db.org/48308_L; http://rdf.rhea-db.org/contains2;
       http://rdf.rhea-db.org/Participant_48308_compound_1283
+  - reference_id: PMID:20452977
+    source_locator: 'Introduction, #sec1, net conversion by BoxC and Discussion, #sec32, proposed ring opening.'
+    quote: two molecules of water
+  - reference_id: PMID:15916608
+    source_locator: Gescher et al., p. 1592, oxygen-independent cleavage of the isolated BoxAB product by
+      MBP-BoxC.
+    quote: molecular oxygen was not involved
+  - reference_id: PMID:20452977
+    source_locator: 'Fig. 4B, time course and fitted half-time. Table 2, BoxABC columns and footnote b.
+      Results, #sec25.'
+    source_assertion: For isolated BoxABC product, the heavier signal at 880.16 is below detection after
+      either labeling experiment. Purified semialdehyde in half-labeled water acquires oxygen label over
+      time, with a reported half-time of 47 min.
 - id: chem011
   subject: RHEA:48309
   predicate: produces
   object: CHEBI:58787
   coefficient: 1
-  description: Formal coefficient 1; native material CPD-12012, native slot right, pathway traversal L2R.
-    This material edge represents the source-defined pathway equation, not a characterized catalyst or
-    organism assignment.
+  description: Trapping and carbon-13 NMR support the 3,4-unsaturated semialdehyde. Untrapped material also
+    gave signals attributed to a hydrate and an isomer. The (3Z) designation follows the issued equation.
+    The authors explicitly left the geometry unproven.
   evidence:
   - reference_id: MetaCyc:RXN-11054
     source_assertion: The native RXN-11054 reaction lists CPD-12012 with coefficient 1 on its right side.
@@ -362,14 +490,29 @@ mechanistic_edges:
     source_assertion: RHEA:48309 lists coefficient 1 for CHEBI:58787 on its products side.
     source_locator: http://rdf.rhea-db.org/48309; http://rdf.rhea-db.org/48308_R; http://rdf.rhea-db.org/contains1;
       http://rdf.rhea-db.org/Participant_48308_compound_5558
+  - reference_id: PMID:15916608
+    source_locator: Gescher et al., pp. 1590–1592, semicarbazide trapping, Table 2, first block, and Fig.
+      5.
+    source_assertion: The trapped major fraction carried 83% of the recovered ring label. The five-carbon
+      labeling pattern identifies the semicarbazone of 3,4-dehydroadipyl-CoA semialdehyde. Additional forms
+      were observed without the trap.
+  - reference_id: PMID:15916608
+    source_locator: Gescher et al., p. 1594, Discussion of compound 18 and its double bond.
+    quote: plausible but not proven by NMR
+  - reference_id: PMID:20452977
+    source_locator: 'Fig. 4B, time course and fitted half-time. Table 2, BoxABC columns and footnote b.
+      Results, #sec25.'
+    source_assertion: For isolated BoxABC product, the heavier signal at 880.16 is below detection after
+      either labeling experiment. Purified semialdehyde in half-labeled water acquires oxygen label over
+      time, with a reported half-time of 47 min.
 - id: chem012
   subject: RHEA:48309
   predicate: produces
   object: CHEBI:15740
   coefficient: 1
-  description: Formal coefficient 1; native material FORMATE, native slot right, pathway traversal L2R.
-    This material edge represents the source-defined pathway equation, not a characterized catalyst or
-    organism assignment.
+  description: A coupled formate dehydrogenase assay gave about 0.8 NADH per substrate consumed and no NAD
+    reduction without BoxC. The 2010 mass experiment could not detect formate. The formal coefficient remains
+    one.
   evidence:
   - reference_id: MetaCyc:RXN-11054
     source_assertion: The native RXN-11054 reaction lists FORMATE with coefficient 1 on its right side.
@@ -378,6 +521,12 @@ mechanistic_edges:
     source_assertion: RHEA:48309 lists coefficient 1 for CHEBI:15740 on its products side.
     source_locator: http://rdf.rhea-db.org/48309; http://rdf.rhea-db.org/48308_R; http://rdf.rhea-db.org/contains1;
       http://rdf.rhea-db.org/Participant_48308_compound_3001
+  - reference_id: PMID:15916608
+    source_locator: Gescher et al., pp. 1592–1593, formate dehydrogenase coupling and control without BoxC.
+    quote: 0.8 mol NADH
+  - reference_id: PMID:20452977
+    source_locator: 'Results, #sec24, lower mass limit in the oxygen-label experiments.'
+    quote: m/z < 50
 - id: chem013
   subject: RHEA:48309
   predicate: produces
@@ -398,20 +547,29 @@ mechanistic_edges:
   subject: RHEA:48309
   predicate: part_of
   object: MetaCyc:PWY-1361
-  description: Membership in the complete source-defined seven-step route. The lower route remains less
-    characterized; membership is not proof of a purified catalyst.
+  description: The BoxC assay used material prepared by BoxAB. Ring opening proceeded without another oxygenation.
+    The subsequent oxidation of the six-carbon semialdehyde required a separate enzyme.
   evidence:
   - reference_id: MetaCyc:PWY-1361
     source_assertion: The native PWY-1361 reaction list includes RXN-11054.
     source_locator: ptools-xml/Pathway[@frameid="PWY-1361"]/reaction-list/Reaction[@frameid="RXN-11054"]
+  - reference_id: PMID:15916608
+    source_locator: Gescher et al., p. 1592, oxygen-independent cleavage of the isolated BoxAB product by
+      MBP-BoxC.
+    quote: molecular oxygen was not involved
+  - reference_id: PMID:16585753
+    source_locator: 'Fig. 2A–D, labeled substrate and products, and Methods, #sec13. See #sec21 for the
+      comparison with added BoxD.'
+    source_assertion: Panel C shows a semialdehyde peak after BoxC addition. Panel D with BoxD loses that
+      peak and shows the acid. The early peak in C includes decay products. The older name for the upstream
+      BoxAB product in B predates the epoxide assignment.
 - id: chem015
   subject: CHEBI:58787
   predicate: consumes
   object: RHEA:25392
   coefficient: 1
-  description: Formal coefficient 1; native material CPD-12012, native slot left, pathway traversal L2R.
-    This material edge represents the source-defined pathway equation, not a characterized catalyst or
-    organism assignment.
+  description: The BoxD assay starts from semialdehyde supplied by BoxC. Chromatography records its disappearance
+    with the appearance of a new acid product. The selected (3Z) geometry comes from the source reaction.
   evidence:
   - reference_id: MetaCyc:RXN-11053
     source_assertion: The native RXN-11053 reaction lists CPD-12012 with coefficient 1 on its left side.
@@ -420,14 +578,33 @@ mechanistic_edges:
     source_assertion: RHEA:25392 lists coefficient 1 for CHEBI:58787 on its substrates side.
     source_locator: http://rdf.rhea-db.org/25392; http://rdf.rhea-db.org/25391_L; http://rdf.rhea-db.org/contains1;
       http://rdf.rhea-db.org/Participant_25391_compound_5558
+  - reference_id: PMID:16585753
+    source_locator: 'Fig. 2A–D, labeled substrate and products, and Methods, #sec13. See #sec21 for the
+      comparison with added BoxD.'
+    source_assertion: Panel C shows a semialdehyde peak after BoxC addition. Panel D with BoxD loses that
+      peak and shows the acid. The early peak in C includes decay products. The older name for the upstream
+      BoxAB product in B predates the epoxide assignment.
+  - reference_id: PMID:16585753
+    source_locator: 'Methods, #sec12, photometric assay after BoxC treatment, and Results, #sec22, ratio
+      and coenzyme comparison.'
+    quote: 365 nm
+  - reference_id: PMID:15916608
+    source_locator: Gescher et al., pp. 1590–1592, semicarbazide trapping, Table 2, first block, and Fig.
+      5.
+    source_assertion: The trapped major fraction carried 83% of the recovered ring label. The five-carbon
+      labeling pattern identifies the semicarbazone of 3,4-dehydroadipyl-CoA semialdehyde. Additional forms
+      were observed without the trap.
+  - reference_id: PMID:15916608
+    source_locator: Gescher et al., p. 1594, Discussion of compound 18 and its double bond.
+    quote: plausible but not proven by NMR
 - id: chem016
   subject: CHEBI:58349
   predicate: consumes
   object: RHEA:25392
   coefficient: 1
-  description: Formal coefficient 1; native material NADP, native slot left, pathway traversal L2R. This
-    material edge represents the source-defined pathway equation, not a characterized catalyst or organism
-    assignment.
+  description: The dedicated oxidation assay followed NADP+ reduction at 365 nm. The tagged enzyme had an
+    apparent NADP+ Kₘ of 16 ± 4 µM. NAD+ supported less than 2% of the activity. The preparative BoxABCD
+    mixture also requires NADPH upstream.
   evidence:
   - reference_id: MetaCyc:RXN-11053
     source_assertion: The native RXN-11053 reaction lists NADP with coefficient 1 on its left side.
@@ -436,14 +613,22 @@ mechanistic_edges:
     source_assertion: RHEA:25392 lists coefficient 1 for CHEBI:58349 on its substrates side.
     source_locator: http://rdf.rhea-db.org/25392; http://rdf.rhea-db.org/25391_L; http://rdf.rhea-db.org/contains1;
       http://rdf.rhea-db.org/Participant_25391_compound_5188
+  - reference_id: PMID:16585753
+    source_locator: 'Methods, #sec12, photometric assay after BoxC treatment, and Results, #sec22, ratio
+      and coenzyme comparison.'
+    quote: 365 nm
+  - reference_id: PMID:16585753
+    source_locator: 'Results, #sec22, NADP+ reduction, substrate and coenzyme kinetics and comparison with
+      NAD+.'
+    quote: 25 ± 3 μM
 - id: chem017
   subject: CHEBI:15377
   predicate: consumes
   object: RHEA:25392
   coefficient: 1
-  description: Formal coefficient 1; native material WATER, native slot left, pathway traversal L2R. This
-    material edge represents the source-defined pathway equation, not a characterized catalyst or organism
-    assignment.
+  description: The net oxidation consumes water. With half-labeled water, the coupled system gave 46% heavy
+    acid. Aldehyde oxygen can exchange with water before oxidation, limiting position-specific conclusions
+    from the final mass alone.
   evidence:
   - reference_id: MetaCyc:RXN-11053
     source_assertion: The native RXN-11053 reaction lists WATER with coefficient 1 on its left side.
@@ -452,14 +637,24 @@ mechanistic_edges:
     source_assertion: RHEA:25392 lists coefficient 1 for CHEBI:15377 on its substrates side.
     source_locator: http://rdf.rhea-db.org/25392; http://rdf.rhea-db.org/25391_L; http://rdf.rhea-db.org/contains1;
       http://rdf.rhea-db.org/Participant_25391_compound_1283
+  - reference_id: PMID:20452977
+    source_locator: 'Table 2, BoxABCD columns at 894.15 and 896.16, footnotes a–b and Results, #sec24.'
+    source_assertion: The light and heavy signals for the acid are 55% and 45% with half-labeled gas and
+      54% and 46% with half-labeled water. The ratios refer to the coupled system.
+  - reference_id: PMID:20452977
+    source_locator: 'Fig. 4B, time course and fitted half-time. Table 2, BoxABC columns and footnote b.
+      Results, #sec25.'
+    source_assertion: For isolated BoxABC product, the heavier signal at 880.16 is below detection after
+      either labeling experiment. Purified semialdehyde in half-labeled water acquires oxygen label over
+      time, with a reported half-time of 47 min.
 - id: chem018
   subject: RHEA:25392
   predicate: produces
   object: CHEBI:58786
   coefficient: 1
-  description: Formal coefficient 1; native material CIS-34-DEHYDROADIPYL-COA, native slot right, pathway
-    traversal L2R. This material edge represents the source-defined pathway equation, not a characterized
-    catalyst or organism assignment.
+  description: The acid and a possible lactone share the observed mass. Five linked carbon-13 signals support
+    the 3,4-unsaturated acid. The pathway uses the cis assignment of Fig. 1A and the HPLC method. The differing
+    drawing in Fig. 4 cautions against inferring geometry from that schematic.
   evidence:
   - reference_id: MetaCyc:RXN-11053
     source_assertion: The native RXN-11053 reaction lists CIS-34-DEHYDROADIPYL-COA with coefficient 1
@@ -469,14 +664,29 @@ mechanistic_edges:
     source_assertion: RHEA:25392 lists coefficient 1 for CHEBI:58786 on its products side.
     source_locator: http://rdf.rhea-db.org/25392; http://rdf.rhea-db.org/25391_R; http://rdf.rhea-db.org/contains1;
       http://rdf.rhea-db.org/Participant_25391_compound_5559
+  - reference_id: PMID:16585753
+    source_locator: 'Fig. 4, Table 1, rows for C2–C6, and Discussion, #sec27. Compare the 22 min assignment
+      in #sec13 and Fig. 1A, compound 11.'
+    source_assertion: The linked carbon-13 signals for C2 through C6 occur at 42.3, 128.4, 123.5, 35.0 and
+      178.8 ppm. The authors assign the unsaturated acid. Fig. 1A and the HPLC method specify cis, while
+      the schematic in Fig. 4 draws C2 and C5 on opposite sides.
+  - reference_id: PMID:16585753
+    source_locator: 'Fig. 2A–D, labeled substrate and products, and Methods, #sec13. See #sec21 for the
+      comparison with added BoxD.'
+    source_assertion: Panel C shows a semialdehyde peak after BoxC addition. Panel D with BoxD loses that
+      peak and shows the acid. The early peak in C includes decay products. The older name for the upstream
+      BoxAB product in B predates the epoxide assignment.
+  - reference_id: PMID:20452977
+    source_locator: 'Table 2, BoxABCD columns at 894.15 and 896.16, footnotes a–b and Results, #sec24.'
+    source_assertion: The light and heavy signals for the acid are 55% and 45% with half-labeled gas and
+      54% and 46% with half-labeled water. The ratios refer to the coupled system.
 - id: chem019
   subject: RHEA:25392
   predicate: produces
   object: CHEBI:57783
   coefficient: 1
-  description: Formal coefficient 1; native material NADPH, native slot right, pathway traversal L2R.
-    This material edge represents the source-defined pathway equation, not a characterized catalyst or
-    organism assignment.
+  description: Semialdehyde oxidation formed approximately one NADPH per substrate converted. The increase
+    observed in the dedicated photometric assay distinguishes BoxD from the upstream NADPH-consuming epoxidation.
   evidence:
   - reference_id: MetaCyc:RXN-11053
     source_assertion: The native RXN-11053 reaction lists NADPH with coefficient 1 on its right side.
@@ -485,6 +695,19 @@ mechanistic_edges:
     source_assertion: RHEA:25392 lists coefficient 1 for CHEBI:57783 on its products side.
     source_locator: http://rdf.rhea-db.org/25392; http://rdf.rhea-db.org/25391_R; http://rdf.rhea-db.org/contains1;
       http://rdf.rhea-db.org/Participant_25391_compound_3438
+  - reference_id: PMID:16585753
+    source_locator: 'Methods, #sec12, photometric assay after BoxC treatment, and Results, #sec22, ratio
+      and coenzyme comparison.'
+    quote: 365 nm
+  - reference_id: PMID:16585753
+    source_locator: 'Results, #sec22, NADP+ reduction, substrate and coenzyme kinetics and comparison with
+      NAD+.'
+    quote: 25 ± 3 μM
+  - reference_id: PMID:20452977
+    source_locator: 'Table 1, all three rows, caption and Methods, #sec12.'
+    source_assertion: NADPH oxidation after BoxA blank correction was 0.102 and 0.052 mM at 0.100 and 0.050
+      mM limiting benzoyl-CoA. With 0.400 mM substrate and oxygen limiting it was 0.235 mM. The assay included
+      tagged BoxC.
 - id: chem020
   subject: RHEA:25392
   predicate: produces
@@ -505,25 +728,42 @@ mechanistic_edges:
   subject: RHEA:25392
   predicate: part_of
   object: MetaCyc:PWY-1361
-  description: Membership in the complete source-defined seven-step route. The lower route remains less
-    characterized; membership is not proof of a purified catalyst.
+  description: Purified MBP-BoxD converts the six-carbon semialdehyde to a 3,4-unsaturated acid. The first
+    three transformations can be followed by successively adding activities to the reconstituted system.
   evidence:
   - reference_id: MetaCyc:PWY-1361
     source_assertion: The native PWY-1361 reaction list includes RXN-11053.
     source_locator: ptools-xml/Pathway[@frameid="PWY-1361"]/reaction-list/Reaction[@frameid="RXN-11053"]
+  - reference_id: PMID:16585753
+    source_locator: 'Fig. 2A–D, labeled substrate and products, and Methods, #sec13. See #sec21 for the
+      comparison with added BoxD.'
+    source_assertion: Panel C shows a semialdehyde peak after BoxC addition. Panel D with BoxD loses that
+      peak and shows the acid. The early peak in C includes decay products. The older name for the upstream
+      BoxAB product in B predates the epoxide assignment.
+  - reference_id: PMID:16585753
+    source_locator: 'Fig. 4, Table 1, rows for C2–C6, and Discussion, #sec27. Compare the 22 min assignment
+      in #sec13 and Fig. 1A, compound 11.'
+    source_assertion: The linked carbon-13 signals for C2 through C6 occur at 42.3, 128.4, 123.5, 35.0 and
+      178.8 ppm. The authors assign the unsaturated acid. Fig. 1A and the HPLC method specify cis, while
+      the schematic in Fig. 4 draws C2 and C5 on opposite sides.
 - id: chem022
   subject: CHEBI:58786
   predicate: consumes
   object: MetaCyc:RXN-2424
   coefficient: 1
-  description: Formal coefficient 1; native material CIS-34-DEHYDROADIPYL-COA, native slot left, pathway
-    traversal L2R. This material edge represents the source-defined pathway equation, not a characterized
-    catalyst or organism assignment. The native reaction is YES-PUTATIVE; no catalyst is assigned.
+  description: The assigned substrate of this putative isomerization is the cis acid. The NMR data locate
+    the double bond in the BoxD product. They do not establish the next conversion or identify an isomerase.
   evidence:
   - reference_id: MetaCyc:RXN-2424
     source_assertion: The native RXN-2424 reaction lists CIS-34-DEHYDROADIPYL-COA with coefficient 1 on
       its left side.
     source_locator: ptools-xml/Reaction[@frameid="RXN-2424"]/left[1]
+  - reference_id: PMID:16585753
+    source_locator: 'Fig. 4, Table 1, rows for C2–C6, and Discussion, #sec27. Compare the 22 min assignment
+      in #sec13 and Fig. 1A, compound 11.'
+    source_assertion: The linked carbon-13 signals for C2 through C6 occur at 42.3, 128.4, 123.5, 35.0 and
+      178.8 ppm. The authors assign the unsaturated acid. Fig. 1A and the HPLC method specify cis, while
+      the schematic in Fig. 4 draws C2 and C5 on opposite sides.
 - id: chem023
   subject: MetaCyc:RXN-2424
   predicate: produces
@@ -798,87 +1038,175 @@ mechanistic_edges:
   subject: RHEA:48313
   predicate: provides_input_for
   object: RHEA:48309
-  description: The source-defined route passes CHEBI:88118 (CYCLOHEX-13-DIENE-56-DIHYDROXY-1-CARBO) between
-    these reactions. This preserves native pathway ordering and shared primary material; it does not establish
-    a physical enzyme channel or complete experimental lower-route characterization.
+  description: BoxAB releases the epoxide represented by CHEBI:88118. Its isolated product reacts with an
+    epoxide trap. Adding BoxC converts the upstream product to a semialdehyde without requiring oxygen for
+    ring opening. These assays support material transfer and leave physical channeling unresolved.
   evidence:
   - reference_id: MetaCyc:PWY-1361
     source_assertion: PWY-1361 places RXN-2401 before RXN-11054; its reaction layouts identify CYCLOHEX-13-DIENE-56-DIHYDROXY-1-CARBO
       as their shared primary material.
     source_locator: ptools-xml/Pathway[@frameid="PWY-1361"]/reaction-ordering[3]; reaction-layout[Reaction/@frameid="RXN-2401"];
       reaction-layout[Reaction/@frameid="RXN-11054"]
+  - reference_id: PMID:20452977
+    source_locator: 'Fig. 5B and D, HPLC time course and DTC adduct mass. Results, #sec26, derivative prepared
+      after isolation.'
+    source_assertion: Conversion stalls with BoxAB alone. Adding the epoxide trap DTC permits completion
+      and gives an adduct at m/z 1037.177. Treating the isolated product with DTC gives the same derivative.
+  - reference_id: PMID:20452977
+    source_locator: 'Fig. 1A–B, HPLC and mass of the 7 min product. See Results, #sec22.'
+    source_assertion: The 7 min peak gives m/z 888.144, consistent with benzoyl-CoA plus one oxygen atom.
+      The 910.127 peak is assigned to its sodium adduct.
+  - reference_id: PMID:15916608
+    source_locator: Gescher et al., p. 1592, oxygen-independent cleavage of the isolated BoxAB product by
+      MBP-BoxC.
+    quote: molecular oxygen was not involved
+  - reference_id: PMID:16585753
+    source_locator: 'Fig. 2A–D, labeled substrate and products, and Methods, #sec13. See #sec21 for the
+      comparison with added BoxD.'
+    source_assertion: Panel C shows a semialdehyde peak after BoxC addition. Panel D with BoxD loses that
+      peak and shows the acid. The early peak in C includes decay products. The older name for the upstream
+      BoxAB product in B predates the epoxide assignment.
 - id: chem041
   subject: RHEA:48309
   predicate: provides_input_for
   object: RHEA:25392
-  description: The source-defined route passes CHEBI:58787 (CPD-12012) between these reactions. This preserves
-    native pathway ordering and shared primary material; it does not establish a physical enzyme channel
-    or complete experimental lower-route characterization.
+  description: The shared intermediate is 3,4-dehydroadipyl-CoA semialdehyde. Trapping identifies the BoxC
+    product. BoxD removes the corresponding chromatographic peak and forms the unsaturated acid. Oxygen
+    exchange during isolation can erase the isotope signal in the aldehyde.
   evidence:
   - reference_id: MetaCyc:PWY-1361
     source_assertion: PWY-1361 places RXN-11054 before RXN-11053; its reaction layouts identify CPD-12012
       as their shared primary material.
     source_locator: ptools-xml/Pathway[@frameid="PWY-1361"]/reaction-ordering[2]; reaction-layout[Reaction/@frameid="RXN-11054"];
       reaction-layout[Reaction/@frameid="RXN-11053"]
+  - reference_id: PMID:15916608
+    source_locator: Gescher et al., pp. 1590–1592, semicarbazide trapping, Table 2, first block, and Fig.
+      5.
+    source_assertion: The trapped major fraction carried 83% of the recovered ring label. The five-carbon
+      labeling pattern identifies the semicarbazone of 3,4-dehydroadipyl-CoA semialdehyde. Additional forms
+      were observed without the trap.
+  - reference_id: PMID:16585753
+    source_locator: 'Fig. 2A–D, labeled substrate and products, and Methods, #sec13. See #sec21 for the
+      comparison with added BoxD.'
+    source_assertion: Panel C shows a semialdehyde peak after BoxC addition. Panel D with BoxD loses that
+      peak and shows the acid. The early peak in C includes decay products. The older name for the upstream
+      BoxAB product in B predates the epoxide assignment.
+  - reference_id: PMID:16585753
+    source_locator: 'Methods, #sec12, photometric assay after BoxC treatment, and Results, #sec22, ratio
+      and coenzyme comparison.'
+    quote: 365 nm
+  - reference_id: PMID:20452977
+    source_locator: 'Fig. 4B, time course and fitted half-time. Table 2, BoxABC columns and footnote b.
+      Results, #sec25.'
+    source_assertion: For isolated BoxABC product, the heavier signal at 880.16 is below detection after
+      either labeling experiment. Purified semialdehyde in half-labeled water acquires oxygen label over
+      time, with a reported half-time of 47 min.
+  - reference_id: PMID:16585753
+    source_locator: 'Fig. 4, Table 1, rows for C2–C6, and Discussion, #sec27. Compare the 22 min assignment
+      in #sec13 and Fig. 1A, compound 11.'
+    source_assertion: The linked carbon-13 signals for C2 through C6 occur at 42.3, 128.4, 123.5, 35.0 and
+      178.8 ppm. The authors assign the unsaturated acid. Fig. 1A and the HPLC method specify cis, while
+      the schematic in Fig. 4 draws C2 and C5 on opposite sides.
 - id: chem042
   subject: RHEA:25392
   predicate: provides_input_for
   object: MetaCyc:RXN-2424
-  description: The source-defined route passes CHEBI:58786 (CIS-34-DEHYDROADIPYL-COA) between these reactions.
-    This preserves native pathway ordering and shared primary material; it does not establish a physical
-    enzyme channel or complete experimental lower-route characterization.
+  description: The source route supplies the cis acid to a proposed isomerization. The BoxD experiments
+    establish formation of the 3,4-unsaturated acid. Subsequent isomerization in KB740 remains putative.
   evidence:
   - reference_id: MetaCyc:PWY-1361
     source_assertion: PWY-1361 places RXN-11053 before RXN-2424; its reaction layouts identify CIS-34-DEHYDROADIPYL-COA
       as their shared primary material.
     source_locator: ptools-xml/Pathway[@frameid="PWY-1361"]/reaction-ordering[1]; reaction-layout[Reaction/@frameid="RXN-11053"];
       reaction-layout[Reaction/@frameid="RXN-2424"]
+  - reference_id: PMID:16585753
+    source_locator: 'Fig. 4, Table 1, rows for C2–C6, and Discussion, #sec27. Compare the 22 min assignment
+      in #sec13 and Fig. 1A, compound 11.'
+    source_assertion: The linked carbon-13 signals for C2 through C6 occur at 42.3, 128.4, 123.5, 35.0 and
+      178.8 ppm. The authors assign the unsaturated acid. Fig. 1A and the HPLC method specify cis, while
+      the schematic in Fig. 4 draws C2 and C5 on opposite sides.
+  - reference_id: PMID:20452977
+    source_locator: Fig. 6 caption, dashed arrow downstream of 3,4-dehydroadipyl-CoA.
+    quote: not completely resolved
+  - reference_id: MetaCyc:RXN-2424
+    source_assertion: The native RXN-2424 reaction lists CIS-34-DEHYDROADIPYL-COA with coefficient 1 on
+      its left side.
+    source_locator: ptools-xml/Reaction[@frameid="RXN-2424"]/left[1]
 - id: chem043
   subject: MetaCyc:RXN-2424
   predicate: provides_input_for
   object: RHEA:76649
-  description: The source-defined route passes CHEBI:195329 (TRANS-23-DEHYDROADIPYL-COA) between these
-    reactions. This preserves native pathway ordering and shared primary material; it does not establish
-    a physical enzyme channel or complete experimental lower-route characterization.
+  description: The source route feeds trans-2,3-dehydroadipyl-CoA to hydration. KB740 extracts yielded the
+    trans compound and hydroxyadipyl products. Those measurements leave their order of formation uncertain.
   evidence:
   - reference_id: MetaCyc:PWY-1361
     source_assertion: PWY-1361 places RXN-2424 before RXN-2425; its reaction layouts identify TRANS-23-DEHYDROADIPYL-COA
       as their shared primary material.
     source_locator: ptools-xml/Pathway[@frameid="PWY-1361"]/reaction-ordering[6]; reaction-layout[Reaction/@frameid="RXN-2424"];
       reaction-layout[Reaction/@frameid="RXN-2425"]
+  - reference_id: PMID:11306574
+    source_locator: Zaar et al., pp. 25000–25001, KB740 product 2, Table II compound 20 H-2 and Fig. 4A;
+      p. 25002, thermophile product 4.
+    quote: implicating trans-configuration of compound 20
+  - reference_id: PMID:11306574
+    source_locator: Zaar et al., pp. 25000–25001, product 1 and Table II compounds 21 and 22; pp. 25003–25004,
+      Figure 8 and alternative product routes.
+    quote: the relative fractions of compounds 22 and 21 were estimated as 2:1 in the NMR sample
+  - reference_id: PMID:12399500
+    source_locator: 'Discussion, #sec26, trans intermediate, lactone and open-chain product.'
+    quote: could not be inferred
 - id: chem044
   subject: RHEA:76649
   predicate: provides_input_for
   object: RHEA:34852
-  description: The source-defined route passes CHEBI:132183 (3-HYDROXYADIPYL-COA) between these reactions.
-    This preserves native pathway ordering and shared primary material; it does not establish a physical
-    enzyme channel or complete experimental lower-route characterization.
+  description: The source route supplies (3S)-hydroxyadipyl-CoA to NAD-dependent oxidation. The tracer data
+    support an open-chain hydroxyadipyl compound alongside a possible lactone. The absolute configuration
+    and the order of conversion remain unresolved in KB740.
   evidence:
   - reference_id: MetaCyc:PWY-1361
     source_assertion: PWY-1361 places RXN-2425 before RXN0-2044; its reaction layouts identify 3-HYDROXYADIPYL-COA
       as their shared primary material.
     source_locator: ptools-xml/Pathway[@frameid="PWY-1361"]/reaction-ordering[5]; reaction-layout[Reaction/@frameid="RXN-2425"];
       reaction-layout[Reaction/@frameid="RXN0-2044"]
+  - reference_id: PMID:11306574
+    source_locator: Zaar et al., pp. 25000–25001, product 1 and Table II compounds 21 and 22; pp. 25003–25004,
+      Figure 8 and alternative product routes.
+    quote: the relative fractions of compounds 22 and 21 were estimated as 2:1 in the NMR sample
+  - reference_id: PMID:12399500
+    source_locator: 'Discussion, #sec26, trans intermediate, lactone and open-chain product.'
+    quote: could not be inferred
 - id: chem045
   subject: RHEA:34852
   predicate: provides_input_for
   object: RHEA:19483
-  description: The source-defined route passes CHEBI:57348 (3-KETO-ADIPYL-COA) between these reactions.
-    This preserves native pathway ordering and shared primary material; it does not establish a physical
-    enzyme channel or complete experimental lower-route characterization.
+  description: The proposed oxidation supplies 3-oxoadipyl-CoA for thiolysis in the issued route. The ORF
+    14 proposal is based on sequence similarity. Neither the KB740 oxidizing enzyme nor the thiolase has
+    direct activity evidence here.
   evidence:
   - reference_id: MetaCyc:PWY-1361
     source_assertion: PWY-1361 places RXN0-2044 before RXN-3641; its reaction layouts identify 3-KETO-ADIPYL-COA
       as their shared primary material.
     source_locator: ptools-xml/Pathway[@frameid="PWY-1361"]/reaction-ordering[4]; reaction-layout[Reaction/@frameid="RXN0-2044"];
       reaction-layout[Reaction/@frameid="RXN-3641"]
+  - reference_id: PMID:12399500
+    source_locator: 'Discussion, #sec26, final steps from the hydroxyadipyl intermediate. See Fig. 6 and
+      Table 4, ORF 14.'
+    quote: thiolytically cleaved
+  - reference_id: PMID:12399500
+    source_locator: 'Table 4, ORF 14, second comparator and footnote a. Results, #sec24, ORF 14.'
+    source_assertion: The proposed thiolase shows 68% amino acid identity and 82% similarity to the Acinetobacter
+      calcoaceticus comparator Q43974. The authors infer a possible role in the terminal step from this
+      comparison.
+  - reference_id: PMID:20452977
+    source_locator: Fig. 6 caption, dashed arrow downstream of 3,4-dehydroadipyl-CoA.
+    quote: not completely resolved
 - id: bio001
   subject: MetaCyc:G-2241
   predicate: encodes
   object: UniProtKB:Q9AIX6
-  description: Native gene-product assignment; AF220510.1:1692..2936 translates exactly to AAK00600.1
-    and the selected UniProt sequence. This encodes relation preserves native gene-product encoding, not
-    an independently measured expression assay or autonomous overall catalysis.
+  description: BoxA is ORF 13. The KB740 record AAK00600.1 and the cluster translation AAN39377.1 match
+    all 414 residues of Q9AIX6. The two protein tables and the coding sequences resolve the reversed names
+    in the 2002 Fig. 4 caption.
   evidence:
   - reference_id: MetaCyc:G-2241
     source_assertion: G-2241 names MONOMER-3142 as its gene product.
@@ -891,13 +1219,31 @@ mechanistic_edges:
     source_assertion: The issuing Q9AIX6 sequence and gene assignment match the selected native product
       and exact GenPept/CDS translation.
     source_locator: $.primaryAccession; $.genes; $.sequence; $.uniProtKBCrossReferences
+  - reference_id: NCBIProtein:AAN39377.1
+    source_locator: GBSet/GBSeq[3], GBSeq_accession-version, GBSeq_sequence and source and CDS qualifiers
+      (db_xref and coded_by).
+    source_assertion: GenPept links AAN39377.1 to taxon 59406 and AF548005.1 at 14919..16163. The 414-residue
+      translation matches the complete sequence of Q9AIX6.
+  - reference_id: PMID:12399500
+    source_locator: Table 3, BoxA row and footnotes a–b, and Table 4, ORF 13. Compare the Fig. 4 caption.
+    source_assertion: The 46 kDa BoxA row assigns ORF 13 and gives a previously reported N terminus matching
+      residues 1–19 of the predicted sequence. The Fig. 4 caption exchanges the BoxA and BoxB names.
+  - reference_id: PMID:16585753
+    source_locator: 'Fig. 1B, arrows 9 and 11–14. See also the introduction, paragraph identifying orf9
+      and boxC, and the Discussion, #sec26, second paragraph.'
+    source_assertion: The gene map places boxD at ORF 9, boxC at 11, boxB at 12, boxA at 13 and thiolase
+      at 14. The Discussion calls the putative thiolase orf11, inconsistent with the map and the introduction.
+  - reference_id: NCBIProtein:AAN39377.1
+    source_locator: Same nine-record GenPept batch, GBSeq[1] and GBSeq[3], source strain, coded_by and GBSeq_sequence.
+    source_assertion: The AF220510.1 record AAK00600.1 names strain KB740. Its amino acid sequence agrees
+      in full with the AF548005.1 translation.
 - id: bio002
   subject: MetaCyc:G-2242
   predicate: encodes
   object: UniProtKB:Q9AIX7
-  description: Native gene-product assignment; AF220510.1:108..1529 translates exactly to AAK00599.1 and
-    the selected UniProt sequence. This encodes relation preserves native gene-product encoding, not an
-    independently measured expression assay or autonomous overall catalysis.
+  description: BoxB is ORF 12. The complete 473-residue sequences of KB740 AAK00599.1 and AAN39376.1 match
+    Q9AIX7. The spot 1 peptide supports this assignment despite the reversal of BoxA and BoxB in the 2002
+    Fig. 4 caption.
   evidence:
   - reference_id: MetaCyc:G-2242
     source_assertion: G-2242 names MONOMER-3143 as its gene product.
@@ -910,13 +1256,30 @@ mechanistic_edges:
     source_assertion: The issuing Q9AIX7 sequence and gene assignment match the selected native product
       and exact GenPept/CDS translation.
     source_locator: $.primaryAccession; $.genes; $.sequence; $.uniProtKBCrossReferences
+  - reference_id: NCBIProtein:AAN39376.1
+    source_locator: GBSet/GBSeq[4], GBSeq_accession-version, GBSeq_sequence and source and CDS qualifiers
+      (db_xref and coded_by).
+    source_assertion: GenPept links AAN39376.1 to taxon 59406 and AF548005.1 at 13335..14756. The 473-residue
+      translation matches the complete sequence of Q9AIX7.
+  - reference_id: PMID:12399500
+    source_locator: Table 3, protein 1 row and footnote a. Table 4, ORF 12. Compare the Fig. 4 caption.
+    source_assertion: Spot 1 is BoxB, ORF 12, about 50 kDa. The first residue is undetermined. Residues
+      2–10 agree with the deduced sequence. The Fig. 4 caption reverses the BoxA and BoxB assignments.
+  - reference_id: PMID:16585753
+    source_locator: 'Fig. 1B, arrows 9 and 11–14. See also the introduction, paragraph identifying orf9
+      and boxC, and the Discussion, #sec26, second paragraph.'
+    source_assertion: The gene map places boxD at ORF 9, boxC at 11, boxB at 12, boxA at 13 and thiolase
+      at 14. The Discussion calls the putative thiolase orf11, inconsistent with the map and the introduction.
+  - reference_id: NCBIProtein:AAN39376.1
+    source_locator: Same nine-record GenPept batch, GBSeq[2] and GBSeq[4], source strain, coded_by and GBSeq_sequence.
+    source_assertion: The AF220510.1 record AAK00599.1 names strain KB740. Its amino acid sequence agrees
+      in full with the AF548005.1 translation.
 - id: bio003
   subject: MetaCyc:G-11804
   predicate: encodes
   object: UniProtKB:Q84HH6
-  description: Native gene-product assignment; AF548005.1:11509..13176 translates exactly to AAN39375.1
-    and the selected UniProt sequence. This encodes relation preserves native gene-product encoding, not
-    an independently measured expression assay or autonomous overall catalysis.
+  description: ORF 11 encodes BoxC. The complete AAN39375.1 translation matches Q84HH6. The original hydratase/isomerase
+    annotation describes sequence similarity. The ring-cleavage assays establish the role of this gene product.
   evidence:
   - reference_id: MetaCyc:G-11804
     source_assertion: G-11804 names MONOMER-15412 as its gene product.
@@ -929,13 +1292,26 @@ mechanistic_edges:
     source_assertion: The issuing Q84HH6 sequence and gene assignment match the selected native product
       and exact GenPept/CDS translation.
     source_locator: $.primaryAccession; $.genes; $.sequence; $.uniProtKBCrossReferences
+  - reference_id: NCBIProtein:AAN39375.1
+    source_locator: GBSet/GBSeq[5], GBSeq_accession-version, GBSeq_sequence and source and CDS qualifiers
+      (db_xref and coded_by).
+    source_assertion: GenPept links AAN39375.1 to taxon 59406 and AF548005.1 at 11509..13176. The 555-residue
+      translation matches the complete sequence of Q84HH6.
+  - reference_id: PMID:12399500
+    source_locator: Table 3, protein 3 row and footnote a. Table 4, ORF 11.
+    source_assertion: The 60 kDa spot 3 maps to ORF 11. The first residue is unidentified and lower-case
+      calls are uncertain. The confident N-terminal calls agree with the deduced protein.
+  - reference_id: PMID:16585753
+    source_locator: 'Fig. 1B, arrows 9 and 11–14. See also the introduction, paragraph identifying orf9
+      and boxC, and the Discussion, #sec26, second paragraph.'
+    source_assertion: The gene map places boxD at ORF 9, boxC at 11, boxB at 12, boxA at 13 and thiolase
+      at 14. The Discussion calls the putative thiolase orf11, inconsistent with the map and the introduction.
 - id: bio004
   subject: MetaCyc:G-11807
   predicate: encodes
   object: UniProtKB:Q84HH8
-  description: Native gene-product assignment; complement(AF548005.1:8701..10248) translates exactly to
-    AAN39373.1 and the selected UniProt sequence. This encodes relation preserves native gene-product
-    encoding, not an independently measured expression assay or autonomous overall catalysis.
+  description: ORF 9 on the opposite strand encodes BoxD. The 515 residues of AAN39373.1 match Q84HH8. The
+    oxidation assay concerns the MBP fusion of this gene product.
   evidence:
   - reference_id: MetaCyc:G-11807
     source_assertion: G-11807 names MONOMER-15415 as its gene product.
@@ -948,6 +1324,19 @@ mechanistic_edges:
     source_assertion: The issuing Q84HH8 sequence and gene assignment match the selected native product
       and exact GenPept/CDS translation.
     source_locator: $.primaryAccession; $.genes; $.sequence; $.uniProtKBCrossReferences
+  - reference_id: NCBIProtein:AAN39373.1
+    source_locator: GBSet/GBSeq[6], GBSeq_accession-version, GBSeq_sequence and source and CDS qualifiers
+      (db_xref and coded_by).
+    source_assertion: GenPept links AAN39373.1 to taxon 59406 and AF548005.1 at complement(8701..10248).
+      The 515-residue translation matches the complete sequence of Q84HH8.
+  - reference_id: PMID:16585753
+    source_locator: 'Results, #sec21, construction and characterization of the orf9 clone and Fig. 2.'
+    quote: orf9 clone
+  - reference_id: PMID:16585753
+    source_locator: 'Fig. 1B, arrows 9 and 11–14. See also the introduction, paragraph identifying orf9
+      and boxC, and the Discussion, #sec26, second paragraph.'
+    source_assertion: The gene map places boxD at ORF 9, boxC at 11, boxB at 12, boxA at 13 and thiolase
+      at 14. The Discussion calls the putative thiolase orf11, inconsistent with the map and the introduction.
 - id: bio005
   subject: MetaCyc:CPLX-2681
   predicate: has_part
@@ -988,8 +1377,10 @@ mechanistic_edges:
   predicate: has_part
   object: UniProtKB:Q9AIX7
   coefficient: 1
-  description: 'Stored functional system composition: one BoxB monomer component. The functional BoxAB
-    system is not asserted to be a stable isolated complex of this stoichiometry.'
+  description: 'Stored functional system composition: one BoxB monomer component. The functional BoxAB system
+    is not asserted to be a stable isolated complex of this stoichiometry. The four crystal forms resolve
+    individual BoxB chains with a diiron site. Multiple copies in the asymmetric unit do not establish a
+    BoxB oligomer.'
   evidence:
   - reference_id: MetaCyc:CPLX-2682
     source_assertion: The native complex stores MONOMER-3143 as component 2 with coefficient 1.
@@ -1002,6 +1393,13 @@ mechanistic_edges:
     source_assertion: The purified native BoxB fraction has a 50-60 kDa gel-filtration mass and an N-terminal
       sequence identifying BoxB, consistent with a monomeric component.
     source_locator: 'Original Results: purification and Properties of BoxB'
+  - reference_id: UniProtKB:Q9AIX7
+    source_locator: UniProtKB Q9AIX7 v80, /comments/2/cofactors, /comments/4 and their evidences.
+    source_assertion: The entry assigns CHEBI:24875 and a monomeric component with ECO:0000269 citing PMID
+      15458418. It leaves the stoichiometry of an active BoxAB assembly open.
+  - reference_id: PMID:21632537
+    source_locator: 'Results, #sec17 and Fig. 2A, solution and crystal assignment.'
+    quote: as a monomer
 - id: bio008
   subject: MetaCyc:CPLX-8006
   predicate: has_part
@@ -1055,9 +1453,10 @@ mechanistic_edges:
   subject: MetaCyc:CPLX-2682
   predicate: catalyzes
   object: RHEA:48313
-  description: A. evansii KB740 functional BoxAB epoxidation system. The 2010 product analysis corrects
-    the historical dihydrodiol assignment; isolated BoxA artificial NADPH/O2 activity is not this reaction.
-    Formal chemical normalization does not establish product absolute stereochemistry.
+  description: BoxAB is the KB740 epoxidation system. The assay subtracts BoxA background NADPH oxidation.
+    Methods and Table 1 report different BoxC amounts (0.96 mg/mL versus 280 µg in 0.5 mL). The substrate
+    ratios are those reported in the table. The 2010 assignment corrects the earlier dihydrodiol interpretation.
+    The absolute configuration remains proposed.
   evidence:
   - reference_id: MetaCyc:ENZRXN-3327
     source_assertion: ENZRXN-3327 links CPLX-2682 to RXN-2401, with purified native-host and heterologous-host
@@ -1075,25 +1474,73 @@ mechanistic_edges:
     source_assertion: The proposed (2S,3R) product configuration follows substrate geometry and is not
       a measured absolute product configuration.
     source_locator: 'unit 48 (figcaption; #F2); unit 82 (p; #sec24)'
+  - reference_id: PMID:20452977
+    source_locator: 'Table 1, all three rows, caption and Methods, #sec12.'
+    source_assertion: NADPH oxidation after BoxA blank correction was 0.102 and 0.052 mM at 0.100 and 0.050
+      mM limiting benzoyl-CoA. With 0.400 mM substrate and oxygen limiting it was 0.235 mM. The assay included
+      tagged BoxC.
+  - reference_id: PMID:20452977
+    source_locator: 'Experimental Procedures, #sec12, NADPH oxidation, 377 nm baseline correction. Compare
+      Table 1 caption.'
+    quote: blank reaction
+  - reference_id: PMID:20452977
+    source_locator: Fig. 3, Table 2, BoxAB columns at 888.14 and 890.15 and footnotes a–b.
+    source_assertion: With 50% labeled gas, the corrected light and heavy signals are 53% and 47%. With
+      50% labeled water the heavy signal is below detection. The authors correct for two carbon-13 atoms
+      contributing at the heavier mass.
+  - reference_id: PMID:20452977
+    source_locator: 'Fig. 1A–B, HPLC and mass of the 7 min product. See Results, #sec22.'
+    source_assertion: The 7 min peak gives m/z 888.144, consistent with benzoyl-CoA plus one oxygen atom.
+      The 910.127 peak is assigned to its sodium adduct.
+  - reference_id: PMID:20452977
+    source_locator: 'Fig. 5B and D, HPLC time course and DTC adduct mass. Results, #sec26, derivative prepared
+      after isolation.'
+    source_assertion: Conversion stalls with BoxAB alone. Adding the epoxide trap DTC permits completion
+      and gives an adduct at m/z 1037.177. Treating the isolated product with DTC gives the same derivative.
+  - reference_id: PMID:21632537
+    source_locator: 'Fig. 2B–D and caption, Table 1 and Results, #sec19–22.'
+    source_assertion: The active site contains two irons. The malonate and substrate complexes differ in
+      ligand arrangement. Panel C shows the substrate density. The oxygen and epoxide drawn in panel D are
+      models.
+  - reference_id: DOI:10.2210/pdb3pm5/pdb
+    source_locator: 3PM5 mmCIF, _entity_poly, _struct_ref_seq, _struct_ref_seq_dif and _atom_site. Author
+      chains A, B, C, D, FE residues 1001 and 1002.
+    source_assertion: The 2.3 Å model spans Q9AIX7 residues 1–473 plus an eight-residue C-terminal tag.
+      Each chain has two modeled iron atoms and benzoyl-CoA (BYC). The iron pairs are 3.335–3.735 Å apart
+      across the 4 chains.
   endpoint_qualifiers:
   - endpoint: subject
     kind: experimental_construct
-    description: 'Functional mixed preparation: native BoxA plus C-terminal Strep-tagged BoxB from KB740;
-      stoichiometry assays additionally used tagged BoxC and subtracted BoxA background. No stable isolated
-      BoxAB assembly is asserted.'
+    description: Native BoxA plus KB740 BoxB with a C-terminal Strep tag. The stoichiometry assay included
+      tagged BoxC and subtracted BoxA background. The bound substrate structure used a separate preparation
+      of tagged BoxB. Neither assay determines stable complex stoichiometry.
     evidence:
     - reference_id: PMID:20452977
       source_assertion: The 2010 system combined native purified BoxA with C-terminal Strep-tagged BoxB
-        from a modified KB740 chromosomal boxB gene; the stoichiometry assay also included recombinant
-        tagged BoxC and subtracted BoxA background oxidation.
+        from a modified KB740 chromosomal boxB gene; the stoichiometry assay also included recombinant tagged
+        BoxC and subtracted BoxA background oxidation.
       source_locator: 'unit 26 (p; #sec7); unit 32 (p; #sec10); unit 36 (p; #sec12)'
+    - reference_id: PMID:21632537
+      source_locator: 'Experimental Procedures, #sec6–7, chromosomal KB740 construct and removal of copurifying
+        BoxC.'
+      quote: C-terminal streptavidin affinity-tagged BoxB
+    - reference_id: DOI:10.2210/pdb3pm5/pdb
+      source_locator: 3PM5 mmCIF, _entity_poly, _struct_ref_seq, _struct_ref_seq_dif and _atom_site. Author
+        chains A, B, C, D, FE residues 1001 and 1002.
+      source_assertion: The 2.3 Å model spans Q9AIX7 residues 1–473 plus an eight-residue C-terminal tag.
+        Each chain has two modeled iron atoms and benzoyl-CoA (BYC). The iron pairs are 3.335–3.735 Å apart
+        across the 4 chains.
+    - reference_id: PMID:20452977
+      source_locator: 'Experimental Procedures, #sec12, NADPH oxidation, 377 nm baseline correction. Compare
+        Table 1 caption.'
+      quote: blank reaction
 - id: bio011
   subject: MetaCyc:CPLX-8006
   predicate: catalyzes
   object: RHEA:48309
-  description: BoxC converts the corrected epoxide substrate to semialdehyde and formate with two waters.
-    Proposed oxepin/enolate intermediates are not separately observed pathway steps. Historical 17-micromolar
-    Km is not rebranded as an independently measured exact epoxide kinetic.
+  description: BoxC cleaves the monooxygenated BoxAB product without a second oxygenation. The 2005 trapping,
+    NMR and formate assays used the earlier substrate name. The 2010 analysis revises its identity and the
+    net water count. Neither the proposed oxepin nor a specific ring-opening trajectory was directly resolved.
   evidence:
   - reference_id: MetaCyc:ENZRXN-17467
     source_assertion: ENZRXN-17467 links CPLX-8006 to RXN-11054 with heterologous purified-protein evidence
@@ -1103,23 +1550,57 @@ mechanistic_edges:
     source_assertion: The corrected BoxC net reaction uses epoxide and two waters to yield semialdehyde
       and formate; oxepin and detailed ring-opening intermediates are mechanistic proposals.
     source_locator: 'unit 108 (p; #sec32); unit 109 (p; #sec32)'
+  - reference_id: PMID:15916608
+    source_locator: Gescher et al., pp. 1590–1592, semicarbazide trapping, Table 2, first block, and Fig.
+      5.
+    source_assertion: The trapped major fraction carried 83% of the recovered ring label. The five-carbon
+      labeling pattern identifies the semicarbazone of 3,4-dehydroadipyl-CoA semialdehyde. Additional forms
+      were observed without the trap.
+  - reference_id: PMID:15916608
+    source_locator: Gescher et al., p. 1594, Discussion of compound 18 and its double bond.
+    quote: plausible but not proven by NMR
+  - reference_id: PMID:15916608
+    source_locator: Gescher et al., pp. 1592–1593, formate dehydrogenase coupling and control without BoxC.
+    quote: 0.8 mol NADH
+  - reference_id: PMID:15916608
+    source_locator: Gescher et al., p. 1592, oxygen-independent cleavage of the isolated BoxAB product by
+      MBP-BoxC.
+    quote: molecular oxygen was not involved
+  - reference_id: PMID:20452977
+    source_locator: 'Introduction, #sec1, net conversion by BoxC and Discussion, #sec32, proposed ring opening.'
+    quote: two molecules of water
+  - reference_id: PMID:20452977
+    source_locator: 'Fig. 4B, time course and fitted half-time. Table 2, BoxABC columns and footnote b.
+      Results, #sec25.'
+    source_assertion: For isolated BoxABC product, the heavier signal at 880.16 is below detection after
+      either labeling experiment. Purified semialdehyde in half-labeled water acquires oxygen label over
+      time, with a reported half-time of 47 min.
   endpoint_qualifiers:
   - endpoint: subject
     kind: experimental_construct
-    description: Recombinant BoxC bearing N-terminal His6 and C-terminal Strep tags, expressed in E. coli
-      DH5alpha; the 2010 corrected epoxide experiments govern this catalytic assertion.
+    description: The 2010 epoxide work used recombinant BoxC with an N-terminal His6 and C-terminal Strep
+      tag in E. coli DH5α. The earlier trapping, formate and oxygen-independence assays used an N-terminal
+      MBP fusion of ORF 11. The latter experiments identify products without independently establishing
+      the corrected upstream substrate.
     evidence:
     - reference_id: PMID:20452977
-      source_assertion: The BoxC construct carried an N-terminal His6 tag and a C-terminal Strep tag,
-        was expressed in E. coli DH5alpha, and was purified by Strep affinity chromatography.
+      source_assertion: The BoxC construct carried an N-terminal His6 tag and a C-terminal Strep tag, was
+        expressed in E. coli DH5alpha, and was purified by Strep affinity chromatography.
       source_locator: 'unit 28 (p; #sec8); unit 32 (p; #sec10)'
+    - reference_id: PMID:15916608
+      source_locator: Gescher et al., p. 1589, N-terminal MBP construct from orf11, Fig. 3 and Table 1.
+      quote: maltose-binding-protein fusion protein
+    - reference_id: PMID:15916608
+      source_locator: Gescher et al., pp. 1592–1593, formate dehydrogenase coupling and control without
+        BoxC.
+      quote: 0.8 mol NADH
 - id: bio012
   subject: MetaCyc:CPLX-8007
   predicate: catalyzes
   object: RHEA:25392
-  description: A. evansii BoxD oxidizes semialdehyde to 3,4-dehydroadipyl-CoA with NADP+. NMR supports
-    the assigned product; upstream historical dihydrodiol wording is superseded by the 2010 epoxide study.
-    NAD+ activity was below 2%, not a proof of absolute zero.
+  description: MBP-BoxD oxidizes the semialdehyde with NADP+. The measured apparent Kₘ was 25 ± 3 µM for
+    the aldehyde and 16 ± 4 µM for NADP+. The HPLC series and carbon-13 NMR support the 3,4-unsaturated
+    acid. The cis assignment is retained at the level of the issued equation.
   evidence:
   - reference_id: MetaCyc:ENZRXN-17474
     source_assertion: ENZRXN-17474 links CPLX-8007 to RXN-11053 with heterologous purified-protein evidence.
@@ -1132,13 +1613,42 @@ mechanistic_edges:
     source_assertion: Tagged BoxD used NADP+; activity with NAD+ was below 2%. The substrate-conversion
       to NADPH-formation molar ratio was approximately one.
     source_locator: 'unit 67 (p; #sec22)'
+  - reference_id: PMID:16585753
+    source_locator: 'Methods, #sec12, photometric assay after BoxC treatment, and Results, #sec22, ratio
+      and coenzyme comparison.'
+    quote: 365 nm
+  - reference_id: PMID:16585753
+    source_locator: 'Results, #sec22, NADP+ reduction, substrate and coenzyme kinetics and comparison with
+      NAD+.'
+    quote: 25 ± 3 μM
+  - reference_id: PMID:16585753
+    source_locator: 'Fig. 2A–D, labeled substrate and products, and Methods, #sec13. See #sec21 for the
+      comparison with added BoxD.'
+    source_assertion: Panel C shows a semialdehyde peak after BoxC addition. Panel D with BoxD loses that
+      peak and shows the acid. The early peak in C includes decay products. The older name for the upstream
+      BoxAB product in B predates the epoxide assignment.
+  - reference_id: PMID:16585753
+    source_locator: 'Fig. 4, Table 1, rows for C2–C6, and Discussion, #sec27. Compare the 22 min assignment
+      in #sec13 and Fig. 1A, compound 11.'
+    source_assertion: The linked carbon-13 signals for C2 through C6 occur at 42.3, 128.4, 123.5, 35.0 and
+      178.8 ppm. The authors assign the unsaturated acid. Fig. 1A and the HPLC method specify cis, while
+      the schematic in Fig. 4 draws C2 and C5 on opposite sides.
+  - reference_id: PMID:20452977
+    source_locator: 'Table 2, BoxABCD columns at 894.15 and 896.16, footnotes a–b and Results, #sec24.'
+    source_assertion: The light and heavy signals for the acid are 55% and 45% with half-labeled gas and
+      54% and 46% with half-labeled water. The ratios refer to the coupled system.
   endpoint_qualifiers:
   - endpoint: subject
     kind: experimental_construct
-    description: MBP-BoxD fusion expressed in E. coli SURE from pMal-c2x/BoxD; purified preparation contained
-      about 75% probable dimer and 25% large oligomer. Native unmodified homogeneous assembly is not established.
+    description: The 2006 study expressed pMal-c2x/BoxD in E. coli SURE. The MBP fusion included a probable
+      dimer (about 75%) and larger oligomers. The 2010 labeling study likewise used BoxD fused to MBP. The
+      mixed preparation leaves native assembly unresolved.
     evidence:
     - *id001
+    - reference_id: PMID:20452977
+      source_locator: 'Experimental Procedures, #sec10, purification of the four proteins, and #sec13, coupled
+        labeling assay.'
+      quote: BoxDMal was purified
 - id: bio013
   subject: MetaCyc:CPLX-2682
   predicate: has_cofactor
@@ -1177,13 +1687,20 @@ mechanistic_edges:
   subject: MetaCyc:CPLX-2681
   predicate: has_cofactor
   object: CHEBI:57692
-  description: FAD was identified in isolated BoxA. The measured 0.72 FAD per nominal dimer is preparation-specific;
-    one or two native FAD per dimer remains an author hypothesis, not occupancy encoded by this graph.
+  description: The 2001 preparation yielded 0.72 FAD per nominal 92 kDa dimer by Lowry normalization. Recovery
+    in that sample leaves the native occupancy uncertain. The later subunit assignment is recorded separately.
   evidence:
   - reference_id: PMID:11222587
     source_assertion: HPLC identified FAD in the isolated BoxA preparation. The measured FAD amount and
       possible preparation loss do not fix native stoichiometry or protonation microstate.
     source_locator: 'unit 64 (p; #sec25); unit 101 (p; #sec38); unit 140 (p; #sec47); unit 146 (p; #sec49)'
+  - reference_id: PMID:11222587
+    source_locator: 'Results, #sec38, flavin content normalized to 92 kDa by the Lowry determination.'
+    quote: 0.72 mol per mol of 92-kDa enzyme
+  - reference_id: PMID:21672639
+    source_locator: Europe PMC JSON, resultList.result[0].abstractText, sentence reporting the BoxA monomer
+      composition.
+    quote: an FAD and two [4Fe-4S] clusters per protein monomer
   endpoint_qualifiers:
   - &id002
     endpoint: subject
@@ -1200,9 +1717,9 @@ mechanistic_edges:
   subject: MetaCyc:CPLX-2681
   predicate: has_cofactor
   object: MetaCyc:CPD-7
-  description: BoxA [4Fe-4S] center assignment is inferred from motifs, spectra and bulk iron/sulfur analyses.
-    Two centers per monomer is an inference; the generic class does not establish complete ligand identity
-    or state-specific atomic occupancy.
+  description: The 2001 motif and bulk iron and labile sulfur measurements suggested two [4Fe-4S] centers
+    per subunit. The later BoxA study reports that count and warns that the centers degrade in oxygen. The
+    measured contents of the earlier dimer preparation depend on the protein assay.
   evidence:
   - reference_id: PMID:11222587
     source_assertion: Sequence motifs, spectra and iron/sulfur analyses support an iron-sulfur flavoprotein
@@ -1210,6 +1727,17 @@ mechanistic_edges:
       was not measured.
     source_locator: 'unit 104 (figcaption; #F2); unit 108 (figcaption; #F6); unit 131 (p; #sec43); unit
       140 (p; #sec47)'
+  - reference_id: PMID:11222587
+    source_locator: 'Discussion, #sec49, N-terminal cysteines in BoxA. See #sec38 for bulk Fe and labile
+      sulfur.'
+    quote: consensus sequence for two [4Fe-4S] clusters
+  - reference_id: PMID:21672639
+    source_locator: Europe PMC JSON, resultList.result[0].abstractText, sentence reporting the BoxA monomer
+      composition.
+    quote: an FAD and two [4Fe-4S] clusters per protein monomer
+  - reference_id: PMID:21672639
+    source_locator: Europe PMC JSON, resultList.result[0].abstractText, cluster stability and reconstitution.
+    quote: degrade already with traces of oxygen
   endpoint_qualifiers:
   - *id002
 - id: bio017
@@ -1246,9 +1774,9 @@ mechanistic_edges:
   subject: NCBIProtein:CCD33120.1
   predicate: regulates
   object: MetaCyc:PWY-1361
-  description: CIB-specific transcriptional repression of box genes, not direct inhibition of catalytic
-    flux or transfer to A. evansii. Native insertion-mutant RT-PCR showed derepressed boxD; double-mutant
-    experiments support joint BoxR/BzdR control. Anaerobic transcripts do not establish anaerobic epoxidation.
+  description: BoxR represses box transcription in Azoarcus sp. CIB. The insertion strain retains boxD expression
+    without benzoate. The separate aerobic reporter assay confirms repression of both promoter orientations.
+    The anaerobic RNA results establish regulation under those conditions without measuring epoxidation.
   evidence:
   - reference_id: PMID:22303008
     source_assertion: In Azoarcus sp. CIB, a boxR insertion disruption caused boxD transcription both
@@ -1258,31 +1786,99 @@ mechanistic_edges:
     source_assertion: Anaerobically grown CIB wild-type, single insertion mutants and double mutant were
       compared by RT-PCR; both BoxR and BzdR contribute to repression of the box PD promoter.
     source_locator: 'unit 105 (p; #sec22); unit 108 (figcaption; #F9)'
+  - reference_id: PMID:22303008
+    source_locator: 'Fig. 3A, 153 bp boxD amplicon, lanes 1–8. See Results, #sec19.'
+    source_assertion: CIB wild-type boxD signal is stronger with benzoate than without it. The boxR insertion
+      strain gives a strong signal in both conditions. The even lanes are controls lacking reverse transcriptase.
+  - reference_id: PMID:22303008
+    source_locator: 'Fig. 9, filled PD bars, alanine comparison among the four CIB genotypes. Results, #sec22.'
+    source_assertion: In anaerobic alanine cultures the boxD readout rises after either single disruption
+      and is highest in the double mutant. The hatched bars represent the other promoter, PN. The inducing
+      comparison is anaerobic wild type on benzoate.
+  - reference_id: PMID:22303008
+    source_locator: Fig. 3B, left and right plots, and Table 1, pSJ3PX, pSJ3PD and pCK01BoxR rows.
+    source_assertion: In aerobic E. coli CC118, pCK01BoxR lowers both PX and PD lacZ readouts relative to
+      empty pCK01. Table 1 identifies the His6-boxR insert.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: Native CIB disruption comparisons are complemented by E. coli CC118 reporters. In the reporter
+      experiment pCK01BoxR supplied N-terminally His6-tagged BoxR, and plasmids pSJ3PX or pSJ3PD supplied
+      the promoter fusions.
+    evidence:
+    - reference_id: PMID:22303008
+      source_locator: 'Table 1, pCK01BoxR and pQE32-His6BoxR. Experimental Procedures, #sec5, derivation
+        of pCK01BoxR.'
+      source_assertion: The reporter regulator plasmid carries His6-boxR from pQE32-His6BoxR. The coding
+        construct adds 13 residues at the N terminus, joining native residue 2.
+    - reference_id: PMID:22303008
+      source_locator: Fig. 3B, left and right plots, and Table 1, pSJ3PX, pSJ3PD and pCK01BoxR rows.
+      source_assertion: In aerobic E. coli CC118, pCK01BoxR lowers both PX and PD lacZ readouts relative
+        to empty pCK01. Table 1 identifies the His6-boxR insert.
 - id: bio021
   subject: NCBIProtein:AAQ08805.1
   predicate: regulates
   object: MetaCyc:PWY-1361
-  description: CIB-specific BzdR cross-repression of the box PD promoter. This edge concerns transcription
-    in native insertion-mutant comparisons, not anoxic Box flux, A. evansii regulation or a shared BoxR-BzdR
-    physical complex.
+  description: In CIB, disruption of bzdR relieves part of the repression at the box PD promoter. The double
+    mutant shows a larger response. BzdR also represses PX and PD reporters in E. coli. These observations
+    concern transcription and supply no evidence for a physical complex of the two regulators.
   evidence:
   - reference_id: PMID:22303008
     source_assertion: CIB single/double insertion-mutant RT-PCR comparisons support BzdR-mediated repression
       of box PD as well as BoxR-mediated control; cultures were anaerobic with 3 mM benzoate or 0.4% alanine.
     source_locator: 'unit 105 (p; #sec22); unit 108 (figcaption; #F9); unit 109 (p; #sec22)'
+  - reference_id: PMID:22303008
+    source_locator: 'Fig. 9, filled PD bars, alanine comparison among the four CIB genotypes. Results, #sec22.'
+    source_assertion: In anaerobic alanine cultures the boxD readout rises after either single disruption
+      and is highest in the double mutant. The hatched bars represent the other promoter, PN. The inducing
+      comparison is anaerobic wild type on benzoate.
+  - reference_id: PMID:22303008
+    source_locator: Fig. 8E–F, PX and PD, and Table 1, pCK01BzdR, pSJ3PX and pSJ3PD. See Fig. 8B for the
+      separate His6-BzdR extract experiment.
+    source_assertion: In aerobic E. coli CC118, pCK01BzdR lowers both box promoter reporter activities relative
+      to the vector control. The separate mobility shift uses a His6-BzdR extract and the CIB intergenic
+      probe.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: Native CIB disruption comparisons are distinct from E. coli CC118 reporters carrying pCK01BzdR.
+      The separate gel shift used His6-BzdR in M15 extract. The reporter and binding preparations cannot
+      be interchanged.
+    evidence:
+    - reference_id: PMID:22303008
+      source_locator: Table 1, pCK01BzdR and pQE32-His6BzdR. Fig. 8B and E–F, assay hosts and expression
+        constructs.
+      source_assertion: The reporter plasmid carries bzdR under Plac. The binding comparison used extracts
+        of M15 carrying pREP4 and pQE32-His6BzdR.
+    - reference_id: PMID:22303008
+      source_locator: Fig. 8E–F, PX and PD, and Table 1, pCK01BzdR, pSJ3PX and pSJ3PD. See Fig. 8B for the
+        separate His6-BzdR extract experiment.
+      source_assertion: In aerobic E. coli CC118, pCK01BzdR lowers both box promoter reporter activities
+        relative to the vector control. The separate mobility shift uses a His6-BzdR extract and the CIB
+        intergenic probe.
 - id: bio022
   subject: CHEBI:57369
   predicate: inhibits
   object: NCBIProtein:CCD33120.1
-  description: Assay-specific inhibition of BoxR binding to the CIB boxD-boxR intergenic probe at 2 mM
-    benzoyl-CoA. This is relief of DNA-binding repression, not direct catalytic inhibition, a binding
-    constant or a measured regulator-ligand structure; normalized chemical charge is not an assayed microstate.
+  description: At 2 mM, benzoyl-CoA relieved binding of tagged BoxR to the CIB boxD–boxR probe in crude
+    extract. The mobility shift and footprints support loss of DNA binding. These assays supply neither
+    a regulator–ligand structure nor an affinity constant.
   evidence:
   - reference_id: PMID:22303008
     source_assertion: At 2 mM, benzoyl-CoA relieved tagged BoxR binding/protection of the boxDR probe
       in EMSA and footprinting. Benzoate and phenylacetyl-CoA at 2 mM did not prevent binding under these
       conditions.
     source_locator: 'unit 87 (figcaption; #F5); unit 91 (figcaption; #F6); unit 92 (p; #sec20)'
+  - reference_id: PMID:22303008
+    source_locator: Fig. 5A, vector and extract controls, and B, lanes 1–7. Fig. 5C gives the unlabeled
+      probe competition.
+    source_assertion: The band shift is lost at 2 mM benzoyl-CoA in lane 5. The benzoate and phenylacetyl-CoA
+      controls in lanes 6–7 retain it. Increasing unlabeled probe competes for the shifted species.
+  - reference_id: PMID:22303008
+    source_locator: Fig. 6A, lanes 9–12, and B, lanes 9–11. Compare the protection brackets to the no-regulator
+      controls.
+    source_assertion: Benzoyl-CoA reverses protection on both labeled strands of the boxD–boxR interval.
+      Benzoate and phenylacetyl-CoA preserve protection over the promoters.
   endpoint_qualifiers:
   - endpoint: object
     kind: experimental_construct
@@ -1347,6 +1943,367 @@ mechanistic_edges:
         deposited ligand list.
       source_locator: wwPDB 2VRO mmCIF, _struct_ref, _struct_ref_seq, _refine.ls_d_res_high, _pdbx_entity_nonpoly
         and _atom_site records for NDP, ETE and P6G.
+- id: boxa-benzoate-response
+  subject: CHEBI:16150
+  predicate: regulates
+  object: MetaCyc:G-2241
+  description: The ORF 12–13 transcript persists at higher dilution after growth on benzoate than on malate.
+    Malate cells still yielded boxA RNA despite undetectable BoxA in the immunoblot. This response to
+    the growth substrate leaves the direct inducer unresolved.
+  evidence:
+  - reference_id: UniProtKB:Q9AIX6
+    source_locator: /comments/6 (INDUCTION), /genes and /uniProtKBCrossReferences for AF548005.
+    source_assertion: The reviewed BoxA record links its sequence to AAN39377.1 and reports induction
+      by benzoate with ECO:0000269, citing PMID 11222587.
+  - reference_id: NCBIProtein:AAN39377.1
+    source_locator: CDS coded_by on AF548005.1, checked against that version of the deposited cluster
+      and the Table 2 primer pair for fragment 8 in PMID 12399500.
+    source_assertion: The pair maps uniquely across positions 14477–15198 of AF548005.1, overlapping ORF
+      13. The inclusive span is 722 bp. Table 5 reports 721 bp. This comparison supports the interval
+      assignment with uncertainty in the product length.
+  - reference_id: PMID:12399500
+    source_locator: Fig. 4, amplicons 7–8. Fig. 5, lanes 8–13. Table 5, rows 7–8 and column headings.
+      Table 2, corresponding primer pairs.
+    source_assertion: Both junctions give bands with benzoate cDNA through the 1,000-fold dilution. Malate
+      cDNA scores positive only undiluted. At 100-fold dilution, lanes 8 and 11 are positive, 9 and 12
+      negative and 10 and 13 genomic controls positive.
+  - reference_id: PMID:12399500
+    source_locator: 'Results, Gene organization and induction, #sec23, malate immunoblot and cDNA comparison.'
+    quote: boxA transcription
+  - reference_id: PMID:12399500
+    source_locator: Table 3, BoxA row and footnotes a–b, and Table 4, ORF 13. Compare the Fig. 4 caption.
+    source_assertion: The 46 kDa BoxA row assigns ORF 13 and gives a previously reported N terminus matching
+      residues 1–19 of the predicted sequence. The Fig. 4 caption exchanges the BoxA and BoxB names.
+- id: boxb-benzoate-response
+  subject: CHEBI:16150
+  predicate: regulates
+  object: MetaCyc:G-2242
+  description: Both junctions flanking ORF 12 show a benzoate response relative to malate. The independent
+    gel comparison with 3-hydroxybenzoate identifies BoxB as spot 1. This response to the growth substrate
+    leaves the direct inducer unresolved.
+  evidence:
+  - reference_id: UniProtKB:Q9AIX7
+    source_locator: /comments/5 (INDUCTION), /genes and /uniProtKBCrossReferences for AF548005.
+    source_assertion: The reviewed BoxB record links its sequence to AAN39376.1 and reports induction
+      by benzoate with ECO:0000269, citing PMID 11222587.
+  - reference_id: NCBIProtein:AAN39376.1
+    source_locator: CDS coded_by on AF548005.1, checked against that version of the deposited cluster
+      and the Table 2 primer pair for fragment 8 in PMID 12399500.
+    source_assertion: The pair maps uniquely across positions 14477–15198 of AF548005.1, overlapping ORF
+      12. The inclusive span is 722 bp. Table 5 reports 721 bp. This comparison supports the interval
+      assignment with uncertainty in the product length.
+  - reference_id: PMID:12399500
+    source_locator: Fig. 4, amplicons 7–8. Fig. 5, lanes 8–13. Table 5, rows 7–8 and column headings.
+      Table 2, corresponding primer pairs.
+    source_assertion: Both junctions give bands with benzoate cDNA through the 1,000-fold dilution. Malate
+      cDNA scores positive only undiluted. At 100-fold dilution, lanes 8 and 11 are positive, 9 and 12
+      negative and 10 and 13 genomic controls positive.
+  - reference_id: PMID:12399500
+    source_locator: Fig. 3A–B, spots 1 and 3. Table 3, rows for proteins 1 and 3.
+    source_assertion: Soluble protein maps compare benzoate-grown and 3-hydroxybenzoate-grown cells. Spots
+      1 and 3 are prominent in panel A and assigned to BoxB and the ORF 11 protein by N-terminal sequencing.
+  - reference_id: PMID:12399500
+    source_locator: Table 3, protein 1 row and footnote a. Table 4, ORF 12. Compare the Fig. 4 caption.
+    source_assertion: Spot 1 is BoxB, ORF 12, about 50 kDa. The first residue is undetermined. Residues
+      2–10 agree with the deduced sequence. The Fig. 4 caption reverses the BoxA and BoxB assignments.
+- id: boxc-benzoate-response
+  subject: CHEBI:16150
+  predicate: regulates
+  object: MetaCyc:G-11804
+  description: The ORF 11–12 junction shows increased transcript detection on benzoate relative to malate.
+    The independent gel comparison with 3-hydroxybenzoate identifies the BoxC gene product as spot 3.
+    This response to the growth substrate leaves the direct inducer unresolved.
+  evidence:
+  - reference_id: UniProtKB:Q84HH6
+    source_locator: /comments/4 (INDUCTION), /genes and /uniProtKBCrossReferences for AF548005.
+    source_assertion: The reviewed BoxC record links its sequence to AAN39375.1 and reports induction
+      by benzoate with ECO:0000269, citing PMID 12399500.
+  - reference_id: NCBIProtein:AAN39375.1
+    source_locator: CDS coded_by on AF548005.1, checked against that version of the deposited cluster
+      and the Table 2 primer pair for fragment 7 in PMID 12399500.
+    source_assertion: The pair maps uniquely across positions 13080–13673 of AF548005.1, overlapping ORF
+      11. The inclusive span is 594 bp. Table 5 reports 593 bp. This comparison supports the interval
+      assignment with uncertainty in the product length.
+  - reference_id: PMID:12399500
+    source_locator: Fig. 4, amplicons 7–8. Fig. 5, lanes 8–13. Table 5, rows 7–8 and column headings.
+      Table 2, corresponding primer pairs.
+    source_assertion: Both junctions give bands with benzoate cDNA through the 1,000-fold dilution. Malate
+      cDNA scores positive only undiluted. At 100-fold dilution, lanes 8 and 11 are positive, 9 and 12
+      negative and 10 and 13 genomic controls positive.
+  - reference_id: PMID:12399500
+    source_locator: Fig. 3A–B, spots 1 and 3. Table 3, rows for proteins 1 and 3.
+    source_assertion: Soluble protein maps compare benzoate-grown and 3-hydroxybenzoate-grown cells. Spots
+      1 and 3 are prominent in panel A and assigned to BoxB and the ORF 11 protein by N-terminal sequencing.
+  - reference_id: PMID:12399500
+    source_locator: Table 3, protein 3 row and footnote a. Table 4, ORF 11.
+    source_assertion: The 60 kDa spot 3 maps to ORF 11. The first residue is unidentified and lower-case
+      calls are uncertain. The confident N-terminal calls agree with the deduced protein.
+- id: boxd-benzoate-response
+  subject: CHEBI:16150
+  predicate: regulates
+  object: MetaCyc:G-11807
+  description: The authors assign benzoate induction to the transcript containing ORF 9. Fragment 4 spans
+    ORFs 7–9 by sequence, with a length discrepancy. Aerobic benzoate extracts also showed more semialdehyde-dependent
+    NADP+ reduction than acetate extracts (0.17 versus 0.014 µmol min⁻¹ mg⁻¹). The extract result alone
+    cannot identify the enzyme. This response to the growth substrate leaves the direct inducer unresolved.
+  evidence:
+  - reference_id: UniProtKB:Q84HH8
+    source_locator: /comments/4 (INDUCTION), /genes and /uniProtKBCrossReferences for AF548005.
+    source_assertion: The reviewed BoxD record links its sequence to AAN39373.1 and reports induction
+      by benzoate with ECO:0000269, citing PMID 12399500.
+  - reference_id: NCBIProtein:AAN39373.1
+    source_locator: CDS coded_by on AF548005.1, checked against that version of the deposited cluster
+      and the Table 2 primer pair for fragment 4 in PMID 12399500.
+    source_assertion: The pair maps uniquely across positions 7874–8776 of AF548005.1, overlapping ORF
+      9. The inclusive span is 903 bp. Table 5 reports 862 bp. This comparison supports the interval assignment
+      with uncertainty in the product length.
+  - reference_id: PMID:12399500
+    source_locator: 'Table 2, RT-PCR fragment 4 pair. Table 5, rows 4–5. Results, Gene organization and
+      induction, #sec23.'
+    source_assertion: The authors assign cotranscription to ORFs 2–9. Fragment 4 is tabulated at 862 bp
+      and scores positive through the 100-fold dilution on benzoate and negative on malate. Fragment 5
+      across ORFs 9–10 is negative in both conditions.
+  - reference_id: PMID:16585753
+    source_locator: 'Results, #sec20, soluble extract activities on aerobic benzoate, aerobic acetate
+      and anaerobic benzoate with nitrate.'
+    quote: 0.17 μmol min−1 mg−1
+- id: kb740-orf14-thiolase
+  subject: NCBIProtein:AAN39378.1
+  predicate: enables
+  object: RHEA:19483
+  description: The proposed ORF 14 product could cleave 3-oxoadipyl-CoA with CoA to give acetyl-CoA and
+    succinyl-CoA. GenPept, the 2002 comparison and the 2006 gene map support the candidate identity. ORF
+    11 encodes BoxC despite a conflicting number in the 2006 Discussion. Direct turnover by AAN39378.1
+    remains unverified.
+  evidence:
+  - reference_id: NCBIProtein:AAN39378.1
+    source_locator: GBSet/GBSeq[1], GBSeq_accession-version, GBSeq_sequence and source and CDS qualifiers
+      (db_xref and coded_by).
+    source_assertion: GenPept links AAN39378.1 to taxon 59406 and AF548005.1 at 16408..17616. The 402-residue
+      translation matches the deposited ORF 14 product named 3-ketoadipyl-CoA thiolase. This is a sequence
+      annotation.
+  - reference_id: PMID:12399500
+    source_locator: 'Table 4, ORF 14, second comparator and footnote a. Results, #sec24, ORF 14.'
+    source_assertion: The proposed thiolase shows 68% amino acid identity and 82% similarity to the Acinetobacter
+      calcoaceticus comparator Q43974. The authors infer a possible role in the terminal step from this
+      comparison.
+  - reference_id: PMID:12399500
+    source_locator: 'Discussion, #sec26, final steps from the hydroxyadipyl intermediate. See Fig. 6 and
+      Table 4, ORF 14.'
+    quote: thiolytically cleaved
+  - reference_id: PMID:16585753
+    source_locator: 'Fig. 1B, arrows 9 and 11–14. See also the introduction, paragraph identifying orf9
+      and boxC, and the Discussion, #sec26, second paragraph.'
+    source_assertion: The gene map places boxD at ORF 9, boxC at 11, boxB at 12, boxA at 13 and thiolase
+      at 14. The Discussion calls the putative thiolase orf11, inconsistent with the map and the introduction.
+  - reference_id: RHEA:19483
+    source_assertion: RHEA:19483 lists coefficient 1 for CHEBI:57292 on its products side.
+    source_locator: http://rdf.rhea-db.org/19483; http://rdf.rhea-db.org/19481_L; http://rdf.rhea-db.org/contains1;
+      http://rdf.rhea-db.org/Participant_19481_compound_4684
+  - reference_id: RHEA:19483
+    source_assertion: RHEA:19483 lists coefficient 1 for CHEBI:57288 on its products side.
+    source_locator: http://rdf.rhea-db.org/19483; http://rdf.rhea-db.org/19481_L; http://rdf.rhea-db.org/contains1;
+      http://rdf.rhea-db.org/Participant_19481_compound_4271
+  knowledge_level: prediction
+- id: boxa-subunit-fad
+  subject: UniProtKB:Q9AIX6
+  predicate: has_cofactor
+  object: CHEBI:57692
+  description: The 2011 BoxA study reports one FAD per reductase subunit. The earlier preparation yielded
+    less flavin per dimer. Neither the normalized chemical charge nor the subunit count specifies occupancy
+    in growing cells.
+  evidence:
+  - reference_id: PMID:21672639
+    source_locator: Europe PMC JSON, resultList.result[0].abstractText, sentence reporting the BoxA monomer
+      composition.
+    quote: an FAD and two [4Fe-4S] clusters per protein monomer
+  - reference_id: PMID:21632537
+    source_locator: 'Introduction, #sec1, paragraph describing the reductase and its electron donor.'
+    quote: two [4Fe-4S] clusters per subunit
+  - reference_id: UniProtKB:Q9AIX6
+    source_locator: UniProtKB Q9AIX6 v108, /comments/2, /cofactors and /note, and /comments/5.
+    source_assertion: UniProt assigns one FAD (CHEBI:57692) per BoxA subunit and a homodimer. The cofactor
+      annotation cites the 2001 study with ECO:0000269.
+  - reference_id: PMID:11222587
+    source_locator: 'Results, #sec38, flavin content normalized to 92 kDa by the Lowry determination.'
+    quote: 0.72 mol per mol of 92-kDa enzyme
+- id: boxa-subunit-iron-sulfur
+  subject: UniProtKB:Q9AIX6
+  predicate: has_cofactor
+  object: MetaCyc:CPD-7
+  description: The 2011 study reports two oxygen-sensitive [4Fe-4S] clusters per BoxA subunit. The generic
+    cluster class leaves the charge and precise ligation unspecified. The study distinguishes damaged
+    [3Fe-4S] centers from the assigned cubanes.
+  evidence:
+  - reference_id: PMID:21672639
+    source_locator: Europe PMC JSON, resultList.result[0].abstractText, sentence reporting the BoxA monomer
+      composition.
+    quote: an FAD and two [4Fe-4S] clusters per protein monomer
+  - reference_id: PMID:21672639
+    source_locator: Europe PMC JSON, resultList.result[0].abstractText, cluster stability and reconstitution.
+    quote: degrade already with traces of oxygen
+  - reference_id: UniProtKB:Q9AIX6
+    source_locator: UniProtKB Q9AIX6 v108, /comments/3, /cofactors and /note, and /comments/5.
+    source_assertion: UniProt assigns two [4Fe-4S] clusters per BoxA subunit in the homodimer, citing
+      PMID 11222587 with ECO:0000269. It links the cluster to CHEBI:49883.
+  - reference_id: PMID:21632537
+    source_locator: 'Introduction, #sec1, paragraph describing the reductase and its electron donor.'
+    quote: two [4Fe-4S] clusters per subunit
+  - reference_id: PMID:11222587
+    source_locator: 'Discussion, #sec49, N-terminal cysteines in BoxA. See #sec38 for bulk Fe and labile
+      sulfur.'
+    quote: consensus sequence for two [4Fe-4S] clusters
+  - reference_id: PMID:21672639
+    source_locator: Europe PMC JSON, resultList.result[0].abstractText, description of adventitious centers.
+    quote: '[3Fe-4S] centers'
+- id: boxb-diiron
+  subject: UniProtKB:Q9AIX7
+  predicate: has_cofactor
+  object: CHEBI:24875
+  description: Wild-type BoxB contained 1.6 iron atoms per protein by spectrophotometry and 1.3 by ICP-OES.
+    The tagged preparation gave 2.1 ± 0.1 by ICP-OES and a Mössbauer signal consistent with ferric iron
+    in the oxidized protein. Each of 12 deposited chains has two modeled irons. The substrate-bound crystal
+    may be partly or fully reduced despite the mixed-valence title of 3PM5.
+  evidence:
+  - reference_id: UniProtKB:Q9AIX7
+    source_locator: UniProtKB Q9AIX7 v80, /comments/2/cofactors, /comments/4 and their evidences.
+    source_assertion: The entry assigns CHEBI:24875 and a monomeric component with ECO:0000269 citing
+      PMID 15458418. It leaves the stoichiometry of an active BoxAB assembly open.
+  - reference_id: PMID:15458418
+    source_locator: Zaar et al., p. 226, characterization of wild-type BoxB before the His-tag experiments.
+      Compare Fig. 4.
+    quote: 1.3 mol per mol of protein
+  - reference_id: PMID:21632537
+    source_locator: 'Results, #sec15, ICP-OES and zero-field Mössbauer data for the oxidized protein.'
+    quote: two irons per BoxB monomer
+  - reference_id: PMID:21632537
+    source_locator: 'Results, #sec16, crystal forms and possible oxidation states of the reduced substrate
+      complex.'
+    quote: cannot specify whether
+  - reference_id: PMID:21632537
+    source_locator: 'Fig. 2B–D and caption, Table 1 and Results, #sec19–22.'
+    source_assertion: The active site contains two irons. The malonate and substrate complexes differ
+      in ligand arrangement. Panel C shows the substrate density. The oxygen and epoxide drawn in panel
+      D are models.
+  - reference_id: DOI:10.2210/pdb3per/pdb
+    source_locator: 3PER mmCIF, _entity_poly, _struct_ref_seq, _struct_ref_seq_dif and _atom_site. Author
+      chains A, B, FE residues 1001 and 1002.
+    source_assertion: The 2.1 Å model spans Q9AIX7 residues 1–473 plus an eight-residue C-terminal tag.
+      Each chain has two modeled iron atoms and phosphate (PO4). The iron pairs are 3.485–3.569 Å apart
+      across the 2 chains.
+  - reference_id: DOI:10.2210/pdb3pf7/pdb
+    source_locator: 3PF7 mmCIF, _entity_poly, _struct_ref_seq, _struct_ref_seq_dif and _atom_site. Author
+      chains A, B, FE residues 1001 and 1002.
+    source_assertion: The 1.903 Å model spans Q9AIX7 residues 1–473 plus an eight-residue C-terminal tag.
+      Each chain has two modeled iron atoms and malonate (MLA). The iron pairs are 3.425–3.459 Å apart
+      across the 2 chains.
+  - reference_id: DOI:10.2210/pdb3q1g/pdb
+    source_locator: 3Q1G mmCIF, _entity_poly, _struct_ref_seq, _struct_ref_seq_dif and _atom_site. Author
+      chains A, B, C, D, FE residues 1001 and 1002.
+    source_assertion: The 2.5 Å model spans Q9AIX7 residues 1–473 plus an eight-residue C-terminal tag.
+      Each chain has two modeled iron atoms and a hydroxo species (OH) in the PEG crystal form. The iron
+      pairs are 3.389–3.491 Å apart across the 4 chains.
+  - reference_id: DOI:10.2210/pdb3pm5/pdb
+    source_locator: 3PM5 mmCIF, _entity_poly, _struct_ref_seq, _struct_ref_seq_dif and _atom_site. Author
+      chains A, B, C, D, FE residues 1001 and 1002.
+    source_assertion: The 2.3 Å model spans Q9AIX7 residues 1–473 plus an eight-residue C-terminal tag.
+      Each chain has two modeled iron atoms and benzoyl-CoA (BYC). The iron pairs are 3.335–3.735 Å apart
+      across the 4 chains.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: Structural and 2011 bulk data refer to KB740 BoxB with a chromosomal C-terminal Strep
+      tag. BoxC was removed before crystallization. The four deposited sequences match Q9AIX7 followed
+      by WSHPQFEK. The earlier wild-type measurement is a separate comparison.
+    evidence:
+    - reference_id: PMID:21632537
+      source_locator: 'Experimental Procedures, #sec6–7, chromosomal KB740 construct and removal of copurifying
+        BoxC.'
+      quote: C-terminal streptavidin affinity-tagged BoxB
+    - reference_id: PMID:21632537
+      source_locator: 'Experimental Procedures, #sec7, gel permeation step.'
+      quote: remove BoxC
+    - reference_id: DOI:10.2210/pdb3pm5/pdb
+      source_locator: 3PM5 mmCIF, _entity_poly, _struct_ref_seq, _struct_ref_seq_dif and _atom_site. Author
+        chains A, B, C, D, FE residues 1001 and 1002.
+      source_assertion: The 2.3 Å model spans Q9AIX7 residues 1–473 plus an eight-residue C-terminal tag.
+        Each chain has two modeled iron atoms and benzoyl-CoA (BYC). The iron pairs are 3.335–3.735 Å
+        apart across the 4 chains.
+    - reference_id: PMID:15458418
+      source_locator: Zaar et al., p. 226, characterization of wild-type BoxB before the His-tag experiments.
+        Compare Fig. 4.
+      quote: 1.3 mol per mol of protein
+- id: boxc-stimulates-boxab
+  subject: MetaCyc:CPLX-8006
+  predicate: activates
+  object: MetaCyc:CPLX-2682
+  description: Adding BoxC accelerated benzoyl-CoA consumption in the reconstituted system. About 70%
+    of the substrate remained at 40 minutes. Extra BoxAB gave another partial conversion, while BoxC allowed
+    near-completion. This assay measures stimulation of overall turnover. Removal of a reactive product
+    could explain the effect without allostery or stable protein association.
+  evidence:
+  - reference_id: PMID:15458418
+    source_locator: Zaar et al., pp. 229–230, Fig. 8, substrate remaining and comparison after 40 min.
+    quote: rate increase and completion of the assay
+  - reference_id: PMID:15458418
+    source_locator: Zaar et al., p. 230, Fig. 9. Numbers inside bars at fixed BoxA and BoxB to BoxA ratios
+      of 2, 20 and 40.
+    source_assertion: At equal amounts of BoxC and BoxA the indicated accelerations were 3.2-, 4.5- and
+      4.0-fold. At a BoxC to BoxA ratio of 100, the corresponding values were 6.7-, 6.5- and 6.6-fold.
+  - reference_id: PMID:15916608
+    source_locator: Gescher et al., p. 1596, alternative explanations for the BoxC effect. The dihydrodiol
+      assignment predates the epoxide correction.
+    quote: BoxC might facilitate binding
+  - reference_id: PMID:20452977
+    source_locator: 'Fig. 5B and D, HPLC time course and DTC adduct mass. Results, #sec26, derivative
+      prepared after isolation.'
+    source_assertion: Conversion stalls with BoxAB alone. Adding the epoxide trap DTC permits completion
+      and gives an adduct at m/z 1037.177. Treating the isolated product with DTC gives the same derivative.
+  endpoint_qualifiers:
+  - endpoint: object
+    kind: experimental_construct
+    description: The 2004 kinetic series used purified BoxA and His6-tagged BoxB from the A. evansii expression
+      strain. The substrate consumption curves are informative despite the later revision of the proposed
+      oxygenation product.
+    evidence:
+    - reference_id: PMID:15458418
+      source_locator: Zaar et al., p. 229, purification of His6-tagged component B, final paragraph before
+        Catalytic features. See pp. 229–230, Figs. 8–9.
+      quote: The recombinant protein was used for the following
+    - reference_id: PMID:15458418
+      source_locator: Zaar et al., pp. 229–230, Fig. 8, substrate remaining and comparison after 40 min.
+      quote: rate increase and completion of the assay
+- id: boxab-epoxide-inactivation
+  subject: CHEBI:88118
+  predicate: inhibits
+  object: MetaCyc:CPLX-2682
+  description: The authors attribute incomplete conversion to product-dependent inactivation. Trapping
+    supports that interpretation, but it does not identify the susceptible component or demonstrate inhibition
+    by titrating purified epoxide. A direct binding mechanism remains untested.
+  evidence:
+  - reference_id: PMID:20452977
+    source_locator: 'Fig. 5B and D, HPLC time course and DTC adduct mass. Results, #sec26, derivative
+      prepared after isolation.'
+    source_assertion: Conversion stalls with BoxAB alone. Adding the epoxide trap DTC permits completion
+      and gives an adduct at m/z 1037.177. Treating the isolated product with DTC gives the same derivative.
+  - reference_id: PMID:20452977
+    source_locator: 'Results, #sec26, comparison with and without DTC, Fig. 5B.'
+    quote: inactivation of the enzymes
+  - reference_id: PMID:20452977
+    source_locator: 'Results, #sec26, DTC treatment of the isolated BoxAB product.'
+    quote: a true product
+  knowledge_level: prediction
+  endpoint_qualifiers:
+  - endpoint: object
+    kind: experimental_construct
+    description: The trapping experiment used native BoxA and C-terminal Strep-tagged BoxB from KB740.
+      The separate BoxC-assisted assay for net stoichiometry is excluded from this inhibition inference.
+    evidence:
+    - reference_id: PMID:20452977
+      source_assertion: The 2010 system combined native purified BoxA with C-terminal Strep-tagged BoxB
+        from a modified KB740 chromosomal boxB gene; the stoichiometry assay also included recombinant
+        tagged BoxC and subtracted BoxA background oxidation.
+      source_locator: 'unit 26 (p; #sec7); unit 32 (p; #sec10); unit 36 (p; #sec12)'
 source_mappings:
 - subject_id: MetaCyc:MONOMER-3142
   subject_label: Benzoyl-CoA oxygenase component A
@@ -1798,3 +2755,65 @@ references:
   source_version: Original deposited mmCIF. The protein-to-UniProt alignment, resolution and modeled ligands
     were inspected. Weak nicotinamide density limits interpretation of the bound redox state.
   source_sha256: c03d6821e62546babc9a9f42fbd901526dcef4680da5ec2e38e78a5af1dc7cb4
+- id: NCBIProtein:AAN39377.1
+  title: benzoyl-CoA oxygenase component A [Aromatoleum evansii]
+  url: https://www.ncbi.nlm.nih.gov/protein/AAN39377.1
+  source_version: GenPept GBSet of nine records, entry 3. AAN39377.1 has 414 residues. The translation
+    was independently checked against AF548005.1 (14919..16163).
+  source_sha256: 34d8919fcc81de89f5aede038137d867f8c0baf6630d4cd57b18e190c306c2eb
+- id: NCBIProtein:AAN39376.1
+  title: benzoyl-CoA oxygenase component B [Aromatoleum evansii]
+  url: https://www.ncbi.nlm.nih.gov/protein/AAN39376.1
+  source_version: GenPept GBSet of nine records, entry 4. AAN39376.1 has 473 residues. The translation
+    was independently checked against AF548005.1 (13335..14756).
+  source_sha256: 34d8919fcc81de89f5aede038137d867f8c0baf6630d4cd57b18e190c306c2eb
+- id: NCBIProtein:AAN39375.1
+  title: enoyl-CoA-hydratase/isomerase [Aromatoleum evansii]
+  url: https://www.ncbi.nlm.nih.gov/protein/AAN39375.1
+  source_version: GenPept GBSet of nine records, entry 5. AAN39375.1 has 555 residues. The translation
+    was independently checked against AF548005.1 (11509..13176).
+  source_sha256: 34d8919fcc81de89f5aede038137d867f8c0baf6630d4cd57b18e190c306c2eb
+- id: NCBIProtein:AAN39373.1
+  title: aldehyde dehydrogenase [Aromatoleum evansii]
+  url: https://www.ncbi.nlm.nih.gov/protein/AAN39373.1
+  source_version: GenPept GBSet of nine records, entry 6. AAN39373.1 has 515 residues. The translation
+    was independently checked against AF548005.1 (complement(8701..10248)).
+  source_sha256: 34d8919fcc81de89f5aede038137d867f8c0baf6630d4cd57b18e190c306c2eb
+- id: NCBIProtein:AAN39378.1
+  title: 3-ketoadipyl-CoA thiolase [Aromatoleum evansii]
+  url: https://www.ncbi.nlm.nih.gov/protein/AAN39378.1
+  source_version: Single GenPept XML record retrieved 2026-12-18. AAN39378.1 has 402 residues. The translation
+    was independently checked against AF548005.1 (16408..17616).
+  source_sha256: 95a8271b1889ebdae3e1d4595d679a9419ac3b6a4d17fbe30176f32dd1f9ac39
+- id: PMID:21672639
+  title: The reducing component BoxA of benzoyl-coenzyme A epoxidase from Azoarcus evansii is a [4Fe-4S]
+    protein.
+  url: https://pubmed.ncbi.nlm.nih.gov/21672639/
+  source_version: Europe PMC Core JSON retrieved 2026-12-18, MED 21672639, DOI 10.1016/j.bbapap.2011.05.023.
+    Abstract only. The experimental preparation and analytical details could not be checked in the full
+    article.
+  source_sha256: 57718e16bc09adc655b2a00f24ac97c652554026f102bedd5d1b0b143a12bf45
+- id: DOI:10.2210/pdb3per/pdb
+  title: Crystal Structure of BoxB with phosphate bound to the diiron center
+  url: https://www.rcsb.org/structure/3PER
+  source_version: PDBx/mmCIF 3PER revision 1.4 (2024-02-21). Checked sequence, tag, chain assignments
+    and iron coordinates. The metal component code alone does not resolve valence.
+  source_sha256: 0e33e93101adee1bbfb9ff354a407f3afa9cfed6a94d200daa831e9e9b98cac1
+- id: DOI:10.2210/pdb3pf7/pdb
+  title: Crystal structure of BoxB with malonate bound to the diiron center
+  url: https://www.rcsb.org/structure/3PF7
+  source_version: PDBx/mmCIF 3PF7 revision 1.5 (2024-02-21). Checked sequence, tag, chain assignments
+    and iron coordinates. The metal component code alone does not resolve valence.
+  source_sha256: c58b701b734ce83f07ba0f367baf3d925b56adeafdedd69c0f45b6665b2d0d9c
+- id: DOI:10.2210/pdb3q1g/pdb
+  title: Crystal Structure of BoxB crystallized with PEG
+  url: https://www.rcsb.org/structure/3Q1G
+  source_version: PDBx/mmCIF 3Q1G revision 1.4 (2023-09-13). Checked sequence, tag, chain assignments
+    and iron coordinates. The metal component code alone does not resolve valence.
+  source_sha256: 42ad0ad340363deb9cf883f2c7c9da1ff299587b97290916e9e6b259ce613a60
+- id: DOI:10.2210/pdb3pm5/pdb
+  title: Crystal Structure of BoxB in mixed valent state with bound benzoyl-CoA
+  url: https://www.rcsb.org/structure/3PM5
+  source_version: PDBx/mmCIF 3PM5 revision 1.4 (2024-02-21). Checked sequence, tag, chain assignments
+    and iron coordinates. The metal component code alone does not resolve valence.
+  source_sha256: 8e3580fefe9b2e4a7574103bead83a0c124e61096ced22a2de7d949e82d0695f
