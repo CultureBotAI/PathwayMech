@@ -1,0 +1,2639 @@
+# Scientific successor review of L-lysine biosynthesis IV
+
+- Review: 20261220T103054Z-yeast-lysine-import-and-peroxisomal-redox
+- Repository: CultureBotAI/PathwayMech
+- Started UTC: 2026-12-20T10:30:50.464578Z
+- Finished UTC: 2026-12-20T10:30:54.468049Z
+- Reviewer: codex (self_review)
+- Completion: completed
+- Verdict: needs_curation
+- Scientific review: true
+
+## Summary
+
+The yeast lysine graph links Lys1 targeting to two possible routes for regenerating NAD. Localization, binding and genetic rescue support a redox constraint, while metabolite delivery between compartments remains unresolved.
+
+## Scope And Provenance
+
+Complete exact maintained microbial record and generated projection, including claim-specific evidence and all predecessor findings.
+
+Selection: One exact microbial record with source-bound mechanistic or structural evidence changes in the current curation commit.
+Coverage: full; 1 reviewed / 1 in the declared population.
+Source: working_tree at Git base a399e5a39d992ed1fd7f184045623c0b8d9232d8.
+Working-tree hashes do not imply those bytes were committed.
+
+| Target | Path / selector | Kind | Label |
+| --- | --- | --- | --- |
+| gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2 | data/pathways/l-lysine-biosynthesis-iv.yaml | maintained | L-lysine biosynthesis IV |
+
+## Validation
+
+| Check | Status | Required | Targets | Result |
+| --- | --- | --- | --- | --- |
+| just render-pages | passed | True | gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2 | Completed successfully on the applied inputs. Scientific evidence is assessed separately. |
+| just sssom-export | passed | True | gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2 | Completed successfully on the applied inputs. Scientific evidence is assessed separately. |
+| just kgx-export --output-dir .temp/causal-graphs-2026-12-10/yeast-compartments-and-substrate-evidence-1220/kgx | passed | True | gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2 | Completed successfully on the applied inputs. Scientific evidence is assessed separately. |
+| just lint | passed | True | gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2 | Completed successfully on the applied inputs. Scientific evidence is assessed separately. |
+| just validate-strict | passed | True | gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2 | Completed successfully on the applied inputs. Scientific evidence is assessed separately. |
+| just check-identifiers | passed | True | gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2 | Completed successfully on the applied inputs. Scientific evidence is assessed separately. |
+| just validate-history | passed | True | gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2 | Completed successfully on the applied inputs. Scientific evidence is assessed separately. |
+| just check-pages | passed | True | gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2 | Completed successfully on the applied inputs. Scientific evidence is assessed separately. |
+| just validate | passed | True | gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2 | Completed successfully on the applied inputs. Scientific evidence is assessed separately. |
+| just test | passed | True | gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2 | 8448 passed, 3 skipped, 22 warnings in 9386.25s (2:36:26) |
+| git diff --check | passed | True | gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2 | No whitespace errors. |
+
+## Scientific And Domain Assessments
+
+### Microbial pathway identity and current graph
+
+graph: supported. Targets: gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2.
+
+The yeast lysine graph links Lys1 targeting to two possible routes for regenerating NAD. Localization, binding and genetic rescue support a redox constraint, while metabolite delivery between compartments remains unresolved.
+
+### Claim-specific source support and causal interpretation
+
+evidence: supported. Targets: gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2.
+
+Restoring Gpd1 activity and redirecting Lys1 each relieved the growth defect in the double mutant. Pex7 loss had a different effect from Pex3 or Pex5 loss. The Pex5 comparison separates reduced peptide affinity from preserved reporter targeting. Binding and colocalization alone do not show that Pls1 travels with Lys1. All 74 model facts, nine original equations and both additional reductive directions were checked. The source diagram assigns two mitochondrial steps to Lys4. Yeast activity measurements distinguish the aconitases from Lys4. The strain tables, full blots and receptor controls distinguish glucose rescue from oleate fractionation and separate the deletion strains from the receptor variants.
+
+### Reassessment of previous findings and remaining evidence gaps
+
+completeness: concern. Targets: gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2.
+
+Keep the transfer finding open. The shared saccharopine intermediate establishes reaction order without specifying a membrane crossing. Retain the three local reaction assignments and four cofactor connections as predictions. The peroxisomal effects on lysine synthesis neither identify a carrier for saccharopine nor resolve the earlier mitochondrial exchanges.
+
+### Native and generated graph agreement
+
+representation: supported. Targets: gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2.
+
+The installed graph preserves the verified reaction input, product, evidence, coefficient and qualifier fields.
+
+## Findings
+
+### compartment-transport-gaps: Yeast transaminase assays distinguish the two directions while metabolite transfers remain unresolved
+
+major / open / confirmed; issue key: lysine-yeast-20261213-compartment-transport.
+
+The aro8-2 extracts retained about half the forward activity. That assay does not localize aminoadipate synthesis. Neither the precursor labeling nor the synthase reporters trace homocitrate to a specific aconitase. Odc exchange and a separate Yhm2 tracer panel do not identify the native oxoadipate counter-substrate. The Lys12 targeting signal affects organelle proximity. Loss of both dehydrogenases increased the cellular saccharopine to lysine ratio, and redirecting Lys1 restored growth. These results leave saccharopine delivery and local cofactor exchange unresolved.
+
+## Recommended Actions And Acceptance Checks
+
+### resolve-compartment-transfers
+
+Seek compartment-resolved evidence in yeast for homocitrate delivery, oxoadipate counterexchange, the site of forward transamination and saccharopine entry. Check whether the local NAD and NADH pools actually couple Lys1 to Mdh3 or Gpd1 under the same conditions. Keep the effects of protein targeting, changes in whole-cell pools and transport of specific metabolites distinct.
+
+- Preserve tag, promoter, strain, assay direction and inferred annotation scope.
+- Support each new transfer with an inspected primary or traceable structured assertion; shared chemical identity alone is insufficient.
+- Save supported changes through native history, run required gates, inspect generated projections and persist a successor scientific assessment.
+
+## Category Boundaries
+
+
+## Evidence
+
+| Evidence | Reference / locator | Support | Observation |
+| --- | --- | --- | --- |
+| native | data/pathways/l-lysine-biosynthesis-iv.yaml; Complete maintained record and all edge-local evidence/qualifiers. | supports | The record has 175 top-level edges and 97 references. Restoring Gpd1 activity and redirecting Lys1 each relieved the growth defect in the double mutant. Pex7 loss had a different effect from Pex3 or Pex5 loss. The Pex5 comparison separates reduced peptide affinity from preserved reporter targeting. Binding and colocalization alone do not show that Pls1 travels with Lys1. |
+| predecessor | reviews/structured/20261219T152806Z-yeast-lysine-compartments-and-forward-transamination/review.yaml; Exact immutable predecessor findings, supporting observations and limitations. | context_only | Keep the transfer finding open. The shared saccharopine intermediate establishes reaction order without specifying a membrane crossing. Retain the three local reaction assignments and four cofactor connections as predictions. The peroxisomal effects on lysine synthesis neither identify a carrier for saccharopine nor resolve the earlier mitochondrial exchanges. |
+| projection | Final generated record page and KGX export for gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2; .temp/causal-graphs-2026-12-10/yeast-compartments-and-substrate-evidence-1220/final-projection-reading.json and .temp/causal-graphs-2026-12-10/yeast-compartments-and-substrate-evidence-1220/final-output-checks.json | supports | The final page matches the reviewed preview with the dated history added. The exported evidence, coefficients and endpoint qualifiers match the updated record. The source mappings are unchanged. The primary and auxiliary source files are distinguished by their checksums. |
+| source-bindings | research/causal_graphs/2026-12-10/yeast-compartments-and-substrate-evidence-1220-application.json; Record-specific candidate, primary/structured-source and local catalog bindings, implementation scope and source-access limits. | supports | Restoring Gpd1 activity and redirecting Lys1 each relieved the growth defect in the double mutant. Pex7 loss had a different effect from Pex3 or Pex5 loss. The Pex5 comparison separates reduced peptide affinity from preserved reporter targeting. Binding and colocalization alone do not show that Pls1 travels with Lys1. |
+| odc-reconstitution | PMID:11013234 https://doi.org/10.1074/jbc.M004332200; Methods pp. 1916–1917, Fig. 3 and Table I p. 1918, Fig. 4 and Table II p. 1919, Table IV p. 1920. | supports | Separate His6-tagged carriers purified from yeast mitochondria each supported uptake of labeled oxoglutarate when oxoadipate was inside. The two preparations gave 85.0 and 22.1 mmol/min/g protein, versus 0.4 and 0.2 without internal organic substrate. Inhibition constants specifically describe competition with external oxoglutarate. |
+| odc-compartment | PMID:11013234 https://doi.org/10.1074/jbc.M004332200; Native mitochondrial immunoblot, Fig. 1 and Fig. 2 with Aac2p and mitochondrial Hsp70 fractionation controls, pp. 1917–1918. | supports | Antibody detection and fractionation establish native inner-membrane localization in YPH499. The same study distinguishes the proteins purified from individual expression plasmids. |
+| yeast-growth-rescue | PMID:28784321 https://pubmed.ncbi.nlm.nih.gov/28784321/; NCBI PubMed XML, author abstract, conditional growth on 2% glucose in lysine-prototroph YPH499 derivatives. | supports | Combined loss of YHM2, ODC1 and ODC2 caused a lysine growth defect, whereas the single yhm2 and double odc1 odc2 genotypes retained growth. Lysine rescued the triple mutant and 2-aminoadipate was partially effective. |
+| s288c-odc1 | UniProtKB:Q03028; Reviewed full-length entry, proteinDescription, gene/locus, organism, sequence and FUNCTION/SUBCELLULAR LOCATION. | supports | ODC1 maps to YPL134C and the S288C reference protein is 310 residues. |
+| s288c-odc2 | UniProtKB:Q99297; Reviewed full-length entry, proteinDescription, gene/locus, organism, sequence and FUNCTION/SUBCELLULAR LOCATION. | supports | ODC2 maps to YOR222W and the S288C reference protein is 307 residues. |
+| transport-process | GO:1990551 https://www.ebi.ac.uk/QuickGO/term/GO:1990551; Original QuickGO definition and PMID:11013234 definition xref. | supports | The process term includes movement into or out of a mitochondrion. The term alone does not determine net flux. |
+| transport-function | GO:0005310 https://www.ebi.ac.uk/QuickGO/term/GO:0005310; Original QuickGO name, definition and term status. | supports | Dicarboxylic acid transmembrane transporter activity specifies movement across a membrane. Vesicle measurements identify the particular substrates in this record. |
+| hcs-native-fractions | PMID:9099739; Primary publisher PDF, pp. 10840–10845. Figures 1 and 3–8. Nuclear lanes, expression clones 9 and 20, DAPI and membrane/nuclear fractions. | supports | The 47- and 49-kDa bands corresponding to Lys20 and Lys21 were predominantly nuclear. Antibodies had differing selectivities, and the high-density membrane fraction could contain nuclear fragments. |
+| lys20-targeting-rescue | PMID:20810648; Primary publisher PDF, pp. 1907–1908, Figures 4C and 5A/B. Microscopy and plasmid methods on pp. 1910–1911. | supports | Cytoplasm-enriched ΔC10 and NES Lys20 constructs supported lysine-independent growth, as did wild-type Lys20. The separate R31A and E155A variants and empty-vector control did not rescue growth. |
+| lys20-genotypes | PMID:20810648, Supplemental Table S1; Publisher Word document. Strain LPY11411, complementing transformants LPY13837, LPY15138 and LPY15227, and pRS202 derivative rows. | supports | The W303 double-deletion strain received distinct plasmids carrying the wild-type, ΔC10 or NES Lys20 constructs. The two active-site variants are separately cataloged. |
+| hcs-mito-purification | DOI:10.1016/j.celrep.2017.06.014; Original Table S1, Results - Summary of Study, rows 1082 and 1137, columns AT, AV, AW and independent profiling in AO–AR. | supports | Mean log2 purified/crude mitochondrial ratios were −1.83045 for Lys21 and −1.71312 for Lys20 across four replicates. Both were Class 3, with no high-confidence mitochondrial assignment. |
+| hcs-gfp-conditions | DOI:10.1093/nar/gkt933; LoQAtE laboratory Proteome Summary workbook, Sheet1, rows 240 and 3729, including the six localization columns. | supports | The Lys20 reporter was nuclear in all six conditions. The Lys21 reporter was cytosolic after DTT, peroxide or starvation and below threshold in the other three conditions. |
+| lys21-issuer-inference | UniProtKB:Q12122; Version 205, SUBCELLULAR LOCATION /comments/5/subcellularLocations/0, and GO cross-references for nucleus and mitochondrion. | supports | The reviewed mitochondrial annotation uses curator inference ECO:0000305. The GO mitochondrion IEA is derived from UniProtKB-SubCell. The quantitative mitochondrial fractionation and nuclear data have separate provenance. |
+| aconitase-substitutions | PMID:23106124; Results, sections 6 and 7 of the publisher XML, Table 1, Figure 3 and the paragraph following the figure. See also Experimental procedures, section 26. | supports | Yeast Lys12 served as the reporter for homoisocitrate. The authors report conversion from homocitrate with yeast aconitases and Lys4. The plotted example uses other upstream proteins. |
+| aconitase-deletions | PMID:23106124; Results, section 8 of the publisher XML, Figure 4 and the single and double deletion comparisons. | supports | With glutamate supplied, both single mutants grew more slowly without lysine. The effect was greater for aco2. The double mutant required lysine. |
+| lys1-redox | PMID:28928432; Results, Role of peroxisomal redox shuttles in lysine biosynthesis, Figure 4B–F and the amino acid analysis methods. | supports | The double mutant lacking MDH3 and GPD1 had a much higher whole-cell saccharopine-to-lysine ratio than either single mutant or wild type. Blocking PTS1 import or tagging the C terminus of Lys1 restored growth without added lysine. Blocking PTS2 import did not restore growth. |
+| saccharopine-ii | PMID:14304864; Jones and Broquist (1965), pp. 2533–2535, Tables III–VII, Figure 2 and reactions a and b. | supports | With labeled aminoadipate, ly-1 gave 98% in saccharopine and 0% in lysine under the authors’ L-isomer assumption. Table IV and its accompanying text differ on the label position. The ly-1 and ly-9X extracts had reciprocal activity losses in reverse-direction assays. In a separate experiment, labeled semialdehyde gave a product matching authentic saccharopine by chromatography, electrophoresis and cocrystallization. |
+| saccharopine-iii | PMID:4380448; Jones and Broquist (1966), p. 3430, Summary and equation 1, pp. 3432–3433, Figure 2 and Tables II–III. | supports | The yeast reductase used the semialdehyde and glutamate to form saccharopine. Replacing NADPH with NADH reduced the absorbance change from 0.460 to 0.044 per minute. Glutamate label appeared in saccharopine. The text and the Table III legend differ on the enzyme fraction. The Summary links the two reactions through saccharopine, while the reported reductase assays measure one reaction at a time. |
+| saccharopine-iv | PMID:4287986; Saunders and Broquist (1966), pp. 3435–3438, equations 1–2, Figure 2, Tables II and IV, and Coenzyme Specificity. | supports | Figure 2 shows lysine formation from saccharopine and a separate reverse reaction. Table II measures reverse consumption of lysine, 2-oxoglutarate and NADH. In Table IV the relative rates of reduction are 100 for NAD and 5 for NADP, although the text says NADP could not substitute. The results establish a preference and leave the small signal unresolved. |
+| saccharopine-xu | PMID:17002315; Xu, West and Cook (2006), indexed abstract, first two sentences and inhibition analysis. | supports | The authors infer that the histidine-tagged yeast dehydrogenase binds NAD before saccharopine in the lysine-forming direction. Their discussion of NADH, lysine and 2-oxoglutarate binding concerns the opposite direction. |
+| saccharopine-vashishtha | PMID:18416559; Vashishtha, West and Cook (2008), indexed abstract, opening sentences and product inhibition results. | supports | For the histidine-tagged yeast reductase at pH 7, the authors infer that NADPH binds before aminoadipate semialdehyde and then glutamate. Binding of NADP before saccharopine describes the reverse reaction. |
+| aminoadipate-tagged-preparations | PMID:19342587; Table 1, rows 5, 15 and 18. Figure 2, caption on p. 7 and plots on p. 10 of the author manuscript. | supports | YGL202W, YJL060W and YER152C each gave signals above the YDL168W and no-protein controls with aminoadipate, 2-oxoglutarate and pyridoxal phosphate. |
+| aminoadipate-reverse-equation | RHEA:12602; Rhea release 142, reaction 12602, directional relation to 12603 and participants on each side. | supports | Rhea specifies glutamate and 2-oxoadipate as products in this direction. The coupled yeast assay followed only glutamate production. |
+| aro8-identity | UniProtKB:P53090; UniProtKB P53090, genes/0, organism and cross-references 23 and 48. | supports | The S288C entry connects YGL202W to the existing SGD S000003170 participant. It does not establish an exact match to the sequence of the expressed preparation. |
+| bna3-identity | UniProtKB:P47039; UniProtKB P47039, entry 203, genes/0, organism, sequence and cross-references 19 and 40. | supports | The S288C entry associates Bna3 with YJL060W and SGD S000003596. Its recommended protein name concerns another substrate. |
+| lys2-adenylation | PMID:10320345; Indexed abstract, aminoadipate-dependent pyrophosphate exchange and carrier loading and discharge experiments. | supports | A Lys2 fragment supported aminoadipate-dependent ATP exchange. The separate NADPH discharge assay used a carrier loaded with a substrate analogue. |
+| aminoadipate-king | DOI:10.1126/science.1165620; King et al. (2009), supporting online material, Procedure for manual experiments, Protein expression and 2-aminoadipate aminotransferase activity. | supports | The university supplement identifies polyhistidine-tagged YGL202W, YJL060W and YER152C preparations. The assay followed glutamate formation through a coupled NADPH signal. Neither tag position nor host strain is given. |
+| aminoadipate-matsuda1 | PMID:5792664; Matsuda and Ogur (June 1969), pp. 3352–3353, 3355–3358, Transaminase Assay, Figures 1 and 5–7, Table I and Transaminases of Isolated Mitochondria. | supports | The two transaminase fractions from the F₂ baker’s yeast isolate produced 0.106 and 0.080 µmol of aminoadipate from ketoadipate and glutamate. The mitochondrial preparation showed activity in the first fraction. These separations do not identify either fraction with a modern yeast gene. |
+| aminoadipate-larson | DOI:10.1016/S0021-9258(19)83991-1; Larson, Sandine and Broquist (1963), pp. 275–276, 278–282, Figures 4–6, Tables III–IV and Discussion. | supports | The dialyzed yeast extract required aminoadipate, ATP and a reduced pyridine nucleotide for the adduct signal. Both DPNH and TPNH supported color formation. Labeled substrate in the separate resting-cell experiment yielded a labeled derivative consistent with a cyclic product. The authors explicitly describe indirect detection. |
+| aminoadipate-yer | UniProtKB:P10356; UniProtKB P10356, entry 170, primaryAccession, secondaryAccessions, genes/0, organism, sequence and cross-references 4, 18, 21 and 35. | supports | The reviewed S288C entry identifies YER152C, SGD S000000954 and RefSeq NP_011079.3. D3DM59 is secondary. The recommended name remains Uncharacterized protein YER152C, while the SGD GO cross-reference reports direct-assay evidence for aminoadipate transamination. |
+| lys-rhea-12930 | RHEA:12930; Rhea 142 RDF, rh:12930 rh:substrates rh:12929_L and rh:products rh:12929_R. Master rh:12929 rh:directionalReaction rh:12930. | supports | The approved reaction uses master 12929 from side L to side R. Its equation is acetyl-CoA + 2-oxoglutarate + H2O =&gt; (2R)-homocitrate + CoA + H(+). |
+| lys-rhea-26102 | RHEA:26102; Rhea 142 RDF, rh:26102 rh:substrates rh:26101_L and rh:products rh:26101_R. Master rh:26101 rh:directionalReaction rh:26102. | supports | The approved reaction uses master 26101 from side L to side R. Its equation is (2R)-homocitrate =&gt; cis-homoaconitate + H2O. |
+| lys-rhea-15487 | RHEA:15487; Rhea 142 RDF, rh:15487 rh:substrates rh:15485_R and rh:products rh:15485_L. Master rh:15485 rh:directionalReaction rh:15487. | supports | The approved reaction uses master 15485 from side R to side L. Its equation is cis-homoaconitate + H2O =&gt; (2R,3S)-homoisocitrate. |
+| lys-rhea-11901 | RHEA:11901; Rhea 142 RDF, rh:11901 rh:substrates rh:11900_L and rh:products rh:11900_R. Master rh:11900 rh:directionalReaction rh:11901. | supports | The approved reaction uses master 11900 from side L to side R. Its equation is (2R,3S)-homoisocitrate + NAD(+) =&gt; 2-oxoadipate + CO2 + NADH. |
+| lys-rhea-12603 | RHEA:12603; Rhea 142 RDF, rh:12603 rh:substrates rh:12601_R and rh:products rh:12601_L. Master rh:12601 rh:directionalReaction rh:12603. | supports | The approved reaction uses master 12601 from side R to side L. Its equation is 2-oxoadipate + L-glutamate =&gt; L-2-aminoadipate + 2-oxoglutarate. |
+| lys-rhea-12602 | RHEA:12602; Rhea 142 RDF, rh:12602 rh:substrates rh:12601_L and rh:products rh:12601_R. Master rh:12601 rh:directionalReaction rh:12602. | supports | The approved reaction uses master 12601 from side L to side R. Its equation is L-2-aminoadipate + 2-oxoglutarate =&gt; 2-oxoadipate + L-glutamate. |
+| lys-rhea-46938 | RHEA:46938; Rhea 142 RDF, rh:46938 rh:substrates rh:46936_R and rh:products rh:46936_L. Master rh:46936 rh:directionalReaction rh:46938. | supports | The approved reaction uses master 46936 from side R to side L. Its equation is L-2-aminoadipate + ATP + NADPH + H(+) =&gt; (S)-2-amino-6-oxohexanoate + AMP + diphosphate + NADP(+). |
+| lys-rhea-10022 | RHEA:10022; Rhea 142 RDF, rh:10022 rh:substrates rh:10020_R and rh:products rh:10020_L. Master rh:10020 rh:directionalReaction rh:10022. | supports | The approved reaction uses master 10020 from side R to side L. Its equation is (S)-2-amino-6-oxohexanoate + L-glutamate + NADPH + H(+) =&gt; L-saccharopine + NADP(+) + H2O. |
+| lys-rhea-12441 | RHEA:12441; Rhea 142 RDF, rh:12441 rh:substrates rh:12440_L and rh:products rh:12440_R. Master rh:12440 rh:directionalReaction rh:12441. | supports | The approved reaction uses master 12440 from side L to side R. Its equation is L-saccharopine + NAD(+) + H2O =&gt; L-lysine + 2-oxoglutarate + NADH + H(+). |
+| lys20-disruption | PMID:8923736; #/resultList/result/0/abstractText, D1298 disruption and overexpression | supports | The study assigns homocitrate synthase activity to D1298, named LYS20. Disrupted segregants still grew on minimal medium and retained less synthase activity. The residual activity supports a second source but does not identify it by itself. |
+| lys21-carbon-source | PMID:18524920; #/resultList/result/0/abstractText, first three sentences on paralogs and carbon source | supports | The authors report overlapping contributions of the two yeast synthases during fermentative metabolism. Lys21 provided most homocitrate during growth on ethanol. The abstract gives no intracellular localization measurement. |
+| hcs-pool-comparison | PMID:21895798; Quezada et al., pp. 580–581, Tables 1 and 2, BY4741 plasmid comparison without added lysine | supports | For WT/pRS426, WT/pMUL20 and WT/pMUL21, mean synthase activities were 29, 63 and 170 nmol/min/mg. Total free lysine was 20, 158 and 20 nmol per 10⁸ cells, respectively. The strain with the highest extract activity had the same mean pool as the vector control. |
+| hcs-binding-order | PMID:15362863; #/resultList/result/0/abstractText, substrate addition, product release and final fluorescence comparison | supports | Kinetics of the histidine-tagged yeast enzyme favor 2-oxoglutarate binding before acetyl-CoA and CoA release before homocitrate. Fluorescence data leave alternative binding orders possible. The abstract does not assign this preparation to a particular paralog. |
+| hcs-coa-assay | PMID:14984204; #/resultList/result/0/abstractText, enzyme assay and kinetic parameters | supports | The tagged yeast synthase assay followed oxidation of released CoASH with a dye. One equivalent of dye reacted per CoASH. The authors report apparent Michaelis constants of 24 µM for acetyl-CoA and 1.3 mM for 2-oxoglutarate at pH 7.5. The dye belongs to the detection system. |
+| hcs-substitutions | PMID:18533686; #/resultList/result/0/abstractText, Glu155, His309 and Tyr320 substitutions | supports | The yeast study reports no detectable activity for H309A and H309N in the standard comparison and a thousandfold loss for E155A and E155Q. A proposed catalytic role for Glu155 and His309 follows from the measurements and modeling. The paper abstract gives no protein accession. |
+| hcs-salt-comparison | PMID:15897192; Andi et al., part I, pp. 31627–31628, Effect of Monovalent and Divalent Cations, p. 31630, Figure 7 inset, and p. 31631, Discussion | supports | The authors compared magnesium, manganese and calcium salts. Inhibition depended on the assay conditions. The inset plots magnesium at two acetyl-CoA concentrations. The study did not identify a bound catalytic metal in an individual yeast paralog. |
+| acetate-labeling | PMID:12796305; CEN.PK113-7D, p. 600, Table 2 on p. 602, discussion on pp. 604 and 606, feed acetate fraction 0.04 | supports | The authors estimate 29.7% labeling of the lysine carbon derived from acetyl-CoA using Lys minus Pro. They contrast this with about 4% for a mitochondrial proxy from glutamate. They infer separate precursor pools. Nuclear synthesis is part of their interpretation. Homocitrate transport was not measured. |
+| lys21-screen | DOI:10.1093/nar/gkt933; Proteome Summary, Sheet1, row 3729, columns A, B, F, K, P, U, V and AA, with headers in row 1 | supports | LYS21 (YDL131W) was reported as below threshold (control, Pup2-DAmP, MA3), and as cytosol (DTT, peroxide, starvation). |
+| lys4-fraction | DOI:10.1016/j.celrep.2017.06.014; Table S1, Results - Summary of Study, row 1461, columns A, B, H, M and AT–AW and BH with footnote 5 | supports | LYS4 (P49367, YDR234W) has a mean log₂ purified/crude mitochondrial ratio of 0.348018 across four replicates, Class 1. The high-confidence mitochondrial set includes this protein. The submitochondrial call is Matrix/IM, which combines two locations. |
+| aco1-fraction | PMID:15975908; Results, sec11 and Figure 1B, rows 1–6, fractions T, C and M | supports | Chromosomal and plasmid Aco1 partitioned mainly with mitochondrial Hsp60 and mtHsp70, opposite the Bmh1 marker. Leakage of the mitochondrial markers into the cytosolic fraction complicates interpretation of the weak Aco1 signal there. |
+| aco1-loading | PMID:27738674; Methods, S11, and Results, S21, Figure 10A, lanes 1–6, and 10B, lanes 1–9 | supports | Native gels detected sulfur-35 incorporation into endogenous Aco1 in isolated yeast mitochondria with either scaffold. Nfs1 depletion nearly eliminated the signal. The authors identify aconitase as a [4Fe–4S] protein. The readout reports cluster loading without counting its iron atoms. |
+| ketoacid-balance | PMID:4284830; Strassman and Ceci, pp. 4360–4361, Table II, Figure 7 and Table III | supports | In the partially purified preparation the paired amounts of 2-oxoadipate and reduced DPN were 0.27 and 0.26, 0.32 and 0.29, and 0.16 and 0.15 µmol. The near-equimolar products support the redox balance. The extract does not identify a particular yeast gene. |
+| lys12-turnover | PMID:19530703; PMC2760458, Enzymes S3, Enzyme Assay S4 and Results S11, Table 1 and following paragraph | supports | The authors monitored NAD reduction with Mg–homoisocitrate. Table 1 gives wild-type turnover of 13 ± 1 per second and 0.019 ± 0.001 for Y150F. The second variant heading reads K260M, whereas the methods and results text specify K206M. The comparison does not assign an effect to residue 260. S288C Lys12 has Lys206 and Val260. |
+| aro8-forward-extracts | PMID:9491082; Urrestarazu et al., pp. 231–232, extract assay, p. 234 and Table 5B on p. 236. | supports | Desalted yeast extracts formed labeled 2-oxoglutarate from labeled glutamate with 2-oxoadipate. Changing from ARO8 to aro8-2 across matched tetrad members gave 158 versus 65 in the aro9-1 pair and 164 versus 80 in the ARO9 pair, in nmol/min/mg protein. This supports an Aro8 contribution in the biosynthetic direction. Both aro8 extracts retained activity. |
+| aro8-substrates | PMID:21982920; #/resultList/result/0/abstractText, substrate screen and absorbance changes | supports | The authors report both 2-oxoadipate and L-aminoadipate as substrates and a spectral change on adding 2-oxoadipate to free enzyme. The abstract names tyrosine in the pH-rate comparisons. It does not measure the share of cellular lysine flux. |
+| aro8-cofactor-model | DOI:10.2210/pdb4je5/pdb; 4JE5 mmCIF, _entity_poly and _atom_site, A PLP601, B and C PMP1000 and D LLP305 | supports | All four chains match P53090 after an N-terminal GHM extension. Chain D models LLP at 305 with its OP1 2.57 Å from Tyr105 OH in chain C. Chains B and C model PMP. Chain A models PLP, although the paper describes ambiguity in the density. |
+| bna3-specificity | PMID:18205391; #/resultList/result/0/abstractText, Bna3p versus Bna7 assignment | supports | The authors distinguish the probable kynurenine aminotransferase Bna3 from the formamidase Bna7. This study does not establish the direction of aminoadipate metabolism. |
+| bna3-plp-model | DOI:10.2210/pdb3b46/pdb; 3B46 mmCIF, _struct_ref, _entity_poly, _refine and _atom_site, LLP271 in A and B, Tyr88 in the partner chain | supports | The 2.00 Å model contains a pyridoxal phosphate adduct at Lys271 in both chains. After an N-terminal AGH extension both polymer sequences match P47039 residues 1–444. LLP271 OP2 lies 2.58 and 2.40 Å from the opposite chain’s Tyr88 OH in chains A and B, respectively. |
+| lys9-apo | DOI:10.2210/pdb2axq/pdb; 2AXQ mmCIF, _entity_poly, _struct_ref, _struct_ref_seq_dif, _pdbx_struct_assembly and _atom_site, chain A, SO4 501–504 | supports | After the 21-residue extension, chain A matches P38999 residues 1–446. The 1.70 Å model contains residues 2–446 and four sulfate ions. The assembly uses two copies of chain A. This structure identifies the tagged reductase but does not establish substrate order. |
+| lys1-reverse-rates | PMID:22243403; Methods S3 and S5, Results S17, Table 2, row V₂/Eₜ and footnote a | supports | The assay monitored NADH oxidation during saccharopine formation. The listed rates per enzyme are 106 s⁻¹ for the C205S comparator, 0.73 for K77M, 3.83 for H96Q and 0.16 for both substitutions. Each variant retains C205S. These rates describe the reverse of lysine synthesis. |
+| lys1-closed-model | DOI:10.2210/pdb3uh1/pdb; 3UH1 mmCIF, _struct_ref, _entity_poly, _struct_ref_seq_dif and _atom_site, chain A, SER205, NAI374, SHR375 | supports | The polymer matches P38998 residues 1–373 except for C205S. The model spans residues 3–369. The Asp227 OD1 to NAI O2B distance is 2.56 Å. SHR atom N lies within 3.7 Å of both Lys77 NZ and His96 NE2. Distances were calculated from the deposited coordinates. |
+| swat-conditions | PMID:26928762; PMC4869835, Results S8, Discovering new peroxisomal proteins, Figure 4a–b discussion and link to Supplementary Table 7 | supports | The authors compared N-terminal reporter colocalization with Pex3-mCherry in glucose with earlier C-terminal calls. A C-terminal tag can mask a targeting signal. The authors caution that microscopy alone can confuse close apposition with colocalization. |
+| swat-lys1-row | DOI:10.1038/nmeth.3795; NIHMS67076-supplement-Table_S7.xlsx, Table S7, A1:E2 and A35:D35 | supports | Row 35 identifies YIR034C as LYS1. The N-terminal tag column reads + and the C-terminal comparison reads − for colocalization with Pex3. Row 1 attributes the C-terminal calls to Huh et al. (2003). |
+| pex3-lysine | PMID:41612055; Košir et al., pp. 3–4 and 6–7, Data analysis, Results and Figures 1e and 2a | supports | The acetate-grown pex3 to wild-type lysine ratio was 1.21 with p = 0.067 across three biological replicates. This exceeds the study’s p-value cutoff of 0.05. The study did not detect lysine pathway intermediates. The whole-cell result cannot establish peroxisomal transport. |
+| sym1-pools | DOI:10.3390/cells12050692; BioC document 10000845, offsets 11093, 11722, 26637 and 27032, Results and Figures 3–4 | supports | The BY4741 comparison reports higher cytoplasmic 2-aminoadipate and saccharopine and lower lysine in sym1Δ cells. Figure 4 reports normalized intensities with n = 3. The study permits a defect at multiple steps. It does not directly measure transport of any of these metabolites. |
+| yhm2-citrate | PMID:20371607; PMC2878499, Results sec15, substrate specificity, and Figure 1A, internal oxoglutarate and oxoadipate | supports | Internal 2-oxoglutarate supported labeled citrate uptake by reconstituted Yhm2. The authors report no exchange with internal 2-oxoadipate under these conditions. This experiment used a different external tracer from the Odc study. |
+| lys-rhea-directions | https://ftp.expasy.org/databases/rhea/tsv/rhea-directions.tsv; Master rows 10020, 11900, 12440, 12601, 12929, 15485, 26101 and 46936, columns 1–4. | supports | The forward biosynthetic transamination uses 12603, the right-to-left form of master 12601. The tagged-protein assay follows 12602 in the opposite direction. Both records have the same four participants with unit coefficients. |
+| aco1-complementation | https://pmc.ncbi.nlm.nih.gov/articles/PMC1196327/; PMC1196327, zmk0090572740003.jpg, Figure 3A–B, cytosolic ω partner. | supports | The Aco1 fusion gave a cytosolic complementation signal above Cyb2 and below the cytosolic control. The reporter ratio cannot be read as the fraction of native homocitrate undergoing dehydration in the cytosol. |
+| aco1-autoradiograph | https://pmc.ncbi.nlm.nih.gov/articles/PMC5540154/; PMC5540154, nihms823192f10.jpg, Figure 10A–B, loading and time series. | supports | The Aco1 autoradiographic band is apparent in both scaffold comparisons and nearly absent on Nfs1 depletion. The assay traces sulfur incorporation in isolated yeast mitochondria. |
+| lys1-binding-sites | https://pmc.ncbi.nlm.nih.gov/articles/PMC3297426/; PMC3297426, nihms351912f2.jpg, Figure 2A–B. | supports | The figure identifies NADH and saccharopine together and places Lys77 and His96 near the modeled substrate. The figure and the deposited coordinates describe the same complex. |
+| yhm2-substrate-panel | https://cdn.ncbi.nlm.nih.gov/pmc/blobs/0d98/2878499/63f3ad2bd003/zbc0271019310001.jpg; PMC2878499, zbc0271019310001.jpg, Figure 1A, oxoadipate, oxoglutarate and citrate bars. | supports | The oxoadipate bar is near background compared with the distinct oxoglutarate and citrate signals. Panel B is a separate inhibition comparison. |
+| lys12-contact-signal | PMID:38377076; PMC10906886, Figure 4E–G legend and Results, paragraph immediately following Figure 4 | supports | The endogenous C-terminal 9×Myc tag masked the Lys12 signal and suppressed the rise in organelle proximity on lysine withdrawal. Restoring the terminal signal rescued the response. The authors did not observe a growth defect from masking the signal. |
+| lys12-contact-means | DOI:10.1371/journal.pbio.3002508; Figure 4F and S1 Data, s027.xlsx, 4F!A2:D121 and 4G!A2:C91, Figure 4F–G and S7 Figure. | supports | With and without supplied lysine, the mean contact fractions were 0.544 and 0.637 in controls and 0.549 and 0.556 with Lys12-9×Myc. The plotted control comparison has p = 0.0033. The masked pair shows little change. In panel G the means were 0.673, 0.567 and 0.651 for the control, masked and restored forms. The six replicate labels per group differ from the legend’s three experiments. |
+| lysine-protein-abundance | PMID:41686312; PMC12904895, Table 1, YDR234W, and Results, Par24 | supports | Lys4 abundance was higher on glucose. The mean estimates were 10,911 copies per cell on glucose and 2,565 on oleate. The whole-cell measurement does not establish peroxisomal residence. |
+| organelle-contact-definition | GO:0160189; #/results/0/definition/text and #/results/0/aspect | supports | The peroxisomal–mitochondrial contact site is defined at the peroxisomal and outer mitochondrial membranes. The assay uses organelle markers and does not resolve the membrane gap. |
+| tether-binding-definition | GO:0160190; #/results/0/definition/text and #/results/0/aspect | supports | This molecular function requires binding that brings the two membranes together. A change in the fraction of neighboring peroxisomes does not alone establish that function. |
+| lys-redox-ratio | PMID:28928432; Results on lysine synthesis, Figure 4B, and Methods on metabolite analysis. / Figure 4B, bottom complemented group, and Discussion on expression of Gpd1-GFP in glucose-grown cells. / Results Sec2, Figure 4B, comparison with the mdh3 gpd1 double deletion | supports | The double mutant had about 81 times the wild-type ratio of saccharopine to lysine in cell extracts. This difference cannot reveal which metabolite moved across the peroxisome membrane. Gpd1-GFP returned the cellular saccharopine to lysine ratio toward the wild-type value in cells lacking both dehydrogenases. The ratio compares a substrate and product of Lys1. It does not quantify the local NAD pool. The reported saccharopine to lysine ratio rose from 0.633 to 51.4 in units of 10⁻³ in the double deletion. The two single deletions gave 1.07 and 1.51 in the same units. These are cellular metabolite ratios, not a direct assay of peroxisomal NAD. |
+| lys-redox-tag | PMID:28928432; Figure 4D–F and Methods, chromosomal Lys1-mCherry. Compare the lys1 control in panel D. | supports | The C-terminal fusion in the mdh3 gpd1 background gave diffuse fluorescence and restored growth without supplied lysine. Deleting LYS1 did not support comparable growth. Loss of the targeting signal and loss of the enzyme have different consequences. |
+| lys-redox-boundaries | PMID:28928432; Figure 1A, nuclear, mitochondrial and peroxisomal boundaries, and Figure 1B, red and black arrows. / Figure 1A, mitochondrial segment, and caption. Compare the purified yeast enzymes and coupled assay reported in PMID 23106124. | supports | The diagram places homocitrate, oxoadipate and saccharopine on paths across organelle boundaries. It identifies no transporter for these arrows. Panel B proposes exchange of small metabolites to move reducing equivalents. The schematic labels both homocitrate dehydration and the subsequent hydration with Lys4. The authors compiled this panel from localization annotations. Their redox experiments did not test either catalyst assignment. |
+| lys-redox-aconitases | PMID:23106124; Results, XML sec5 and Table 1 (tbl1), ScAco1p and ScAco2p rows, including the n.d. footnote / Results, XML sec8, Figure 4 comparison, paragraphs 2–3 / Results, XML sec5, paragraph 3 and Table 1 (tbl1), Lys4p row | supports | The direct assay gave 0.9 U/mg for Aco1 and 4.76 U/mg for Aco2 with homoaconitate, versus 23.7 and 0.005 with aconitate. Neither enzyme gave a detectable rate with homocitrate alone. Absorbance at 240 nm cannot distinguish the alternative hydration products. With glutamate supplied and lysine omitted, either single deletion slowed yeast growth. The defect was stronger for aco2. The double deletion required lysine. Reintroducing ACO2 relieved lysine dependence more effectively than reintroducing ACO1 under the comparison conditions. Lys4 gave 0.29 U/mg with homoaconitate and 0.5 with homoisocitrate. The isolated assay detected no conversion starting from homocitrate. These data support reversible hydration of homoaconitate, with product identity further constrained by the coupled experiment. |
+| lys-redox-strains | DOI:10.1038/s41598-017-11942-2; Supplementary Table 1, p. 2, BY4741 rows for gpd1, mdh3 and the last five strains. | supports | The single and double deletions of the two dehydrogenase genes are in BY4741. The strains with additional loss of PEX3, PEX5 or PEX7 and the strain with chromosomal LYS1-mCherry also derive from BY4741. |
+| lys-redox-growth | PMID:28928432; Results on lysine synthesis, Figure 3A and C. The doubling times in panel C come from three replicates per group. | supports | On glucose without added lysine the mdh3 and gpd1 single mutants grew about as fast as wild type. The double mutant took more than twice as long to double. Added lysine restored growth. |
+| lys-redox-acetate | PMID:40012703; Figure 2a–d and caption, p. 13, and Methods, pp. 23–26, on yeast cultures and MS analysis. | supports | The authors compared acetate-grown BY4741 cells with and without PEX3. The RNA and protein data come from the same samples, with three biological replicates. The 0.05 threshold in Table S1 is nominal. |
+| lys-redox-lysine-responses | DOI:10.15698/mic2025.02.842; Table S1c, A2992:N2992, and Table S1d, row 2991. Compare S1a, B2959:E2959 and M2959:V2959, with S1b, B861:I861. / Table S1c, A3964:N3964, and Table S1d, row 3963. Compare S1a, B3919:E3919 and M3919:V3919, with S1b, B4927:I4927. / Table S1c, A4458:N4458 and S1b, B3283:I3283, YGL154C. Compare Table S1c, YIR034C and YNR050C. | supports | For YIR034C the pex3 to wild-type Lys1 protein ratio was 0.974 (P = 0.676). The LYS1 RNA ratio was 1.080 (P = 0.119). All three log₂ values for the protein group P38998 match between the normalized and imputed columns to six decimal places. For YNR050C the pex3 to wild-type Lys9 protein ratio was 1.000 (P = 0.999). The LYS9 RNA ratio was 1.009 (P = 0.894). All three log₂ values for the protein group P38999 match between the normalized and imputed columns to six decimal places. The row for LYS5 contains a transcript comparison but lacks a protein ratio. The statement about stable pathway protein abundance applies only to quantified proteins. |
+| lys-redox-complementation | PMID:28928432; Figure 3B and E, growth without lysine, and Methods on the Gpd1 constructs. / Results on lysine synthesis and Figure 3D–E. Compare the backgrounds specified in the legend. | supports | In the double mutant the Gpd1 reporter restored growth on glucose. The version lacking the first 21 residues, including the targeting signal, failed to restore it. A version with an added C-terminal targeting signal supported growth. Gpd1-GFP and the activity-impaired K245A fusion gave punctate signals in gpd1 cells. Only the wild-type fusion restored growth without lysine in the double mutant. The images and growth test used different backgrounds. |
+| lys-redox-import | PMID:28928432; Figure 4C, last three rows, and Results comparing import mutants. | supports | A further deletion of PEX5 or PEX3 restored growth without supplied lysine to the mdh3 gpd1 strain. A further deletion of PEX7 did not. This experiment measures growth and cannot establish physical binding. |
+| lys-redox-signal | PMID:28209961; Results for Figure 2A–B, Gpd1-GFP complementation and immunoblot. / Results on Figure 1D–F and Methods on plasmid constructs. | supports | The wild-type fusion supported growth during osmotic stress but the K245A fusion failed despite detectable expression. The assay measures a different phenotype from the lysine requirement and gives no catalytic rate. A reporter lacking the first 21 residues could enter peroxisomes in cells with endogenous Gpd1. The authors infer co-import with a partner. This possibility limits what the truncation alone can establish about targeting. |
+| lys-redox-partner | DOI:10.1038/srep42579; Figure S1D on p. 6 and the legend on p. 2. Panel E is a summary diagram. | supports | In gpd1 cells the Gpd1 reporter missing its N-terminal signal showed puncta with plasmid-borne wild-type Gpd1. Without a partner or with the R270E partner the signal was diffuse. |
+| lys-redox-inference | PMID:28928432; Figure 1A–B and Discussion comparing glucose and oleate. / Discussion, interpretation of Figure 4B–F. Compare the proposed cycles in Figure 1B. | supports | The authors propose two alternative reactions for oxidizing peroxisomal NADH. Mdh3 reduces oxaloacetate and Gpd1 reduces dihydroxyacetone phosphate. The cytosolic enzyme in the glycerol phosphate cycle could be Gpd1 or Gpd2. The authors infer that peroxisomal NAD availability limits Lys1 in the double mutant. The metabolite ratios and localization experiments do not trace individual NAD molecules between enzymes. |
+| lys-redox-pex7 | PMID:28209961; Results, opening paragraph on Gpd1 import and Figure S1A. | supports | The authors report partial overlap between Gpd1-GFP and the peroxisome marker in control cells. This overlap was lost in pex7 and pex21 cells. In pex5 cells Gpd1 still formed puncta but the type 1 marker failed to target. |
+| lys-redox-pex7-control | DOI:10.1038/srep42579; Figure S1A, p. 6, WT, pex7, pex21 and pex5 rows, legend on p. 2. | supports | In the pex7 and pex21 rows the green fusion had a diffuse distribution while HcRed-PTS1 remained punctate. In the pex5 row the red marker was diffuse. The images distinguish failure to target the reporter from failure to target the marker. |
+| lys-redox-lys12 | DOI:10.15698/mic2025.02.842; Table S1c, A3068:N3068, and Table S1d, row 3067. Compare S1a, B3034:E3034 and M3034:V3034, with S1b, B1290:I1290. | supports | For YIL094C the pex3 to wild-type Lys12 protein ratio was 1.021 (P = 0.697). The LYS12 RNA ratio was 1.132 (P = 0.192). All three log₂ values for the protein group P40495 match between the normalized and imputed columns to six decimal places. |
+| lys-redox-contact | PMID:41612055; Košir et al., pp. 4–7, Figure 2c and e, and p. 9, Discussion | supports | The authors report unchanged abundance of lysine biosynthetic proteins and transcripts in the pex3 comparison and did not detect Pls1 in the proteomics dataset. The pathway schematic and the discussion of available NAD do not measure saccharopine movement or a compartment-specific rate. |
+| lys-redox-lys1-terminal | UniProtKB:P38998; #/sequence/value, last nine residues / #/sequence/value, final ten residues | supports | The last nine residues of S288C Lys1 are ARVKRSSRL. They match the yeast segment in the binding experiment. Lys1 and Lys12 both end in SRL, which alone cannot establish that the two proteins are imported alike. The canonical Lys1 sequence ends in CARVKRSSRL. The first residue of this native decapeptide is cysteine, whereas the first residue of the fluorescent binding probe is tyrosine. |
+| lys-redox-lys12-terminal | UniProtKB:P40495; #/sequence/value, C terminus | supports | The S288C Lys12 sequence ends in VVDDVLSRL. Its terminal nine residues differ from the Lys1 peptide used in the Pex5-binding experiment. |
+| lys-redox-pex3-lys1 | PMID:28928432; Figure 4A, second and third rows, and Methods for the N-terminal fusions. | supports | The GFP-Lys1 signal in glucose-grown wild-type cells formed puncta that overlapped the matrix marker. In cells lacking Pex3 the green signal was diffuse. The pex3 row shows the fusion and bright field alone. |
+| lys-redox-variant | PMID:36122347; Methods, Yeast library preparation and automated fluorescence microscopy. Figure 4A legend. / Results on PTS1 import, Figure 4A, category 3, and text describing Supplementary Figure 4C. | supports | The screen compared GFP reporters with a Pex3-mCherry marker in cells expressing wild-type Pex5 or receptor variants. The PTS1 cargo library placed GFP at the N terminus. Images represent a single focal plane. The authors detected no clear reduction of peroxisomal targeting for Lys1, Mdh3 or Cat2 with Pex5 S507D/S523D. Other reporters lost targeting in the same comparison. The cells retained the variant receptor. |
+| lys-redox-affinity | PMID:36122347; Figure 5C, Results reporting dissociation constants and Methods on fluorescence anisotropy. / Fluorescence anisotropy methods and Figure 5A–D legend. / Figure 5C, blue and red curves for ARVKRSSRL. Compare the rounded micromolar value in the Results. | supports | For the fluorescent Lys1 terminal peptide the fitted dissociation constant was 88.81 ± 7.38 nM with wild-type Pex5 and 3.69 µM with the S507D/S523D receptor. Reporter targeting persisted despite the weaker peptide interaction. The Lys1 probe comprised the last nine residues plus an added N-terminal tyrosine and fluorophore. The authors fitted a one-site model and reported three independent experiments for this peptide. They did not measure the affinity of full-length Lys1 here. The plotted fit for the S507D/S523D receptor is 3,686 ± 1,585 nM. The difference from 88.81 ± 7.38 nM in the wild-type comparison is specific to the labeled peptide. |
+| lys-redox-variant-images | DOI:10.1515/hsz-2022-0168; Supplementary Figure 4C, p. 7, Mdh3 and Lys1 columns and adjacent Pex3 channels, and legend on p. 8. / Supplementary Table 5, p. 15, rows SC368, SWAT-GFP library and yMS4585. | supports | Both GFP reporters showed puncta overlapping Pex3 in the wild-type, double alanine and double aspartate receptor backgrounds. The representative fields do not measure how much of each protein entered the matrix. The variant screen used a Pex3-mCherry query and a library of N-terminal GFP fusions. The table separately identifies a query carrying GFP-Mdh3 for the deletion comparison. |
+| lys-redox-competition | PMID:32817524; Figure 2A–C and Results on competition in glucose. Compare the Results introducing Figure 4. / Results on subcellular fractionation and Figure 2D–F, especially the Lys1 comparison in E and F. | supports | The screen compared N-terminal GFP fusions at two amounts of the mCherry-SKL competitor. Lys1, Mdh3 and Cat2 retained peroxisomal targeting under high competition. The authors also report priority on oleate. GFP-Lys1 remained in the organelle pellet under high competition. The authors compared supernatant to pellet ratios from three independent experiments. The pellet retained several organelles, so this comparison alone cannot identify peroxisomes. |
+| lys-redox-signal-fusion | PMID:32817524; Figure 4A–B, Results on the ten-residue fusions and Methods on genomic integration of GFP-PTS1. | supports | GFP bearing the ten C-terminal residues of Lys1 retained targeting when mCherry-SKL was abundant. The Mdh3 terminus did not confer that advantage, even though GFP-Mdh3 retained targeting in the screen. |
+| lys-redox-competition-probe | PMID:32817524; Figure 4C legend and Methods, Protein Purification and Fluorescence Anisotropy. / Fluorescence Anisotropy, explicit peptide composition. Compare the description of Figure 4C in the Results. | supports | The fitted dissociation constant for the Lys1 peptide with full-length yeast Pex5 was 29.3 ± 3.65 nM. The mCherry-SKL peptide gave 9,844 ± 1,177 nM. These values apply only to the labeled peptides. The Results refer to ten C-terminal residues. The Methods specify FITC-YARVKRSSRL for Lys1, including an added tyrosine and nine native residues. The native ten-residue sequence was used in the separate GFP reporter experiment. |
+| lys-redox-pls1 | PMID:35563734; Methods on the mCherry library and Figure 3A–B, Pex3-GFP and Pex11-GFP comparisons. / Results 3.5 and Figure 5A–D. Compare the LYS1 deletion in A–B with C-terminal tagging in C–D. / Results 3.5, Figure 5E–F and text describing the two separate measurements in Supplementary Figure S2. | supports | N-terminal mCherry-Pls1 overlapped Pex3-GFP in the control and pex7 strains. This pattern was lost in pex5 cells. In a separate comparison the red signal filled the interior of peroxisomes outlined by Pex11-GFP. During lysine deprivation, loss of Lys1 or masking its C terminus with GFP prevented peroxisomal targeting of mCherry-Pls1. With lysine present, Pls1 remained cytosolic in the control and in both comparisons. Overexpressed N-terminal GFP-Lys1 promoted Pls1 puncta in the presence of lysine. Without added lysine it increased peroxisomal mCherry-Pls1 signal without a corresponding increase in total reporter abundance. |
+| lys-redox-coimport | PMID:35563734; Results 3.5, hypothesis before Figure 5 and interpretation of panels A–F. / PMC9104712, Results 3.6, Figure 6A–C and captions | supports | The authors considered transport of Pls1 together with Lys1 because Pls1 lacks a recognized type 1 signal. The experiments measured dependence on Lys1 localization. They did not follow the two proteins through the membrane as a complex. Removing YNL097C-B lowered mean GFP-Lys1 fluorescence under lysine deprivation. The authors compared means from three experimental repeats and confirmed the decrease by anti-GFP immunoblotting with histone H3 as loading control. These readouts concern abundance. |
+| lys-redox-lys1-localization | PMID:28928432; Results Sec2, Role of peroxisomal redox shuttles in lysine biosynthesis, Figure 4A | supports | The N-terminal GFP-Lys1 fusion colocalized with HcRed-PTS1 in glucose-grown cells. The corresponding GFP-Lys12 construct did not. The authors attribute its cytosolic signal to interference with the N-terminal mitochondrial targeting sequence. |
+| lys-redox-gpd-reaction | RHEA:11094; Rhea release 142, rh:11092 rh:directionalReaction rh:11094, rh:11094 rh:substrates rh:11092_R and rh:products rh:11092_L. | supports | The approved reductive direction is dihydroxyacetone phosphate + NADH + H(+) =&gt; sn-glycerol 3-phosphate + NAD(+). Charge and element counts balance. Rhea identifies the chemistry independently of its role in yeast. |
+| lys-redox-gpd-annotation | UniProtKB:Q00055; #/comments/1/reaction, including reactionCrossReferences and evidences | supports | The Gpd1 entry links EC 1.1.1.8 to the undirected Rhea reaction 11092. It writes oxidation of sn-glycerol 3-phosphate by NAD on the left-to-right reading. The proposed shuttle uses the reverse direction. The entry cites PMID 8196651 for this assignment. |
+| lys-redox-mdh-reaction | RHEA:21434; Rhea release 142, rh:21432 rh:directionalReaction rh:21434, rh:21434 rh:substrates rh:21432_R and rh:products rh:21432_L. | supports | The approved reductive direction is oxaloacetate + NADH + H(+) =&gt; (S)-malate + NAD(+). Charge and element counts balance. Rhea identifies the chemistry independently of its role in yeast. |
+| lys-redox-mdh-annotation | UniProtKB:P32419; #/comments/0/reaction, including reactionCrossReferences and evidences | supports | The Mdh3 entry links EC 1.1.1.37 to the undirected Rhea reaction 21432. It writes oxidation of (S)-malate by NAD on the left-to-right reading. The proposed shuttle uses the reverse direction. The reaction annotation uses the PROSITE rule PRU10004. The separate SGD activity annotation cites an experiment. |
+| lys-redox-gpd1 | UniProtKB:Q00055; #/primaryAccession, #/organism/taxonId, #/genes/0, #/uniProtKBCrossReferences/30 and #/sequence/length / #/comments/2, #/uniProtKBCrossReferences/47 and /50, and #/comments/6 / #/features/2 and #/sequence/value | supports | The reviewed S288C entry for Gpd1 links YDL022W to SGD:S000002180. Its reference protein contains 391 residues. The Gpd1 entry reports cytoplasmic and peroxisomal pools. SGD cites a direct assay for both cytosol and peroxisome. The curator cautions against confusion with the FAD-dependent Gut2 enzyme. Residue 245 in the 391-residue S288C sequence is lysine. The entry infers its catalytic role by similarity. The yeast growth and localization comparisons tested the K245A variant separately. |
+| lys-redox-fractionation | PMID:28928432; Figure 2B and caption, Results on the Gpd1 reporter in oleate-grown cells. / Figure 2C, fractionation Results and Methods, oleate-grown cells. | supports | Some Gpd1-GFP puncta overlapped HcRed-PTS1 against a diffuse background. The pex3 comparison showed diffuse signal. The display enhanced the ordinary fusion relative to the version with an added targeting signal. Most Gpd1-GFP was in the supernatant. The version with an added C-terminal PTS1 sedimented mainly with the organelle pellet. Both reporters shifted to the supernatant in cells lacking Pex3. Sedimentation alone cannot identify the soluble pool. |
+| lys-redox-blot | DOI:10.1038/s41598-017-11942-2; Supplementary Figure 1, p. 3, full blots for Figure 2C. Compare pellet and supernatant within each lane group. | supports | The anti-GFP blot shows a stronger pellet band for the added-PTS1 reporter than for Gpd1-GFP in the gpd1 background. Neither reporter shows comparable pellet enrichment in the gpd1 pex3 comparison. The Fox3 and Pgk1 blots show different fractionation patterns. |
+| lys-redox-gpd-response | DOI:10.15698/mic2025.02.842; Table S1c, A3249:N3249, and Table S1d, row 3248. Compare S1a, B3212:E3212 and M3212:V3212, with S1b, B111:I111. | supports | For YDL022W the pex3 to wild-type Gpd1 protein ratio was 1.014 (P = 0.756). The GPD1 RNA ratio was 0.732 (P = 0.00299). All three log₂ values for the protein group Q00055 match between the normalized and imputed columns to six decimal places. |
+| lys-redox-protein-context | PMID:41686312; PMC12904895, Methods, Sec3, Sec4 and Sec8, and Results, Par13 / Table 1, YDL022W row for Gpd1, oleate and glucose columns for mean and standard deviation. / Table 1, YDL078C row for Mdh3, oleate and glucose columns for mean and standard deviation. | supports | BY4741 whole-cell lysates from four independent cultures per carbon source were analyzed by LC–MS. The proteomic ruler estimates protein copies per cell. Neither the organelle fraction nor the fraction of active protein was measured. The authors estimated 52,856 ± 7,947 copies of Gpd1 per cell on oleate and 67,723 ± 9,355 on glucose. These whole-cell estimates do not resolve the peroxisomal fraction. The authors estimated 70,443 ± 6,810 copies of Mdh3 per cell on oleate and 32,205 ± 6,860 on glucose. These whole-cell estimates do not resolve the peroxisomal fraction. |
+| lys-redox-control | PMID:36122347; Results following Figure 4 and text describing Supplementary Figure 4E. | supports | Gpd1, a cargo of the type 2 import pathway, showed no change in localization in the Pex5 variant comparison. This control does not establish the identity of its own receptor. |
+| lys-redox-control-image | DOI:10.1515/hsz-2022-0168; Supplementary Figure 4E, Gpd1 and Pex3 columns on p. 7, and legend on p. 8. | supports | The authors included Gpd1 in the Pex5-independent group. Diffuse fluorescence accompanied the punctate signal. The panel compares receptor alleles and contains no PEX7 deletion. |
+| lys-redox-background | DOI:10.1038/srep42579; Table 1 on p. 3, BY4741 and BY4742 rows. Compare Figure S1A and its legend. | supports | Table 1 lists BY4741 derivatives lacking GPD1 in combination with PEX5, PEX7 or PEX21. The figure uses short genotype labels. Several other strains in this table carry a PNC1 reporter. No strain number is assigned to each panel. |
+| lys-redox-activity | PMID:8196651; MED #/resultList/result/0/abstractText, assignment of GPD1 and glycerol response to osmotic stress. | supports | The authors identified GPD1 as encoding a cytosolic NADH-dependent glycerol phosphate dehydrogenase. Loss of GPD1 strongly decreased glycerol production. This work does not address a second protein pool in peroxisomes. |
+| lys-redox-pex3 | UniProtKB:P28795; #/primaryAccession, #/organism/taxonId, #/genes/0, #/uniProtKBCrossReferences/21 and #/sequence/length / #/comments/0/texts/0 and #/comments/3/subcellularLocations/0 | supports | The reviewed S288C entry for Pex3 links YDR329C to SGD:S000002737. Its reference protein contains 441 residues. The reviewed entry places Pex3 at the peroxisomal membrane and links it to peroxisome formation and membrane protein insertion. Loss of this protein can affect matrix enzymes indirectly. |
+| lys-redox-loss | DOI:10.15698/mic2025.02.842; Supplemental PDF, Figure S1a–b, p. 2, and Table S3, p. 8. | supports | The BY4741 control and pex3 strain both grew on acetate. In the deletion strain the authors found no Pex3 band by immunoblot. Plasmid complementation restored the band and growth on oleate. |
+| lys-redox-lysine | PMID:41612055; Košir et al., pp. 3–4 and 6–7, Data analysis, Results and Figures 1e and 2a | supports | The acetate-grown pex3 to wild-type lysine ratio was 1.21 with p = 0.067 across three biological replicates. This exceeds the study’s p-value cutoff of 0.05. The study did not detect lysine pathway intermediates. The whole-cell result cannot establish peroxisomal transport. |
+| lys-redox-pex5 | UniProtKB:P35056; #/primaryAccession, #/organism/taxonId, #/genes/0, #/uniProtKBCrossReferences/25 and #/sequence/length / #/comments/0/texts/0 and #/sequence/value | supports | The reviewed S288C entry for Pex5 links YDR244W to SGD:S000002652. Its reference protein contains 612 residues. Pex5 is a receptor for proteins with a C-terminal type 1 targeting signal. The S288C sequence has serine at positions 507 and 523. This annotation does not identify which possible cargoes bind directly. |
+| lys-redox-mdh3 | UniProtKB:P32419; #/primaryAccession, #/organism/taxonId, #/genes/0, #/uniProtKBCrossReferences/22 and #/sequence/length / #/comments/2, #/uniProtKBCrossReferences/36–37 and #/sequence/value / #/sequence/value, final ten residues. Compare PMID 36122347, Figure 4A. / #/uniProtKBCrossReferences/38 and #/comments/3 | supports | The reviewed S288C entry for Mdh3 links YDL078C to SGD:S000002236. Its reference protein contains 343 residues. The 343-residue S288C Mdh3 ends in SKL. SGD records direct assay evidence for a peroxisomal location and specifically for the matrix. This annotation distinguishes Mdh3 from the mitochondrial and cytosolic isozymes. S288C Mdh3 ends in KSFILDSSKL. The last nine residues match the Mdh3 row in the Pex5 receptor comparison. SGD attributes NAD-dependent L-malate dehydrogenase activity to Mdh3 on the basis of PMID 1447211. The annotation identifies an activity, without specifying a flux direction during lysine synthesis. |
+| lys-redox-mdh3-loss | PMID:36122347; Results following Figure 4A and Methods, Yeast library preparation, separate GFP-Mdh3 comparison in Supplementary Figure 4D. | supports | GFP-Mdh3 was cytosolic when PEX5 or PEX8 was deleted. This comparison used separate control and deletion strains. The receptor variant that retained targeting differs from loss of Pex5. |
+| lys-redox-mdh3-response | DOI:10.15698/mic2025.02.842; Table S1c, A3230:N3230, and Table S1d, row 3229. Compare S1a, B3194:E3194 and M3194:V3194, with S1b, B891:I891. | supports | For YDL078C the pex3 to wild-type Mdh3 protein ratio was 0.979 (P = 0.752). The MDH3 RNA ratio was 1.088 (P = 0.126). All three log₂ values for the protein group P32419 match between the normalized and imputed columns to six decimal places. |
+| lys-redox-purified | PMID:1447211; MED #/resultList/result/0/abstractText, purification, gene identification and immunochemical analysis. / MED #/resultList/result/0/abstractText, acetate growth and triple disruption. | supports | Mdh3 was purified from a haploid yeast strain lacking functional MDH1 and MDH2. The cloned sequence encodes 343 residues and ends in SKL. Immunochemical evidence supported organelle localization. This description does not identify the assay strain as S288C. In acetate-grown yeast Mdh3 contributed about one tenth of cellular malate dehydrogenase activity. Disrupting all three MDH genes removed detectable activity. This is a whole-cell comparison and does not measure reduction of oxaloacetate during lysine synthesis. |
+| lys-redox-deletion-image | DOI:10.1515/hsz-2022-0168; Supplementary Figure 4D, p. 7, and Supplementary Table 5, p. 15, rows for yMS4585, pex5, pex8 and yMS116. | supports | GFP-Mdh3 overlapped Pex3 in control cells. Diffuse green signal replaced the puncta after loss of Pex5 or Pex8, while the red marker remained punctate. The deletion comparisons used a GFP-Mdh3 query strain and the mini peroxisome deletion library. |
+| lys-redox-carbon | PMID:28928432; Figures 2D–E and 3A–C and Discussion on the effect of carbon source. | supports | Gpd1-GFP restored lysine-independent growth on glucose. On oleate the loss of Mdh3 alone impaired growth. The authors assigned a larger role to Mdh3 under the latter condition. |
+| lys-redox-model | gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2; ./YeastPathways_LYSINE-AMINOAD-PWY-2.json#/facts/44; endpoint types: /individuals/111/type; /individuals/46/type | supports | The model asserts gomodel:1.5.1.7-RXN RO:0002333 gomodel:YIR034C-MONOMER_1.5.1.7-RXN_controller. |
+| lys-redox-lys1-reaction | RHEA:12441; Rhea 142 RDF, rh:12441 rh:substrates rh:12440_L and rh:products rh:12440_R. Master rh:12440 rh:directionalReaction rh:12441. | supports | The approved reaction uses master 12440 from side L to side R. Its equation is L-saccharopine + NAD(+) + H2O =&gt; L-lysine + 2-oxoglutarate + NADH + H(+). |
+| lys-redox-receptors | DOI:10.15698/mic2025.02.842; Table S1c, A8:N8, and Table S1d, row 7. Compare S1a, B7:E7 and M7:V7, with S1b, B217:I217. / Table S1a, B166:E166 and M166:V166, S1b, B1926:I1926, and S1c, A169:N169. | supports | For YDR244W the pex3 to wild-type Pex5 protein ratio was 2.735 (P = 3.75e-05). The PEX5 RNA ratio was 1.184 (P = 0.0143). All three log₂ values for the protein group P35056 match between the normalized and imputed columns to six decimal places. The estimated Pex7 ratio is 1.52 with nominal P = 0.017, but one of three pre-imputation protein values is missing. The PEX7 transcript comparison has P = 0.302. This comparison does not measure Pex7 activity. |
+| lys-redox-receptor-copies | PMID:41686312; Table 1, YDR244W row for Pex5, oleate and glucose columns for mean and standard deviation. / Table 1, YDR142C row for Pex7, oleate and glucose columns for mean and standard deviation. | supports | The authors estimated 274 ± 54 copies of Pex5 per cell on oleate and 49 ± 18 on glucose. These whole-cell estimates do not resolve the peroxisomal fraction. The authors estimated 407 ± 156 copies of Pex7 per cell on oleate and 395 ± 76 on glucose. These whole-cell estimates do not resolve the peroxisomal fraction. |
+| lys-redox-pex7-identity | UniProtKB:P39108; #/primaryAccession, #/organism/taxonId, #/genes/0, #/uniProtKBCrossReferences/26 and #/sequence/length / #/comments/0/texts/0 and #/comments/3/subcellularLocations | supports | The reviewed S288C entry for Pex7 links YDR142C to SGD:S000002549. Its reference protein contains 375 residues. Pex7 recognizes an N-terminal type 2 targeting signal. The entry places the receptor in the cytosol and peroxisome matrix. It describes a route distinct from Pex5 recognition of a C-terminal signal. |
+| lys-redox-collection | https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&amp;format=json&amp;fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_cofactor%2Corganism_id%2Ccc_caution; Reviewed S288C collection, UniProtKB 2026_03, #/results/901, 2362, 1555, 802 and 1143. Compare the individual entries in 2026_04. | supports | Mdh3, Gpd1, Pex7, Pex3 and Pex5 each have a unique match among 6,733 reviewed entries. The SGD identifiers and gene names agree with the individual records. The reference strain supplies identities and sequences. The experimental strains are recorded separately. |
+| lys-redox-directions | https://ftp.expasy.org/databases/rhea/tsv/rhea-directions.tsv; Rhea release 142, master rows 11092, 21432 and 12440, columns RHEA_ID_RL and RHEA_ID_LR. | supports | The first two reverse directions are 11094 and 21434. They consume NADH and a proton. Direction 12441 of the third master consumes NAD and produces NADH and a proton. Cancellation in a summed equation is compatible with cofactor recycling but cannot demonstrate transfer in a cell. |
+| lys-redox-scheme | https://cdn.ncbi.nlm.nih.gov/pmc/blobs/35e4/5605654/c136cb06145e/41598_2017_11942_Fig1_HTML.jpg; Panels A and B, compartment outlines and arrows. | supports | The diagram places homocitrate, oxoadipate and saccharopine on paths across organelle boundaries. It identifies no transporter for these arrows. Panel B proposes exchange of small metabolites to move reducing equivalents. The authors propose two alternative reactions for oxidizing peroxisomal NADH. Mdh3 reduces oxaloacetate and Gpd1 reduces dihydroxyacetone phosphate. The cytosolic enzyme in the glycerol phosphate cycle could be Gpd1 or Gpd2. |
+| lys-redox-gpd-image | https://cdn.ncbi.nlm.nih.gov/pmc/blobs/35e4/5605654/3b35327ac782/41598_2017_11942_Fig2_HTML.jpg; Panels B and C, fluorescence and pellet to supernatant comparisons. | supports | Some Gpd1-GFP puncta overlapped HcRed-PTS1 against a diffuse background. The pex3 comparison showed diffuse signal. The display enhanced the ordinary fusion relative to the version with an added targeting signal. Most Gpd1-GFP was in the supernatant. The version with an added C-terminal PTS1 sedimented mainly with the organelle pellet. Both reporters shifted to the supernatant in cells lacking Pex3. Sedimentation alone cannot identify the soluble pool. |
+| lys-redox-rescue-image | https://cdn.ncbi.nlm.nih.gov/pmc/blobs/35e4/5605654/6ec820b9891f/41598_2017_11942_Fig3_HTML.jpg; Panels A through E, growth and microscopy. | supports | On glucose without added lysine the mdh3 and gpd1 single mutants grew about as fast as wild type. The double mutant took more than twice as long to double. Added lysine restored growth. In the double mutant the Gpd1 reporter restored growth on glucose. The version lacking the first 21 residues, including the targeting signal, failed to restore it. A version with an added C-terminal targeting signal supported growth. Gpd1-GFP and the activity-impaired K245A fusion gave punctate signals in gpd1 cells. Only the wild-type fusion restored growth without lysine in the double mutant. The images and growth test used different backgrounds. |
+| lys-redox-mislocalization | https://cdn.ncbi.nlm.nih.gov/pmc/blobs/35e4/5605654/7edeed1d2f83/41598_2017_11942_Fig4_HTML.jpg; Panels A through F, reporters, metabolite ratio and growth. | supports | The GFP-Lys1 signal in glucose-grown wild-type cells formed puncta that overlapped the matrix marker. In cells lacking Pex3 the green signal was diffuse. The pex3 row shows the fusion and bright field alone. A further deletion of PEX5 or PEX3 restored growth without supplied lysine to the mdh3 gpd1 strain. A further deletion of PEX7 did not. This experiment measures growth and cannot establish physical binding. The C-terminal fusion in the mdh3 gpd1 background gave diffuse fluorescence and restored growth without supplied lysine. Deleting LYS1 did not support comparable growth. Loss of the targeting signal and loss of the enzyme have different consequences. |
+| lys-redox-cargo | https://cdn.ncbi.nlm.nih.gov/pmc/blobs/80ea/9929924/795af3625a89/j_hsz-2022-0168_fig_004.jpg; Panel A, category 3, Lys1, Mdh3 and Cat2. | supports | The authors detected no clear reduction of peroxisomal targeting for Lys1, Mdh3 or Cat2 with Pex5 S507D/S523D. Other reporters lost targeting in the same comparison. The cells retained the variant receptor. |
+| lys-redox-curve | https://cdn.ncbi.nlm.nih.gov/pmc/blobs/80ea/9929924/6519216b01f0/j_hsz-2022-0168_fig_005.jpg; Panel C, fitted constants and the sequence of the Lys1 terminus. | supports | The plotted fit for the S507D/S523D receptor is 3,686 ± 1,585 nM. The difference from 88.81 ± 7.38 nM in the wild-type comparison is specific to the labeled peptide. |
+
+## Limits And Additional Notes
+
+- The historical fractions lack sequence assignments. The three preparations assayed with aminoadipate have named yeast open reading frames but their exact sequences, tag positions and expression host strains remain unspecified.
+- The tagged-protein assay measures glutamate production. The SGD direct-assay annotations refer to that study. The separate forward comparison follows labeled 2-oxoglutarate formation in desalted extracts. Neither assay quantifies Aro8 flux in S288C.
+- The trapping study detected a derivative indirectly. The separate Lys2 fragment study was inspected through its indexed abstract. Neither result establishes donor exclusivity for full-length Lys2.
+- The tagged synthase abstracts do not establish the isoform for every preparation. Metal sensitivity and inferred cofactor annotations cannot establish a physiological metal requirement. The Lys12 paper disagrees internally on the position of a substitution.
+- An apo Lys9 model provides no substrate pose. The Lys1 C205S complex contains NADH and saccharopine, and its variant rates measure saccharopine synthesis. These observations do not measure peroxisomal lysine production.
+- Reporter targeting varies with tag position and growth condition. A change in a pool or a redox rescue cannot identify the membrane crossed by a metabolite. The triple carrier phenotype, mitochondrial fractions and proteoliposome assays each cover different questions.
+- The contact study reports three experiments in the Figure 4 legend. The 4F and 4G sheets have six replicate labels. The means use all 30 values per group. The number of independent cultures is uncertain. The binding partners and any metabolites crossing this interface remain unidentified.
+- The two dehydrogenases can each balance the NAD, NADH and proton terms of Lys1 cleavage. This calculation and the cellular rescue phenotypes do not establish rates, a shared cofactor pool or transfer between enzyme molecules.
+- The binding measurements use fluorescent probes with nine native residues. GFP with a native ten-residue tail, a full-length tagged protein and a peptide are distinct constructs. The competition and receptor substitution studies give separate affinity estimates.
+- The acetate deletion comparisons and the glucose and oleate copy estimates have different baselines. The Pex7 protein comparison includes an imputed value. The Mdh3 purification and Gpd1 enzyme reports are used at indexed abstract scope.
+- Restoration of Gpd1 activity and redirection of Lys1 give independent evidence for a redox constraint. Neither phenotype identifies the route taken by saccharopine. The mitochondrial transfers also remain open.
+- Historical evidence remains in the linked immutable predecessor. Current counts and access statements refer only to this inspected revision.
+
+## Complete Structured Record
+
+The sibling review.yaml is authoritative.
+
+```yaml
+schema_version: 1.0.0
+review_id: 20261220T103054Z-yeast-lysine-import-and-peroxisomal-redox
+kind: record
+repository: CultureBotAI/PathwayMech
+title: Scientific successor review of L-lysine biosynthesis IV
+started_at: '2026-12-20T10:30:50.464578Z'
+finished_at: '2026-12-20T10:30:54.468049Z'
+reviewer:
+  identity: codex
+  kind: agent
+  model: gpt-6
+  independence: self_review
+  independence_basis: The same agent curated and reassessed this record; no independent
+    or human approval is claimed.
+skill: review-yaml-record via curate-causal-graphs
+completion: completed
+verdict: needs_curation
+scientific_review: true
+summary: The yeast lysine graph links Lys1 targeting to two possible routes for regenerating
+  NAD. Localization, binding and genetic rescue support a redox constraint, while
+  metabolite delivery between compartments remains unresolved.
+source:
+  git_revision: a399e5a39d992ed1fd7f184045623c0b8d9232d8
+  state: working_tree
+  inputs:
+  - path: conf/identifier_sources.json
+    sha256: 00a33ced7e572adac6c0c5c58206de15c173735d616d404916372eddb089358e
+    role: context
+  - path: data/identifier_authorities/ontology.json
+    sha256: 13af76ce8a601f3ca5c5be41a34214c4055385a86ae44c05091cc10919b37845
+    role: context
+  - path: data/identifier_authorities/sources.json
+    sha256: dd62b7fbee0a6b833401581949dc4eea7a942aa581f568ea8da024d21f69a01e
+    role: context
+  - path: data/pathways/l-lysine-biosynthesis-iv.yaml
+    sha256: 107c462fee049410906cc908244b237a048d103bf88338a1c7622fe707b2e7c8
+    role: target
+  - path: docs/CAUSAL_GRAPHS.md
+    sha256: b20616d4c3504a1b2bfa4f0e044772467932c23b0c5a6827490eb14dce7e8230
+    role: context
+  - path: research/causal_graphs/2026-12-10/yeast-compartments-and-substrate-evidence-1220-application.json
+    sha256: 8053648e6437bf31e887af637b8db75c96884451a980e8ee7164ef1345e6a608
+    role: context
+  - path: reviews/structured/20261219T152806Z-yeast-lysine-compartments-and-forward-transamination/review.yaml
+    sha256: 3c05eef3049cb78c527a2c646212240b335fc7fde11d0d9d75512dea688d412c
+    role: context
+  - path: src/pathwaymech/kgx.py
+    sha256: d74a41ee95659b8c2beab578e29f63568b8dfe761f050faabde27c1c4a9f9856
+    role: context
+  - path: src/pathwaymech/reaction_mechanisms.py
+    sha256: 6b9efe0e147ba6356fd7a686bbc8f6325902224f15bcf62ee08a974c37a28d07
+    role: context
+  - path: src/pathwaymech/schema.py
+    sha256: 6bb972fb00127699599edb26c21c5b5115dc5bbb8e20597e218c0e34fa5fba17
+    role: context
+  - path: src/pathwaymech/schema/pathwaymech.yaml
+    sha256: d34c1af555125f17f65b91beb47fd16d3ecf69cbaa7ebda5acbacf0d1d28077b
+    role: context
+targets:
+- target_id: gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2
+  path: data/pathways/l-lysine-biosynthesis-iv.yaml
+  label: L-lysine biosynthesis IV
+  kind: maintained
+  owner_paths:
+  - repository: CultureBotAI/PathwayMech
+    path: data/pathways/l-lysine-biosynthesis-iv.yaml
+    role: maintained pathway record
+scope:
+  description: Complete exact maintained microbial record and generated projection,
+    including claim-specific evidence and all predecessor findings.
+  selection: One exact microbial record with source-bound mechanistic or structural
+    evidence changes in the current curation commit.
+  coverage: full
+  population_size: 1
+  reviewed_target_ids:
+  - gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2
+checks:
+- check_id: gate-1
+  name: just render-pages
+  command: just render-pages
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Completed successfully on the applied inputs. Scientific evidence is assessed
+    separately.
+  target_ids:
+  - gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2
+- check_id: gate-2
+  name: just sssom-export
+  command: just sssom-export
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Completed successfully on the applied inputs. Scientific evidence is assessed
+    separately.
+  target_ids:
+  - gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2
+- check_id: gate-3
+  name: just kgx-export --output-dir .temp/causal-graphs-2026-12-10/yeast-compartments-and-substrate-evidence-1220/kgx
+  command: just kgx-export --output-dir .temp/causal-graphs-2026-12-10/yeast-compartments-and-substrate-evidence-1220/kgx
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Completed successfully on the applied inputs. Scientific evidence is assessed
+    separately.
+  target_ids:
+  - gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2
+- check_id: gate-4
+  name: just lint
+  command: just lint
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Completed successfully on the applied inputs. Scientific evidence is assessed
+    separately.
+  target_ids:
+  - gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2
+- check_id: gate-5
+  name: just validate-strict
+  command: just validate-strict
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Completed successfully on the applied inputs. Scientific evidence is assessed
+    separately.
+  target_ids:
+  - gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2
+- check_id: gate-6
+  name: just check-identifiers
+  command: just check-identifiers
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Completed successfully on the applied inputs. Scientific evidence is assessed
+    separately.
+  target_ids:
+  - gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2
+- check_id: gate-7
+  name: just validate-history
+  command: just validate-history
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Completed successfully on the applied inputs. Scientific evidence is assessed
+    separately.
+  target_ids:
+  - gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2
+- check_id: gate-8
+  name: just check-pages
+  command: just check-pages
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Completed successfully on the applied inputs. Scientific evidence is assessed
+    separately.
+  target_ids:
+  - gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2
+- check_id: gate-9
+  name: just validate
+  command: just validate
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Completed successfully on the applied inputs. Scientific evidence is assessed
+    separately.
+  target_ids:
+  - gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2
+- check_id: full-suite
+  name: just test
+  command: just test
+  status: passed
+  required: true
+  exit_code: 0
+  summary: 8448 passed, 3 skipped, 22 warnings in 9386.25s (2:36:26)
+  target_ids:
+  - gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2
+- check_id: diff-check
+  name: git diff --check
+  command: git diff --check
+  status: passed
+  required: true
+  exit_code: 0
+  summary: No whitespace errors.
+  target_ids:
+  - gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2
+evidence:
+- evidence_id: native
+  kind: record_content
+  reference: data/pathways/l-lysine-biosynthesis-iv.yaml
+  locator: Complete maintained record and all edge-local evidence/qualifiers.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+  support: supports
+  snapshot_sha256: 107c462fee049410906cc908244b237a048d103bf88338a1c7622fe707b2e7c8
+  summary: The record has 175 top-level edges and 97 references. Restoring Gpd1 activity
+    and redirecting Lys1 each relieved the growth defect in the double mutant. Pex7
+    loss had a different effect from Pex3 or Pex5 loss. The Pex5 comparison separates
+    reduced peptide affinity from preserved reporter targeting. Binding and colocalization
+    alone do not show that Pls1 travels with Lys1.
+- evidence_id: predecessor
+  kind: record_content
+  reference: reviews/structured/20261219T152806Z-yeast-lysine-compartments-and-forward-transamination/review.yaml
+  locator: Exact immutable predecessor findings, supporting observations and limitations.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+  support: context_only
+  snapshot_sha256: 3c05eef3049cb78c527a2c646212240b335fc7fde11d0d9d75512dea688d412c
+  summary: Keep the transfer finding open. The shared saccharopine intermediate establishes
+    reaction order without specifying a membrane crossing. Retain the three local
+    reaction assignments and four cofactor connections as predictions. The peroxisomal
+    effects on lysine synthesis neither identify a carrier for saccharopine nor resolve
+    the earlier mitochondrial exchanges.
+- evidence_id: projection
+  kind: record_content
+  reference: Final generated record page and KGX export for gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2
+  locator: .temp/causal-graphs-2026-12-10/yeast-compartments-and-substrate-evidence-1220/final-projection-reading.json
+    and .temp/causal-graphs-2026-12-10/yeast-compartments-and-substrate-evidence-1220/final-output-checks.json
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+  support: supports
+  summary: The final page matches the reviewed preview with the dated history added.
+    The exported evidence, coefficients and endpoint qualifiers match the updated
+    record. The source mappings are unchanged. The primary and auxiliary source files
+    are distinguished by their checksums.
+- evidence_id: source-bindings
+  kind: record_content
+  reference: research/causal_graphs/2026-12-10/yeast-compartments-and-substrate-evidence-1220-application.json
+  locator: Record-specific candidate, primary/structured-source and local catalog
+    bindings, implementation scope and source-access limits.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+  support: supports
+  snapshot_sha256: 8053648e6437bf31e887af637b8db75c96884451a980e8ee7164ef1345e6a608
+  summary: Restoring Gpd1 activity and redirecting Lys1 each relieved the growth defect
+    in the double mutant. Pex7 loss had a different effect from Pex3 or Pex5 loss.
+    The Pex5 comparison separates reduced peptide affinity from preserved reporter
+    targeting. Binding and colocalization alone do not show that Pls1 travels with
+    Lys1.
+- evidence_id: odc-reconstitution
+  kind: primary_source
+  reference: PMID:11013234 https://doi.org/10.1074/jbc.M004332200
+  locator: Methods pp. 1916–1917, Fig. 3 and Table I p. 1918, Fig. 4 and Table II
+    p. 1919, Table IV p. 1920.
+  snapshot_sha256: 21b98239de95cf3bdee686f74c3fb354292f69b5bd9d1f940e1fdf4de291ef0c
+  support: supports
+  summary: Separate His6-tagged carriers purified from yeast mitochondria each supported
+    uptake of labeled oxoglutarate when oxoadipate was inside. The two preparations
+    gave 85.0 and 22.1 mmol/min/g protein, versus 0.4 and 0.2 without internal organic
+    substrate. Inhibition constants specifically describe competition with external
+    oxoglutarate.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: odc-compartment
+  kind: primary_source
+  reference: PMID:11013234 https://doi.org/10.1074/jbc.M004332200
+  locator: Native mitochondrial immunoblot, Fig. 1 and Fig. 2 with Aac2p and mitochondrial
+    Hsp70 fractionation controls, pp. 1917–1918.
+  snapshot_sha256: 21b98239de95cf3bdee686f74c3fb354292f69b5bd9d1f940e1fdf4de291ef0c
+  support: supports
+  summary: Antibody detection and fractionation establish native inner-membrane localization
+    in YPH499. The same study distinguishes the proteins purified from individual
+    expression plasmids.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: yeast-growth-rescue
+  kind: primary_source
+  reference: PMID:28784321 https://pubmed.ncbi.nlm.nih.gov/28784321/
+  locator: NCBI PubMed XML, author abstract, conditional growth on 2% glucose in lysine-prototroph
+    YPH499 derivatives.
+  snapshot_sha256: 342f24b113739acdb27c3947012a2f799f5dd6124b471734ced56188afcbcddf
+  support: supports
+  summary: Combined loss of YHM2, ODC1 and ODC2 caused a lysine growth defect, whereas
+    the single yhm2 and double odc1 odc2 genotypes retained growth. Lysine rescued
+    the triple mutant and 2-aminoadipate was partially effective.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: s288c-odc1
+  kind: database
+  reference: UniProtKB:Q03028
+  locator: Reviewed full-length entry, proteinDescription, gene/locus, organism, sequence
+    and FUNCTION/SUBCELLULAR LOCATION.
+  snapshot_sha256: e892f65eed92d690f0fc62e3fe4f4e14947103297e0fc227df4a55cc3a7e592b
+  support: supports
+  summary: ODC1 maps to YPL134C and the S288C reference protein is 310 residues.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: s288c-odc2
+  kind: database
+  reference: UniProtKB:Q99297
+  locator: Reviewed full-length entry, proteinDescription, gene/locus, organism, sequence
+    and FUNCTION/SUBCELLULAR LOCATION.
+  snapshot_sha256: 50737edfac5b74ae8016befbf238894434810ac6355220c20e9b24ec0bc275d6
+  support: supports
+  summary: ODC2 maps to YOR222W and the S288C reference protein is 307 residues.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: transport-process
+  kind: database
+  reference: GO:1990551 https://www.ebi.ac.uk/QuickGO/term/GO:1990551
+  locator: Original QuickGO definition and PMID:11013234 definition xref.
+  snapshot_sha256: 86e3b2e97962f332df8968d8857f12e78b62b86f436abf9b727b8e0fe95544d3
+  support: supports
+  summary: The process term includes movement into or out of a mitochondrion. The
+    term alone does not determine net flux.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: transport-function
+  kind: database
+  reference: GO:0005310 https://www.ebi.ac.uk/QuickGO/term/GO:0005310
+  locator: Original QuickGO name, definition and term status.
+  snapshot_sha256: 946d81ea4192e8f34aa840cfbb8066d0524582ba2244309ce1dfe8115fcb78cc
+  support: supports
+  summary: Dicarboxylic acid transmembrane transporter activity specifies movement
+    across a membrane. Vesicle measurements identify the particular substrates in
+    this record.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: hcs-native-fractions
+  kind: primary_source
+  reference: PMID:9099739
+  locator: Primary publisher PDF, pp. 10840–10845. Figures 1 and 3–8. Nuclear lanes,
+    expression clones 9 and 20, DAPI and membrane/nuclear fractions.
+  support: supports
+  snapshot_sha256: 65be38dbe9d2b8a71579e1183af806c5d9e44d44f3d382767e5167629035e270
+  summary: The 47- and 49-kDa bands corresponding to Lys20 and Lys21 were predominantly
+    nuclear. Antibodies had differing selectivities, and the high-density membrane
+    fraction could contain nuclear fragments.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: lys20-targeting-rescue
+  kind: primary_source
+  reference: PMID:20810648
+  locator: Primary publisher PDF, pp. 1907–1908, Figures 4C and 5A/B. Microscopy and
+    plasmid methods on pp. 1910–1911.
+  support: supports
+  snapshot_sha256: 133f349f3d6263951cca048c3fb08b980c53e4eddc0c2bf4a22badbe7d884049
+  summary: Cytoplasm-enriched ΔC10 and NES Lys20 constructs supported lysine-independent
+    growth, as did wild-type Lys20. The separate R31A and E155A variants and empty-vector
+    control did not rescue growth.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: lys20-genotypes
+  kind: primary_source
+  reference: PMID:20810648, Supplemental Table S1
+  locator: Publisher Word document. Strain LPY11411, complementing transformants LPY13837,
+    LPY15138 and LPY15227, and pRS202 derivative rows.
+  support: supports
+  snapshot_sha256: a12d9e0a3d5a7ddf745bf175278c632adfa35f6f4e2b5312baf6f53e20d09b18
+  summary: The W303 double-deletion strain received distinct plasmids carrying the
+    wild-type, ΔC10 or NES Lys20 constructs. The two active-site variants are separately
+    cataloged.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: hcs-mito-purification
+  kind: primary_source
+  reference: DOI:10.1016/j.celrep.2017.06.014
+  locator: Original Table S1, Results - Summary of Study, rows 1082 and 1137, columns
+    AT, AV, AW and independent profiling in AO–AR.
+  support: supports
+  snapshot_sha256: 6ba5e58d420dccfa4369e75ce1c33796197fb236ac579bf43088004443da64e7
+  summary: Mean log2 purified/crude mitochondrial ratios were −1.83045 for Lys21 and
+    −1.71312 for Lys20 across four replicates. Both were Class 3, with no high-confidence
+    mitochondrial assignment.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: hcs-gfp-conditions
+  kind: primary_source
+  reference: DOI:10.1093/nar/gkt933
+  locator: LoQAtE laboratory Proteome Summary workbook, Sheet1, rows 240 and 3729,
+    including the six localization columns.
+  support: supports
+  snapshot_sha256: 9ad7901893ba0cc015d941a9f25540f041d9131f59bf1b92dd8f83000a0e43e7
+  summary: The Lys20 reporter was nuclear in all six conditions. The Lys21 reporter
+    was cytosolic after DTT, peroxide or starvation and below threshold in the other
+    three conditions.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: lys21-issuer-inference
+  kind: database
+  reference: UniProtKB:Q12122
+  locator: Version 205, SUBCELLULAR LOCATION /comments/5/subcellularLocations/0, and
+    GO cross-references for nucleus and mitochondrion.
+  support: supports
+  snapshot_sha256: 113b7d1a4351ecc8b4e054f4ce99a2a83101fa3088b9f7cca631f4c20e5aae5b
+  summary: The reviewed mitochondrial annotation uses curator inference ECO:0000305.
+    The GO mitochondrion IEA is derived from UniProtKB-SubCell. The quantitative mitochondrial
+    fractionation and nuclear data have separate provenance.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: aconitase-substitutions
+  kind: primary_source
+  reference: PMID:23106124
+  locator: Results, sections 6 and 7 of the publisher XML, Table 1, Figure 3 and the
+    paragraph following the figure. See also Experimental procedures, section 26.
+  snapshot_sha256: e94acef71d3565c9573458d08d460e98af470a29bd69e63f57d7a716d0f77649
+  support: supports
+  summary: Yeast Lys12 served as the reporter for homoisocitrate. The authors report
+    conversion from homocitrate with yeast aconitases and Lys4. The plotted example
+    uses other upstream proteins.
+  accessed_at: '2026-12-17T21:41:19.069950Z'
+- evidence_id: aconitase-deletions
+  kind: primary_source
+  reference: PMID:23106124
+  locator: Results, section 8 of the publisher XML, Figure 4 and the single and double
+    deletion comparisons.
+  snapshot_sha256: e94acef71d3565c9573458d08d460e98af470a29bd69e63f57d7a716d0f77649
+  support: supports
+  summary: With glutamate supplied, both single mutants grew more slowly without lysine.
+    The effect was greater for aco2. The double mutant required lysine.
+  accessed_at: '2026-12-17T21:41:19.069950Z'
+- evidence_id: lys1-redox
+  kind: primary_source
+  reference: PMID:28928432
+  locator: Results, Role of peroxisomal redox shuttles in lysine biosynthesis, Figure
+    4B–F and the amino acid analysis methods.
+  snapshot_sha256: e7abf4105cdbb396e1dcc8162ea7b383a4c6f7fbb17b92f89f71fe97fa8ccdbc
+  support: supports
+  summary: The double mutant lacking MDH3 and GPD1 had a much higher whole-cell saccharopine-to-lysine
+    ratio than either single mutant or wild type. Blocking PTS1 import or tagging
+    the C terminus of Lys1 restored growth without added lysine. Blocking PTS2 import
+    did not restore growth.
+  accessed_at: '2026-12-17T21:41:19.069950Z'
+- evidence_id: saccharopine-ii
+  kind: primary_source
+  reference: PMID:14304864
+  locator: Jones and Broquist (1965), pp. 2533–2535, Tables III–VII, Figure 2 and
+    reactions a and b.
+  snapshot_sha256: 26ec81b429fa292ba38c5f6e8ad9464e3313aa62fee69bd54e49a705a2d79759
+  support: supports
+  summary: With labeled aminoadipate, ly-1 gave 98% in saccharopine and 0% in lysine
+    under the authors’ L-isomer assumption. Table IV and its accompanying text differ
+    on the label position. The ly-1 and ly-9X extracts had reciprocal activity losses
+    in reverse-direction assays. In a separate experiment, labeled semialdehyde gave
+    a product matching authentic saccharopine by chromatography, electrophoresis and
+    cocrystallization.
+  accessed_at: '2026-12-17T21:41:19.069950Z'
+- evidence_id: saccharopine-iii
+  kind: primary_source
+  reference: PMID:4380448
+  locator: Jones and Broquist (1966), p. 3430, Summary and equation 1, pp. 3432–3433,
+    Figure 2 and Tables II–III.
+  snapshot_sha256: f0ddfba55388b4306b972057779c9ae6066844d37ab236b1a4cb50293b354a20
+  support: supports
+  summary: The yeast reductase used the semialdehyde and glutamate to form saccharopine.
+    Replacing NADPH with NADH reduced the absorbance change from 0.460 to 0.044 per
+    minute. Glutamate label appeared in saccharopine. The text and the Table III legend
+    differ on the enzyme fraction. The Summary links the two reactions through saccharopine,
+    while the reported reductase assays measure one reaction at a time.
+  accessed_at: '2026-12-17T21:41:19.069950Z'
+- evidence_id: saccharopine-iv
+  kind: primary_source
+  reference: PMID:4287986
+  locator: Saunders and Broquist (1966), pp. 3435–3438, equations 1–2, Figure 2, Tables
+    II and IV, and Coenzyme Specificity.
+  snapshot_sha256: 89546d36bd66ddbf28a7bb9dc89e27965c86f5f176ce8bd56213d68d15df6423
+  support: supports
+  summary: Figure 2 shows lysine formation from saccharopine and a separate reverse
+    reaction. Table II measures reverse consumption of lysine, 2-oxoglutarate and
+    NADH. In Table IV the relative rates of reduction are 100 for NAD and 5 for NADP,
+    although the text says NADP could not substitute. The results establish a preference
+    and leave the small signal unresolved.
+  accessed_at: '2026-12-17T21:41:19.069950Z'
+- evidence_id: saccharopine-xu
+  kind: primary_source
+  reference: PMID:17002315
+  locator: Xu, West and Cook (2006), indexed abstract, first two sentences and inhibition
+    analysis.
+  snapshot_sha256: a840b279cd8f13c62151384d0a2c4cca63bf8fa29d044071f1027c8af0877d50
+  support: supports
+  summary: The authors infer that the histidine-tagged yeast dehydrogenase binds NAD
+    before saccharopine in the lysine-forming direction. Their discussion of NADH,
+    lysine and 2-oxoglutarate binding concerns the opposite direction.
+  accessed_at: '2026-12-17T21:41:19.069950Z'
+- evidence_id: saccharopine-vashishtha
+  kind: primary_source
+  reference: PMID:18416559
+  locator: Vashishtha, West and Cook (2008), indexed abstract, opening sentences and
+    product inhibition results.
+  snapshot_sha256: 5cf8697f60aa9f87bea7ee21502744669fe9c68349f59c67cb0b53b86a1352e5
+  support: supports
+  summary: For the histidine-tagged yeast reductase at pH 7, the authors infer that
+    NADPH binds before aminoadipate semialdehyde and then glutamate. Binding of NADP
+    before saccharopine describes the reverse reaction.
+  accessed_at: '2026-12-17T21:41:19.069950Z'
+- evidence_id: aminoadipate-tagged-preparations
+  kind: primary_source
+  reference: PMID:19342587
+  locator: Table 1, rows 5, 15 and 18. Figure 2, caption on p. 7 and plots on p. 10
+    of the author manuscript.
+  snapshot_sha256: a19a4d9210da834bad2c54957eedd97a786b7ca041092713d57169297c957abc
+  support: supports
+  summary: YGL202W, YJL060W and YER152C each gave signals above the YDL168W and no-protein
+    controls with aminoadipate, 2-oxoglutarate and pyridoxal phosphate.
+  accessed_at: '2026-12-18T01:21:38.445706Z'
+- evidence_id: aminoadipate-reverse-equation
+  kind: database
+  reference: RHEA:12602
+  locator: Rhea release 142, reaction 12602, directional relation to 12603 and participants
+    on each side.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  summary: Rhea specifies glutamate and 2-oxoadipate as products in this direction.
+    The coupled yeast assay followed only glutamate production.
+  accessed_at: '2026-12-18T01:21:38.445706Z'
+- evidence_id: aro8-identity
+  kind: database
+  reference: UniProtKB:P53090
+  locator: UniProtKB P53090, genes/0, organism and cross-references 23 and 48.
+  snapshot_sha256: 891761af8ccc6b7221edbfc2c68c14f57d1da70eac968b8a192a30e0677c9ac7
+  support: supports
+  summary: The S288C entry connects YGL202W to the existing SGD S000003170 participant.
+    It does not establish an exact match to the sequence of the expressed preparation.
+  accessed_at: '2026-12-18T01:21:38.445706Z'
+- evidence_id: bna3-identity
+  kind: database
+  reference: UniProtKB:P47039
+  locator: UniProtKB P47039, entry 203, genes/0, organism, sequence and cross-references
+    19 and 40.
+  snapshot_sha256: 497e21fe5ab119afb3023c8b59ada8080c23b8beb57393c1ff918375e87feb57
+  support: supports
+  summary: The S288C entry associates Bna3 with YJL060W and SGD S000003596. Its recommended
+    protein name concerns another substrate.
+  accessed_at: '2026-12-18T01:21:38.445706Z'
+- evidence_id: lys2-adenylation
+  kind: primary_source
+  reference: PMID:10320345
+  locator: Indexed abstract, aminoadipate-dependent pyrophosphate exchange and carrier
+    loading and discharge experiments.
+  snapshot_sha256: 53a8be7e60c522920a02d56130aee57dc61154a6e68ab5bee26ad49f169c7544
+  support: supports
+  summary: A Lys2 fragment supported aminoadipate-dependent ATP exchange. The separate
+    NADPH discharge assay used a carrier loaded with a substrate analogue.
+  accessed_at: '2026-12-18T01:21:38.445706Z'
+- evidence_id: aminoadipate-king
+  kind: primary_source
+  reference: DOI:10.1126/science.1165620
+  locator: King et al. (2009), supporting online material, Procedure for manual experiments,
+    Protein expression and 2-aminoadipate aminotransferase activity.
+  snapshot_sha256: 107b8cd9815a05c8f0887ab655e38d9a1361c55dbb88612caf843e7fb016aebc
+  support: supports
+  summary: The university supplement identifies polyhistidine-tagged YGL202W, YJL060W
+    and YER152C preparations. The assay followed glutamate formation through a coupled
+    NADPH signal. Neither tag position nor host strain is given.
+  accessed_at: '2026-12-18T01:21:38.445706Z'
+- evidence_id: aminoadipate-matsuda1
+  kind: primary_source
+  reference: PMID:5792664
+  locator: Matsuda and Ogur (June 1969), pp. 3352–3353, 3355–3358, Transaminase Assay,
+    Figures 1 and 5–7, Table I and Transaminases of Isolated Mitochondria.
+  snapshot_sha256: ed35a7a2b4bb199b5a95b26d0b6c67038f35bf917677ba0a898ae1eae6e4ad53
+  support: supports
+  summary: The two transaminase fractions from the F₂ baker’s yeast isolate produced
+    0.106 and 0.080 µmol of aminoadipate from ketoadipate and glutamate. The mitochondrial
+    preparation showed activity in the first fraction. These separations do not identify
+    either fraction with a modern yeast gene.
+  accessed_at: '2026-12-18T01:21:38.445706Z'
+- evidence_id: aminoadipate-larson
+  kind: primary_source
+  reference: DOI:10.1016/S0021-9258(19)83991-1
+  locator: Larson, Sandine and Broquist (1963), pp. 275–276, 278–282, Figures 4–6,
+    Tables III–IV and Discussion.
+  snapshot_sha256: fee451fecd8c9a87a02cee87c802243e88f4a153d59e0eecedf0a25fc40d6b5f
+  support: supports
+  summary: The dialyzed yeast extract required aminoadipate, ATP and a reduced pyridine
+    nucleotide for the adduct signal. Both DPNH and TPNH supported color formation.
+    Labeled substrate in the separate resting-cell experiment yielded a labeled derivative
+    consistent with a cyclic product. The authors explicitly describe indirect detection.
+  accessed_at: '2026-12-18T01:21:38.445706Z'
+- evidence_id: aminoadipate-yer
+  kind: database
+  reference: UniProtKB:P10356
+  locator: UniProtKB P10356, entry 170, primaryAccession, secondaryAccessions, genes/0,
+    organism, sequence and cross-references 4, 18, 21 and 35.
+  snapshot_sha256: 7918632dc3a5d7b98b4f2a7ac74cb842fb8fc88b0377fb0665a13ed1089a9ef3
+  support: supports
+  summary: The reviewed S288C entry identifies YER152C, SGD S000000954 and RefSeq
+    NP_011079.3. D3DM59 is secondary. The recommended name remains Uncharacterized
+    protein YER152C, while the SGD GO cross-reference reports direct-assay evidence
+    for aminoadipate transamination.
+  accessed_at: '2026-12-18T01:21:38.445706Z'
+- evidence_id: lys-rhea-12930
+  kind: database
+  reference: RHEA:12930
+  locator: Rhea 142 RDF, rh:12930 rh:substrates rh:12929_L and rh:products rh:12929_R.
+    Master rh:12929 rh:directionalReaction rh:12930.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  summary: The approved reaction uses master 12929 from side L to side R. Its equation
+    is acetyl-CoA + 2-oxoglutarate + H2O => (2R)-homocitrate + CoA + H(+).
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: lys-rhea-26102
+  kind: database
+  reference: RHEA:26102
+  locator: Rhea 142 RDF, rh:26102 rh:substrates rh:26101_L and rh:products rh:26101_R.
+    Master rh:26101 rh:directionalReaction rh:26102.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  summary: The approved reaction uses master 26101 from side L to side R. Its equation
+    is (2R)-homocitrate => cis-homoaconitate + H2O.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: lys-rhea-15487
+  kind: database
+  reference: RHEA:15487
+  locator: Rhea 142 RDF, rh:15487 rh:substrates rh:15485_R and rh:products rh:15485_L.
+    Master rh:15485 rh:directionalReaction rh:15487.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  summary: The approved reaction uses master 15485 from side R to side L. Its equation
+    is cis-homoaconitate + H2O => (2R,3S)-homoisocitrate.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: lys-rhea-11901
+  kind: database
+  reference: RHEA:11901
+  locator: Rhea 142 RDF, rh:11901 rh:substrates rh:11900_L and rh:products rh:11900_R.
+    Master rh:11900 rh:directionalReaction rh:11901.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  summary: The approved reaction uses master 11900 from side L to side R. Its equation
+    is (2R,3S)-homoisocitrate + NAD(+) => 2-oxoadipate + CO2 + NADH.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: lys-rhea-12603
+  kind: database
+  reference: RHEA:12603
+  locator: Rhea 142 RDF, rh:12603 rh:substrates rh:12601_R and rh:products rh:12601_L.
+    Master rh:12601 rh:directionalReaction rh:12603.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  summary: The approved reaction uses master 12601 from side R to side L. Its equation
+    is 2-oxoadipate + L-glutamate => L-2-aminoadipate + 2-oxoglutarate.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: lys-rhea-12602
+  kind: database
+  reference: RHEA:12602
+  locator: Rhea 142 RDF, rh:12602 rh:substrates rh:12601_L and rh:products rh:12601_R.
+    Master rh:12601 rh:directionalReaction rh:12602.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  summary: The approved reaction uses master 12601 from side L to side R. Its equation
+    is L-2-aminoadipate + 2-oxoglutarate => 2-oxoadipate + L-glutamate.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: lys-rhea-46938
+  kind: database
+  reference: RHEA:46938
+  locator: Rhea 142 RDF, rh:46938 rh:substrates rh:46936_R and rh:products rh:46936_L.
+    Master rh:46936 rh:directionalReaction rh:46938.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  summary: The approved reaction uses master 46936 from side R to side L. Its equation
+    is L-2-aminoadipate + ATP + NADPH + H(+) => (S)-2-amino-6-oxohexanoate + AMP +
+    diphosphate + NADP(+).
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: lys-rhea-10022
+  kind: database
+  reference: RHEA:10022
+  locator: Rhea 142 RDF, rh:10022 rh:substrates rh:10020_R and rh:products rh:10020_L.
+    Master rh:10020 rh:directionalReaction rh:10022.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  summary: The approved reaction uses master 10020 from side R to side L. Its equation
+    is (S)-2-amino-6-oxohexanoate + L-glutamate + NADPH + H(+) => L-saccharopine +
+    NADP(+) + H2O.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: lys-rhea-12441
+  kind: database
+  reference: RHEA:12441
+  locator: Rhea 142 RDF, rh:12441 rh:substrates rh:12440_L and rh:products rh:12440_R.
+    Master rh:12440 rh:directionalReaction rh:12441.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  summary: The approved reaction uses master 12440 from side L to side R. Its equation
+    is L-saccharopine + NAD(+) + H2O => L-lysine + 2-oxoglutarate + NADH + H(+).
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: lys20-disruption
+  kind: primary_source
+  reference: PMID:8923736
+  locator: '#/resultList/result/0/abstractText, D1298 disruption and overexpression'
+  snapshot_sha256: 885ddf152cf5045e6dc36a7c1efc6abc121cc7eb6a4f8eb7a3a590c71e65edac
+  support: supports
+  summary: The study assigns homocitrate synthase activity to D1298, named LYS20.
+    Disrupted segregants still grew on minimal medium and retained less synthase activity.
+    The residual activity supports a second source but does not identify it by itself.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: lys21-carbon-source
+  kind: primary_source
+  reference: PMID:18524920
+  locator: '#/resultList/result/0/abstractText, first three sentences on paralogs
+    and carbon source'
+  snapshot_sha256: bf4bb94cd16e13adc5299b9bc61f26e435dfd87e63fc9031d250e006e386b7a8
+  support: supports
+  summary: The authors report overlapping contributions of the two yeast synthases
+    during fermentative metabolism. Lys21 provided most homocitrate during growth
+    on ethanol. The abstract gives no intracellular localization measurement.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: hcs-pool-comparison
+  kind: primary_source
+  reference: PMID:21895798
+  locator: Quezada et al., pp. 580–581, Tables 1 and 2, BY4741 plasmid comparison
+    without added lysine
+  snapshot_sha256: 6e358c39d953a35125c2784cb0ce131219e4420900392fdf8a68b2c784ef7270
+  support: supports
+  summary: For WT/pRS426, WT/pMUL20 and WT/pMUL21, mean synthase activities were 29,
+    63 and 170 nmol/min/mg. Total free lysine was 20, 158 and 20 nmol per 10⁸ cells,
+    respectively. The strain with the highest extract activity had the same mean pool
+    as the vector control.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: hcs-binding-order
+  kind: primary_source
+  reference: PMID:15362863
+  locator: '#/resultList/result/0/abstractText, substrate addition, product release
+    and final fluorescence comparison'
+  snapshot_sha256: 3522e771cb59e44df1082ac906c5bb8b9f3e2fe473c130d1fa7f0c771f3f73ef
+  support: supports
+  summary: Kinetics of the histidine-tagged yeast enzyme favor 2-oxoglutarate binding
+    before acetyl-CoA and CoA release before homocitrate. Fluorescence data leave
+    alternative binding orders possible. The abstract does not assign this preparation
+    to a particular paralog.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: hcs-coa-assay
+  kind: primary_source
+  reference: PMID:14984204
+  locator: '#/resultList/result/0/abstractText, enzyme assay and kinetic parameters'
+  snapshot_sha256: 15df03e17d772970be30ee5b08be0d857e549b381c3425ef8b746faef61fad1a
+  support: supports
+  summary: The tagged yeast synthase assay followed oxidation of released CoASH with
+    a dye. One equivalent of dye reacted per CoASH. The authors report apparent Michaelis
+    constants of 24 µM for acetyl-CoA and 1.3 mM for 2-oxoglutarate at pH 7.5. The
+    dye belongs to the detection system.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: hcs-substitutions
+  kind: primary_source
+  reference: PMID:18533686
+  locator: '#/resultList/result/0/abstractText, Glu155, His309 and Tyr320 substitutions'
+  snapshot_sha256: 679d74a8d7f2c5168cc0dd3f828a123b9eb963dfbd41a253daa07899de80b339
+  support: supports
+  summary: The yeast study reports no detectable activity for H309A and H309N in the
+    standard comparison and a thousandfold loss for E155A and E155Q. A proposed catalytic
+    role for Glu155 and His309 follows from the measurements and modeling. The paper
+    abstract gives no protein accession.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: hcs-salt-comparison
+  kind: primary_source
+  reference: PMID:15897192
+  locator: Andi et al., part I, pp. 31627–31628, Effect of Monovalent and Divalent
+    Cations, p. 31630, Figure 7 inset, and p. 31631, Discussion
+  snapshot_sha256: 89d49d0ccc7e41165172f2787b1888d30874df2970f61f82ed73cdf2ac1c5df1
+  support: supports
+  summary: The authors compared magnesium, manganese and calcium salts. Inhibition
+    depended on the assay conditions. The inset plots magnesium at two acetyl-CoA
+    concentrations. The study did not identify a bound catalytic metal in an individual
+    yeast paralog.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: acetate-labeling
+  kind: primary_source
+  reference: PMID:12796305
+  locator: CEN.PK113-7D, p. 600, Table 2 on p. 602, discussion on pp. 604 and 606,
+    feed acetate fraction 0.04
+  snapshot_sha256: 1f5eedb28a9357abe389aade6d9051df109653077c4e5fb0e4379af62973fd85
+  support: supports
+  summary: The authors estimate 29.7% labeling of the lysine carbon derived from acetyl-CoA
+    using Lys minus Pro. They contrast this with about 4% for a mitochondrial proxy
+    from glutamate. They infer separate precursor pools. Nuclear synthesis is part
+    of their interpretation. Homocitrate transport was not measured.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: lys21-screen
+  kind: primary_source
+  reference: DOI:10.1093/nar/gkt933
+  locator: Proteome Summary, Sheet1, row 3729, columns A, B, F, K, P, U, V and AA,
+    with headers in row 1
+  snapshot_sha256: 9ad7901893ba0cc015d941a9f25540f041d9131f59bf1b92dd8f83000a0e43e7
+  support: supports
+  summary: LYS21 (YDL131W) was reported as below threshold (control, Pup2-DAmP, MA3),
+    and as cytosol (DTT, peroxide, starvation).
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: lys4-fraction
+  kind: primary_source
+  reference: DOI:10.1016/j.celrep.2017.06.014
+  locator: Table S1, Results - Summary of Study, row 1461, columns A, B, H, M and
+    AT–AW and BH with footnote 5
+  snapshot_sha256: 6ba5e58d420dccfa4369e75ce1c33796197fb236ac579bf43088004443da64e7
+  support: supports
+  summary: LYS4 (P49367, YDR234W) has a mean log₂ purified/crude mitochondrial ratio
+    of 0.348018 across four replicates, Class 1. The high-confidence mitochondrial
+    set includes this protein. The submitochondrial call is Matrix/IM, which combines
+    two locations.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: aco1-fraction
+  kind: primary_source
+  reference: PMID:15975908
+  locator: Results, sec11 and Figure 1B, rows 1–6, fractions T, C and M
+  snapshot_sha256: f85fe9f8f41763047d4c6560f4388de1f87bddebd01dd488eab56d51f2529c3d
+  support: supports
+  summary: Chromosomal and plasmid Aco1 partitioned mainly with mitochondrial Hsp60
+    and mtHsp70, opposite the Bmh1 marker. Leakage of the mitochondrial markers into
+    the cytosolic fraction complicates interpretation of the weak Aco1 signal there.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: aco1-loading
+  kind: primary_source
+  reference: PMID:27738674
+  locator: Methods, S11, and Results, S21, Figure 10A, lanes 1–6, and 10B, lanes 1–9
+  snapshot_sha256: f2bf708857ff371b20749a0ebd3be043ce3c3ed2700985d528217de79214d1e3
+  support: supports
+  summary: Native gels detected sulfur-35 incorporation into endogenous Aco1 in isolated
+    yeast mitochondria with either scaffold. Nfs1 depletion nearly eliminated the
+    signal. The authors identify aconitase as a [4Fe–4S] protein. The readout reports
+    cluster loading without counting its iron atoms.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: ketoacid-balance
+  kind: primary_source
+  reference: PMID:4284830
+  locator: Strassman and Ceci, pp. 4360–4361, Table II, Figure 7 and Table III
+  snapshot_sha256: 192a52a3475506fcd0174e60d63be70a2a27d5ac3b2cbaff4cf863a00d980144
+  support: supports
+  summary: In the partially purified preparation the paired amounts of 2-oxoadipate
+    and reduced DPN were 0.27 and 0.26, 0.32 and 0.29, and 0.16 and 0.15 µmol. The
+    near-equimolar products support the redox balance. The extract does not identify
+    a particular yeast gene.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: lys12-turnover
+  kind: primary_source
+  reference: PMID:19530703
+  locator: PMC2760458, Enzymes S3, Enzyme Assay S4 and Results S11, Table 1 and following
+    paragraph
+  snapshot_sha256: fa6b38f32b0738914232692b22851503e84b3eea8f3cbf42d67b25e74c096157
+  support: supports
+  summary: The authors monitored NAD reduction with Mg–homoisocitrate. Table 1 gives
+    wild-type turnover of 13 ± 1 per second and 0.019 ± 0.001 for Y150F. The second
+    variant heading reads K260M, whereas the methods and results text specify K206M.
+    The comparison does not assign an effect to residue 260. S288C Lys12 has Lys206
+    and Val260.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: aro8-forward-extracts
+  kind: primary_source
+  reference: PMID:9491082
+  locator: Urrestarazu et al., pp. 231–232, extract assay, p. 234 and Table 5B on
+    p. 236.
+  snapshot_sha256: 6d45544f16cd9e2317c52944b870fd6e8617bffd0dd255373247b5f438c3976d
+  support: supports
+  summary: Desalted yeast extracts formed labeled 2-oxoglutarate from labeled glutamate
+    with 2-oxoadipate. Changing from ARO8 to aro8-2 across matched tetrad members
+    gave 158 versus 65 in the aro9-1 pair and 164 versus 80 in the ARO9 pair, in nmol/min/mg
+    protein. This supports an Aro8 contribution in the biosynthetic direction. Both
+    aro8 extracts retained activity.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: aro8-substrates
+  kind: primary_source
+  reference: PMID:21982920
+  locator: '#/resultList/result/0/abstractText, substrate screen and absorbance changes'
+  snapshot_sha256: 228feb07f3f4d5945315c02a093d1cba0ffe580dfabe6461e4eb4bd8cf4c2b16
+  support: supports
+  summary: The authors report both 2-oxoadipate and L-aminoadipate as substrates and
+    a spectral change on adding 2-oxoadipate to free enzyme. The abstract names tyrosine
+    in the pH-rate comparisons. It does not measure the share of cellular lysine flux.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: aro8-cofactor-model
+  kind: database
+  reference: DOI:10.2210/pdb4je5/pdb
+  locator: 4JE5 mmCIF, _entity_poly and _atom_site, A PLP601, B and C PMP1000 and
+    D LLP305
+  snapshot_sha256: 5014dc570887452c1863e52659689e4acd3c86f644598cac68d7cc92faf55b6e
+  support: supports
+  summary: All four chains match P53090 after an N-terminal GHM extension. Chain D
+    models LLP at 305 with its OP1 2.57 Å from Tyr105 OH in chain C. Chains B and
+    C model PMP. Chain A models PLP, although the paper describes ambiguity in the
+    density.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: bna3-specificity
+  kind: primary_source
+  reference: PMID:18205391
+  locator: '#/resultList/result/0/abstractText, Bna3p versus Bna7 assignment'
+  snapshot_sha256: 3002dd9a76ddf1735dd61a517b0283a552ed2a81aceeb83b432faf8c8706c7df
+  support: supports
+  summary: The authors distinguish the probable kynurenine aminotransferase Bna3 from
+    the formamidase Bna7. This study does not establish the direction of aminoadipate
+    metabolism.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: bna3-plp-model
+  kind: database
+  reference: DOI:10.2210/pdb3b46/pdb
+  locator: 3B46 mmCIF, _struct_ref, _entity_poly, _refine and _atom_site, LLP271 in
+    A and B, Tyr88 in the partner chain
+  snapshot_sha256: 0b16fa1875fd3ed2f25c90b5ec980cbe0a5badc9a219bb6532cf87b2da7c6405
+  support: supports
+  summary: The 2.00 Å model contains a pyridoxal phosphate adduct at Lys271 in both
+    chains. After an N-terminal AGH extension both polymer sequences match P47039
+    residues 1–444. LLP271 OP2 lies 2.58 and 2.40 Å from the opposite chain’s Tyr88
+    OH in chains A and B, respectively.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: lys9-apo
+  kind: database
+  reference: DOI:10.2210/pdb2axq/pdb
+  locator: 2AXQ mmCIF, _entity_poly, _struct_ref, _struct_ref_seq_dif, _pdbx_struct_assembly
+    and _atom_site, chain A, SO4 501–504
+  snapshot_sha256: e0d55906d34376b1244fc48ab0fa51f6d06b6edaba25751f4815dbf50a15304a
+  support: supports
+  summary: After the 21-residue extension, chain A matches P38999 residues 1–446.
+    The 1.70 Å model contains residues 2–446 and four sulfate ions. The assembly uses
+    two copies of chain A. This structure identifies the tagged reductase but does
+    not establish substrate order.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: lys1-reverse-rates
+  kind: primary_source
+  reference: PMID:22243403
+  locator: Methods S3 and S5, Results S17, Table 2, row V₂/Eₜ and footnote a
+  snapshot_sha256: 0ee83a071f7c4401877bd0f2643a9c769b6e506e355d9e591ad28f303a943550
+  support: supports
+  summary: The assay monitored NADH oxidation during saccharopine formation. The listed
+    rates per enzyme are 106 s⁻¹ for the C205S comparator, 0.73 for K77M, 3.83 for
+    H96Q and 0.16 for both substitutions. Each variant retains C205S. These rates
+    describe the reverse of lysine synthesis.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: lys1-closed-model
+  kind: database
+  reference: DOI:10.2210/pdb3uh1/pdb
+  locator: 3UH1 mmCIF, _struct_ref, _entity_poly, _struct_ref_seq_dif and _atom_site,
+    chain A, SER205, NAI374, SHR375
+  snapshot_sha256: 0543c0e50736187c9e1cca71e64c6a8851ac78bb40cbe0844271ca2b37dea6b2
+  support: supports
+  summary: The polymer matches P38998 residues 1–373 except for C205S. The model spans
+    residues 3–369. The Asp227 OD1 to NAI O2B distance is 2.56 Å. SHR atom N lies
+    within 3.7 Å of both Lys77 NZ and His96 NE2. Distances were calculated from the
+    deposited coordinates.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: swat-conditions
+  kind: primary_source
+  reference: PMID:26928762
+  locator: PMC4869835, Results S8, Discovering new peroxisomal proteins, Figure 4a–b
+    discussion and link to Supplementary Table 7
+  snapshot_sha256: 8e09fc5e074f14fa1ac74bc9ad3093e3781dadc5c22439bf61a13e4f1794d395
+  support: supports
+  summary: The authors compared N-terminal reporter colocalization with Pex3-mCherry
+    in glucose with earlier C-terminal calls. A C-terminal tag can mask a targeting
+    signal. The authors caution that microscopy alone can confuse close apposition
+    with colocalization.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: swat-lys1-row
+  kind: primary_source
+  reference: DOI:10.1038/nmeth.3795
+  locator: NIHMS67076-supplement-Table_S7.xlsx, Table S7, A1:E2 and A35:D35
+  snapshot_sha256: a389ab0d20de05021aed841985870ff6ab8de0017017de36915cb5b966521569
+  support: supports
+  summary: Row 35 identifies YIR034C as LYS1. The N-terminal tag column reads + and
+    the C-terminal comparison reads − for colocalization with Pex3. Row 1 attributes
+    the C-terminal calls to Huh et al. (2003).
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: pex3-lysine
+  kind: primary_source
+  reference: PMID:41612055
+  locator: Košir et al., pp. 3–4 and 6–7, Data analysis, Results and Figures 1e and
+    2a
+  snapshot_sha256: c2407e25a3d41a610aab914663833ef903a0201cf757299911f40777a4fd9ee1
+  support: supports
+  summary: The acetate-grown pex3 to wild-type lysine ratio was 1.21 with p = 0.067
+    across three biological replicates. This exceeds the study’s p-value cutoff of
+    0.05. The study did not detect lysine pathway intermediates. The whole-cell result
+    cannot establish peroxisomal transport.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: sym1-pools
+  kind: primary_source
+  reference: DOI:10.3390/cells12050692
+  locator: BioC document 10000845, offsets 11093, 11722, 26637 and 27032, Results
+    and Figures 3–4
+  snapshot_sha256: 28f8f9de0eb0234576a51c55371401db7b78c3b30d600332920bc945d36a2e2a
+  support: supports
+  summary: The BY4741 comparison reports higher cytoplasmic 2-aminoadipate and saccharopine
+    and lower lysine in sym1Δ cells. Figure 4 reports normalized intensities with
+    n = 3. The study permits a defect at multiple steps. It does not directly measure
+    transport of any of these metabolites.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: yhm2-citrate
+  kind: primary_source
+  reference: PMID:20371607
+  locator: PMC2878499, Results sec15, substrate specificity, and Figure 1A, internal
+    oxoglutarate and oxoadipate
+  snapshot_sha256: fb7ab614695687f986928510e7ce78c4532022ae30db634bf93669b0b93ca018
+  support: supports
+  summary: Internal 2-oxoglutarate supported labeled citrate uptake by reconstituted
+    Yhm2. The authors report no exchange with internal 2-oxoadipate under these conditions.
+    This experiment used a different external tracer from the Odc study.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: lys-rhea-directions
+  kind: database
+  reference: https://ftp.expasy.org/databases/rhea/tsv/rhea-directions.tsv
+  locator: Master rows 10020, 11900, 12440, 12601, 12929, 15485, 26101 and 46936,
+    columns 1–4.
+  snapshot_sha256: deae1911da372c70ee8fc97992809c7923e63b288a8702fc4396edcb2633fb04
+  support: supports
+  summary: The forward biosynthetic transamination uses 12603, the right-to-left form
+    of master 12601. The tagged-protein assay follows 12602 in the opposite direction.
+    Both records have the same four participants with unit coefficients.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: aco1-complementation
+  kind: primary_source
+  reference: https://pmc.ncbi.nlm.nih.gov/articles/PMC1196327/
+  locator: PMC1196327, zmk0090572740003.jpg, Figure 3A–B, cytosolic ω partner.
+  snapshot_sha256: a1e3cfd6618670416c3d47347df40a99d29284910709bcc5aceae944beac8ce5
+  support: supports
+  summary: The Aco1 fusion gave a cytosolic complementation signal above Cyb2 and
+    below the cytosolic control. The reporter ratio cannot be read as the fraction
+    of native homocitrate undergoing dehydration in the cytosol.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: aco1-autoradiograph
+  kind: primary_source
+  reference: https://pmc.ncbi.nlm.nih.gov/articles/PMC5540154/
+  locator: PMC5540154, nihms823192f10.jpg, Figure 10A–B, loading and time series.
+  snapshot_sha256: 9a28faa607d0865f8b0148414ebd61629884bb314e41eae7bbedf729329ccd30
+  support: supports
+  summary: The Aco1 autoradiographic band is apparent in both scaffold comparisons
+    and nearly absent on Nfs1 depletion. The assay traces sulfur incorporation in
+    isolated yeast mitochondria.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: lys1-binding-sites
+  kind: primary_source
+  reference: https://pmc.ncbi.nlm.nih.gov/articles/PMC3297426/
+  locator: PMC3297426, nihms351912f2.jpg, Figure 2A–B.
+  snapshot_sha256: 00a6363567a1e4b01b0ad95e9e8b2b32dba24bd9366cbaab52f4168d97a27ff1
+  support: supports
+  summary: The figure identifies NADH and saccharopine together and places Lys77 and
+    His96 near the modeled substrate. The figure and the deposited coordinates describe
+    the same complex.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: yhm2-substrate-panel
+  kind: primary_source
+  reference: https://cdn.ncbi.nlm.nih.gov/pmc/blobs/0d98/2878499/63f3ad2bd003/zbc0271019310001.jpg
+  locator: PMC2878499, zbc0271019310001.jpg, Figure 1A, oxoadipate, oxoglutarate and
+    citrate bars.
+  snapshot_sha256: 6659160c3e568f60b684e6004c1549b75f217c9933e4f6c7ac77e9edb634deac
+  support: supports
+  summary: The oxoadipate bar is near background compared with the distinct oxoglutarate
+    and citrate signals. Panel B is a separate inhibition comparison.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: lys12-contact-signal
+  kind: primary_source
+  reference: PMID:38377076
+  locator: PMC10906886, Figure 4E–G legend and Results, paragraph immediately following
+    Figure 4
+  snapshot_sha256: 664c3939108390004216ee4ad741468e4c02b52204b935057acf2a8619260abf
+  support: supports
+  summary: The endogenous C-terminal 9×Myc tag masked the Lys12 signal and suppressed
+    the rise in organelle proximity on lysine withdrawal. Restoring the terminal signal
+    rescued the response. The authors did not observe a growth defect from masking
+    the signal.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: lys12-contact-means
+  kind: primary_source
+  reference: DOI:10.1371/journal.pbio.3002508
+  locator: Figure 4F and S1 Data, s027.xlsx, 4F!A2:D121 and 4G!A2:C91, Figure 4F–G
+    and S7 Figure.
+  snapshot_sha256: a57a5d2c4e305ada94d303584270ddcb992c1ab60135808c387854cedc4dc262
+  support: supports
+  summary: With and without supplied lysine, the mean contact fractions were 0.544
+    and 0.637 in controls and 0.549 and 0.556 with Lys12-9×Myc. The plotted control
+    comparison has p = 0.0033. The masked pair shows little change. In panel G the
+    means were 0.673, 0.567 and 0.651 for the control, masked and restored forms.
+    The six replicate labels per group differ from the legend’s three experiments.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: lysine-protein-abundance
+  kind: primary_source
+  reference: PMID:41686312
+  locator: PMC12904895, Table 1, YDR234W, and Results, Par24
+  snapshot_sha256: 34528871c1d47cb9f5e7a96f1a85e86f2739046c3d9a742c739e1c5dc9c804a5
+  support: supports
+  summary: Lys4 abundance was higher on glucose. The mean estimates were 10,911 copies
+    per cell on glucose and 2,565 on oleate. The whole-cell measurement does not establish
+    peroxisomal residence.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: organelle-contact-definition
+  kind: database
+  reference: GO:0160189
+  locator: '#/results/0/definition/text and #/results/0/aspect'
+  snapshot_sha256: 93b9bb8ec553f6ecd91cab387f16ce3b593a25f4c264b371b0ad478adcb3f66e
+  support: supports
+  summary: The peroxisomal–mitochondrial contact site is defined at the peroxisomal
+    and outer mitochondrial membranes. The assay uses organelle markers and does not
+    resolve the membrane gap.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: tether-binding-definition
+  kind: database
+  reference: GO:0160190
+  locator: '#/results/0/definition/text and #/results/0/aspect'
+  snapshot_sha256: 7382fd57d7e491699ae621567d85d261ee67ffe5f25aad603aa9efe1096cb0b0
+  support: supports
+  summary: This molecular function requires binding that brings the two membranes
+    together. A change in the fraction of neighboring peroxisomes does not alone establish
+    that function.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: lys-redox-ratio
+  kind: primary_source
+  reference: PMID:28928432
+  locator: Results on lysine synthesis, Figure 4B, and Methods on metabolite analysis.
+    / Figure 4B, bottom complemented group, and Discussion on expression of Gpd1-GFP
+    in glucose-grown cells. / Results Sec2, Figure 4B, comparison with the mdh3 gpd1
+    double deletion
+  snapshot_sha256: e7abf4105cdbb396e1dcc8162ea7b383a4c6f7fbb17b92f89f71fe97fa8ccdbc
+  support: supports
+  summary: The double mutant had about 81 times the wild-type ratio of saccharopine
+    to lysine in cell extracts. This difference cannot reveal which metabolite moved
+    across the peroxisome membrane. Gpd1-GFP returned the cellular saccharopine to
+    lysine ratio toward the wild-type value in cells lacking both dehydrogenases.
+    The ratio compares a substrate and product of Lys1. It does not quantify the local
+    NAD pool. The reported saccharopine to lysine ratio rose from 0.633 to 51.4 in
+    units of 10⁻³ in the double deletion. The two single deletions gave 1.07 and 1.51
+    in the same units. These are cellular metabolite ratios, not a direct assay of
+    peroxisomal NAD.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-tag
+  kind: primary_source
+  reference: PMID:28928432
+  locator: Figure 4D–F and Methods, chromosomal Lys1-mCherry. Compare the lys1 control
+    in panel D.
+  snapshot_sha256: e7abf4105cdbb396e1dcc8162ea7b383a4c6f7fbb17b92f89f71fe97fa8ccdbc
+  support: supports
+  summary: The C-terminal fusion in the mdh3 gpd1 background gave diffuse fluorescence
+    and restored growth without supplied lysine. Deleting LYS1 did not support comparable
+    growth. Loss of the targeting signal and loss of the enzyme have different consequences.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-boundaries
+  kind: primary_source
+  reference: PMID:28928432
+  locator: Figure 1A, nuclear, mitochondrial and peroxisomal boundaries, and Figure
+    1B, red and black arrows. / Figure 1A, mitochondrial segment, and caption. Compare
+    the purified yeast enzymes and coupled assay reported in PMID 23106124.
+  snapshot_sha256: e7abf4105cdbb396e1dcc8162ea7b383a4c6f7fbb17b92f89f71fe97fa8ccdbc
+  support: supports
+  summary: The diagram places homocitrate, oxoadipate and saccharopine on paths across
+    organelle boundaries. It identifies no transporter for these arrows. Panel B proposes
+    exchange of small metabolites to move reducing equivalents. The schematic labels
+    both homocitrate dehydration and the subsequent hydration with Lys4. The authors
+    compiled this panel from localization annotations. Their redox experiments did
+    not test either catalyst assignment.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-aconitases
+  kind: primary_source
+  reference: PMID:23106124
+  locator: Results, XML sec5 and Table 1 (tbl1), ScAco1p and ScAco2p rows, including
+    the n.d. footnote / Results, XML sec8, Figure 4 comparison, paragraphs 2–3 / Results,
+    XML sec5, paragraph 3 and Table 1 (tbl1), Lys4p row
+  snapshot_sha256: e94acef71d3565c9573458d08d460e98af470a29bd69e63f57d7a716d0f77649
+  support: supports
+  summary: The direct assay gave 0.9 U/mg for Aco1 and 4.76 U/mg for Aco2 with homoaconitate,
+    versus 23.7 and 0.005 with aconitate. Neither enzyme gave a detectable rate with
+    homocitrate alone. Absorbance at 240 nm cannot distinguish the alternative hydration
+    products. With glutamate supplied and lysine omitted, either single deletion slowed
+    yeast growth. The defect was stronger for aco2. The double deletion required lysine.
+    Reintroducing ACO2 relieved lysine dependence more effectively than reintroducing
+    ACO1 under the comparison conditions. Lys4 gave 0.29 U/mg with homoaconitate and
+    0.5 with homoisocitrate. The isolated assay detected no conversion starting from
+    homocitrate. These data support reversible hydration of homoaconitate, with product
+    identity further constrained by the coupled experiment.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-strains
+  kind: primary_source
+  reference: DOI:10.1038/s41598-017-11942-2
+  locator: Supplementary Table 1, p. 2, BY4741 rows for gpd1, mdh3 and the last five
+    strains.
+  snapshot_sha256: 39b9594bafeff56faf5c11744da7c28a058d87890142535026dff6b23ae606a2
+  support: supports
+  summary: The single and double deletions of the two dehydrogenase genes are in BY4741.
+    The strains with additional loss of PEX3, PEX5 or PEX7 and the strain with chromosomal
+    LYS1-mCherry also derive from BY4741.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-growth
+  kind: primary_source
+  reference: PMID:28928432
+  locator: Results on lysine synthesis, Figure 3A and C. The doubling times in panel
+    C come from three replicates per group.
+  snapshot_sha256: e7abf4105cdbb396e1dcc8162ea7b383a4c6f7fbb17b92f89f71fe97fa8ccdbc
+  support: supports
+  summary: On glucose without added lysine the mdh3 and gpd1 single mutants grew about
+    as fast as wild type. The double mutant took more than twice as long to double.
+    Added lysine restored growth.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-acetate
+  kind: primary_source
+  reference: PMID:40012703
+  locator: Figure 2a–d and caption, p. 13, and Methods, pp. 23–26, on yeast cultures
+    and MS analysis.
+  snapshot_sha256: 66713a79a455653711d7725f222224599cd4d359e6aa5f744ce485ed15c17b47
+  support: supports
+  summary: The authors compared acetate-grown BY4741 cells with and without PEX3.
+    The RNA and protein data come from the same samples, with three biological replicates.
+    The 0.05 threshold in Table S1 is nominal.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-lysine-responses
+  kind: primary_source
+  reference: DOI:10.15698/mic2025.02.842
+  locator: Table S1c, A2992:N2992, and Table S1d, row 2991. Compare S1a, B2959:E2959
+    and M2959:V2959, with S1b, B861:I861. / Table S1c, A3964:N3964, and Table S1d,
+    row 3963. Compare S1a, B3919:E3919 and M3919:V3919, with S1b, B4927:I4927. / Table
+    S1c, A4458:N4458 and S1b, B3283:I3283, YGL154C. Compare Table S1c, YIR034C and
+    YNR050C.
+  snapshot_sha256: c30cde9ad3e2307a0686a3614d26f9ad7d35b8bdfcadcd33d9a93282c5f7908d
+  support: supports
+  summary: For YIR034C the pex3 to wild-type Lys1 protein ratio was 0.974 (P = 0.676).
+    The LYS1 RNA ratio was 1.080 (P = 0.119). All three log₂ values for the protein
+    group P38998 match between the normalized and imputed columns to six decimal places.
+    For YNR050C the pex3 to wild-type Lys9 protein ratio was 1.000 (P = 0.999). The
+    LYS9 RNA ratio was 1.009 (P = 0.894). All three log₂ values for the protein group
+    P38999 match between the normalized and imputed columns to six decimal places.
+    The row for LYS5 contains a transcript comparison but lacks a protein ratio. The
+    statement about stable pathway protein abundance applies only to quantified proteins.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-complementation
+  kind: primary_source
+  reference: PMID:28928432
+  locator: Figure 3B and E, growth without lysine, and Methods on the Gpd1 constructs.
+    / Results on lysine synthesis and Figure 3D–E. Compare the backgrounds specified
+    in the legend.
+  snapshot_sha256: e7abf4105cdbb396e1dcc8162ea7b383a4c6f7fbb17b92f89f71fe97fa8ccdbc
+  support: supports
+  summary: In the double mutant the Gpd1 reporter restored growth on glucose. The
+    version lacking the first 21 residues, including the targeting signal, failed
+    to restore it. A version with an added C-terminal targeting signal supported growth.
+    Gpd1-GFP and the activity-impaired K245A fusion gave punctate signals in gpd1
+    cells. Only the wild-type fusion restored growth without lysine in the double
+    mutant. The images and growth test used different backgrounds.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-import
+  kind: primary_source
+  reference: PMID:28928432
+  locator: Figure 4C, last three rows, and Results comparing import mutants.
+  snapshot_sha256: e7abf4105cdbb396e1dcc8162ea7b383a4c6f7fbb17b92f89f71fe97fa8ccdbc
+  support: supports
+  summary: A further deletion of PEX5 or PEX3 restored growth without supplied lysine
+    to the mdh3 gpd1 strain. A further deletion of PEX7 did not. This experiment measures
+    growth and cannot establish physical binding.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-signal
+  kind: primary_source
+  reference: PMID:28209961
+  locator: Results for Figure 2A–B, Gpd1-GFP complementation and immunoblot. / Results
+    on Figure 1D–F and Methods on plasmid constructs.
+  snapshot_sha256: 6f65a2f25b0490cafa28544d211e96b31723f01e2a44e86b59784da5cf7f1dbb
+  support: supports
+  summary: The wild-type fusion supported growth during osmotic stress but the K245A
+    fusion failed despite detectable expression. The assay measures a different phenotype
+    from the lysine requirement and gives no catalytic rate. A reporter lacking the
+    first 21 residues could enter peroxisomes in cells with endogenous Gpd1. The authors
+    infer co-import with a partner. This possibility limits what the truncation alone
+    can establish about targeting.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-partner
+  kind: primary_source
+  reference: DOI:10.1038/srep42579
+  locator: Figure S1D on p. 6 and the legend on p. 2. Panel E is a summary diagram.
+  snapshot_sha256: 2f000763b4f081335458c842ae3c82a4c1c2dfc1c78d683952db9cfe735cb881
+  support: supports
+  summary: In gpd1 cells the Gpd1 reporter missing its N-terminal signal showed puncta
+    with plasmid-borne wild-type Gpd1. Without a partner or with the R270E partner
+    the signal was diffuse.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-inference
+  kind: primary_source
+  reference: PMID:28928432
+  locator: Figure 1A–B and Discussion comparing glucose and oleate. / Discussion,
+    interpretation of Figure 4B–F. Compare the proposed cycles in Figure 1B.
+  snapshot_sha256: e7abf4105cdbb396e1dcc8162ea7b383a4c6f7fbb17b92f89f71fe97fa8ccdbc
+  support: supports
+  summary: The authors propose two alternative reactions for oxidizing peroxisomal
+    NADH. Mdh3 reduces oxaloacetate and Gpd1 reduces dihydroxyacetone phosphate. The
+    cytosolic enzyme in the glycerol phosphate cycle could be Gpd1 or Gpd2. The authors
+    infer that peroxisomal NAD availability limits Lys1 in the double mutant. The
+    metabolite ratios and localization experiments do not trace individual NAD molecules
+    between enzymes.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-pex7
+  kind: primary_source
+  reference: PMID:28209961
+  locator: Results, opening paragraph on Gpd1 import and Figure S1A.
+  snapshot_sha256: 6f65a2f25b0490cafa28544d211e96b31723f01e2a44e86b59784da5cf7f1dbb
+  support: supports
+  summary: The authors report partial overlap between Gpd1-GFP and the peroxisome
+    marker in control cells. This overlap was lost in pex7 and pex21 cells. In pex5
+    cells Gpd1 still formed puncta but the type 1 marker failed to target.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-pex7-control
+  kind: primary_source
+  reference: DOI:10.1038/srep42579
+  locator: Figure S1A, p. 6, WT, pex7, pex21 and pex5 rows, legend on p. 2.
+  snapshot_sha256: 2f000763b4f081335458c842ae3c82a4c1c2dfc1c78d683952db9cfe735cb881
+  support: supports
+  summary: In the pex7 and pex21 rows the green fusion had a diffuse distribution
+    while HcRed-PTS1 remained punctate. In the pex5 row the red marker was diffuse.
+    The images distinguish failure to target the reporter from failure to target the
+    marker.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-lys12
+  kind: primary_source
+  reference: DOI:10.15698/mic2025.02.842
+  locator: Table S1c, A3068:N3068, and Table S1d, row 3067. Compare S1a, B3034:E3034
+    and M3034:V3034, with S1b, B1290:I1290.
+  snapshot_sha256: c30cde9ad3e2307a0686a3614d26f9ad7d35b8bdfcadcd33d9a93282c5f7908d
+  support: supports
+  summary: For YIL094C the pex3 to wild-type Lys12 protein ratio was 1.021 (P = 0.697).
+    The LYS12 RNA ratio was 1.132 (P = 0.192). All three log₂ values for the protein
+    group P40495 match between the normalized and imputed columns to six decimal places.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-contact
+  kind: primary_source
+  reference: PMID:41612055
+  locator: Košir et al., pp. 4–7, Figure 2c and e, and p. 9, Discussion
+  snapshot_sha256: c2407e25a3d41a610aab914663833ef903a0201cf757299911f40777a4fd9ee1
+  support: supports
+  summary: The authors report unchanged abundance of lysine biosynthetic proteins
+    and transcripts in the pex3 comparison and did not detect Pls1 in the proteomics
+    dataset. The pathway schematic and the discussion of available NAD do not measure
+    saccharopine movement or a compartment-specific rate.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-lys1-terminal
+  kind: database
+  reference: UniProtKB:P38998
+  locator: '#/sequence/value, last nine residues / #/sequence/value, final ten residues'
+  snapshot_sha256: 6d986b1b222116fbceb8cee0064c33972f99283d9a782433442a44537e272c3b
+  support: supports
+  summary: The last nine residues of S288C Lys1 are ARVKRSSRL. They match the yeast
+    segment in the binding experiment. Lys1 and Lys12 both end in SRL, which alone
+    cannot establish that the two proteins are imported alike. The canonical Lys1
+    sequence ends in CARVKRSSRL. The first residue of this native decapeptide is cysteine,
+    whereas the first residue of the fluorescent binding probe is tyrosine.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-lys12-terminal
+  kind: database
+  reference: UniProtKB:P40495
+  locator: '#/sequence/value, C terminus'
+  snapshot_sha256: c8a1977c365723c0848cd4a650bbf7b9939c600312bdb293db57608e93a51348
+  support: supports
+  summary: The S288C Lys12 sequence ends in VVDDVLSRL. Its terminal nine residues
+    differ from the Lys1 peptide used in the Pex5-binding experiment.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-pex3-lys1
+  kind: primary_source
+  reference: PMID:28928432
+  locator: Figure 4A, second and third rows, and Methods for the N-terminal fusions.
+  snapshot_sha256: e7abf4105cdbb396e1dcc8162ea7b383a4c6f7fbb17b92f89f71fe97fa8ccdbc
+  support: supports
+  summary: The GFP-Lys1 signal in glucose-grown wild-type cells formed puncta that
+    overlapped the matrix marker. In cells lacking Pex3 the green signal was diffuse.
+    The pex3 row shows the fusion and bright field alone.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-variant
+  kind: primary_source
+  reference: PMID:36122347
+  locator: Methods, Yeast library preparation and automated fluorescence microscopy.
+    Figure 4A legend. / Results on PTS1 import, Figure 4A, category 3, and text describing
+    Supplementary Figure 4C.
+  snapshot_sha256: bd1fa2735e570da2205d22c420199da9eab3f4e6c202ccf54122de229e0a8790
+  support: supports
+  summary: The screen compared GFP reporters with a Pex3-mCherry marker in cells expressing
+    wild-type Pex5 or receptor variants. The PTS1 cargo library placed GFP at the
+    N terminus. Images represent a single focal plane. The authors detected no clear
+    reduction of peroxisomal targeting for Lys1, Mdh3 or Cat2 with Pex5 S507D/S523D.
+    Other reporters lost targeting in the same comparison. The cells retained the
+    variant receptor.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-affinity
+  kind: primary_source
+  reference: PMID:36122347
+  locator: Figure 5C, Results reporting dissociation constants and Methods on fluorescence
+    anisotropy. / Fluorescence anisotropy methods and Figure 5A–D legend. / Figure
+    5C, blue and red curves for ARVKRSSRL. Compare the rounded micromolar value in
+    the Results.
+  snapshot_sha256: bd1fa2735e570da2205d22c420199da9eab3f4e6c202ccf54122de229e0a8790
+  support: supports
+  summary: For the fluorescent Lys1 terminal peptide the fitted dissociation constant
+    was 88.81 ± 7.38 nM with wild-type Pex5 and 3.69 µM with the S507D/S523D receptor.
+    Reporter targeting persisted despite the weaker peptide interaction. The Lys1
+    probe comprised the last nine residues plus an added N-terminal tyrosine and fluorophore.
+    The authors fitted a one-site model and reported three independent experiments
+    for this peptide. They did not measure the affinity of full-length Lys1 here.
+    The plotted fit for the S507D/S523D receptor is 3,686 ± 1,585 nM. The difference
+    from 88.81 ± 7.38 nM in the wild-type comparison is specific to the labeled peptide.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-variant-images
+  kind: primary_source
+  reference: DOI:10.1515/hsz-2022-0168
+  locator: Supplementary Figure 4C, p. 7, Mdh3 and Lys1 columns and adjacent Pex3
+    channels, and legend on p. 8. / Supplementary Table 5, p. 15, rows SC368, SWAT-GFP
+    library and yMS4585.
+  snapshot_sha256: fa7978a845a481c8411fcb5be17fe7403583412fb44aec0d3c3b5a0a8885b4f5
+  support: supports
+  summary: Both GFP reporters showed puncta overlapping Pex3 in the wild-type, double
+    alanine and double aspartate receptor backgrounds. The representative fields do
+    not measure how much of each protein entered the matrix. The variant screen used
+    a Pex3-mCherry query and a library of N-terminal GFP fusions. The table separately
+    identifies a query carrying GFP-Mdh3 for the deletion comparison.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-competition
+  kind: primary_source
+  reference: PMID:32817524
+  locator: Figure 2A–C and Results on competition in glucose. Compare the Results
+    introducing Figure 4. / Results on subcellular fractionation and Figure 2D–F,
+    especially the Lys1 comparison in E and F.
+  snapshot_sha256: 127d525711e0b010ed8f5616d055789dedfb4d39a183027c8b8aede9d9a63c6d
+  support: supports
+  summary: The screen compared N-terminal GFP fusions at two amounts of the mCherry-SKL
+    competitor. Lys1, Mdh3 and Cat2 retained peroxisomal targeting under high competition.
+    The authors also report priority on oleate. GFP-Lys1 remained in the organelle
+    pellet under high competition. The authors compared supernatant to pellet ratios
+    from three independent experiments. The pellet retained several organelles, so
+    this comparison alone cannot identify peroxisomes.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-signal-fusion
+  kind: primary_source
+  reference: PMID:32817524
+  locator: Figure 4A–B, Results on the ten-residue fusions and Methods on genomic
+    integration of GFP-PTS1.
+  snapshot_sha256: 127d525711e0b010ed8f5616d055789dedfb4d39a183027c8b8aede9d9a63c6d
+  support: supports
+  summary: GFP bearing the ten C-terminal residues of Lys1 retained targeting when
+    mCherry-SKL was abundant. The Mdh3 terminus did not confer that advantage, even
+    though GFP-Mdh3 retained targeting in the screen.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-competition-probe
+  kind: primary_source
+  reference: PMID:32817524
+  locator: Figure 4C legend and Methods, Protein Purification and Fluorescence Anisotropy.
+    / Fluorescence Anisotropy, explicit peptide composition. Compare the description
+    of Figure 4C in the Results.
+  snapshot_sha256: 127d525711e0b010ed8f5616d055789dedfb4d39a183027c8b8aede9d9a63c6d
+  support: supports
+  summary: The fitted dissociation constant for the Lys1 peptide with full-length
+    yeast Pex5 was 29.3 ± 3.65 nM. The mCherry-SKL peptide gave 9,844 ± 1,177 nM.
+    These values apply only to the labeled peptides. The Results refer to ten C-terminal
+    residues. The Methods specify FITC-YARVKRSSRL for Lys1, including an added tyrosine
+    and nine native residues. The native ten-residue sequence was used in the separate
+    GFP reporter experiment.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-pls1
+  kind: primary_source
+  reference: PMID:35563734
+  locator: Methods on the mCherry library and Figure 3A–B, Pex3-GFP and Pex11-GFP
+    comparisons. / Results 3.5 and Figure 5A–D. Compare the LYS1 deletion in A–B with
+    C-terminal tagging in C–D. / Results 3.5, Figure 5E–F and text describing the
+    two separate measurements in Supplementary Figure S2.
+  snapshot_sha256: 674ebd36b17851911b04f3dc15ce388e2763cb1fd56bc4f8bcdd65c227b59066
+  support: supports
+  summary: N-terminal mCherry-Pls1 overlapped Pex3-GFP in the control and pex7 strains.
+    This pattern was lost in pex5 cells. In a separate comparison the red signal filled
+    the interior of peroxisomes outlined by Pex11-GFP. During lysine deprivation,
+    loss of Lys1 or masking its C terminus with GFP prevented peroxisomal targeting
+    of mCherry-Pls1. With lysine present, Pls1 remained cytosolic in the control and
+    in both comparisons. Overexpressed N-terminal GFP-Lys1 promoted Pls1 puncta in
+    the presence of lysine. Without added lysine it increased peroxisomal mCherry-Pls1
+    signal without a corresponding increase in total reporter abundance.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-coimport
+  kind: primary_source
+  reference: PMID:35563734
+  locator: Results 3.5, hypothesis before Figure 5 and interpretation of panels A–F.
+    / PMC9104712, Results 3.6, Figure 6A–C and captions
+  snapshot_sha256: 674ebd36b17851911b04f3dc15ce388e2763cb1fd56bc4f8bcdd65c227b59066
+  support: supports
+  summary: The authors considered transport of Pls1 together with Lys1 because Pls1
+    lacks a recognized type 1 signal. The experiments measured dependence on Lys1
+    localization. They did not follow the two proteins through the membrane as a complex.
+    Removing YNL097C-B lowered mean GFP-Lys1 fluorescence under lysine deprivation.
+    The authors compared means from three experimental repeats and confirmed the decrease
+    by anti-GFP immunoblotting with histone H3 as loading control. These readouts
+    concern abundance.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-lys1-localization
+  kind: primary_source
+  reference: PMID:28928432
+  locator: Results Sec2, Role of peroxisomal redox shuttles in lysine biosynthesis,
+    Figure 4A
+  snapshot_sha256: e7abf4105cdbb396e1dcc8162ea7b383a4c6f7fbb17b92f89f71fe97fa8ccdbc
+  support: supports
+  summary: The N-terminal GFP-Lys1 fusion colocalized with HcRed-PTS1 in glucose-grown
+    cells. The corresponding GFP-Lys12 construct did not. The authors attribute its
+    cytosolic signal to interference with the N-terminal mitochondrial targeting sequence.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-gpd-reaction
+  kind: database
+  reference: RHEA:11094
+  locator: Rhea release 142, rh:11092 rh:directionalReaction rh:11094, rh:11094 rh:substrates
+    rh:11092_R and rh:products rh:11092_L.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  summary: The approved reductive direction is dihydroxyacetone phosphate + NADH +
+    H(+) => sn-glycerol 3-phosphate + NAD(+). Charge and element counts balance. Rhea
+    identifies the chemistry independently of its role in yeast.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-gpd-annotation
+  kind: database
+  reference: UniProtKB:Q00055
+  locator: '#/comments/1/reaction, including reactionCrossReferences and evidences'
+  snapshot_sha256: a87da4ce0188584719d216b3899bb491d398bd2c3ff11ff0462f72954c447834
+  support: supports
+  summary: The Gpd1 entry links EC 1.1.1.8 to the undirected Rhea reaction 11092.
+    It writes oxidation of sn-glycerol 3-phosphate by NAD on the left-to-right reading.
+    The proposed shuttle uses the reverse direction. The entry cites PMID 8196651
+    for this assignment.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-mdh-reaction
+  kind: database
+  reference: RHEA:21434
+  locator: Rhea release 142, rh:21432 rh:directionalReaction rh:21434, rh:21434 rh:substrates
+    rh:21432_R and rh:products rh:21432_L.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  summary: The approved reductive direction is oxaloacetate + NADH + H(+) => (S)-malate
+    + NAD(+). Charge and element counts balance. Rhea identifies the chemistry independently
+    of its role in yeast.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-mdh-annotation
+  kind: database
+  reference: UniProtKB:P32419
+  locator: '#/comments/0/reaction, including reactionCrossReferences and evidences'
+  snapshot_sha256: 188495637343b0c0c7665e9a52f483057ab70f9d45d526560ab1382f9c1c92bd
+  support: supports
+  summary: The Mdh3 entry links EC 1.1.1.37 to the undirected Rhea reaction 21432.
+    It writes oxidation of (S)-malate by NAD on the left-to-right reading. The proposed
+    shuttle uses the reverse direction. The reaction annotation uses the PROSITE rule
+    PRU10004. The separate SGD activity annotation cites an experiment.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-gpd1
+  kind: database
+  reference: UniProtKB:Q00055
+  locator: '#/primaryAccession, #/organism/taxonId, #/genes/0, #/uniProtKBCrossReferences/30
+    and #/sequence/length / #/comments/2, #/uniProtKBCrossReferences/47 and /50, and
+    #/comments/6 / #/features/2 and #/sequence/value'
+  snapshot_sha256: a87da4ce0188584719d216b3899bb491d398bd2c3ff11ff0462f72954c447834
+  support: supports
+  summary: The reviewed S288C entry for Gpd1 links YDL022W to SGD:S000002180. Its
+    reference protein contains 391 residues. The Gpd1 entry reports cytoplasmic and
+    peroxisomal pools. SGD cites a direct assay for both cytosol and peroxisome. The
+    curator cautions against confusion with the FAD-dependent Gut2 enzyme. Residue
+    245 in the 391-residue S288C sequence is lysine. The entry infers its catalytic
+    role by similarity. The yeast growth and localization comparisons tested the K245A
+    variant separately.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-fractionation
+  kind: primary_source
+  reference: PMID:28928432
+  locator: Figure 2B and caption, Results on the Gpd1 reporter in oleate-grown cells.
+    / Figure 2C, fractionation Results and Methods, oleate-grown cells.
+  snapshot_sha256: e7abf4105cdbb396e1dcc8162ea7b383a4c6f7fbb17b92f89f71fe97fa8ccdbc
+  support: supports
+  summary: Some Gpd1-GFP puncta overlapped HcRed-PTS1 against a diffuse background.
+    The pex3 comparison showed diffuse signal. The display enhanced the ordinary fusion
+    relative to the version with an added targeting signal. Most Gpd1-GFP was in the
+    supernatant. The version with an added C-terminal PTS1 sedimented mainly with
+    the organelle pellet. Both reporters shifted to the supernatant in cells lacking
+    Pex3. Sedimentation alone cannot identify the soluble pool.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-blot
+  kind: primary_source
+  reference: DOI:10.1038/s41598-017-11942-2
+  locator: Supplementary Figure 1, p. 3, full blots for Figure 2C. Compare pellet
+    and supernatant within each lane group.
+  snapshot_sha256: 39b9594bafeff56faf5c11744da7c28a058d87890142535026dff6b23ae606a2
+  support: supports
+  summary: The anti-GFP blot shows a stronger pellet band for the added-PTS1 reporter
+    than for Gpd1-GFP in the gpd1 background. Neither reporter shows comparable pellet
+    enrichment in the gpd1 pex3 comparison. The Fox3 and Pgk1 blots show different
+    fractionation patterns.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-gpd-response
+  kind: primary_source
+  reference: DOI:10.15698/mic2025.02.842
+  locator: Table S1c, A3249:N3249, and Table S1d, row 3248. Compare S1a, B3212:E3212
+    and M3212:V3212, with S1b, B111:I111.
+  snapshot_sha256: c30cde9ad3e2307a0686a3614d26f9ad7d35b8bdfcadcd33d9a93282c5f7908d
+  support: supports
+  summary: For YDL022W the pex3 to wild-type Gpd1 protein ratio was 1.014 (P = 0.756).
+    The GPD1 RNA ratio was 0.732 (P = 0.00299). All three log₂ values for the protein
+    group Q00055 match between the normalized and imputed columns to six decimal places.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-protein-context
+  kind: primary_source
+  reference: PMID:41686312
+  locator: PMC12904895, Methods, Sec3, Sec4 and Sec8, and Results, Par13 / Table 1,
+    YDL022W row for Gpd1, oleate and glucose columns for mean and standard deviation.
+    / Table 1, YDL078C row for Mdh3, oleate and glucose columns for mean and standard
+    deviation.
+  snapshot_sha256: 34528871c1d47cb9f5e7a96f1a85e86f2739046c3d9a742c739e1c5dc9c804a5
+  support: supports
+  summary: BY4741 whole-cell lysates from four independent cultures per carbon source
+    were analyzed by LC–MS. The proteomic ruler estimates protein copies per cell.
+    Neither the organelle fraction nor the fraction of active protein was measured.
+    The authors estimated 52,856 ± 7,947 copies of Gpd1 per cell on oleate and 67,723
+    ± 9,355 on glucose. These whole-cell estimates do not resolve the peroxisomal
+    fraction. The authors estimated 70,443 ± 6,810 copies of Mdh3 per cell on oleate
+    and 32,205 ± 6,860 on glucose. These whole-cell estimates do not resolve the peroxisomal
+    fraction.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-control
+  kind: primary_source
+  reference: PMID:36122347
+  locator: Results following Figure 4 and text describing Supplementary Figure 4E.
+  snapshot_sha256: bd1fa2735e570da2205d22c420199da9eab3f4e6c202ccf54122de229e0a8790
+  support: supports
+  summary: Gpd1, a cargo of the type 2 import pathway, showed no change in localization
+    in the Pex5 variant comparison. This control does not establish the identity of
+    its own receptor.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-control-image
+  kind: primary_source
+  reference: DOI:10.1515/hsz-2022-0168
+  locator: Supplementary Figure 4E, Gpd1 and Pex3 columns on p. 7, and legend on p.
+    8.
+  snapshot_sha256: fa7978a845a481c8411fcb5be17fe7403583412fb44aec0d3c3b5a0a8885b4f5
+  support: supports
+  summary: The authors included Gpd1 in the Pex5-independent group. Diffuse fluorescence
+    accompanied the punctate signal. The panel compares receptor alleles and contains
+    no PEX7 deletion.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-background
+  kind: primary_source
+  reference: DOI:10.1038/srep42579
+  locator: Table 1 on p. 3, BY4741 and BY4742 rows. Compare Figure S1A and its legend.
+  snapshot_sha256: 2f000763b4f081335458c842ae3c82a4c1c2dfc1c78d683952db9cfe735cb881
+  support: supports
+  summary: Table 1 lists BY4741 derivatives lacking GPD1 in combination with PEX5,
+    PEX7 or PEX21. The figure uses short genotype labels. Several other strains in
+    this table carry a PNC1 reporter. No strain number is assigned to each panel.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-activity
+  kind: primary_source
+  reference: PMID:8196651
+  locator: 'MED #/resultList/result/0/abstractText, assignment of GPD1 and glycerol
+    response to osmotic stress.'
+  snapshot_sha256: 1b8652bb21a97a707036d7db83b8334cbf239e7bea9e7806534b68770bc5d45f
+  support: supports
+  summary: The authors identified GPD1 as encoding a cytosolic NADH-dependent glycerol
+    phosphate dehydrogenase. Loss of GPD1 strongly decreased glycerol production.
+    This work does not address a second protein pool in peroxisomes.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-pex3
+  kind: database
+  reference: UniProtKB:P28795
+  locator: '#/primaryAccession, #/organism/taxonId, #/genes/0, #/uniProtKBCrossReferences/21
+    and #/sequence/length / #/comments/0/texts/0 and #/comments/3/subcellularLocations/0'
+  snapshot_sha256: f19764d0045debf2608c16020e666d5b15b59855246d369d9f9eeafedb7ff1ae
+  support: supports
+  summary: The reviewed S288C entry for Pex3 links YDR329C to SGD:S000002737. Its
+    reference protein contains 441 residues. The reviewed entry places Pex3 at the
+    peroxisomal membrane and links it to peroxisome formation and membrane protein
+    insertion. Loss of this protein can affect matrix enzymes indirectly.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-loss
+  kind: primary_source
+  reference: DOI:10.15698/mic2025.02.842
+  locator: Supplemental PDF, Figure S1a–b, p. 2, and Table S3, p. 8.
+  snapshot_sha256: c30cde9ad3e2307a0686a3614d26f9ad7d35b8bdfcadcd33d9a93282c5f7908d
+  support: supports
+  summary: The BY4741 control and pex3 strain both grew on acetate. In the deletion
+    strain the authors found no Pex3 band by immunoblot. Plasmid complementation restored
+    the band and growth on oleate.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-lysine
+  kind: primary_source
+  reference: PMID:41612055
+  locator: Košir et al., pp. 3–4 and 6–7, Data analysis, Results and Figures 1e and
+    2a
+  snapshot_sha256: c2407e25a3d41a610aab914663833ef903a0201cf757299911f40777a4fd9ee1
+  support: supports
+  summary: The acetate-grown pex3 to wild-type lysine ratio was 1.21 with p = 0.067
+    across three biological replicates. This exceeds the study’s p-value cutoff of
+    0.05. The study did not detect lysine pathway intermediates. The whole-cell result
+    cannot establish peroxisomal transport.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-pex5
+  kind: database
+  reference: UniProtKB:P35056
+  locator: '#/primaryAccession, #/organism/taxonId, #/genes/0, #/uniProtKBCrossReferences/25
+    and #/sequence/length / #/comments/0/texts/0 and #/sequence/value'
+  snapshot_sha256: 7aa6d30f5f32e55b27ed8dd8ecc136e9cc9959386abaf3947ea55b12a839ed70
+  support: supports
+  summary: The reviewed S288C entry for Pex5 links YDR244W to SGD:S000002652. Its
+    reference protein contains 612 residues. Pex5 is a receptor for proteins with
+    a C-terminal type 1 targeting signal. The S288C sequence has serine at positions
+    507 and 523. This annotation does not identify which possible cargoes bind directly.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-mdh3
+  kind: database
+  reference: UniProtKB:P32419
+  locator: '#/primaryAccession, #/organism/taxonId, #/genes/0, #/uniProtKBCrossReferences/22
+    and #/sequence/length / #/comments/2, #/uniProtKBCrossReferences/36–37 and #/sequence/value
+    / #/sequence/value, final ten residues. Compare PMID 36122347, Figure 4A. / #/uniProtKBCrossReferences/38
+    and #/comments/3'
+  snapshot_sha256: 188495637343b0c0c7665e9a52f483057ab70f9d45d526560ab1382f9c1c92bd
+  support: supports
+  summary: The reviewed S288C entry for Mdh3 links YDL078C to SGD:S000002236. Its
+    reference protein contains 343 residues. The 343-residue S288C Mdh3 ends in SKL.
+    SGD records direct assay evidence for a peroxisomal location and specifically
+    for the matrix. This annotation distinguishes Mdh3 from the mitochondrial and
+    cytosolic isozymes. S288C Mdh3 ends in KSFILDSSKL. The last nine residues match
+    the Mdh3 row in the Pex5 receptor comparison. SGD attributes NAD-dependent L-malate
+    dehydrogenase activity to Mdh3 on the basis of PMID 1447211. The annotation identifies
+    an activity, without specifying a flux direction during lysine synthesis.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-mdh3-loss
+  kind: primary_source
+  reference: PMID:36122347
+  locator: Results following Figure 4A and Methods, Yeast library preparation, separate
+    GFP-Mdh3 comparison in Supplementary Figure 4D.
+  snapshot_sha256: bd1fa2735e570da2205d22c420199da9eab3f4e6c202ccf54122de229e0a8790
+  support: supports
+  summary: GFP-Mdh3 was cytosolic when PEX5 or PEX8 was deleted. This comparison used
+    separate control and deletion strains. The receptor variant that retained targeting
+    differs from loss of Pex5.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-mdh3-response
+  kind: primary_source
+  reference: DOI:10.15698/mic2025.02.842
+  locator: Table S1c, A3230:N3230, and Table S1d, row 3229. Compare S1a, B3194:E3194
+    and M3194:V3194, with S1b, B891:I891.
+  snapshot_sha256: c30cde9ad3e2307a0686a3614d26f9ad7d35b8bdfcadcd33d9a93282c5f7908d
+  support: supports
+  summary: For YDL078C the pex3 to wild-type Mdh3 protein ratio was 0.979 (P = 0.752).
+    The MDH3 RNA ratio was 1.088 (P = 0.126). All three log₂ values for the protein
+    group P32419 match between the normalized and imputed columns to six decimal places.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-purified
+  kind: primary_source
+  reference: PMID:1447211
+  locator: 'MED #/resultList/result/0/abstractText, purification, gene identification
+    and immunochemical analysis. / MED #/resultList/result/0/abstractText, acetate
+    growth and triple disruption.'
+  snapshot_sha256: 0bce1547ce7faaf112a4b19a843f793c929652cc759cd9e7e58df24192044a3a
+  support: supports
+  summary: Mdh3 was purified from a haploid yeast strain lacking functional MDH1 and
+    MDH2. The cloned sequence encodes 343 residues and ends in SKL. Immunochemical
+    evidence supported organelle localization. This description does not identify
+    the assay strain as S288C. In acetate-grown yeast Mdh3 contributed about one tenth
+    of cellular malate dehydrogenase activity. Disrupting all three MDH genes removed
+    detectable activity. This is a whole-cell comparison and does not measure reduction
+    of oxaloacetate during lysine synthesis.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-deletion-image
+  kind: primary_source
+  reference: DOI:10.1515/hsz-2022-0168
+  locator: Supplementary Figure 4D, p. 7, and Supplementary Table 5, p. 15, rows for
+    yMS4585, pex5, pex8 and yMS116.
+  snapshot_sha256: fa7978a845a481c8411fcb5be17fe7403583412fb44aec0d3c3b5a0a8885b4f5
+  support: supports
+  summary: GFP-Mdh3 overlapped Pex3 in control cells. Diffuse green signal replaced
+    the puncta after loss of Pex5 or Pex8, while the red marker remained punctate.
+    The deletion comparisons used a GFP-Mdh3 query strain and the mini peroxisome
+    deletion library.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-carbon
+  kind: primary_source
+  reference: PMID:28928432
+  locator: Figures 2D–E and 3A–C and Discussion on the effect of carbon source.
+  snapshot_sha256: e7abf4105cdbb396e1dcc8162ea7b383a4c6f7fbb17b92f89f71fe97fa8ccdbc
+  support: supports
+  summary: Gpd1-GFP restored lysine-independent growth on glucose. On oleate the loss
+    of Mdh3 alone impaired growth. The authors assigned a larger role to Mdh3 under
+    the latter condition.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-model
+  kind: database
+  reference: gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2
+  locator: './YeastPathways_LYSINE-AMINOAD-PWY-2.json#/facts/44; endpoint types: /individuals/111/type;
+    /individuals/46/type'
+  snapshot_sha256: 7a6999245e9265f2167d6e47c7565adb17433ad26611f1a877dc79564279523b
+  support: supports
+  summary: The model asserts gomodel:1.5.1.7-RXN RO:0002333 gomodel:YIR034C-MONOMER_1.5.1.7-RXN_controller.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-lys1-reaction
+  kind: database
+  reference: RHEA:12441
+  locator: Rhea 142 RDF, rh:12441 rh:substrates rh:12440_L and rh:products rh:12440_R.
+    Master rh:12440 rh:directionalReaction rh:12441.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  summary: The approved reaction uses master 12440 from side L to side R. Its equation
+    is L-saccharopine + NAD(+) + H2O => L-lysine + 2-oxoglutarate + NADH + H(+).
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-receptors
+  kind: primary_source
+  reference: DOI:10.15698/mic2025.02.842
+  locator: Table S1c, A8:N8, and Table S1d, row 7. Compare S1a, B7:E7 and M7:V7, with
+    S1b, B217:I217. / Table S1a, B166:E166 and M166:V166, S1b, B1926:I1926, and S1c,
+    A169:N169.
+  snapshot_sha256: c30cde9ad3e2307a0686a3614d26f9ad7d35b8bdfcadcd33d9a93282c5f7908d
+  support: supports
+  summary: For YDR244W the pex3 to wild-type Pex5 protein ratio was 2.735 (P = 3.75e-05).
+    The PEX5 RNA ratio was 1.184 (P = 0.0143). All three log₂ values for the protein
+    group P35056 match between the normalized and imputed columns to six decimal places.
+    The estimated Pex7 ratio is 1.52 with nominal P = 0.017, but one of three pre-imputation
+    protein values is missing. The PEX7 transcript comparison has P = 0.302. This
+    comparison does not measure Pex7 activity.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-receptor-copies
+  kind: primary_source
+  reference: PMID:41686312
+  locator: Table 1, YDR244W row for Pex5, oleate and glucose columns for mean and
+    standard deviation. / Table 1, YDR142C row for Pex7, oleate and glucose columns
+    for mean and standard deviation.
+  snapshot_sha256: 34528871c1d47cb9f5e7a96f1a85e86f2739046c3d9a742c739e1c5dc9c804a5
+  support: supports
+  summary: The authors estimated 274 ± 54 copies of Pex5 per cell on oleate and 49
+    ± 18 on glucose. These whole-cell estimates do not resolve the peroxisomal fraction.
+    The authors estimated 407 ± 156 copies of Pex7 per cell on oleate and 395 ± 76
+    on glucose. These whole-cell estimates do not resolve the peroxisomal fraction.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-pex7-identity
+  kind: database
+  reference: UniProtKB:P39108
+  locator: '#/primaryAccession, #/organism/taxonId, #/genes/0, #/uniProtKBCrossReferences/26
+    and #/sequence/length / #/comments/0/texts/0 and #/comments/3/subcellularLocations'
+  snapshot_sha256: c4c209010e0800703ab4b88b545172c93307b899d41f20b3c4ecb5f1b6757b3c
+  support: supports
+  summary: The reviewed S288C entry for Pex7 links YDR142C to SGD:S000002549. Its
+    reference protein contains 375 residues. Pex7 recognizes an N-terminal type 2
+    targeting signal. The entry places the receptor in the cytosol and peroxisome
+    matrix. It describes a route distinct from Pex5 recognition of a C-terminal signal.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-collection
+  kind: database
+  reference: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_cofactor%2Corganism_id%2Ccc_caution
+  locator: 'Reviewed S288C collection, UniProtKB 2026_03, #/results/901, 2362, 1555,
+    802 and 1143. Compare the individual entries in 2026_04.'
+  snapshot_sha256: 1378282d22c5518215707964664b55946f468ba74a227a6ea1bbf27db69ddbc4
+  support: supports
+  summary: Mdh3, Gpd1, Pex7, Pex3 and Pex5 each have a unique match among 6,733 reviewed
+    entries. The SGD identifiers and gene names agree with the individual records.
+    The reference strain supplies identities and sequences. The experimental strains
+    are recorded separately.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-directions
+  kind: database
+  reference: https://ftp.expasy.org/databases/rhea/tsv/rhea-directions.tsv
+  locator: Rhea release 142, master rows 11092, 21432 and 12440, columns RHEA_ID_RL
+    and RHEA_ID_LR.
+  snapshot_sha256: deae1911da372c70ee8fc97992809c7923e63b288a8702fc4396edcb2633fb04
+  support: supports
+  summary: The first two reverse directions are 11094 and 21434. They consume NADH
+    and a proton. Direction 12441 of the third master consumes NAD and produces NADH
+    and a proton. Cancellation in a summed equation is compatible with cofactor recycling
+    but cannot demonstrate transfer in a cell.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-scheme
+  kind: database
+  reference: https://cdn.ncbi.nlm.nih.gov/pmc/blobs/35e4/5605654/c136cb06145e/41598_2017_11942_Fig1_HTML.jpg
+  locator: Panels A and B, compartment outlines and arrows.
+  snapshot_sha256: 3cfcb3aea6ed5a0bba8976c676f049b2d68cc11f55779ab36f21c71fc58d6c62
+  support: supports
+  summary: The diagram places homocitrate, oxoadipate and saccharopine on paths across
+    organelle boundaries. It identifies no transporter for these arrows. Panel B proposes
+    exchange of small metabolites to move reducing equivalents. The authors propose
+    two alternative reactions for oxidizing peroxisomal NADH. Mdh3 reduces oxaloacetate
+    and Gpd1 reduces dihydroxyacetone phosphate. The cytosolic enzyme in the glycerol
+    phosphate cycle could be Gpd1 or Gpd2.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-gpd-image
+  kind: database
+  reference: https://cdn.ncbi.nlm.nih.gov/pmc/blobs/35e4/5605654/3b35327ac782/41598_2017_11942_Fig2_HTML.jpg
+  locator: Panels B and C, fluorescence and pellet to supernatant comparisons.
+  snapshot_sha256: 1c17c7926a523fb67382ab99e20b680c98c4aff61b03e7cefd1c64261eab877b
+  support: supports
+  summary: Some Gpd1-GFP puncta overlapped HcRed-PTS1 against a diffuse background.
+    The pex3 comparison showed diffuse signal. The display enhanced the ordinary fusion
+    relative to the version with an added targeting signal. Most Gpd1-GFP was in the
+    supernatant. The version with an added C-terminal PTS1 sedimented mainly with
+    the organelle pellet. Both reporters shifted to the supernatant in cells lacking
+    Pex3. Sedimentation alone cannot identify the soluble pool.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-rescue-image
+  kind: database
+  reference: https://cdn.ncbi.nlm.nih.gov/pmc/blobs/35e4/5605654/6ec820b9891f/41598_2017_11942_Fig3_HTML.jpg
+  locator: Panels A through E, growth and microscopy.
+  snapshot_sha256: 85f02395fc6d132f6c4350171e597ab3cf110cb1876e5d24ff19f33131dcf930
+  support: supports
+  summary: On glucose without added lysine the mdh3 and gpd1 single mutants grew about
+    as fast as wild type. The double mutant took more than twice as long to double.
+    Added lysine restored growth. In the double mutant the Gpd1 reporter restored
+    growth on glucose. The version lacking the first 21 residues, including the targeting
+    signal, failed to restore it. A version with an added C-terminal targeting signal
+    supported growth. Gpd1-GFP and the activity-impaired K245A fusion gave punctate
+    signals in gpd1 cells. Only the wild-type fusion restored growth without lysine
+    in the double mutant. The images and growth test used different backgrounds.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-mislocalization
+  kind: database
+  reference: https://cdn.ncbi.nlm.nih.gov/pmc/blobs/35e4/5605654/7edeed1d2f83/41598_2017_11942_Fig4_HTML.jpg
+  locator: Panels A through F, reporters, metabolite ratio and growth.
+  snapshot_sha256: 89db62033a7bb5f4950093263d7dfe78c177eafcbfdf3bc65cfc32c4cd96e581
+  support: supports
+  summary: The GFP-Lys1 signal in glucose-grown wild-type cells formed puncta that
+    overlapped the matrix marker. In cells lacking Pex3 the green signal was diffuse.
+    The pex3 row shows the fusion and bright field alone. A further deletion of PEX5
+    or PEX3 restored growth without supplied lysine to the mdh3 gpd1 strain. A further
+    deletion of PEX7 did not. This experiment measures growth and cannot establish
+    physical binding. The C-terminal fusion in the mdh3 gpd1 background gave diffuse
+    fluorescence and restored growth without supplied lysine. Deleting LYS1 did not
+    support comparable growth. Loss of the targeting signal and loss of the enzyme
+    have different consequences.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-cargo
+  kind: database
+  reference: https://cdn.ncbi.nlm.nih.gov/pmc/blobs/80ea/9929924/795af3625a89/j_hsz-2022-0168_fig_004.jpg
+  locator: Panel A, category 3, Lys1, Mdh3 and Cat2.
+  snapshot_sha256: 4a8ca71fc00f2c7e60e741826e4b2ccea623d827766e08615b32b4605fd0dc95
+  support: supports
+  summary: The authors detected no clear reduction of peroxisomal targeting for Lys1,
+    Mdh3 or Cat2 with Pex5 S507D/S523D. Other reporters lost targeting in the same
+    comparison. The cells retained the variant receptor.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: lys-redox-curve
+  kind: database
+  reference: https://cdn.ncbi.nlm.nih.gov/pmc/blobs/80ea/9929924/6519216b01f0/j_hsz-2022-0168_fig_005.jpg
+  locator: Panel C, fitted constants and the sequence of the Lys1 terminus.
+  snapshot_sha256: 17a9dff95c62a6f8c1f1d8db7d16bebafdc61ada659b260e40d2c09ad9f10752
+  support: supports
+  summary: The plotted fit for the S507D/S523D receptor is 3,686 ± 1,585 nM. The difference
+    from 88.81 ± 7.38 nM in the wild-type comparison is specific to the labeled peptide.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+assessments:
+- assessment_id: current-scope
+  area: graph
+  topic: Microbial pathway identity and current graph
+  outcome: supported
+  summary: The yeast lysine graph links Lys1 targeting to two possible routes for
+    regenerating NAD. Localization, binding and genetic rescue support a redox constraint,
+    while metabolite delivery between compartments remains unresolved.
+  target_ids:
+  - gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2
+  evidence_ids:
+  - native
+  - lys-redox-ratio
+  - lys-redox-tag
+  - lys-redox-boundaries
+  - lys-redox-aconitases
+  - lys-redox-strains
+  - lys-redox-growth
+  - lys-redox-acetate
+  - lys-redox-lysine-responses
+  - lys-redox-complementation
+  - lys-redox-import
+  - lys-redox-signal
+  - lys-redox-partner
+  - lys-redox-inference
+  - lys-redox-pex7
+  - lys-redox-pex7-control
+  - lys-redox-lys12
+  - lys-redox-contact
+  - lys-redox-lys1-terminal
+  - lys-redox-lys12-terminal
+  - lys-redox-pex3-lys1
+  - lys-redox-variant
+  - lys-redox-affinity
+  - lys-redox-variant-images
+  - lys-redox-competition
+  - lys-redox-signal-fusion
+  - lys-redox-competition-probe
+  - lys-redox-pls1
+  - lys-redox-coimport
+  - lys-redox-lys1-localization
+  - lys-redox-gpd-reaction
+  - lys-redox-gpd-annotation
+  - lys-redox-mdh-reaction
+  - lys-redox-mdh-annotation
+  - lys-redox-gpd1
+  - lys-redox-fractionation
+  - lys-redox-blot
+  - lys-redox-gpd-response
+  - lys-redox-protein-context
+  - lys-redox-control
+  - lys-redox-control-image
+  - lys-redox-background
+  - lys-redox-activity
+  - lys-redox-pex3
+  - lys-redox-loss
+  - lys-redox-lysine
+  - lys-redox-pex5
+  - lys-redox-mdh3
+  - lys-redox-mdh3-loss
+  - lys-redox-mdh3-response
+  - lys-redox-purified
+  - lys-redox-deletion-image
+  - lys-redox-carbon
+  - lys-redox-model
+  - lys-redox-lys1-reaction
+  - lys-redox-receptors
+  - lys-redox-receptor-copies
+  - lys-redox-pex7-identity
+  - lys-redox-collection
+  - lys-redox-directions
+  - lys-redox-scheme
+  - lys-redox-gpd-image
+  - lys-redox-rescue-image
+  - lys-redox-mislocalization
+  - lys-redox-cargo
+  - lys-redox-curve
+- assessment_id: source-specific-support
+  area: evidence
+  topic: Claim-specific source support and causal interpretation
+  outcome: supported
+  summary: Restoring Gpd1 activity and redirecting Lys1 each relieved the growth defect
+    in the double mutant. Pex7 loss had a different effect from Pex3 or Pex5 loss.
+    The Pex5 comparison separates reduced peptide affinity from preserved reporter
+    targeting. Binding and colocalization alone do not show that Pls1 travels with
+    Lys1. All 74 model facts, nine original equations and both additional reductive
+    directions were checked. The source diagram assigns two mitochondrial steps to
+    Lys4. Yeast activity measurements distinguish the aconitases from Lys4. The strain
+    tables, full blots and receptor controls distinguish glucose rescue from oleate
+    fractionation and separate the deletion strains from the receptor variants.
+  target_ids:
+  - gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2
+  evidence_ids:
+  - native
+  - lys-redox-ratio
+  - lys-redox-tag
+  - lys-redox-boundaries
+  - lys-redox-aconitases
+  - lys-redox-strains
+  - lys-redox-growth
+  - lys-redox-acetate
+  - lys-redox-lysine-responses
+  - lys-redox-complementation
+  - lys-redox-import
+  - lys-redox-signal
+  - lys-redox-partner
+  - lys-redox-inference
+  - lys-redox-pex7
+  - lys-redox-pex7-control
+  - lys-redox-lys12
+  - lys-redox-contact
+  - lys-redox-lys1-terminal
+  - lys-redox-lys12-terminal
+  - lys-redox-pex3-lys1
+  - lys-redox-variant
+  - lys-redox-affinity
+  - lys-redox-variant-images
+  - lys-redox-competition
+  - lys-redox-signal-fusion
+  - lys-redox-competition-probe
+  - lys-redox-pls1
+  - lys-redox-coimport
+  - lys-redox-lys1-localization
+  - lys-redox-gpd-reaction
+  - lys-redox-gpd-annotation
+  - lys-redox-mdh-reaction
+  - lys-redox-mdh-annotation
+  - lys-redox-gpd1
+  - lys-redox-fractionation
+  - lys-redox-blot
+  - lys-redox-gpd-response
+  - lys-redox-protein-context
+  - lys-redox-control
+  - lys-redox-control-image
+  - lys-redox-background
+  - lys-redox-activity
+  - lys-redox-pex3
+  - lys-redox-loss
+  - lys-redox-lysine
+  - lys-redox-pex5
+  - lys-redox-mdh3
+  - lys-redox-mdh3-loss
+  - lys-redox-mdh3-response
+  - lys-redox-purified
+  - lys-redox-deletion-image
+  - lys-redox-carbon
+  - lys-redox-model
+  - lys-redox-lys1-reaction
+  - lys-redox-receptors
+  - lys-redox-receptor-copies
+  - lys-redox-pex7-identity
+  - lys-redox-collection
+  - lys-redox-directions
+  - lys-redox-scheme
+  - lys-redox-gpd-image
+  - lys-redox-rescue-image
+  - lys-redox-mislocalization
+  - lys-redox-cargo
+  - lys-redox-curve
+- assessment_id: remaining-gaps
+  area: completeness
+  topic: Reassessment of previous findings and remaining evidence gaps
+  outcome: concern
+  summary: Keep the transfer finding open. The shared saccharopine intermediate establishes
+    reaction order without specifying a membrane crossing. Retain the three local
+    reaction assignments and four cofactor connections as predictions. The peroxisomal
+    effects on lysine synthesis neither identify a carrier for saccharopine nor resolve
+    the earlier mitochondrial exchanges.
+  target_ids:
+  - gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2
+  evidence_ids:
+  - native
+  - lys-redox-ratio
+  - lys-redox-tag
+  - lys-redox-boundaries
+  - lys-redox-aconitases
+  - lys-redox-strains
+  - lys-redox-growth
+  - lys-redox-acetate
+  - lys-redox-lysine-responses
+  - lys-redox-complementation
+  - lys-redox-import
+  - lys-redox-signal
+  - lys-redox-partner
+  - lys-redox-inference
+  - lys-redox-pex7
+  - lys-redox-pex7-control
+  - lys-redox-lys12
+  - lys-redox-contact
+  - lys-redox-lys1-terminal
+  - lys-redox-lys12-terminal
+  - lys-redox-pex3-lys1
+  - lys-redox-variant
+  - lys-redox-affinity
+  - lys-redox-variant-images
+  - lys-redox-competition
+  - lys-redox-signal-fusion
+  - lys-redox-competition-probe
+  - lys-redox-pls1
+  - lys-redox-coimport
+  - lys-redox-lys1-localization
+  - lys-redox-gpd-reaction
+  - lys-redox-gpd-annotation
+  - lys-redox-mdh-reaction
+  - lys-redox-mdh-annotation
+  - lys-redox-gpd1
+  - lys-redox-fractionation
+  - lys-redox-blot
+  - lys-redox-gpd-response
+  - lys-redox-protein-context
+  - lys-redox-control
+  - lys-redox-control-image
+  - lys-redox-background
+  - lys-redox-activity
+  - lys-redox-pex3
+  - lys-redox-loss
+  - lys-redox-lysine
+  - lys-redox-pex5
+  - lys-redox-mdh3
+  - lys-redox-mdh3-loss
+  - lys-redox-mdh3-response
+  - lys-redox-purified
+  - lys-redox-deletion-image
+  - lys-redox-carbon
+  - lys-redox-model
+  - lys-redox-lys1-reaction
+  - lys-redox-receptors
+  - lys-redox-receptor-copies
+  - lys-redox-pex7-identity
+  - lys-redox-collection
+  - lys-redox-directions
+  - lys-redox-scheme
+  - lys-redox-gpd-image
+  - lys-redox-rescue-image
+  - lys-redox-mislocalization
+  - lys-redox-cargo
+  - lys-redox-curve
+  - predecessor
+- assessment_id: projection-agreement
+  area: representation
+  topic: Native and generated graph agreement
+  outcome: supported
+  summary: The installed graph preserves the verified reaction input, product, evidence,
+    coefficient and qualifier fields.
+  target_ids:
+  - gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2
+  evidence_ids:
+  - projection
+findings:
+- finding_id: compartment-transport-gaps
+  issue_key: lysine-yeast-20261213-compartment-transport
+  category: completeness
+  severity: major
+  status: open
+  certainty: confirmed
+  title: Yeast transaminase assays distinguish the two directions while metabolite
+    transfers remain unresolved
+  description: The aro8-2 extracts retained about half the forward activity. That
+    assay does not localize aminoadipate synthesis. Neither the precursor labeling
+    nor the synthase reporters trace homocitrate to a specific aconitase. Odc exchange
+    and a separate Yhm2 tracer panel do not identify the native oxoadipate counter-substrate.
+    The Lys12 targeting signal affects organelle proximity. Loss of both dehydrogenases
+    increased the cellular saccharopine to lysine ratio, and redirecting Lys1 restored
+    growth. These results leave saccharopine delivery and local cofactor exchange
+    unresolved.
+  target_ids:
+  - gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2
+  owner_paths:
+  - repository: CultureBotAI/PathwayMech
+    path: data/pathways/l-lysine-biosynthesis-iv.yaml
+    role: maintained pathway record
+  field_paths:
+  - mechanistic_edges[id=curated-nuclear-001]
+  - mechanistic_edges[id=curated-nuclear-002]
+  - mechanistic_edges[id=lys21-stress-cytosol]
+  - mechanistic_edges[id=edge-062]
+  - references[id=UniProtKB:Q12122]
+  - references[id=gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2]
+  - mechanistic_edges[id=curated-handoff-001]
+  - mechanistic_edges[id=curated-handoff-002]
+  - mechanistic_edges[id=lysine-saccharopine-handoff]
+  - mechanistic_edges[id=edge-045]
+  - mechanistic_edges[id=edge-059]
+  - mechanistic_edges[id=location-acaa91a5e755]
+  - mechanistic_edges[id=lysine-odc-odc1p-exchange]
+  - mechanistic_edges[id=lysine-odc-odc2p-exchange]
+  - mechanistic_edges[id=edge-037]
+  - mechanistic_edges[id=edge-067]
+  - mechanistic_edges[id=curated-handoff-003]
+  - mechanistic_edges[id=curated-handoff-004]
+  - mechanistic_edges[id=aminoadipate-assay-ygl202w]
+  - mechanistic_edges[id=aminoadipate-assay-yjl060w]
+  - mechanistic_edges[id=aminoadipate-assay-yer152c]
+  - mechanistic_edges[id=lys12-localization-during-lysine-deprivation]
+  - mechanistic_edges[id=lys12-overexpression-peroxisome-position]
+  - mechanistic_edges[id=aro8-starvation-nucleus]
+  - mechanistic_edges[id=bna3-mitochondrion]
+  - mechanistic_edges[id=lys2-reporter-cytosol]
+  - mechanistic_edges[id=lys9-reporter-cytosol]
+  - mechanistic_edges[id=lys20-homocitrate-to-aconitase]
+  - mechanistic_edges[id=lys21-homocitrate-to-aconitase]
+  - mechanistic_edges[id=lys1-masked-signal-cytosol]
+  - mechanistic_edges[id=pls1-overexpression-lys1-reporter]
+  - mechanistic_edges[id=odc1-external-oxoadipate-competition]
+  - mechanistic_edges[id=odc2-external-oxoadipate-competition]
+  - mechanistic_edges[id=odc-oxoglutarate-inside]
+  - mechanistic_edges[id=odc-oxoadipate-outside]
+  - mechanistic_edges[id=lys12-to-oxoadipate-exchange]
+  - mechanistic_edges[id=oxoadipate-exchange-to-transamination]
+  - mechanistic_edges[id=yeast-pex3-gpd1-localization]
+  - mechanistic_edges[id=yeast-pex3-lys1-localization]
+  - mechanistic_edges[id=yeast-pex5-pls1-targeting]
+  - mechanistic_edges[id=yeast-lys1-pls1-targeting]
+  - mechanistic_edges[id=yeast-pex5-mdh3-targeting]
+  - mechanistic_edges[id=yeast-mdh3-peroxisomal-reduction]
+  - mechanistic_edges[id=yeast-gpd1-peroxisomal-reduction]
+  - mechanistic_edges[id=yeast-lys1-peroxisomal-cleavage]
+  - mechanistic_edges[id=yeast-mdh3-nad-for-lys1]
+  - mechanistic_edges[id=yeast-lys1-nadh-for-mdh3]
+  - mechanistic_edges[id=yeast-gpd1-nad-for-lys1]
+  - mechanistic_edges[id=yeast-lys1-nadh-for-gpd1]
+  - mechanistic_edges[id=yeast-pex3-pex5-abundance]
+  - mechanistic_edges[id=yeast-pex5-lys1-targeting]
+  - mechanistic_edges[id=yeast-pex7-gpd1-targeting]
+  evidence_ids:
+  - native
+  - predecessor
+  - source-bindings
+  - odc-reconstitution
+  - odc-compartment
+  - yeast-growth-rescue
+  - hcs-native-fractions
+  - lys20-targeting-rescue
+  - hcs-gfp-conditions
+  - aconitase-deletions
+  - lys1-redox
+  - aminoadipate-tagged-preparations
+  - aminoadipate-matsuda1
+  - lys-rhea-12602
+  - lys-rhea-12603
+  - lys-rhea-directions
+  - aro8-forward-extracts
+  - aro8-substrates
+  - lys21-screen
+  - lys4-fraction
+  - acetate-labeling
+  - hcs-pool-comparison
+  - aco1-fraction
+  - aco1-complementation
+  - swat-conditions
+  - swat-lys1-row
+  - pex3-lysine
+  - sym1-pools
+  - yhm2-citrate
+  - yhm2-substrate-panel
+  - lys12-contact-signal
+  - lys12-contact-means
+  - lysine-protein-abundance
+  - organelle-contact-definition
+  - tether-binding-definition
+  - lys-redox-boundaries
+  - lys-redox-scheme
+  - lys-redox-aconitases
+  - lys-redox-strains
+  - lys-redox-ratio
+  - lys-redox-growth
+  - lys-redox-import
+  - lys-redox-mislocalization
+  - lys-redox-complementation
+  - lys-redox-signal
+  - lys-redox-partner
+  - lys-redox-pex7-control
+  - lys-redox-contact
+  - lys-redox-lys12
+  - lys-redox-lys12-terminal
+  - lys-redox-inference
+  - lys-redox-pls1
+  - lys-redox-coimport
+  - lys-redox-variant
+  - lys-redox-variant-images
+  - lys-redox-affinity
+  - lys-redox-competition
+  - lys-redox-competition-probe
+  - lys-redox-signal-fusion
+  - lys-redox-gpd-reaction
+  - lys-redox-mdh-reaction
+  - lys-redox-lys1-reaction
+  - lys-redox-directions
+  - lys-redox-mdh3-loss
+  - lys-redox-purified
+  - lys-redox-carbon
+  - lys-redox-lysine
+  - lys-redox-lysine-responses
+  normalization_reason: The assays support reaction direction and substrate use. The
+    open finding still concerns metabolite movement between compartments in living
+    yeast.
+  previous_occurrences:
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261214T172753Z-lysine-yeast-causal-graph
+    finding_id: compartment-transport-gaps
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261215T011152Z-lysine-primary-followup
+    finding_id: compartment-transport-gaps
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261215T143113Z-lysine-yeast-odc-counterexchange
+    finding_id: compartment-transport-gaps
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261215T214147Z-yeast-homocitrate-activity-location-scope
+    finding_id: compartment-transport-gaps
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261217T214119Z-yeast-lysine-saccharopine-coupling
+    finding_id: compartment-transport-gaps
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261218T012138Z-yeast-aminoadipate-assay-direction
+    finding_id: compartment-transport-gaps
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261219T152806Z-yeast-lysine-compartments-and-forward-transamination
+    finding_id: compartment-transport-gaps
+actions:
+- action_id: resolve-compartment-transfers
+  description: Seek compartment-resolved evidence in yeast for homocitrate delivery,
+    oxoadipate counterexchange, the site of forward transamination and saccharopine
+    entry. Check whether the local NAD and NADH pools actually couple Lys1 to Mdh3
+    or Gpd1 under the same conditions. Keep the effects of protein targeting, changes
+    in whole-cell pools and transport of specific metabolites distinct.
+  finding_ids:
+  - compartment-transport-gaps
+  target_ids:
+  - gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2
+  owner_paths:
+  - repository: CultureBotAI/PathwayMech
+    path: data/pathways/l-lysine-biosynthesis-iv.yaml
+    role: maintained pathway record
+  acceptance_checks:
+  - Preserve tag, promoter, strain, assay direction and inferred annotation scope.
+  - Support each new transfer with an inspected primary or traceable structured assertion;
+    shared chemical identity alone is insufficient.
+  - Save supported changes through native history, run required gates, inspect generated
+    projections and persist a successor scientific assessment.
+limitations:
+- The historical fractions lack sequence assignments. The three preparations assayed
+  with aminoadipate have named yeast open reading frames but their exact sequences,
+  tag positions and expression host strains remain unspecified.
+- The tagged-protein assay measures glutamate production. The SGD direct-assay annotations
+  refer to that study. The separate forward comparison follows labeled 2-oxoglutarate
+  formation in desalted extracts. Neither assay quantifies Aro8 flux in S288C.
+- The trapping study detected a derivative indirectly. The separate Lys2 fragment
+  study was inspected through its indexed abstract. Neither result establishes donor
+  exclusivity for full-length Lys2.
+- The tagged synthase abstracts do not establish the isoform for every preparation.
+  Metal sensitivity and inferred cofactor annotations cannot establish a physiological
+  metal requirement. The Lys12 paper disagrees internally on the position of a substitution.
+- An apo Lys9 model provides no substrate pose. The Lys1 C205S complex contains NADH
+  and saccharopine, and its variant rates measure saccharopine synthesis. These observations
+  do not measure peroxisomal lysine production.
+- Reporter targeting varies with tag position and growth condition. A change in a
+  pool or a redox rescue cannot identify the membrane crossed by a metabolite. The
+  triple carrier phenotype, mitochondrial fractions and proteoliposome assays each
+  cover different questions.
+- The contact study reports three experiments in the Figure 4 legend. The 4F and 4G
+  sheets have six replicate labels. The means use all 30 values per group. The number
+  of independent cultures is uncertain. The binding partners and any metabolites crossing
+  this interface remain unidentified.
+- The two dehydrogenases can each balance the NAD, NADH and proton terms of Lys1 cleavage.
+  This calculation and the cellular rescue phenotypes do not establish rates, a shared
+  cofactor pool or transfer between enzyme molecules.
+- The binding measurements use fluorescent probes with nine native residues. GFP with
+  a native ten-residue tail, a full-length tagged protein and a peptide are distinct
+  constructs. The competition and receptor substitution studies give separate affinity
+  estimates.
+- The acetate deletion comparisons and the glucose and oleate copy estimates have
+  different baselines. The Pex7 protein comparison includes an imputed value. The
+  Mdh3 purification and Gpd1 enzyme reports are used at indexed abstract scope.
+related_reviews:
+- repository: CultureBotAI/PathwayMech
+  review_id: 20261219T152806Z-yeast-lysine-compartments-and-forward-transamination
+  relationship: Scientific successor explicitly reassessing every prior finding with
+    exact lineage and current source scope.
+notes:
+- Restoration of Gpd1 activity and redirection of Lys1 give independent evidence for
+  a redox constraint. Neither phenotype identifies the route taken by saccharopine.
+  The mitochondrial transfers also remain open.
+- Historical evidence remains in the linked immutable predecessor. Current counts
+  and access statements refer only to this inspected revision.
+```
