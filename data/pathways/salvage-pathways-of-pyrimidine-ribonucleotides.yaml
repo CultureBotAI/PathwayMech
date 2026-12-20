@@ -1,28 +1,31 @@
 id: gomodel:YeastPathways_YEAST-RNT-SALV
 label: salvage pathways of pyrimidine ribonucleotides
-description: 'Saccharomyces cerevisiae can recover pyrimidine ribonucleotides from cytidine by three routes.
-  Fcy2 mediates uptake. Urh1 releases cytosine, which Fcy1 deaminates to uracil. Cdd1 instead deaminates
-  cytidine to uridine. Uridine can be cleaved by Urh1 or phosphorylated by Urk1. The third route uses
-  Urk1 to phosphorylate cytidine directly. Uptake, extract assays and labeling in cells support different
-  parts of this network. They do not quantify the share of imported cytidine entering each route.
+description: 'Saccharomyces cerevisiae imports cytidine and cytosine through Fcy2, uridine through Fui1
+  and uracil through Fur4. The experiments distinguish transport from the subsequent use of each substrate.
+  The share of each incoming pool that reaches a particular enzyme remains unknown.
 
 
-  Fur1 converts uracil and PRPP to UMP. Free uracil increased transcription and activity in cells. UMP
-  inhibited its own formation in a partially purified yeast fraction. Ura6 converts recovered UMP to UDP
-  with ATP. This step also serves de novo synthesis. The graph stops at UDP on this branch.
+  Urh1 can cleave cytidine to cytosine, which Fcy1 deaminates to uracil. Cdd1 can instead convert cytidine
+  to uridine. Urh1 releases uracil from uridine, while Urk1 phosphorylates uridine to UMP. A third route
+  uses Urk1 to phosphorylate cytidine directly to CMP with ATP.
 
 
-  The yeast assays support ATP-dependent phosphorylation of cytidine. The imported GTP-dependent reaction
-  remains a prediction without an assigned catalyst. Commercial yeast fractions supported ATP-dependent
-  CMP phosphorylation, but their protein identity is unresolved. Purified SOC8 and other Ura6 specificity
-  reports disagree about CMP. A coupled recombinant assay started with GTP and CMP and measured CTP. It
-  did not measure a CDP pool above the detection limit. Neither that assay nor the structural evidence
-  establishes the ATP and CMP pairing on Ura6.
+  Uracil exposure rapidly reduced uptake in cells expressing FUR4 from a plasmid. In separate experiments,
+  free uracil increased transcription of FUR1 and uracil phosphoribosyltransferase activity. Fur1 converts
+  uracil and PRPP to UMP. UMP inhibited its own formation in a partially purified fraction. Ura6 phosphorylates
+  UMP to UDP with ATP. This step also serves de novo synthesis.
 
 
-  The S288C proteins provide reference identities. The graph distinguishes historical yeast fractions,
-  tagged reporters, crystal assemblies and recombinant enzymes. Localization of a protein alone does not
-  establish where a particular reaction occurs.'
+  YeastCyc and its GO-CAM import propose Urk1 for cytidine phosphorylation with GTP and Ura6 for CMP phosphorylation
+  with ATP. Both assignments remain predictions. The Urk1 extract comparison used ATP. Commercial preparations
+  showed ATP-dependent CMP phosphorylation, but their enzyme identity is unresolved. The SOC8 and other
+  Ura6 specificity reports disagree about CMP. A coupled recombinant assay measured CTP from GTP and CMP
+  without detecting a CDP pool. It did not test the ATP and CMP pairing.
+
+
+  S288C provides the reference identities. The two historical FL100 permease translations differ from
+  their S288C counterparts. Localization studies and results from altered proteins, tagged reporters and
+  isolated fractions do not establish flux through every reaction in unmodified cells.'
 pathway_type: nucleotide-salvage
 taxa:
 - id: NCBITaxon:559292
@@ -154,6 +157,21 @@ participants:
 - id: GO:0015861
   label: cytidine transport
   category: biological_process
+- id: UniProtKB:P38196
+  label: Uridine permease
+  category: protein
+- id: UniProtKB:P05316
+  label: Uracil permease
+  category: protein
+- id: GO:0015862
+  label: uridine transmembrane transport
+  category: biological_process
+- id: GO:0015856
+  label: cytosine transport
+  category: biological_process
+- id: GO:1903791
+  label: uracil transmembrane transport
+  category: biological_process
 reactions:
 - id: gomodel:CDPKIN-RXN
   label: CDP + ATP -> CTP + ADP
@@ -205,6 +223,18 @@ reactions:
   direction: left_to_right
 - id: GO:0015212
   label: cytidine transmembrane transporter activity
+  category: molecular_activity
+  direction: left_to_right
+- id: GO:0015394
+  label: uridine:proton symporter activity
+  category: molecular_activity
+  direction: left_to_right
+- id: GO:0015209
+  label: cytosine transmembrane transporter activity
+  category: molecular_activity
+  direction: left_to_right
+- id: GO:0015210
+  label: uracil transmembrane transporter activity
   category: molecular_activity
   direction: left_to_right
 mechanistic_edges:
@@ -520,6 +550,12 @@ mechanistic_edges:
     source_assertion: The authors report ADP at the ATP site. At the NMP site they describe mixed AMP and
       ADP after crystallization with ATP, and AMP after crystallization with ADP. They propose how a pocket
       accommodating AMP might bind UMP and water.
+  - reference_id: SGD:S000001507
+    source_locator: YeastCyc YKL024C-MONOMER, URA6 header and synonym, Reactions and Pathways. Follow the
+      link to RXN-11832.
+    source_assertion: YeastCyc identifies SOC8 as URA6. It lists ATP with UMP in the forward direction and
+      ATP with CMP in a reversible reaction. The two entries describe different acceptors. The listing does
+      not resolve the conflicting CMP measurements.
   coefficient: 1
   description: The brewer’s yeast coupled assay followed ADP indirectly. The Ura6 structure also contains
     ADP but has adenine nucleotides at both sites and cannot establish an ATP/CMP pair.
@@ -588,9 +624,11 @@ mechanistic_edges:
     source_locator: '#/facts/8, #/individuals/38/type, #/individuals/114/type and #/individuals/79/annotations.'
     eco_code: ECO:0000245
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
-    source_locator: '#/facts/46 and #/individuals/38, 46 and 84.'
-    source_assertion: The source assigns SGD:S000001507 to RXN-11832 through RO:0002333. This is the converted
-      SGD pathway assignment. The ATP/CMP assay evidence does not settle its attribution to Ura6.
+    source_locator: '#/facts/46, #/individuals/38/annotations and /type, #/individuals/46/type and #/individuals/84/annotations.'
+    source_assertion: RO:0002333 links RXN-11832 to SGD:S000001507. The activity label pairs CMP with ATP.
+      Its imported GO:0004127 type is marked obsolete in the model. The donor and ribonucleotide here follow
+      the reaction label and chemical roles. The assignment to Ura6 remains a prediction.
+    eco_code: ECO:0000245
   - reference_id: UniProtKB:P15700
     source_locator: '#/comments/0, #/comments/1, #/comments/9'
     source_assertion: The reviewed entry contrasts reports favoring CMP and AMP with those favoring GMP
@@ -609,6 +647,12 @@ mechanistic_edges:
     source_assertion: The yeast collection consists of C-terminal GFP fusions expressed under their natural
       promoters. The authors scored localization and fluorescence intensity separately. Conditions included
       nitrogen starvation, DTT and peroxide.
+  - reference_id: SGD:S000001507
+    source_locator: YeastCyc YKL024C-MONOMER, URA6 header and synonym, Reactions and Pathways. Follow the
+      link to RXN-11832.
+    source_assertion: YeastCyc identifies SOC8 as URA6. It lists ATP with UMP in the forward direction and
+      ATP with CMP in a reversible reaction. The two entries describe different acceptors. The listing does
+      not resolve the conflicting CMP measurements.
   description: The model places ATP-dependent CMP phosphorylation in cytosol. The Ura6 distribution and
     the location of this disputed reaction are separate questions.
 - id: edge-010
@@ -994,16 +1038,38 @@ mechanistic_edges:
     source_locator: '#/facts/18, #/individuals/37/type, #/individuals/113/type and #/individuals/72/annotations.'
     eco_code: ECO:0000245
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
-    source_locator: '#/facts/24 and #/individuals/37, 49 and 78.'
-    source_assertion: The import links the GTP-labeled CYTIDINEKIN-RXN to SGD:S000005295. GO_REF:0000123
-      identifies an SGD pathway conversion. The link is withheld because the tested ATP reaction is distinct.
+    source_locator: '#/facts/24, #/individuals/37/annotations and /type, #/individuals/49/type and #/individuals/78/annotations.'
+    source_assertion: RO:0002333 links CYTIDINEKIN-RXN to SGD:S000005295. The activity label specifies cytidine
+      with GTP despite its uridine kinase type. The model records conversion of an SGD pathway. The assignment
+      to Urk1 remains a prediction.
+    eco_code: ECO:0000245
   - reference_id: PMID:10501935
     source_locator: Kurtz et al. (1999), p. 132, assay 3 and p. 135, Fig. 7.
     source_assertion: The authors added ATP to crude extracts with labeled uridine or cytidine and separated
       nucleotides by thin-layer chromatography. The methods specify 0, 3 and 6 minutes. The figure also
       labels a one-minute lane. This comparison does not test GTP as donor.
-  description: The proposed GTP-dependent reaction has no assigned yeast catalyst or verified compartment.
-    The extract assay used ATP.
+  - reference_id: SGD:S000005295
+    source_locator: YeastCyc YNR012W, URK1 gene and enzyme header, Reactions, CYTIDINEKIN-RXN and Pathways,
+      YEAST-RNT-SALV.
+    source_assertion: The URK1 page lists GTP with cytidine and links this reaction to the ribonucleotide
+      salvage pathway. Its ATP-dependent cytidine analog is the deoxyribonucleoside. The page lists uridine
+      with ATP and with GTP separately. Those entries cannot identify the donor used with cytidine in yeast.
+  - reference_id: PMID:24150937
+    source_locator: Sheet1, row 1 headers and row 1936, columns A, B, F, K, P, U, V and AA.
+    source_assertion: YNR012W is URK1. All six localization calls read nucleus, including the control.
+  - reference_id: UniProtKB:P27515
+    source_locator: '#/comments/6/subcellularLocations/0/location'
+    source_assertion: P27515 has the cytoplasm annotation in the reviewed entry, citing 14562095 (ECO:0000269).
+  - reference_id: UniProtKB:P27515
+    source_locator: '#/comments/6/subcellularLocations/1/location'
+    source_assertion: P27515 has the nucleus annotation in the reviewed entry, citing 14562095 (ECO:0000269).
+  - reference_id: DOI:10.1093/nar/gkt933
+    source_locator: p. D726, description of the collection and fluorescence analysis.
+    source_assertion: The yeast collection consists of C-terminal GFP fusions expressed under their natural
+      promoters. The authors scored localization and fluorescence intensity separately. Conditions included
+      nitrogen starvation, DTT and peroxide.
+  description: The modeled reaction would occur in the cytosol. Urk1 has a cytoplasmic annotation and a
+    nuclear GFP signal. The ATP assay in extracts does not establish a site for the proposed GTP reaction.
 - id: edge-020
   subject: SGD:S000002808
   predicate: enables
@@ -1430,9 +1496,11 @@ mechanistic_edges:
     source_assertion: The title identifies the source organism as Escherichia coli. This record does not
       establish donor preference in yeast or assign the reaction to yeast Urk1.
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
-    source_locator: '#/facts/24 and #/individuals/37, 49 and 78.'
-    source_assertion: The import links the GTP-labeled CYTIDINEKIN-RXN to SGD:S000005295. GO_REF:0000123
-      identifies an SGD pathway conversion. The link is withheld because the tested ATP reaction is distinct.
+    source_locator: '#/facts/24, #/individuals/37/annotations and /type, #/individuals/49/type and #/individuals/78/annotations.'
+    source_assertion: RO:0002333 links CYTIDINEKIN-RXN to SGD:S000005295. The activity label specifies cytidine
+      with GTP despite its uridine kinase type. The model records conversion of an SGD pathway. The assignment
+      to Urk1 remains a prediction.
+    eco_code: ECO:0000245
   - reference_id: PMID:10501935
     source_locator: Kurtz et al. (1999), p. 132, assay 3 and p. 135, Fig. 7.
     source_assertion: The authors added ATP to crude extracts with labeled uridine or cytidine and separated
@@ -1447,6 +1515,12 @@ mechanistic_edges:
     source_locator: '#/comments/2/reaction'
     source_assertion: P27515 is annotated to RHEA:24674, cytidine + ATP = CMP + ADP + H(+). The equation
       identifies the substrate scope of the annotation.
+  - reference_id: SGD:S000005295
+    source_locator: YeastCyc YNR012W, URK1 gene and enzyme header, Reactions, CYTIDINEKIN-RXN and Pathways,
+      YEAST-RNT-SALV.
+    source_assertion: The URK1 page lists GTP with cytidine and links this reaction to the ribonucleotide
+      salvage pathway. Its ATP-dependent cytidine analog is the deoxyribonucleoside. The page lists uridine
+      with ATP and with GTP separately. Those entries cannot identify the donor used with cytidine in yeast.
   coefficient: 1
   description: A proton balances the proposed GTP-dependent step. The yeast tracer experiment with ATP does
     not test this proton balance.
@@ -1482,9 +1556,11 @@ mechanistic_edges:
     source_assertion: The title identifies the source organism as Escherichia coli. This record does not
       establish donor preference in yeast or assign the reaction to yeast Urk1.
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
-    source_locator: '#/facts/24 and #/individuals/37, 49 and 78.'
-    source_assertion: The import links the GTP-labeled CYTIDINEKIN-RXN to SGD:S000005295. GO_REF:0000123
-      identifies an SGD pathway conversion. The link is withheld because the tested ATP reaction is distinct.
+    source_locator: '#/facts/24, #/individuals/37/annotations and /type, #/individuals/49/type and #/individuals/78/annotations.'
+    source_assertion: RO:0002333 links CYTIDINEKIN-RXN to SGD:S000005295. The activity label specifies cytidine
+      with GTP despite its uridine kinase type. The model records conversion of an SGD pathway. The assignment
+      to Urk1 remains a prediction.
+    eco_code: ECO:0000245
   - reference_id: PMID:10501935
     source_locator: Kurtz et al. (1999), p. 132, assay 3 and p. 135, Fig. 7.
     source_assertion: The authors added ATP to crude extracts with labeled uridine or cytidine and separated
@@ -1499,6 +1575,12 @@ mechanistic_edges:
     source_locator: '#/comments/2/reaction'
     source_assertion: P27515 is annotated to RHEA:24674, cytidine + ATP = CMP + ADP + H(+). The equation
       identifies the substrate scope of the annotation.
+  - reference_id: SGD:S000005295
+    source_locator: YeastCyc YNR012W, URK1 gene and enzyme header, Reactions, CYTIDINEKIN-RXN and Pathways,
+      YEAST-RNT-SALV.
+    source_assertion: The URK1 page lists GTP with cytidine and links this reaction to the ribonucleotide
+      salvage pathway. Its ATP-dependent cytidine analog is the deoxyribonucleoside. The page lists uridine
+      with ATP and with GTP separately. Those entries cannot identify the donor used with cytidine in yeast.
   coefficient: 1
   description: The imported model uses GTP. The yeast study used ATP. The Rhea citation concerns a bacterial
     enzyme, so GTP donation in yeast remains unverified.
@@ -1583,9 +1665,11 @@ mechanistic_edges:
     source_assertion: The title identifies the source organism as Escherichia coli. This record does not
       establish donor preference in yeast or assign the reaction to yeast Urk1.
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
-    source_locator: '#/facts/24 and #/individuals/37, 49 and 78.'
-    source_assertion: The import links the GTP-labeled CYTIDINEKIN-RXN to SGD:S000005295. GO_REF:0000123
-      identifies an SGD pathway conversion. The link is withheld because the tested ATP reaction is distinct.
+    source_locator: '#/facts/24, #/individuals/37/annotations and /type, #/individuals/49/type and #/individuals/78/annotations.'
+    source_assertion: RO:0002333 links CYTIDINEKIN-RXN to SGD:S000005295. The activity label specifies cytidine
+      with GTP despite its uridine kinase type. The model records conversion of an SGD pathway. The assignment
+      to Urk1 remains a prediction.
+    eco_code: ECO:0000245
   - reference_id: PMID:10501935
     source_locator: Kurtz et al. (1999), p. 132, assay 3 and p. 135, Fig. 7.
     source_assertion: The authors added ATP to crude extracts with labeled uridine or cytidine and separated
@@ -1600,6 +1684,12 @@ mechanistic_edges:
     source_locator: '#/comments/2/reaction'
     source_assertion: P27515 is annotated to RHEA:24674, cytidine + ATP = CMP + ADP + H(+). The equation
       identifies the substrate scope of the annotation.
+  - reference_id: SGD:S000005295
+    source_locator: YeastCyc YNR012W, URK1 gene and enzyme header, Reactions, CYTIDINEKIN-RXN and Pathways,
+      YEAST-RNT-SALV.
+    source_assertion: The URK1 page lists GTP with cytidine and links this reaction to the ribonucleotide
+      salvage pathway. Its ATP-dependent cytidine analog is the deoxyribonucleoside. The page lists uridine
+      with ATP and with GTP separately. Those entries cannot identify the donor used with cytidine in yeast.
   coefficient: 1
   description: GDP would result from GTP donation to cytidine. The yeast tracer comparison did not supply
     GTP or identify GDP.
@@ -1884,6 +1974,12 @@ mechanistic_edges:
       source hash identifies the autoradiogram.
     source_assertion: Strong diphosphate spots are visible with UMP and dUMP. The CMP and dCMP lanes lack
       a comparable spot at that position. The image supplies no numerical upper bound on activity.
+  - reference_id: SGD:S000001507
+    source_locator: YeastCyc YKL024C-MONOMER, URA6 header and synonym, Reactions and Pathways. Follow the
+      link to RXN-11832.
+    source_assertion: YeastCyc identifies SOC8 as URA6. It lists ATP with UMP in the forward direction and
+      ATP with CMP in a reversible reaction. The two entries describe different acceptors. The listing does
+      not resolve the conflicting CMP measurements.
   coefficient: 1
   description: CDP is the expected product from CMP and ATP. The historical assay followed mainly ADP. The
     labeled CDP spot in yeast extracts leaves the donor of the second phosphate unresolved.
@@ -2040,9 +2136,11 @@ mechanistic_edges:
     source_assertion: The title identifies the source organism as Escherichia coli. This record does not
       establish donor preference in yeast or assign the reaction to yeast Urk1.
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
-    source_locator: '#/facts/24 and #/individuals/37, 49 and 78.'
-    source_assertion: The import links the GTP-labeled CYTIDINEKIN-RXN to SGD:S000005295. GO_REF:0000123
-      identifies an SGD pathway conversion. The link is withheld because the tested ATP reaction is distinct.
+    source_locator: '#/facts/24, #/individuals/37/annotations and /type, #/individuals/49/type and #/individuals/78/annotations.'
+    source_assertion: RO:0002333 links CYTIDINEKIN-RXN to SGD:S000005295. The activity label specifies cytidine
+      with GTP despite its uridine kinase type. The model records conversion of an SGD pathway. The assignment
+      to Urk1 remains a prediction.
+    eco_code: ECO:0000245
   - reference_id: PMID:10501935
     source_locator: Kurtz et al. (1999), p. 132, assay 3 and p. 135, Fig. 7.
     source_assertion: The authors added ATP to crude extracts with labeled uridine or cytidine and separated
@@ -2057,6 +2155,12 @@ mechanistic_edges:
     source_locator: '#/comments/2/reaction'
     source_assertion: P27515 is annotated to RHEA:24674, cytidine + ATP = CMP + ADP + H(+). The equation
       identifies the substrate scope of the annotation.
+  - reference_id: SGD:S000005295
+    source_locator: YeastCyc YNR012W, URK1 gene and enzyme header, Reactions, CYTIDINEKIN-RXN and Pathways,
+      YEAST-RNT-SALV.
+    source_assertion: The URK1 page lists GTP with cytidine and links this reaction to the ribonucleotide
+      salvage pathway. Its ATP-dependent cytidine analog is the deoxyribonucleoside. The page lists uridine
+      with ATP and with GTP separately. Those entries cannot identify the donor used with cytidine in yeast.
   coefficient: 1
   description: CMP would be the acceptor product of this proposed GTP reaction. The observed yeast CMP spot
     arose in an ATP-containing assay.
@@ -2148,6 +2252,12 @@ mechanistic_edges:
     source_assertion: The reviewed entry contrasts reports favoring CMP and AMP with those favoring GMP
       and dTMP. Its explicit catalytic equation is for UMP and ATP. The caution summarizes a dispute. It
       does not resolve the ATP/CMP assignment.
+  - reference_id: SGD:S000001507
+    source_locator: YeastCyc YKL024C-MONOMER, URA6 header and synonym, Reactions and Pathways. Follow the
+      link to RXN-11832.
+    source_assertion: YeastCyc identifies SOC8 as URA6. It lists ATP with UMP in the forward direction and
+      ATP with CMP in a reversible reaction. The two entries describe different acceptors. The listing does
+      not resolve the conflicting CMP measurements.
   coefficient: 1
   description: Commercial yeast preparations used ATP with CMP. The purified SOC8 comparison lacks a comparable
     CMP signal. The recent recombinant CMP assay started with GTP.
@@ -2403,6 +2513,12 @@ mechanistic_edges:
     source_assertion: The assay followed ADP indirectly via pyruvate kinase and lactate dehydrogenase. The
       dCDP series varied magnesium and used MgATP and dCMP. The reported Km values for A and B are 0.11
       and 0.53 mM respectively. These values do not describe ribo-CMP or measured metal occupancy.
+  - reference_id: SGD:S000001507
+    source_locator: YeastCyc YKL024C-MONOMER, URA6 header and synonym, Reactions and Pathways. Follow the
+      link to RXN-11832.
+    source_assertion: YeastCyc identifies SOC8 as URA6. It lists ATP with UMP in the forward direction and
+      ATP with CMP in a reversible reaction. The two entries describe different acceptors. The listing does
+      not resolve the conflicting CMP measurements.
   coefficient: 1
   description: CMP was phosphorylated in yeast fractions without a verified sequence. The purified SOC8
     comparison and other specificity reports disagree. Activity with dCMP cannot settle the ribonucleotide
@@ -2424,9 +2540,11 @@ mechanistic_edges:
     source_assertion: The process recovers pyrimidine ribonucleotides from pyrimidine bases or ribonucleosides.
       The definition sets the pathway scope. It does not localize or identify the responsible enzymes.
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
-    source_locator: '#/facts/24 and #/individuals/37, 49 and 78.'
-    source_assertion: The import links the GTP-labeled CYTIDINEKIN-RXN to SGD:S000005295. GO_REF:0000123
-      identifies an SGD pathway conversion. The link is withheld because the tested ATP reaction is distinct.
+    source_locator: '#/facts/24, #/individuals/37/annotations and /type, #/individuals/49/type and #/individuals/78/annotations.'
+    source_assertion: RO:0002333 links CYTIDINEKIN-RXN to SGD:S000005295. The activity label specifies cytidine
+      with GTP despite its uridine kinase type. The model records conversion of an SGD pathway. The assignment
+      to Urk1 remains a prediction.
+    eco_code: ECO:0000245
   - reference_id: PMID:10501935
     source_locator: Kurtz et al. (1999), p. 132, assay 3 and p. 135, Fig. 7.
     source_assertion: The authors added ATP to crude extracts with labeled uridine or cytidine and separated
@@ -2445,6 +2563,12 @@ mechanistic_edges:
     source_locator: 'Europe PMC core response, #/resultList/result/0/title, /pmid and /doi.'
     source_assertion: The title identifies the source organism as Escherichia coli. This record does not
       establish donor preference in yeast or assign the reaction to yeast Urk1.
+  - reference_id: SGD:S000005295
+    source_locator: YeastCyc YNR012W, URK1 gene and enzyme header, Reactions, CYTIDINEKIN-RXN and Pathways,
+      YEAST-RNT-SALV.
+    source_assertion: The URK1 page lists GTP with cytidine and links this reaction to the ribonucleotide
+      salvage pathway. Its ATP-dependent cytidine analog is the deoxyribonucleoside. The page lists uridine
+      with ATP and with GTP separately. Those entries cannot identify the donor used with cytidine in yeast.
   description: The import proposes use of GTP to recover CMP from cytidine. The yeast ATP assay and the
     bacterial Rhea citation leave this pathway assignment unresolved.
 - id: edge-046
@@ -2905,9 +3029,11 @@ mechanistic_edges:
     source_assertion: The title identifies the source organism as Escherichia coli. This record does not
       establish donor preference in yeast or assign the reaction to yeast Urk1.
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
-    source_locator: '#/facts/24 and #/individuals/37, 49 and 78.'
-    source_assertion: The import links the GTP-labeled CYTIDINEKIN-RXN to SGD:S000005295. GO_REF:0000123
-      identifies an SGD pathway conversion. The link is withheld because the tested ATP reaction is distinct.
+    source_locator: '#/facts/24, #/individuals/37/annotations and /type, #/individuals/49/type and #/individuals/78/annotations.'
+    source_assertion: RO:0002333 links CYTIDINEKIN-RXN to SGD:S000005295. The activity label specifies cytidine
+      with GTP despite its uridine kinase type. The model records conversion of an SGD pathway. The assignment
+      to Urk1 remains a prediction.
+    eco_code: ECO:0000245
   - reference_id: PMID:10501935
     source_locator: Kurtz et al. (1999), p. 132, assay 3 and p. 135, Fig. 7.
     source_assertion: The authors added ATP to crude extracts with labeled uridine or cytidine and separated
@@ -2922,6 +3048,12 @@ mechanistic_edges:
     source_locator: '#/comments/2/reaction'
     source_assertion: P27515 is annotated to RHEA:24674, cytidine + ATP = CMP + ADP + H(+). The equation
       identifies the substrate scope of the annotation.
+  - reference_id: SGD:S000005295
+    source_locator: YeastCyc YNR012W, URK1 gene and enzyme header, Reactions, CYTIDINEKIN-RXN and Pathways,
+      YEAST-RNT-SALV.
+    source_assertion: The URK1 page lists GTP with cytidine and links this reaction to the ribonucleotide
+      salvage pathway. Its ATP-dependent cytidine analog is the deoxyribonucleoside. The page lists uridine
+      with ATP and with GTP separately. Those entries cannot identify the donor used with cytidine in yeast.
   coefficient: 1
   description: Cytidine is the proposed phosphate acceptor with GTP. The yeast evidence establishes its
     use with ATP, leaving the GTP reaction open.
@@ -3124,9 +3256,11 @@ mechanistic_edges:
     source_assertion: The process recovers pyrimidine ribonucleotides from pyrimidine bases or ribonucleosides.
       The definition sets the pathway scope. It does not localize or identify the responsible enzymes.
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
-    source_locator: '#/facts/46 and #/individuals/38, 46 and 84.'
-    source_assertion: The source assigns SGD:S000001507 to RXN-11832 through RO:0002333. This is the converted
-      SGD pathway assignment. The ATP/CMP assay evidence does not settle its attribution to Ura6.
+    source_locator: '#/facts/46, #/individuals/38/annotations and /type, #/individuals/46/type and #/individuals/84/annotations.'
+    source_assertion: RO:0002333 links RXN-11832 to SGD:S000001507. The activity label pairs CMP with ATP.
+      Its imported GO:0004127 type is marked obsolete in the model. The donor and ribonucleotide here follow
+      the reaction label and chemical roles. The assignment to Ura6 remains a prediction.
+    eco_code: ECO:0000245
   - reference_id: DOI:10.1271/bbb1961.47.19
     source_assertion: Table II gives CMP 77% relative activity and apparent Km 0.071 mM, compared with UMP
       100% and 0.052 mM. The authors report a 280-fold purified, apparently homogeneous fraction from commercial
@@ -3154,6 +3288,12 @@ mechanistic_edges:
     source_assertion: The reviewed entry contrasts reports favoring CMP and AMP with those favoring GMP
       and dTMP. Its explicit catalytic equation is for UMP and ATP. The caution summarizes a dispute. It
       does not resolve the ATP/CMP assignment.
+  - reference_id: SGD:S000001507
+    source_locator: YeastCyc YKL024C-MONOMER, URA6 header and synonym, Reactions and Pathways. Follow the
+      link to RXN-11832.
+    source_assertion: YeastCyc identifies SOC8 as URA6. It lists ATP with UMP in the forward direction and
+      ATP with CMP in a reversible reaction. The two entries describe different acceptors. The listing does
+      not resolve the conflicting CMP measurements.
   description: A putative ATP-dependent CMP step would carry the product of Urk1 toward CDP. The yeast fractions
     support this chemistry, but the pathway catalyst and in vivo contribution remain open.
 - id: edge-060
@@ -4350,9 +4490,17 @@ mechanistic_edges:
       corresponding positions in the urk1 background. Both spots are visible by three minutes. This experiment
       leaves the enzyme for the second phosphate transfer unidentified.
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
-    source_locator: '#/facts/24 and #/individuals/37, 49 and 78.'
-    source_assertion: The import links the GTP-labeled CYTIDINEKIN-RXN to SGD:S000005295. GO_REF:0000123
-      identifies an SGD pathway conversion. The link is withheld because the tested ATP reaction is distinct.
+    source_locator: '#/facts/24, #/individuals/37/annotations and /type, #/individuals/49/type and #/individuals/78/annotations.'
+    source_assertion: RO:0002333 links CYTIDINEKIN-RXN to SGD:S000005295. The activity label specifies cytidine
+      with GTP despite its uridine kinase type. The model records conversion of an SGD pathway. The assignment
+      to Urk1 remains a prediction.
+    eco_code: ECO:0000245
+  - reference_id: SGD:S000005295
+    source_locator: YeastCyc YNR012W, URK1 gene and enzyme header, Reactions, CYTIDINEKIN-RXN and Pathways,
+      YEAST-RNT-SALV.
+    source_assertion: The URK1 page lists GTP with cytidine and links this reaction to the ribonucleotide
+      salvage pathway. Its ATP-dependent cytidine analog is the deoxyribonucleoside. The page lists uridine
+      with ATP and with GTP separately. Those entries cannot identify the donor used with cytidine in yeast.
   coefficient: 1
   description: ATP was the added donor for the cytidine assay. The original GO-CAM reaction instead names
     GTP.
@@ -4799,14 +4947,22 @@ mechanistic_edges:
     source_locator: Haynie and Whitesides, pp. 213–215, equations 15–17, UMP/CMP kinase assay and Table
       2, P-100 UMP/CMP fraction.
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
-    source_locator: '#/facts/46 and #/individuals/38, 46 and 84.'
-    source_assertion: The source assigns SGD:S000001507 to RXN-11832 through RO:0002333. This is the converted
-      SGD pathway assignment. The ATP/CMP assay evidence does not settle its attribution to Ura6.
+    source_locator: '#/facts/46, #/individuals/38/annotations and /type, #/individuals/46/type and #/individuals/84/annotations.'
+    source_assertion: RO:0002333 links RXN-11832 to SGD:S000001507. The activity label pairs CMP with ATP.
+      Its imported GO:0004127 type is marked obsolete in the model. The donor and ribonucleotide here follow
+      the reaction label and chemical roles. The assignment to Ura6 remains a prediction.
+    eco_code: ECO:0000245
   - reference_id: PMID:2172245
     source_locator: Printed p. 19124, Fig. 5, CMP, UMP, dCMP and dUMP lanes against ATP-only lanes. The
       source hash identifies the autoradiogram.
     source_assertion: Strong diphosphate spots are visible with UMP and dUMP. The CMP and dCMP lanes lack
       a comparable spot at that position. The image supplies no numerical upper bound on activity.
+  - reference_id: SGD:S000001507
+    source_locator: YeastCyc YKL024C-MONOMER, URA6 header and synonym, Reactions and Pathways. Follow the
+      link to RXN-11832.
+    source_assertion: YeastCyc identifies SOC8 as URA6. It lists ATP with UMP in the forward direction and
+      ATP with CMP in a reversible reaction. The two entries describe different acceptors. The listing does
+      not resolve the conflicting CMP measurements.
   knowledge_level: prediction
 - id: pyrimidine-curated-012
   subject: gomodel:RXN-11832
@@ -4902,9 +5058,17 @@ mechanistic_edges:
     source_assertion: URK1 at YNR012W is the S288C gene for P27515. The reviewed protein record links it
       to SGD:S000005295. This reference identity leaves strain and construct differences open.
   - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
-    source_locator: '#/facts/24 and #/individuals/37, 49 and 78.'
-    source_assertion: The import links the GTP-labeled CYTIDINEKIN-RXN to SGD:S000005295. GO_REF:0000123
-      identifies an SGD pathway conversion. The link is withheld because the tested ATP reaction is distinct.
+    source_locator: '#/facts/24, #/individuals/37/annotations and /type, #/individuals/49/type and #/individuals/78/annotations.'
+    source_assertion: RO:0002333 links CYTIDINEKIN-RXN to SGD:S000005295. The activity label specifies cytidine
+      with GTP despite its uridine kinase type. The model records conversion of an SGD pathway. The assignment
+      to Urk1 remains a prediction.
+    eco_code: ECO:0000245
+  - reference_id: SGD:S000005295
+    source_locator: YeastCyc YNR012W, URK1 gene and enzyme header, Reactions, CYTIDINEKIN-RXN and Pathways,
+      YEAST-RNT-SALV.
+    source_assertion: The URK1 page lists GTP with cytidine and links this reaction to the ribonucleotide
+      salvage pathway. Its ATP-dependent cytidine analog is the deoxyribonucleoside. The page lists uridine
+      with ATP and with GTP separately. Those entries cannot identify the donor used with cytidine in yeast.
   endpoint_qualifiers:
   - endpoint: subject
     kind: experimental_construct
@@ -6393,8 +6557,9 @@ mechanistic_edges:
   subject: UniProtKB:P17064
   predicate: located_in
   object: GO:0005886
-  description: Fcy2 has a plasma membrane pool consistent with external cytidine uptake. The annotation
-    also reports the vacuole membrane. The evidence does not imply exclusive localization.
+  description: Antibody detection and membrane binding support a plasma membrane pool of Fcy2. The photoaffinity
+    study reported a different apparent mass. The relationship among these signals remains unresolved. External
+    substrate uptake does not exclude a vacuolar pool.
   evidence:
   - reference_id: UniProtKB:P17064
     source_locator: '#/organism/taxonId, #/genes/0, #/uniProtKBCrossReferences/18, #/uniProtKBCrossReferences/21,
@@ -6423,12 +6588,23 @@ mechanistic_edges:
     source_assertion: The authors detected major 45 kDa and minor 50 kDa signals in a plasma membrane
       preparation from the pAB strain with amplified FCY2. The FCY2-deficient pJDB comparison gave no
       signal. They propose that both bands represent products of the gene.
+  - reference_id: PMID:1483463
+    source_locator: Brèthes et al., p. 787, Table 1, cytosine row and Fig. 2. Page 788, Fig. 4 legend.
+    source_assertion: Plasma membranes from pAB4 cells bound cytosine. Table 1 gives half-saturation at
+      4.38 ± 0.73 µM at pH 4.5 and 13.2 ± 3.7 µM at pH 6.0. The pH 5.0 cell is undetermined. The pAB25 value
+      in Fig. 4 is for the variant. These binding measurements are distinct from uptake.
+  - reference_id: PMID:6387700
+    source_locator: PMC391906, p. 6278 Figure 2 and legend, p. 6279 Results and p. 6280 first full paragraph
+      on specificity.
+    source_assertion: The authors assign a 120 kDa photoaffinity signal in the plasma membrane to the transport
+      system. They report protection by cytosine and other substrates. The displayed competitors in Fig.
+      2 are adenine, uracil and ATP. This signal does not identify the later antibody bands.
   endpoint_qualifiers:
   - endpoint: subject
     kind: experimental_construct
-    description: The membrane localization comparison used pAB with amplified FCY2 and pJDB deficient
-      in FCY2. The two bands come from an enriched fraction. Their molecular forms and abundance in unmodified
-      cells remain unresolved.
+    description: The antibody study compared a strain with amplified FCY2 on pAB to the deficient vector
+      control. A separate study examined photolabeled plasma membranes. The cytosine binding results used
+      membranes from pAB4 cells. The molecular forms and abundance in unmodified cells remain unresolved.
     evidence:
     - reference_id: PMID:8267570
       source_locator: Europe PMC MED 8267570, abstract, ELISA and Western blot comparisons of the plasma
@@ -6445,8 +6621,25 @@ mechanistic_edges:
       source_locator: '#/organism/taxonId, #/genes/0, #/uniProtKBCrossReferences/18, #/uniProtKBCrossReferences/21,
         #/sequence'
       source_assertion: Reviewed S288C Fcy2 is a 533-residue protein encoded by YER056C. The gene matches
-        GeneID 856783 and SGD S000000858. This identifies the reference separately from the strains in
-        the transport study.
+        GeneID 856783 and SGD S000000858. This identifies the reference separately from the strains in the
+        transport study.
+    - reference_id: PMID:6387700
+      source_locator: PMC391906, p. 6278 Figure 2 and legend, p. 6279 Results and p. 6280 first full paragraph
+        on specificity.
+      source_assertion: The authors assign a 120 kDa photoaffinity signal in the plasma membrane to the
+        transport system. They report protection by cytosine and other substrates. The displayed competitors
+        in Fig. 2 are adenine, uracil and ATP. This signal does not identify the later antibody bands.
+    - reference_id: PMID:1483463
+      source_locator: Brèthes et al., p. 787, Table 1, cytosine row and Fig. 2. Page 788, Fig. 4 legend.
+      source_assertion: Plasma membranes from pAB4 cells bound cytosine. Table 1 gives half-saturation at
+        4.38 ± 0.73 µM at pH 4.5 and 13.2 ± 3.7 µM at pH 6.0. The pH 5.0 cell is undetermined. The pAB25
+        value in Fig. 4 is for the variant. These binding measurements are distinct from uptake.
+    - reference_id: PMID:1483463
+      source_locator: Brèthes et al. (1992), p. 786, Strains, Activity measurements and Fig. 1A–B, open
+        squares. Page 787, first Results paragraph.
+      source_assertion: The authors measured initial uptake of labeled cytosine by intact yeast carrying
+        FCY2 on pAB4. Its apparent transport constant increased over the pH range and the maximal rate peaked
+        near pH 5. These measurements concern the amplified wild-type allele.
 - id: cytidine-entry-surface
   subject: GO:0015212
   predicate: occurs_in
@@ -6575,8 +6768,8 @@ mechanistic_edges:
   subject: CHEBI:16040
   predicate: inhibits
   object: GO:0015212
-  description: Cytosine competitively inhibited uptake of cytidine. The reciprocal effect was undetectable
-    at the tested cytidine concentration. This comparison concerns entry into intact cells.
+  description: Cytosine is a transported substrate and competitively inhibits cytidine entry. In the reciprocal
+    comparison cytidine did not measurably inhibit cytosine uptake at the concentration tested.
   evidence:
   - reference_id: PMID:10501935
     source_locator: Kurtz et al. (1999), p. 133, continuation of Cytidine transport, first paragraph.
@@ -6597,6 +6790,18 @@ mechanistic_edges:
     source_assertion: The function summary lists cytosine and purines. SGD assigns GO:0015212 and GO:0015861
       by direct assay. Both cytidine annotations refer to PMID 10501935. They represent one experiment
       series.
+  - reference_id: PMID:6387700
+    source_locator: Schmidt et al. (1984), PMC391906, p. 6277 Table 1, FL100, vector and pAB rows. See p.
+      6278 for the complementation analysis.
+    source_assertion: The initial rate of cytosine uptake relative to FL100 was 0.013 for the deficient
+      strain with vector and 3.4 with pAB. The authors linked the complementing fragment to FCY2 by genetic
+      analysis. This comparison concerns uptake of the free base.
+  - reference_id: PMID:1483463
+    source_locator: Brèthes et al. (1992), p. 786, Strains, Activity measurements and Fig. 1A–B, open squares.
+      Page 787, first Results paragraph.
+    source_assertion: The authors measured initial uptake of labeled cytosine by intact yeast carrying FCY2
+      on pAB4. Its apparent transport constant increased over the pH range and the maximal rate peaked near
+      pH 5. These measurements concern the amplified wild-type allele.
 - id: cytidine-entry-to-hydrolysis
   subject: GO:0015212
   predicate: provides_input_for
@@ -6735,6 +6940,1708 @@ mechanistic_edges:
       for cytidine and 8.6-fold for uridine. Uracil and adenine ratios were 1.08 and 1.18. This readout
       measures incorporation rather than individual donor nucleotides.
   knowledge_level: prediction
+- id: edge-025
+  subject: SGD:S000005295
+  predicate: enables
+  object: gomodel:CYTIDINEKIN-RXN
+  description: YeastCyc and its GO-CAM import propose Urk1 for cytidine phosphorylation with GTP. The
+    yeast comparison used ATP. Activity with GTP and cytidine remains unverified.
+  evidence:
+  - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
+    source_locator: '#/facts/24, #/individuals/37/annotations and /type, #/individuals/49/type and #/individuals/78/annotations.'
+    source_assertion: RO:0002333 links CYTIDINEKIN-RXN to SGD:S000005295. The activity label specifies
+      cytidine with GTP despite its uridine kinase type. The model records conversion of an SGD pathway.
+      The assignment to Urk1 remains a prediction.
+    eco_code: ECO:0000245
+  - reference_id: SGD:S000005295
+    source_locator: YeastCyc YNR012W, URK1 gene and enzyme header, Reactions, CYTIDINEKIN-RXN and Pathways,
+      YEAST-RNT-SALV.
+    source_assertion: The URK1 page lists GTP with cytidine and links this reaction to the ribonucleotide
+      salvage pathway. Its ATP-dependent cytidine analog is the deoxyribonucleoside. The page lists uridine
+      with ATP and with GTP separately. Those entries cannot identify the donor used with cytidine in
+      yeast.
+  - reference_id: UniProtKB:P27515
+    source_locator: '#/organism/taxonId, #/genes/0, #/uniProtKBCrossReferences/22'
+    source_assertion: URK1 at YNR012W is the S288C gene for P27515. The reviewed protein record links
+      it to SGD:S000005295. This reference identity leaves strain and construct differences open.
+  - reference_id: RHEA:28162
+    source_locator: Rhea 142 RDF, rh:28162 rh:directionalReaction rh:28163. Direction 28163, rh:substrates
+      rh:28162_L and rh:products rh:28162_R.
+    source_assertion: The approved direction 28163 reads cytidine + GTP => CMP + GDP + H(+). The directional
+      citation is PMID 211379. This equation is a chemical comparison for the GO-CAM prediction. The yeast
+      ATP assay does not establish a GTP donor.
+  - reference_id: RHEA:28162
+    source_locator: Rhea 142 RDF, rh:28162 and rh:28163, literature citation and directional equation.
+    source_assertion: Rhea cites PMID 211379 for the cytidine and GTP reaction. Neither the reaction nor
+      that citation identifies a yeast catalyst.
+  - reference_id: PMID:211379
+    source_locator: 'Europe PMC core response, #/resultList/result/0/title, /pmid and /doi.'
+    source_assertion: The title identifies the source organism as Escherichia coli. This record does not
+      establish donor preference in yeast or assign the reaction to yeast Urk1.
+  - reference_id: UniProtKB:P27515
+    source_locator: '#/comments/2/reaction'
+    source_assertion: P27515 is annotated to RHEA:24674, cytidine + ATP = CMP + ADP + H(+). The equation
+      identifies the substrate scope of the annotation.
+  - reference_id: PMID:10501935
+    source_locator: Kurtz et al. (1999), p. 132, assay 3 and p. 135, Fig. 7.
+    source_assertion: The authors added ATP to crude extracts with labeled uridine or cytidine and separated
+      nucleotides by thin-layer chromatography. The methods specify 0, 3 and 6 minutes. The figure also
+      labels a one-minute lane. This comparison does not test GTP as donor.
+  - reference_id: PMID:10501935
+    source_locator: Kurtz et al. (1999), p. 135, Fig. 7, right-hand lanes and bottom-panel labels.
+    source_assertion: With labeled cytidine, the URK1 panel shows CMP and CDP spots that are absent at
+      the corresponding positions in the urk1 background. Both spots are visible by three minutes. This
+      experiment leaves the enzyme for the second phosphate transfer unidentified.
+  - reference_id: PMID:10501935
+    source_locator: Kurtz et al. (1999), p. 131, Table 1 and p. 135, Fig. 7, top and bottom panels.
+    source_assertion: IRC103-8C and IRC103-9C share ura2, cdd1::TRP1, fcy1-1 and urh1-2. The top panel
+      uses IRC103-8C with urk1-1. The bottom uses IRC103-9C with functional URK1. These are extract comparisons.
+  - reference_id: PMID:10501935
+    source_locator: Kurtz et al. (1999), p. 132, incorporation assay and p. 134, Table 2.
+    source_assertion: Incorporation into macromolecules in IRC103-9C relative to IRC103-8C rose 28.5-fold
+      for cytidine and 8.6-fold for uridine. Uracil and adenine ratios were 1.08 and 1.18. This readout
+      measures incorporation rather than individual donor nucleotides.
+  knowledge_level: prediction
+- id: edge-047
+  subject: SGD:S000001507
+  predicate: enables
+  object: gomodel:RXN-11832
+  description: YeastCyc assigns the reversible ATP and CMP reaction to Ura6. Commercial yeast fractions
+    showed activity. Purified SOC8 gave no comparable CMP spot, and the positive Ura6 report leaves the
+    donor unspecified in the abstract. This attribution remains a prediction.
+  evidence:
+  - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
+    source_locator: '#/facts/46, #/individuals/38/annotations and /type, #/individuals/46/type and #/individuals/84/annotations.'
+    source_assertion: RO:0002333 links RXN-11832 to SGD:S000001507. The activity label pairs CMP with
+      ATP. Its imported GO:0004127 type is marked obsolete in the model. The donor and ribonucleotide
+      here follow the reaction label and chemical roles. The assignment to Ura6 remains a prediction.
+    eco_code: ECO:0000245
+  - reference_id: SGD:S000001507
+    source_locator: YeastCyc YKL024C-MONOMER, URA6 header and synonym, Reactions and Pathways. Follow
+      the link to RXN-11832.
+    source_assertion: YeastCyc identifies SOC8 as URA6. It lists ATP with UMP in the forward direction
+      and ATP with CMP in a reversible reaction. The two entries describe different acceptors. The listing
+      does not resolve the conflicting CMP measurements.
+  - reference_id: UniProtKB:P15700
+    source_locator: '#/organism/taxonId, #/genes/0, #/uniProtKBCrossReferences/23'
+    source_assertion: URA6 at YKL024C is the S288C gene for P15700. The reviewed protein record links
+      it to SGD:S000001507. This reference identity leaves strain and construct differences open.
+  - reference_id: RHEA:11600
+    source_locator: Rhea 142 RDF, rh:11600 rh:directionalReaction rh:11601. Direction 11601, rh:substrates
+      rh:11600_L and rh:products rh:11600_R.
+    source_assertion: The approved direction 11601 reads CMP + ATP => CDP + ADP. The ATP/CMP equation
+      is distinct from the GTP/CMP assay. The reacting protein in the historical yeast fractions is unidentified.
+  - reference_id: UniProtKB:P15700
+    source_locator: '#/comments/0, #/comments/1, #/comments/9'
+    source_assertion: The reviewed entry contrasts reports favoring CMP and AMP with those favoring GMP
+      and dTMP. Its explicit catalytic equation is for UMP and ATP. The caution summarizes a dispute.
+      It does not resolve the ATP/CMP assignment.
+  - reference_id: DOI:10.1271/bbb1961.47.19
+    source_assertion: Table II gives CMP 77% relative activity and apparent Km 0.071 mM, compared with
+      UMP 100% and 0.052 mM. The authors report a 280-fold purified, apparently homogeneous fraction from
+      commercial baker’s yeast. The acceptor comparison used ATP.
+    source_locator: Kohno et al., pp. 19–22, Materials and Methods, Table I, Figure 1 and Table II (acceptors,
+      footnote a).
+  - reference_id: PMID:1693485
+    source_assertion: Adding CMP to the ATP-containing brewer’s-yeast assay increased the coupled indicator
+      rate. Table 2 reports 35 units in 10 mg protein in the final P-100 UMP/CMP-kinase fraction, or 3.5
+      units/mg. The sample contained multiple kinase activities.
+    source_locator: Haynie and Whitesides, pp. 213–215, equations 15–17, UMP/CMP kinase assay and Table
+      2, P-100 UMP/CMP fraction.
+  - reference_id: PMID:2172245
+    source_locator: Printed p. 19124, Fig. 5, CMP, UMP, dCMP and dUMP lanes against ATP-only lanes. The
+      source hash identifies the autoradiogram.
+    source_assertion: Strong diphosphate spots are visible with UMP and dUMP. The CMP and dCMP lanes lack
+      a comparable spot at that position. The image supplies no numerical upper bound on activity.
+  - reference_id: PMID:2172245
+    source_locator: Printed pp. 19123–19125, Table I, Fig. 3, Fig. 5 caption and Discussion. Companion
+      page-text SHA-256 09c964e3cc249ec2f6fbc3ae437b085b81a1fa20ef662961f0333f90097f6f53.
+    source_assertion: The authors purified SOC8 from G1906c carrying YEp352-SOC8. The final Superose 12
+      fraction V gave similar native and denaturing mass estimates near 25 kDa. The Fig. 5 comparison
+      used this fraction with labeled ATP. The authors adopt URA6 for SOC8.
+  - reference_id: PMID:1333436
+    source_locator: Europe PMC MED 1333436, abstract, URA6 suppression and nucleotide specificity.
+    source_assertion: The authors attribute rescue of AMP kinase deficiency to a side activity of yeast
+      uridylate kinase. They report CMP phosphorylation and lack of significant GMP phosphorylation. The
+      abstract leaves the donor for CMP, the product assay and the protein preparation unspecified.
+  - reference_id: PMID:8391780
+    source_locator: Europe PMC MED 8391780, abstract, SOC8 identity and characterization.
+    source_assertion: The purified yeast UMP kinase is assigned to SOC8, allelic with URA6. UMP and dUMP
+      showed high activity. ATP and dATP were the best donors. The acceptor list includes GMP and omits
+      CMP. The separate donor series does not resolve ATP with CMP.
+  - reference_id: PMID:16240436
+    source_locator: Determination of Kinetic Parameters, magnesium dependence in Results, Table II dCDP
+      column and Nomenclature.
+    source_assertion: The assay followed ADP indirectly via pyruvate kinase and lactate dehydrogenase.
+      The dCDP series varied magnesium and used MgATP and dCMP. The reported Km values for A and B are
+      0.11 and 0.53 mM respectively. These values do not describe ribo-CMP or measured metal occupancy.
+  - reference_id: DOI:10.1002/bit.70247
+    source_locator: Supplement p. 9, Fig. S3a–b, legend and ordinate.
+    source_assertion: The CMP reaction starts with GTP and the UMP reaction with ATP. Both use yeast ScURA6
+      and excess bacterial acetate kinase. The figure plots triphosphate in each system at stated pH 8.0.
+      It does not report an ATP/CMP comparison.
+  - reference_id: DOI:10.48436/75wtx-m8t21
+    source_locator: Enzyme_Characterization_Compiled_Timecourse_Report.csv, 240813_CMP_ScURA6Characterization_0.001mg/mL.
+      RP-HPLC columns at 0, 2, 5, 10 and 20 min. Companion SHA-256 2fbb988fd63eba7e14c3ce5428525b4c6931c8b2c93abda85466534e957e84e7.
+    source_assertion: CMP decreased from 9.9 to 3.1 mM. The CTP series reads 0.1, 0.4, 1.7, 2.6 and 6.9
+      mM. All five CDP entries read n.d. The table does not measure GDP. This is an endpoint of the coupled
+      conversion.
+  knowledge_level: prediction
+- id: cytidine-entry-to-gtp-proposal
+  subject: GO:0015212
+  predicate: provides_input_for
+  object: gomodel:CYTIDINEKIN-RXN
+  description: The proposed GTP reaction could use cytidine imported by Fcy2. Uptake and the extract assay
+    with ATP leave both GTP use and the destination of this cytidine pool unresolved.
+  evidence:
+  - reference_id: SGD:S000005295
+    source_locator: YeastCyc YNR012W, URK1 gene and enzyme header, Reactions, CYTIDINEKIN-RXN and Pathways,
+      YEAST-RNT-SALV.
+    source_assertion: The URK1 page lists GTP with cytidine and links this reaction to the ribonucleotide
+      salvage pathway. Its ATP-dependent cytidine analog is the deoxyribonucleoside. The page lists uridine
+      with ATP and with GTP separately. Those entries cannot identify the donor used with cytidine in
+      yeast.
+  - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
+    source_locator: '#/facts/24, #/individuals/37/annotations and /type, #/individuals/49/type and #/individuals/78/annotations.'
+    source_assertion: RO:0002333 links CYTIDINEKIN-RXN to SGD:S000005295. The activity label specifies
+      cytidine with GTP despite its uridine kinase type. The model records conversion of an SGD pathway.
+      The assignment to Urk1 remains a prediction.
+    eco_code: ECO:0000245
+  - reference_id: PMID:10501935
+    source_locator: Kurtz et al. (1999), pp. 132–133, Cytidine transport, initial velocity paragraph.
+    source_assertion: Wild-type yeast took up cytidine. The authors report an apparent Km of 1.1 mM. They
+      measured the initial uptake of externally supplied substrate. The measurement does not specify a
+      cytosolic concentration or an enzyme receiving cytidine.
+  - reference_id: PMID:10501935
+    source_locator: Kurtz et al. (1999), p. 133, end of Cytidine transport.
+    source_assertion: The authors report undetectable uptake in the presence of a protonophore and allelism
+      with fcy2 in a subset of mutants. They attribute active cytidine entry to the purine and cytosine
+      permease. The observation does not specify an ion ratio.
+  - reference_id: GO:0015212
+    source_locator: 'QuickGO JSON, #/results/0/id, #/results/0/definition/text and #/results/0/aspect.'
+    source_assertion: The molecular function transfers the ribonucleoside cytidine across a membrane.
+      The term leaves the direction, coupled species and stoichiometry unspecified.
+  - reference_id: RHEA:28162
+    source_locator: Rhea 142 RDF, rh:28163 rh:substrates rh:28162_L, rh:contains1 rh:Participant_28162_compound_3062,
+      rh:compound rh:Compound_3062, rh:accession.
+    source_assertion: RHEA:28163 assigns cytidine (CHEBI:17562) to the substrates side. The unit coefficient
+      is explicit in rh:contains1 on rh:28162_L.
+  - reference_id: RHEA:28162
+    source_locator: Rhea 142 RDF, rh:28162 rh:directionalReaction rh:28163. Direction 28163, rh:substrates
+      rh:28162_L and rh:products rh:28162_R.
+    source_assertion: The approved direction 28163 reads cytidine + GTP => CMP + GDP + H(+). The directional
+      citation is PMID 211379. This equation is a chemical comparison for the GO-CAM prediction. The yeast
+      ATP assay does not establish a GTP donor.
+  - reference_id: PMID:10501935
+    source_locator: Kurtz et al. (1999), p. 132, assay 3 and p. 135, Fig. 7.
+    source_assertion: The authors added ATP to crude extracts with labeled uridine or cytidine and separated
+      nucleotides by thin-layer chromatography. The methods specify 0, 3 and 6 minutes. The figure also
+      labels a one-minute lane. This comparison does not test GTP as donor.
+  - reference_id: PMID:10501935
+    source_locator: Kurtz et al. (1999), p. 135, Fig. 7, right-hand lanes and bottom-panel labels.
+    source_assertion: With labeled cytidine, the URK1 panel shows CMP and CDP spots that are absent at
+      the corresponding positions in the urk1 background. Both spots are visible by three minutes. This
+      experiment leaves the enzyme for the second phosphate transfer unidentified.
+  knowledge_level: prediction
+- id: gtp-cytidine-to-cmp-kinase
+  subject: gomodel:CYTIDINEKIN-RXN
+  predicate: provides_input_for
+  object: gomodel:RXN-11832
+  description: The proposed GTP reaction would produce CMP, a substrate of the ATP-dependent CMP reaction.
+    Both kinase assignments are predictions. The labeled CMP and CDP spots in the ATP experiment cannot
+    establish this sequence of donors.
+  evidence:
+  - reference_id: SGD:S000005295
+    source_locator: YeastCyc YNR012W, URK1 gene and enzyme header, Reactions, CYTIDINEKIN-RXN and Pathways,
+      YEAST-RNT-SALV.
+    source_assertion: The URK1 page lists GTP with cytidine and links this reaction to the ribonucleotide
+      salvage pathway. Its ATP-dependent cytidine analog is the deoxyribonucleoside. The page lists uridine
+      with ATP and with GTP separately. Those entries cannot identify the donor used with cytidine in
+      yeast.
+  - reference_id: SGD:S000001507
+    source_locator: YeastCyc YKL024C-MONOMER, URA6 header and synonym, Reactions and Pathways. Follow
+      the link to RXN-11832.
+    source_assertion: YeastCyc identifies SOC8 as URA6. It lists ATP with UMP in the forward direction
+      and ATP with CMP in a reversible reaction. The two entries describe different acceptors. The listing
+      does not resolve the conflicting CMP measurements.
+  - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
+    source_locator: '#/facts/24, #/individuals/37/annotations and /type, #/individuals/49/type and #/individuals/78/annotations.'
+    source_assertion: RO:0002333 links CYTIDINEKIN-RXN to SGD:S000005295. The activity label specifies
+      cytidine with GTP despite its uridine kinase type. The model records conversion of an SGD pathway.
+      The assignment to Urk1 remains a prediction.
+    eco_code: ECO:0000245
+  - reference_id: gomodel:YeastPathways_YEAST-RNT-SALV
+    source_locator: '#/facts/46, #/individuals/38/annotations and /type, #/individuals/46/type and #/individuals/84/annotations.'
+    source_assertion: RO:0002333 links RXN-11832 to SGD:S000001507. The activity label pairs CMP with
+      ATP. Its imported GO:0004127 type is marked obsolete in the model. The donor and ribonucleotide
+      here follow the reaction label and chemical roles. The assignment to Ura6 remains a prediction.
+    eco_code: ECO:0000245
+  - reference_id: RHEA:28162
+    source_locator: Rhea 142 RDF, rh:28163 rh:products rh:28162_R, rh:contains1 rh:Participant_28162_compound_3543,
+      rh:compound rh:Compound_3543, rh:accession.
+    source_assertion: RHEA:28163 assigns CMP (CHEBI:60377) to the products side. The unit coefficient
+      is explicit in rh:contains1 on rh:28162_R.
+  - reference_id: RHEA:11600
+    source_locator: Rhea 142 RDF, rh:11601 rh:substrates rh:11600_L, rh:contains1 rh:Participant_11600_compound_3543,
+      rh:compound rh:Compound_3543, rh:accession.
+    source_assertion: RHEA:11601 assigns CMP (CHEBI:60377) to the substrates side. The unit coefficient
+      is explicit in rh:contains1 on rh:11600_L.
+  - reference_id: RHEA:28162
+    source_locator: Rhea 142 RDF, rh:28162 rh:directionalReaction rh:28163. Direction 28163, rh:substrates
+      rh:28162_L and rh:products rh:28162_R.
+    source_assertion: The approved direction 28163 reads cytidine + GTP => CMP + GDP + H(+). The directional
+      citation is PMID 211379. This equation is a chemical comparison for the GO-CAM prediction. The yeast
+      ATP assay does not establish a GTP donor.
+  - reference_id: RHEA:11600
+    source_locator: Rhea 142 RDF, rh:11600 rh:directionalReaction rh:11601. Direction 11601, rh:substrates
+      rh:11600_L and rh:products rh:11600_R.
+    source_assertion: The approved direction 11601 reads CMP + ATP => CDP + ADP. The ATP/CMP equation
+      is distinct from the GTP/CMP assay. The reacting protein in the historical yeast fractions is unidentified.
+  - reference_id: PMID:10501935
+    source_locator: Kurtz et al. (1999), p. 132, assay 3 and p. 135, Fig. 7.
+    source_assertion: The authors added ATP to crude extracts with labeled uridine or cytidine and separated
+      nucleotides by thin-layer chromatography. The methods specify 0, 3 and 6 minutes. The figure also
+      labels a one-minute lane. This comparison does not test GTP as donor.
+  - reference_id: PMID:10501935
+    source_locator: Kurtz et al. (1999), p. 135, Fig. 7, right-hand lanes and bottom-panel labels.
+    source_assertion: With labeled cytidine, the URK1 panel shows CMP and CDP spots that are absent at
+      the corresponding positions in the urk1 background. Both spots are visible by three minutes. This
+      experiment leaves the enzyme for the second phosphate transfer unidentified.
+  - reference_id: DOI:10.1271/bbb1961.47.19
+    source_assertion: Table II gives CMP 77% relative activity and apparent Km 0.071 mM, compared with
+      UMP 100% and 0.052 mM. The authors report a 280-fold purified, apparently homogeneous fraction from
+      commercial baker’s yeast. The acceptor comparison used ATP.
+    source_locator: Kohno et al., pp. 19–22, Materials and Methods, Table I, Figure 1 and Table II (acceptors,
+      footnote a).
+  - reference_id: PMID:2172245
+    source_locator: Printed p. 19124, Fig. 5, CMP, UMP, dCMP and dUMP lanes against ATP-only lanes. The
+      source hash identifies the autoradiogram.
+    source_assertion: Strong diphosphate spots are visible with UMP and dUMP. The CMP and dCMP lanes lack
+      a comparable spot at that position. The image supplies no numerical upper bound on activity.
+  knowledge_level: prediction
+- id: fui1-imports-uridine
+  subject: UniProtKB:P38196
+  predicate: enables
+  object: GO:0015394
+  description: Fui1 supports uptake of uridine with protons. Yeast uptake depended on FUI1 in the disruption
+    and rescue experiment. An earlier study also implicated Fur4. The uracil annotations for Fui1 rest
+    on phylogeny.
+  evidence:
+  - reference_id: UniProtKB:P38196
+    source_locator: '#/organism/taxonId, #/genes/0, #/uniProtKBCrossReferences/20, #/sequence'
+    source_assertion: The 639-residue FUI1 reference protein in S288C has locus YBL042C and the SGD cross-reference
+      S000000138. The mapping identifies the yeast protein without assigning its exact sequence to other
+      strains.
+  - reference_id: PMID:9485596
+    source_locator: Europe PMC MED 9485596, abstract, YBL042 disruption, allelism and growth comparison.
+    source_assertion: Wagner and colleagues report that the disrupted YBL042 locus is allelic to FUI1.
+      Neither the disruption strain nor the fui1 mutant could use uridine as the sole pyrimidine source.
+      This phenotype connects Fui1 to salvage without identifying the intracellular route.
+  - reference_id: PMID:10827169
+    source_locator: Europe PMC MED 10827169, abstract, radiolabeled uridine influx in yeast, gene disruption
+      and expression comparisons.
+    source_assertion: Disrupting FUI1 abolished uridine influx in the tested yeast and expression of its
+      cDNA restored uptake. FUN26 disruption and expression did not give the corresponding effects. The
+      authors attribute cell-surface uridine entry to Fui1.
+  - reference_id: PMID:10827169
+    source_locator: Europe PMC MED 10827169, abstract, uridine affinity and comparison with Fun26.
+    source_assertion: The reported uridine Km for Fui1 was 22 ± 3 µM. The separate oocyte experiment in
+      this article tested Fun26. The authors found tagged Fun26 mainly on intracellular membranes. They
+      did not measure the downstream fate of imported uridine.
+  - reference_id: PMID:16854981
+    source_locator: Europe PMC MED 16854981, abstract, Fui1 uptake in yeast lacking both endogenous permeases.
+    source_assertion: In yeast lacking both FUR4 and FUI1, production of Fui1 supported uridine uptake.
+      Uptake increased at acidic pH and was sensitive to a protonophore. These observations support proton
+      dependence in yeast without determining the coupling ratio.
+  - reference_id: PMID:16854981
+    source_locator: Europe PMC MED 16854981, abstract, electrophysiological comparison in Xenopus oocytes.
+    source_assertion: Electrophysiology on recombinant yeast Fui1 in Xenopus oocytes showed cotransport
+      of one proton per uridine. The reported ratio applies to this expression system. The yeast comparison
+      used an uptake assay.
+  - reference_id: GO:0015394
+    source_locator: 'QuickGO JSON, #/results/0/id, /name, /aspect, /definition/text and /isObsolete.'
+    source_assertion: The defined symport reaction moves uridine and a proton from outside to inside.
+      The equation has one of each species on each side. It specifies neither the transporter nor the
+      organism.
+  - reference_id: UniProtKB:P38196
+    source_locator: '#/uniProtKBCrossReferences/33, #/uniProtKBCrossReferences/34, #/uniProtKBCrossReferences/36,
+      #/uniProtKBCrossReferences/39'
+    source_assertion: SGD supplies direct-assay annotations for plasma membrane, uridine transporter activity
+      and uridine transmembrane transport. All three cite PMID 16854981. A separate screen also assigns
+      a vacuolar location. None of these annotations establishes exclusive localization.
+  - reference_id: PMID:9485596
+    source_locator: Europe PMC MED 9485596, abstract, penultimate sentence on FUI1 dosage and FUR4.
+    source_assertion: The authors distinguish suppression of a uracil transport phenotype by increased
+      FUI1 dosage from transport of uracil by Fui1. They also report a contribution of Fur4 to uridine
+      transport. The abstract gives no rate or ion ratio for that contribution.
+  - reference_id: UniProtKB:P38196
+    source_locator: '#/uniProtKBCrossReferences/35, #/uniProtKBCrossReferences/38'
+    source_assertion: The uracil symporter and uracil import annotations are both marked IBA from GO Central.
+      These phylogenetic assignments cannot substitute for an assay of uracil entry via Fui1.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: The yeast comparisons used FUI1 loss and restoration or Fui1 supplied in a fur4 fui1
+      double deletion. The one-to-one ion ratio was measured with recombinant yeast Fui1 in Xenopus oocytes.
+      The studies did not compare every assay sequence with S288C.
+    evidence:
+    - reference_id: PMID:10827169
+      source_locator: Europe PMC MED 10827169, abstract, radiolabeled uridine influx in yeast, gene disruption
+        and expression comparisons.
+      source_assertion: Disrupting FUI1 abolished uridine influx in the tested yeast and expression of
+        its cDNA restored uptake. FUN26 disruption and expression did not give the corresponding effects.
+        The authors attribute cell-surface uridine entry to Fui1.
+    - reference_id: PMID:16854981
+      source_locator: Europe PMC MED 16854981, abstract, Fui1 uptake in yeast lacking both endogenous
+        permeases.
+      source_assertion: In yeast lacking both FUR4 and FUI1, production of Fui1 supported uridine uptake.
+        Uptake increased at acidic pH and was sensitive to a protonophore. These observations support
+        proton dependence in yeast without determining the coupling ratio.
+    - reference_id: PMID:16854981
+      source_locator: Europe PMC MED 16854981, abstract, electrophysiological comparison in Xenopus oocytes.
+      source_assertion: Electrophysiology on recombinant yeast Fui1 in Xenopus oocytes showed cotransport
+        of one proton per uridine. The reported ratio applies to this expression system. The yeast comparison
+        used an uptake assay.
+- id: fui1-plasma-membrane
+  subject: UniProtKB:P38196
+  predicate: located_in
+  object: GO:0005886
+  description: The SGD plasma membrane annotation agrees with cell-surface uptake. The vacuolar annotation
+    comes from a separate screen.
+  evidence:
+  - reference_id: UniProtKB:P38196
+    source_locator: '#/organism/taxonId, #/genes/0, #/uniProtKBCrossReferences/20, #/sequence'
+    source_assertion: The 639-residue FUI1 reference protein in S288C has locus YBL042C and the SGD cross-reference
+      S000000138. The mapping identifies the yeast protein without assigning its exact sequence to other
+      strains.
+  - reference_id: UniProtKB:P38196
+    source_locator: '#/uniProtKBCrossReferences/33, #/uniProtKBCrossReferences/34, #/uniProtKBCrossReferences/36,
+      #/uniProtKBCrossReferences/39'
+    source_assertion: SGD supplies direct-assay annotations for plasma membrane, uridine transporter activity
+      and uridine transmembrane transport. All three cite PMID 16854981. A separate screen also assigns
+      a vacuolar location. None of these annotations establishes exclusive localization.
+  - reference_id: PMID:10827169
+    source_locator: Europe PMC MED 10827169, abstract, radiolabeled uridine influx in yeast, gene disruption
+      and expression comparisons.
+    source_assertion: Disrupting FUI1 abolished uridine influx in the tested yeast and expression of its
+      cDNA restored uptake. FUN26 disruption and expression did not give the corresponding effects. The
+      authors attribute cell-surface uridine entry to Fui1.
+  - reference_id: PMID:16854981
+    source_locator: Europe PMC MED 16854981, abstract, Fui1 uptake in yeast lacking both endogenous permeases.
+    source_assertion: In yeast lacking both FUR4 and FUI1, production of Fui1 supported uridine uptake.
+      Uptake increased at acidic pH and was sensitive to a protonophore. These observations support proton
+      dependence in yeast without determining the coupling ratio.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: The yeast comparisons used FUI1 loss and restoration or Fui1 supplied in a fur4 fui1
+      double deletion. The one-to-one ion ratio was measured with recombinant yeast Fui1 in Xenopus oocytes.
+      The studies did not compare every assay sequence with S288C.
+    evidence:
+    - reference_id: PMID:10827169
+      source_locator: Europe PMC MED 10827169, abstract, radiolabeled uridine influx in yeast, gene disruption
+        and expression comparisons.
+      source_assertion: Disrupting FUI1 abolished uridine influx in the tested yeast and expression of
+        its cDNA restored uptake. FUN26 disruption and expression did not give the corresponding effects.
+        The authors attribute cell-surface uridine entry to Fui1.
+    - reference_id: PMID:16854981
+      source_locator: Europe PMC MED 16854981, abstract, Fui1 uptake in yeast lacking both endogenous
+        permeases.
+      source_assertion: In yeast lacking both FUR4 and FUI1, production of Fui1 supported uridine uptake.
+        Uptake increased at acidic pH and was sensitive to a protonophore. These observations support
+        proton dependence in yeast without determining the coupling ratio.
+    - reference_id: PMID:16854981
+      source_locator: Europe PMC MED 16854981, abstract, electrophysiological comparison in Xenopus oocytes.
+      source_assertion: Electrophysiology on recombinant yeast Fui1 in Xenopus oocytes showed cotransport
+        of one proton per uridine. The reported ratio applies to this expression system. The yeast comparison
+        used an uptake assay.
+- id: uridine-entry-surface
+  subject: GO:0015394
+  predicate: occurs_in
+  object: GO:0005886
+  description: Cell-surface uptake in yeast and the plasma membrane annotation support this location.
+    The oocyte measurement concerns the coupling ratio.
+  evidence:
+  - reference_id: GO:0015394
+    source_locator: 'QuickGO JSON, #/results/0/id, /name, /aspect, /definition/text and /isObsolete.'
+    source_assertion: The defined symport reaction moves uridine and a proton from outside to inside.
+      The equation has one of each species on each side. It specifies neither the transporter nor the
+      organism.
+  - reference_id: UniProtKB:P38196
+    source_locator: '#/uniProtKBCrossReferences/33, #/uniProtKBCrossReferences/34, #/uniProtKBCrossReferences/36,
+      #/uniProtKBCrossReferences/39'
+    source_assertion: SGD supplies direct-assay annotations for plasma membrane, uridine transporter activity
+      and uridine transmembrane transport. All three cite PMID 16854981. A separate screen also assigns
+      a vacuolar location. None of these annotations establishes exclusive localization.
+  - reference_id: PMID:10827169
+    source_locator: Europe PMC MED 10827169, abstract, radiolabeled uridine influx in yeast, gene disruption
+      and expression comparisons.
+    source_assertion: Disrupting FUI1 abolished uridine influx in the tested yeast and expression of its
+      cDNA restored uptake. FUN26 disruption and expression did not give the corresponding effects. The
+      authors attribute cell-surface uridine entry to Fui1.
+  - reference_id: PMID:16854981
+    source_locator: Europe PMC MED 16854981, abstract, Fui1 uptake in yeast lacking both endogenous permeases.
+    source_assertion: In yeast lacking both FUR4 and FUI1, production of Fui1 supported uridine uptake.
+      Uptake increased at acidic pH and was sensitive to a protonophore. These observations support proton
+      dependence in yeast without determining the coupling ratio.
+- id: uridine-entry-process
+  subject: GO:0015394
+  predicate: part_of
+  object: GO:0015862
+  description: The active carrier moves uridine into yeast. Transport supports use of uridine as a pyrimidine
+    source.
+  evidence:
+  - reference_id: GO:0015862
+    source_locator: 'QuickGO JSON, #/results/0/id, /name, /aspect, /definition/text and /isObsolete.'
+    source_assertion: This process covers directed movement of uridine across a lipid bilayer. The direction
+      of entry follows the uptake experiment.
+  - reference_id: GO:0015394
+    source_locator: 'QuickGO JSON, #/results/0/id, /name, /aspect, /definition/text and /isObsolete.'
+    source_assertion: The defined symport reaction moves uridine and a proton from outside to inside.
+      The equation has one of each species on each side. It specifies neither the transporter nor the
+      organism.
+  - reference_id: PMID:9485596
+    source_locator: Europe PMC MED 9485596, abstract, YBL042 disruption, allelism and growth comparison.
+    source_assertion: Wagner and colleagues report that the disrupted YBL042 locus is allelic to FUI1.
+      Neither the disruption strain nor the fui1 mutant could use uridine as the sole pyrimidine source.
+      This phenotype connects Fui1 to salvage without identifying the intracellular route.
+  - reference_id: PMID:10827169
+    source_locator: Europe PMC MED 10827169, abstract, radiolabeled uridine influx in yeast, gene disruption
+      and expression comparisons.
+    source_assertion: Disrupting FUI1 abolished uridine influx in the tested yeast and expression of its
+      cDNA restored uptake. FUN26 disruption and expression did not give the corresponding effects. The
+      authors attribute cell-surface uridine entry to Fui1.
+  - reference_id: PMID:16854981
+    source_locator: Europe PMC MED 16854981, abstract, Fui1 uptake in yeast lacking both endogenous permeases.
+    source_assertion: In yeast lacking both FUR4 and FUI1, production of Fui1 supported uridine uptake.
+      Uptake increased at acidic pH and was sensitive to a protonophore. These observations support proton
+      dependence in yeast without determining the coupling ratio.
+  - reference_id: UniProtKB:P38196
+    source_locator: '#/uniProtKBCrossReferences/33, #/uniProtKBCrossReferences/34, #/uniProtKBCrossReferences/36,
+      #/uniProtKBCrossReferences/39'
+    source_assertion: SGD supplies direct-assay annotations for plasma membrane, uridine transporter activity
+      and uridine transmembrane transport. All three cite PMID 16854981. A separate screen also assigns
+      a vacuolar location. None of these annotations establishes exclusive localization.
+- id: uridine-external-substrate
+  subject: GO:0015394
+  predicate: has_input
+  object: CHEBI:16704
+  description: Extracellular uridine supplies the incoming nucleoside. The radiotracer experiment measured
+    influx.
+  evidence:
+  - reference_id: GO:0015394
+    source_locator: 'QuickGO JSON, #/results/0/id, /name, /aspect, /definition/text and /isObsolete.'
+    source_assertion: The defined symport reaction moves uridine and a proton from outside to inside.
+      The equation has one of each species on each side. It specifies neither the transporter nor the
+      organism.
+  - reference_id: PMID:10827169
+    source_locator: Europe PMC MED 10827169, abstract, radiolabeled uridine influx in yeast, gene disruption
+      and expression comparisons.
+    source_assertion: Disrupting FUI1 abolished uridine influx in the tested yeast and expression of its
+      cDNA restored uptake. FUN26 disruption and expression did not give the corresponding effects. The
+      authors attribute cell-surface uridine entry to Fui1.
+  - reference_id: PMID:10827169
+    source_locator: Europe PMC MED 10827169, abstract, uridine affinity and comparison with Fun26.
+    source_assertion: The reported uridine Km for Fui1 was 22 ± 3 µM. The separate oocyte experiment in
+      this article tested Fun26. The authors found tagged Fun26 mainly on intracellular membranes. They
+      did not measure the downstream fate of imported uridine.
+  - reference_id: PMID:16854981
+    source_locator: Europe PMC MED 16854981, abstract, Fui1 uptake in yeast lacking both endogenous permeases.
+    source_assertion: In yeast lacking both FUR4 and FUI1, production of Fui1 supported uridine uptake.
+      Uptake increased at acidic pH and was sensitive to a protonophore. These observations support proton
+      dependence in yeast without determining the coupling ratio.
+  - reference_id: PMID:16854981
+    source_locator: Europe PMC MED 16854981, abstract, electrophysiological comparison in Xenopus oocytes.
+    source_assertion: Electrophysiology on recombinant yeast Fui1 in Xenopus oocytes showed cotransport
+      of one proton per uridine. The reported ratio applies to this expression system. The yeast comparison
+      used an uptake assay.
+  - reference_id: PMID:9485596
+    source_locator: Europe PMC MED 9485596, abstract, YBL042 disruption, allelism and growth comparison.
+    source_assertion: Wagner and colleagues report that the disrupted YBL042 locus is allelic to FUI1.
+      Neither the disruption strain nor the fui1 mutant could use uridine as the sole pyrimidine source.
+      This phenotype connects Fui1 to salvage without identifying the intracellular route.
+  coefficient: 1
+- id: uridine-internal-product
+  subject: GO:0015394
+  predicate: has_output
+  object: CHEBI:16704
+  description: The transported species reaches the cell side as uridine in the symport equation. The growth
+    experiment does not measure the free intracellular pool.
+  evidence:
+  - reference_id: GO:0015394
+    source_locator: 'QuickGO JSON, #/results/0/id, /name, /aspect, /definition/text and /isObsolete.'
+    source_assertion: The defined symport reaction moves uridine and a proton from outside to inside.
+      The equation has one of each species on each side. It specifies neither the transporter nor the
+      organism.
+  - reference_id: PMID:10827169
+    source_locator: Europe PMC MED 10827169, abstract, radiolabeled uridine influx in yeast, gene disruption
+      and expression comparisons.
+    source_assertion: Disrupting FUI1 abolished uridine influx in the tested yeast and expression of its
+      cDNA restored uptake. FUN26 disruption and expression did not give the corresponding effects. The
+      authors attribute cell-surface uridine entry to Fui1.
+  - reference_id: PMID:10827169
+    source_locator: Europe PMC MED 10827169, abstract, uridine affinity and comparison with Fun26.
+    source_assertion: The reported uridine Km for Fui1 was 22 ± 3 µM. The separate oocyte experiment in
+      this article tested Fun26. The authors found tagged Fun26 mainly on intracellular membranes. They
+      did not measure the downstream fate of imported uridine.
+  - reference_id: PMID:16854981
+    source_locator: Europe PMC MED 16854981, abstract, Fui1 uptake in yeast lacking both endogenous permeases.
+    source_assertion: In yeast lacking both FUR4 and FUI1, production of Fui1 supported uridine uptake.
+      Uptake increased at acidic pH and was sensitive to a protonophore. These observations support proton
+      dependence in yeast without determining the coupling ratio.
+  - reference_id: PMID:16854981
+    source_locator: Europe PMC MED 16854981, abstract, electrophysiological comparison in Xenopus oocytes.
+    source_assertion: Electrophysiology on recombinant yeast Fui1 in Xenopus oocytes showed cotransport
+      of one proton per uridine. The reported ratio applies to this expression system. The yeast comparison
+      used an uptake assay.
+  - reference_id: PMID:9485596
+    source_locator: Europe PMC MED 9485596, abstract, YBL042 disruption, allelism and growth comparison.
+    source_assertion: Wagner and colleagues report that the disrupted YBL042 locus is allelic to FUI1.
+      Neither the disruption strain nor the fui1 mutant could use uridine as the sole pyrimidine source.
+      This phenotype connects Fui1 to salvage without identifying the intracellular route.
+  coefficient: 1
+- id: fui1-external-proton
+  subject: GO:0015394
+  predicate: has_input
+  object: CHEBI:15378
+  description: One external proton would accompany each incoming uridine. The GO equation and the oocyte
+    result agree. The exact ratio in yeast remains a prediction.
+  evidence:
+  - reference_id: GO:0015394
+    source_locator: 'QuickGO JSON, #/results/0/id, /name, /aspect, /definition/text and /isObsolete.'
+    source_assertion: The defined symport reaction moves uridine and a proton from outside to inside.
+      The equation has one of each species on each side. It specifies neither the transporter nor the
+      organism.
+  - reference_id: PMID:16854981
+    source_locator: Europe PMC MED 16854981, abstract, Fui1 uptake in yeast lacking both endogenous permeases.
+    source_assertion: In yeast lacking both FUR4 and FUI1, production of Fui1 supported uridine uptake.
+      Uptake increased at acidic pH and was sensitive to a protonophore. These observations support proton
+      dependence in yeast without determining the coupling ratio.
+  - reference_id: PMID:16854981
+    source_locator: Europe PMC MED 16854981, abstract, electrophysiological comparison in Xenopus oocytes.
+    source_assertion: Electrophysiology on recombinant yeast Fui1 in Xenopus oocytes showed cotransport
+      of one proton per uridine. The reported ratio applies to this expression system. The yeast comparison
+      used an uptake assay.
+  coefficient: 1
+  knowledge_level: prediction
+- id: fui1-internal-proton
+  subject: GO:0015394
+  predicate: has_output
+  object: CHEBI:15378
+  description: One proton would reach the cellular side with each uridine. The GO equation and the oocyte
+    result agree. The exact ratio in yeast remains a prediction.
+  evidence:
+  - reference_id: GO:0015394
+    source_locator: 'QuickGO JSON, #/results/0/id, /name, /aspect, /definition/text and /isObsolete.'
+    source_assertion: The defined symport reaction moves uridine and a proton from outside to inside.
+      The equation has one of each species on each side. It specifies neither the transporter nor the
+      organism.
+  - reference_id: PMID:16854981
+    source_locator: Europe PMC MED 16854981, abstract, Fui1 uptake in yeast lacking both endogenous permeases.
+    source_assertion: In yeast lacking both FUR4 and FUI1, production of Fui1 supported uridine uptake.
+      Uptake increased at acidic pH and was sensitive to a protonophore. These observations support proton
+      dependence in yeast without determining the coupling ratio.
+  - reference_id: PMID:16854981
+    source_locator: Europe PMC MED 16854981, abstract, electrophysiological comparison in Xenopus oocytes.
+    source_assertion: Electrophysiology on recombinant yeast Fui1 in Xenopus oocytes showed cotransport
+      of one proton per uridine. The reported ratio applies to this expression system. The yeast comparison
+      used an uptake assay.
+  coefficient: 1
+  knowledge_level: prediction
+- id: uridine-entry-to-hydrolysis
+  subject: GO:0015394
+  predicate: provides_input_for
+  object: gomodel:URIDINE-NUCLEOSIDASE-RXN
+  description: Uridine entering through Fui1 could supply Urh1 for cleavage to uracil. Growth with uridine
+    and the hydrolysis measurements do not quantify this branch of the imported pool.
+  evidence:
+  - reference_id: GO:0015394
+    source_locator: 'QuickGO JSON, #/results/0/id, /name, /aspect, /definition/text and /isObsolete.'
+    source_assertion: The defined symport reaction moves uridine and a proton from outside to inside.
+      The equation has one of each species on each side. It specifies neither the transporter nor the
+      organism.
+  - reference_id: PMID:10827169
+    source_locator: Europe PMC MED 10827169, abstract, radiolabeled uridine influx in yeast, gene disruption
+      and expression comparisons.
+    source_assertion: Disrupting FUI1 abolished uridine influx in the tested yeast and expression of its
+      cDNA restored uptake. FUN26 disruption and expression did not give the corresponding effects. The
+      authors attribute cell-surface uridine entry to Fui1.
+  - reference_id: PMID:9485596
+    source_locator: Europe PMC MED 9485596, abstract, YBL042 disruption, allelism and growth comparison.
+    source_assertion: Wagner and colleagues report that the disrupted YBL042 locus is allelic to FUI1.
+      Neither the disruption strain nor the fui1 mutant could use uridine as the sole pyrimidine source.
+      This phenotype connects Fui1 to salvage without identifying the intracellular route.
+  - reference_id: RHEA:15577
+    source_locator: Rhea 142 RDF, rh:15577 rh:directionalReaction rh:15578. Direction 15578, rh:substrates
+      rh:15577_L and rh:products rh:15577_R.
+    source_assertion: The approved direction 15578 reads uridine + H2O => D-ribose + uracil. The chosen
+      substrate is uridine. The D-ribose term specifies the furanose form. The experiments do not measure
+      its anomer distribution.
+  - reference_id: PMID:12111094
+    source_assertion: The IRC103-9C extract retained uridine. After complementation with p415-URH1 the
+      uracil spot replaced the uridine spot in Figure 3. The authors also report equal uracil formation
+      rates with phosphate or Tris buffer.
+    source_locator: Kurtz et al. (2002), pp. 134–135, Table 1, Figures 2–3 and comparison of phosphate
+      with Tris.
+  - reference_id: PMID:39000137
+    source_locator: Section 2.2, Table 1, Uridine and Inosine rows, and Discussion, first paragraph.
+    source_assertion: Uridine gave kcat 284 ± 14 s⁻¹ and Km 1,400 ± 143 µM. Inosine turnover was below
+      0.001 s⁻¹. The authors suggest that Tris in earlier work could explain the lower uridine rate. This
+      comparison involves separate preparations.
+  - reference_id: PMID:10501935
+    source_locator: Kurtz et al. (1999), p. 132, Fig. 2, hatched and solid arrows and legend, and pp.
+      133–135, enzyme comparisons.
+    source_assertion: The authors diagram three routes from cytidine, through cytosine, uridine or CMP.
+      They distinguish proposed arrows from previously described steps. Uridine can enter either a hydrolytic
+      or a phosphorylation route.
+  - reference_id: PMID:19001417
+    source_assertion: The authors report conversion of uridine to uracil using purified Urh1. They monitored
+      the change in absorbance at 280 nm against controls without enzyme.
+    source_locator: Belenky et al. (2009), p. 159, enzyme kinetics, p. 161, uridine hydrolysis, and p.
+      162, Table 1, Urh1 rows.
+  knowledge_level: prediction
+- id: uridine-entry-to-phosphorylation
+  subject: GO:0015394
+  predicate: provides_input_for
+  object: gomodel:URIDINEKIN-RXN
+  description: Imported uridine could supply the ATP-dependent Urk1 reaction. The extract experiment detected
+    UMP from uridine. The incorporation experiment did not follow transfer from this transporter to the
+    kinase.
+  evidence:
+  - reference_id: GO:0015394
+    source_locator: 'QuickGO JSON, #/results/0/id, /name, /aspect, /definition/text and /isObsolete.'
+    source_assertion: The defined symport reaction moves uridine and a proton from outside to inside.
+      The equation has one of each species on each side. It specifies neither the transporter nor the
+      organism.
+  - reference_id: PMID:10827169
+    source_locator: Europe PMC MED 10827169, abstract, radiolabeled uridine influx in yeast, gene disruption
+      and expression comparisons.
+    source_assertion: Disrupting FUI1 abolished uridine influx in the tested yeast and expression of its
+      cDNA restored uptake. FUN26 disruption and expression did not give the corresponding effects. The
+      authors attribute cell-surface uridine entry to Fui1.
+  - reference_id: PMID:9485596
+    source_locator: Europe PMC MED 9485596, abstract, YBL042 disruption, allelism and growth comparison.
+    source_assertion: Wagner and colleagues report that the disrupted YBL042 locus is allelic to FUI1.
+      Neither the disruption strain nor the fui1 mutant could use uridine as the sole pyrimidine source.
+      This phenotype connects Fui1 to salvage without identifying the intracellular route.
+  - reference_id: RHEA:16825
+    source_locator: Rhea 142 RDF, rh:16825 rh:directionalReaction rh:16826. Direction 16826, rh:substrates
+      rh:16825_L and rh:products rh:16825_R.
+    source_assertion: The approved direction 16826 reads uridine + ATP => UMP + ADP + H(+). ATP donates
+      phosphate to uridine. This equation does not specify a kinase for a different donor.
+  - reference_id: PMID:10501935
+    source_locator: Kurtz et al. (1999), p. 132, assay 3 and p. 135, Fig. 7.
+    source_assertion: The authors added ATP to crude extracts with labeled uridine or cytidine and separated
+      nucleotides by thin-layer chromatography. The methods specify 0, 3 and 6 minutes. The figure also
+      labels a one-minute lane. This comparison does not test GTP as donor.
+  - reference_id: PMID:10501935
+    source_locator: Kurtz et al. (1999), p. 135, Fig. 7, left-hand lanes and nucleotide labels.
+    source_assertion: Labeled uridine gave UMP and UDP spots in the URK1 extract at three and six minutes.
+      The corresponding urk1-1 lanes lack the two product spots. A UMP marker is separate from the assay
+      lanes.
+  - reference_id: PMID:10501935
+    source_locator: Kurtz et al. (1999), p. 132, incorporation assay and p. 134, Table 2.
+    source_assertion: Incorporation into macromolecules in IRC103-9C relative to IRC103-8C rose 28.5-fold
+      for cytidine and 8.6-fold for uridine. Uracil and adenine ratios were 1.08 and 1.18. This readout
+      measures incorporation rather than individual donor nucleotides.
+  - reference_id: PMID:10501935
+    source_locator: Kurtz et al. (1999), p. 131, Table 1 and p. 135, Fig. 7, top and bottom panels.
+    source_assertion: IRC103-8C and IRC103-9C share ura2, cdd1::TRP1, fcy1-1 and urh1-2. The top panel
+      uses IRC103-8C with urk1-1. The bottom uses IRC103-9C with functional URK1. These are extract comparisons.
+  knowledge_level: prediction
+- id: fcy2-imports-cytosine
+  subject: UniProtKB:P17064
+  predicate: enables
+  object: GO:0015209
+  description: Fcy2 mediates cytosine uptake. The cloned gene restored uptake and a variant changed the
+    apparent transport constant. A separate experiment with amplified permease supports proton coupling.
+    The membrane binding assay alone cannot establish transport.
+  evidence:
+  - reference_id: UniProtKB:P17064
+    source_locator: '#/organism/taxonId, #/genes/0, #/uniProtKBCrossReferences/18, #/uniProtKBCrossReferences/21,
+      #/sequence'
+    source_assertion: Reviewed S288C Fcy2 is a 533-residue protein encoded by YER056C. The gene matches
+      GeneID 856783 and SGD S000000858. This identifies the reference separately from the strains in the
+      transport study.
+  - reference_id: PMID:8267570
+    source_locator: Europe PMC MED 8267570, abstract, ELISA and Western blot comparisons of the plasma
+      membrane fractions.
+    source_assertion: The authors detected major 45 kDa and minor 50 kDa signals in a plasma membrane
+      preparation from the pAB strain with amplified FCY2. The FCY2-deficient pJDB comparison gave no
+      signal. They propose that both bands represent products of the gene.
+  - reference_id: UniProtKB:P17064
+    source_locator: '#/comments/0, #/uniProtKBCrossReferences/39'
+    source_assertion: The reviewed function names cytosine and purines and excludes uracil. SGD annotates
+      cytosine transport with direct-assay evidence. The separate cytidine annotation concerns a ribonucleoside.
+  - reference_id: PMID:6387700
+    source_locator: Schmidt et al. (1984), PMC391906, p. 6277 Table 1, FL100, vector and pAB rows. See
+      p. 6278 for the complementation analysis.
+    source_assertion: The initial rate of cytosine uptake relative to FL100 was 0.013 for the deficient
+      strain with vector and 3.4 with pAB. The authors linked the complementing fragment to FCY2 by genetic
+      analysis. This comparison concerns uptake of the free base.
+  - reference_id: PMID:6387700
+    source_locator: PMC391906, p. 6278 Table 2, cytosine and hypoxanthine columns. Compare the last paragraph
+      of p. 6279.
+    source_assertion: The cytosine Km values for wild type and II 4–9 were 2.8 and 3.0 µM. Their maximal
+      rates were 15 and 27 amol per cell per minute. The hypoxanthine values of 10 and 31 fit the discussion’s
+      threefold comparison more closely. The rates are substrate specific.
+  - reference_id: PMID:1483463
+    source_locator: Brèthes et al. (1992), p. 786, Strains, Activity measurements and Fig. 1A–B, open
+      squares. Page 787, first Results paragraph.
+    source_assertion: The authors measured initial uptake of labeled cytosine by intact yeast carrying
+      FCY2 on pAB4. Its apparent transport constant increased over the pH range and the maximal rate peaked
+      near pH 5. These measurements concern the amplified wild-type allele.
+  - reference_id: PMID:1483463
+    source_locator: Brèthes et al., p. 785 summary, p. 786 Strains and pp. 787–788, pAB25 comparison.
+      Compare Figs. 1A and 3A, open squares.
+    source_assertion: The two NC233-10B derivatives carry FCY2 on pAB4 or fcy2-21 on pAB25. Both transport
+      cytosine. The variant has a higher apparent transport constant. The authors describe multiple substitutions.
+      The comparison cannot attribute the difference to one residue.
+  - reference_id: PMID:1483463
+    source_locator: Brèthes et al., p. 787, Table 1, cytosine row and Fig. 2. Page 788, Fig. 4 legend.
+    source_assertion: Plasma membranes from pAB4 cells bound cytosine. Table 1 gives half-saturation at
+      4.38 ± 0.73 µM at pH 4.5 and 13.2 ± 3.7 µM at pH 6.0. The pH 5.0 cell is undetermined. The pAB25
+      value in Fig. 4 is for the variant. These binding measurements are distinct from uptake.
+  - reference_id: GO:0015209
+    source_locator: 'QuickGO JSON, #/results/0/id, /name, /aspect, /definition/text and /isObsolete.'
+    source_assertion: The defined molecular activity transfers cytosine across a membrane. This term concerns
+      the free base and does not specify a proton ratio.
+  - reference_id: PMID:1483463
+    source_locator: Brèthes et al., p. 788 Discussion, paragraph above Eq. 1, and p. 789 Scheme 1 and
+      Fig. 5.
+    source_assertion: The authors discuss proton coupling. The one-to-one assumption used for the binding
+      model concerns hypoxanthine. The cytosine uptake curves do not measure the number of protons accompanying
+      that base.
+  - reference_id: UniProtKB:P17064
+    source_locator: '#/references/0/citation, #/references/0/referenceComments, #/uniProtKBCrossReferences/0,
+      #/features/21, #/features/22'
+    source_assertion: The reviewed entry links PMID 2191181 to FL100. The X51751 translation CAA36040.1
+      has two flagged differences from S288C, Met in place of Val192 and Gly in place of Ala261. These
+      annotations cannot identify the exact construct in every uptake study.
+  - reference_id: NCBIProtein:CAA36040.1
+    source_locator: ENA X51751.1, ID and DT lines, RX publication link, source strain, CDS 201..1802,
+      protein_id and translation.
+    source_assertion: The FL100 record links PMID 2191181 to CAA36040.1. Its 533-residue translation has
+      Met192 and Gly261. These account for both differences with P17064. The earlier sequence provides
+      context for the Met192 numbering in the 1992 comparison.
+  - reference_id: PMID:2191181
+    source_locator: Europe PMC MED 2191181, abstract, opening and closing sentences on the sequenced segment
+      and genetic map.
+    source_assertion: The authors deduce a protein of 533 residues from the cloned segment and place FCY2
+      on chromosome V. Their membrane fold is a proposal. The abstract does not identify the residues
+      of the later uptake constructs.
+  - reference_id: PMID:1293884
+    source_locator: Hopkins et al. (1992), Europe PMC MED 1293884, abstract, opening sentence and interpretation
+      of cytosine accumulation.
+    source_assertion: In ATP-depleted cells of NC233-10b carrying pII4-9, the authors measured about one
+      proton equivalent per cytosine at pH 5–6. They interpreted uptake of this base as close to unit
+      symport. This is an estimate for the overexpressed permease in that preparation.
+  - reference_id: PMID:9360962
+    source_locator: Pinson et al. (1997), pp. 28919–28920, strains, hybrid vesicles and Fig. 2, circles
+      versus crosses.
+    source_assertion: The authors combined yeast plasma membrane fractions with liposomes containing bovine
+      heart cytochrome c oxidase. Energized vesicles from NC233-10B[pAB4] with multicopy FCY2 accumulated
+      labeled cytosine. The permease-null NC233-10B[pJDB] control stayed near background.
+  - reference_id: PMID:9360962
+    source_locator: Pinson et al. (1997), pp. 28921–28923, Fig. 6A–C, Table I and Discussion on stoichiometry
+      and alternative mechanisms.
+    source_assertion: With the pH gradient abolished, the vesicles failed to accumulate cytosine even
+      when a potential remained. Accumulation persisted with the pH gradient alone. The data fit one proton
+      per cytosine but could not resolve the ratio accurately. Replacing potassium with sodium preserved
+      uptake.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: The complementation study used cloned yeast DNA. The pAB4 and pAB25 comparison distinguished
+      FCY2 from fcy2-21. The proton estimate used NC233-10b with pII4-9. The vesicles combined enriched
+      yeast membranes with oxidase-containing liposomes. Complete sequence identity with S288C remains
+      uncertain.
+    evidence:
+    - reference_id: PMID:6387700
+      source_locator: Schmidt et al. (1984), PMC391906, p. 6277 Table 1, FL100, vector and pAB rows. See
+        p. 6278 for the complementation analysis.
+      source_assertion: The initial rate of cytosine uptake relative to FL100 was 0.013 for the deficient
+        strain with vector and 3.4 with pAB. The authors linked the complementing fragment to FCY2 by
+        genetic analysis. This comparison concerns uptake of the free base.
+    - reference_id: PMID:1483463
+      source_locator: Brèthes et al. (1992), p. 786, Strains, Activity measurements and Fig. 1A–B, open
+        squares. Page 787, first Results paragraph.
+      source_assertion: The authors measured initial uptake of labeled cytosine by intact yeast carrying
+        FCY2 on pAB4. Its apparent transport constant increased over the pH range and the maximal rate
+        peaked near pH 5. These measurements concern the amplified wild-type allele.
+    - reference_id: PMID:1483463
+      source_locator: Brèthes et al., p. 785 summary, p. 786 Strains and pp. 787–788, pAB25 comparison.
+        Compare Figs. 1A and 3A, open squares.
+      source_assertion: The two NC233-10B derivatives carry FCY2 on pAB4 or fcy2-21 on pAB25. Both transport
+        cytosine. The variant has a higher apparent transport constant. The authors describe multiple
+        substitutions. The comparison cannot attribute the difference to one residue.
+    - reference_id: UniProtKB:P17064
+      source_locator: '#/references/0/citation, #/references/0/referenceComments, #/uniProtKBCrossReferences/0,
+        #/features/21, #/features/22'
+      source_assertion: The reviewed entry links PMID 2191181 to FL100. The X51751 translation CAA36040.1
+        has two flagged differences from S288C, Met in place of Val192 and Gly in place of Ala261. These
+        annotations cannot identify the exact construct in every uptake study.
+    - reference_id: NCBIProtein:CAA36040.1
+      source_locator: ENA X51751.1, ID and DT lines, RX publication link, source strain, CDS 201..1802,
+        protein_id and translation.
+      source_assertion: The FL100 record links PMID 2191181 to CAA36040.1. Its 533-residue translation
+        has Met192 and Gly261. These account for both differences with P17064. The earlier sequence provides
+        context for the Met192 numbering in the 1992 comparison.
+    - reference_id: PMID:2191181
+      source_locator: Europe PMC MED 2191181, abstract, opening and closing sentences on the sequenced
+        segment and genetic map.
+      source_assertion: The authors deduce a protein of 533 residues from the cloned segment and place
+        FCY2 on chromosome V. Their membrane fold is a proposal. The abstract does not identify the residues
+        of the later uptake constructs.
+    - reference_id: PMID:1293884
+      source_locator: Hopkins et al. (1992), Europe PMC MED 1293884, abstract, opening sentence and interpretation
+        of cytosine accumulation.
+      source_assertion: In ATP-depleted cells of NC233-10b carrying pII4-9, the authors measured about
+        one proton equivalent per cytosine at pH 5–6. They interpreted uptake of this base as close to
+        unit symport. This is an estimate for the overexpressed permease in that preparation.
+    - reference_id: PMID:9360962
+      source_locator: Pinson et al. (1997), pp. 28919–28920, strains, hybrid vesicles and Fig. 2, circles
+        versus crosses.
+      source_assertion: The authors combined yeast plasma membrane fractions with liposomes containing
+        bovine heart cytochrome c oxidase. Energized vesicles from NC233-10B[pAB4] with multicopy FCY2
+        accumulated labeled cytosine. The permease-null NC233-10B[pJDB] control stayed near background.
+- id: cytosine-entry-surface
+  subject: GO:0015209
+  predicate: occurs_in
+  object: GO:0005886
+  description: Uptake in intact yeast and the vesicle comparison support a plasma membrane transport activity.
+    The binding experiment measured recognition in isolated membranes.
+  evidence:
+  - reference_id: GO:0015209
+    source_locator: 'QuickGO JSON, #/results/0/id, /name, /aspect, /definition/text and /isObsolete.'
+    source_assertion: The defined molecular activity transfers cytosine across a membrane. This term concerns
+      the free base and does not specify a proton ratio.
+  - reference_id: PMID:1483463
+    source_locator: Brèthes et al. (1992), p. 786, Strains, Activity measurements and Fig. 1A–B, open
+      squares. Page 787, first Results paragraph.
+    source_assertion: The authors measured initial uptake of labeled cytosine by intact yeast carrying
+      FCY2 on pAB4. Its apparent transport constant increased over the pH range and the maximal rate peaked
+      near pH 5. These measurements concern the amplified wild-type allele.
+  - reference_id: PMID:1483463
+    source_locator: Brèthes et al., p. 787, Table 1, cytosine row and Fig. 2. Page 788, Fig. 4 legend.
+    source_assertion: Plasma membranes from pAB4 cells bound cytosine. Table 1 gives half-saturation at
+      4.38 ± 0.73 µM at pH 4.5 and 13.2 ± 3.7 µM at pH 6.0. The pH 5.0 cell is undetermined. The pAB25
+      value in Fig. 4 is for the variant. These binding measurements are distinct from uptake.
+  - reference_id: PMID:6387700
+    source_locator: PMC391906, p. 6278 Figure 2 and legend, p. 6279 Results and p. 6280 first full paragraph
+      on specificity.
+    source_assertion: The authors assign a 120 kDa photoaffinity signal in the plasma membrane to the
+      transport system. They report protection by cytosine and other substrates. The displayed competitors
+      in Fig. 2 are adenine, uracil and ATP. This signal does not identify the later antibody bands.
+  - reference_id: PMID:8267570
+    source_locator: Europe PMC MED 8267570, abstract, ELISA and Western blot comparisons of the plasma
+      membrane fractions.
+    source_assertion: The authors detected major 45 kDa and minor 50 kDa signals in a plasma membrane
+      preparation from the pAB strain with amplified FCY2. The FCY2-deficient pJDB comparison gave no
+      signal. They propose that both bands represent products of the gene.
+  - reference_id: UniProtKB:P17064
+    source_locator: '#/comments/2, #/uniProtKBCrossReferences/34, #/uniProtKBCrossReferences/35'
+    source_assertion: The entry describes a multipass membrane protein. The plasma membrane annotation
+      cites PMID 8267570 with direct assay evidence. The entry also lists the fungal vacuole membrane.
+      The latter location is not assigned to external entry.
+  - reference_id: PMID:9360962
+    source_locator: Pinson et al. (1997), pp. 28919–28920, strains, hybrid vesicles and Fig. 2, circles
+      versus crosses.
+    source_assertion: The authors combined yeast plasma membrane fractions with liposomes containing bovine
+      heart cytochrome c oxidase. Energized vesicles from NC233-10B[pAB4] with multicopy FCY2 accumulated
+      labeled cytosine. The permease-null NC233-10B[pJDB] control stayed near background.
+  - reference_id: PMID:9360962
+    source_locator: Pinson et al. (1997), pp. 28921–28923, Fig. 6A–C, Table I and Discussion on stoichiometry
+      and alternative mechanisms.
+    source_assertion: With the pH gradient abolished, the vesicles failed to accumulate cytosine even
+      when a potential remained. Accumulation persisted with the pH gradient alone. The data fit one proton
+      per cytosine but could not resolve the ratio accurately. Replacing potassium with sodium preserved
+      uptake.
+- id: cytosine-entry-process
+  subject: GO:0015209
+  predicate: part_of
+  object: GO:0015856
+  description: Fcy2 supports inward transport of cytosine. Cytosine also competes with uptake of cytidine,
+    a distinct substrate.
+  evidence:
+  - reference_id: GO:0015856
+    source_locator: 'QuickGO JSON, #/results/0/id, /name, /aspect, /definition/text and /isObsolete.'
+    source_assertion: The process covers movement of cytosine into, out of or within cells. The uptake
+      assays identify inward transport here.
+  - reference_id: GO:0015209
+    source_locator: 'QuickGO JSON, #/results/0/id, /name, /aspect, /definition/text and /isObsolete.'
+    source_assertion: The defined molecular activity transfers cytosine across a membrane. This term concerns
+      the free base and does not specify a proton ratio.
+  - reference_id: UniProtKB:P17064
+    source_locator: '#/comments/0, #/uniProtKBCrossReferences/39'
+    source_assertion: The reviewed function names cytosine and purines and excludes uracil. SGD annotates
+      cytosine transport with direct-assay evidence. The separate cytidine annotation concerns a ribonucleoside.
+  - reference_id: PMID:6387700
+    source_locator: Schmidt et al. (1984), PMC391906, p. 6277 Table 1, FL100, vector and pAB rows. See
+      p. 6278 for the complementation analysis.
+    source_assertion: The initial rate of cytosine uptake relative to FL100 was 0.013 for the deficient
+      strain with vector and 3.4 with pAB. The authors linked the complementing fragment to FCY2 by genetic
+      analysis. This comparison concerns uptake of the free base.
+  - reference_id: PMID:1483463
+    source_locator: Brèthes et al. (1992), p. 786, Strains, Activity measurements and Fig. 1A–B, open
+      squares. Page 787, first Results paragraph.
+    source_assertion: The authors measured initial uptake of labeled cytosine by intact yeast carrying
+      FCY2 on pAB4. Its apparent transport constant increased over the pH range and the maximal rate peaked
+      near pH 5. These measurements concern the amplified wild-type allele.
+  - reference_id: PMID:10501935
+    source_locator: Kurtz et al. (1999), p. 133, continuation of Cytidine transport, first paragraph.
+    source_assertion: Cytosine competitively inhibited cytidine entry with a Ki near 1 µM. In the reciprocal
+      comparison even 1 mM cytidine failed to inhibit cytosine entry. The reported competition is directional.
+- id: cytosine-external-substrate
+  subject: GO:0015209
+  predicate: has_input
+  object: CHEBI:16040
+  description: The incoming molecule is extracellular cytosine. One unit represents the base transported.
+    The pH comparison leaves the proton ratio unspecified.
+  evidence:
+  - reference_id: GO:0015209
+    source_locator: 'QuickGO JSON, #/results/0/id, /name, /aspect, /definition/text and /isObsolete.'
+    source_assertion: The defined molecular activity transfers cytosine across a membrane. This term concerns
+      the free base and does not specify a proton ratio.
+  - reference_id: PMID:6387700
+    source_locator: Schmidt et al. (1984), PMC391906, p. 6277 Table 1, FL100, vector and pAB rows. See
+      p. 6278 for the complementation analysis.
+    source_assertion: The initial rate of cytosine uptake relative to FL100 was 0.013 for the deficient
+      strain with vector and 3.4 with pAB. The authors linked the complementing fragment to FCY2 by genetic
+      analysis. This comparison concerns uptake of the free base.
+  - reference_id: PMID:6387700
+    source_locator: PMC391906, p. 6278 Table 2, cytosine and hypoxanthine columns. Compare the last paragraph
+      of p. 6279.
+    source_assertion: The cytosine Km values for wild type and II 4–9 were 2.8 and 3.0 µM. Their maximal
+      rates were 15 and 27 amol per cell per minute. The hypoxanthine values of 10 and 31 fit the discussion’s
+      threefold comparison more closely. The rates are substrate specific.
+  - reference_id: PMID:1483463
+    source_locator: Brèthes et al. (1992), p. 786, Strains, Activity measurements and Fig. 1A–B, open
+      squares. Page 787, first Results paragraph.
+    source_assertion: The authors measured initial uptake of labeled cytosine by intact yeast carrying
+      FCY2 on pAB4. Its apparent transport constant increased over the pH range and the maximal rate peaked
+      near pH 5. These measurements concern the amplified wild-type allele.
+  - reference_id: PMID:1483463
+    source_locator: Brèthes et al., p. 788 Discussion, paragraph above Eq. 1, and p. 789 Scheme 1 and
+      Fig. 5.
+    source_assertion: The authors discuss proton coupling. The one-to-one assumption used for the binding
+      model concerns hypoxanthine. The cytosine uptake curves do not measure the number of protons accompanying
+      that base.
+  - reference_id: PMID:1293884
+    source_locator: Hopkins et al. (1992), Europe PMC MED 1293884, abstract, opening sentence and interpretation
+      of cytosine accumulation.
+    source_assertion: In ATP-depleted cells of NC233-10b carrying pII4-9, the authors measured about one
+      proton equivalent per cytosine at pH 5–6. They interpreted uptake of this base as close to unit
+      symport. This is an estimate for the overexpressed permease in that preparation.
+  - reference_id: PMID:9360962
+    source_locator: Pinson et al. (1997), pp. 28919–28920, strains, hybrid vesicles and Fig. 2, circles
+      versus crosses.
+    source_assertion: The authors combined yeast plasma membrane fractions with liposomes containing bovine
+      heart cytochrome c oxidase. Energized vesicles from NC233-10B[pAB4] with multicopy FCY2 accumulated
+      labeled cytosine. The permease-null NC233-10B[pJDB] control stayed near background.
+  coefficient: 1
+- id: cytosine-internal-product
+  subject: GO:0015209
+  predicate: has_output
+  object: CHEBI:16040
+  description: The formal product is cytosine on the cellular side. The uptake experiment did not quantify
+    the free base available for deamination.
+  evidence:
+  - reference_id: GO:0015209
+    source_locator: 'QuickGO JSON, #/results/0/id, /name, /aspect, /definition/text and /isObsolete.'
+    source_assertion: The defined molecular activity transfers cytosine across a membrane. This term concerns
+      the free base and does not specify a proton ratio.
+  - reference_id: PMID:6387700
+    source_locator: Schmidt et al. (1984), PMC391906, p. 6277 Table 1, FL100, vector and pAB rows. See
+      p. 6278 for the complementation analysis.
+    source_assertion: The initial rate of cytosine uptake relative to FL100 was 0.013 for the deficient
+      strain with vector and 3.4 with pAB. The authors linked the complementing fragment to FCY2 by genetic
+      analysis. This comparison concerns uptake of the free base.
+  - reference_id: PMID:6387700
+    source_locator: PMC391906, p. 6278 Table 2, cytosine and hypoxanthine columns. Compare the last paragraph
+      of p. 6279.
+    source_assertion: The cytosine Km values for wild type and II 4–9 were 2.8 and 3.0 µM. Their maximal
+      rates were 15 and 27 amol per cell per minute. The hypoxanthine values of 10 and 31 fit the discussion’s
+      threefold comparison more closely. The rates are substrate specific.
+  - reference_id: PMID:1483463
+    source_locator: Brèthes et al. (1992), p. 786, Strains, Activity measurements and Fig. 1A–B, open
+      squares. Page 787, first Results paragraph.
+    source_assertion: The authors measured initial uptake of labeled cytosine by intact yeast carrying
+      FCY2 on pAB4. Its apparent transport constant increased over the pH range and the maximal rate peaked
+      near pH 5. These measurements concern the amplified wild-type allele.
+  - reference_id: PMID:1483463
+    source_locator: Brèthes et al., p. 788 Discussion, paragraph above Eq. 1, and p. 789 Scheme 1 and
+      Fig. 5.
+    source_assertion: The authors discuss proton coupling. The one-to-one assumption used for the binding
+      model concerns hypoxanthine. The cytosine uptake curves do not measure the number of protons accompanying
+      that base.
+  - reference_id: PMID:1293884
+    source_locator: Hopkins et al. (1992), Europe PMC MED 1293884, abstract, opening sentence and interpretation
+      of cytosine accumulation.
+    source_assertion: In ATP-depleted cells of NC233-10b carrying pII4-9, the authors measured about one
+      proton equivalent per cytosine at pH 5–6. They interpreted uptake of this base as close to unit
+      symport. This is an estimate for the overexpressed permease in that preparation.
+  - reference_id: PMID:9360962
+    source_locator: Pinson et al. (1997), pp. 28919–28920, strains, hybrid vesicles and Fig. 2, circles
+      versus crosses.
+    source_assertion: The authors combined yeast plasma membrane fractions with liposomes containing bovine
+      heart cytochrome c oxidase. Energized vesicles from NC233-10B[pAB4] with multicopy FCY2 accumulated
+      labeled cytosine. The permease-null NC233-10B[pJDB] control stayed near background.
+  coefficient: 1
+- id: cytosine-entry-to-deamination
+  subject: GO:0015209
+  predicate: provides_input_for
+  object: gomodel:CYTDEAM-RXN
+  description: Fcy1 can deaminate the cytosine transported by Fcy2. Genetic evidence links Fcy1 to use
+    of cytosine as a pyrimidine source. The two experiments do not track the same intracellular pool.
+  evidence:
+  - reference_id: GO:0015209
+    source_locator: 'QuickGO JSON, #/results/0/id, /name, /aspect, /definition/text and /isObsolete.'
+    source_assertion: The defined molecular activity transfers cytosine across a membrane. This term concerns
+      the free base and does not specify a proton ratio.
+  - reference_id: PMID:6387700
+    source_locator: Schmidt et al. (1984), PMC391906, p. 6277 Table 1, FL100, vector and pAB rows. See
+      p. 6278 for the complementation analysis.
+    source_assertion: The initial rate of cytosine uptake relative to FL100 was 0.013 for the deficient
+      strain with vector and 3.4 with pAB. The authors linked the complementing fragment to FCY2 by genetic
+      analysis. This comparison concerns uptake of the free base.
+  - reference_id: PMID:1483463
+    source_locator: Brèthes et al. (1992), p. 786, Strains, Activity measurements and Fig. 1A–B, open
+      squares. Page 787, first Results paragraph.
+    source_assertion: The authors measured initial uptake of labeled cytosine by intact yeast carrying
+      FCY2 on pAB4. Its apparent transport constant increased over the pH range and the maximal rate peaked
+      near pH 5. These measurements concern the amplified wild-type allele.
+  - reference_id: PMID:9000374
+    source_locator: Europe PMC MED 9000374, abstract, disruption, yeast complementation and protein lengths.
+    source_assertion: Loss of FCY1 abolished cytosine deaminase activity. Yeast FCY1 restored use of cytosine
+      as a pyrimidine source. The yeast gene encodes 158 residues. The authors distinguished it from a
+      second homolog of 150 residues.
+  - reference_id: UniProtKB:Q12178
+    source_locator: '#/comments/0, #/comments/5, #/sequence'
+    source_assertion: The 158-residue S288C protein is annotated as a homodimer that hydrolyzes cytosine
+      to uracil. The activity concerns the free base.
+  - reference_id: RHEA:20605
+    source_locator: Rhea 142 RDF, rh:20605 rh:directionalReaction rh:20606. Direction 20606, rh:substrates
+      rh:20605_L and rh:products rh:20605_R.
+    source_assertion: The approved direction 20606 reads cytosine + H2O + H(+) => uracil + NH4(+). The
+      deamination substrate is free cytosine. The model accounts for ammonium and proton balance.
+  - reference_id: UniProtKB:Q12178
+    source_locator: '#/comments/1/reaction'
+    source_assertion: Q12178 is annotated to RHEA:20605, cytosine + H2O + H(+) = uracil + NH4(+). The
+      equation identifies the substrate scope of the annotation.
+  knowledge_level: prediction
+- id: fcy2-external-proton
+  subject: GO:0015209
+  predicate: has_input
+  object: CHEBI:15378
+  description: Cytosine entry is coupled to uptake of external protons. The intact-cell comparison gave
+    about one proton equivalent per base. The graph leaves the exact coefficient open.
+  evidence:
+  - reference_id: PMID:1293884
+    source_locator: Hopkins et al. (1992), Europe PMC MED 1293884, abstract, opening sentence and interpretation
+      of cytosine accumulation.
+    source_assertion: In ATP-depleted cells of NC233-10b carrying pII4-9, the authors measured about one
+      proton equivalent per cytosine at pH 5–6. They interpreted uptake of this base as close to unit
+      symport. This is an estimate for the overexpressed permease in that preparation.
+  - reference_id: PMID:9360962
+    source_locator: Pinson et al. (1997), pp. 28919–28920, strains, hybrid vesicles and Fig. 2, circles
+      versus crosses.
+    source_assertion: The authors combined yeast plasma membrane fractions with liposomes containing bovine
+      heart cytochrome c oxidase. Energized vesicles from NC233-10B[pAB4] with multicopy FCY2 accumulated
+      labeled cytosine. The permease-null NC233-10B[pJDB] control stayed near background.
+  - reference_id: PMID:9360962
+    source_locator: Pinson et al. (1997), pp. 28921–28923, Fig. 6A–C, Table I and Discussion on stoichiometry
+      and alternative mechanisms.
+    source_assertion: With the pH gradient abolished, the vesicles failed to accumulate cytosine even
+      when a potential remained. Accumulation persisted with the pH gradient alone. The data fit one proton
+      per cytosine but could not resolve the ratio accurately. Replacing potassium with sodium preserved
+      uptake.
+  - reference_id: PMID:1483463
+    source_locator: Brèthes et al. (1992), p. 786, Strains, Activity measurements and Fig. 1A–B, open
+      squares. Page 787, first Results paragraph.
+    source_assertion: The authors measured initial uptake of labeled cytosine by intact yeast carrying
+      FCY2 on pAB4. Its apparent transport constant increased over the pH range and the maximal rate peaked
+      near pH 5. These measurements concern the amplified wild-type allele.
+  - reference_id: PMID:1483463
+    source_locator: Brèthes et al., p. 788 Discussion, paragraph above Eq. 1, and p. 789 Scheme 1 and
+      Fig. 5.
+    source_assertion: The authors discuss proton coupling. The one-to-one assumption used for the binding
+      model concerns hypoxanthine. The cytosine uptake curves do not measure the number of protons accompanying
+      that base.
+- id: fcy2-internal-proton
+  subject: GO:0015209
+  predicate: has_output
+  object: CHEBI:15378
+  description: Protons enter with cytosine. The intact-cell comparison gave about one proton equivalent
+    per base. The graph leaves the exact coefficient open.
+  evidence:
+  - reference_id: PMID:1293884
+    source_locator: Hopkins et al. (1992), Europe PMC MED 1293884, abstract, opening sentence and interpretation
+      of cytosine accumulation.
+    source_assertion: In ATP-depleted cells of NC233-10b carrying pII4-9, the authors measured about one
+      proton equivalent per cytosine at pH 5–6. They interpreted uptake of this base as close to unit
+      symport. This is an estimate for the overexpressed permease in that preparation.
+  - reference_id: PMID:9360962
+    source_locator: Pinson et al. (1997), pp. 28919–28920, strains, hybrid vesicles and Fig. 2, circles
+      versus crosses.
+    source_assertion: The authors combined yeast plasma membrane fractions with liposomes containing bovine
+      heart cytochrome c oxidase. Energized vesicles from NC233-10B[pAB4] with multicopy FCY2 accumulated
+      labeled cytosine. The permease-null NC233-10B[pJDB] control stayed near background.
+  - reference_id: PMID:9360962
+    source_locator: Pinson et al. (1997), pp. 28921–28923, Fig. 6A–C, Table I and Discussion on stoichiometry
+      and alternative mechanisms.
+    source_assertion: With the pH gradient abolished, the vesicles failed to accumulate cytosine even
+      when a potential remained. Accumulation persisted with the pH gradient alone. The data fit one proton
+      per cytosine but could not resolve the ratio accurately. Replacing potassium with sodium preserved
+      uptake.
+  - reference_id: PMID:1483463
+    source_locator: Brèthes et al. (1992), p. 786, Strains, Activity measurements and Fig. 1A–B, open
+      squares. Page 787, first Results paragraph.
+    source_assertion: The authors measured initial uptake of labeled cytosine by intact yeast carrying
+      FCY2 on pAB4. Its apparent transport constant increased over the pH range and the maximal rate peaked
+      near pH 5. These measurements concern the amplified wild-type allele.
+  - reference_id: PMID:1483463
+    source_locator: Brèthes et al., p. 788 Discussion, paragraph above Eq. 1, and p. 789 Scheme 1 and
+      Fig. 5.
+    source_assertion: The authors discuss proton coupling. The one-to-one assumption used for the binding
+      model concerns hypoxanthine. The cytosine uptake curves do not measure the number of protons accompanying
+      that base.
+- id: fur4-imports-uracil
+  subject: UniProtKB:P05316
+  predicate: enables
+  object: GO:0015210
+  description: Fur4 mediates uracil uptake. The cloned gene restored transport and the internal deletion
+    abolished detectable uptake. K272E affected uptake and membrane binding despite a similar signal in
+    the plasma membrane fraction.
+  evidence:
+  - reference_id: UniProtKB:P05316
+    source_locator: '#/organism/taxonId, #/genes/0, #/uniProtKBCrossReferences/21, #/sequence'
+    source_assertion: The 633-residue FUR4 reference protein in S288C has locus YBR021W and the SGD cross-reference
+      S000000225. The mapping identifies the yeast protein without assigning its exact sequence to other
+      strains.
+  - reference_id: UniProtKB:P05316
+    source_locator: '#/references/0, #/uniProtKBCrossReferences/2, #/features/13, #/features/14, #/features/15,
+      #/sequence/value'
+    source_assertion: UniProt links the FL100 study to X06830 and flags differences from CAA29986.1. The
+      S288C residues Met217, Lys229 and Gly320 correspond to Ile, Arg and Arg in the earlier translation.
+      S288C has Lys at position 272.
+  - reference_id: NCBIProtein:CAA29986.1
+    source_locator: ENA X06830.1, ID and DT lines, RX publication link, source strain, CDS 241..2142,
+      protein_id and translation.
+    source_assertion: The FL100 record links PMID 3276521 to CAA29986.1. This 633-residue translation
+      contains Ile217, Arg229 and Arg320. It agrees with P05316 at Lys272. These comparisons do not establish
+      the complete sequence of the protein assayed in 1995.
+  - reference_id: UniProtKB:P05316
+    source_locator: '#/uniProtKBCrossReferences/35, #/uniProtKBCrossReferences/36, #/uniProtKBCrossReferences/37,
+      #/uniProtKBCrossReferences/39, #/uniProtKBCrossReferences/40'
+    source_assertion: The plasma membrane, cation symport and uracil transport annotations refer to the
+      same primary study, PMID 8948441. The uracil import annotation uses phylogenetic evidence. A separate
+      screen places Fur4 in the fungal vacuole as well.
+  - reference_id: GO:0015210
+    source_locator: 'QuickGO JSON, #/results/0/id, /name, /aspect, /definition/text and /isObsolete.'
+    source_assertion: The molecular function transfers uracil across a membrane. The term itself does
+      not impose an ion ratio or identify the carrier.
+  - reference_id: PMID:6290876
+    source_locator: Chevallier (1982), PMC369885, p. 978 Table 1 and uracil assay, p. 980 Table 2 and
+      footnotes. Compare p. 981 Table 3.
+    source_assertion: NC100-7A carries fur4-6. It gave no measurable uracil uptake. TR1 and TR26 gave
+      11.4 and 11.8 times the uptake of GRF18 Δura2. Relative cytosine uptake was 0.93 and 0.92 against
+      that same reference. The deficient recipient had a different growth supplement for the cytosine
+      assay.
+  - reference_id: PMID:3276521
+    source_locator: Jund et al. (1988), p. 418 Table 1 and uptake assay, p. 419 Results, Figs. 1–2 and
+      Table 2.
+    source_assertion: The internal deletion strain EW3-1B had no detectable uracil transport. The cloned
+      intact gene on a multicopy plasmid gave high activity relative to FL100. Loss of activity depended
+      on the deletion. The altered C terminus in Δ4 retained transport at a lower maximum rate.
+  - reference_id: PMID:8948441
+    source_locator: Urban-Grimal et al. (1995), PMC1136801, p. 848 strains and membrane preparation, p.
+      849 Fig. 2, lanes 7–8 and Results.
+    source_assertion: In the NC122-sp6 deletion background, plasma membrane fractions contained comparable
+      permease signals for cloned FUR4 and K272E relative to the membrane ATPase control. Gross failure
+      to reach this fraction does not explain the variant’s low uptake.
+  - reference_id: PMID:8948441
+    source_locator: PMC1136801, p. 848 uptake methods, p. 849 Fig. 3 and p. 850 Table 1, transport columns
+      and accompanying text.
+    source_assertion: For initial uracil uptake the apparent Km values were 2.5 ± 0.3 µM for the wild
+      type and 162 ± 72 µM for K272E. The variant also had a lower maximal rate. Subtraction of residual
+      vector-control uptake particularly affects the estimate for the variant.
+  - reference_id: PMID:8948441
+    source_locator: PMC1136801, pp. 848 and 850, membrane binding assay and Table 1, binding columns.
+      See discussion on p. 851.
+    source_assertion: Equilibrium uracil binding to isolated plasma membranes gave dissociation constants
+      of 0.74 ± 0.04 and 50.3 ± 10.3 µM for wild type and K272E. These are distinct from uptake Km values.
+      The comparison cannot separate a direct contribution to binding from a conformational effect.
+  - reference_id: PMID:10074071
+    source_locator: Séron et al. (1999), PMC93577, Introduction, first paragraph. Results on exogenous
+      pyrimidines, cytosine comparison following Fig. 1.
+    source_assertion: The authors place uracil uptake before synthesis of UMP by Fur1. They distinguish
+      Fcy2-mediated uptake of cytosine and its deamination from direct uracil entry. They also describe
+      separate uracil excretion. This synthesis does not identify the fate of each incoming molecule.
+  - reference_id: PMID:9806893
+    source_locator: Eddy and Hopkins (1998), Europe PMC MED 9806893, abstract, ATP depletion, plateau
+      and comparison with the basal rate.
+    source_assertion: The authors compared uracil and proton uptake in ATP-depleted yeast overproducing
+      the carrier. The strain could not metabolize uracil. They estimated that proton symport accounted
+      for more than 87% of uracil flux. This experiment does not trace synthesis of UMP.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: The uptake studies include fur4-6 complementation, an internal deletion and a comparison
+      of cloned FUR4 with K272E in NC122-sp6. The proton measurements used carrier-overproducing yeast
+      unable to metabolize uracil. The deposited FL100 translation differs from S288C at three positions.
+    evidence:
+    - reference_id: PMID:6290876
+      source_locator: Chevallier (1982), PMC369885, p. 978 Table 1 and uracil assay, p. 980 Table 2 and
+        footnotes. Compare p. 981 Table 3.
+      source_assertion: NC100-7A carries fur4-6. It gave no measurable uracil uptake. TR1 and TR26 gave
+        11.4 and 11.8 times the uptake of GRF18 Δura2. Relative cytosine uptake was 0.93 and 0.92 against
+        that same reference. The deficient recipient had a different growth supplement for the cytosine
+        assay.
+    - reference_id: PMID:3276521
+      source_locator: Jund et al. (1988), p. 418 Table 1 and uptake assay, p. 419 Results, Figs. 1–2 and
+        Table 2.
+      source_assertion: The internal deletion strain EW3-1B had no detectable uracil transport. The cloned
+        intact gene on a multicopy plasmid gave high activity relative to FL100. Loss of activity depended
+        on the deletion. The altered C terminus in Δ4 retained transport at a lower maximum rate.
+    - reference_id: PMID:8948441
+      source_locator: Urban-Grimal et al. (1995), PMC1136801, p. 848 strains and membrane preparation,
+        p. 849 Fig. 2, lanes 7–8 and Results.
+      source_assertion: In the NC122-sp6 deletion background, plasma membrane fractions contained comparable
+        permease signals for cloned FUR4 and K272E relative to the membrane ATPase control. Gross failure
+        to reach this fraction does not explain the variant’s low uptake.
+    - reference_id: PMID:8948441
+      source_locator: PMC1136801, p. 848 uptake methods, p. 849 Fig. 3 and p. 850 Table 1, transport columns
+        and accompanying text.
+      source_assertion: For initial uracil uptake the apparent Km values were 2.5 ± 0.3 µM for the wild
+        type and 162 ± 72 µM for K272E. The variant also had a lower maximal rate. Subtraction of residual
+        vector-control uptake particularly affects the estimate for the variant.
+    - reference_id: UniProtKB:P05316
+      source_locator: '#/references/0, #/uniProtKBCrossReferences/2, #/features/13, #/features/14, #/features/15,
+        #/sequence/value'
+      source_assertion: UniProt links the FL100 study to X06830 and flags differences from CAA29986.1.
+        The S288C residues Met217, Lys229 and Gly320 correspond to Ile, Arg and Arg in the earlier translation.
+        S288C has Lys at position 272.
+    - reference_id: NCBIProtein:CAA29986.1
+      source_locator: ENA X06830.1, ID and DT lines, RX publication link, source strain, CDS 241..2142,
+        protein_id and translation.
+      source_assertion: The FL100 record links PMID 3276521 to CAA29986.1. This 633-residue translation
+        contains Ile217, Arg229 and Arg320. It agrees with P05316 at Lys272. These comparisons do not
+        establish the complete sequence of the protein assayed in 1995.
+    - reference_id: PMID:9806893
+      source_locator: Eddy and Hopkins (1998), Europe PMC MED 9806893, abstract, ATP depletion, plateau
+        and comparison with the basal rate.
+      source_assertion: The authors compared uracil and proton uptake in ATP-depleted yeast overproducing
+        the carrier. The strain could not metabolize uracil. They estimated that proton symport accounted
+        for more than 87% of uracil flux. This experiment does not trace synthesis of UMP.
+- id: fur4-plasma-membrane
+  subject: UniProtKB:P05316
+  predicate: located_in
+  object: GO:0005886
+  description: Fur4 was detected in the yeast plasma membrane fraction. A separate vacuolar annotation
+    leaves open the distribution under other conditions.
+  evidence:
+  - reference_id: UniProtKB:P05316
+    source_locator: '#/organism/taxonId, #/genes/0, #/uniProtKBCrossReferences/21, #/sequence'
+    source_assertion: The 633-residue FUR4 reference protein in S288C has locus YBR021W and the SGD cross-reference
+      S000000225. The mapping identifies the yeast protein without assigning its exact sequence to other
+      strains.
+  - reference_id: UniProtKB:P05316
+    source_locator: '#/uniProtKBCrossReferences/35, #/uniProtKBCrossReferences/36, #/uniProtKBCrossReferences/37,
+      #/uniProtKBCrossReferences/39, #/uniProtKBCrossReferences/40'
+    source_assertion: The plasma membrane, cation symport and uracil transport annotations refer to the
+      same primary study, PMID 8948441. The uracil import annotation uses phylogenetic evidence. A separate
+      screen places Fur4 in the fungal vacuole as well.
+  - reference_id: PMID:8948441
+    source_locator: Urban-Grimal et al. (1995), PMC1136801, p. 848 strains and membrane preparation, p.
+      849 Fig. 2, lanes 7–8 and Results.
+    source_assertion: In the NC122-sp6 deletion background, plasma membrane fractions contained comparable
+      permease signals for cloned FUR4 and K272E relative to the membrane ATPase control. Gross failure
+      to reach this fraction does not explain the variant’s low uptake.
+  - reference_id: PMID:8948441
+    source_locator: PMC1136801, pp. 848 and 850, membrane binding assay and Table 1, binding columns.
+      See discussion on p. 851.
+    source_assertion: Equilibrium uracil binding to isolated plasma membranes gave dissociation constants
+      of 0.74 ± 0.04 and 50.3 ± 10.3 µM for wild type and K272E. These are distinct from uptake Km values.
+      The comparison cannot separate a direct contribution to binding from a conformational effect.
+  - reference_id: PMID:8948441
+    source_locator: PMC1136801, p. 848 uptake methods, p. 849 Fig. 3 and p. 850 Table 1, transport columns
+      and accompanying text.
+    source_assertion: For initial uracil uptake the apparent Km values were 2.5 ± 0.3 µM for the wild
+      type and 162 ± 72 µM for K272E. The variant also had a lower maximal rate. Subtraction of residual
+      vector-control uptake particularly affects the estimate for the variant.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: The plasma membrane comparison used NC122-sp6 expressing cloned FUR4 or K272E. Comparable
+      immunoblot signals in those fractions do not establish equal uptake. The abundance of endogenous
+      Fur4 may differ.
+    evidence:
+    - reference_id: PMID:8948441
+      source_locator: Urban-Grimal et al. (1995), PMC1136801, p. 848 strains and membrane preparation,
+        p. 849 Fig. 2, lanes 7–8 and Results.
+      source_assertion: In the NC122-sp6 deletion background, plasma membrane fractions contained comparable
+        permease signals for cloned FUR4 and K272E relative to the membrane ATPase control. Gross failure
+        to reach this fraction does not explain the variant’s low uptake.
+    - reference_id: PMID:8948441
+      source_locator: PMC1136801, p. 848 uptake methods, p. 849 Fig. 3 and p. 850 Table 1, transport columns
+        and accompanying text.
+      source_assertion: For initial uracil uptake the apparent Km values were 2.5 ± 0.3 µM for the wild
+        type and 162 ± 72 µM for K272E. The variant also had a lower maximal rate. Subtraction of residual
+        vector-control uptake particularly affects the estimate for the variant.
+    - reference_id: UniProtKB:P05316
+      source_locator: '#/uniProtKBCrossReferences/35, #/uniProtKBCrossReferences/36, #/uniProtKBCrossReferences/37,
+        #/uniProtKBCrossReferences/39, #/uniProtKBCrossReferences/40'
+      source_assertion: The plasma membrane, cation symport and uracil transport annotations refer to
+        the same primary study, PMID 8948441. The uracil import annotation uses phylogenetic evidence.
+        A separate screen places Fur4 in the fungal vacuole as well.
+- id: uracil-entry-surface
+  subject: GO:0015210
+  predicate: occurs_in
+  object: GO:0005886
+  description: Initial uracil uptake into yeast and the membrane fraction comparison support entry at
+    the plasma membrane. Excretion is a separate process.
+  evidence:
+  - reference_id: GO:0015210
+    source_locator: 'QuickGO JSON, #/results/0/id, /name, /aspect, /definition/text and /isObsolete.'
+    source_assertion: The molecular function transfers uracil across a membrane. The term itself does
+      not impose an ion ratio or identify the carrier.
+  - reference_id: PMID:8948441
+    source_locator: Urban-Grimal et al. (1995), PMC1136801, p. 848 strains and membrane preparation, p.
+      849 Fig. 2, lanes 7–8 and Results.
+    source_assertion: In the NC122-sp6 deletion background, plasma membrane fractions contained comparable
+      permease signals for cloned FUR4 and K272E relative to the membrane ATPase control. Gross failure
+      to reach this fraction does not explain the variant’s low uptake.
+  - reference_id: PMID:8948441
+    source_locator: PMC1136801, p. 848 uptake methods, p. 849 Fig. 3 and p. 850 Table 1, transport columns
+      and accompanying text.
+    source_assertion: For initial uracil uptake the apparent Km values were 2.5 ± 0.3 µM for the wild
+      type and 162 ± 72 µM for K272E. The variant also had a lower maximal rate. Subtraction of residual
+      vector-control uptake particularly affects the estimate for the variant.
+  - reference_id: UniProtKB:P05316
+    source_locator: '#/uniProtKBCrossReferences/35, #/uniProtKBCrossReferences/36, #/uniProtKBCrossReferences/37,
+      #/uniProtKBCrossReferences/39, #/uniProtKBCrossReferences/40'
+    source_assertion: The plasma membrane, cation symport and uracil transport annotations refer to the
+      same primary study, PMID 8948441. The uracil import annotation uses phylogenetic evidence. A separate
+      screen places Fur4 in the fungal vacuole as well.
+  - reference_id: PMID:10074071
+    source_locator: Séron et al. (1999), PMC93577, Introduction, first paragraph. Results on exogenous
+      pyrimidines, cytosine comparison following Fig. 1.
+    source_assertion: The authors place uracil uptake before synthesis of UMP by Fur1. They distinguish
+      Fcy2-mediated uptake of cytosine and its deamination from direct uracil entry. They also describe
+      separate uracil excretion. This synthesis does not identify the fate of each incoming molecule.
+  - reference_id: PMID:9806893
+    source_locator: Eddy and Hopkins (1998), Europe PMC MED 9806893, abstract, ATP depletion, plateau
+      and comparison with the basal rate.
+    source_assertion: The authors compared uracil and proton uptake in ATP-depleted yeast overproducing
+      the carrier. The strain could not metabolize uracil. They estimated that proton symport accounted
+      for more than 87% of uracil flux. This experiment does not trace synthesis of UMP.
+- id: uracil-entry-process
+  subject: GO:0015210
+  predicate: part_of
+  object: GO:1903791
+  description: This activity brings extracellular uracil into the cell. The transport comparison distinguished
+    the uracil and cytosine carriers.
+  evidence:
+  - reference_id: GO:0015210
+    source_locator: 'QuickGO JSON, #/results/0/id, /name, /aspect, /definition/text and /isObsolete.'
+    source_assertion: The molecular function transfers uracil across a membrane. The term itself does
+      not impose an ion ratio or identify the carrier.
+  - reference_id: GO:1903791
+    source_locator: 'QuickGO JSON, #/results/0/id, /name, /aspect, /definition/text and /isObsolete.'
+    source_assertion: This process covers movement of uracil across a membrane. The uptake experiments
+      establish the inward direction of the activity here.
+  - reference_id: UniProtKB:P05316
+    source_locator: '#/uniProtKBCrossReferences/35, #/uniProtKBCrossReferences/36, #/uniProtKBCrossReferences/37,
+      #/uniProtKBCrossReferences/39, #/uniProtKBCrossReferences/40'
+    source_assertion: The plasma membrane, cation symport and uracil transport annotations refer to the
+      same primary study, PMID 8948441. The uracil import annotation uses phylogenetic evidence. A separate
+      screen places Fur4 in the fungal vacuole as well.
+  - reference_id: PMID:6290876
+    source_locator: Chevallier (1982), PMC369885, p. 978 Table 1 and uracil assay, p. 980 Table 2 and
+      footnotes. Compare p. 981 Table 3.
+    source_assertion: NC100-7A carries fur4-6. It gave no measurable uracil uptake. TR1 and TR26 gave
+      11.4 and 11.8 times the uptake of GRF18 Δura2. Relative cytosine uptake was 0.93 and 0.92 against
+      that same reference. The deficient recipient had a different growth supplement for the cytosine
+      assay.
+  - reference_id: PMID:8948441
+    source_locator: PMC1136801, p. 848 uptake methods, p. 849 Fig. 3 and p. 850 Table 1, transport columns
+      and accompanying text.
+    source_assertion: For initial uracil uptake the apparent Km values were 2.5 ± 0.3 µM for the wild
+      type and 162 ± 72 µM for K272E. The variant also had a lower maximal rate. Subtraction of residual
+      vector-control uptake particularly affects the estimate for the variant.
+  - reference_id: PMID:10074071
+    source_locator: Séron et al. (1999), PMC93577, Introduction, first paragraph. Results on exogenous
+      pyrimidines, cytosine comparison following Fig. 1.
+    source_assertion: The authors place uracil uptake before synthesis of UMP by Fur1. They distinguish
+      Fcy2-mediated uptake of cytosine and its deamination from direct uracil entry. They also describe
+      separate uracil excretion. This synthesis does not identify the fate of each incoming molecule.
+- id: uracil-external-substrate
+  subject: GO:0015210
+  predicate: has_input
+  object: CHEBI:17568
+  description: The external substrate is uracil. The coefficient denotes one base per formal transport
+    event.
+  evidence:
+  - reference_id: GO:0015210
+    source_locator: 'QuickGO JSON, #/results/0/id, /name, /aspect, /definition/text and /isObsolete.'
+    source_assertion: The molecular function transfers uracil across a membrane. The term itself does
+      not impose an ion ratio or identify the carrier.
+  - reference_id: PMID:6290876
+    source_locator: Chevallier (1982), PMC369885, p. 978 Table 1 and uracil assay, p. 980 Table 2 and
+      footnotes. Compare p. 981 Table 3.
+    source_assertion: NC100-7A carries fur4-6. It gave no measurable uracil uptake. TR1 and TR26 gave
+      11.4 and 11.8 times the uptake of GRF18 Δura2. Relative cytosine uptake was 0.93 and 0.92 against
+      that same reference. The deficient recipient had a different growth supplement for the cytosine
+      assay.
+  - reference_id: PMID:3276521
+    source_locator: Jund et al. (1988), p. 418 Table 1 and uptake assay, p. 419 Results, Figs. 1–2 and
+      Table 2.
+    source_assertion: The internal deletion strain EW3-1B had no detectable uracil transport. The cloned
+      intact gene on a multicopy plasmid gave high activity relative to FL100. Loss of activity depended
+      on the deletion. The altered C terminus in Δ4 retained transport at a lower maximum rate.
+  - reference_id: PMID:8948441
+    source_locator: PMC1136801, p. 848 uptake methods, p. 849 Fig. 3 and p. 850 Table 1, transport columns
+      and accompanying text.
+    source_assertion: For initial uracil uptake the apparent Km values were 2.5 ± 0.3 µM for the wild
+      type and 162 ± 72 µM for K272E. The variant also had a lower maximal rate. Subtraction of residual
+      vector-control uptake particularly affects the estimate for the variant.
+  - reference_id: PMID:10074071
+    source_locator: Séron et al. (1999), PMC93577, Introduction, first paragraph. Results on exogenous
+      pyrimidines, cytosine comparison following Fig. 1.
+    source_assertion: The authors place uracil uptake before synthesis of UMP by Fur1. They distinguish
+      Fcy2-mediated uptake of cytosine and its deamination from direct uracil entry. They also describe
+      separate uracil excretion. This synthesis does not identify the fate of each incoming molecule.
+  - reference_id: PMID:9806893
+    source_locator: Eddy and Hopkins (1998), Europe PMC MED 9806893, abstract, ATP depletion, plateau
+      and comparison with the basal rate.
+    source_assertion: The authors compared uracil and proton uptake in ATP-depleted yeast overproducing
+      the carrier. The strain could not metabolize uracil. They estimated that proton symport accounted
+      for more than 87% of uracil flux. This experiment does not trace synthesis of UMP.
+  - reference_id: PMID:9806893
+    source_locator: Europe PMC MED 9806893, abstract, relation between average rates over increasing intervals.
+    source_assertion: From the relation between mean rates of proton and uracil uptake, Eddy and Hopkins
+      estimated approximately three protons per uracil at pH 4.2 and close to two at pH 6.5. The estimates
+      apply to the overproducing strain and the indicated conditions.
+  coefficient: 1
+- id: uracil-internal-product
+  subject: GO:0015210
+  predicate: has_output
+  object: CHEBI:17568
+  description: Uracil reaches the cellular side. The uptake measurement alone does not establish subsequent
+    conversion into UMP.
+  evidence:
+  - reference_id: GO:0015210
+    source_locator: 'QuickGO JSON, #/results/0/id, /name, /aspect, /definition/text and /isObsolete.'
+    source_assertion: The molecular function transfers uracil across a membrane. The term itself does
+      not impose an ion ratio or identify the carrier.
+  - reference_id: PMID:6290876
+    source_locator: Chevallier (1982), PMC369885, p. 978 Table 1 and uracil assay, p. 980 Table 2 and
+      footnotes. Compare p. 981 Table 3.
+    source_assertion: NC100-7A carries fur4-6. It gave no measurable uracil uptake. TR1 and TR26 gave
+      11.4 and 11.8 times the uptake of GRF18 Δura2. Relative cytosine uptake was 0.93 and 0.92 against
+      that same reference. The deficient recipient had a different growth supplement for the cytosine
+      assay.
+  - reference_id: PMID:3276521
+    source_locator: Jund et al. (1988), p. 418 Table 1 and uptake assay, p. 419 Results, Figs. 1–2 and
+      Table 2.
+    source_assertion: The internal deletion strain EW3-1B had no detectable uracil transport. The cloned
+      intact gene on a multicopy plasmid gave high activity relative to FL100. Loss of activity depended
+      on the deletion. The altered C terminus in Δ4 retained transport at a lower maximum rate.
+  - reference_id: PMID:8948441
+    source_locator: PMC1136801, p. 848 uptake methods, p. 849 Fig. 3 and p. 850 Table 1, transport columns
+      and accompanying text.
+    source_assertion: For initial uracil uptake the apparent Km values were 2.5 ± 0.3 µM for the wild
+      type and 162 ± 72 µM for K272E. The variant also had a lower maximal rate. Subtraction of residual
+      vector-control uptake particularly affects the estimate for the variant.
+  - reference_id: PMID:10074071
+    source_locator: Séron et al. (1999), PMC93577, Introduction, first paragraph. Results on exogenous
+      pyrimidines, cytosine comparison following Fig. 1.
+    source_assertion: The authors place uracil uptake before synthesis of UMP by Fur1. They distinguish
+      Fcy2-mediated uptake of cytosine and its deamination from direct uracil entry. They also describe
+      separate uracil excretion. This synthesis does not identify the fate of each incoming molecule.
+  - reference_id: PMID:9806893
+    source_locator: Eddy and Hopkins (1998), Europe PMC MED 9806893, abstract, ATP depletion, plateau
+      and comparison with the basal rate.
+    source_assertion: The authors compared uracil and proton uptake in ATP-depleted yeast overproducing
+      the carrier. The strain could not metabolize uracil. They estimated that proton symport accounted
+      for more than 87% of uracil flux. This experiment does not trace synthesis of UMP.
+  - reference_id: PMID:9806893
+    source_locator: Europe PMC MED 9806893, abstract, relation between average rates over increasing intervals.
+    source_assertion: From the relation between mean rates of proton and uracil uptake, Eddy and Hopkins
+      estimated approximately three protons per uracil at pH 4.2 and close to two at pH 6.5. The estimates
+      apply to the overproducing strain and the indicated conditions.
+  coefficient: 1
+- id: fur4-external-proton
+  subject: GO:0015210
+  predicate: has_input
+  object: CHEBI:15378
+  description: Proton uptake accompanies entry of extracellular uracil. Estimated ratios depended on pH.
+    The ion coefficient remains unspecified.
+  evidence:
+  - reference_id: PMID:9806893
+    source_locator: Eddy and Hopkins (1998), Europe PMC MED 9806893, abstract, ATP depletion, plateau
+      and comparison with the basal rate.
+    source_assertion: The authors compared uracil and proton uptake in ATP-depleted yeast overproducing
+      the carrier. The strain could not metabolize uracil. They estimated that proton symport accounted
+      for more than 87% of uracil flux. This experiment does not trace synthesis of UMP.
+  - reference_id: PMID:9806893
+    source_locator: Europe PMC MED 9806893, abstract, relation between average rates over increasing intervals.
+    source_assertion: From the relation between mean rates of proton and uracil uptake, Eddy and Hopkins
+      estimated approximately three protons per uracil at pH 4.2 and close to two at pH 6.5. The estimates
+      apply to the overproducing strain and the indicated conditions.
+  - reference_id: PMID:9806893
+    source_locator: Europe PMC MED 9806893, abstract, basal proton uptake, early rates and final comparison
+      with metabolizing cells.
+    source_assertion: At pH 4.2 and 4.8 the background proton flux precluded a unique ratio from the initial
+      phase. The authors distinguish the depleted preparation from cells with active energy metabolism.
+      The reported mean ratios do not define a fixed coefficient.
+  - reference_id: UniProtKB:P05316
+    source_locator: '#/uniProtKBCrossReferences/35, #/uniProtKBCrossReferences/36, #/uniProtKBCrossReferences/37,
+      #/uniProtKBCrossReferences/39, #/uniProtKBCrossReferences/40'
+    source_assertion: The plasma membrane, cation symport and uracil transport annotations refer to the
+      same primary study, PMID 8948441. The uracil import annotation uses phylogenetic evidence. A separate
+      screen places Fur4 in the fungal vacuole as well.
+  - reference_id: GO:0015210
+    source_locator: 'QuickGO JSON, #/results/0/id, /name, /aspect, /definition/text and /isObsolete.'
+    source_assertion: The molecular function transfers uracil across a membrane. The term itself does
+      not impose an ion ratio or identify the carrier.
+- id: fur4-internal-proton
+  subject: GO:0015210
+  predicate: has_output
+  object: CHEBI:15378
+  description: Coupled uptake delivers protons to the cellular side with uracil. Estimated ratios depended
+    on pH. The ion coefficient remains unspecified.
+  evidence:
+  - reference_id: PMID:9806893
+    source_locator: Eddy and Hopkins (1998), Europe PMC MED 9806893, abstract, ATP depletion, plateau
+      and comparison with the basal rate.
+    source_assertion: The authors compared uracil and proton uptake in ATP-depleted yeast overproducing
+      the carrier. The strain could not metabolize uracil. They estimated that proton symport accounted
+      for more than 87% of uracil flux. This experiment does not trace synthesis of UMP.
+  - reference_id: PMID:9806893
+    source_locator: Europe PMC MED 9806893, abstract, relation between average rates over increasing intervals.
+    source_assertion: From the relation between mean rates of proton and uracil uptake, Eddy and Hopkins
+      estimated approximately three protons per uracil at pH 4.2 and close to two at pH 6.5. The estimates
+      apply to the overproducing strain and the indicated conditions.
+  - reference_id: PMID:9806893
+    source_locator: Europe PMC MED 9806893, abstract, basal proton uptake, early rates and final comparison
+      with metabolizing cells.
+    source_assertion: At pH 4.2 and 4.8 the background proton flux precluded a unique ratio from the initial
+      phase. The authors distinguish the depleted preparation from cells with active energy metabolism.
+      The reported mean ratios do not define a fixed coefficient.
+  - reference_id: UniProtKB:P05316
+    source_locator: '#/uniProtKBCrossReferences/35, #/uniProtKBCrossReferences/36, #/uniProtKBCrossReferences/37,
+      #/uniProtKBCrossReferences/39, #/uniProtKBCrossReferences/40'
+    source_assertion: The plasma membrane, cation symport and uracil transport annotations refer to the
+      same primary study, PMID 8948441. The uracil import annotation uses phylogenetic evidence. A separate
+      screen places Fur4 in the fungal vacuole as well.
+  - reference_id: GO:0015210
+    source_locator: 'QuickGO JSON, #/results/0/id, /name, /aspect, /definition/text and /isObsolete.'
+    source_assertion: The molecular function transfers uracil across a membrane. The term itself does
+      not impose an ion ratio or identify the carrier.
+- id: uracil-entry-to-uprt
+  subject: GO:0015210
+  predicate: provides_input_for
+  object: gomodel:URACIL-PRIBOSYLTRANS-RXN
+  description: Imported uracil could supply Fur1 together with PRPP. Uptake, induction of phosphoribosyltransferase
+    activity and conversion into UMP were studied separately. The fraction entering this reaction remains
+    unknown.
+  evidence:
+  - reference_id: GO:0015210
+    source_locator: 'QuickGO JSON, #/results/0/id, /name, /aspect, /definition/text and /isObsolete.'
+    source_assertion: The molecular function transfers uracil across a membrane. The term itself does
+      not impose an ion ratio or identify the carrier.
+  - reference_id: PMID:10074071
+    source_locator: Séron et al. (1999), PMC93577, Introduction, first paragraph. Results on exogenous
+      pyrimidines, cytosine comparison following Fig. 1.
+    source_assertion: The authors place uracil uptake before synthesis of UMP by Fur1. They distinguish
+      Fcy2-mediated uptake of cytosine and its deamination from direct uracil entry. They also describe
+      separate uracil excretion. This synthesis does not identify the fate of each incoming molecule.
+  - reference_id: PMID:6290876
+    source_locator: Chevallier (1982), PMC369885, p. 978 Table 1 and uracil assay, p. 980 Table 2 and
+      footnotes. Compare p. 981 Table 3.
+    source_assertion: NC100-7A carries fur4-6. It gave no measurable uracil uptake. TR1 and TR26 gave
+      11.4 and 11.8 times the uptake of GRF18 Δura2. Relative cytosine uptake was 0.93 and 0.92 against
+      that same reference. The deficient recipient had a different growth supplement for the cytosine
+      assay.
+  - reference_id: PMID:8948441
+    source_locator: PMC1136801, p. 848 uptake methods, p. 849 Fig. 3 and p. 850 Table 1, transport columns
+      and accompanying text.
+    source_assertion: For initial uracil uptake the apparent Km values were 2.5 ± 0.3 µM for the wild
+      type and 162 ± 72 µM for K272E. The variant also had a lower maximal rate. Subtraction of residual
+      vector-control uptake particularly affects the estimate for the variant.
+  - reference_id: RHEA:13017
+    source_locator: Rhea 142 RDF, rh:13017 rh:directionalReaction rh:13019. Direction 13019, rh:substrates
+      rh:13017_R and rh:products rh:13017_L.
+    source_assertion: The approved direction 13019 reads 5-phospho-alpha-D-ribose 1-diphosphate + uracil
+      => UMP + diphosphate. Use the reverse of the master for UMP synthesis from PRPP and uracil. The
+      ionic product CHEBI:33019 is the trianion of the acid named in the import.
+  - reference_id: PMID:2189783
+    source_locator: Europe PMC MED 2189783, abstract, open reading frame and comparison of four activities
+      in extracts.
+    source_assertion: The paper reports a 753-base open reading frame corresponding to 251 residues. Comparing
+      extracts with increased FUR1 expression or a deletion assigned uracil phosphoribosyltransferase
+      activity. The other tests were uridine kinase, uridine ribohydrolase and UMP nucleotidase.
+  - reference_id: PMID:1913872
+    source_locator: Europe PMC MED 1913872, abstract, final sentence on free uracil and wild-type cells.
+    source_assertion: The authors report increased transcription and uracil phosphoribosyltransferase
+      activity in wild-type yeast in response to free uracil. They distinguish this result from an allele-specific
+      response to UTP.
+  - reference_id: UniProtKB:P18562
+    source_locator: '#/comments/1/reaction'
+    source_assertion: P18562 is annotated to RHEA:13017, UMP + diphosphate = 5-phospho-alpha-D-ribose
+      1-diphosphate + uracil. The equation identifies the substrate scope of the annotation.
+  - reference_id: PMID:240734
+    source_assertion: The investigators separated the reaction mixture alongside uracil and UMP standards
+      on cellulose and counted radioactivity in the two spots. Adding PRPP and labeled uracil yielded
+      labeled UMP.
+    source_locator: Natalini et al. (1975), pp. 1008–1009, Materials and methods, Tables I–II and Figure
+      2.
+  knowledge_level: prediction
+- id: uracil-inhibits-entry
+  subject: CHEBI:17568
+  predicate: inhibits
+  object: GO:0015210
+  description: Uracil exposure rapidly decreased uptake in 27038a npi1 cells expressing FUR4 from p195gF.
+    Uptake recovered partly after uracil removal. Direct feedback binding remains a hypothesis. The same
+    effect was not demonstrated in FL200 with chromosomal FUR4 alone.
+  evidence:
+  - reference_id: PMID:10074071
+    source_locator: PMC93577, Table 1 and Results on rapid inactivation, Fig. 6 and legend, 27038a with
+      p195gF.
+    source_assertion: After shutoff of GAL10-driven expression in the npi1 background, exposure to uracil
+      rapidly depressed subsequent tracer uptake even after washing. After uracil removal, activity rose
+      from roughly one quarter of the initial value to about two thirds by the final point. Unexposed
+      controls retained nearly full activity.
+  - reference_id: PMID:10074071
+    source_locator: PMC93577, end of Results on inhibition following Fig. 6. Discussion, paragraph on
+      underphosphorylation and the allosteric hypothesis.
+    source_assertion: The authors could not demonstrate comparable rapid inhibition by uracil in FL200
+      with only the chromosomal permease. They propose binding at an intracellular site. The assay measured
+      transport activity and does not establish that binding mechanism.
+  - reference_id: PMID:10074071
+    source_locator: PMC93577, Table 1, results and legend for Fig. 4, 23344C and the fur1 deletion derivative
+      with p195gF.
+    source_assertion: At 90 minutes after expression shutoff, the permease signal with uracil was weaker
+      than without uracil in both the parental and fur1 deletion backgrounds. This result separates the
+      turnover response from the conversion of uracil into UMP by Fur1. It is a protein abundance measurement.
+  - reference_id: PMID:10074071
+    source_locator: Séron et al. (1999), PMC93577, Introduction, first paragraph. Results on exogenous
+      pyrimidines, cytosine comparison following Fig. 1.
+    source_assertion: The authors place uracil uptake before synthesis of UMP by Fur1. They distinguish
+      Fcy2-mediated uptake of cytosine and its deamination from direct uracil entry. They also describe
+      separate uracil excretion. This synthesis does not identify the fate of each incoming molecule.
+  - reference_id: GO:0015210
+    source_locator: 'QuickGO JSON, #/results/0/id, /name, /aspect, /definition/text and /isObsolete.'
+    source_assertion: The molecular function transfers uracil across a membrane. The term itself does
+      not impose an ion ratio or identify the carrier.
+  - reference_id: PMID:8948441
+    source_locator: PMC1136801, p. 848 uptake methods, p. 849 Fig. 3 and p. 850 Table 1, transport columns
+      and accompanying text.
+    source_assertion: For initial uracil uptake the apparent Km values were 2.5 ± 0.3 µM for the wild
+      type and 162 ± 72 µM for K272E. The variant also had a lower maximal rate. Subtraction of residual
+      vector-control uptake particularly affects the estimate for the variant.
 source_mappings:
 - subject_id: SGD:S000002808
   subject_label: URH1 Scer
@@ -6806,9 +8713,8 @@ references:
   url: https://current.geneontology.org/products/json/noctua-models-json.tgz
   source_sha256: a68c94e10d046c1047f9d8056f5f0bcbb8551f93c88980daf59173db036b46ab
   source_version: GO-CAM, 2024-07-15. All 67 facts cite GO_REF:0000123 and SGD_PWY:YEAST-RNT-SALV with ECO:0000245.
-    Positions are zero-based. The local graph retains 65, withholding the catalyst assignments in facts
-    24 and 46. Fact 62 uses neutral diphosphoric acid. The local Fur1 product follows the ionic convention
-    of RHEA:13019.
+    Positions are zero-based. Facts 24 and 46 are represented only as predicted catalyst assignments. Fact
+    62 uses neutral diphosphoric acid. The local Fur1 product follows the ionic convention of RHEA:13019.
 - id: UniProtKB:Q04179
   title: Uridine nucleosidase
   url: https://rest.uniprot.org/uniprotkb/Q04179.json
@@ -7275,6 +9181,190 @@ references:
   source_version: Europe PMC indexed abstract. Plasma membrane enrichment and an FCY2 dosage comparison.
     These are protein detection data. Cytidine uptake was tested separately.
   source_sha256: 16730b5e034bdcd4cfea9a8f5db35135d6d3391e301e92d1c4d8b8bda9b7173f
+- id: SGD:S000005295
+  title: YeastCyc URK1 (YNR012W), Saccharomyces cerevisiae
+  url: https://pathway.yeastgenome.org/gene?id=YNR012W&orgid=YEAST
+  source_version: SGD Yeast Pathways 22.5, retrieved 2026-12-20 UTC. The locus and 501-residue length
+    agree with the reviewed S288C protein P27515. This record and the GO-CAM import share the SGD pathway
+    assignment. Their agreement does not establish substrate specificity in an assay.
+  source_sha256: b36e7023263476782f7e078b6e75ab9c59663e37608219acbf012efe840648a2
+- id: SGD:S000001507
+  title: YeastCyc URA6 (YKL024C), Saccharomyces cerevisiae
+  url: https://pathway.yeastgenome.org/gene?id=YKL024C-MONOMER&orgid=YEAST
+  source_version: SGD Yeast Pathways 22.5, retrieved 2026-12-20 UTC. The locus and 204-residue length
+    agree with the reviewed S288C protein P15700. This record and the GO-CAM import share the SGD pathway
+    assignment. Their agreement does not establish substrate specificity in an assay.
+  source_sha256: 454c14bd44fa18d75b6bbba3404f23068ceb03d0f03da6154c3626c1323168df
+- id: PMID:9485596
+  title: The ORF YBL042 of Saccharomyces cerevisiae encodes a uridine permease.
+  url: https://europepmc.org/article/MED/9485596
+  source_version: Europe PMC MED indexed abstract. YBL042 allelism and uridine-dependent growth. The authors
+    also report an effect of FUR4 on uridine transport. The abstract cannot assign a transport ratio to
+    either protein.
+  source_sha256: 84b5dbb370784b308dbff0ffe2f0448aad9cc971c898d9afa1dd47aa04f5d0db
+- id: PMID:10827169
+  title: Nucleoside transporter proteins of Saccharomyces cerevisiae. Demonstration of a transporter (FUI1)
+    with high uridine selectivity in plasma membranes and a transporter (FUN26) with broad nucleoside
+    selectivity in intracellular membranes.
+  url: https://europepmc.org/article/MED/10827169
+  source_version: Europe PMC MED indexed abstract. Uridine uptake after disruption and restoration of
+    FUI1 in yeast. The oocyte comparison reported here concerns Fun26. The authors separate cell-surface
+    entry from proposed intracellular transport.
+  source_sha256: 545326339bba16cc0f5574da5ac9f27a0220077ccfc3e092294468f898ed55b9
+- id: PMID:16854981
+  title: Characterization of the transport mechanism and permeant binding profile of the uridine permease
+    Fui1p of Saccharomyces cerevisiae.
+  url: https://europepmc.org/article/MED/16854981
+  source_version: Europe PMC MED indexed abstract. Proton sensitivity of yeast uridine uptake and electrophysiology
+    on Fui1 in Xenopus oocytes are separate results. The reported ion ratio comes from the latter.
+  source_sha256: af3788f2cad87691fc4d12ab76c8deb2962fb3b901687021abff62d1908dd960
+- id: UniProtKB:P38196
+  title: Uridine permease (FUI1) of Saccharomyces cerevisiae S288C
+  url: https://rest.uniprot.org/uniprotkb/P38196.json
+  source_version: Reviewed UniProtKB 2026_04, entry 167, sequence 1. FUI1 corresponds to YBL042C and SGD
+    S000000138. The uridine transporter, uridine transport and plasma membrane assignments share one primary
+    citation. The uracil assignments have phylogenetic evidence.
+  source_sha256: 1e2e23292981328457d5de6b82b4fe2dd4dd1c74065248145024f279757ea094
+- id: NCBIProtein:CAA36040.1
+  title: Saccharomyces cerevisiae FL100 FCY2 translation CAA36040.1
+  url: https://www.ebi.ac.uk/ena/browser/api/embl/X51751
+  source_version: ENA X51751.1, entry version 5. The protein accession identifies the deposited CDS translation.
+    The checksum covers the original EMBL record including its FL100 source and PMID 2191181 publication
+    link. Sequence differences describe the deposited and reviewed records. Their cause is unknown.
+  source_sha256: 597c327f6b23f14ed4fcd8e03b268f3d2ed81d27156e2376686d862a47f819e1
+- id: NCBIProtein:CAA29986.1
+  title: Saccharomyces cerevisiae FL100 FUR4 translation CAA29986.1
+  url: https://www.ebi.ac.uk/ena/browser/api/embl/X06830
+  source_version: ENA X06830.1, entry version 2. The protein accession identifies the deposited CDS translation.
+    The checksum covers the original EMBL record including its FL100 source and PMID 3276521 publication
+    link. Sequence differences describe the deposited and reviewed records. Their cause is unknown.
+  source_sha256: 955facb1c3372d09d4dff16a3089b710113dc106122334845d41fddd4904dbfd
+- id: PMID:6387700
+  title: Photoaffinity labeling and characterization of the cloned purine-cytosine transport system in
+    Saccharomyces cerevisiae.
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC391906/
+  source_version: Original PMC391906 HTML with linked page scans, pp. 6276–6280. The checksum identifies
+    the HTML. Table 1 and Table 2 report cytosine uptake. The discussion generalizes an increase in maximum
+    rate that differs by substrate. The 120 kDa photoaffinity signal is distinct from the later antibody
+    results.
+  source_sha256: 4bc8dea668fb1910745b11fdb932d78bc5bf43c441b03a31660741a9aa38d700
+- id: PMID:1483463
+  title: Purine-cytosine permease of Saccharomyces cerevisiae. Effect of external pH on nucleobase uptake
+    and binding.
+  url: https://doi.org/10.1111/j.1432-1033.1992.tb17481.x
+  source_version: Original 1992 European Journal of Biochemistry article, pp. 785–791. Compared the strain
+    descriptions, Figs. 1–4, Table 1 and the hypoxanthine binding model in Scheme 1 and Fig. 5. The whole-cell
+    uptake assay and the membrane binding assay measure different quantities.
+  source_sha256: d78694bf74a72734ff27f94aedfa6315f61e46f977d45d69082fe54e5fa11c4f
+- id: PMID:2191181
+  title: 'The purine-cytosine permease gene of Saccharomyces cerevisiae: primary structure and deduced
+    protein sequence of the FCY2 gene product.'
+  url: https://europepmc.org/article/MED/2191181
+  source_version: Europe PMC MED indexed abstract. Weber and colleagues report the length and chromosomal
+    mapping of FCY2. They propose a membrane fold. The archived FL100 translation is compared separately
+    with the S288C protein.
+  source_sha256: b9c7e737b7081389558112701966776c7599c085f856c2efcc588f893faaaa70
+- id: PMID:3276521
+  title: Primary structure of the uracil transport protein of Saccharomyces cerevisiae.
+  url: https://doi.org/10.1111/j.1432-1033.1988.tb13806.x
+  source_version: Original European Journal of Biochemistry article, pp. 417–424. The deletion controls
+    and the cloned FUR4 gene support uracil uptake. The working topology and the possible glycosylation
+    sites are hypotheses. The historical sequence differs from the S288C reference.
+  source_sha256: 01266a0baaee5be7b6625a223b288f7295865f89c86763c62f604faf1c5f68a7
+- id: PMID:6290876
+  title: Cloning and transcriptional control of a eucaryotic permease gene.
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC369885/
+  source_version: PMC369885 HTML and linked page images, pp. 977–984. The checksum identifies the HTML.
+    Table 2 compares the rates of uracil and cytosine uptake. Table 3 uses different reference strains
+    for different comparisons.
+  source_sha256: 5b3ed0c2efdf1227ef5c0ec3bf3be3e0bac2b886998efc6539a00fbc80ece31d
+- id: PMID:8948441
+  title: Replacement of Lys by Glu in a transmembrane segment strongly impairs the function of the uracil
+    permease from Saccharomyces cerevisiae.
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC1136801/
+  source_version: PMC1136801 HTML and linked page images, pp. 847–851. The checksum identifies the HTML.
+    The transport measurements, immunoblots and binding comparisons address distinct properties of the
+    wild-type and K272E proteins.
+  source_sha256: a88826cb549a7b006d14292c21dd4c45ec8f3401880b824381fce1945265ca7a
+- id: PMID:10074071
+  title: Uracil-induced down-regulation of the yeast uracil permease.
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC93577/
+  source_version: PMC93577 article HTML. The uptake comparison in Fig. 6 concerns rapid, reversible inhibition.
+    The immunoblot in Fig. 4 addresses permease turnover. The strains and controls differ between experiments.
+  source_sha256: c7ff969983ad1c43979c09982b8fa7df2832bf29a9a002ceb4fb62f081109fbc
+- id: UniProtKB:P05316
+  title: Uracil permease (FUR4) of Saccharomyces cerevisiae S288C
+  url: https://rest.uniprot.org/uniprotkb/P05316.json
+  source_version: Reviewed UniProtKB 2026_04, entry 176, sequence 2. FUR4 corresponds to YBR021W and SGD
+    S000000225. SGD cites PMID 8948441 for plasma membrane and uracil transport. The uracil import annotation
+    also includes a phylogenetic inference. The historical FUR4 translation and the S288C sequence differ
+    at three positions.
+  source_sha256: 03b6b5a69fceb55d9c7789e4f59cc192ac02e3bde6169cca6b86bf4d179e5b53
+- id: PMID:9806893
+  title: Proton stoichiometry of the overexpressed uracil symport of the yeast Saccharomyces cerevisiae.
+  url: https://europepmc.org/article/MED/9806893
+  source_version: Europe PMC MED indexed abstract. Eddy and Hopkins analyzed proton and uracil movements
+    in yeast overproducing the carrier and unable to metabolize uracil. The abstract does not identify
+    the strain or establish an invariant stoichiometry.
+  source_sha256: bb1ab59a3c5936bb33296654e4ce25992190e023e2fbb16dc3c92adaee18481e
+- id: PMID:1293884
+  title: Fluorocytosine causes uncoupled dissipation of the proton gradient and behaves as an imperfect
+    substrate of the yeast cytosine permease.
+  url: https://europepmc.org/article/MED/1293884
+  source_version: Europe PMC MED indexed abstract. The natural cytosine comparison in ATP-depleted NC233-10b
+    cells with amplified permease is relevant here. The result concerns an approximate proton equivalent
+    per base in that preparation.
+  source_sha256: 8854d794fbd7699ca19dd6d81c31db12bec8661df1dfec2a19d1d4683c253512
+- id: PMID:9360962
+  title: Characterization of the Saccharomyces cerevisiae cytosine transporter using energizable plasma
+    membrane vesicles.
+  url: https://web.archive.org/web/20180723231723id_/http://www.jbc.org/content/272/46/28918.full.pdf
+  source_version: Pinson et al. (1997), JBC 272, 28918–28924, DOI 10.1074/jbc.272.46.28918. The archived
+    publisher PDF includes the figures, Table I and a citation sheet. The membrane experiment tests cytosine
+    uptake in hybrid vesicles.
+  source_sha256: e1d096e5a71d061ee55cd8ed7f94c1ecf2808cae917a1ba219c997ea8a004e0d
+- id: GO:0015394
+  title: GO:0015394 uridine:proton symporter activity
+  url: https://www.ebi.ac.uk/QuickGO/term/GO:0015394
+  source_version: QuickGO JSON retrieved 2026-12-20. The definition and label match the Gene Ontology
+    snapshot dated 2026-07-26. Term definitions describe the transferred species or process without identifying
+    a yeast carrier.
+  source_sha256: 7f13bfbc5b1d49969dd958d20d2405f1f4f67c7e0cacc47ae87a12ca221909ed
+- id: GO:0015862
+  title: GO:0015862 uridine transmembrane transport
+  url: https://www.ebi.ac.uk/QuickGO/term/GO:0015862
+  source_version: QuickGO JSON retrieved 2026-12-20. The definition and label match the Gene Ontology
+    snapshot dated 2026-07-26. Term definitions describe the transferred species or process without identifying
+    a yeast carrier.
+  source_sha256: 742e63ca6fdf39010874af7a2cb69072b6b71f62cda8c54b49cd0908e52bd9d3
+- id: GO:0015209
+  title: GO:0015209 cytosine transmembrane transporter activity
+  url: https://www.ebi.ac.uk/QuickGO/term/GO:0015209
+  source_version: QuickGO JSON retrieved 2026-12-20. The definition and label match the Gene Ontology
+    snapshot dated 2026-07-26. Term definitions describe the transferred species or process without identifying
+    a yeast carrier.
+  source_sha256: 2cfd0d1a40ef54620792ae41caaacee051348068dedcaa81fc566b4f0d75d40f
+- id: GO:0015856
+  title: GO:0015856 cytosine transport
+  url: https://www.ebi.ac.uk/QuickGO/term/GO:0015856
+  source_version: QuickGO JSON retrieved 2026-12-20. The definition and label match the Gene Ontology
+    snapshot dated 2026-07-26. Term definitions describe the transferred species or process without identifying
+    a yeast carrier.
+  source_sha256: 4d6a370f6acf1effdde68d917a92490ab762617e005a6433b6f034b0856d41f6
+- id: GO:0015210
+  title: GO:0015210 uracil transmembrane transporter activity
+  url: https://www.ebi.ac.uk/QuickGO/term/GO:0015210
+  source_version: QuickGO JSON retrieved 2026-12-20. The definition and label match the Gene Ontology
+    snapshot dated 2026-07-26. Term definitions describe the transferred species or process without identifying
+    a yeast carrier.
+  source_sha256: 14b22c60326ac50968c45e926f1fe2fa7e4f195dedff63d1fa2a75771cbc722d
+- id: GO:1903791
+  title: GO:1903791 uracil transmembrane transport
+  url: https://www.ebi.ac.uk/QuickGO/term/GO:1903791
+  source_version: QuickGO JSON retrieved 2026-12-20. The definition and label match the Gene Ontology
+    snapshot dated 2026-07-26. Term definitions describe the transferred species or process without identifying
+    a yeast carrier.
+  source_sha256: a1515192ec36a7aa99c5dfb87df700f8558739f4636ac8527eb9458854c410fb
 curation_history:
 - timestamp: '2026-10-05T06:05:08Z'
   curator: Codex
