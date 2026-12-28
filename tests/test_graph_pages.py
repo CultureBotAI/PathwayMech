@@ -185,7 +185,14 @@ def test_real_graph_nodes_retain_declared_identities_and_component_navigation(re
     endpoints = {edge[key] for edge in record.mechanistic_edges for key in ("subject", "object")}
     base_nodes = [node for node in nodes if node.get("data-qualified") != "true"]
     qualified_nodes = [node for node in nodes if node.get("data-qualified") == "true"]
-    assert {node.get("data-node-id") for node in base_nodes} == declared | endpoints
+    detail_only = set(record.detail_only_participant_ids)
+    assert detail_only.isdisjoint(endpoints)
+    assert {node.get("data-node-id") for node in base_nodes} == (declared - detail_only) | endpoints
+    detail_nodes = []
+    for mechanism in record.reaction_mechanisms:
+        section = mechanism_anchor(record.id, mechanism["key"], "graph") + "-pathway-network"
+        detail_nodes.extend(svg_elements(page, "graph-node", section))
+    assert detail_only <= {node.get("data-node-id") for node in detail_nodes}
     expected_qualifiers = Counter(
         (f"#mechanism-edge-{index}-qualifier-{qualifier['endpoint']}",
          edge[qualifier["endpoint"]])
@@ -198,7 +205,7 @@ def test_real_graph_nodes_retain_declared_identities_and_component_navigation(re
     for node in qualified_nodes:
         assert node.get("data-node-id") not in declared | endpoints
         assert node.get("href")[1:] in anchors
-    for node in nodes:
+    for node in nodes + detail_nodes:
         identifier = node.get("data-node-id")
         if identifier not in declared:
             continue
