@@ -1,6 +1,6 @@
 # Microbial causal graph review
 
-All 285 microbial pathway records have a native causal graph and a completed scientific self-review at commit `f75fbd954762b97a7c5bfff63afe7e5f8baea14a`. The curation changed 285 pathway records. The [starting inventory](inventory.json.gz) contained 14,871 directed edges. The reviewed records contain 18,553 top-level mechanistic edges with 58,334 evidence entries attached directly to them. Of these edges, 770 are explicitly labeled as predictions. The [record-by-record index](checkpoint.json) links each pathway file to its scientific review.
+All 285 microbial pathway records have a native causal graph and a completed scientific self-review at commit `6d67cc4b6c7d9d60b324f21839db2f6da69c1087`. The curation changed 285 pathway records. The [starting inventory](inventory.json.gz) contained 14,871 directed edges. The reviewed records contain 18,558 top-level mechanistic edges with 58,372 evidence entries attached directly to them. Of these edges, 770 are explicitly labeled as predictions. The [record-by-record index](checkpoint.json) links each pathway file to its scientific review.
 
 In yeast, mitochondrial proteomics identifies lipoylated Lys102 on Gcv3. In *Escherichia coli* B, a crystal structure identifies two magnesium sites on ligand-bound glutathione synthetase. The graph distinguishes those structural observations from activity measured in a separate enzyme preparation. [Yeast folate interconversions](../../../data/pathways/folate-interconversions.yaml) · [Bacterial glutathione biosynthesis](../../../data/pathways/glutathione-biosynthesis.yaml)
 
@@ -8,7 +8,7 @@ In yeast, mitochondrial proteomics identifies lipoylated Lys102 on Gcv3. In *Esc
 
 Of the 37 records marked as needing further curation, 17 still lack direct support for a required pathway connection. In 19, the evidence supports the principal route at its stated resolution, while narrower questions about individual assignments remain open. One record has an unresolved discrepancy between versions of a source reaction.
 
-Each of these 37 graphs includes evidence for a material input or product and for a catalyst or other enabling participant. Together they contain 5,202 edges, including 696 predictions.
+Each of these 37 graphs includes evidence for a material input or product and for a catalyst or other enabling participant. Together they contain 5,207 edges, including 696 predictions.
 
 ## A required pathway connection remains open
 
@@ -30,7 +30,7 @@ Each of these 37 graphs includes evidence for a material input or product and fo
 | [petrobactin biosynthesis](../../../data/pathways/petrobactin-biosynthesis.yaml) | The saved graph contains a source-defined carrier-maturation prerequisite. Its physiological catalytic connection in the scoped organism remains unresolved; other source-supported assembly assertions stand. | [Review](../../../reviews/structured/20261213T161720Z-petrobactin-bacteria-causal-graph/review.md) |
 | [salvage pathways of pyrimidine ribonucleotides](../../../data/pathways/salvage-pathways-of-pyrimidine-ribonucleotides.yaml) | Yeast Urk1 supports cytidine phosphorylation with ATP. Its cytosolic site remains a prediction. Reactome repeats human protein coordinates in its yeast annotations. Urk1 use of GTP with cytidine and Ura6 use of ATP with CMP remain unresolved. | [Review](../../../reviews/structured/20261228T172933Z-yeast-pyrimidine-kinase-inference/review.md) |
 | [thiamine biosynthesis](../../../data/pathways/thiamine-biosynthesis.yaml) | In yeast, pyridoxine and histidine contribute to the pyrimidine portion of thiamine. Glycine supplies the thiazole nitrogen. The complete Thi13 reaction, processing of the adenylated thiazole and the enzyme responsible for TMP hydrolysis in vivo remain open. | [Review](../../../reviews/structured/20261228T180923Z-yeast-thiamine-ring-tracers/review.md) |
-| [Ubiquinol-6 biosynthesis from 4-hydroxybenzoate](../../../data/pathways/ubiquinol-6-biosynthesis-from-4-hydroxybenzoate.yaml) | Yeast Pos5 phosphorylates NADH and supports cluster acquisition by imported Yah1. The transfer of electrons from Yah1 to Coq6 leaves the immediate donor, substrate and order of reactions at C1 unresolved. | [Review](../../../reviews/structured/20261228T120646Z-yeast-pos5-yah1/review.md) |
+| [Ubiquinol-6 biosynthesis from 4-hydroxybenzoate](../../../data/pathways/ubiquinol-6-biosynthesis-from-4-hydroxybenzoate.yaml) | The glucose series identifies 3,4-dihydroxy-5-hexaprenylbenzoate as the accumulating precursor. The methylated acid was below detection. The cAMP response leaves the immediate C1 substrate, product and electron donor unresolved. | [Review](../../../reviews/structured/20261228T193206Z-yeast-q6-glucose-and-camp/review.md) |
 
 ## The principal route is supported and a narrower finding remains
 
