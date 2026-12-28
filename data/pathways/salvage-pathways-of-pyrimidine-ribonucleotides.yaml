@@ -10,6 +10,11 @@ description: 'Saccharomyces cerevisiae imports cytidine and cytosine through Fcy
   remains a prediction.
 
 
+  Phm8 and Sdt1 can release phosphate from 5′-UMP and 5′-CMP, returning uridine and cytidine to the
+  salvage pathway. During carbon starvation, yeast lacking URH1 accumulated more of both nucleosides
+  and less uracil than wild type. The experiment leaves open how much each phosphatase supplied.
+
+
   Urh1 can cleave cytidine to cytosine, which Fcy1 deaminates to uracil. Cdd1 can instead convert cytidine
   to uridine. Urh1 releases uracil from uridine, while Urk1 phosphorylates uridine to UMP. A third route
   uses Urk1 to phosphorylate cytidine directly to CMP with ATP.
@@ -26,6 +31,10 @@ description: 'Saccharomyces cerevisiae imports cytidine and cytosine through Fcy
   disagree about CMP. With GTP and CMP, recombinant Ura6 and bacterial acetate kinase produced CTP
   without a detectable CDP pool. A separate experiment started with cytidine and added bacterial uridine
   kinase. Four of its ten samples contained detectable CDP. Neither experiment tested ATP with CMP.
+
+
+  The combined CDP and CTP pool rose when dried S288C cells received CMP. That experiment cannot
+  assign a kinase or phosphate donor. Hydrolysis offers another route for CMP loss.
 
 
   YeastCyc and its GO-CAM import propose Urk1 for cytidine phosphorylation with GTP and Ura6 for CMP
@@ -198,6 +207,15 @@ participants:
 - id: GO:0000329
   label: fungal-type vacuole membrane
   category: cellular_component
+- id: UniProtKB:P40025
+  label: Phosphate metabolism protein 8
+  category: protein
+- id: UniProtKB:P53078
+  label: Suppressor of disruption of TFIIS
+  category: protein
+- id: CHEBI:43474
+  label: hydrogenphosphate
+  category: small_molecule
 reactions:
 - id: gomodel:CDPKIN-RXN
   label: CDP + ATP -> CTP + ADP
@@ -269,6 +287,14 @@ reactions:
   direction: left_to_right
 - id: RHEA:75369
   label: cytidine(out) => cytidine(in)
+  category: molecular_activity
+  direction: left_to_right
+- id: RHEA:29360
+  label: UMP + H2O => uridine + phosphate
+  category: molecular_activity
+  direction: left_to_right
+- id: RHEA:29368
+  label: CMP + H2O => cytidine + phosphate
   category: molecular_activity
   direction: left_to_right
 mechanistic_edges:
@@ -1075,9 +1101,15 @@ mechanistic_edges:
     source_locator: '#/comments/1/reaction'
     source_assertion: Q04179 is annotated to RHEA:15577, uridine + H2O = D-ribose + uracil. The equation
       identifies the substrate scope of the annotation.
+  - reference_id: PMID:23670538
+    source_locator: Figure 5, urh1 single deletion, third row for uridine and uracil
+    source_assertion: Carbon-starved cells lacking URH1 accumulated more uridine and less uracil than
+      wild type. The heat map gives log₂ ratios from duplicate samples. The pool changes support a contribution
+      to uridine hydrolysis without measuring its rate.
   coefficient: 1
   description: Recombinant and commercial preparations hydrolyzed uridine. The older corrected specificity
     constant is 12,500 M⁻¹ s⁻¹. The newer study used a different buffer and reported higher turnover.
+    Uridine also accumulated in carbon-starved yeast lacking URH1.
 - id: edge-017
   subject: gomodel:RXN0-361
   predicate: has_output
@@ -1315,6 +1347,16 @@ mechanistic_edges:
     source_locator: PDB 8RIH, _atom_site, TRS401 and His86 NE2 in author chains A and B.
     source_assertion: The closest Tris oxygen lies 3.03 Å from His86 NE2 in chain A and 2.89 Å in B. The
       modeled organic ligand is buffer. Neither uridine nor cytidine is present in these coordinates.
+  - reference_id: PMID:23670538
+    source_locator: Figure 5, urh1 single deletion, third row for uridine and uracil
+    source_assertion: Carbon-starved cells lacking URH1 accumulated more uridine and less uracil than
+      wild type. The heat map gives log₂ ratios from duplicate samples. The pool changes support a contribution
+      to uridine hydrolysis without measuring its rate.
+  - reference_id: PMID:23670538
+    source_locator: Figure 1, pyrimidine branch below UMP
+    source_assertion: The authors propose phosphate release from UMP by Phm8 followed by Urh1 cleavage
+      of uridine to uracil and ribose. The arrows describe the model. No single uridine molecule was followed
+      between those enzymes.
   endpoint_qualifiers:
   - endpoint: subject
     kind: experimental_construct
@@ -1360,7 +1402,8 @@ mechanistic_edges:
         forms.
   description: Urh1 hydrolyzes uridine in independent recombinant preparations. The corrected 2009 Tris-buffered
     rate and the 2024 phosphate-buffered rate differ. Tris occupancy offers a possible explanation, but
-    the assays also used different preparations. H254A reduced activity in extracts.
+    the assays also used different preparations. H254A reduced activity in extracts. The urh1 deletion
+    increased uridine and decreased uracil during carbon starvation.
 - id: edge-021
   subject: gomodel:CYTDEAM-RXN
   predicate: has_input
@@ -1532,6 +1575,16 @@ mechanistic_edges:
       SG.
     source_assertion: The two sulfur atoms are 2.02 Å apart in the deposited coordinates. The authors define
       two separate monomeric assemblies. The crystallographic pair alone does not establish a cellular dimer.
+  - reference_id: PMID:23670538
+    source_locator: Figure 5, cytidine third row and Results on the urh1 mutant
+    source_assertion: The urh1 single deletion accumulated more cytidine than wild type during carbon
+      starvation. Cytosine is a node in the diagram with no corresponding heat map. The comparison does
+      not measure its formation or exclude cytidine deamination.
+  - reference_id: PMID:23670538
+    source_locator: Figure 1, pyrimidine branch below CMP
+    source_assertion: The model shows Phm8 releasing phosphate from CMP to yield cytidine. It assigns
+      hydrolysis of cytidine to Urh1 and deamination to Cdd1. It does not quantify the partition of newly
+      formed cytidine between those routes.
   endpoint_qualifiers:
   - endpoint: subject
     kind: experimental_construct
@@ -1576,8 +1629,9 @@ mechanistic_edges:
         and extinction change from the substrate-specific list. The assay does not resolve individual ribose
         forms.
   description: Purified recombinant Urh1 hydrolyzed cytidine more slowly than uridine. Extracts lacking
-    both deaminases linked cytosine release to URH1. A historical commercial fraction gave a negative result.
-    Its protein identity remains unknown.
+    both deaminases linked cytosine release to URH1. A historical commercial fraction gave a negative
+    result. Its protein identity remains unknown. Cytidine accumulated in carbon-starved yeast lacking
+    URH1. This comparison did not measure cytosine.
 - id: edge-024
   subject: gomodel:CDPKIN-RXN
   predicate: has_output
@@ -1906,9 +1960,15 @@ mechanistic_edges:
     source_assertion: After the GSH extension, both deposited chains have Leu231, Ser259 and Ile313. These
       differ from Phe, Leu and Val in the deposited A6ZZ00 reference. Across the corresponding 340 residues
       of Q04179 only position 259 differs. The deposit does not establish the strain.
+  - reference_id: PMID:23670538
+    source_locator: Figure 5, cytidine third row and Results on the urh1 mutant
+    source_assertion: The urh1 single deletion accumulated more cytidine than wild type during carbon
+      starvation. Cytosine is a node in the diagram with no corresponding heat map. The comparison does
+      not measure its formation or exclude cytidine deamination.
   coefficient: 1
   description: Cytidine was a slower substrate than uridine in the recombinant comparison. The yeast extract
     depended on URH1 for cleavage. The earlier commercial fraction did not show detectable cytidine turnover.
+    Loss of URH1 increased the cytidine pool during carbon starvation.
 - id: edge-031
   subject: gomodel:URIDINEKIN-RXN
   predicate: occurs_in
@@ -2186,10 +2246,20 @@ mechanistic_edges:
     source_assertion: The commercial baker’s yeast preparation showed one prominent electrophoretic band
       and had an estimated mass of 26 kDa by gel filtration. The authors inferred a single pyrimidine kinase.
       These observations do not identify its gene or establish identity with SOC8.
+  - reference_id: DOI:10.1271/bbb1961.40.93
+    source_locator: p. 94, Table I, strain 5 and p. 95, Figure 2 legend
+    source_assertion: Strain 5 is haploid S. cerevisiae S288C, mating type alpha, supplied by H. Tamaki.
+      Panel 2-5 is distinct from the crosses, the numbered S288C mutants and the later S. rouxii series.
+  - reference_id: DOI:10.1271/bbb1961.40.93
+    source_locator: p. 95, Figure 2, panel 5 and legend, open and half-filled circles
+    source_assertion: In the S288C preparation CMP fell from about 14 µmol/ml to near baseline by 8 h.
+      The combined CDP plus CTP signal rose from near zero to about 7 µmol/ml. CDP-choline has a separate
+      trace. The figure does not resolve the contribution of CDP to the combined signal.
   coefficient: 1
   description: CDP is the expected product of ATP-dependent CMP phosphorylation. The historical competition
     panel measured UDP. The yeast extract produced a labeled CDP spot without identifying the second phosphate
-    donor. The brewer’s yeast assay followed ADP indirectly.
+    donor. The brewer’s yeast assay followed ADP indirectly. The S288C time course reports CDP together
+    with CTP.
 - id: edge-034
   subject: gomodel:RXN0-361
   predicate: has_input
@@ -2498,10 +2568,25 @@ mechanistic_edges:
     source_assertion: The commercial baker’s yeast preparation showed one prominent electrophoretic band
       and had an estimated mass of 26 kDa by gel filtration. The authors inferred a single pyrimidine kinase.
       These observations do not identify its gene or establish identity with SOC8.
+  - reference_id: DOI:10.1271/bbb1961.40.93
+    source_locator: p. 94, Table I, strain 5 and p. 95, Figure 2 legend
+    source_assertion: Strain 5 is haploid S. cerevisiae S288C, mating type alpha, supplied by H. Tamaki.
+      Panel 2-5 is distinct from the crosses, the numbered S288C mutants and the later S. rouxii series.
+  - reference_id: DOI:10.1271/bbb1961.40.93
+    source_locator: p. 94, methods 4 and 5, Reaction and Analyses
+    source_assertion: Dried haploid yeast received CMP, glucose, phosphate, magnesium sulfate and phosphorylcholine.
+      The listed mixture lacks added ATP. The authors measured UV absorbance of material extracted from
+      paper chromatograms. They did not identify the phosphate donor in the cells.
+  - reference_id: DOI:10.1271/bbb1961.40.93
+    source_locator: p. 95, Figure 2, panel 5 and legend, open and half-filled circles
+    source_assertion: In the S288C preparation CMP fell from about 14 µmol/ml to near baseline by 8 h.
+      The combined CDP plus CTP signal rose from near zero to about 7 µmol/ml. CDP-choline has a separate
+      trace. The figure does not resolve the contribution of CDP to the combined signal.
   coefficient: 1
   description: Commercial yeast preparations used ATP with CMP. The separate donor series in the purified
-    preparation tested GTP with UMP. A different coupled comparison used GTP with CMP. The SOC8 assay lacks
-    a comparable CMP signal.
+    preparation tested GTP with UMP. A different coupled comparison used GTP with CMP. The SOC8 assay
+    lacks a comparable CMP signal. The dried S288C preparation contained glucose. The experiment did not
+    determine which donor supported phosphorylation.
 - id: edge-040
   subject: gomodel:CYTDEAM-RXN
   predicate: has_output
@@ -2782,10 +2867,33 @@ mechanistic_edges:
     source_assertion: The purification assay used UMP and ATP with activity defined by UDP formation. The
       competition plots use reciprocal velocity of UDP production against reciprocal UMP concentration.
       The authors measured UDP by chromatography in this comparison.
+  - reference_id: DOI:10.1271/bbb1961.40.93
+    source_locator: p. 94, Table I, strain 5 and p. 95, Figure 2 legend
+    source_assertion: Strain 5 is haploid S. cerevisiae S288C, mating type alpha, supplied by H. Tamaki.
+      Panel 2-5 is distinct from the crosses, the numbered S288C mutants and the later S. rouxii series.
+  - reference_id: DOI:10.1271/bbb1961.40.93
+    source_locator: p. 94, methods 4 and 5, Reaction and Analyses
+    source_assertion: Dried haploid yeast received CMP, glucose, phosphate, magnesium sulfate and phosphorylcholine.
+      The listed mixture lacks added ATP. The authors measured UV absorbance of material extracted from
+      paper chromatograms. They did not identify the phosphate donor in the cells.
+  - reference_id: DOI:10.1271/bbb1961.40.93
+    source_locator: p. 95, Figure 2, panel 5 and legend, open and half-filled circles
+    source_assertion: In the S288C preparation CMP fell from about 14 µmol/ml to near baseline by 8 h.
+      The combined CDP plus CTP signal rose from near zero to about 7 µmol/ml. CDP-choline has a separate
+      trace. The figure does not resolve the contribution of CDP to the combined signal.
+  - reference_id: PMID:23670538
+    source_locator: Figure 4D, left kinetic plot and Methods, kinetic parameters
+    source_assertion: In 5 mM magnesium, the Phm8 fit for CMP gives a Km of 0.063 ± 0.002 mM and a turnover
+      number of 19.8 ± 0.1 per second. The plotted assay measures phosphate production.
+  - reference_id: PMID:23670538
+    source_locator: Figure 4D, right kinetic plot and Methods, kinetic parameters
+    source_assertion: Purified Sdt1 released phosphate from CMP in 5 mM magnesium. The fit gives a Km
+      of 1.7 ± 0.2 mM and a turnover number of 0.54 ± 0.02 per second.
   coefficient: 1
-  description: The commercial fraction used CMP as a phosphate acceptor and CMP competed with UMP. The preparation
-    lacks a sequence assignment. The SOC8 comparison and other specificity reports disagree. Activity with
-    dCMP cannot settle the ribonucleotide assignment.
+  description: The commercial fraction used CMP as a phosphate acceptor and CMP competed with UMP. The
+    preparation lacks a sequence assignment. The SOC8 comparison and other specificity reports disagree.
+    Activity with dCMP cannot settle the ribonucleotide assignment. S288C cells consumed CMP. Both phosphorylation
+    and hydrolysis can lower the CMP pool.
 - id: edge-045
   knowledge_level: prediction
   subject: gomodel:CYTIDINEKIN-RXN
@@ -3556,9 +3664,15 @@ mechanistic_edges:
     source_locator: '#/comments/1/reaction'
     source_assertion: Q04179 is annotated to RHEA:15577, uridine + H2O = D-ribose + uracil. The equation
       identifies the substrate scope of the annotation.
+  - reference_id: PMID:23670538
+    source_locator: Figure 5, urh1 single deletion, third row for uridine and uracil
+    source_assertion: Carbon-starved cells lacking URH1 accumulated more uridine and less uracil than
+      wild type. The heat map gives log₂ ratios from duplicate samples. The pool changes support a contribution
+      to uridine hydrolysis without measuring its rate.
   coefficient: 1
   description: The uridine spot gave way to a uracil spot after URH1 complementation. Recombinant activity
-    and the chemical equation independently support base release.
+    and the chemical equation independently support base release. Uracil dropped relative to wild type
+    in carbon-starved cells lacking URH1. Other branches can also change that pool.
 - id: edge-059
   knowledge_level: prediction
   subject: gomodel:RXN-11832
@@ -3913,9 +4027,15 @@ mechanistic_edges:
     source_assertion: The authors report 4.3 ± 0.04 nmol/min/mg for the native Cdd1 comparator with free
       cytidine. The 4.9 ± 0.04 value belongs to a different construct. The cytidine assay is distinct from
       the RNA reporter readout.
+  - reference_id: PMID:23670538
+    source_locator: Figure 1, pyrimidine branch below CMP
+    source_assertion: The model shows Phm8 releasing phosphate from CMP to yield cytidine. It assigns
+      hydrolysis of cytidine to Urh1 and deamination to Cdd1. It does not quantify the partition of newly
+      formed cytidine between those routes.
   coefficient: 1
   description: Cytidine was the substrate in both the yeast extract and purified Cdd1 assays. The structural
-    preparation differs from the earlier complementation material.
+    preparation differs from the earlier complementation material. The starvation model proposes CMP hydrolysis
+    as a source of cytidine for this reaction.
 - id: edge-066
   subject: SGD:S000001170
   predicate: enables
@@ -5411,6 +5531,7 @@ mechanistic_edges:
   object: gomodel:CDPKIN-RXN
   description: The ATP-dependent CMP reaction could provide CDP for a nucleoside diphosphate kinase. Separate
     assays leave the protein identity at the first step and the donor pairing at the second step unresolved.
+    The combined CDP and CTP trace in S288C leaves the order of formation unresolved.
   evidence:
   - reference_id: RHEA:11600
     source_locator: Rhea 142 RDF, rh:11601 rh:products rh:11600_R, rh:contains1 rh:Participant_11600_compound_1585,
@@ -5456,6 +5577,20 @@ mechanistic_edges:
       used ATP and dTDP.
     source_locator: Amutha and Pain (2003), pp. 806–807, enzyme assays and recombinant Ynk1p results, and
       Figure 1B–D.
+  - reference_id: DOI:10.1271/bbb1961.40.93
+    source_locator: p. 94, Table I, strain 5 and p. 95, Figure 2 legend
+    source_assertion: Strain 5 is haploid S. cerevisiae S288C, mating type alpha, supplied by H. Tamaki.
+      Panel 2-5 is distinct from the crosses, the numbered S288C mutants and the later S. rouxii series.
+  - reference_id: DOI:10.1271/bbb1961.40.93
+    source_locator: p. 94, methods 4 and 5, Reaction and Analyses
+    source_assertion: Dried haploid yeast received CMP, glucose, phosphate, magnesium sulfate and phosphorylcholine.
+      The listed mixture lacks added ATP. The authors measured UV absorbance of material extracted from
+      paper chromatograms. They did not identify the phosphate donor in the cells.
+  - reference_id: DOI:10.1271/bbb1961.40.93
+    source_locator: p. 95, Figure 2, panel 5 and legend, open and half-filled circles
+    source_assertion: In the S288C preparation CMP fell from about 14 µmol/ml to near baseline by 8 h.
+      The combined CDP plus CTP signal rose from near zero to about 7 µmol/ml. CDP-choline has a separate
+      trace. The figure does not resolve the contribution of CDP to the combined signal.
   knowledge_level: prediction
 - id: pyrimidine-curated-013
   subject: SGD:S000005295
@@ -7791,9 +7926,9 @@ mechanistic_edges:
   predicate: enables
   object: gomodel:RXN-11832
   description: YeastCyc and Reactome assign ATP-dependent CMP phosphorylation to Ura6. The Reactome entries
-    derive from human reactions and use conflicting protein coordinates. The commercial yeast fraction lacks
-    a gene assignment. The SOC8 comparison and the separate positive report disagree. The recombinant cytidine
-    series used GTP.
+    derive from human reactions and use conflicting protein coordinates. The commercial yeast fraction
+    lacks a gene assignment. The SOC8 comparison and the separate positive report disagree. The recombinant
+    cytidine series used GTP. The S288C time course did not identify the enzyme.
   evidence:
   - reference_id: DOI:10.1002/bit.70247
     source_locator: Supplement p. 15, Figure S9d and caption. Compare Figure S3a on p. 9 and Table S1
@@ -7943,6 +8078,20 @@ mechanistic_edges:
     source_assertion: The reviewed S288C Ura6 chain spans residues 1 to 204. The entry links SGD S000001507
       to the protein and lists Reactome pathway R-SCE-499943. This sequence identifies the yeast protein
       independently of the inferred coordinates.
+  - reference_id: DOI:10.1271/bbb1961.40.93
+    source_locator: p. 94, Table I, strain 5 and p. 95, Figure 2 legend
+    source_assertion: Strain 5 is haploid S. cerevisiae S288C, mating type alpha, supplied by H. Tamaki.
+      Panel 2-5 is distinct from the crosses, the numbered S288C mutants and the later S. rouxii series.
+  - reference_id: DOI:10.1271/bbb1961.40.93
+    source_locator: p. 94, methods 4 and 5, Reaction and Analyses
+    source_assertion: Dried haploid yeast received CMP, glucose, phosphate, magnesium sulfate and phosphorylcholine.
+      The listed mixture lacks added ATP. The authors measured UV absorbance of material extracted from
+      paper chromatograms. They did not identify the phosphate donor in the cells.
+  - reference_id: DOI:10.1271/bbb1961.40.93
+    source_locator: p. 95, Figure 2, panel 5 and legend, open and half-filled circles
+    source_assertion: In the S288C preparation CMP fell from about 14 µmol/ml to near baseline by 8 h.
+      The combined CDP plus CTP signal rose from near zero to about 7 µmol/ml. CDP-choline has a separate
+      trace. The figure does not resolve the contribution of CDP to the combined signal.
   knowledge_level: prediction
 - id: cytidine-entry-to-gtp-proposal
   subject: GO:0015212
@@ -10954,6 +11103,695 @@ mechanistic_edges:
       promoters. The authors scored localization and fluorescence intensity separately. Conditions included
       nitrogen starvation, DTT and peroxide.
   knowledge_level: prediction
+- id: phm8-ump-hydrolysis
+  subject: UniProtKB:P40025
+  predicate: enables
+  object: RHEA:29360
+  description: Purified Phm8 hydrolyzes UMP. Its contribution during starvation is consistent with the
+    deletion study, which leaves room for other nucleotidases.
+  evidence:
+  - reference_id: UniProtKB:P40025
+    source_locator: '#/genes/0, #/organism/taxonId and #/uniProtKBCrossReferences/18'
+    source_assertion: The reviewed S288C entry UniProtKB:P40025 identifies PHM8 at YER037W and links
+      it to SGD:S000000839 in taxon 559292. The reference sequence does not identify the strain used
+      in each biochemical assay.
+  - reference_id: PMID:23670538
+    source_locator: Methods, cloning and purification of Phm8 and Sdt1
+    source_assertion: Yeast PHM8 (YER037W) and SDT1 (YGL224C) were cloned separately in modified pET15b.
+      The authors produced the recombinant proteins in E. coli BL21(DE3) Gold and purified them by nickel
+      affinity chromatography.
+  - reference_id: PMID:23670538
+    source_locator: Figure 4C and legend, CMP and UMP bars
+    source_assertion: Purified Phm8 released phosphate from CMP and UMP in a screen of 90 metabolites.
+      With 5 mM magnesium the plotted specific activities are about 5.5 and 1.2 µmol/min/mg respectively.
+      The readout measures phosphate release, without separately quantifying either nucleoside.
+  - reference_id: PMID:26071590
+    source_locator: Experimental Procedures, cloning and purification and phosphatase assays
+    source_assertion: The study used purified yeast proteins expressed from a modified pET15b vector.
+      The metabolite screen measured phosphate by colorimetry. The HPLC assay for pseudouridine monophosphate
+      concerns a different substrate.
+  - reference_id: PMID:26071590
+    source_locator: Table 2 (HTML T2), PHM8, UMP row
+    source_assertion: Purified Phm8 acting on UMP in 5 mM magnesium gave a Km of 0.083 ± 0.002 mM and
+      a turnover number of 15.1 ± 0.1 per second.
+  - reference_id: DOI:10.1074/jbc.M115.657916
+    source_locator: Supplementary Table 2, substrate list
+    source_assertion: The screen lists UMP and CMP separately from their 2′, 3′ and deoxy counterparts.
+      Activity against a positional isomer or a deoxynucleotide cannot establish the reaction of the
+      corresponding ribonucleoside 5′-monophosphate.
+  - reference_id: PMID:23670538
+    source_locator: Figure 4A, Results on Phm8 and Methods on yeast strains
+    source_assertion: During carbon starvation the sdt1 deletion profile resembled wild type. The phm8
+      deletion blunted the rise of S7P and SBP while nucleosides and bases still accumulated. The strain
+      set derives from prototrophic S288C or W303. These pools cannot apportion flux through either
+      enzyme.
+  - reference_id: PMID:23670538
+    source_locator: Figure 1, pyrimidine branch below UMP
+    source_assertion: The authors propose phosphate release from UMP by Phm8 followed by Urh1 cleavage
+      of uridine to uracil and ribose. The arrows describe the model. No single uridine molecule was
+      followed between those enzymes.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: The kinetic studies used purified recombinant yeast Phm8. The 2013 preparation came
+      from a modified pET15b construct expressed in bacteria. Nickel affinity purification does not
+      establish a physiological nickel requirement.
+    evidence:
+    - reference_id: PMID:23670538
+      source_locator: Methods, cloning and purification of Phm8 and Sdt1
+      source_assertion: Yeast PHM8 (YER037W) and SDT1 (YGL224C) were cloned separately in modified pET15b.
+        The authors produced the recombinant proteins in E. coli BL21(DE3) Gold and purified them by
+        nickel affinity chromatography.
+    - reference_id: PMID:26071590
+      source_locator: Experimental Procedures, cloning and purification and phosphatase assays
+      source_assertion: The study used purified yeast proteins expressed from a modified pET15b vector.
+        The metabolite screen measured phosphate by colorimetry. The HPLC assay for pseudouridine monophosphate
+        concerns a different substrate.
+- id: phm8-cmp-hydrolysis
+  subject: UniProtKB:P40025
+  predicate: enables
+  object: RHEA:29368
+  description: CMP gave the strongest Phm8 signal in the screen. The same kinetic values appear in the
+    2013 and 2015 papers. They count as one result.
+  evidence:
+  - reference_id: UniProtKB:P40025
+    source_locator: '#/genes/0, #/organism/taxonId and #/uniProtKBCrossReferences/18'
+    source_assertion: The reviewed S288C entry UniProtKB:P40025 identifies PHM8 at YER037W and links
+      it to SGD:S000000839 in taxon 559292. The reference sequence does not identify the strain used
+      in each biochemical assay.
+  - reference_id: PMID:23670538
+    source_locator: Methods, cloning and purification of Phm8 and Sdt1
+    source_assertion: Yeast PHM8 (YER037W) and SDT1 (YGL224C) were cloned separately in modified pET15b.
+      The authors produced the recombinant proteins in E. coli BL21(DE3) Gold and purified them by nickel
+      affinity chromatography.
+  - reference_id: PMID:23670538
+    source_locator: Figure 4C and legend, CMP and UMP bars
+    source_assertion: Purified Phm8 released phosphate from CMP and UMP in a screen of 90 metabolites.
+      With 5 mM magnesium the plotted specific activities are about 5.5 and 1.2 µmol/min/mg respectively.
+      The readout measures phosphate release, without separately quantifying either nucleoside.
+  - reference_id: PMID:23670538
+    source_locator: Figure 4D, left kinetic plot and Methods, kinetic parameters
+    source_assertion: In 5 mM magnesium, the Phm8 fit for CMP gives a Km of 0.063 ± 0.002 mM and a turnover
+      number of 19.8 ± 0.1 per second. The plotted assay measures phosphate production.
+  - reference_id: PMID:26071590
+    source_locator: Experimental Procedures, cloning and purification and phosphatase assays
+    source_assertion: The study used purified yeast proteins expressed from a modified pET15b vector.
+      The metabolite screen measured phosphate by colorimetry. The HPLC assay for pseudouridine monophosphate
+      concerns a different substrate.
+  - reference_id: PMID:26071590
+    source_locator: Table 2 (HTML T2), PHM8, CMP row and PHM8 discussion citing reference 92
+    source_assertion: The Phm8 CMP values of 0.063 mM for Km and 19.8 per second for turnover match
+      those reported in 2013. The overlap precludes counting the identical parameters as independent
+      replication.
+  - reference_id: DOI:10.1074/jbc.M115.657916
+    source_locator: Supplementary Table 2, substrate list
+    source_assertion: The screen lists UMP and CMP separately from their 2′, 3′ and deoxy counterparts.
+      Activity against a positional isomer or a deoxynucleotide cannot establish the reaction of the
+      corresponding ribonucleoside 5′-monophosphate.
+  - reference_id: PMID:23670538
+    source_locator: Figure 4A, Results on Phm8 and Methods on yeast strains
+    source_assertion: During carbon starvation the sdt1 deletion profile resembled wild type. The phm8
+      deletion blunted the rise of S7P and SBP while nucleosides and bases still accumulated. The strain
+      set derives from prototrophic S288C or W303. These pools cannot apportion flux through either
+      enzyme.
+  - reference_id: PMID:23670538
+    source_locator: Figure 1, pyrimidine branch below CMP
+    source_assertion: The model shows Phm8 releasing phosphate from CMP to yield cytidine. It assigns
+      hydrolysis of cytidine to Urh1 and deamination to Cdd1. It does not quantify the partition of
+      newly formed cytidine between those routes.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: The kinetic studies used purified recombinant yeast Phm8. The 2013 preparation came
+      from a modified pET15b construct expressed in bacteria. Nickel affinity purification does not
+      establish a physiological nickel requirement.
+    evidence:
+    - reference_id: PMID:23670538
+      source_locator: Methods, cloning and purification of Phm8 and Sdt1
+      source_assertion: Yeast PHM8 (YER037W) and SDT1 (YGL224C) were cloned separately in modified pET15b.
+        The authors produced the recombinant proteins in E. coli BL21(DE3) Gold and purified them by
+        nickel affinity chromatography.
+    - reference_id: PMID:26071590
+      source_locator: Experimental Procedures, cloning and purification and phosphatase assays
+      source_assertion: The study used purified yeast proteins expressed from a modified pET15b vector.
+        The metabolite screen measured phosphate by colorimetry. The HPLC assay for pseudouridine monophosphate
+        concerns a different substrate.
+- id: sdt1-ump-hydrolysis
+  subject: UniProtKB:P53078
+  predicate: enables
+  object: RHEA:29360
+  description: Sdt1 hydrolyzes 5′-UMP. The lower apparent Km in the main kinetic table matches the assay
+    with dithiothreitol (DTT). The small effect of SDT1 deletion during carbon starvation limits inference
+    about flux.
+  evidence:
+  - reference_id: UniProtKB:P53078
+    source_locator: '#/genes/0, #/organism/taxonId and #/uniProtKBCrossReferences/22'
+    source_assertion: The reviewed S288C entry UniProtKB:P53078 identifies SDT1 at YGL224C and links
+      it to SGD:S000003192 in taxon 559292. The reference sequence does not identify the strain used
+      in each biochemical assay.
+  - reference_id: PMID:11934891
+    source_locator: Abstract, YGL224c identity and substrate specificity of purified protein
+    source_assertion: The authors identify the S. cerevisiae gene SDT1, also called SSM1, at YGL224c.
+      Purified recombinant Sdt1 dephosphorylated both 5′-UMP and 5′-CMP. The drug phenotypes alone would
+      not establish either substrate.
+  - reference_id: PMID:23670538
+    source_locator: Methods, cloning and purification of Phm8 and Sdt1
+    source_assertion: Yeast PHM8 (YER037W) and SDT1 (YGL224C) were cloned separately in modified pET15b.
+      The authors produced the recombinant proteins in E. coli BL21(DE3) Gold and purified them by nickel
+      affinity chromatography.
+  - reference_id: PMID:26071590
+    source_locator: Experimental Procedures, cloning and purification and phosphatase assays
+    source_assertion: The study used purified yeast proteins expressed from a modified pET15b vector.
+      The metabolite screen measured phosphate by colorimetry. The HPLC assay for pseudouridine monophosphate
+      concerns a different substrate.
+  - reference_id: DOI:10.1074/jbc.M115.657916
+    source_locator: Supplementary Table 2, substrate list
+    source_assertion: The screen lists UMP and CMP separately from their 2′, 3′ and deoxy counterparts.
+      Activity against a positional isomer or a deoxynucleotide cannot establish the reaction of the
+      corresponding ribonucleoside 5′-monophosphate.
+  - reference_id: PMID:26071590
+    source_locator: Table 2 (HTML T2), SDT1 rows and table heading
+    source_assertion: The table specifies 5 mM magnesium. For UMP and CMP the Km values are 0.028 and
+      0.073 mM respectively, with turnover numbers of 0.64 and 0.78 per second. The supplementary table
+      identifies the rows with these values as including DTT.
+  - reference_id: DOI:10.1074/jbc.M115.657916
+    source_locator: Supplementary Table 5, protein 7, SDT1, UMP rows
+    source_assertion: The magnesium row gives an apparent UMP Km of 0.89 ± 0.09 mM and turnover of 0.37
+      per second. The magnesium plus DTT row gives 0.028 ± 0.004 mM and 0.64 per second. The reducing
+      condition matters when comparing these estimates.
+  - reference_id: PMID:23670538
+    source_locator: Figure 4A, Results on Phm8 and Methods on yeast strains
+    source_assertion: During carbon starvation the sdt1 deletion profile resembled wild type. The phm8
+      deletion blunted the rise of S7P and SBP while nucleosides and bases still accumulated. The strain
+      set derives from prototrophic S288C or W303. These pools cannot apportion flux through either
+      enzyme.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: The kinetic studies used purified recombinant yeast Sdt1. The 2013 preparation came
+      from a modified pET15b construct expressed in bacteria. Nickel affinity purification does not
+      establish a physiological nickel requirement.
+    evidence:
+    - reference_id: PMID:23670538
+      source_locator: Methods, cloning and purification of Phm8 and Sdt1
+      source_assertion: Yeast PHM8 (YER037W) and SDT1 (YGL224C) were cloned separately in modified pET15b.
+        The authors produced the recombinant proteins in E. coli BL21(DE3) Gold and purified them by
+        nickel affinity chromatography.
+    - reference_id: PMID:26071590
+      source_locator: Experimental Procedures, cloning and purification and phosphatase assays
+      source_assertion: The study used purified yeast proteins expressed from a modified pET15b vector.
+        The metabolite screen measured phosphate by colorimetry. The HPLC assay for pseudouridine monophosphate
+        concerns a different substrate.
+- id: sdt1-cmp-hydrolysis
+  subject: UniProtKB:P53078
+  predicate: enables
+  object: RHEA:29368
+  description: Purified Sdt1 hydrolyzes 5′-CMP. The 2013 Km matches the magnesium row in the 2015 supplement
+    within rounding. The smaller Km in the 2015 main table matches the magnesium plus DTT row.
+  evidence:
+  - reference_id: UniProtKB:P53078
+    source_locator: '#/genes/0, #/organism/taxonId and #/uniProtKBCrossReferences/22'
+    source_assertion: The reviewed S288C entry UniProtKB:P53078 identifies SDT1 at YGL224C and links
+      it to SGD:S000003192 in taxon 559292. The reference sequence does not identify the strain used
+      in each biochemical assay.
+  - reference_id: PMID:11934891
+    source_locator: Abstract, YGL224c identity and substrate specificity of purified protein
+    source_assertion: The authors identify the S. cerevisiae gene SDT1, also called SSM1, at YGL224c.
+      Purified recombinant Sdt1 dephosphorylated both 5′-UMP and 5′-CMP. The drug phenotypes alone would
+      not establish either substrate.
+  - reference_id: PMID:23670538
+    source_locator: Methods, cloning and purification of Phm8 and Sdt1
+    source_assertion: Yeast PHM8 (YER037W) and SDT1 (YGL224C) were cloned separately in modified pET15b.
+      The authors produced the recombinant proteins in E. coli BL21(DE3) Gold and purified them by nickel
+      affinity chromatography.
+  - reference_id: PMID:26071590
+    source_locator: Experimental Procedures, cloning and purification and phosphatase assays
+    source_assertion: The study used purified yeast proteins expressed from a modified pET15b vector.
+      The metabolite screen measured phosphate by colorimetry. The HPLC assay for pseudouridine monophosphate
+      concerns a different substrate.
+  - reference_id: DOI:10.1074/jbc.M115.657916
+    source_locator: Supplementary Table 2, substrate list
+    source_assertion: The screen lists UMP and CMP separately from their 2′, 3′ and deoxy counterparts.
+      Activity against a positional isomer or a deoxynucleotide cannot establish the reaction of the
+      corresponding ribonucleoside 5′-monophosphate.
+  - reference_id: PMID:23670538
+    source_locator: Figure 4D, right kinetic plot and Methods, kinetic parameters
+    source_assertion: Purified Sdt1 released phosphate from CMP in 5 mM magnesium. The fit gives a Km
+      of 1.7 ± 0.2 mM and a turnover number of 0.54 ± 0.02 per second.
+  - reference_id: PMID:26071590
+    source_locator: Table 2 (HTML T2), SDT1 rows and table heading
+    source_assertion: The table specifies 5 mM magnesium. For UMP and CMP the Km values are 0.028 and
+      0.073 mM respectively, with turnover numbers of 0.64 and 0.78 per second. The supplementary table
+      identifies the rows with these values as including DTT.
+  - reference_id: DOI:10.1074/jbc.M115.657916
+    source_locator: Supplementary Table 5, protein 7, SDT1, CMP rows
+    source_assertion: With magnesium the reported CMP Km is 1.74 ± 0.22 mM and turnover is 0.54 per
+      second, consistent with the rounded values in 2013. With magnesium and DTT the estimates are 0.073
+      ± 0.003 mM and 0.78 per second.
+  - reference_id: PMID:23670538
+    source_locator: Figure 4A, Results on Phm8 and Methods on yeast strains
+    source_assertion: During carbon starvation the sdt1 deletion profile resembled wild type. The phm8
+      deletion blunted the rise of S7P and SBP while nucleosides and bases still accumulated. The strain
+      set derives from prototrophic S288C or W303. These pools cannot apportion flux through either
+      enzyme.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: The kinetic studies used purified recombinant yeast Sdt1. The 2013 preparation came
+      from a modified pET15b construct expressed in bacteria. Nickel affinity purification does not
+      establish a physiological nickel requirement.
+    evidence:
+    - reference_id: PMID:23670538
+      source_locator: Methods, cloning and purification of Phm8 and Sdt1
+      source_assertion: Yeast PHM8 (YER037W) and SDT1 (YGL224C) were cloned separately in modified pET15b.
+        The authors produced the recombinant proteins in E. coli BL21(DE3) Gold and purified them by
+        nickel affinity chromatography.
+    - reference_id: PMID:26071590
+      source_locator: Experimental Procedures, cloning and purification and phosphatase assays
+      source_assertion: The study used purified yeast proteins expressed from a modified pET15b vector.
+        The metabolite screen measured phosphate by colorimetry. The HPLC assay for pseudouridine monophosphate
+        concerns a different substrate.
+- id: phm8-magnesium
+  subject: UniProtKB:P40025
+  predicate: has_cofactor
+  object: CHEBI:18420
+  description: Magnesium supported Phm8 activity toward CMP in metal titrations. Cobalt and nickel also
+    supported activity in vitro. The native metal remains uncertain.
+  evidence:
+  - reference_id: UniProtKB:P40025
+    source_locator: '#/genes/0, #/organism/taxonId and #/uniProtKBCrossReferences/18'
+    source_assertion: The reviewed S288C entry UniProtKB:P40025 identifies PHM8 at YER037W and links
+      it to SGD:S000000839 in taxon 559292. The reference sequence does not identify the strain used
+      in each biochemical assay.
+  - reference_id: PMID:23670538
+    source_locator: Methods, cloning and purification of Phm8 and Sdt1
+    source_assertion: Yeast PHM8 (YER037W) and SDT1 (YGL224C) were cloned separately in modified pET15b.
+      The authors produced the recombinant proteins in E. coli BL21(DE3) Gold and purified them by nickel
+      affinity chromatography.
+  - reference_id: PMID:26071590
+    source_locator: Experimental Procedures, cloning and purification and phosphatase assays
+    source_assertion: The study used purified yeast proteins expressed from a modified pET15b vector.
+      The metabolite screen measured phosphate by colorimetry. The HPLC assay for pseudouridine monophosphate
+      concerns a different substrate.
+  - reference_id: DOI:10.1074/jbc.M115.657916
+    source_locator: Supplementary Table 6, protein 4, PHM8 with CMP, and footnote b
+    source_assertion: Metal saturation with CMP as the fixed substrate gave a magnesium Kd of 0.19 ±
+      0.01 mM for Phm8. Cobalt and nickel also supported activity. These apparent constants do not identify
+      the native metal in yeast.
+  - reference_id: PMID:23670538
+    source_locator: Figure 4D, left kinetic plot and Methods, kinetic parameters
+    source_assertion: In 5 mM magnesium, the Phm8 fit for CMP gives a Km of 0.063 ± 0.002 mM and a turnover
+      number of 19.8 ± 0.1 per second. The plotted assay measures phosphate production.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: The kinetic studies used purified recombinant yeast Phm8. The 2013 preparation came
+      from a modified pET15b construct expressed in bacteria. Nickel affinity purification does not
+      establish a physiological nickel requirement.
+    evidence:
+    - reference_id: PMID:23670538
+      source_locator: Methods, cloning and purification of Phm8 and Sdt1
+      source_assertion: Yeast PHM8 (YER037W) and SDT1 (YGL224C) were cloned separately in modified pET15b.
+        The authors produced the recombinant proteins in E. coli BL21(DE3) Gold and purified them by
+        nickel affinity chromatography.
+    - reference_id: PMID:26071590
+      source_locator: Experimental Procedures, cloning and purification and phosphatase assays
+      source_assertion: The study used purified yeast proteins expressed from a modified pET15b vector.
+        The metabolite screen measured phosphate by colorimetry. The HPLC assay for pseudouridine monophosphate
+        concerns a different substrate.
+- id: sdt1-magnesium
+  subject: UniProtKB:P53078
+  predicate: has_cofactor
+  object: CHEBI:18420
+  description: Magnesium supported Sdt1 activity toward both pyrimidine nucleotides. Several alternative
+    metals supported activity in vitro. The metal bound in yeast remains unresolved.
+  evidence:
+  - reference_id: UniProtKB:P53078
+    source_locator: '#/genes/0, #/organism/taxonId and #/uniProtKBCrossReferences/22'
+    source_assertion: The reviewed S288C entry UniProtKB:P53078 identifies SDT1 at YGL224C and links
+      it to SGD:S000003192 in taxon 559292. The reference sequence does not identify the strain used
+      in each biochemical assay.
+  - reference_id: PMID:23670538
+    source_locator: Methods, cloning and purification of Phm8 and Sdt1
+    source_assertion: Yeast PHM8 (YER037W) and SDT1 (YGL224C) were cloned separately in modified pET15b.
+      The authors produced the recombinant proteins in E. coli BL21(DE3) Gold and purified them by nickel
+      affinity chromatography.
+  - reference_id: PMID:26071590
+    source_locator: Experimental Procedures, cloning and purification and phosphatase assays
+    source_assertion: The study used purified yeast proteins expressed from a modified pET15b vector.
+      The metabolite screen measured phosphate by colorimetry. The HPLC assay for pseudouridine monophosphate
+      concerns a different substrate.
+  - reference_id: DOI:10.1074/jbc.M115.657916
+    source_locator: Supplementary Table 6, protein 7, SDT1 with UMP and CMP, and footnote b
+    source_assertion: The reported magnesium Kd from metal saturation was 0.18 ± 0.02 mM with UMP and
+      0.12 ± 0.02 mM with CMP. Manganese, cobalt and nickel also supported activity. These are metal
+      titrations at fixed substrate.
+  - reference_id: DOI:10.1074/jbc.M115.657916
+    source_locator: Supplementary Table 5, protein 7, SDT1, CMP rows
+    source_assertion: With magnesium the reported CMP Km is 1.74 ± 0.22 mM and turnover is 0.54 per
+      second, consistent with the rounded values in 2013. With magnesium and DTT the estimates are 0.073
+      ± 0.003 mM and 0.78 per second.
+  - reference_id: DOI:10.1074/jbc.M115.657916
+    source_locator: Supplementary Table 5, protein 7, SDT1, UMP rows
+    source_assertion: The magnesium row gives an apparent UMP Km of 0.89 ± 0.09 mM and turnover of 0.37
+      per second. The magnesium plus DTT row gives 0.028 ± 0.004 mM and 0.64 per second. The reducing
+      condition matters when comparing these estimates.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: The kinetic studies used purified recombinant yeast Sdt1. The 2013 preparation came
+      from a modified pET15b construct expressed in bacteria. Nickel affinity purification does not
+      establish a physiological nickel requirement.
+    evidence:
+    - reference_id: PMID:23670538
+      source_locator: Methods, cloning and purification of Phm8 and Sdt1
+      source_assertion: Yeast PHM8 (YER037W) and SDT1 (YGL224C) were cloned separately in modified pET15b.
+        The authors produced the recombinant proteins in E. coli BL21(DE3) Gold and purified them by
+        nickel affinity chromatography.
+    - reference_id: PMID:26071590
+      source_locator: Experimental Procedures, cloning and purification and phosphatase assays
+      source_assertion: The study used purified yeast proteins expressed from a modified pET15b vector.
+        The metabolite screen measured phosphate by colorimetry. The HPLC assay for pseudouridine monophosphate
+        concerns a different substrate.
+- id: ump-hydrolysis-substrate
+  subject: RHEA:29360
+  predicate: has_input
+  object: CHEBI:57865
+  description: The substrate is 5′-UMP. The kinetic measurements concern the ribonucleotide.
+  evidence:
+  - reference_id: RHEA:29360
+    source_locator: RDF RHEA:29360 rh:substrates and 29359_L rh:contains1
+    source_assertion: The approved direction RHEA:29360 consumes one uridine 5'-monophosphate(2-) (CHEBI:57865)
+      and one water (CHEBI:15377). Rhea supplies the balanced chemistry independently of the yeast enzyme
+      assignment.
+  - reference_id: PMID:11934891
+    source_locator: Abstract, YGL224c identity and substrate specificity of purified protein
+    source_assertion: The authors identify the S. cerevisiae gene SDT1, also called SSM1, at YGL224c.
+      Purified recombinant Sdt1 dephosphorylated both 5′-UMP and 5′-CMP. The drug phenotypes alone would
+      not establish either substrate.
+  - reference_id: DOI:10.1074/jbc.M115.657916
+    source_locator: Supplementary Table 2, substrate list
+    source_assertion: The screen lists UMP and CMP separately from their 2′, 3′ and deoxy counterparts.
+      Activity against a positional isomer or a deoxynucleotide cannot establish the reaction of the
+      corresponding ribonucleoside 5′-monophosphate.
+  - reference_id: PMID:26071590
+    source_locator: Table 2 (HTML T2), PHM8, UMP row
+    source_assertion: Purified Phm8 acting on UMP in 5 mM magnesium gave a Km of 0.083 ± 0.002 mM and
+      a turnover number of 15.1 ± 0.1 per second.
+  - reference_id: DOI:10.1074/jbc.M115.657916
+    source_locator: Supplementary Table 5, protein 7, SDT1, UMP rows
+    source_assertion: The magnesium row gives an apparent UMP Km of 0.89 ± 0.09 mM and turnover of 0.37
+      per second. The magnesium plus DTT row gives 0.028 ± 0.004 mM and 0.64 per second. The reducing
+      condition matters when comparing these estimates.
+- id: ump-hydrolysis-water
+  subject: RHEA:29360
+  predicate: has_input
+  object: CHEBI:15377
+  description: Water supplies the hydrolytic reactant in the balanced UMP equation. The enzyme assays
+    did not measure water consumption.
+  evidence:
+  - reference_id: RHEA:29360
+    source_locator: RDF RHEA:29360 rh:substrates and 29359_L rh:contains1
+    source_assertion: The approved direction RHEA:29360 consumes one uridine 5'-monophosphate(2-) (CHEBI:57865)
+      and one water (CHEBI:15377). Rhea supplies the balanced chemistry independently of the yeast enzyme
+      assignment.
+  - reference_id: PMID:23670538
+    source_locator: Figure 1, pyrimidine branch below UMP
+    source_assertion: The authors propose phosphate release from UMP by Phm8 followed by Urh1 cleavage
+      of uridine to uracil and ribose. The arrows describe the model. No single uridine molecule was
+      followed between those enzymes.
+  - reference_id: PMID:23670538
+    source_locator: Figure 4C and legend, CMP and UMP bars
+    source_assertion: Purified Phm8 released phosphate from CMP and UMP in a screen of 90 metabolites.
+      With 5 mM magnesium the plotted specific activities are about 5.5 and 1.2 µmol/min/mg respectively.
+      The readout measures phosphate release, without separately quantifying either nucleoside.
+- id: ump-hydrolysis-nucleoside
+  subject: RHEA:29360
+  predicate: has_output
+  object: CHEBI:16704
+  description: Hydrolysis of UMP yields uridine in the balanced reaction and the yeast model. The phosphatase
+    screen measured released phosphate.
+  evidence:
+  - reference_id: RHEA:29360
+    source_locator: RDF RHEA:29360 rh:products and 29359_R rh:contains1
+    source_assertion: The approved direction RHEA:29360 produces one uridine (CHEBI:16704) and one hydrogenphosphate
+      (CHEBI:43474). Rhea supplies the balanced chemistry independently of the yeast enzyme assignment.
+  - reference_id: PMID:23670538
+    source_locator: Figure 1, pyrimidine branch below UMP
+    source_assertion: The authors propose phosphate release from UMP by Phm8 followed by Urh1 cleavage
+      of uridine to uracil and ribose. The arrows describe the model. No single uridine molecule was
+      followed between those enzymes.
+  - reference_id: PMID:23670538
+    source_locator: Figure 4C and legend, CMP and UMP bars
+    source_assertion: Purified Phm8 released phosphate from CMP and UMP in a screen of 90 metabolites.
+      With 5 mM magnesium the plotted specific activities are about 5.5 and 1.2 µmol/min/mg respectively.
+      The readout measures phosphate release, without separately quantifying either nucleoside.
+  - reference_id: PMID:11934891
+    source_locator: Abstract, YGL224c identity and substrate specificity of purified protein
+    source_assertion: The authors identify the S. cerevisiae gene SDT1, also called SSM1, at YGL224c.
+      Purified recombinant Sdt1 dephosphorylated both 5′-UMP and 5′-CMP. The drug phenotypes alone would
+      not establish either substrate.
+- id: ump-hydrolysis-phosphate
+  subject: RHEA:29360
+  predicate: has_output
+  object: CHEBI:43474
+  description: Purified Phm8 releases phosphate from UMP. The formal charge follows the Rhea reaction.
+    The colorimetric readout cannot specify protonation.
+  evidence:
+  - reference_id: RHEA:29360
+    source_locator: RDF RHEA:29360 rh:products and 29359_R rh:contains1
+    source_assertion: The approved direction RHEA:29360 produces one uridine (CHEBI:16704) and one hydrogenphosphate
+      (CHEBI:43474). Rhea supplies the balanced chemistry independently of the yeast enzyme assignment.
+  - reference_id: PMID:23670538
+    source_locator: Figure 4C and legend, CMP and UMP bars
+    source_assertion: Purified Phm8 released phosphate from CMP and UMP in a screen of 90 metabolites.
+      With 5 mM magnesium the plotted specific activities are about 5.5 and 1.2 µmol/min/mg respectively.
+      The readout measures phosphate release, without separately quantifying either nucleoside.
+  - reference_id: PMID:26071590
+    source_locator: Experimental Procedures, cloning and purification and phosphatase assays
+    source_assertion: The study used purified yeast proteins expressed from a modified pET15b vector.
+      The metabolite screen measured phosphate by colorimetry. The HPLC assay for pseudouridine monophosphate
+      concerns a different substrate.
+  - reference_id: PMID:26071590
+    source_locator: Table 2 (HTML T2), PHM8, UMP row
+    source_assertion: Purified Phm8 acting on UMP in 5 mM magnesium gave a Km of 0.083 ± 0.002 mM and
+      a turnover number of 15.1 ± 0.1 per second.
+  - reference_id: DOI:10.1074/jbc.M115.657916
+    source_locator: Supplementary Table 5, protein 7, SDT1, UMP rows
+    source_assertion: The magnesium row gives an apparent UMP Km of 0.89 ± 0.09 mM and turnover of 0.37
+      per second. The magnesium plus DTT row gives 0.028 ± 0.004 mM and 0.64 per second. The reducing
+      condition matters when comparing these estimates.
+- id: cmp-hydrolysis-substrate
+  subject: RHEA:29368
+  predicate: has_input
+  object: CHEBI:60377
+  description: The substrate is 5′-CMP. The kinetic measurements concern the ribonucleotide.
+  evidence:
+  - reference_id: RHEA:29368
+    source_locator: RDF RHEA:29368 rh:substrates and 29367_L rh:contains1
+    source_assertion: The approved direction RHEA:29368 consumes one cytidine 5'-monophosphate(2-) (CHEBI:60377)
+      and one water (CHEBI:15377). Rhea supplies the balanced chemistry independently of the yeast enzyme
+      assignment.
+  - reference_id: PMID:11934891
+    source_locator: Abstract, YGL224c identity and substrate specificity of purified protein
+    source_assertion: The authors identify the S. cerevisiae gene SDT1, also called SSM1, at YGL224c.
+      Purified recombinant Sdt1 dephosphorylated both 5′-UMP and 5′-CMP. The drug phenotypes alone would
+      not establish either substrate.
+  - reference_id: DOI:10.1074/jbc.M115.657916
+    source_locator: Supplementary Table 2, substrate list
+    source_assertion: The screen lists UMP and CMP separately from their 2′, 3′ and deoxy counterparts.
+      Activity against a positional isomer or a deoxynucleotide cannot establish the reaction of the
+      corresponding ribonucleoside 5′-monophosphate.
+  - reference_id: PMID:23670538
+    source_locator: Figure 4D, left kinetic plot and Methods, kinetic parameters
+    source_assertion: In 5 mM magnesium, the Phm8 fit for CMP gives a Km of 0.063 ± 0.002 mM and a turnover
+      number of 19.8 ± 0.1 per second. The plotted assay measures phosphate production.
+  - reference_id: PMID:23670538
+    source_locator: Figure 4D, right kinetic plot and Methods, kinetic parameters
+    source_assertion: Purified Sdt1 released phosphate from CMP in 5 mM magnesium. The fit gives a Km
+      of 1.7 ± 0.2 mM and a turnover number of 0.54 ± 0.02 per second.
+  - reference_id: DOI:10.1074/jbc.M115.657916
+    source_locator: Supplementary Table 5, protein 7, SDT1, CMP rows
+    source_assertion: With magnesium the reported CMP Km is 1.74 ± 0.22 mM and turnover is 0.54 per
+      second, consistent with the rounded values in 2013. With magnesium and DTT the estimates are 0.073
+      ± 0.003 mM and 0.78 per second.
+- id: cmp-hydrolysis-water
+  subject: RHEA:29368
+  predicate: has_input
+  object: CHEBI:15377
+  description: Water supplies the hydrolytic reactant in the balanced CMP equation. The enzyme assays
+    did not measure water consumption.
+  evidence:
+  - reference_id: RHEA:29368
+    source_locator: RDF RHEA:29368 rh:substrates and 29367_L rh:contains1
+    source_assertion: The approved direction RHEA:29368 consumes one cytidine 5'-monophosphate(2-) (CHEBI:60377)
+      and one water (CHEBI:15377). Rhea supplies the balanced chemistry independently of the yeast enzyme
+      assignment.
+  - reference_id: PMID:23670538
+    source_locator: Figure 1, pyrimidine branch below CMP
+    source_assertion: The model shows Phm8 releasing phosphate from CMP to yield cytidine. It assigns
+      hydrolysis of cytidine to Urh1 and deamination to Cdd1. It does not quantify the partition of
+      newly formed cytidine between those routes.
+  - reference_id: PMID:23670538
+    source_locator: Figure 4C and legend, CMP and UMP bars
+    source_assertion: Purified Phm8 released phosphate from CMP and UMP in a screen of 90 metabolites.
+      With 5 mM magnesium the plotted specific activities are about 5.5 and 1.2 µmol/min/mg respectively.
+      The readout measures phosphate release, without separately quantifying either nucleoside.
+- id: cmp-hydrolysis-nucleoside
+  subject: RHEA:29368
+  predicate: has_output
+  object: CHEBI:17562
+  description: Hydrolysis of CMP yields cytidine in the balanced reaction and the yeast model. The phosphatase
+    screen measured released phosphate.
+  evidence:
+  - reference_id: RHEA:29368
+    source_locator: RDF RHEA:29368 rh:products and 29367_R rh:contains1
+    source_assertion: The approved direction RHEA:29368 produces one cytidine (CHEBI:17562) and one
+      hydrogenphosphate (CHEBI:43474). Rhea supplies the balanced chemistry independently of the yeast
+      enzyme assignment.
+  - reference_id: PMID:23670538
+    source_locator: Figure 1, pyrimidine branch below CMP
+    source_assertion: The model shows Phm8 releasing phosphate from CMP to yield cytidine. It assigns
+      hydrolysis of cytidine to Urh1 and deamination to Cdd1. It does not quantify the partition of
+      newly formed cytidine between those routes.
+  - reference_id: PMID:23670538
+    source_locator: Figure 4C and legend, CMP and UMP bars
+    source_assertion: Purified Phm8 released phosphate from CMP and UMP in a screen of 90 metabolites.
+      With 5 mM magnesium the plotted specific activities are about 5.5 and 1.2 µmol/min/mg respectively.
+      The readout measures phosphate release, without separately quantifying either nucleoside.
+  - reference_id: PMID:11934891
+    source_locator: Abstract, YGL224c identity and substrate specificity of purified protein
+    source_assertion: The authors identify the S. cerevisiae gene SDT1, also called SSM1, at YGL224c.
+      Purified recombinant Sdt1 dephosphorylated both 5′-UMP and 5′-CMP. The drug phenotypes alone would
+      not establish either substrate.
+- id: cmp-hydrolysis-phosphate
+  subject: RHEA:29368
+  predicate: has_output
+  object: CHEBI:43474
+  description: Purified Phm8 releases phosphate from CMP. The formal charge follows the Rhea reaction.
+    The colorimetric readout cannot specify protonation.
+  evidence:
+  - reference_id: RHEA:29368
+    source_locator: RDF RHEA:29368 rh:products and 29367_R rh:contains1
+    source_assertion: The approved direction RHEA:29368 produces one cytidine (CHEBI:17562) and one
+      hydrogenphosphate (CHEBI:43474). Rhea supplies the balanced chemistry independently of the yeast
+      enzyme assignment.
+  - reference_id: PMID:23670538
+    source_locator: Figure 4C and legend, CMP and UMP bars
+    source_assertion: Purified Phm8 released phosphate from CMP and UMP in a screen of 90 metabolites.
+      With 5 mM magnesium the plotted specific activities are about 5.5 and 1.2 µmol/min/mg respectively.
+      The readout measures phosphate release, without separately quantifying either nucleoside.
+  - reference_id: PMID:26071590
+    source_locator: Experimental Procedures, cloning and purification and phosphatase assays
+    source_assertion: The study used purified yeast proteins expressed from a modified pET15b vector.
+      The metabolite screen measured phosphate by colorimetry. The HPLC assay for pseudouridine monophosphate
+      concerns a different substrate.
+  - reference_id: PMID:23670538
+    source_locator: Figure 4D, left kinetic plot and Methods, kinetic parameters
+    source_assertion: In 5 mM magnesium, the Phm8 fit for CMP gives a Km of 0.063 ± 0.002 mM and a turnover
+      number of 19.8 ± 0.1 per second. The plotted assay measures phosphate production.
+  - reference_id: PMID:23670538
+    source_locator: Figure 4D, right kinetic plot and Methods, kinetic parameters
+    source_assertion: Purified Sdt1 released phosphate from CMP in 5 mM magnesium. The fit gives a Km
+      of 1.7 ± 0.2 mM and a turnover number of 0.54 ± 0.02 per second.
+  - reference_id: DOI:10.1074/jbc.M115.657916
+    source_locator: Supplementary Table 5, protein 7, SDT1, CMP rows
+    source_assertion: With magnesium the reported CMP Km is 1.74 ± 0.22 mM and turnover is 0.54 per
+      second, consistent with the rounded values in 2013. With magnesium and DTT the estimates are 0.073
+      ± 0.003 mM and 0.78 per second.
+- id: ump-hydrolysis-to-urh1
+  subject: RHEA:29360
+  predicate: provides_input_for
+  object: gomodel:URIDINE-NUCLEOSIDASE-RXN
+  description: Uridine from UMP hydrolysis could feed Urh1. The urh1 deletion altered the uridine pool
+    without tracing its source.
+  evidence:
+  - reference_id: RHEA:29360
+    source_locator: RDF RHEA:29360 rh:products and 29359_R rh:contains1
+    source_assertion: The approved direction RHEA:29360 produces one uridine (CHEBI:16704) and one hydrogenphosphate
+      (CHEBI:43474). Rhea supplies the balanced chemistry independently of the yeast enzyme assignment.
+  - reference_id: PMID:23670538
+    source_locator: Figure 1, pyrimidine branch below UMP
+    source_assertion: The authors propose phosphate release from UMP by Phm8 followed by Urh1 cleavage
+      of uridine to uracil and ribose. The arrows describe the model. No single uridine molecule was
+      followed between those enzymes.
+  - reference_id: PMID:23670538
+    source_locator: Figure 5, urh1 single deletion, third row for uridine and uracil
+    source_assertion: Carbon-starved cells lacking URH1 accumulated more uridine and less uracil than
+      wild type. The heat map gives log₂ ratios from duplicate samples. The pool changes support a contribution
+      to uridine hydrolysis without measuring its rate.
+  - reference_id: PMID:26071590
+    source_locator: Table 2 (HTML T2), PHM8, UMP row
+    source_assertion: Purified Phm8 acting on UMP in 5 mM magnesium gave a Km of 0.083 ± 0.002 mM and
+      a turnover number of 15.1 ± 0.1 per second.
+  - reference_id: DOI:10.1074/jbc.M115.657916
+    source_locator: Supplementary Table 5, protein 7, SDT1, UMP rows
+    source_assertion: The magnesium row gives an apparent UMP Km of 0.89 ± 0.09 mM and turnover of 0.37
+      per second. The magnesium plus DTT row gives 0.028 ± 0.004 mM and 0.64 per second. The reducing
+      condition matters when comparing these estimates.
+  knowledge_level: prediction
+- id: cmp-hydrolysis-to-urh1
+  subject: RHEA:29368
+  predicate: provides_input_for
+  object: gomodel:RXN0-361
+  description: Cytidine released from CMP could feed Urh1. Neither the fraction taking this route nor
+    the phosphatase supplying it was measured.
+  evidence:
+  - reference_id: RHEA:29368
+    source_locator: RDF RHEA:29368 rh:products and 29367_R rh:contains1
+    source_assertion: The approved direction RHEA:29368 produces one cytidine (CHEBI:17562) and one
+      hydrogenphosphate (CHEBI:43474). Rhea supplies the balanced chemistry independently of the yeast
+      enzyme assignment.
+  - reference_id: PMID:23670538
+    source_locator: Figure 1, pyrimidine branch below CMP
+    source_assertion: The model shows Phm8 releasing phosphate from CMP to yield cytidine. It assigns
+      hydrolysis of cytidine to Urh1 and deamination to Cdd1. It does not quantify the partition of
+      newly formed cytidine between those routes.
+  - reference_id: PMID:23670538
+    source_locator: Figure 5, cytidine third row and Results on the urh1 mutant
+    source_assertion: The urh1 single deletion accumulated more cytidine than wild type during carbon
+      starvation. Cytosine is a node in the diagram with no corresponding heat map. The comparison does
+      not measure its formation or exclude cytidine deamination.
+  - reference_id: PMID:23670538
+    source_locator: Figure 4D, left kinetic plot and Methods, kinetic parameters
+    source_assertion: In 5 mM magnesium, the Phm8 fit for CMP gives a Km of 0.063 ± 0.002 mM and a turnover
+      number of 19.8 ± 0.1 per second. The plotted assay measures phosphate production.
+  - reference_id: PMID:23670538
+    source_locator: Figure 4D, right kinetic plot and Methods, kinetic parameters
+    source_assertion: Purified Sdt1 released phosphate from CMP in 5 mM magnesium. The fit gives a Km
+      of 1.7 ± 0.2 mM and a turnover number of 0.54 ± 0.02 per second.
+  knowledge_level: prediction
+- id: cmp-hydrolysis-to-cdd1
+  subject: RHEA:29368
+  predicate: provides_input_for
+  object: gomodel:CYTIDEAM2-RXN
+  description: Cdd1 could convert cytidine from CMP hydrolysis to uridine. The model allows an alternative
+    route through Urh1 and does not resolve partitioning.
+  evidence:
+  - reference_id: RHEA:29368
+    source_locator: RDF RHEA:29368 rh:products and 29367_R rh:contains1
+    source_assertion: The approved direction RHEA:29368 produces one cytidine (CHEBI:17562) and one
+      hydrogenphosphate (CHEBI:43474). Rhea supplies the balanced chemistry independently of the yeast
+      enzyme assignment.
+  - reference_id: PMID:23670538
+    source_locator: Figure 1, pyrimidine branch below CMP
+    source_assertion: The model shows Phm8 releasing phosphate from CMP to yield cytidine. It assigns
+      hydrolysis of cytidine to Urh1 and deamination to Cdd1. It does not quantify the partition of
+      newly formed cytidine between those routes.
+  - reference_id: PMID:23670538
+    source_locator: Figure 5, cytidine third row and Results on the urh1 mutant
+    source_assertion: The urh1 single deletion accumulated more cytidine than wild type during carbon
+      starvation. Cytosine is a node in the diagram with no corresponding heat map. The comparison does
+      not measure its formation or exclude cytidine deamination.
+  - reference_id: PMID:23670538
+    source_locator: Figure 4D, left kinetic plot and Methods, kinetic parameters
+    source_assertion: In 5 mM magnesium, the Phm8 fit for CMP gives a Km of 0.063 ± 0.002 mM and a turnover
+      number of 19.8 ± 0.1 per second. The plotted assay measures phosphate production.
+  - reference_id: PMID:23670538
+    source_locator: Figure 4D, right kinetic plot and Methods, kinetic parameters
+    source_assertion: Purified Sdt1 released phosphate from CMP in 5 mM magnesium. The fit gives a Km
+      of 1.7 ± 0.2 mM and a turnover number of 0.54 ± 0.02 per second.
+  knowledge_level: prediction
 source_mappings:
 - subject_id: SGD:S000002808
   subject_label: URH1 Scer
@@ -11828,6 +12666,62 @@ references:
   source_version: Reactome Content Service, R-HSA-6788784.1. Protein record. The human and inferred yeast
     coordinates are compared here to check the yeast annotation. Retrieved 2026-12-28.
   source_sha256: f03e79482b10945f8d8453445bd9898e9d4cc1f0cd7b175772e1122a025cfe6c
+- id: UniProtKB:P40025
+  title: Phosphate metabolism protein 8
+  url: https://rest.uniprot.org/uniprotkb/P40025.json
+  source_version: UniProtKB 2026_04, Saccharomyces cerevisiae S288C PHM8 (P40025), entry version 174,
+    sequence version 1. Retrieved 2026-12-28.
+  source_sha256: 543f0c574c649c69bb2ce4a7b5df9f0e0f7a84ca9f954c9ca90f2baee2b8fd9f
+- id: UniProtKB:P53078
+  title: Suppressor of disruption of TFIIS
+  url: https://rest.uniprot.org/uniprotkb/P53078.json
+  source_version: UniProtKB 2026_04, Saccharomyces cerevisiae S288C SDT1 (P53078), entry version 165,
+    sequence version 1. Retrieved 2026-12-28.
+  source_sha256: 9b01d11863e81eb3b1281a90ac031defd5ba32766187608263b1171562b04435
+- id: PMID:11934891
+  title: SDT1/SSM1, a multicopy suppressor of S-II null mutant, encodes a novel pyrimidine 5'-nucleotidase
+  url: https://pubmed.ncbi.nlm.nih.gov/11934891/
+  source_version: Europe PMC MED record 11934891. Only the abstract was used.
+  source_sha256: a2c8f83f5c37a64de64ba1ff65fd63dc5bfedf974a677388449d41ce89a14b94
+- id: PMID:23670538
+  title: Nucleotide degradation and ribose salvage in yeast
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4039369/
+  source_version: PMC4039369, publisher XML. The analysis includes the accompanying images for Figures
+    1, 4 and 5. The digest identifies the XML.
+  source_sha256: ff3ed308038256428223edfd23f9a0c12fb7e8c01b70536b091128a6ba984e1f
+- id: DOI:10.1271/bbb1961.40.93
+  title: The fermentative formation of CDP-choline. IX. The fermentative formation of CDP-choline by
+    haploid cells of yeasts and the change of the temperature-sensitivity of a mutant of a yeast, Saccharomyces
+    rouxii
+  url: https://www.jstage.jst.go.jp/article/bbb1961/40/1/40_1_93/_pdf
+  source_version: Original J-STAGE PDF, 1976, pp. 94–95. Table I and Figure 2, strain 5. Values from
+    the plotted time course are approximate.
+  source_sha256: c4af62b179bf3eb09d17be9239358523d470dd3774734a531cf694011eeef20d
+- id: PMID:26071590
+  title: 'Functional Diversity of Haloacid Dehalogenase Superfamily Phosphatases from Saccharomyces
+    cerevisiae: Biochemical, Structural, and Evolutionary Insights'
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4513125/
+  source_version: PMC4513125, full article. The kinetic table headed TABLE 2 in the HTML is identified
+    by T2. The accompanying Supplementary Table 5 separates assay conditions.
+  source_sha256: 973ac481b87ca0eebefd4a72fb4f2da2d16224bb923c2b072a64d382970365b4
+- id: DOI:10.1074/jbc.M115.657916
+  title: Kuznetsova et al. (2015), supplementary material for yeast HAD phosphatase assays
+  url: https://ars.els-cdn.com/content/image/1-s2.0-S0021925820423452-mmc1.pdf
+  source_version: Publisher supplementary PDF, Supplementary Tables 2, 5 and 6. Read substrate and metal
+    titrations separately.
+  source_sha256: faf9a10cb04812ad4a33664e0715d8be507ba9fc3df914434062617c7ac6b43b
+- id: RHEA:29360
+  title: RHEA:29360 | UMP + H2O => uridine + phosphate
+  url: https://www.rhea-db.org/rhea/29360
+  source_version: Rhea release 142, original RDF. Approved direction 29360 from the left to the right
+    side of master 29359. Participant identities and unit coefficients checked on both sides.
+  source_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+- id: RHEA:29368
+  title: RHEA:29368 | CMP + H2O => cytidine + phosphate
+  url: https://www.rhea-db.org/rhea/29368
+  source_version: Rhea release 142, original RDF. Approved direction 29368 from the left to the right
+    side of master 29367. Participant identities and unit coefficients checked on both sides.
+  source_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
 curation_history:
 - timestamp: '2026-10-05T06:05:08Z'
   curator: Codex
