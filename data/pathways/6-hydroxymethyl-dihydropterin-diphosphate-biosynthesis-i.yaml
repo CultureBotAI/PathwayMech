@@ -7,10 +7,21 @@ description: 'In Saccharomyces cerevisiae, loss of FOL2 eliminated detectable GT
   the yeast enzymes unresolved.
 
 
-  The S288C GO-CAM model proposes two hydrolyses through a monophosphate. It releases one diphosphate
-  and one orthophosphate. The alternative iMM904 reaction AKP1 releases three orthophosphates. The balances
-  differ by one diphosphate hydrolysis. The PHO8 gene rule applies only to AKP1. The two GO-CAM protein
-  instances remain unnamed.
+  The S288C GO-CAM model proposes two hydrolyses through a monophosphate. Both iND750 and iMM904
+  include this route. They leave the first step without a gene and assign the second to GET3. The
+  yeast Get3 experiment measured ATP hydrolysis. The two proteins that GO-CAM assigns to phosphate
+  removal remain unnamed.
+
+
+  Both reconstructions also assign PHO8 to a single reaction, AKP1, that releases three
+  orthophosphates. The two-step route releases one diphosphate and one orthophosphate. Hydrolysis of
+  that diphosphate accounts for the difference.
+
+
+  External folates can bypass the requirement for Fol2. On medium containing folinic acid, W303
+  cells lacking both FOL2 and OPT1 grew poorly compared with cells lacking only FOL2. This
+  comparison tests access to supplied folate and leaves the endogenous phosphate-removal steps
+  unresolved.
 
 
   The catalytic region of membrane-bound Pho8 faces the vacuole lumen. A second mature form cofractionated
@@ -472,9 +483,20 @@ mechanistic_edges:
     source_assertion: The model assigns YDR481C to the net AKP1 reaction. The gene row names PHO8 and links
       SGD S000002889 and NCBI Gene 852092. The rule does not specify the protein form or identify any individual
       hydrolysis.
-  description: The two proposed hydrolyses share a linear 3′-monophosphate. The extract study reports
-    hydrolysis but does not establish this intermediate. The cyclic product of alkaline treatment has
-    different connectivity.
+  - reference_id: BiGG:iND750
+    source_locator: 'BiGG iND750 JSON, #/reactions/665 and #/reactions/664, metabolites, bounds and gene_reaction_rule.'
+    source_assertion: The cytosolic DNTPPA equation releases diphosphate and the monophosphate intermediate.
+      Its gene rule is empty. DNMPPA consumes the monophosphate, releasing orthophosphate and free dihydroneopterin.
+      Only DNMPPA lists YDL100C.
+  - reference_id: BiGG:iMM904
+    source_locator: 'BiGG iMM904 JSON, #/reactions/397/metabolites and #/reactions/396/metabolites. Compare
+      #/metabolites/412.'
+    source_assertion: The coefficient of dhpmp_c is +1 in DNTPPA and −1 in DNMPPA. The other phosphorus
+      product of DNTPPA is ppi_c. DNMPPA releases pi_c. No coefficient here distinguishes one bifunctional
+      phosphatase from two enzymes.
+  description: In iND750 and iMM904, DNTPPA produces the same linear 3′-monophosphate that DNMPPA consumes.
+    The yeast extract experiment cannot establish this intermediate. The cyclic monophosphate formed during
+    alkaline treatment has different connectivity.
   knowledge_level: prediction
 - id: edge-005
   subject: gomodel:GTP-CYCLOHYDRO-I-RXN
@@ -681,9 +703,21 @@ mechanistic_edges:
     source_assertion: The purified Pho8Δ62 hydrolyzed farnesyl, geranyl and geranylgeranyl diphosphates.
       Magnesium and manganese inhibited the farnesyl and geranylgeranyl reactions. These observations concern
       the truncated protein with particular substrates. The abstract reports no pterin hydrolysis.
-  description: The first imported protein remains unnamed. The extract study reports endogenous
-    hydrolysis and separately adds alkaline phosphatase after oxidation. Neither observation assigns
-    the first cleavage to Pho8. The soluble Pho8 fragment was tested on isoprenyl diphosphates.
+  - reference_id: BiGG:iND750
+    source_locator: 'BiGG iND750 JSON, #/reactions/665 and #/reactions/664, metabolites, bounds and gene_reaction_rule.'
+    source_assertion: The cytosolic DNTPPA equation releases diphosphate and the monophosphate intermediate.
+      Its gene rule is empty. DNMPPA consumes the monophosphate, releasing orthophosphate and free dihydroneopterin.
+      Only DNMPPA lists YDL100C.
+  - reference_id: BiGG:iMM904
+    source_locator: '#/reactions/397/gene_reaction_rule, #/reactions/396/gene_reaction_rule, #/genes/126
+      and #/reactions/73.'
+    source_assertion: DNTPPA has a blank gene rule. DNMPPA lists YDL100C, named GET3 with synonym ARR4
+      and SGD identifier S000002258. The separate AKP1 rule assigns YDR481C. These are reconstruction
+      choices. They do not name the two anonymous GO-CAM protein instances.
+  description: The first GO-CAM protein remains unnamed. Neither iND750 nor iMM904 assigns a gene to the
+    diphosphate-releasing step. Their PHO8 rule applies to the net reaction. The endogenous extract activity,
+    the analytical addition of alkaline phosphatase after oxidation and the isoprenyl diphosphate assay
+    cannot identify the first enzyme.
   knowledge_level: prediction
 - id: edge-007
   subject: gomodel:GTP-CYCLOHYDRO-I-RXN
@@ -897,10 +931,21 @@ mechanistic_edges:
     source_locator: Fig. 1, phosphate-removal region and legend; Table 3 DHNA assay.
     source_assertion: The figure does not distinguish an independent monophosphate-cleaving protein or demonstrate
       accumulation and turnover of the monophosphate. The downstream assay starts with free dihydroneopterin.
+  - reference_id: BiGG:iND750
+    source_locator: 'BiGG iND750 JSON, #/reactions/665 and #/reactions/664, annotation/rhea, metabolites
+      and lower_bound.'
+    source_assertion: Both reaction entries cross-reference both directions in Rhea. The signed coefficients
+      and zero lower bounds select triphosphate hydrolysis as in RHEA:25303 and monophosphate hydrolysis
+      as in RHEA:25308. The latter runs opposite to the master equation.
+  - reference_id: BiGG:iMM904
+    source_locator: '#/metabolites/412 and the dhpmp_c coefficients in reactions 397 and 396.'
+    source_assertion: The shared model species is cytosolic dhpmp_c, with formula C9H12N5O7P and charge
+      −2. The list of cross-references includes CHEBI:58762. Agreement of the formula and charge cannot
+      establish the intermediate in a yeast cell.
   coefficient: 1
-  description: This hydrolysis uses a phosphate ester with no P–O–P bond, despite the imported
-    anhydride classification. Recovery of an added monophosphate standard does not establish
-    endogenous turnover through this step.
+  description: The modeled substrate has one phosphate ester and no P–O–P bond, despite the imported anhydride
+    classification. Both reconstructions use this monophosphate in the hydrolytic direction. Recovery
+    of an added standard cannot establish turnover in yeast.
 - id: edge-012
   subject: gomodel:DIHYDRONEOPTERIN-MONO-P-DEPHOS-RXN
   predicate: part_of
@@ -1434,9 +1479,37 @@ mechanistic_edges:
     source_assertion: The study used PNPP to assay alkaline phosphatase in permeabilized cells. The buffer
       contained magnesium sulfate and EDTA. This readout does not measure activity with dihydroneopterin
       phosphates or test whether magnesium is essential.
-  description: The second protein remains unidentified. A single enzyme could participate in both
-    steps. The monophosphate spike and subsequent analytical treatment cannot assign monophosphate
-    hydrolysis to a yeast protein.
+  - reference_id: BiGG:iND750
+    source_locator: 'BiGG iND750 JSON, #/reactions/665 and #/reactions/664, metabolites, bounds and gene_reaction_rule.'
+    source_assertion: The cytosolic DNTPPA equation releases diphosphate and the monophosphate intermediate.
+      Its gene rule is empty. DNMPPA consumes the monophosphate, releasing orthophosphate and free dihydroneopterin.
+      Only DNMPPA lists YDL100C.
+  - reference_id: BiGG:iND750
+    source_locator: 'BiGG iND750 JSON, #/genes/239 and #/metabolites/658. Compare #/reactions/664.'
+    source_assertion: The model names YDL100C as GET3 with synonym ARR4 and SGD identifier S000002258.
+      The DNMPPA substrate dhpmp_c has formula C9H12N5O7P and includes a cross-reference to CHEBI:58762.
+      These annotations do not establish a substrate of the yeast protein.
+  - reference_id: BiGG:iMM904
+    source_locator: '#/reactions/397/gene_reaction_rule, #/reactions/396/gene_reaction_rule, #/genes/126
+      and #/reactions/73.'
+    source_assertion: DNTPPA has a blank gene rule. DNMPPA lists YDL100C, named GET3 with synonym ARR4
+      and SGD identifier S000002258. The separate AKP1 rule assigns YDR481C. These are reconstruction
+      choices. They do not name the two anonymous GO-CAM protein instances.
+  - reference_id: UniProtKB:Q12154
+    source_locator: 'Reviewed entry 212, #/genes/0, #/organism/taxonId, #/uniProtKBCrossReferences/45
+      and #/comments/0.'
+    source_assertion: Q12154 maps GET3, also named ARR4, to YDL100C and SGD S000002258 in S288C. The entry
+      describes an ATPase involved in delivering tail-anchored proteins to the endoplasmic reticulum.
+  - reference_id: PMID:23610396
+    source_locator: PMC3651441, final paragraph of the Introduction, Results on Figures 2 and 5 and ATPase
+      assay methods.
+    source_assertion: The authors measured hydrolysis of ATP by yeast Get3, including a comparison with
+      the Get3–Sbh1 complex. The radiolabeled substrate was ATP. These measurements cannot establish or
+      exclude hydrolysis of dihydroneopterin monophosphate.
+  description: The GO-CAM protein remains unnamed. Both reconstructions assign YDL100C (GET3, also called
+    ARR4) to DNMPPA. The Get3 study measured ATP hydrolysis by Get3 alone and in a complex with Sbh1.
+    Neither that assay nor recovery of a monophosphate standard demonstrates pterin turnover by Get3.
+    A single enzyme could still perform both hydrolyses.
   knowledge_level: prediction
 - id: edge-022
   subject: gomodel:DIHYDRONEOPTERIN-MONO-P-DEPHOS-RXN
@@ -1915,9 +1988,32 @@ mechanistic_edges:
       rdfs:label.
     source_assertion: The GO:0003934 individual uses GTP and water. Its equation gives formate, dihydroneopterin
       triphosphate and a proton.
-  description: Fol2 initiates pterin synthesis for folate production. The fol2 mutant required
-    supplementation. Either a functional replacement cyclohydrolase or provision of downstream
-    dihydroneopterin supported growth.
+  - reference_id: PMID:41091082
+    source_locator: Vashist et al., p. 1609, Figure 1B and Results directly below the panel. Tetrad methods
+      on p. 1621.
+    source_assertion: On medium containing folinic acid, W303 spores lacking FOL2 alone formed smaller
+      colonies than wild type. Spores also lacking OPT1 showed no visible growth on day three. The authors
+      report tiny colonies on day six.
+  - reference_id: DOI:10.1042/BCJ20253359
+    source_locator: Supplementary Table S3, the W303 diploid row. Table S6, strains ABC6515 and ABC6516.
+    source_assertion: The W303 cross yielded 32 tetrads. Six were parental ditypes, 20 were tetratypes
+      and six were nonparental ditypes. The table counts genotype classes. The three examples in Figure
+      1B do not provide a quantitative estimate of colony size for all spores.
+  - reference_id: PMID:41091082
+    source_locator: Printed p. 1611, Figure 3C and preceding Results paragraph. Compare A and B.
+    source_assertion: The BY4742 fol2 deletion strain carrying TEF-OPT1 grew better than the vector control
+      on supplied folinic acid, methyltetrahydrofolate and folic acid. The authors could not measure folic
+      acid uptake directly because of its low solubility.
+  - reference_id: PMID:41091082
+    source_locator: Printed p. 1611, Figure 3A and B, legend, Results on pp. 1610–1611 and Transport experiments
+      on p. 1622.
+    source_assertion: In opt1 deletion cells given folinic acid, the five-minute peak area for intracellular
+      folinic acid was about 40,000 cpm with TEF-OPT1 and 4,000 cpm with empty vector. These are estimates
+      from the plotted means. This comparison used a different strain from the fol2 growth assay.
+  description: Fol2 initiates pterin synthesis for folate production. A replacement cyclohydrolase restored
+    folate prototrophy. Supplied dihydroneopterin or folinic acid also supported mutant growth. Loss of
+    OPT1 severely impaired rescue by folinic acid in W303. Greater OPT1 expression improved growth on
+    supplied folates in a separate BY4742 comparison.
 - id: edge-031
   subject: SGD:S000005200
   predicate: enables
@@ -2148,9 +2244,22 @@ mechanistic_edges:
     source_assertion: The authors consider two explanations for access to cytosolic fructose 2,6-bisphosphate.
       The enzyme might leave the vacuole or the substrate might enter it. They do not demonstrate either
       route, and the discussion concerns a sugar phosphate.
-  description: GO-CAM places monophosphate cleavage in the cytosol. The cytoplasmic annotation of soluble
-    Pho8 and the proposed luminal location of m2 concern different observations. Neither localizes this
-    activity.
+  - reference_id: BiGG:iND750
+    source_locator: 'BiGG iND750 JSON, #/compartments/c, #/metabolites/417, 658 and 412 and #/reactions/665,
+      664 and 487.'
+    source_assertion: The model assigns the triphosphate, monophosphate and free dihydroneopterin to the
+      cytosol. All participants in DNTPPA, DNMPPA and AKP1 use that compartment. The model assignments
+      do not locate the hydrolytic activity measured in yeast extracts.
+  - reference_id: BiGG:iMM904
+    source_locator: '#/reactions/397/gene_reaction_rule, #/reactions/396/gene_reaction_rule, #/genes/126
+      and #/reactions/73.'
+    source_assertion: DNTPPA has a blank gene rule. DNMPPA lists YDL100C, named GET3 with synonym ARR4
+      and SGD identifier S000002258. The separate AKP1 rule assigns YDR481C. These are reconstruction
+      choices. They do not name the two anonymous GO-CAM protein instances.
+  description: GO-CAM, iND750 and iMM904 place monophosphate hydrolysis in the cytosol. The model gene
+    rule does not locate Get3 activity on this substrate. The cytoplasmic annotation for a soluble Pho8
+    fragment and the proposed luminal location of m2 concern different protein forms. Neither locates
+    this reaction.
   knowledge_level: prediction
 - id: edge-033
   subject: gomodel:GTP-CYCLOHYDRO-I-RXN
@@ -2603,9 +2712,21 @@ mechanistic_edges:
     source_locator: Results, AP-MS profiling of mitochondrial proteins, first paragraph and Figure 1b.
     source_assertion: The study integrated prior evidence and predictions when assigning mitochondrial compartments.
       Reuse of a previous location in the core list does not establish a new measurement of orientation.
-  description: The fol2 mutant grew on added dihydroneopterin and Fol1 cleaved the free substrate in a
-    separate assay. The processed cyclohydrolase sample cannot establish release or delivery of free
-    reduced dihydroneopterin to Fol1 in vivo.
+  - reference_id: PMID:41091082
+    source_locator: Printed p. 1611, Figure 3C and preceding Results paragraph. Compare A and B.
+    source_assertion: The BY4742 fol2 deletion strain carrying TEF-OPT1 grew better than the vector control
+      on supplied folinic acid, methyltetrahydrofolate and folic acid. The authors could not measure folic
+      acid uptake directly because of its low solubility.
+  - reference_id: PMID:41091082
+    source_locator: Printed p. 1611, Figure 3A and B, legend, Results on pp. 1610–1611 and Transport experiments
+      on p. 1622.
+    source_assertion: In opt1 deletion cells given folinic acid, the five-minute peak area for intracellular
+      folinic acid was about 40,000 cpm with TEF-OPT1 and 4,000 cpm with empty vector. These are estimates
+      from the plotted means. This comparison used a different strain from the fol2 growth assay.
+  description: The fol2 mutant grew on supplied dihydroneopterin, and Fol1 cleaved the free substrate
+    in a separate extract assay. The OPT1 comparison measured rescue by supplied folates. It did not test
+    dihydroneopterin uptake. These assays leave the release and delivery of endogenous substrate to Fol1
+    unresolved.
   knowledge_level: prediction
 - id: edge-041
   subject: SGD:S000005200
@@ -3875,9 +3996,9 @@ mechanistic_edges:
   subject: BiGG:AKP1
   predicate: part_of
   object: GO:0046656
-  description: The net conversion represents the proposed phosphate-removal interval in folate synthesis.
-    It is an alternative description of that interval and must not be added in series to the other two
-    hydrolyses.
+  description: Each reconstruction includes AKP1 alongside DNTPPA and DNMPPA. The net reaction spans the
+    same conversion of the triphosphate to free dihydroneopterin. Its phosphate balance includes the equivalent
+    of one additional diphosphate hydrolysis. The two routes are alternatives.
   evidence:
   - reference_id: BiGG:AKP1
     source_locator: '#/results/0/reaction_string, /lower_bound and /upper_bound, #/model_bigg_id and #/metabolites.'
@@ -3913,6 +4034,17 @@ mechanistic_edges:
     source_locator: ./YeastPathways_PWY-6147.json#/facts/12, /individuals/21/type, /individuals/61/type
       and /individuals/73/annotations.
     eco_code: ECO:0000245
+  - reference_id: BiGG:iND750
+    source_locator: 'BiGG iND750 JSON, #/reactions/487 and #/genes/241. Compare #/reactions/664 and #/reactions/665.'
+    source_assertion: AKP1 consumes the triphosphate and three waters, producing free dihydroneopterin,
+      three orthophosphates and two protons. It names YDR481C, or PHO8. The two separate reactions give
+      this balance only after adding hydrolysis of the released diphosphate.
+  - reference_id: BiGG:iMM904
+    source_locator: '#/reactions/397 and #/reactions/396, metabolites, lower and upper bounds and BioCyc
+      cross-references.'
+    source_assertion: The reconstruction includes a two-step route alongside AKP1. DNTPPA produces the
+      monophosphate and diphosphate. DNMPPA consumes the monophosphate and yields free dihydroneopterin
+      and orthophosphate. Both balances match the corresponding GO-CAM hydrolyses.
   knowledge_level: prediction
 - id: pho8-reference-product
   subject: Entrez:852092
@@ -4543,11 +4675,9 @@ mechanistic_edges:
   subject: UniProtKB:P11491
   predicate: enables
   object: BiGG:AKP1
-  description: The iMM904 model assigns the whole conversion to Pho8. The endogenous extract activity
-    was not assigned to a protein. Adding alkaline phosphatase after oxidation does not implicate Pho8,
-    and fractionation leaves substrate access unresolved. Activity of the engineered tail deletion and
-    the starvation response of soluble Pho8 were measured with other substrates. Neither identifies a
-    physiological pterin phosphatase.
+  description: Both iND750 and iMM904 assign the net conversion to Pho8. Neither assigns Pho8 to an individual
+    cleavage. Added alkaline phosphatase acted after oxidation. The tail deletion and soluble Pho8 experiments
+    used other substrates. The native enzyme and its access to the pterin remain unresolved.
   evidence:
   - reference_id: PMID:12221287
     source_locator: Materials and Methods, GCHI Assays, bracketed control after the oxidation
@@ -4715,6 +4845,17 @@ mechanistic_edges:
     source_assertion: Cells lacking Vps4 still formed mature membrane Pho8. During starvation the soluble
       band increased much less than in wild type. The authors attribute release of soluble Pho8 to a second,
       unidentified proteolytic activity in the vacuole.
+  - reference_id: BiGG:iND750
+    source_locator: 'BiGG iND750 JSON, #/reactions/487 and #/genes/241. Compare #/reactions/664 and #/reactions/665.'
+    source_assertion: AKP1 consumes the triphosphate and three waters, producing free dihydroneopterin,
+      three orthophosphates and two protons. It names YDR481C, or PHO8. The two separate reactions give
+      this balance only after adding hydrolysis of the released diphosphate.
+  - reference_id: BiGG:iMM904
+    source_locator: '#/reactions/397/gene_reaction_rule, #/reactions/396/gene_reaction_rule, #/genes/126
+      and #/reactions/73.'
+    source_assertion: DNTPPA has a blank gene rule. DNMPPA lists YDL100C, named GET3 with synonym ARR4
+      and SGD identifier S000002258. The separate AKP1 rule assigns YDR481C. These are reconstruction
+      choices. They do not name the two anonymous GO-CAM protein instances.
   knowledge_level: prediction
 - id: akp1-cytosol
   subject: BiGG:AKP1
@@ -6267,6 +6408,38 @@ references:
   source_version: Reviewed S288C entry version 214, sequence version 1. Retrieved 2026-12-28. The accession
     identifies the reference gene product. The assay strains are specified separately.
   source_sha256: 1c21ec9d43901eb7299891de3aecd4f1cc9756e005906c44ccc47152fce1a509
+- id: BiGG:iND750
+  title: BiGG Models, Saccharomyces cerevisiae iND750 reconstruction
+  url: https://bigg.ucsd.edu/static/models/iND750.json
+  source_version: BiGG model JSON, retrieved 2026-12-29. The zero-based reaction indices are 665 for
+    DNTPPA, 664 for DNMPPA and 487 for AKP1. The three entries give alternative routes for phosphate
+    removal. Gene rules are model assignments.
+  source_sha256: 878997a0a205e9a559642142c5085dcbd1d1e05b116c60032783e539b6ea39dd
+- id: UniProtKB:Q12154
+  title: UniProtKB Q12154, ATPase GET3 in Saccharomyces cerevisiae S288C
+  url: https://rest.uniprot.org/uniprotkb/Q12154.json
+  source_version: Reviewed entry version 212, sequence version 1. The entry links GET3, ARR4 and YDL100C
+    to SGD S000002258. Its protein targeting annotation concerns a separate activity.
+  source_sha256: 335bcfb7efc1db7f4faba9797a9651e495f3d777a878499d5a1f61b84ff2e0b8
+- id: PMID:23610396
+  title: Precise timing of ATPase activation drives targeting of tail-anchored proteins
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3651441/
+  source_version: Full article in PMC3651441, DOI 10.1073/pnas.1222054110. Figures 2 and 5 and the ATPase
+    assay methods describe yeast Get3. The assay used ATP.
+  source_sha256: 8997c061d9d80ee50b5880867db718b28ec150715eda08ec3e786ffeff7af277
+- id: PMID:41091082
+  title: Plasma membrane folate transport in fungi and plants is mediated by members of the oligopeptide
+    transporter (OPT) family
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12687453/
+  source_version: Published PDF in PMC12687453, version 1, pp. 1607–1625. Figures 1B and 3C compare
+    growth in different yeast backgrounds. Figure 3A measures intracellular folates in a separate strain.
+  source_sha256: b9f8ed77d39abf12ec5b024ecc529fb22d87d4b4c9cf75f6ffcac86e440f6b53
+- id: DOI:10.1042/BCJ20253359
+  title: Vashist et al., supplementary tables for the yeast folate transport study
+  url: https://pmc-oa-opendata.s3.amazonaws.com/PMC12687453.1/bcj-482-21-BCJ20253359-s001.docx
+  source_version: Online supplementary material 1 for PMID 41091082. The DOCX file bcj-482-21-BCJ20253359-s001.docx
+    in PMC12687453 contains the tetrad counts in Table S3 and the strain list in Table S6.
+  source_sha256: 9f5ece6c902ee2511014effe7b4b6c4fe182a3b8be0d87b2a88039880f2c841d
 curation_history:
 - timestamp: '2026-10-05T06:05:08Z'
   curator: Codex
