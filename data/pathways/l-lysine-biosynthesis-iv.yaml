@@ -89,6 +89,18 @@ description: 'In S. cerevisiae, Lys20 and Lys21 form homocitrate and respond to 
   NAD recycling during lysine synthesis remains unknown.
 
 
+  One proposed cycle exports malate from the peroxisome. Cytosolic Mdh2 oxidizes it with NAD and the
+  oxaloacetate returns for Mdh3 to reduce. This would allow Lys1 to keep using NAD without moving
+  the cofactor across the membrane. The direction proposed for cytosolic Mdh2 is opposite to its
+  possible role inside the peroxisome.
+
+
+  After yeast switched from ethanol to glucose, whole-cell Mdh2 abundance fell about 5.6-fold over
+  two hours. Mdh3 and Lys1 changed less. The Mdh2 signal still exceeded that in cells grown
+  continuously on glucose. These protein measurements leave open how much of the proposed cycle
+  operates during lysine synthesis.
+
+
   Mdh3 and Gpd1 could each regenerate peroxisomal NAD for Lys1. Growth improved with either of the
   corresponding D. hansenii enzymes. A separate rescue with the D. hansenii carrier Pmp47 has an
   uncertain strain assignment. The experiments did not trace cofactor transfer. The S288C identifiers
@@ -329,6 +341,9 @@ participants:
 - id: UniProtKB:Q12425
   label: Iron-sulfur assembly protein 2
   category: protein
+- id: CHEBI:17234
+  label: glucose
+  category: small_molecule
 reactions:
 - id: gomodel:1.5.1.7-RXN
   label: saccharopine dehydrogenase (NAD+, L-lysine-forming) activity
@@ -373,6 +388,10 @@ reactions:
   direction: left_to_right
 - id: RHEA:21434
   label: oxaloacetate + NADH + H(+) => (S)-malate + NAD(+)
+  category: molecular_activity
+  direction: left_to_right
+- id: RHEA:21433
+  label: (S)-malate + NAD(+) => oxaloacetate + NADH + H(+)
   category: molecular_activity
   direction: left_to_right
 mechanistic_edges:
@@ -10008,7 +10027,8 @@ mechanistic_edges:
   predicate: has_input
   object: CHEBI:16452
   description: Oxaloacetate accepts reducing equivalents from NADH in the Mdh3 reaction as drawn for NAD
-    regeneration.
+    regeneration. The model supplies this substrate by return of cytosolic oxaloacetate. The route across
+    the membrane remains uncertain.
   evidence:
   - reference_id: RHEA:21434
     source_locator: Rhea 142 RDF, rh:21434 rh:substrates rh:21432_R, rh:contains1 rh:Participant_21432_compound_5219,
@@ -10031,6 +10051,17 @@ mechanistic_edges:
     source_assertion: The authors propose two alternative reactions for oxidizing peroxisomal NADH. Mdh3
       reduces oxaloacetate and Gpd1 reduces dihydroxyacetone phosphate. The cytosolic enzyme in the glycerol
       phosphate cycle could be Gpd1 or Gpd2.
+  - reference_id: PMID:28928432
+    source_locator: Figure 1A and B, compartment boundary and upper malate pair.
+    source_assertion: The proposed cycle uses Mdh3 to reduce peroxisomal oxaloacetate. Malate leaves the
+      peroxisome. In the cytosol Mdh2 oxidizes malate with NAD, and oxaloacetate returns. The figure connects
+      Lys1 to a generic redox pair and depicts exchange of metabolites across the membrane.
+  - reference_id: PMID:43182557
+    source_locator: Page 6, Figure 5A–B and Results on the malate and oxaloacetate shuttle.
+    source_assertion: Removing Pex11 lowered oleate oxidation in the absence of Gpd1 but made little difference
+      in the absence of Mdh3. Expression of D. hansenii Pmp47 restored oxidation in the pex11 pex25 double
+      deletion. The assay reports fatty acid oxidation and does not trace either dicarboxylate.
+    assay_taxon: NCBITaxon:4932
   coefficient: 1
 - id: yeast-mdh3-nadh
   subject: RHEA:21434
@@ -10094,7 +10125,8 @@ mechanistic_edges:
   predicate: has_output
   object: CHEBI:15589
   description: The (S)-malate product is the reduced member of this pair in the Mdh3 reaction as drawn
-    for NAD regeneration.
+    for NAD regeneration. Malate could carry reducing equivalents out of the peroxisome. The whole-cell
+    oxidation assays did not follow that movement.
   evidence:
   - reference_id: RHEA:21434
     source_locator: Rhea 142 RDF, rh:21434 rh:products rh:21432_L, rh:contains1 rh:Participant_21432_compound_3953,
@@ -10117,6 +10149,17 @@ mechanistic_edges:
     source_assertion: The authors propose two alternative reactions for oxidizing peroxisomal NADH. Mdh3
       reduces oxaloacetate and Gpd1 reduces dihydroxyacetone phosphate. The cytosolic enzyme in the glycerol
       phosphate cycle could be Gpd1 or Gpd2.
+  - reference_id: PMID:28928432
+    source_locator: Figure 1A and B, compartment boundary and upper malate pair.
+    source_assertion: The proposed cycle uses Mdh3 to reduce peroxisomal oxaloacetate. Malate leaves the
+      peroxisome. In the cytosol Mdh2 oxidizes malate with NAD, and oxaloacetate returns. The figure connects
+      Lys1 to a generic redox pair and depicts exchange of metabolites across the membrane.
+  - reference_id: PMID:43182557
+    source_locator: Page 6, Figure 5A–B and Results on the malate and oxaloacetate shuttle.
+    source_assertion: Removing Pex11 lowered oleate oxidation in the absence of Gpd1 but made little difference
+      in the absence of Mdh3. Expression of D. hansenii Pmp47 restored oxidation in the pex11 pex25 double
+      deletion. The assay reports fatty acid oxidation and does not trace either dicarboxylate.
+    assay_taxon: NCBITaxon:4932
   coefficient: 1
 - id: yeast-mdh3-nad
   subject: RHEA:21434
@@ -11660,9 +11703,10 @@ mechanistic_edges:
   subject: RHEA:21434
   predicate: provides_input_for
   object: gomodel:1.5.1.7-RXN
-  description: Mdh3 could regenerate NAD for Lys1 in peroxisomes. The gpd1 single deletion grew well
-    without supplied lysine. Mdh3 from D. hansenii improved growth of the double mutant. Neither
-    result traces NAD from the native malate reaction to Lys1.
+  description: Mdh3 could regenerate NAD for Lys1 in peroxisomes. The gpd1 single deletion grew well without
+    supplied lysine. Mdh3 from D. hansenii improved growth of the double mutant. Neither result traces
+    NAD from the native malate reaction to Lys1. Mdh3 changed less than Mdh2 during glucose recovery.
+    Neither signal resolves the NAD available to Lys1.
   evidence:
   - reference_id: PMID:33177075
     source_locator: Figure 3E, native Mdh2 in mdh3 deletion cells, and Discussion on NAD recycling.
@@ -11791,6 +11835,31 @@ mechanistic_edges:
     source_assertion: The diagram places homocitrate, oxoadipate and saccharopine on paths across organelle
       boundaries. It identifies no transporter for these arrows. Panel B proposes exchange of small metabolites
       to move reducing equivalents.
+  - reference_id: PMID:28928432
+    source_locator: Figure 1A and B, compartment boundary and upper malate pair.
+    source_assertion: The proposed cycle uses Mdh3 to reduce peroxisomal oxaloacetate. Malate leaves the
+      peroxisome. In the cytosol Mdh2 oxidizes malate with NAD, and oxaloacetate returns. The figure connects
+      Lys1 to a generic redox pair and depicts exchange of metabolites across the membrane.
+  - reference_id: PMID:28928432
+    source_locator: Figure 3A and C, Figure 4B and Discussion comparing glucose and oleate.
+    source_assertion: On glucose without added lysine, loss of both Mdh3 and Gpd1 slowed growth and raised
+      the saccharopine to lysine ratio. The authors discuss Mdh2 induction on oleate. The glucose comparison
+      does not measure flux through cytosolic Mdh2.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:33288721
+    source_locator: Dataset S2, Supp Table 2, rows 556, 890 and 1632. Wild-type ethanol columns E/O/S
+      and two-hour recovery columns L/Z/AH.
+    source_assertion: Exponentiating the difference in mean log₂ intensities gives ethanol to recovery
+      ratios of 5.58 for Mdh2, 1.32 for Mdh3 and 1.13 for Lys1. These within-protein comparisons do not
+      quantify compartmental pools or enzyme activity.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:33288721
+    source_locator: Methods for yeast growth, sample preparation and analysis of proteomic data. Compare
+      Figure 3A with Figure 4C.
+    source_assertion: The recovery experiment used whole cells returned to rich glucose medium. The authors
+      report cross-run normalization and replacement of missing values in the analysis. A recovery time
+      point and a culture never starved of glucose represent different conditions.
+    assay_taxon: NCBITaxon:4932
   knowledge_level: prediction
 - id: yeast-lys1-nadh-for-mdh3
   subject: gomodel:1.5.1.7-RXN
@@ -11909,9 +11978,10 @@ mechanistic_edges:
   subject: RHEA:11094
   predicate: provides_input_for
   object: gomodel:1.5.1.7-RXN
-  description: Gpd1 could regenerate peroxisomal NAD for Lys1. The mdh3 single deletion grew well
-    without added lysine. Gpd1-GFP improved growth of the double deletion and lowered the cellular
-    saccharopine to lysine ratio. The experiments did not measure transfer of NAD to Lys1.
+  description: Gpd1 could regenerate peroxisomal NAD for Lys1. The mdh3 single deletion grew well without
+    added lysine. Gpd1-GFP improved growth of the double deletion and lowered the cellular saccharopine
+    to lysine ratio. The experiments did not measure transfer of NAD to Lys1. The whole-cell Gpd1 signal
+    changed little over two hours of glucose recovery in a separate experiment.
   evidence:
   - reference_id: PMID:28928432
     source_locator: Figure 4B, C and E. Compare the bottom bar in B, the GPD1-GFP row in C and the two lower
@@ -12075,6 +12145,19 @@ mechanistic_edges:
     source_locator: Figure S1D on p. 6 and the legend on p. 2. Panel E is a summary diagram.
     source_assertion: In gpd1 cells the Gpd1 reporter missing its N-terminal signal showed puncta with
       plasmid-borne wild-type Gpd1. Without a partner or with the R270E partner the signal was diffuse.
+  - reference_id: PMID:33288721
+    source_locator: Dataset S2, Supp Table 2, rows 1632, 1633 and 2636, E/O/S and L/Z/AH.
+    source_assertion: The wild-type ethanol to two-hour recovery ratios from the mean log₂ signals were
+      1.13 for Lys1, 1.07 for Lys9 and 1.02 for Gpd1. The study did not test how much NAD either shuttle
+      supplied to Lys1.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:33288721
+    source_locator: Methods for yeast growth, sample preparation and analysis of proteomic data. Compare
+      Figure 3A with Figure 4C.
+    source_assertion: The recovery experiment used whole cells returned to rich glucose medium. The authors
+      report cross-run normalization and replacement of missing values in the analysis. A recovery time
+      point and a culture never starved of glucose represent different conditions.
+    assay_taxon: NCBITaxon:4932
   knowledge_level: prediction
 - id: yeast-lys1-nadh-for-gpd1
   subject: gomodel:1.5.1.7-RXN
@@ -14750,7 +14833,8 @@ mechanistic_edges:
   predicate: located_in
   object: GO:0005829
   description: Yeast Mdh2 has a cytosolic pool. Most of the signal remained in light fractions even when
-    loss of Mdh3 displaced the peroxisomal pool.
+    loss of Mdh3 displaced the peroxisomal pool. The cytosolic pool is a candidate for malate oxidation.
+    The glucose recovery study measured total protein across compartments.
   evidence:
   - reference_id: UniProtKB:P22133
     source_locator: '#/primaryAccession, #/genes/0, #/organism/taxonId, #/uniProtKBCrossReferences/21
@@ -14775,6 +14859,30 @@ mechanistic_edges:
     source_assertion: Antibody 3 targets the first 14 residues of Mdh2. The terminal cysteine of the immunogen
       was added for conjugation. In oleate-grown cells the band persisted after deletion of MDH1 or MDH3
       and disappeared after deletion of MDH2.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:28928432
+    source_locator: Figure 1A and B, compartment boundary and upper malate pair.
+    source_assertion: The proposed cycle uses Mdh3 to reduce peroxisomal oxaloacetate. Malate leaves the
+      peroxisome. In the cytosol Mdh2 oxidizes malate with NAD, and oxaloacetate returns. The figure connects
+      Lys1 to a generic redox pair and depicts exchange of metabolites across the membrane.
+  - reference_id: PMID:33177075
+    source_locator: Figure 3E and Figure 1C–D, fractionation and the Pgk1 control.
+    source_assertion: Native Mdh2 persisted in light fractions when loss of Mdh3 eliminated its peroxisomal
+      peak. Mdh2–GFP also appeared in the soluble fraction. These measurements support a cytosolic pool
+      alongside the peroxisomal pool.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:33288721
+    source_locator: Table 1, yeast growth methods and Figure 4C with accompanying Results.
+    source_assertion: In BY4741 derivatives shifted to glucose after 19 hours on ethanol, the authors
+      report about a 5.7-fold decrease in Mdh2 protein over two hours. Loss of Gid4 or the Gid2 K365A
+      substitution attenuated the decline. The assay measured whole-cell abundance.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:33288721
+    source_locator: Methods for yeast growth, sample preparation and analysis of proteomic data. Compare
+      Figure 3A with Figure 4C.
+    source_assertion: The recovery experiment used whole cells returned to rich glucose medium. The authors
+      report cross-run normalization and replacement of missing values in the analysis. A recovery time
+      point and a culture never starved of glucose represent different conditions.
     assay_taxon: NCBITaxon:4932
 - id: lysine-mdh2-peroxisome
   subject: SGD:S000005486
@@ -14992,6 +15100,7 @@ mechanistic_edges:
   object: RHEA:21434
   description: Mdh2 may contribute to oxaloacetate reduction in peroxisomes. The proposal concerns NAD
     recycling during fatty acid oxidation. The contribution of Mdh2 to NAD supply for Lys1 is unknown.
+    This proposed reduction is opposite to malate oxidation by cytosolic Mdh2 in the shuttle model.
   evidence:
   - reference_id: PMID:33177075
     source_locator: Discussion on Mdh2 and NAD recycling after Figure 5. Compare Figure 5B.
@@ -15022,6 +15131,30 @@ mechanistic_edges:
     source_assertion: The reductive direction of the malate dehydrogenase reaction consumes oxaloacetate,
       NADH and a proton and produces (S)-malate and NAD. The chemical direction alone does not specify
       an isozyme.
+  - reference_id: PMID:28928432
+    source_locator: Figure 1A and B, compartment boundary and upper malate pair.
+    source_assertion: The proposed cycle uses Mdh3 to reduce peroxisomal oxaloacetate. Malate leaves the
+      peroxisome. In the cytosol Mdh2 oxidizes malate with NAD, and oxaloacetate returns. The figure connects
+      Lys1 to a generic redox pair and depicts exchange of metabolites across the membrane.
+  - reference_id: RHEA:21433
+    source_locator: Rhea 142, rh:21432 rh:directionalReaction rh:21433, rh:substrates rh:21432_L and rh:products
+      rh:21432_R.
+    source_assertion: Direction 21433 oxidizes (S)-malate with NAD to oxaloacetate, NADH and a hydron.
+      It reverses all five terms of 21434. The two equations balance separately. In the proposed cycle
+      the cofactors are in different compartments.
+  - reference_id: PMID:33288721
+    source_locator: Dataset S2, Supp Table 2, rows 556, 890 and 1632. Wild-type ethanol columns E/O/S
+      and two-hour recovery columns L/Z/AH.
+    source_assertion: Exponentiating the difference in mean log₂ intensities gives ethanol to recovery
+      ratios of 5.58 for Mdh2, 1.32 for Mdh3 and 1.13 for Lys1. These within-protein comparisons do not
+      quantify compartmental pools or enzyme activity.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:12730240
+    source_locator: MED abstract, minimal medium complementation and comparison of purified enzymes.
+    source_assertion: Purified Mdh2 and the variant lacking 12 N-terminal residues had similar kinetic
+      properties. The truncated form failed to restore growth on minimal ethanol or acetate medium in
+      the deletion strain. The study does not measure NAD supply to Lys1.
+    assay_taxon: NCBITaxon:4932
   knowledge_level: prediction
 - id: lysine-lys14-lys1-rna
   subject: Entrez:851598
@@ -15837,6 +15970,398 @@ mechanistic_edges:
       source_locator: Replacement Figure 3E, G-ISA2 pair, Gal and Glc columns
       source_assertion: The Isa2 signal declined on glucose. The corrected panel retains bands for Aco1,
         Lys4-HA and Por1 in both lanes. The blot alone cannot quantify cluster occupancy.
+- id: lysine-malate-oxidation-malate
+  subject: RHEA:21433
+  predicate: has_input
+  object: CHEBI:15589
+  description: Malate oxidation consumes one (S)-malate. The proposed shuttle supplies it from peroxisomal
+    oxaloacetate reduction.
+  evidence:
+  - reference_id: RHEA:21433
+    source_locator: Rhea 142 RDF, rh:21433 rh:substrates rh:21432_L, rh:contains1 rh:Participant_21432_compound_3953,
+      rh:compound rh:Compound_3953, rh:chebi CHEBI:15589.
+    source_assertion: The substrates side contains one (S)-malate(2-) (CHEBI:15589). Its formula is
+      C4H4O5 and its charge is -2.
+  - reference_id: RHEA:21433
+    source_locator: Rhea 142, rh:21432 rh:directionalReaction rh:21433, rh:substrates rh:21432_L and
+      rh:products rh:21432_R.
+    source_assertion: Direction 21433 oxidizes (S)-malate with NAD to oxaloacetate, NADH and a hydron.
+      It reverses all five terms of 21434. The two equations balance separately. In the proposed cycle
+      the cofactors are in different compartments.
+  - reference_id: PMID:28928432
+    source_locator: Figure 1A and B, compartment boundary and upper malate pair.
+    source_assertion: The proposed cycle uses Mdh3 to reduce peroxisomal oxaloacetate. Malate leaves
+      the peroxisome. In the cytosol Mdh2 oxidizes malate with NAD, and oxaloacetate returns. The figure
+      connects Lys1 to a generic redox pair and depicts exchange of metabolites across the membrane.
+  coefficient: 1
+- id: lysine-malate-oxidation-nad
+  subject: RHEA:21433
+  predicate: has_input
+  object: CHEBI:57540
+  description: One NAD accepts reducing equivalents from malate. The oxidized cofactor in this step
+    belongs to the proposed cytosolic pool.
+  evidence:
+  - reference_id: RHEA:21433
+    source_locator: Rhea 142 RDF, rh:21433 rh:substrates rh:21432_L, rh:contains1 rh:Participant_21432_compound_3484,
+      rh:compound rh:Compound_3484, rh:chebi CHEBI:57540.
+    source_assertion: The substrates side contains one NAD(1-) (CHEBI:57540). Its formula is C21H26N7O14P2
+      and its charge is -1.
+  - reference_id: RHEA:21433
+    source_locator: Rhea 142, rh:21432 rh:directionalReaction rh:21433, rh:substrates rh:21432_L and
+      rh:products rh:21432_R.
+    source_assertion: Direction 21433 oxidizes (S)-malate with NAD to oxaloacetate, NADH and a hydron.
+      It reverses all five terms of 21434. The two equations balance separately. In the proposed cycle
+      the cofactors are in different compartments.
+  - reference_id: PMID:28928432
+    source_locator: Figure 1A and B, compartment boundary and upper malate pair.
+    source_assertion: The proposed cycle uses Mdh3 to reduce peroxisomal oxaloacetate. Malate leaves
+      the peroxisome. In the cytosol Mdh2 oxidizes malate with NAD, and oxaloacetate returns. The figure
+      connects Lys1 to a generic redox pair and depicts exchange of metabolites across the membrane.
+  coefficient: 1
+- id: lysine-malate-oxidation-oxaloacetate
+  subject: RHEA:21433
+  predicate: has_output
+  object: CHEBI:16452
+  description: The four-carbon product is oxaloacetate. Its return to the peroxisome is a separate prediction.
+  evidence:
+  - reference_id: RHEA:21433
+    source_locator: Rhea 142 RDF, rh:21433 rh:products rh:21432_R, rh:contains1 rh:Participant_21432_compound_5219,
+      rh:compound rh:Compound_5219, rh:chebi CHEBI:16452.
+    source_assertion: The products side contains one oxaloacetate(2-) (CHEBI:16452). Its formula is
+      C4H2O5 and its charge is -2.
+  - reference_id: RHEA:21433
+    source_locator: Rhea 142, rh:21432 rh:directionalReaction rh:21433, rh:substrates rh:21432_L and
+      rh:products rh:21432_R.
+    source_assertion: Direction 21433 oxidizes (S)-malate with NAD to oxaloacetate, NADH and a hydron.
+      It reverses all five terms of 21434. The two equations balance separately. In the proposed cycle
+      the cofactors are in different compartments.
+  - reference_id: PMID:28928432
+    source_locator: Figure 1A and B, compartment boundary and upper malate pair.
+    source_assertion: The proposed cycle uses Mdh3 to reduce peroxisomal oxaloacetate. Malate leaves
+      the peroxisome. In the cytosol Mdh2 oxidizes malate with NAD, and oxaloacetate returns. The figure
+      connects Lys1 to a generic redox pair and depicts exchange of metabolites across the membrane.
+  coefficient: 1
+- id: lysine-malate-oxidation-nadh
+  subject: RHEA:21433
+  predicate: has_output
+  object: CHEBI:57945
+  description: The chemical reaction produces one NADH. The model regenerates NAD inside the peroxisome
+    while reducing NAD in the cytosol.
+  evidence:
+  - reference_id: RHEA:21433
+    source_locator: Rhea 142 RDF, rh:21433 rh:products rh:21432_R, rh:contains1 rh:Participant_21432_compound_1650,
+      rh:compound rh:Compound_1650, rh:chebi CHEBI:57945.
+    source_assertion: The products side contains one NADH(2-) (CHEBI:57945). Its formula is C21H27N7O14P2
+      and its charge is -2.
+  - reference_id: RHEA:21433
+    source_locator: Rhea 142, rh:21432 rh:directionalReaction rh:21433, rh:substrates rh:21432_L and
+      rh:products rh:21432_R.
+    source_assertion: Direction 21433 oxidizes (S)-malate with NAD to oxaloacetate, NADH and a hydron.
+      It reverses all five terms of 21434. The two equations balance separately. In the proposed cycle
+      the cofactors are in different compartments.
+  - reference_id: PMID:28928432
+    source_locator: Figure 1A and B, compartment boundary and upper malate pair.
+    source_assertion: The proposed cycle uses Mdh3 to reduce peroxisomal oxaloacetate. Malate leaves
+      the peroxisome. In the cytosol Mdh2 oxidizes malate with NAD, and oxaloacetate returns. The figure
+      connects Lys1 to a generic redox pair and depicts exchange of metabolites across the membrane.
+  coefficient: 1
+- id: lysine-malate-oxidation-hydron
+  subject: RHEA:21433
+  predicate: has_output
+  object: CHEBI:15378
+  description: A hydron balances the chosen ionic forms. This term describes the chemical equation and
+    does not identify a proton transport step.
+  evidence:
+  - reference_id: RHEA:21433
+    source_locator: Rhea 142 RDF, rh:21433 rh:products rh:21432_R, rh:contains1 rh:Participant_21432_compound_3249,
+      rh:compound rh:Compound_3249, rh:chebi CHEBI:15378.
+    source_assertion: The products side contains one hydron (CHEBI:15378). Its formula is H and its
+      charge is +1.
+  - reference_id: RHEA:21433
+    source_locator: Rhea 142, rh:21432 rh:directionalReaction rh:21433, rh:substrates rh:21432_L and
+      rh:products rh:21432_R.
+    source_assertion: Direction 21433 oxidizes (S)-malate with NAD to oxaloacetate, NADH and a hydron.
+      It reverses all five terms of 21434. The two equations balance separately. In the proposed cycle
+      the cofactors are in different compartments.
+  coefficient: 1
+- id: lysine-mdh2-malate-oxidation
+  subject: SGD:S000005486
+  predicate: enables
+  object: RHEA:21433
+  description: Mdh2 can catalyze the reversible reaction. Its proposed role here is oxidation of malate
+    supplied by the peroxisome. Whole-cell measurements cannot establish this direction during lysine
+    synthesis.
+  evidence:
+  - reference_id: UniProtKB:P22133
+    source_locator: '#/comments/1/reaction and #/uniProtKBCrossReferences/21 and /41.'
+    source_assertion: The S288C entry links MDH2 to SGD:S000005486 and the reversible malate reaction
+      21432. The catalytic annotation uses rule PRU10004. The separate SGD annotation of NAD-dependent
+      malate dehydrogenase activity cites a direct assay in PMID 1986231.
+  - reference_id: PMID:1986231
+    source_locator: MED abstract, purification, complementation and disruptions.
+    source_assertion: The authors isolated a major nonmitochondrial malate dehydrogenase from acetate-grown
+      yeast and identified MDH2 through complementation. This establishes enzyme identity without measuring
+      malate oxidation during lysine synthesis.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:12730240
+    source_locator: MED abstract, minimal medium complementation and comparison of purified enzymes.
+    source_assertion: Purified Mdh2 and the variant lacking 12 N-terminal residues had similar kinetic
+      properties. The truncated form failed to restore growth on minimal ethanol or acetate medium in
+      the deletion strain. The study does not measure NAD supply to Lys1.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:28928432
+    source_locator: Figure 1A and B, compartment boundary and upper malate pair.
+    source_assertion: The proposed cycle uses Mdh3 to reduce peroxisomal oxaloacetate. Malate leaves
+      the peroxisome. In the cytosol Mdh2 oxidizes malate with NAD, and oxaloacetate returns. The figure
+      connects Lys1 to a generic redox pair and depicts exchange of metabolites across the membrane.
+  - reference_id: PMID:28928432
+    source_locator: Figure 3A and C, Figure 4B and Discussion comparing glucose and oleate.
+    source_assertion: On glucose without added lysine, loss of both Mdh3 and Gpd1 slowed growth and
+      raised the saccharopine to lysine ratio. The authors discuss Mdh2 induction on oleate. The glucose
+      comparison does not measure flux through cytosolic Mdh2.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:43182557
+    source_locator: Figure 1A legend, introduction on the two NAD shuttles and repeated Figure 1A text
+      on p. 9.
+    source_assertion: The Figure 1A legend on p. 2 pairs Mdh3 with Mdh1. The introduction and the repeated
+      Figure 1A text on p. 9 pair Mdh3 with Mdh2. The deletion and rescue experiments in Figure 5 do
+      not identify the cytosolic isozyme.
+  - reference_id: PMID:33288721
+    source_locator: Table 1, yeast growth methods and Figure 4C with accompanying Results.
+    source_assertion: In BY4741 derivatives shifted to glucose after 19 hours on ethanol, the authors
+      report about a 5.7-fold decrease in Mdh2 protein over two hours. Loss of Gid4 or the Gid2 K365A
+      substitution attenuated the decline. The assay measured whole-cell abundance.
+    assay_taxon: NCBITaxon:4932
+  knowledge_level: prediction
+- id: lysine-malate-oxidation-cytosol
+  subject: RHEA:21433
+  predicate: occurs_in
+  object: GO:0005829
+  description: The model places malate oxidation in the cytosol. Soluble Mdh2 supports this assignment,
+    but some Mdh2 also enters peroxisomes. The protein measurements after glucose addition did not resolve
+    these pools.
+  evidence:
+  - reference_id: PMID:28928432
+    source_locator: Figure 1A and B, compartment boundary and upper malate pair.
+    source_assertion: The proposed cycle uses Mdh3 to reduce peroxisomal oxaloacetate. Malate leaves
+      the peroxisome. In the cytosol Mdh2 oxidizes malate with NAD, and oxaloacetate returns. The figure
+      connects Lys1 to a generic redox pair and depicts exchange of metabolites across the membrane.
+  - reference_id: PMID:33177075
+    source_locator: Figure 3E and Figure 1C–D, fractionation and the Pgk1 control.
+    source_assertion: Native Mdh2 persisted in light fractions when loss of Mdh3 eliminated its peroxisomal
+      peak. Mdh2–GFP also appeared in the soluble fraction. These measurements support a cytosolic pool
+      alongside the peroxisomal pool.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:43182557
+    source_locator: Figure 1A legend, introduction on the two NAD shuttles and repeated Figure 1A text
+      on p. 9.
+    source_assertion: The Figure 1A legend on p. 2 pairs Mdh3 with Mdh1. The introduction and the repeated
+      Figure 1A text on p. 9 pair Mdh3 with Mdh2. The deletion and rescue experiments in Figure 5 do
+      not identify the cytosolic isozyme.
+  - reference_id: PMID:33288721
+    source_locator: Table 1, yeast growth methods and Figure 4C with accompanying Results.
+    source_assertion: In BY4741 derivatives shifted to glucose after 19 hours on ethanol, the authors
+      report about a 5.7-fold decrease in Mdh2 protein over two hours. Loss of Gid4 or the Gid2 K365A
+      substitution attenuated the decline. The assay measured whole-cell abundance.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:33288721
+    source_locator: Methods for yeast growth, sample preparation and analysis of proteomic data. Compare
+      Figure 3A with Figure 4C.
+    source_assertion: The recovery experiment used whole cells returned to rich glucose medium. The
+      authors report cross-run normalization and replacement of missing values in the analysis. A recovery
+      time point and a culture never starved of glucose represent different conditions.
+    assay_taxon: NCBITaxon:4932
+  knowledge_level: prediction
+- id: lysine-peroxisome-malate-export
+  subject: RHEA:21434
+  predicate: provides_input_for
+  object: RHEA:21433
+  description: Peroxisomal reduction would supply (S)-malate (CHEBI:15589) to the cytosolic oxidation
+    step. The Pex11 and Pex25 phenotypes on oleate do not establish malate export during lysine synthesis.
+  evidence:
+  - reference_id: PMID:28928432
+    source_locator: Figure 1A and B, compartment boundary and upper malate pair.
+    source_assertion: The proposed cycle uses Mdh3 to reduce peroxisomal oxaloacetate. Malate leaves
+      the peroxisome. In the cytosol Mdh2 oxidizes malate with NAD, and oxaloacetate returns. The figure
+      connects Lys1 to a generic redox pair and depicts exchange of metabolites across the membrane.
+  - reference_id: RHEA:21433
+    source_locator: Rhea 142, rh:21432 rh:directionalReaction rh:21433, rh:substrates rh:21432_L and
+      rh:products rh:21432_R.
+    source_assertion: Direction 21433 oxidizes (S)-malate with NAD to oxaloacetate, NADH and a hydron.
+      It reverses all five terms of 21434. The two equations balance separately. In the proposed cycle
+      the cofactors are in different compartments.
+  - reference_id: RHEA:21433
+    source_locator: Rhea 142 RDF, rh:21433 rh:substrates rh:21432_L, rh:contains1 rh:Participant_21432_compound_3953,
+      rh:compound rh:Compound_3953, rh:chebi CHEBI:15589.
+    source_assertion: The substrates side contains one (S)-malate(2-) (CHEBI:15589). Its formula is
+      C4H4O5 and its charge is -2.
+  - reference_id: PMID:43182557
+    source_locator: Page 6, Figure 5A–B and Results on the malate and oxaloacetate shuttle.
+    source_assertion: Removing Pex11 lowered oleate oxidation in the absence of Gpd1 but made little
+      difference in the absence of Mdh3. Expression of D. hansenii Pmp47 restored oxidation in the pex11
+      pex25 double deletion. The assay reports fatty acid oxidation and does not trace either dicarboxylate.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:28928432
+    source_locator: Figure 3A and C, Figure 4B and Discussion comparing glucose and oleate.
+    source_assertion: On glucose without added lysine, loss of both Mdh3 and Gpd1 slowed growth and
+      raised the saccharopine to lysine ratio. The authors discuss Mdh2 induction on oleate. The glucose
+      comparison does not measure flux through cytosolic Mdh2.
+    assay_taxon: NCBITaxon:4932
+  knowledge_level: prediction
+- id: lysine-oxaloacetate-return
+  subject: RHEA:21433
+  predicate: provides_input_for
+  object: RHEA:21434
+  description: The proposed return of oxaloacetate (CHEBI:16452) would replenish substrate for peroxisomal
+    reduction. The transport protein and the flux supporting Lys1 remain uncertain.
+  evidence:
+  - reference_id: PMID:28928432
+    source_locator: Figure 1A and B, compartment boundary and upper malate pair.
+    source_assertion: The proposed cycle uses Mdh3 to reduce peroxisomal oxaloacetate. Malate leaves
+      the peroxisome. In the cytosol Mdh2 oxidizes malate with NAD, and oxaloacetate returns. The figure
+      connects Lys1 to a generic redox pair and depicts exchange of metabolites across the membrane.
+  - reference_id: RHEA:21433
+    source_locator: Rhea 142, rh:21432 rh:directionalReaction rh:21433, rh:substrates rh:21432_L and
+      rh:products rh:21432_R.
+    source_assertion: Direction 21433 oxidizes (S)-malate with NAD to oxaloacetate, NADH and a hydron.
+      It reverses all five terms of 21434. The two equations balance separately. In the proposed cycle
+      the cofactors are in different compartments.
+  - reference_id: RHEA:21433
+    source_locator: Rhea 142 RDF, rh:21433 rh:products rh:21432_R, rh:contains1 rh:Participant_21432_compound_5219,
+      rh:compound rh:Compound_5219, rh:chebi CHEBI:16452.
+    source_assertion: The products side contains one oxaloacetate(2-) (CHEBI:16452). Its formula is
+      C4H2O5 and its charge is -2.
+  - reference_id: PMID:43182557
+    source_locator: Page 6, Figure 5A–B and Results on the malate and oxaloacetate shuttle.
+    source_assertion: Removing Pex11 lowered oleate oxidation in the absence of Gpd1 but made little
+      difference in the absence of Mdh3. Expression of D. hansenii Pmp47 restored oxidation in the pex11
+      pex25 double deletion. The assay reports fatty acid oxidation and does not trace either dicarboxylate.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:28928432
+    source_locator: Figure 3A and C, Figure 4B and Discussion comparing glucose and oleate.
+    source_assertion: On glucose without added lysine, loss of both Mdh3 and Gpd1 slowed growth and
+      raised the saccharopine to lysine ratio. The authors discuss Mdh2 induction on oleate. The glucose
+      comparison does not measure flux through cytosolic Mdh2.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:33288721
+    source_locator: Dataset S2, Supp Table 2, rows 556, 890 and 1632. Wild-type ethanol columns E/O/S
+      and two-hour recovery columns L/Z/AH.
+    source_assertion: Exponentiating the difference in mean log₂ intensities gives ethanol to recovery
+      ratios of 5.58 for Mdh2, 1.32 for Mdh3 and 1.13 for Lys1. These within-protein comparisons do
+      not quantify compartmental pools or enzyme activity.
+    assay_taxon: NCBITaxon:4932
+  knowledge_level: prediction
+- id: lysine-glucose-mdh2-turnover
+  subject: CHEBI:17234
+  predicate: regulates
+  object: SGD:S000005486
+  description: Restoring glucose after growth on ethanol lowers Mdh2 abundance. The decline depends
+    in part on the GID ubiquitin ligase and the N terminus of Mdh2. Inactivation can occur without rapid
+    protein loss. The response does not establish direct inhibition by glucose.
+  evidence:
+  - reference_id: PMID:33288721
+    source_locator: Table 1, yeast growth methods and Figure 4C with accompanying Results.
+    source_assertion: In BY4741 derivatives shifted to glucose after 19 hours on ethanol, the authors
+      report about a 5.7-fold decrease in Mdh2 protein over two hours. Loss of Gid4 or the Gid2 K365A
+      substitution attenuated the decline. The assay measured whole-cell abundance.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:33288721
+    source_locator: Dataset S2, Supp Table 2, MDH2 row 556, protein group P22133. Compare E/O/S, H/V/AD,
+      L/Z/AH and B/P/AG.
+    source_assertion: Wild-type mean log₂ intensities were 21.259 on ethanol, 19.864 at 30 minutes and
+      18.779 at two hours after return to glucose. The separate glucose control averaged 17.580. The
+      ethanol to two-hour ratio from the triplicate means is 5.58. The two-hour signal remained above
+      the glucose control.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:33288721
+    source_locator: Dataset S2, Supp Table 2, rows 556, 890 and 1632. Wild-type ethanol columns E/O/S
+      and two-hour recovery columns L/Z/AH.
+    source_assertion: Exponentiating the difference in mean log₂ intensities gives ethanol to recovery
+      ratios of 5.58 for Mdh2, 1.32 for Mdh3 and 1.13 for Lys1. These within-protein comparisons do
+      not quantify compartmental pools or enzyme activity.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:33288721
+    source_locator: Methods for yeast growth, sample preparation and analysis of proteomic data. Compare
+      Figure 3A with Figure 4C.
+    source_assertion: The recovery experiment used whole cells returned to rich glucose medium. The
+      authors report cross-run normalization and replacement of missing values in the analysis. A recovery
+      time point and a culture never starved of glucose represent different conditions.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:29122887
+    source_locator: Figure 2A–B, lanes 2–9 and 10–17 and legend for the reference normalization.
+    source_assertion: During the ethanol to glucose shift, the tagged protein beginning with proline
+      declined rapidly in wild type and more slowly in the gid2 deletion. The serine replacement was
+      more stable. The common reference for the plot was the initial serine variant in the deletion
+      strain.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:29122887
+    source_locator: Results on Mdh2 chases and Figures 2 and 4, test protein labels and legends.
+    source_assertion: The test proteins carry a C-terminal triple FLAG tag. The mature N-terminal proline
+      was retained or replaced with serine. The reference reporter and the tagged Mdh2 species were
+      followed separately.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:29122887
+    source_locator: Figure 4A–B, panels comparing tetracycline and cycloheximide chases.
+    source_assertion: The proline form declined more slowly with global translation inhibition than
+      with selective repression of reporter synthesis. The serine form remained relatively stable. The
+      chases follow tagged proteins in whole cells.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:1324938
+    source_locator: MED abstract, transfer from acetate to glucose and the deletion of residues 1–12.
+    source_assertion: The authors report a 25-fold increase in Mdh2 turnover after a shift from acetate
+      to glucose. Removal of the first 12 residues reduced susceptibility to degradation. The turnover
+      comparison concerns protein stability.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:7986072
+    source_locator: MED abstract, comparison of S12A and S12D.
+    source_assertion: The S12D protein underwent phosphorylation and inactivation without rapid degradation.
+      S12A had little effect on glucose-induced phosphorylation and degradation. Loss of catalytic activity
+      and removal of protein are separable responses.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:12730240
+    source_locator: MED abstract, minimal medium complementation and comparison of purified enzymes.
+    source_assertion: Purified Mdh2 and the variant lacking 12 N-terminal residues had similar kinetic
+      properties. The truncated form failed to restore growth on minimal ethanol or acetate medium in
+      the deletion strain. The study does not measure NAD supply to Lys1.
+    assay_taxon: NCBITaxon:4932
+  endpoint_qualifiers:
+  - endpoint: object
+    kind: experimental_construct
+    description: The chase compared C-terminally tagged Mdh2 with N-terminal proline or serine. Separate
+      studies tested an N-terminal deletion and substitutions at Ser12. Whole-cell proteomics tracked
+      the endogenous protein in different GID backgrounds.
+    evidence:
+    - reference_id: PMID:29122887
+      source_locator: Results on Mdh2 chases and Figures 2 and 4, test protein labels and legends.
+      source_assertion: The test proteins carry a C-terminal triple FLAG tag. The mature N-terminal
+        proline was retained or replaced with serine. The reference reporter and the tagged Mdh2 species
+        were followed separately.
+      assay_taxon: NCBITaxon:4932
+    - reference_id: PMID:29122887
+      source_locator: Figure 2A–B, lanes 2–9 and 10–17 and legend for the reference normalization.
+      source_assertion: During the ethanol to glucose shift, the tagged protein beginning with proline
+        declined rapidly in wild type and more slowly in the gid2 deletion. The serine replacement was
+        more stable. The common reference for the plot was the initial serine variant in the deletion
+        strain.
+      assay_taxon: NCBITaxon:4932
+    - reference_id: PMID:1324938
+      source_locator: MED abstract, transfer from acetate to glucose and the deletion of residues 1–12.
+      source_assertion: The authors report a 25-fold increase in Mdh2 turnover after a shift from acetate
+        to glucose. Removal of the first 12 residues reduced susceptibility to degradation. The turnover
+        comparison concerns protein stability.
+      assay_taxon: NCBITaxon:4932
+    - reference_id: PMID:7986072
+      source_locator: MED abstract, comparison of S12A and S12D.
+      source_assertion: The S12D protein underwent phosphorylation and inactivation without rapid degradation.
+        S12A had little effect on glucose-induced phosphorylation and degradation. Loss of catalytic
+        activity and removal of protein are separable responses.
+      assay_taxon: NCBITaxon:4932
+    - reference_id: PMID:33288721
+      source_locator: Table 1, yeast growth methods and Figure 4C with accompanying Results.
+      source_assertion: In BY4741 derivatives shifted to glucose after 19 hours on ethanol, the authors
+        report about a 5.7-fold decrease in Mdh2 protein over two hours. Loss of Gid4 or the Gid2 K365A
+        substitution attenuated the decline. The assay measured whole-cell abundance.
+      assay_taxon: NCBITaxon:4932
 source_mappings:
 - subject_id: SGD:S000002642
   subject_label: LYS4 Scer
@@ -16995,6 +17520,52 @@ references:
   source_version: Europe PMC MED record 15166213, abstract only. The authors report the compartment
     of Lys4.
   source_sha256: aaa99901ec0af9aeb0f769cc2672cc7c3b3a0bdbbe58aa9b1f421f464dc98d93
+- id: PMID:1324938
+  title: Glucose-induced degradation of the MDH2 isozyme of malate dehydrogenase in yeast.
+  url: https://pubmed.ncbi.nlm.nih.gov/1324938/
+  source_version: Minard and McAlister-Henn (1992). Europe PMC MED abstract on the acetate to glucose
+    shift and the N-terminal deletion.
+  source_sha256: fbb7b69a0a568ac80aeaaf83937b6f6089af8e3b1ed2d660dfb47cb823a08cbd
+- id: PMID:7986072
+  title: Glucose-induced phosphorylation of the MDH2 isozyme of malate dehydrogenase in Saccharomyces
+    cerevisiae.
+  url: https://pubmed.ncbi.nlm.nih.gov/7986072/
+  source_version: Minard and McAlister-Henn (1994). Europe PMC MED abstract on the Ser12 and His214
+    substitutions.
+  source_sha256: 4341bde06073408fb7be4b0d06d3fb9a13b36d1308b0ff8aa86b1c1e1e6eacaa
+- id: PMID:12730240
+  title: Physical and genetic interactions of cytosolic malate dehydrogenase with other gluconeogenic
+    enzymes.
+  url: https://pubmed.ncbi.nlm.nih.gov/12730240/
+  source_version: Gibson and McAlister-Henn (2003). Europe PMC MED abstract on the kinetic and growth
+    comparisons.
+  source_sha256: 96a1fc64deda70097b242dfc9c038b18f99df78baa416795eb0bdcb74cfb44e9
+- id: PMID:29122887
+  title: A reference-based protein degradation assay without global translation inhibitors.
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5766948/
+  source_version: Oh et al., PMC5766948 HTML. Figures 2 and 4 and associated chases with tagged Mdh2.
+    DOI 10.1074/jbc.M117.814236.
+  source_sha256: 6d8365dd03b01a30f20faef32686dcce7bd0a2d659aba90645cffe8a8a7f4676
+- id: PMID:33288721
+  title: DIA-based systems biology approach unveils E3 ubiquitin ligase-dependent responses to a metabolic
+    shift.
+  url: https://pmc-oa-opendata.s3.amazonaws.com/PMC7768684.1/PMC7768684.1.xml
+  source_version: Karayel et al. (2020), PMC7768684.1 article XML. Table 1 and Figure 4 with Dataset
+    S2, pnas.2020197117.sd02.xlsx, sheet Supp Table 2. DOI 10.1073/pnas.2020197117.
+  source_sha256: 195325a84c538d3fce50ff749bbb4dc9b2ce785ffc7489d7511a41ef0c75763b
+- id: PMID:43182557
+  title: The peroxisomal membrane proteins Pex11p and Pex25p act as solute channels involved in malate/oxaloacetate
+    exchange and free fatty acid import
+  url: https://pubmed.ncbi.nlm.nih.gov/43182557/
+  source_version: PMC13864015.1 PDF, BBA Advances 10 (2026) 100208. Figures 1A and 5 and the repeated
+    Figure 1A description on p. 9. DOI 10.1016/j.bbadva.2026.100208.
+  source_sha256: 3c5963baefc626870bbd19979948cb45eb43f7488b3f7d80db0b892b2db3e017
+- id: RHEA:21433
+  title: (S)-malate + NAD(+) => oxaloacetate + NADH + H(+)
+  url: https://www.rhea-db.org/rhea/21433
+  source_version: Rhea 142, master 21432, left-to-right reaction. The digest covers the original RDF
+    gzip. The direction table independently selects 21433. All five ionic terms balance.
+  source_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
 curation_history:
 - timestamp: '2026-10-05T06:05:08Z'
   curator: Codex
