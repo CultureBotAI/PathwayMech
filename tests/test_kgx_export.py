@@ -16,6 +16,7 @@ from pathwaymech.kgx import (
     _tsv,
     kgx_edges,
     kgx_nodes,
+    render_kgx,
     write_kgx,
 )
 from pathwaymech.schema import ALLOWED_EDGE_PREDICATES, PathwayRecord, validate_record
@@ -63,6 +64,18 @@ def record() -> PathwayRecord:
         ],
         references=[{"id": "PMID:1", "title": "test reference"}],
     )
+
+
+def test_edge_knowledge_level_survives_export_and_display() -> None:
+    from pathwaymech.cli import _record_page
+
+    item = record()
+    item.mechanistic_edges[0]["knowledge_level"] = "prediction"
+    rows = list(csv.DictReader(io.StringIO(render_kgx([item])["edges.tsv"]), delimiter="\t"))
+    assert [row["knowledge_level"] for row in rows] == ["prediction", "knowledge_assertion"]
+    page = _record_page(item, "data/pathways/example.yaml")
+    assert '<strong class="mechanism-status">Prediction</strong>' in page
+    assert '>prediction</text>' in page
 
 
 def test_every_local_predicate_has_a_kgx_curie() -> None:
@@ -139,22 +152,22 @@ def test_kegg_reaction_class_and_explicit_generic_carriers_survive_export(tmp_pa
     )
 
 
-@pytest.mark.parametrize("path, identifier", [
-    ("epoxysqualene-biosynthesis", "gomodel:YeastPathways_PWY-5670-1/654d809000002591"),
-    ("epoxysqualene-biosynthesis", "gomodel:YeastPathways_PWY-5670-1/654d809000002611"),
-    ("formaldehyde-oxidation-ii-glutathione-dependent",
-     "gomodel:YeastPathways_PWY-1801-1/65692e7e00001183"),
+@pytest.mark.parametrize("path, identifier, category", [
+    ("epoxysqualene-biosynthesis", "CHEBI:13193", "biolink:ChemicalEntity"),
+    ("epoxysqualene-biosynthesis", "CHEBI:17499", "biolink:ChemicalEntity"),
     ("s-adenosyl-l-methionine-cycle-ii",
-     "gomodel:ba4cc2f6-35b0-45f1-a3b5-7bf7a1e71bf8_RXN-7605"),
+     "gomodel:ba4cc2f6-35b0-45f1-a3b5-7bf7a1e71bf8_RXN-7605", "biolink:NamedThing"),
     ("very-long-chain-fatty-acid-biosynthesis",
-     "gomodel:46fed9f2-cf0b-4568-b40e-557bd0cfffe5_RXN3O-9813"),
+     "CHEBI:58856", "biolink:SmallMolecule"),
 ])
-def test_unresolved_corpus_participants_are_not_exported_as_reactions(path, identifier):
+def test_chemical_and_unresolved_corpus_participants_keep_their_categories(
+    path, identifier, category
+):
     source = yaml.safe_load(Path(f"data/pathways/{path}.yaml").read_text(encoding="utf-8"))
     checked = validate_record(source)
     node = next(node for node in kgx_nodes([checked]) if node.id == identifier)
 
-    assert node.category == "biolink:NamedThing"
+    assert node.category == category
     assert any(n["id"] == identifier for n in checked.participants)
 
 
@@ -210,6 +223,24 @@ def test_write_kgx_uses_lf_tsv_with_stable_headers(tmp_path: Path) -> None:
         rows = list(csv.DictReader(stream, delimiter="\t"))
     assert len(rows) == 2
     assert all(tuple(row) == EDGE_COLUMNS and row["endpoint_qualifiers"] == "" for row in rows)
+
+
+@pytest.mark.parametrize("coefficient", [1, 2, 8])
+def test_explicit_coefficient_and_unspecified_value_survive_both_exports(
+    tmp_path: Path, coefficient: int,
+) -> None:
+    source = record()
+    source.mechanistic_edges[0]["coefficient"] = coefficient
+    exported = kgx_edges([source])
+    assert exported[0].coefficient == coefficient
+    assert exported[1].coefficient is None
+    _, path = write_kgx([source], tmp_path)
+    page_download = render_kgx([source])["edges.tsv"]
+    assert path.read_text() == page_download
+    rows = list(csv.DictReader(io.StringIO(page_download), delimiter="\t"))
+    assert [row["coefficient"] for row in rows] == [str(coefficient), ""]
+    # A missing coefficient is unknown; the exporter must not silently assign one.
+    assert "coefficient" not in source.mechanistic_edges[1]
 
 
 def test_tsv_empty_terminal_fields_round_trip_without_changing_populated_cells() -> None:

@@ -1,0 +1,2510 @@
+# Scientific successor review of thiamine biosynthesis
+
+- Review: 20261220T064742Z-yeast-thiamine-uptake-and-thiazole-salvage
+- Repository: CultureBotAI/PathwayMech
+- Started UTC: 2026-12-20T06:47:38.145371Z
+- Finished UTC: 2026-12-20T06:47:42.800012Z
+- Reviewer: codex (self_review)
+- Completion: completed
+- Verdict: needs_curation
+- Scientific review: true
+
+## Summary
+
+Thi6 phosphorylates free thiazole in salvage. Periplasmic Pho3 releases thiamine from external TMP. Three yeast transporters support uptake, and Art2 affects their redistribution. The evidence leaves three de novo assignments open.
+
+## Scope And Provenance
+
+Complete exact maintained microbial record and generated projection, including claim-specific evidence and all predecessor findings.
+
+Selection: One exact microbial record with source-bound mechanistic or structural evidence changes in the current curation commit.
+Coverage: full; 1 reviewed / 1 in the declared population.
+Source: working_tree at Git base d43be58d4df23bb77e2734c4fa28136b65197f7e.
+Working-tree hashes do not imply those bytes were committed.
+
+| Target | Path / selector | Kind | Label |
+| --- | --- | --- | --- |
+| gomodel:YeastPathways_PWY3O-17 | data/pathways/thiamine-biosynthesis.yaml | maintained | thiamine biosynthesis |
+
+## Validation
+
+| Check | Status | Required | Targets | Result |
+| --- | --- | --- | --- | --- |
+| just render-pages | passed | True | gomodel:YeastPathways_PWY3O-17 | Completed successfully on the applied inputs. Scientific evidence is assessed separately. |
+| just sssom-export | passed | True | gomodel:YeastPathways_PWY3O-17 | Completed successfully on the applied inputs. Scientific evidence is assessed separately. |
+| just kgx-export --output-dir .temp/causal-graphs-2026-12-10/microbial-evidence-cohort-1220/kgx | passed | True | gomodel:YeastPathways_PWY3O-17 | Completed successfully on the applied inputs. Scientific evidence is assessed separately. |
+| just lint | passed | True | gomodel:YeastPathways_PWY3O-17 | Completed successfully on the applied inputs. Scientific evidence is assessed separately. |
+| just validate-strict | passed | True | gomodel:YeastPathways_PWY3O-17 | Completed successfully on the applied inputs. Scientific evidence is assessed separately. |
+| just check-identifiers | passed | True | gomodel:YeastPathways_PWY3O-17 | Completed successfully on the applied inputs. Scientific evidence is assessed separately. |
+| just validate-history | passed | True | gomodel:YeastPathways_PWY3O-17 | Completed successfully on the applied inputs. Scientific evidence is assessed separately. |
+| just check-pages | passed | True | gomodel:YeastPathways_PWY3O-17 | Completed successfully on the applied inputs. Scientific evidence is assessed separately. |
+| just validate | passed | True | gomodel:YeastPathways_PWY3O-17 | Completed successfully on the applied inputs. Scientific evidence is assessed separately. |
+| just test | passed | True | gomodel:YeastPathways_PWY3O-17 | 8448 passed, 3 skipped, 22 warnings in 8875.89s (2:27:55) |
+| git diff --check | passed | True | gomodel:YeastPathways_PWY3O-17 | No whitespace errors. |
+
+## Scientific And Domain Assessments
+
+### Microbial pathway identity and current graph
+
+graph: supported. Targets: gomodel:YeastPathways_PWY3O-17.
+
+Thi6 phosphorylates free thiazole in salvage. Periplasmic Pho3 releases thiamine from external TMP. Three yeast transporters support uptake, and Art2 affects their redistribution. The evidence leaves three de novo assignments open.
+
+### Claim-specific source support and causal interpretation
+
+evidence: supported. Targets: gomodel:YeastPathways_PWY3O-17.
+
+A coupled preparation and a separating mutant distinguish the two Thi6 activities. Selective loss of phosphate utilization after wall removal supports extracellular hydrolysis. Native Pho3 assays and the GFP atlas measure different endpoints. Uptake, binding, transcription, fluorescence and protein abundance are distinct readouts. The gene–protein links agree on the S288C loci, SGD identifiers and versioned RefSeq products. The two fluorescence workbooks show larger shifts in internal relative to membrane signal in wild type than in art2 cells for all three reporters. The ART2 rescue concerns Thi7. The separate THI10 promoter experiment supports a role for Thi3 and Pdc2 with strong induction retained without Thi2. The same thiamine identifier occurs on opposite sides of the Rhea transport reaction. The two hydrolysis reactions occupy different compartments.
+
+### Reassessment of previous findings and remaining evidence gaps
+
+completeness: concern. Targets: gomodel:YeastPathways_PWY3O-17.
+
+Retain all three findings. A Thi13 fusion in the cytosol does not establish product balance. The added thiazole kinase starts with a free alcohol. It cannot place decarboxylation or identify the ADT hydrolase. Periplasmic salvage does not identify the catalyst or flux of cytosolic TMP hydrolysis.
+
+### Native and generated graph agreement
+
+representation: supported. Targets: gomodel:YeastPathways_PWY3O-17.
+
+The installed graph preserves the verified reaction input, product, evidence, coefficient and qualifier fields.
+
+## Findings
+
+### thi13-net-chemistry: THI13 supports the aerobic HMP branch while its complete enzyme chemistry remains unresolved
+
+major / open / confirmed; issue key: thiamin-yeast-20261211-thi13-net-chemistry.
+
+The THI13-only strain supports the aerobic pyrimidine branch and the tagged Thi13 strain has cytosolic fluorescence. The characterized structures concern Thi5. Neither the kinase assays nor the tagged protein distribution establish all products, metal occupancy or redox balance for Thi13.
+
+### adt-conversion: The yeast enzyme and physiological steps connecting ADT to thiazole phosphate remain unresolved
+
+major / open / confirmed; issue key: thiamin-yeast-20261211-adt-conversion.
+
+Cleavage of isolated ADT with an added pyrophosphatase yielded AMP and a carboxylated phosphate. The downstream assay allows carbon loss after coupling. Thi6 phosphorylation of a free alcohol is a separate salvage route. The yeast hydrolase and the order of ADT processing, coupling and carbon dioxide release remain unknown.
+
+### cytosolic-tmp-phosphatase: The physiological contribution of cytosolic Cto1 to de novo TMP hydrolysis remains unresolved
+
+major / open / confirmed; issue key: thiamin-yeast-20261211-cytosolic-tmp-phosphatase.
+
+Cto1 hydrolyzes TMP in vitro and its fusion is cytosolic. The deletion result does not establish a contribution to the de novo route in vivo. The contrast between external phosphate and free thiamine uptake supports periplasmic salvage. It does not resolve the intervening cytosolic activity between Thi6 and Thi80.
+
+## Recommended Actions And Acceptance Checks
+
+### resolve-thi13-net-chemistry
+
+Seek direct measurements on sequence-identified Thi13 for substrates, products and redox stoichiometry. Retain the established aerobic genetic phenotype and the separately measured Thi5 structures.
+
+- Inspect exact source, organism, protein and experimental preparation for any new mechanistic assignment.
+- Record supported chemistry and remaining uncertainty through native curation, regenerate projections, pass required gates and save a successor scientific review.
+
+### resolve-adt-conversion
+
+Seek direct measurements of ADT cleavage and thiazole-phosphate formation with a defined yeast preparation. Establish which yeast proteins and products participate and where decarboxylation occurs.
+
+- Inspect exact source, organism, protein and experimental preparation for any new mechanistic assignment.
+- Record supported chemistry and remaining uncertainty through native curation, regenerate projections, pass required gates and save a successor scientific review.
+
+### resolve-cytosolic-tmp-phosphatase
+
+Find direct organism-specific evidence linking Cto1 or another phosphatase to de novo TMP turnover in living yeast. Preserve the independently measured cytosolic distribution, the recombinant metal assay results and the separate Pho3 salvage reaction.
+
+- Inspect exact source, organism, protein and experimental preparation for any new mechanistic assignment.
+- Record supported chemistry and remaining uncertainty through native curation, regenerate projections, pass required gates and save a successor scientific review.
+
+## Category Boundaries
+
+
+## Evidence
+
+| Evidence | Reference / locator | Support | Observation |
+| --- | --- | --- | --- |
+| native | data/pathways/thiamine-biosynthesis.yaml; Complete maintained record and all edge-local evidence/qualifiers. | supports | The record has 182 top-level edges and 85 references. A coupled preparation and a separating mutant distinguish the two Thi6 activities. Selective loss of phosphate utilization after wall removal supports extracellular hydrolysis. Native Pho3 assays and the GFP atlas measure different endpoints. Uptake, binding, transcription, fluorescence and protein abundance are distinct readouts. The gene–protein links agree on the S288C loci, SGD identifiers and versioned RefSeq products. |
+| predecessor | reviews/structured/20261219T005553Z-yeast-thiamine-feedback-and-salvage/review.yaml; Exact immutable predecessor findings, supporting observations and limitations. | context_only | Retain all three findings. A Thi13 fusion in the cytosol does not establish product balance. The added thiazole kinase starts with a free alcohol. It cannot place decarboxylation or identify the ADT hydrolase. Periplasmic salvage does not identify the catalyst or flux of cytosolic TMP hydrolysis. |
+| projection | Final generated record page and KGX export for gomodel:YeastPathways_PWY3O-17; .temp/causal-graphs-2026-12-10/microbial-evidence-cohort-1220/final-projection-reading.json and .temp/causal-graphs-2026-12-10/microbial-evidence-cohort-1220/final-output-checks.json | supports | The final page matches the reviewed preview with the dated history added. The exported evidence, coefficients and endpoint qualifiers match the updated record. The source mappings are unchanged. The primary and auxiliary source files are distinguished by their checksums. |
+| source-bindings | research/causal_graphs/2026-12-10/microbial-evidence-cohort-1220-application.json; Record-specific candidate, primary/structured-source and local catalog bindings, implementation scope and source-access limits. | supports | A coupled preparation and a separating mutant distinguish the two Thi6 activities. Selective loss of phosphate utilization after wall removal supports extracellular hydrolysis. Native Pho3 assays and the GFP atlas measure different endpoints. Uptake, binding, transcription, fluorescence and protein abundance are distinct readouts. The gene–protein links agree on the S288C loci, SGD identifiers and versioned RefSeq products. |
+| thi6-history | PMID:7982968; Nosaka et al., p. 30510, Introduction, and p. 30511, Table I. | supports | The enzyme locus once called thi4 was renamed THI6. The authors identify ATR4 as thi6-1. This strain does not assign the coupled activities to the modern THI4 gene. |
+| thi6-separation | PMID:7982968; Nosaka et al., Table I and Figures 3 and 4, pp. 30511–30514, and Discussion on p. 30515. | supports | Intact THI6 restored both enzyme activities in NKC4. ATR7 retained TMP synthase with undetectable thiazole kinase activity. It grew in the omission test with the free pyrimidine and thiazole. This constrains the need for salvage but does not identify the de novo source of thiazole phosphate. |
+| thi6-native | PMID:8394314; Kawasaki, pp. 5155–5157, Table 3 and Figure 3, IFO 10483. | supports | The two activities copurified. Apparent native and subunit masses of 470 and 60 kDa suggested an octamer. The author notes a different earlier estimate of 337 kDa. |
+| thi6-substrates | PMID:8394314; Kawasaki, Figure 5 on p. 5157 and the substrate comparison on p. 5156. | supports | Purified yeast enzyme formed TMP with HMP-PP and thiazole phosphate. HMP-P failed to replace HMP-PP. The arm using free hydroxyethylthiazole and ATP produced 35.7% as much TMP at two hours. |
+| thi6-metal | PMID:8394314; Kawasaki, p. 5157, Table 4, metal substitutions in the thiazole kinase assay. | supports | Cobalt and manganese supported 103% and 42.7% of the kinase activity with magnesium. This panel does not test the metal specificity of the TMP coupling reaction. |
+| thi6-occupancy | UniProtKB:P41835; Reviewed S288C protein, /comments/6, cofactor and note. | supports | The magnesium identity and one ion per subunit annotation each carry ECO:0000250. Activity with magnesium does not establish occupancy. |
+| thi20-thi21-coupling | PMID:15614489; Kawasaki et al., pp. 157–159, protein preparation and coupled assay, and p. 160, Figure 4, closed diamonds and circles. | supports | In separate pairs with Thi6, full-length Thi20 and Thi21 gave 43% and 11% conversion from HMP-P at two hours. TMP is the measured product. The result supports both kinase alternatives downstream of pyrimidine synthesis. |
+| thi80-extract | PMID:1849514; Nishimura et al., pp. 2716–2717, crude extract assay, and p. 2718, Table 1. | supports | With thiamine and ATP in the assay, NTR7 retained about 24% of the parental pyrophosphokinase activity. This is a comparison between extracts from thi80-1 and IFO 10482. |
+| thi80-pools | PMID:1849514; Nishimura et al., p. 2718, Table 2, columns with supplemental thiamine. | supports | Means in the parent and NTR7 were 65.5 and 239.6 µM free thiamine, 8.0 and 5.4 µM TMP and 106.7 and 59.8 µM TPP. These are cellular pools. The source does not assign their change to a specific TMP phosphatase. |
+| thi80-fusion | PMID:8394343; Nosaka et al. 1993, pp. 17441, 17443–17445, expression and assay text, Sequence 1 and Results on Figure 4B. | supports | Crude JM105 extracts expressing the extended THI80 product formed TPP with thiamine and ATP. The authors detected no activity in the uninduced control. The fusion contains three additional N-terminal residues. |
+| thi80-substrate | PMID:8394343; Nosaka et al. 1993, p. 17444, Results following the Figure 4B comparison. | supports | The authors report that TMP failed to replace thiamine in the induced preparation. This result supports a free-thiamine intermediate. The text explicitly states that the control data are not shown. |
+| thi80-dimer | PMID:11435118; Indexed abstract, Results and Conclusions, crystal structure of the yeast enzyme. | supports | The authors describe a homodimer with two active sites at the interface. The ATP site is proposed. |
+| thi80-bound | DOI:10.2210/pdb1ig0/pdb; 1IG0, _entity_poly, _struct_ref_seq, _pdbx_struct_assembly, _atom_site, _pdbx_unobs_or_zero_occ_residues and both _struct_site_gen lists. | supports | The dimer contains VIB A 702 and VIB B 701, two thiamine molecules. Each annotated site includes both protein chains. ATP is absent from the model. The deposition describes a different preparation from the activity fusion. The model lacks coordinates for Met1 and Ser2 in chain A. |
+| thi80-sequence | UniProtKB:P35202; S288C THI80, /sequence/value and cross-references to SGD:S000005669 and PDB 1IG0. | supports | The reviewed P35202 sequence has 319 residues and matches the deposited 1IG0 polymer. The entry maps both chains to positions 1–319 and links the yeast protein to SGD:S000005669. |
+| cto1-tagged-location | PMID:24150937 https://www.weizmann.ac.il/molgen/loqate/downloads; Proteome Summary workbook, Sheet1 header and row 2586, A/B and F/K/P/U/V/AA. | supports | The YCR015C fluorescence strain has a cytosol assignment in control medium, three environmental stresses and the two further genetic conditions. |
+| cto1-microscopy-design | DOI:10.1093/nar/gkt933; Original atlas publication, p. D726, GFP collection and quantitative fluorescence. | supports | The atlas used C-terminal GFP fusions under natural promoters. Protein distribution can be interpreted independently of enzymatic activity. |
+| cto1-metal-activation | DOI:10.1074/jbc.M115.657916 supplemental material; Publisher supplement, Tables 5–6, pp. 9, 12–13: row 9 YCR015C, column headings and footnotes. | supports | Substrate kinetics and separate Mg²⁺ and Mn²⁺ titrations establish recombinant TMP hydrolysis under each assay condition. Native occupancy and binding stoichiometry remain unresolved. |
+| cto1-deletion-data | DOI:10.1074/jbc.M115.657916 supplemental material; Publisher supplement, figure legend p. 2 and Figure 2 p. 4. | supports | Three independent BY4741 and ycr015c deletion cultures were assessed by HPLC. The authors report no significant rise in TMP; the plotted whole-cell concentrations do not assign physiological flux. |
+| cto1-cellular-assay | PMID:26071590; Methods: HPLC determination of thiamine and its phosphates; YCR015C Results and Fig. 2. | supports | The recombinant assays used an affinity-purified bacterial expression product. The separate identified yeast deletion comparison used defined medium without thiamine. |
+| thi4-bound-adt | PMID:16734458; Original Figure 1a–d. Thi4-bound metabolites and purified peak A, NMR and negative-ion MS. | supports | Recombinant yeast Thi4 released four peaks on denaturation. Purified peak A gave the adenylated thiazole spectral assignment, with ions at m/z 595 and 297. |
+| adt-assay-cleavage | PMID:16734458; Original Figure 2a–c. Compare the paired UV traces in 2b with the separate coupled fluorescence analysis in 2c. | supports | Added nucleotide pyrophosphatase consumed isolated ADT and produced peaks labeled AMP and compound 3, the carboxylated thiazole phosphate. The no-enzyme control retained ADT. ThiE, HMP-PP and oxidation yielded a thiochrome-phosphate readout with low background in the no-HMP-PP control. |
+| adt-assay-preparations | DOI:10.1021/ja061413o.s001; Supporting information pp. S1–S2, sections A–H. The purified compound A assay in section G refers to the enzyme and control in section C. | supports | Full-length yeast Thi4 was expressed in E. coli BL21(DE3). The cleavage reaction used a commercial snake-venom nucleotide pyrophosphatase. The authors describe a magnesium-only control and a separate reagent-only analysis. |
+| thi4-crystal-product | PMID:16734458; Original Figure 3a–b, bound compound 2 and composite omit density. | supports | The ligand is positioned beside Arg301. The density supports the carboxylated thiazole moiety of the intact Thi4-bound adenylated product. |
+| thi4-2gjc-assembly | DOI:10.2210/pdb2gjc/pdb; 2GJC deposited mmCIF, gene-source strain, expression host, _struct_ref_seq, AHZ, AC1/AC2 binding sites and biological assembly 1. | supports | 2GJC identifies S288C Thi4 and E. coli expression. The two deposited protein chains match P32318. Both have a site for AHZ, and the author-defined biological assembly is an octamer. These are structural observations on the crystal preparation. |
+| thi13-only-aerobic-phenotype | PMID:12777485; Table 1, p. 1448, BY4705 and RWY11–RWY16. Figure 7a–c, p. 1455, genotype key and aerobic growth on supplemented media. | supports | RWY11 retains THI13 as its sole intact family member. With pyridoxine and no thiamin, RWY11 grew comparably to BY4705. The quadruple mutant RWY15 grew minimally. Adding hydroxymethylpyrimidine restored RWY15 growth. |
+| thi13-only-rna-response | PMID:12777485; Table 5, p. 1456, RWY11 column. Slot-blot hybridization and PhosphorImager normalization in the adjacent text. | supports | With only THI13 intact, the normalized hybridizing mRNA signal was 100 without thiamin, 7 with thiamin, 8 with HMP and 40 with HET. Percentages use the unsupplemented signal for the same strain; they do not compare absolute transcript levels between strains. |
+| thi5-comparator-4h65 | DOI:10.2210/pdb4h65/pdb; PDBx/mmCIF _entity_poly, _struct_ref_seq_dif, _atom_site and _struct_conn. Author residue and chain identifiers. | supports | The SeMet-labelled preparation has selenomethionine at residue 37 in chains A and B. Its polymer sequence contains K240S, E241G and Q317T relative to reviewed Thi5 and a C-terminal hexahistidine tag. |
+| thi5-comparator-4h67 | DOI:10.2210/pdb4h67/pdb; PDBx/mmCIF _entity_poly, _struct_ref_seq_dif, _atom_site and _struct_conn. Author residue and chain identifiers. | supports | All eight chains retain Met37 and the deposited polymer carries K240S, E241G and Q317T relative to Thi5, plus a C-terminal hexahistidine tag. PLP is modeled in author chain B. |
+| thi5-comparator-4h6d | DOI:10.2210/pdb4h6d/pdb; PDBx/mmCIF _entity_poly, _struct_ref_seq_dif, _atom_site and _struct_conn. Author residue and chain identifiers. | supports | The PLP-soaked crystal has Met37 in all eight chains, E101K, D102S and Q317T relative to Thi5, and a C-terminal hexahistidine tag. The deposit links PLP to Lys62 in author chains A, B, E and H. |
+| thi13-gene | Entrez:851353; S288C Gene-track_geneid, Gene-ref_locus, Gene-ref_locus-tag, SGD and taxon fields. | supports | The THI13 gene at YDL244W links to SGD S000002403. The reviewed Q07748 sequence entry links the same gene and SGD identifiers. |
+| thi4-gene | Entrez:853047; S288C Gene-track_geneid, Gene-ref_locus, Gene-ref_locus-tag, SGD and taxon fields. | supports | The THI4 gene at YGR144W links to SGD S000003376. The reviewed P32318 sequence entry links the same gene and SGD identifiers. |
+| thi6-gene | Entrez:855887; S288C Gene-track_geneid, Gene-ref_locus, Gene-ref_locus-tag, SGD and taxon fields. | supports | The THI6 gene at YPL214C links to SGD S000006135. The reviewed P41835 sequence entry links the same gene and SGD identifiers. |
+| thi20-gene | Entrez:854099; S288C Gene-track_geneid, Gene-ref_locus, Gene-ref_locus-tag, SGD and taxon fields. | supports | The THI20 gene at YOL055C links to SGD S000005416. The reviewed Q08224 sequence entry links the same gene and SGD identifiers. |
+| thi80-gene | Entrez:854314; S288C Gene-track_geneid, Gene-ref_locus, Gene-ref_locus-tag, SGD and taxon fields. | supports | The THI80 gene at YOR143C links to SGD S000005669. The reviewed P35202 sequence entry links the same gene and SGD identifiers. |
+| thi21-gene | Entrez:855870; S288C Gene-track_geneid, Gene-ref_locus, Gene-ref_locus-tag, SGD and taxon fields. | supports | The THI21 gene at YPL258C links to SGD S000006179. The reviewed Q08975 sequence entry links the same gene and SGD identifiers. |
+| pho3-gene | Entrez:852389; S288C Gene-track_geneid, Gene-ref_locus, Gene-ref_locus-tag, SGD and taxon fields. | supports | The PHO3 gene at YBR092C links to SGD S000000296. The reviewed P24031 sequence entry links the same gene and SGD identifiers. |
+| hst1-sequence | UniProtKB:P53685; UniProtKB 2026_04, entry 211, organism, gene, sequence and SGD and GeneID links. | supports | HST1 at YOL068C identifies the 503-residue S288C reference protein, with SGD S000005429 and Entrez 854086. Tags, variants and experimental backgrounds are specified at the relevant edges. |
+| thi3-sequence | UniProtKB:Q07471; UniProtKB 2026_04, entry 190, organism, gene, sequence and SGD and GeneID links. | supports | THI3 at YDL080C identifies the 609-residue S288C reference protein, with SGD S000002238 and Entrez 851479. Tags, variants and experimental backgrounds are specified at the relevant edges. |
+| thi2-sequence | UniProtKB:P38141; UniProtKB 2026_04, entry 171, organism, gene, sequence and SGD and GeneID links. | supports | THI2 at YBR240C identifies the 450-residue S288C reference protein, with SGD S000000444 and Entrez 852542. Tags, variants and experimental backgrounds are specified at the relevant edges. |
+| pdc2-sequence | UniProtKB:P32896; UniProtKB 2026_04, entry 193, organism, gene, sequence and SGD and GeneID links. | supports | PDC2 at YDR081C identifies the 925-residue S288C reference protein, with SGD S000002488 and Entrez 851654. Tags, variants and experimental backgrounds are specified at the relevant edges. |
+| thi-rna-array | PMID:16194233; pp. 468–470 and 476–477, microarray analysis, Tables 1–2, footnotes and strain definitions. | supports | The X2180-1A signals for THI13, THI4, PHO3, THI20, THI6, THI21 and THI80 increased at low thiamine. THI4 saturated. The Results and general methods differ on the low concentration, 1 and 10 nM respectively. |
+| thi3-tdp-comparison | PMID:16194233; pp. 472–477, Figs. 2–4 and 7, Tables 4 and 6, expression and purification methods. | supports | His-tagged Thi3 variants gave altered regulatory responses in NKC18. The amounts of TDP in INVSc1 preparations disagree with the printed molar ratios at the reported mass. The pull-down varied TDP and magnesium together. These observations motivate the sensing prediction but leave occupancy and the isolated TDP effect open. |
+| thi-recruitment | PMID:22404710; pp. 141–144, strain and plasmid definitions, ChIP, Fig. 1a–d and associated Results. | supports | ChIP with V5-tagged Thi2 or Pdc2 detected THI4, PHO3 and THI20 upstream DNA. At THI4, the two proteins were tested with different amplicons. The Pdc2 comparison across thiamine levels at THI4 gave P = 0.076. The PDC5 binding assay does not establish base contacts at these THI loci. |
+| thi-yfp-comparison | PMID:37285346; Methods and pp. 9–10, Fig. 4A, S. cerevisiae THI4 and THI20 promoter fusions. | supports | Loss of Thi2, Thi3 or Pdc2 greatly reduced starvation induction at THI20. THI4 retained substantial activity in the thi2 mutant. An ADH1-driven PDC1 copy supported the PDC2 disruption. The authors did not measure PHO3 in this comparison. |
+| thi-yfp-inventory | DOI:10.1371/journal.pone.0286744.s001; S1 Table, Sheet1 A5:B10, A60:B60 and A68:B70. | supports | The inventory distinguishes DC235 and DC311 and identifies DB411 as the PDC1 bypass. DB266 and DB439 encode the THI4 and THI20 reporters. The list does not label individual bars or establish a PHO3 result for DB426. |
+| hst1-repression | PMID:20439498; PMC2897578, strains, RT-PCR and ChIP methods and Results accompanying Figs. 4–6. | supports | The deletion measurements used the JB740 background. RNA values were normalized to ACT1. The chromosomal C-terminal 13Myc tag identifies the Hst1 preparation in the promoter assay. Paralog discrimination for the THI13 readout remains uncertain. |
+| hst1-rna | https://cdn.ncbi.nlm.nih.gov/pmc/blobs/e94f/2897578/69642958105b/zmb9991086680004.jpg; PMC2897578, Fig. 4A and B, wild type and single hst1 deletion bars. | supports | The hst1 deletion increased the THI4 signal above five times wild type and the THI13 signal above twice wild type. The double mutants are separate comparisons. |
+| hst1-association | https://cdn.ncbi.nlm.nih.gov/pmc/blobs/e94f/2897578/0464b5216cb6/zmb9991086680005.jpg; PMC2897578, Fig. 5A, B and F, THI4 regions and ATS1 control. | supports | THI4 region A, at −800 to −747, is enriched in the Hst1 pull-down. The other promoter studied here was THI71. There is no THI13 recruitment measurement in this figure. |
+| hst1-histones | https://cdn.ncbi.nlm.nih.gov/pmc/blobs/e94f/2897578/f6a1635d0af3/zmb9991086680006.jpg; PMC2897578, Fig. 6A, H4 and H3 acetylation at THI4. | supports | HST1 deletion increased the histone H4 acetylation signal upstream of THI4. The H3 comparison showed no corresponding increase. |
+| thi13-hmp-response | PMID:12777485; Tables 1 and 5, RWY11 genotype and THI5-family probe. | supports | In the strain retaining THI13 alone, the signals with HMP or thiamine were 8 and 7 relative to 100 without supplementation. Genotype narrows the assignment of the family probe. |
+| thi6-growth-history | PMID:1849514; PMC207844, pp. 2717–2718, extract assay, Tables 1 and 2. | supports | Growth with thiamine reduced subsequent TMP synthesis activity from 37.2 to 0.9 in the parent and from 35.7 to 14.1 in the thi80-1 strain in the tabulated units. The comparison does not measure acute inhibition of purified Thi6. |
+| thi20-both-steps | PMID:15967475; Indexed abstract, HMP and ATP incubation and kinase assignments. | supports | The authors assign both HMP and HMP phosphate kinase activities to yeast Thi20. The abstract does not resolve the preparation or the separate rates. |
+| pho3-competition | PMID:2407294; Indexed abstract, results (a) and (b), thiamine phosphate substrates at pH 5. | supports | Free thiamine competitively inhibited TMP hydrolysis with a reported Ki of 2.2 µM. This observation concerns the periplasmic acid phosphatase and does not identify the physiological route for de novo TMP turnover. |
+| kinase-pairs | PMID:15614489; Kawasaki et al., pp. 157–160, enzyme assay and Figs. 3–4. | supports | Myc/His-tagged Thi20 and Thi21 were tested separately with Thi6. The two-hour conversions from HMP and HMP-P were 26% and 43% for Thi20 and 1% and 11% for Thi21. Hydrolysis of TMP preceded fluorescence measurement. The assay did not measure physical transfer between paralogs. |
+| kinase-rescue | PMID:15614489; Kawasaki et al., pp. 157 and 160–161, Table 2 and Figs. 5–6. | supports | The double deletion lost detectable activity from HMP. C-terminal V5 constructs of THI20 and THI21 restored 192.5 and 15.8 pmol/min/mg in separate yeast extract assays. Both single mutants grew without added thiamine. |
+| tmp-separation | PMID:4289400; Lewin, pp. 39–42, assay methods and Table III, rows 3–4. | supports | Chromatography separated free thiamine and TMP in a baker’s yeast fraction. From HMP-PP and thiazole phosphate the preparation gave 12.4 and 3.8 nmol, respectively. With pyridoxal the products shifted to 3.3 and 11.5 nmol. |
+| tmp-hydrolysis | PMID:4289400; Lewin, pp. 39–42, thiochrome assay and Table IV, experiment I and footnote. | supports | The ammonium sulfate fraction of yeast autolysate released 20.6 nmol thiamine per mL from TMP without pyridoxal and 8.2 with 10 mM pyridoxal. Experiment II concerns a calf preparation. The study establishes extract activity without assigning a catalyst. |
+| tmp-first-product | PMID:13807175; Camiener and Brown, OpenAlex W1825071869, abstract_inverted_index, positions 0–92. | supports | The indexed article opening identifies TMP as the initial coupling product. Its conversion to free thiamine precedes diphosphate synthesis. The available text does not establish the identity or intracellular location of the phosphatase. |
+| tpk-balanced | RHEA:11576; Rhea RDF, 11577/rh:substrates → 11576_L/rh:contains1 → Participant_11576_compound_4164/rh:compound → Compound_4164. / Rhea RDF, 11577/rh:products → 11576_R/rh:contains1 → Participant_11576_compound_5328/rh:compound → Compound_5328. | supports | Rhea 11577 assigns thiamine (CHEBI:18385) to the substrates with coefficient 1. Rhea 11577 assigns thiamine diphosphate (CHEBI:58937) to the products with coefficient 1. |
+| hmpp-phosphorylation | RHEA:19893; Rhea RDF, 19894/rh:substrates → 19893_L/rh:contains1 → Participant_19893_compound_1332/rh:compound → Compound_1332. / Rhea RDF, 19894/rh:products → 19893_R/rh:contains1 → Participant_19893_compound_4541/rh:compound → Compound_4541. | supports | Rhea 19894 assigns 4-amino-2-methyl-5-(phosphooxymethyl)pyrimidine (CHEBI:58354) to the substrates with coefficient 1. Rhea 19894 assigns 4-amino-2-methyl-5-(diphosphooxymethyl)pyrimidine (CHEBI:57841) to the products with coefficient 1. |
+| thi6-pairing | RHEA:22328; Rhea RDF, 22329/rh:substrates → 22328_L/rh:contains1 → Participant_22328_compound_5335/rh:compound → Compound_5335. / Rhea RDF, 22329/rh:substrates → 22328_L/rh:contains1 → Participant_22328_compound_4541/rh:compound → Compound_4541. / Rhea RDF, 22329/rh:products → 22328_R/rh:contains1 → Participant_22328_compound_5658/rh:compound → Compound_5658. | supports | Rhea 22329 assigns 4-methyl-5-(2-phosphooxyethyl)-thiazole (CHEBI:58296) to the substrates with coefficient 1. Rhea 22329 assigns 4-amino-2-methyl-5-(diphosphooxymethyl)pyrimidine (CHEBI:57841) to the substrates with coefficient 1. Rhea 22329 assigns thiamine phosphate (CHEBI:37575) to the products with coefficient 1. |
+| hmp-phosphorylation | RHEA:23096; Rhea RDF, 23097/rh:substrates → 23096_L/rh:contains1 → Participant_23096_compound_2080/rh:compound → Compound_2080. / Rhea RDF, 23097/rh:products → 23096_R/rh:contains1 → Participant_23096_compound_1332/rh:compound → Compound_1332. | supports | Rhea 23097 assigns 4-amino-5-hydroxymethyl-2-methylpyrimidine (CHEBI:16892) to the substrates with coefficient 1. Rhea 23097 assigns 4-amino-2-methyl-5-(phosphooxymethyl)pyrimidine (CHEBI:58354) to the products with coefficient 1. |
+| tmp-roles | RHEA:47948; Rhea RDF, 47949/rh:substrates → 47948_L/rh:contains1 → Participant_47948_compound_5658/rh:compound → Compound_5658. / Rhea RDF, 47949/rh:substrates → 47948_L/rh:contains1 → Participant_47948_compound_1283/rh:compound → Compound_1283. / Rhea RDF, 47949/rh:products → 47948_R/rh:contains1 → Participant_47948_compound_4164/rh:compound → Compound_4164. / Rhea RDF, 47949/rh:products → 47948_R/rh:contains1 → Participant_47948_compound_5518/rh:compound → Compound_5518. | supports | Rhea 47949 assigns thiamine phosphate (CHEBI:37575) to the substrates with coefficient 1. Rhea 47949 assigns H2O (CHEBI:15377) to the substrates with coefficient 1. Rhea 47949 assigns thiamine (CHEBI:18385) to the products with coefficient 1. Rhea 47949 assigns phosphate (CHEBI:43474) to the products with coefficient 1. |
+| thi4-residue-states | RHEA:55708; Rhea RDF, 55709/rh:substrates → 55708_L/rh:contains1 → Participant_55708_compound_14264/rh:compound → Compound_14264. Compound_14264/rh:reactivePart → Compound_14264_rp1/rh:chebi. / Rhea RDF, 55709/rh:products → 55708_R/rh:contains1 → Participant_55708_compound_14265/rh:compound → Compound_14265. Compound_14265/rh:reactivePart → Compound_14265_rp1/rh:chebi. / Rhea RDF, 55709/rh:products → 55708_R/rh:contains1 → Participant_55708_compound_14262/rh:compound → Compound_14262. | supports | Rhea 55709 assigns [ADP-thiazole synthase]-L-cysteine (RHEA-COMP:14264) to the substrates with coefficient 1. The reactive residue is CHEBI:29950. The whole protein carries that residue. Rhea 55709 assigns [ADP-thiazole synthase]-dehydroalanine (RHEA-COMP:14265) to the products with coefficient 1. The reactive residue is CHEBI:90873. The whole protein carries that residue. Rhea 55709 assigns ADP-5-ethyl-4-methylthiazole-2-carboxylate (CHEBI:139151) to the products with coefficient 1. |
+| thiazole-phosphorylation | RHEA:24212; Rhea RDF, 24213/rh:substrates → 24212_L/rh:contains1 → Participant_24212_compound_1006/rh:compound → Compound_1006. / Rhea RDF, 24213/rh:substrates → 24212_L/rh:contains1 → Participant_24212_compound_6372/rh:compound → Compound_6372. / Rhea RDF, 24213/rh:products → 24212_R/rh:contains1 → Participant_24212_compound_5335/rh:compound → Compound_5335. / Rhea RDF, 24213/rh:products → 24212_R/rh:contains1 → Participant_24212_compound_2710/rh:compound → Compound_2710. / Rhea RDF, 24213/rh:products → 24212_R/rh:contains1 → Participant_24212_compound_3249/rh:compound → Compound_3249. | supports | Rhea 24213 assigns 5-(2-hydroxyethyl)-4-methylthiazole (CHEBI:17957) to the substrates with coefficient 1. Rhea 24213 assigns ATP (CHEBI:30616) to the substrates with coefficient 1. Rhea 24213 assigns 4-methyl-5-(2-phosphooxyethyl)-thiazole (CHEBI:58296) to the products with coefficient 1. Rhea 24213 assigns ADP (CHEBI:456216) to the products with coefficient 1. Rhea 24213 assigns H(+) (CHEBI:15378) to the products with coefficient 1. |
+| import-sidedness | RHEA:34919; Rhea RDF, 34921/rh:substrates → 34919_R/rh:contains1 → Participant_34919_compound_4164_out/rh:compound → Compound_4164. Participant_34919_compound_4164_out/rh:location. / Rhea RDF, 34921/rh:products → 34919_L/rh:contains1 → Participant_34919_compound_4164_in/rh:compound → Compound_4164. Participant_34919_compound_4164_in/rh:location. | supports | Rhea 34921 assigns coefficient 1 to thiamine (CHEBI:18385) as the extracellular substrate (Out). Rhea 34921 assigns coefficient 1 to thiamine (CHEBI:18385) as the intracellular product (In). |
+| atlas-design | DOI:10.1093/nar/gkt933; Original article, first page (D726), Introduction, GFP library and scoring. See p. D727, localization categories. | supports | The atlas used C-terminal GFP fusions under the genes’ own promoters. The authors scored localization in 13 categories and reported a separate below-threshold designation. |
+| atlas-filter | PMID:24150937; Sheet1 rows 2–5331, filter F for below threshold and compare columns K, P, U, V and AA. | supports | Among 2,429 rows below threshold in the control, 2,371 list cytosol in K, P and U and below threshold in V and AA. This recurrent pattern alone gives limited evidence for a specific protein location or a stress-induced shift. |
+| thi13-thi80-locations | PMID:24150937; Sheet1 row 2803, columns A, B, D, F, K, P, U, V and AA. Compare the headings in row 1. / Sheet1 row 1961, columns A, B, D, F, K, P, U, V and AA. Compare the headings in row 1. | supports | The THI13 reporter was assigned to the cytosol in all six conditions. Its control median was 19.45. The THI5 reporter at YFL058W has a separate row (3667). The THI80 reporter was assigned to the cytosol in all six conditions. Its control median fluorescence was 26.55. |
+| pho3-gfp-location | PMID:24150937; Sheet1 row 2380, columns A, B, D, F, K, P, U, V and AA. Compare the headings in row 1. | supports | All six localization columns for the PHO3 fusion list the vacuole. Column C describes the periplasmic function. The fluorescence screen does not test the integrity or catalytic activity of the imaged material. |
+| regulator-atlas-locations | PMID:24150937; Sheet1 row 2034, columns A, B, D, F, K, P, U, V and AA. Compare the headings in row 1. / Sheet1 row 2222, columns A, B, D, F, K, P, U, V and AA. Compare the headings in row 1. | supports | All six assignments for the HST1 fusion are nuclear. Its control median was 22.44. PDC2 has a nuclear assignment in control medium, DTT, peroxide, nitrogen starvation and MA3. The Pup2-DAmP column instead lists the vacuole. |
+| thi7-atlas-control | PMID:24150937; Sheet1 row 1003, columns A, B, D, F, K, P, U, V and AA. Compare the headings in row 1. | supports | In a separate collection the THI7 reporter was at the cell periphery under control conditions. Peroxide gave a punctate assignment. These categories do not distinguish all membrane compartments. |
+| uptake-atlas-threshold | PMID:24150937; Sheet1 row 3634, columns A, B, D, F, K, P, U, V and AA. Compare the headings in row 1. / Sheet1 row 3056, columns A, B, D, F, K, P, U, V and AA. Compare the headings in row 1. | supports | YOR071C is below threshold in the control, Pup2-DAmP and MA3 columns. The DTT, peroxide and starvation columns list cytosol. These conditions differ from the targeted assays. YOR192C is below threshold in the control, Pup2-DAmP and MA3 columns. The DTT, peroxide and starvation columns list cytosol. These conditions differ from the targeted assays. |
+| kinase-atlas-threshold | PMID:24150937; Sheet1 row 2404, columns A, B, D, F, K, P, U, V and AA. Compare the headings in row 1. / Sheet1 row 4894, columns A, B, D, F, K, P, U, V and AA. Compare the headings in row 1. | supports | YPL214C is below threshold in the control, Pup2-DAmP and MA3 columns. The DTT, peroxide and starvation columns list cytosol. These conditions differ from the targeted assays. YPL258C is below threshold in the control, Pup2-DAmP and MA3 columns. The DTT, peroxide and starvation columns list cytosol. These conditions differ from the targeted assays. |
+| cleavage-product-detection | PMID:16734458; Figure 2a–b, substrate 2, AMP and compound 3, enzyme-treated and no-enzyme traces. / Figure 2a–c and paragraph beginning with the test of the thiazole moiety in compound 2. | supports | With nucleotide pyrophosphatase, the UV chromatogram contains peaks labeled AMP and compound 3. The no-enzyme trace retains intact compound 2. The scheme identifies compound 3 as the carboxylated thiazole phosphate. The cleavage mixture was tested with ThiE and HMP-PP. Detection of thiochrome phosphate followed coupling and oxidation. The authors propose loss of CO₂ after coupling. These traces do not show free decarboxylated Th-P before coupling. |
+| thi6-coupling-order | PMID:20968298; Discussion, comparison of the THI6 product and substrate complexes and proposed mechanism. Compare the Results on the enzyme assays. | supports | The authors discuss a route in which the pyrimidine first reacts with a carboxylated thiazole phosphate and carbon dioxide is lost later. They leave the decarboxylation mechanism open. Their THI6 assays concern a different yeast species. |
+| thi6-substrate-alternatives | UniProtKB:P41835; #/comments/4/reaction / #/comments/2/reaction, #/comments/3/reaction | supports | The reaction with Th-P and HMP-PP uses Rhea 22328. The thiazole substrate is CHEBI:58296. This entry assigns that reaction and the preceding thiazole kinase activity to the same protein. Two further EC 2.5.1.3 annotations join HMP-PP with a carboxylated thiazole phosphate, CHEBI:62899 or CHEBI:62890, and include CO₂ among the products. Neither entry identifies a yeast assay or an ADT hydrolase. |
+| thi6-kinase-and-coupling | PMID:8394314; p. 5153, Enzyme assays, and p. 5154, Figure 1, step 3. See p. 5156, Table 3. / Kawasaki, IFO 10483, pp. 5156–5157, Figure 5 and comparison at two hours. / p. 5154, Figure 1, reactions 3 and 4. | supports | The kinase assay followed transfer of the radiolabeled thiazole into the chromatographic spot of hydroxyethylthiazole monophosphate, using an authentic standard. The assay contained ATP and Mg²⁺. Free hydroxyethylthiazole with ATP and Mg²⁺ gave 35.7% of the TMP obtained with Th-P and Mg²⁺ at two hours. Both arms received HMP-PP. The pathway drawing pairs ATP with ADP in reaction 3. The resulting thiazole phosphate joins the pyrimidine diphosphate in reaction 4. ADP was not the product quantified by the radiotracer assay. |
+| thi6-substitutions | PMID:8394314; p. 5157, Table 4, Metals, and footnote a. See p. 5156, comparison with magnesium. / pp. 5156–5157, Table 4, nucleotides and footnote a. | supports | With ATP as donor, the purified kinase gave 14,064 with Mg²⁺, 14,459 with Co²⁺ and 6,002 with Mn²⁺ in nmol per mg in 30 minutes. Each ion replaced the others. The assay did not measure native metal occupancy. With the same magnesium concentration the thiazole kinase activity was greatest with ATP. UTP supported 75.1% of the ATP value. The screen compared phosphate donors without identifying the physiological donor by flux analysis. |
+| thi6-complementation | PMID:7982968; p. 30511, Table I, NKC4 and ATR7. See p. 30514, Figure 4A–B, last two activity columns. / p. 30514, Figure 4A, thi6-3 versus wild type, and text below the figure. | supports | In the THI6 disruption background the vector gave no detectable activity in either assay. Intact THI6 restored hydroxyethylthiazole kinase and TMP synthase activities to 18.2 and 13.9 nmol per mg in 30 minutes, respectively. The thi6-3 sample had no detectable hydroxyethylthiazole kinase activity while TMP synthase retained 13.8 of the wild-type 18.4 nmol per mg in 30 minutes. The authors assign the free thiazole kinase to salvage. |
+| pho3-kinetics | PMID:2407294; Indexed abstract, results (a) and (b), pH 5.0. | supports | The PHO3 acid phosphatase had reported Km values of 1.6 µM for thiamine monophosphate and 1.7 µM for thiamine diphosphate. Free thiamine competitively inhibited monophosphate hydrolysis with Ki 2.2 µM and had little effect with p-nitrophenyl phosphate. |
+| pho3-uptake-defect | PMID:2676709; Indexed abstract, genetic identification and parent versus pho3 comparison. | supports | Genetic analysis links PHO3 to the soluble periplasmic thiamine-binding phosphatase. The pho3 mutant had much lower uptake of label supplied in thiamine phosphates than its parent. |
+| phosphate-selectivity | PMID:2665373; Indexed abstract, the two phosphatase-defective isolates and final uptake comparison. | supports | The phosphatase-deficient cells showed sharply reduced uptake of label from thiamine mono- and diphosphate, with nearly unchanged free thiamine uptake. Both binding and phosphatase activities were associated with the purified glycoprotein. |
+| wall-loss-control | PMID:7040346; p. 960, initial uptake rates and residual binding. See p. 961, Table 1, both rows and footnotes. / pp. 960–961, Table 3 and comparison across the page break. | supports | The baker’s yeast isolate gave thiamine uptake rates of 64.5 and 67.4 in protoplasts versus 60.5 and 70.2 in intact cells, in pmol per million cells per minute. Protoplasts retained only 2.4% of the soluble thiamine-binding activity. Relative to free thiamine at 100 in each preparation, uptake of label from thiamine monophosphate was 51.8 in whole cells and 7.1 in protoplasts. The corresponding diphosphate results were 36.3 and 0. The label tracked the thiamine moiety. |
+| thiamine-in-medium | PMID:7040346; p. 960, final paragraph through p. 961 below Table 1 and Table 3. | supports | Free thiamine appeared in the medium during the whole-cell phosphate uptake experiment. The authors infer periplasmic hydrolysis before uptake, with less certainty for the monophosphate. This comparison predates identification of the responsible genes. |
+| uptake-repression | PMID:791939; pp. 855–856, Table 1, thiamine column. See also Figure 1 and preceding interpretation. | supports | After growth without added thiamine or with 0.1 or 0.5 µM, subsequent thiamine uptake was 9.9, 3.4 and 0.70 nmol per mg dry weight in two minutes, respectively. Preloading after growth did not reproduce the full loss of uptake. |
+| protoplast-repression | PMID:7040346; p. 961, Table 2, both preparations and both conditions. | supports | Prior thiamine exposure lowered subsequent uptake in protoplasts from 56.6 to 0.28 and in intact cells from 54.9 to 0.13 pmol per million cells per minute. Most soluble binding activity had been removed from the protoplasts. |
+| uptake-retention | PMID:3060416; Indexed abstract, exit and counterflow comparisons. | supports | The authors detected neither efflux nor counterflow release of preloaded thiamine in the wild type or a mutant with slower phosphorylation. This is a retention result under the tested conditions. |
+| carrier-sequence-identity | PMID:9235906; p. 19165, sequence deposition footnote and Experimental Procedures. See p. 19166, sequence comparison. / pp. 19165–19166, Experimental Procedures, and p. 19167, Table II, individual plasmid rows and footnotes. | supports | THI10 was deposited as D55634. The sequence matches L8083.2 (U19027). The other two yeast loci in the comparison are YOR071c (Z74979) and YOR192c (Z75100). Each of the three coding regions was expressed separately from the GAL1 promoter on pYES2 in the THI10 disruption strain NKC6. The vector control is distinct from NKC6 without a plasmid. |
+| carrier-assay-control | PMID:9235906; p. 19166, Determination of Thiamin Transport and Thiamin-binding Activities. See p. 19167, Table II, NKC6. / p. 19166, Table I, and pp. 19167 and 19169, Table II footnotes and Fig. 5. | supports | With the vector alone, neither radiolabeled thiamine uptake nor specific membrane binding was detectable. With THI10 the reported rate was 82.5 pmol per million cells per minute and the binding value was 32.6 pmol per mg of membrane protein. NKC6 is the YPH500-derived disruption verified by Southern blot. Table II distinguishes uptake in cells from equilibrium dialysis of a membrane fraction. It marks undetected and untested values separately. |
+| alternate-carriers | PMID:9235906; p. 19167, Table II and comparison of YOR071c and YOR192c. | supports | The separate NKC6 transformants expressing YOR071c and YOR192c took up 11.3 and 33.9 pmol of thiamine per million cells per minute, respectively. Membrane binding was not tested in these two rows. These rates do not measure affinity. |
+| thi7-activity-and-rna | PMID:9358046; Indexed abstract, THI7 clone, predicted protein length and coding changes. / Indexed abstract, last sentence. | supports | An independent study identifies THI7 as the gene for a 598-residue thiamine transporter. Changes in its coding region greatly reduced transport. The abstract does not give the individual uptake rates. A separate cloning study reports rapid loss of transporter mRNA after addition of thiamine. Its abstract gives neither a numerical time course nor a specific fold change. |
+| thi7-locus | Entrez:850938; NCBI Gene XML, Gene-track_geneid, Gene-ref locus, synonyms and SGD Dbtag. See Entrezgene_locus, nested RNA and protein Gene-commentary products. | supports | S288C gene 850938 is THI7 (also THI10) at YLR237W, with SGD identifier S000004227. The RNA NM_001182124.1 has protein product NP_013338.1. |
+| nrt1-locus | Entrez:854237; NCBI Gene XML, Gene-track_geneid, Gene-ref locus, synonyms and SGD Dbtag. See Entrezgene_locus, nested RNA and protein Gene-commentary products. | supports | S288C gene 854237 is NRT1 (also THI71) at YOR071C, with SGD identifier S000005597. The RNA NM_001183490.1 has protein product NP_014714.1. |
+| thi72-locus | Entrez:854364; NCBI Gene XML, Gene-track_geneid, Gene-ref locus, synonyms and SGD Dbtag. See Entrezgene_locus, nested RNA and protein Gene-commentary products. | supports | S288C gene 854364 is THI72 at YOR192C, with SGD identifier S000005718. The RNA NM_001183611.3 has protein product NP_014835.3. |
+| art2-alias | Entrez:852173; NCBI Gene XML, Gene-track_geneid, Gene-ref locus, synonyms and SGD Dbtag. See Entrezgene_locus, nested RNA and protein Gene-commentary products. | supports | S288C gene 852173 is ECM21 (also ART2) at YBL101C, with SGD identifier S000000197. The RNA NM_001178341.1 has protein product NP_009449.1. |
+| thi7-reference | UniProtKB:Q05998; #/genes/0, #/uniProtKBCrossReferences/17, #/uniProtKBCrossReferences/20, #/uniProtKBCrossReferences/4 / #/genes/0, #/uniProtKBCrossReferences/1 / #/genes/0/synonyms/0, #/uniProtKBCrossReferences/35 | supports | The reviewed THI7 entry for YLR237W links GeneID 850938 and SGD S000004227 to the same RefSeq pair, NM_001182124.1 and NP_013338.1. The YLR237W entry for THI7 cross-references D55634. The match identifies the locus. It does not verify the sequence of every experimental construct. THI10 is a synonym of THI7. The annotation for GO:0015234 cites the two yeast transporter studies. |
+| nrt1-reference | UniProtKB:Q08485; #/genes/0, #/uniProtKBCrossReferences/18, #/uniProtKBCrossReferences/21, #/uniProtKBCrossReferences/4 / #/genes/0, #/uniProtKBCrossReferences/1 / #/comments/0 | supports | The reviewed NRT1 entry for YOR071C links GeneID 854237 and SGD S000005597 to the same RefSeq pair, NM_001183490.1 and NP_014714.1. The YOR071C entry for NRT1 cross-references Z74979. The match identifies the locus. It does not verify the sequence of every experimental construct. The reviewed entry distinguishes low-affinity thiamine transport from its high-affinity nicotinamide riboside transport. |
+| thi72-reference | UniProtKB:Q08579; #/genes/0, #/uniProtKBCrossReferences/14, #/uniProtKBCrossReferences/17, #/uniProtKBCrossReferences/3 / #/genes/0, #/uniProtKBCrossReferences/0 / #/comments/0 | supports | The reviewed THI72 entry for YOR192C links GeneID 854364 and SGD S000005718 to the same RefSeq pair, NM_001183611.3 and NP_014835.3. The YOR192C entry for THI72 cross-references Z75100. The match identifies the locus. It does not verify the sequence of every experimental construct. The reviewed entry assigns thiamine uptake to Thi72 but leaves its principal physiological substrate open. |
+| ecm21-reference | UniProtKB:P38167; #/genes/0, #/uniProtKBCrossReferences/19, #/uniProtKBCrossReferences/22, #/uniProtKBCrossReferences/4 | supports | The reviewed ECM21 entry for YBL101C links GeneID 852173 and SGD S000000197 to the same RefSeq pair, NM_001178341.1 and NP_009449.1. |
+| transport-strains | DOI:10.1371/journal.pbio.3000512.s011; S3 Table, rows 24 and 25, names and genotypes of CVY3 and CVY4. / S3 Table, rows 2, 4–5 and 20–21, counting the header as row 1. | supports | The transporter deletions in CVY3 and CVY4 correspond to YLR237w, YOR071c and YOR192c. CVY4 also lacks THI4 (YGR144w). Both are BY4742 derivatives. The table lists BY4742 as wild type and lists art2 strains in both BY4742 and BY4741. Both disruptions affect YBL101c. Separate genomic THI7-EYFP strains appear in the same table. The GFP plots do not specify one art2 background. |
+| reporter-plasmids | DOI:10.1371/journal.pbio.3000512.s012; S4 Table, rows 10–12, especially row 11. / S4 Table, rows 13–15, especially row 14. / S4 Table, rows 16–18, especially row 17. | supports | The THI7-GFP entry specifies the THI7 promoter and a C-terminal yEGFP fusion in pRS316. Adjacent rows distinguish the untagged and N-terminally tagged forms. The NRT1-GFP entry specifies the THI7 promoter and a C-terminal yEGFP fusion in pRS416. Adjacent rows distinguish the untagged and N-terminally tagged forms. The THI72-GFP entry specifies the THI7 promoter and a C-terminal yEGFP fusion in pRS416. Adjacent rows distinguish the untagged and N-terminally tagged forms. |
+| art2-rescue-plasmid | DOI:10.1371/journal.pbio.3000512.s012; S4 Table, row 8, name and plasmid description. | supports | The YCplac111 entry lists 3xHA-ART2 with the ART2 promoter and an N-terminal triple HA tag. |
+| tagged-comparison | PMID:31658248; p. 6, Results, low-thiamine growth comparison with the quadruple deletion strain. / p. 29, microscopy and Fluorescence quantification. See Figures 1B and 2B on pp. 8–9. | supports | For each of the three transporters, cells expressing the C-terminal GFP fusion grew similarly to cells expressing the untagged form. The empty-vector strain grew only at the highest thiamine level. This test measures growth and does not establish equal uptake rates. Images were acquired at 0 and 180 minutes. The ratio compares internal fluorescence with plasma membrane fluorescence. The internal region includes nonvacuolar signal. Individual ratios are not fluxes or counts of transporters. |
+| thi7-response | PMID:31658248; pp. 7–8, Figure 1B, thiamine and control images. / p. 8, Figure 1A, bottom panel, and p. 7, thiamine results. / pp. 7–8, last paragraph on Thi7 internalization and Figure 1C. | supports | Thi7-GFP was visible at the plasma membrane before thiamine addition. After exposure, the wild type showed increased internal signal. In the art2 deletion, more signal remained at the cell surface. The labeled Thi7-GFP band intensities after 120 minutes of thiamine were 24% in wild type and 53% in art2 cells, each relative to its water control. Pma1 was the loading control. These values describe the displayed blot. In art2 cells the amino-terminally HA-tagged Art2 construct restored thiamine-induced redistribution of Thi7-GFP relative to the empty vector. This rescue panel concerns Thi7. |
+| nrt1-response | PMID:31658248; pp. 9–10, Figure 2B, Nrt1-GFP images and accompanying text. / p. 9, Figure 2A, upper panel. | supports | Nrt1-GFP was visible at the plasma membrane before thiamine addition. After exposure, the wild type showed increased internal signal. In the art2 deletion, more signal remained at the cell surface. The labeled Nrt1-GFP band intensities after 120 minutes of thiamine were 40% in wild type and 80% in art2 cells, each relative to its water control. Pma1 was the loading control. These values describe the displayed blot. |
+| thi72-response | PMID:31658248; pp. 9–10, Figure 2B, Thi72-GFP images and accompanying text. / p. 9, Figure 2A, lower panel. | supports | Thi72-GFP was visible at the plasma membrane before thiamine addition. After exposure, the wild type showed increased internal signal. In the art2 deletion, more signal remained at the cell surface. The labeled Thi72-GFP band intensities after 120 minutes of thiamine were 46% in wild type and 81% in art2 cells, each relative to its water control. Pma1 was the loading control. These values describe the displayed blot. |
+| thi7-intensity-ratios | DOI:10.1371/journal.pbio.3000512.s013; S1 Data, sheet “Figure 1B (Thi7 endocytosis)”, A2:A71, C2:C53, D2:D33, F2:F41. | supports | Recalculated medians of the internal to membrane fluorescence ratio for Thi7-GFP changed from 0.584 to 1.677 in wild type and 0.462 to 0.528 in art2 cells (0 h to 3 h with thiamine). The columns contain 70, 52, 32, 40 values, respectively. The initial group is labeled 0 h. |
+| nrt1-intensity-ratios | DOI:10.1371/journal.pbio.3000512.s014; S2 Data, sheet “Figure 2B (Nrt1 endocytosis)”, A2:A27, B2:B41, C2:C32, D2:D51. | supports | Recalculated medians of the internal to membrane fluorescence ratio for Nrt1-GFP changed from 0.663 to 1.244 in wild type and 0.469 to 0.521 in art2 cells (0 h to 3 h with thiamine). The columns contain 26, 40, 31, 50 values, respectively. These counts differ from the caption’s n &gt; 50 and do not imply independent replicates. |
+| thi72-intensity-ratios | DOI:10.1371/journal.pbio.3000512.s014; S2 Data, sheet “Figure 2B (Thi72 endocytosis)”, A2:A27, B2:B50, C2:C41, D2:D43. | supports | Recalculated medians of the internal to membrane fluorescence ratio for Thi72-GFP changed from 0.704 to 1.300 in wild type and 0.489 to 0.539 in art2 cells (0 h to 3 h with thiamine). The columns contain 26, 49, 40, 42 values, respectively. These counts differ from the caption’s n &gt; 50 and do not imply independent replicates. |
+| thi7-northern | PMID:9235906; p. 19169, Figure 6, THI10 and URA3 panels, and Results on the 1.9 kb transcript. | supports | X2180-1A shows abundant THI10 RNA at low thiamine and very little at high thiamine (lanes 1–2). The thi80 and thi2 samples retain more signal at high thiamine (lanes 3–6). TRS3 (thi3) lacks a clear THI10 band in lanes 7–8. The URA3 signal is weaker in lane 8. |
+| thi7-array | PMID:16194233; p. 469, Table 1, YLR237W (THI10), footnote b and p. 471, mutant comparisons. / pp. 468–470, transcript screen and Tables 1–2. Compare p. 476, strain and medium definitions. | supports | The THI10 array signal rose from 1,650 at high thiamine to 41,000 at low thiamine, a reported ratio of 24.8. Full induction was impaired in the thi3 comparison and retained in the thi2 comparison. The Agilent screen used X2180-1A and independent RNA preparations. The high condition was 1 µM thiamine. The Results give 1 nM for low thiamine and the general methods give 10 nM. The direction of the comparison is clear, while the exact low dose is uncertain. |
+| thi72-array-and-rt-pcr | PMID:16194233; p. 469, Table 1, YOR192C, signal columns and footnote b. / pp. 469–471, Table 1, YOR192C, final two dependence columns and footnote b. See the RT-PCR and mutant discussion. | supports | For YOR192C the high and low thiamine signals were 130 and 2,000, respectively. The reported low to high ratio is 15.4. The tentative substrate annotation in this table was not the basis for identifying the transported compound. The authors score impaired induction in both the thi2 and thi3 comparisons. They identify YOR192c among the RT-PCR tests for which individual data are not shown. The array intensities come from the wild type. |
+| thi7-promoter | PMID:37285346; pp. 3–4 and 8, S. cerevisiae reporters. See p. 10, Figure 4A, leftmost ScTHI10pr group. / pp. 3–4, strains and plasmids, and p. 10, Figure 4A. | supports | Wild-type S. cerevisiae showed higher THI10 promoter-driven YFP without added thiamine. In that condition the thi3 deletion gave much less signal and the pdc2 deletion nearly none. The thi2 deletion retained a strong signal. Panel B uses another host. The authors describe bypassing the PDC2 requirement with constitutively expressed PDC1. The S. cerevisiae reporter plot distinguishes the pdc2 deletion by genotype without specifying the marker. |
+| thi7-reporter-strains | DOI:10.1371/journal.pone.0286744.s001; Sheet1, A67:B67, A7:B8. / Sheet1, A6:B6, A10:B10 and A67:B67. | supports | DB574 is the S. cerevisiae THI10 promoter–YFP construct in pRS313. The strain list includes DC143 with a THI3 disruption and DC126 with a THI2 disruption. The PDC2 disruption in DC235 is accompanied by a PDC1 plasmid driven by the ADH1 promoter. DC311 has a different disruption marker. DB574 carries the THI10 reporter. Figure 4A gives no strain number. |
+| thi6-northern | PMID:7982968; p. 30514, Figure 5, THI6 and URA3 panels, lanes 1–8, and accompanying text. | supports | Thiamine sharply lowered THI6 RNA in X2180-1A. The authors report undetectable THI6 RNA in O58-M5 (thi2), little RNA in TRS3 (thi3) and less repression in T36-2A (thi80). The comparison concerns RNA abundance. |
+| thi80-northern | PMID:8394343; Page-labeled text, Results L485–L503 and L537–L541, Figure 6 legend L557–L564 and Discussion L647–L654. / Page-labeled text, L500–L503 and L537–L541, account of Figure 6A, lanes 1 and 7, and 6B. | supports | The authors report reduced THI80 RNA after thiamine addition in the wild type and low levels in thi2 and thi3 mutants. Pyrophosphokinase activity tracked the expression pattern. Repression in wild type was incomplete. The original blot was unavailable for rescoring. The authors report comparable low-thiamine THI80 RNA in wild type and thi80-2 despite much lower kinase activity in the mutant. RNA alone is insufficient to infer active enzyme or thiamine diphosphate abundance. |
+| thi20-kinase-transfer | PMID:15614489; Kawasaki et al., pp. 157–160, expression and assay methods, Results and Fig. 4, open and filled diamonds at 120 min. / Kawasaki et al., pp. 157–160, expression and assay methods, Results and Fig. 4, open and filled circles at 120 min. / Kawasaki et al., pp. 160–161, Table 2, untransformed strains, and Fig. 5. | supports | Partially purified myc/His-tagged Thi20 paired with similarly tagged Thi6 gave 26% conversion from HMP and 43% from HMP-P after two hours. The authors measured TMP after hydrolysis to thiamine. The coupled readout does not directly quantify HMP-P or HMP-PP. Partially purified myc/His-tagged Thi21 paired with similarly tagged Thi6 gave 1% conversion from HMP and 11% from HMP-P after two hours. The authors measured TMP after hydrolysis to thiamine. The coupled readout does not directly quantify HMP-P or HMP-PP. With HMP and thiazole, extract TMP synthesis was 19.0 pmol/min/mg in YPH500, 4.7 in NKC9 lacking Thi20 and 20.7 in NKC10 lacking Thi21. It was undetectable in the double deletion NKC11. Both single mutants grew without added thiamine. |
+| rhea-direction-crosswalk | https://ftp.expasy.org/databases/rhea/tsv/rhea-directions.tsv; RHEA_ID_MASTER entries 11576, 19893, 22328, 23096, 24212, 34919, 47948 and 55708. Compare rows 47844 and 47848. | supports | Uptake follows the RL identifier 34921. The other seven chosen directions use the LR identifiers 11577, 19894, 22329, 23097, 24213, 47949 and 55709. Directions 47845 and 47849 describe alternative coupling chemistry. A direction identifier alone gives no evidence of yeast flux. |
+
+## Limits And Additional Notes
+
+- The LoQAtE evidence is a protein-level localization call on the GFP fusion. Raw image fields for this exact strain were not inspected.
+- The Cto1 construct donor allele, resting cellular metal occupancy and fractional contribution to in vivo pathway flux are unmeasured.
+- The Cto1 deletion pool data concern one growth condition. Growth and transcript measurements on RWY11 establish the in vivo contribution and regulation of its single intact paralog. They leave the molecular turnover of purified Thi13 unmeasured.
+- Neither the heterologous cleavage reaction nor the crystal ligand identifies an endogenous yeast ADT hydrolase or directly measures CO2 release. The second HPLC experiment measures thiochrome phosphate following coupling and oxidation.
+- The THI80 cloning paper was available as page-labeled text from an author copy. Image-only details and ambiguous OCR were excluded. The structure paper is represented by the indexed abstract and the separate coordinate deposit. The 1991 extract and pool measurements were read in the original page scans. The assay interval in the text differs from the common normalization in Table 1. The comparison uses the reported ratio.
+- The THI6 study separates the two activities in yeast. Its growth test supplied pyrimidine and thiazole. The yeast metal substitution panel addresses thiazole kinase only. The coupled reactions do not measure HMP-PP directly or demonstrate channeling.
+- RNA signals, promoter fusions, chromatin association and extract activity use different yeast backgrounds. The low thiamine concentration and the molar TDP ratios in the 2005 paper have internal discrepancies. The Thi3 sensing model remains a prediction. The Pho3 inhibition result and one independent report on Thi20 are available here as indexed abstracts. The paired kinase measurements come from the full Kawasaki study. Only the indexed opening was inspected for the 1960 Camiener and Brown study. The 1967 baker’s yeast preparation lacks a strain designation and cannot localize TMP turnover.
+- The thiazole metal substitutions measure activity in vitro. The balanced ionic equations do not locate catalysis, identify a coupling ion or show physical transfer between proteins. The two mixed Thi20 and Thi21 sequences remain predictions.
+- The transporter comparison used GAL1-driven expression in NKC6. The Nrt1 and Thi72 rows did not measure membrane binding. The specific uptake rates do not give physiological shares or affinities. The separate studies of THI7 coding changes and thiamine retention were read as abstracts.
+- THI7 promoter-driven GFP, genomic EYFP and the natural-promoter atlas are distinct. Two art2 backgrounds are listed. The plotted groups are not assigned to a specific deletion strain without an explicit label. The workbooks use 0 h baselines. The Nrt1 and Thi72 group sizes vary and do not match the figure caption. Internal signal includes multiple compartments.
+- The atlas has a recurrent localization pattern in 2,371 of 2,429 rows below threshold in the control. Those rows alone do not justify assigning cytosolic catalysis. The vacuolar PHO3 reporter does not establish intact active enzyme in that compartment.
+- Individual mutant RT-PCR results for YOR192C were not shown. The PDC2 reporter comparison has a possible PDC1 bypass. None of the new expression edges asserts direct DNA contact.
+- The Thi6 kinase acts on free hydroxyethylthiazole. Evidence for that activity cannot identify the enzyme that processes the Thi4 product. Pho3 hydrolyzes an external phosphate ester. Its location leaves cytosolic TMP hydrolysis unassigned.
+- Historical evidence remains in the linked immutable predecessor. Current counts and access statements refer only to this inspected revision.
+
+## Complete Structured Record
+
+The sibling review.yaml is authoritative.
+
+```yaml
+schema_version: 1.0.0
+review_id: 20261220T064742Z-yeast-thiamine-uptake-and-thiazole-salvage
+kind: record
+repository: CultureBotAI/PathwayMech
+title: Scientific successor review of thiamine biosynthesis
+started_at: '2026-12-20T06:47:38.145371Z'
+finished_at: '2026-12-20T06:47:42.800012Z'
+reviewer:
+  identity: codex
+  kind: agent
+  model: gpt-6
+  independence: self_review
+  independence_basis: The same agent curated and reassessed this record. Independent
+    scientific review remains outstanding.
+skill: review-yaml-record via curate-causal-graphs
+completion: completed
+verdict: needs_curation
+scientific_review: true
+summary: Thi6 phosphorylates free thiazole in salvage. Periplasmic Pho3 releases thiamine
+  from external TMP. Three yeast transporters support uptake, and Art2 affects their
+  redistribution. The evidence leaves three de novo assignments open.
+source:
+  git_revision: d43be58d4df23bb77e2734c4fa28136b65197f7e
+  state: working_tree
+  inputs:
+  - path: conf/identifier_sources.json
+    sha256: 383117d93bf94eb5d99515bfd5ab2d6b5bd545243c2522bc32c87d148821b68b
+    role: context
+  - path: data/identifier_authorities/ontology.json
+    sha256: 3a9d9d2974346429be8d29f00a4943babd033714ef8045e2af7f996dfe43b42f
+    role: context
+  - path: data/identifier_authorities/sources.json
+    sha256: bc1f8e7983457f99581055892e9512f26544fa34786f972207cfde29a4c7d935
+    role: context
+  - path: data/pathways/thiamine-biosynthesis.yaml
+    sha256: c4c7ec05e17647037021e8977cb5b12bf723d3e3cf5d15193e6782e8e8e85594
+    role: target
+  - path: docs/CAUSAL_GRAPHS.md
+    sha256: b20616d4c3504a1b2bfa4f0e044772467932c23b0c5a6827490eb14dce7e8230
+    role: context
+  - path: research/causal_graphs/2026-12-10/microbial-evidence-cohort-1220-application.json
+    sha256: 8dd572bc34606a744d042302d941f459822e375b3062a409fd2669ac90398245
+    role: context
+  - path: reviews/structured/20261219T005553Z-yeast-thiamine-feedback-and-salvage/review.yaml
+    sha256: 8310590608c2ebbb40308a1a611b556dd257a4e0a7001ce701e5ad63253bb87c
+    role: context
+  - path: src/pathwaymech/kgx.py
+    sha256: d74a41ee95659b8c2beab578e29f63568b8dfe761f050faabde27c1c4a9f9856
+    role: context
+  - path: src/pathwaymech/reaction_mechanisms.py
+    sha256: 6b9efe0e147ba6356fd7a686bbc8f6325902224f15bcf62ee08a974c37a28d07
+    role: context
+  - path: src/pathwaymech/schema.py
+    sha256: 6bb972fb00127699599edb26c21c5b5115dc5bbb8e20597e218c0e34fa5fba17
+    role: context
+  - path: src/pathwaymech/schema/pathwaymech.yaml
+    sha256: d34c1af555125f17f65b91beb47fd16d3ecf69cbaa7ebda5acbacf0d1d28077b
+    role: context
+targets:
+- target_id: gomodel:YeastPathways_PWY3O-17
+  path: data/pathways/thiamine-biosynthesis.yaml
+  label: thiamine biosynthesis
+  kind: maintained
+  owner_paths:
+  - repository: CultureBotAI/PathwayMech
+    path: data/pathways/thiamine-biosynthesis.yaml
+    role: maintained pathway record
+scope:
+  description: Complete exact maintained microbial record and generated projection,
+    including claim-specific evidence and all predecessor findings.
+  selection: One exact microbial record with source-bound mechanistic or structural
+    evidence changes in the current curation commit.
+  coverage: full
+  population_size: 1
+  reviewed_target_ids:
+  - gomodel:YeastPathways_PWY3O-17
+checks:
+- check_id: gate-1
+  name: just render-pages
+  command: just render-pages
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Completed successfully on the applied inputs. Scientific evidence is assessed
+    separately.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-17
+- check_id: gate-2
+  name: just sssom-export
+  command: just sssom-export
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Completed successfully on the applied inputs. Scientific evidence is assessed
+    separately.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-17
+- check_id: gate-3
+  name: just kgx-export --output-dir .temp/causal-graphs-2026-12-10/microbial-evidence-cohort-1220/kgx
+  command: just kgx-export --output-dir .temp/causal-graphs-2026-12-10/microbial-evidence-cohort-1220/kgx
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Completed successfully on the applied inputs. Scientific evidence is assessed
+    separately.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-17
+- check_id: gate-4
+  name: just lint
+  command: just lint
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Completed successfully on the applied inputs. Scientific evidence is assessed
+    separately.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-17
+- check_id: gate-5
+  name: just validate-strict
+  command: just validate-strict
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Completed successfully on the applied inputs. Scientific evidence is assessed
+    separately.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-17
+- check_id: gate-6
+  name: just check-identifiers
+  command: just check-identifiers
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Completed successfully on the applied inputs. Scientific evidence is assessed
+    separately.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-17
+- check_id: gate-7
+  name: just validate-history
+  command: just validate-history
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Completed successfully on the applied inputs. Scientific evidence is assessed
+    separately.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-17
+- check_id: gate-8
+  name: just check-pages
+  command: just check-pages
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Completed successfully on the applied inputs. Scientific evidence is assessed
+    separately.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-17
+- check_id: gate-9
+  name: just validate
+  command: just validate
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Completed successfully on the applied inputs. Scientific evidence is assessed
+    separately.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-17
+- check_id: full-suite
+  name: just test
+  command: just test
+  status: passed
+  required: true
+  exit_code: 0
+  summary: 8448 passed, 3 skipped, 22 warnings in 8875.89s (2:27:55)
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-17
+- check_id: diff-check
+  name: git diff --check
+  command: git diff --check
+  status: passed
+  required: true
+  exit_code: 0
+  summary: No whitespace errors.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-17
+evidence:
+- evidence_id: native
+  kind: record_content
+  reference: data/pathways/thiamine-biosynthesis.yaml
+  locator: Complete maintained record and all edge-local evidence/qualifiers.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+  support: supports
+  snapshot_sha256: c4c7ec05e17647037021e8977cb5b12bf723d3e3cf5d15193e6782e8e8e85594
+  summary: The record has 182 top-level edges and 85 references. A coupled preparation
+    and a separating mutant distinguish the two Thi6 activities. Selective loss of
+    phosphate utilization after wall removal supports extracellular hydrolysis. Native
+    Pho3 assays and the GFP atlas measure different endpoints. Uptake, binding, transcription,
+    fluorescence and protein abundance are distinct readouts. The gene–protein links
+    agree on the S288C loci, SGD identifiers and versioned RefSeq products.
+- evidence_id: predecessor
+  kind: record_content
+  reference: reviews/structured/20261219T005553Z-yeast-thiamine-feedback-and-salvage/review.yaml
+  locator: Exact immutable predecessor findings, supporting observations and limitations.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+  support: context_only
+  snapshot_sha256: 8310590608c2ebbb40308a1a611b556dd257a4e0a7001ce701e5ad63253bb87c
+  summary: Retain all three findings. A Thi13 fusion in the cytosol does not establish
+    product balance. The added thiazole kinase starts with a free alcohol. It cannot
+    place decarboxylation or identify the ADT hydrolase. Periplasmic salvage does
+    not identify the catalyst or flux of cytosolic TMP hydrolysis.
+- evidence_id: projection
+  kind: record_content
+  reference: Final generated record page and KGX export for gomodel:YeastPathways_PWY3O-17
+  locator: .temp/causal-graphs-2026-12-10/microbial-evidence-cohort-1220/final-projection-reading.json
+    and .temp/causal-graphs-2026-12-10/microbial-evidence-cohort-1220/final-output-checks.json
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+  support: supports
+  summary: The final page matches the reviewed preview with the dated history added.
+    The exported evidence, coefficients and endpoint qualifiers match the updated
+    record. The source mappings are unchanged. The primary and auxiliary source files
+    are distinguished by their checksums.
+- evidence_id: source-bindings
+  kind: record_content
+  reference: research/causal_graphs/2026-12-10/microbial-evidence-cohort-1220-application.json
+  locator: Record-specific candidate, primary/structured-source and local catalog
+    bindings, implementation scope and source-access limits.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+  support: supports
+  snapshot_sha256: 8dd572bc34606a744d042302d941f459822e375b3062a409fd2669ac90398245
+  summary: A coupled preparation and a separating mutant distinguish the two Thi6
+    activities. Selective loss of phosphate utilization after wall removal supports
+    extracellular hydrolysis. Native Pho3 assays and the GFP atlas measure different
+    endpoints. Uptake, binding, transcription, fluorescence and protein abundance
+    are distinct readouts. The gene–protein links agree on the S288C loci, SGD identifiers
+    and versioned RefSeq products.
+- evidence_id: thi6-history
+  kind: primary_source
+  reference: PMID:7982968
+  locator: Nosaka et al., p. 30510, Introduction, and p. 30511, Table I.
+  snapshot_sha256: 8cc554b3df7ae8143b84f1ccada1ef0e87aad0df5def25ca1cb029fd90a92754
+  support: supports
+  summary: The enzyme locus once called thi4 was renamed THI6. The authors identify
+    ATR4 as thi6-1. This strain does not assign the coupled activities to the modern
+    THI4 gene.
+  accessed_at: '2026-12-17T05:28:45.514506Z'
+- evidence_id: thi6-separation
+  kind: primary_source
+  reference: PMID:7982968
+  locator: Nosaka et al., Table I and Figures 3 and 4, pp. 30511–30514, and Discussion
+    on p. 30515.
+  snapshot_sha256: 8cc554b3df7ae8143b84f1ccada1ef0e87aad0df5def25ca1cb029fd90a92754
+  support: supports
+  summary: Intact THI6 restored both enzyme activities in NKC4. ATR7 retained TMP
+    synthase with undetectable thiazole kinase activity. It grew in the omission test
+    with the free pyrimidine and thiazole. This constrains the need for salvage but
+    does not identify the de novo source of thiazole phosphate.
+  accessed_at: '2026-12-17T05:28:45.514506Z'
+- evidence_id: thi6-native
+  kind: primary_source
+  reference: PMID:8394314
+  locator: Kawasaki, pp. 5155–5157, Table 3 and Figure 3, IFO 10483.
+  snapshot_sha256: cdc3c0a45670585be66f40aca004bbe3e85f27331f65e2b1aa19559743429c69
+  support: supports
+  summary: The two activities copurified. Apparent native and subunit masses of 470
+    and 60 kDa suggested an octamer. The author notes a different earlier estimate
+    of 337 kDa.
+  accessed_at: '2026-12-17T05:28:45.514506Z'
+- evidence_id: thi6-substrates
+  kind: primary_source
+  reference: PMID:8394314
+  locator: Kawasaki, Figure 5 on p. 5157 and the substrate comparison on p. 5156.
+  snapshot_sha256: cdc3c0a45670585be66f40aca004bbe3e85f27331f65e2b1aa19559743429c69
+  support: supports
+  summary: Purified yeast enzyme formed TMP with HMP-PP and thiazole phosphate. HMP-P
+    failed to replace HMP-PP. The arm using free hydroxyethylthiazole and ATP produced
+    35.7% as much TMP at two hours.
+  accessed_at: '2026-12-17T05:28:45.514506Z'
+- evidence_id: thi6-metal
+  kind: primary_source
+  reference: PMID:8394314
+  locator: Kawasaki, p. 5157, Table 4, metal substitutions in the thiazole kinase
+    assay.
+  snapshot_sha256: cdc3c0a45670585be66f40aca004bbe3e85f27331f65e2b1aa19559743429c69
+  support: supports
+  summary: Cobalt and manganese supported 103% and 42.7% of the kinase activity with
+    magnesium. This panel does not test the metal specificity of the TMP coupling
+    reaction.
+  accessed_at: '2026-12-17T05:28:45.514506Z'
+- evidence_id: thi6-occupancy
+  kind: database
+  reference: UniProtKB:P41835
+  locator: Reviewed S288C protein, /comments/6, cofactor and note.
+  snapshot_sha256: 5dc678fa1c75c489a2d462f7e73ebad79b2281fe674a4303257f7c22a7a67d85
+  support: supports
+  summary: The magnesium identity and one ion per subunit annotation each carry ECO:0000250.
+    Activity with magnesium does not establish occupancy.
+  accessed_at: '2026-12-17T05:28:45.514506Z'
+- evidence_id: thi20-thi21-coupling
+  kind: primary_source
+  reference: PMID:15614489
+  locator: Kawasaki et al., pp. 157–159, protein preparation and coupled assay, and
+    p. 160, Figure 4, closed diamonds and circles.
+  snapshot_sha256: a89aa701a1a1c48bc0a7668be9bdafeebed22d097ac83dc3a0f00eb25c142153
+  support: supports
+  summary: In separate pairs with Thi6, full-length Thi20 and Thi21 gave 43% and 11%
+    conversion from HMP-P at two hours. TMP is the measured product. The result supports
+    both kinase alternatives downstream of pyrimidine synthesis.
+  accessed_at: '2026-12-17T05:28:45.514506Z'
+- evidence_id: thi80-extract
+  kind: primary_source
+  reference: PMID:1849514
+  locator: Nishimura et al., pp. 2716–2717, crude extract assay, and p. 2718, Table
+    1.
+  snapshot_sha256: 1f8ba5dda3a8c68666158dd29fc213f1181f5316c30f2db324a089046a94071d
+  support: supports
+  summary: With thiamine and ATP in the assay, NTR7 retained about 24% of the parental
+    pyrophosphokinase activity. This is a comparison between extracts from thi80-1
+    and IFO 10482.
+  accessed_at: '2026-12-17T05:28:45.514506Z'
+- evidence_id: thi80-pools
+  kind: primary_source
+  reference: PMID:1849514
+  locator: Nishimura et al., p. 2718, Table 2, columns with supplemental thiamine.
+  snapshot_sha256: 1f8ba5dda3a8c68666158dd29fc213f1181f5316c30f2db324a089046a94071d
+  support: supports
+  summary: Means in the parent and NTR7 were 65.5 and 239.6 µM free thiamine, 8.0
+    and 5.4 µM TMP and 106.7 and 59.8 µM TPP. These are cellular pools. The source
+    does not assign their change to a specific TMP phosphatase.
+  accessed_at: '2026-12-17T05:28:45.514506Z'
+- evidence_id: thi80-fusion
+  kind: primary_source
+  reference: PMID:8394343
+  locator: Nosaka et al. 1993, pp. 17441, 17443–17445, expression and assay text,
+    Sequence 1 and Results on Figure 4B.
+  snapshot_sha256: 047f54b3bb2dc3fa9fdbd8f8104ec36732a6f6749de5c1fb05d99c2ffa97de0a
+  support: supports
+  summary: Crude JM105 extracts expressing the extended THI80 product formed TPP with
+    thiamine and ATP. The authors detected no activity in the uninduced control. The
+    fusion contains three additional N-terminal residues.
+  accessed_at: '2026-12-17T05:28:45.514506Z'
+- evidence_id: thi80-substrate
+  kind: primary_source
+  reference: PMID:8394343
+  locator: Nosaka et al. 1993, p. 17444, Results following the Figure 4B comparison.
+  snapshot_sha256: 047f54b3bb2dc3fa9fdbd8f8104ec36732a6f6749de5c1fb05d99c2ffa97de0a
+  support: supports
+  summary: The authors report that TMP failed to replace thiamine in the induced preparation.
+    This result supports a free-thiamine intermediate. The text explicitly states
+    that the control data are not shown.
+  accessed_at: '2026-12-17T05:28:45.514506Z'
+- evidence_id: thi80-dimer
+  kind: primary_source
+  reference: PMID:11435118
+  locator: Indexed abstract, Results and Conclusions, crystal structure of the yeast
+    enzyme.
+  snapshot_sha256: 4a52a5d880543c62e7bd3fb1d2e7223550682c31769c4f9e489b3621a08b2654
+  support: supports
+  summary: The authors describe a homodimer with two active sites at the interface.
+    The ATP site is proposed.
+  accessed_at: '2026-12-17T05:28:45.514506Z'
+- evidence_id: thi80-bound
+  kind: primary_source
+  reference: DOI:10.2210/pdb1ig0/pdb
+  locator: 1IG0, _entity_poly, _struct_ref_seq, _pdbx_struct_assembly, _atom_site,
+    _pdbx_unobs_or_zero_occ_residues and both _struct_site_gen lists.
+  snapshot_sha256: 4dca54d59fd80ebf9d917fb33105cb27d2b429c2d5deb3f42242e39d5f331ed5
+  support: supports
+  summary: The dimer contains VIB A 702 and VIB B 701, two thiamine molecules. Each
+    annotated site includes both protein chains. ATP is absent from the model. The
+    deposition describes a different preparation from the activity fusion. The model
+    lacks coordinates for Met1 and Ser2 in chain A.
+  accessed_at: '2026-12-17T05:28:45.514506Z'
+- evidence_id: thi80-sequence
+  kind: database
+  reference: UniProtKB:P35202
+  locator: S288C THI80, /sequence/value and cross-references to SGD:S000005669 and
+    PDB 1IG0.
+  snapshot_sha256: ffd98187b0eebf3b4e57c5430dd5057ea9e2350f48a747d128ec74fcb2895381
+  support: supports
+  summary: The reviewed P35202 sequence has 319 residues and matches the deposited
+    1IG0 polymer. The entry maps both chains to positions 1–319 and links the yeast
+    protein to SGD:S000005669.
+  accessed_at: '2026-12-17T05:28:45.514506Z'
+- evidence_id: cto1-tagged-location
+  kind: database
+  reference: PMID:24150937 https://www.weizmann.ac.il/molgen/loqate/downloads
+  locator: Proteome Summary workbook, Sheet1 header and row 2586, A/B and F/K/P/U/V/AA.
+  snapshot_sha256: 9ad7901893ba0cc015d941a9f25540f041d9131f59bf1b92dd8f83000a0e43e7
+  support: supports
+  summary: The YCR015C fluorescence strain has a cytosol assignment in control medium,
+    three environmental stresses and the two further genetic conditions.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: cto1-microscopy-design
+  kind: primary_source
+  reference: DOI:10.1093/nar/gkt933
+  locator: Original atlas publication, p. D726, GFP collection and quantitative fluorescence.
+  snapshot_sha256: cd7208baef193038737d86f83a5c589d8fdda3ca52aceeccb7fb0471a4eb86ca
+  support: supports
+  summary: The atlas used C-terminal GFP fusions under natural promoters. Protein
+    distribution can be interpreted independently of enzymatic activity.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: cto1-metal-activation
+  kind: primary_source
+  reference: DOI:10.1074/jbc.M115.657916 supplemental material
+  locator: 'Publisher supplement, Tables 5–6, pp. 9, 12–13: row 9 YCR015C, column
+    headings and footnotes.'
+  snapshot_sha256: faf9a10cb04812ad4a33664e0715d8be507ba9fc3df914434062617c7ac6b43b
+  support: supports
+  summary: Substrate kinetics and separate Mg²⁺ and Mn²⁺ titrations establish recombinant
+    TMP hydrolysis under each assay condition. Native occupancy and binding stoichiometry
+    remain unresolved.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: cto1-deletion-data
+  kind: primary_source
+  reference: DOI:10.1074/jbc.M115.657916 supplemental material
+  locator: Publisher supplement, figure legend p. 2 and Figure 2 p. 4.
+  snapshot_sha256: faf9a10cb04812ad4a33664e0715d8be507ba9fc3df914434062617c7ac6b43b
+  support: supports
+  summary: Three independent BY4741 and ycr015c deletion cultures were assessed by
+    HPLC. The authors report no significant rise in TMP; the plotted whole-cell concentrations
+    do not assign physiological flux.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: cto1-cellular-assay
+  kind: primary_source
+  reference: PMID:26071590
+  locator: 'Methods: HPLC determination of thiamine and its phosphates; YCR015C Results
+    and Fig. 2.'
+  snapshot_sha256: 973ac481b87ca0eebefd4a72fb4f2da2d16224bb923c2b072a64d382970365b4
+  support: supports
+  summary: The recombinant assays used an affinity-purified bacterial expression product.
+    The separate identified yeast deletion comparison used defined medium without
+    thiamine.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: thi4-bound-adt
+  kind: primary_source
+  reference: PMID:16734458
+  locator: Original Figure 1a–d. Thi4-bound metabolites and purified peak A, NMR and
+    negative-ion MS.
+  snapshot_sha256: c7b5bdc0a6661691bd445a6e02e9b604925ed75ea2cc9e6f5c0280fafac9b40d
+  support: supports
+  summary: Recombinant yeast Thi4 released four peaks on denaturation. Purified peak
+    A gave the adenylated thiazole spectral assignment, with ions at m/z 595 and 297.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: adt-assay-cleavage
+  kind: primary_source
+  reference: PMID:16734458
+  locator: Original Figure 2a–c. Compare the paired UV traces in 2b with the separate
+    coupled fluorescence analysis in 2c.
+  snapshot_sha256: 99fd5838554650dcbcb9cf132ce27279187993bbe013928dac2617cd7990dc1a
+  support: supports
+  summary: Added nucleotide pyrophosphatase consumed isolated ADT and produced peaks
+    labeled AMP and compound 3, the carboxylated thiazole phosphate. The no-enzyme
+    control retained ADT. ThiE, HMP-PP and oxidation yielded a thiochrome-phosphate
+    readout with low background in the no-HMP-PP control.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: adt-assay-preparations
+  kind: primary_source
+  reference: DOI:10.1021/ja061413o.s001
+  locator: Supporting information pp. S1–S2, sections A–H. The purified compound A
+    assay in section G refers to the enzyme and control in section C.
+  snapshot_sha256: 81d2238e818bcf5479243f2ad2234e5804274b690b03a11cc22f135f78927f0b
+  support: supports
+  summary: Full-length yeast Thi4 was expressed in E. coli BL21(DE3). The cleavage
+    reaction used a commercial snake-venom nucleotide pyrophosphatase. The authors
+    describe a magnesium-only control and a separate reagent-only analysis.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: thi4-crystal-product
+  kind: primary_source
+  reference: PMID:16734458
+  locator: Original Figure 3a–b, bound compound 2 and composite omit density.
+  snapshot_sha256: b913efd26cdcff211567901de96627997ff974439759354d6e7312b3de29f2c5
+  support: supports
+  summary: The ligand is positioned beside Arg301. The density supports the carboxylated
+    thiazole moiety of the intact Thi4-bound adenylated product.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: thi4-2gjc-assembly
+  kind: primary_source
+  reference: DOI:10.2210/pdb2gjc/pdb
+  locator: 2GJC deposited mmCIF, gene-source strain, expression host, _struct_ref_seq,
+    AHZ, AC1/AC2 binding sites and biological assembly 1.
+  snapshot_sha256: e9ecd8716808c11d71c5a55345a1aa52b24146a6e66bfa1636efc55a47804078
+  support: supports
+  summary: 2GJC identifies S288C Thi4 and E. coli expression. The two deposited protein
+    chains match P32318. Both have a site for AHZ, and the author-defined biological
+    assembly is an octamer. These are structural observations on the crystal preparation.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: thi13-only-aerobic-phenotype
+  kind: primary_source
+  reference: PMID:12777485
+  locator: Table 1, p. 1448, BY4705 and RWY11–RWY16. Figure 7a–c, p. 1455, genotype
+    key and aerobic growth on supplemented media.
+  snapshot_sha256: 0f2513979b7458a4a5f09c2e2f5a8daa859fc2dc6c6e784b7dc1f99edfbfe2cf
+  support: supports
+  summary: RWY11 retains THI13 as its sole intact family member. With pyridoxine and
+    no thiamin, RWY11 grew comparably to BY4705. The quadruple mutant RWY15 grew minimally.
+    Adding hydroxymethylpyrimidine restored RWY15 growth.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: thi13-only-rna-response
+  kind: primary_source
+  reference: PMID:12777485
+  locator: Table 5, p. 1456, RWY11 column. Slot-blot hybridization and PhosphorImager
+    normalization in the adjacent text.
+  snapshot_sha256: 0f2513979b7458a4a5f09c2e2f5a8daa859fc2dc6c6e784b7dc1f99edfbfe2cf
+  support: supports
+  summary: With only THI13 intact, the normalized hybridizing mRNA signal was 100
+    without thiamin, 7 with thiamin, 8 with HMP and 40 with HET. Percentages use the
+    unsupplemented signal for the same strain; they do not compare absolute transcript
+    levels between strains.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: thi5-comparator-4h65
+  kind: primary_source
+  reference: DOI:10.2210/pdb4h65/pdb
+  locator: PDBx/mmCIF _entity_poly, _struct_ref_seq_dif, _atom_site and _struct_conn.
+    Author residue and chain identifiers.
+  snapshot_sha256: b6c5be5dc4cea9617a635ad4d5ce7939e1596eb5abd1c61673fe87e4089c99a5
+  support: supports
+  summary: The SeMet-labelled preparation has selenomethionine at residue 37 in chains
+    A and B. Its polymer sequence contains K240S, E241G and Q317T relative to reviewed
+    Thi5 and a C-terminal hexahistidine tag.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: thi5-comparator-4h67
+  kind: primary_source
+  reference: DOI:10.2210/pdb4h67/pdb
+  locator: PDBx/mmCIF _entity_poly, _struct_ref_seq_dif, _atom_site and _struct_conn.
+    Author residue and chain identifiers.
+  snapshot_sha256: 07d2794debb860b2292f4de35bcde56bb805771a21f8a4b46a0d7da09599bf60
+  support: supports
+  summary: All eight chains retain Met37 and the deposited polymer carries K240S,
+    E241G and Q317T relative to Thi5, plus a C-terminal hexahistidine tag. PLP is
+    modeled in author chain B.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: thi5-comparator-4h6d
+  kind: primary_source
+  reference: DOI:10.2210/pdb4h6d/pdb
+  locator: PDBx/mmCIF _entity_poly, _struct_ref_seq_dif, _atom_site and _struct_conn.
+    Author residue and chain identifiers.
+  snapshot_sha256: 96efe504823d067ef1e9b267ef5818baa68f1465cccdbd093b77f7c386f073f1
+  support: supports
+  summary: The PLP-soaked crystal has Met37 in all eight chains, E101K, D102S and
+    Q317T relative to Thi5, and a C-terminal hexahistidine tag. The deposit links
+    PLP to Lys62 in author chains A, B, E and H.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: thi13-gene
+  kind: database
+  reference: Entrez:851353
+  locator: S288C Gene-track_geneid, Gene-ref_locus, Gene-ref_locus-tag, SGD and taxon
+    fields.
+  snapshot_sha256: c87bd14a31fcaa59225e9bdef342ba5cddc3dfea6b4662204e67e930f96a9da3
+  support: supports
+  summary: The THI13 gene at YDL244W links to SGD S000002403. The reviewed Q07748
+    sequence entry links the same gene and SGD identifiers.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: thi4-gene
+  kind: database
+  reference: Entrez:853047
+  locator: S288C Gene-track_geneid, Gene-ref_locus, Gene-ref_locus-tag, SGD and taxon
+    fields.
+  snapshot_sha256: 2b42df4ee92e4b071e2055546fc06484bcbd2fb0b622acd2fee12b5f2abef83a
+  support: supports
+  summary: The THI4 gene at YGR144W links to SGD S000003376. The reviewed P32318 sequence
+    entry links the same gene and SGD identifiers.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: thi6-gene
+  kind: database
+  reference: Entrez:855887
+  locator: S288C Gene-track_geneid, Gene-ref_locus, Gene-ref_locus-tag, SGD and taxon
+    fields.
+  snapshot_sha256: 17870e993feca481b1351e6cd5695fa06b1b6e9a5c60a8895b583d42eadf3e73
+  support: supports
+  summary: The THI6 gene at YPL214C links to SGD S000006135. The reviewed P41835 sequence
+    entry links the same gene and SGD identifiers.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: thi20-gene
+  kind: database
+  reference: Entrez:854099
+  locator: S288C Gene-track_geneid, Gene-ref_locus, Gene-ref_locus-tag, SGD and taxon
+    fields.
+  snapshot_sha256: b4dd2c60dc5b2462488e7948cafe085a864f7c13ef20ed1b57f4c31765b6b751
+  support: supports
+  summary: The THI20 gene at YOL055C links to SGD S000005416. The reviewed Q08224
+    sequence entry links the same gene and SGD identifiers.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: thi80-gene
+  kind: database
+  reference: Entrez:854314
+  locator: S288C Gene-track_geneid, Gene-ref_locus, Gene-ref_locus-tag, SGD and taxon
+    fields.
+  snapshot_sha256: 96997b8efbf0c1e8870dec25f0e79985f5db73538548ceb6a327073a4e31006d
+  support: supports
+  summary: The THI80 gene at YOR143C links to SGD S000005669. The reviewed P35202
+    sequence entry links the same gene and SGD identifiers.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: thi21-gene
+  kind: database
+  reference: Entrez:855870
+  locator: S288C Gene-track_geneid, Gene-ref_locus, Gene-ref_locus-tag, SGD and taxon
+    fields.
+  snapshot_sha256: 7bd718f25a93a75b9494098801d8904137aab9d3475eb3d335c07e49b0bbab67
+  support: supports
+  summary: The THI21 gene at YPL258C links to SGD S000006179. The reviewed Q08975
+    sequence entry links the same gene and SGD identifiers.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: pho3-gene
+  kind: database
+  reference: Entrez:852389
+  locator: S288C Gene-track_geneid, Gene-ref_locus, Gene-ref_locus-tag, SGD and taxon
+    fields.
+  snapshot_sha256: 1ea6bef681710d3d1d752d2794a61dba67fef16843f27f61d81c076dc9104b27
+  support: supports
+  summary: The PHO3 gene at YBR092C links to SGD S000000296. The reviewed P24031 sequence
+    entry links the same gene and SGD identifiers.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: hst1-sequence
+  kind: database
+  reference: UniProtKB:P53685
+  locator: UniProtKB 2026_04, entry 211, organism, gene, sequence and SGD and GeneID
+    links.
+  snapshot_sha256: 6313999fcae3b6460e97861fb4b60752f2f3ccfe1f66c34aad70bbcd02ab2bf2
+  support: supports
+  summary: HST1 at YOL068C identifies the 503-residue S288C reference protein, with
+    SGD S000005429 and Entrez 854086. Tags, variants and experimental backgrounds
+    are specified at the relevant edges.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: thi3-sequence
+  kind: database
+  reference: UniProtKB:Q07471
+  locator: UniProtKB 2026_04, entry 190, organism, gene, sequence and SGD and GeneID
+    links.
+  snapshot_sha256: 2f6b0763cfdd3497862c82ba11049beaca2ebec9d4e4261389a27e2cdb07a3c2
+  support: supports
+  summary: THI3 at YDL080C identifies the 609-residue S288C reference protein, with
+    SGD S000002238 and Entrez 851479. Tags, variants and experimental backgrounds
+    are specified at the relevant edges.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: thi2-sequence
+  kind: database
+  reference: UniProtKB:P38141
+  locator: UniProtKB 2026_04, entry 171, organism, gene, sequence and SGD and GeneID
+    links.
+  snapshot_sha256: 4795d42da3221bcbec107912f83c5bd864fa7a28bb54b662485dc316579528d9
+  support: supports
+  summary: THI2 at YBR240C identifies the 450-residue S288C reference protein, with
+    SGD S000000444 and Entrez 852542. Tags, variants and experimental backgrounds
+    are specified at the relevant edges.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: pdc2-sequence
+  kind: database
+  reference: UniProtKB:P32896
+  locator: UniProtKB 2026_04, entry 193, organism, gene, sequence and SGD and GeneID
+    links.
+  snapshot_sha256: 0cd4dcd4a72049fc020f64697999470f53577afa69d7037ea3fed9950f4e866e
+  support: supports
+  summary: PDC2 at YDR081C identifies the 925-residue S288C reference protein, with
+    SGD S000002488 and Entrez 851654. Tags, variants and experimental backgrounds
+    are specified at the relevant edges.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: thi-rna-array
+  kind: primary_source
+  reference: PMID:16194233
+  locator: pp. 468–470 and 476–477, microarray analysis, Tables 1–2, footnotes and
+    strain definitions.
+  snapshot_sha256: 8fae51f9f0e970bef9cf72d505bcdcd74f0336848085f1f466aadb4c9eca2035
+  support: supports
+  summary: The X2180-1A signals for THI13, THI4, PHO3, THI20, THI6, THI21 and THI80
+    increased at low thiamine. THI4 saturated. The Results and general methods differ
+    on the low concentration, 1 and 10 nM respectively.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: thi3-tdp-comparison
+  kind: primary_source
+  reference: PMID:16194233
+  locator: pp. 472–477, Figs. 2–4 and 7, Tables 4 and 6, expression and purification
+    methods.
+  snapshot_sha256: 8fae51f9f0e970bef9cf72d505bcdcd74f0336848085f1f466aadb4c9eca2035
+  support: supports
+  summary: His-tagged Thi3 variants gave altered regulatory responses in NKC18. The
+    amounts of TDP in INVSc1 preparations disagree with the printed molar ratios at
+    the reported mass. The pull-down varied TDP and magnesium together. These observations
+    motivate the sensing prediction but leave occupancy and the isolated TDP effect
+    open.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: thi-recruitment
+  kind: primary_source
+  reference: PMID:22404710
+  locator: pp. 141–144, strain and plasmid definitions, ChIP, Fig. 1a–d and associated
+    Results.
+  snapshot_sha256: 84c0fe453f4ad0b4033337afbb4f67744fe840c68b982d2856a21f6a67969903
+  support: supports
+  summary: ChIP with V5-tagged Thi2 or Pdc2 detected THI4, PHO3 and THI20 upstream
+    DNA. At THI4, the two proteins were tested with different amplicons. The Pdc2
+    comparison across thiamine levels at THI4 gave P = 0.076. The PDC5 binding assay
+    does not establish base contacts at these THI loci.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: thi-yfp-comparison
+  kind: primary_source
+  reference: PMID:37285346
+  locator: Methods and pp. 9–10, Fig. 4A, S. cerevisiae THI4 and THI20 promoter fusions.
+  snapshot_sha256: ff88e178d1b18fb26ff2db31423e4bcd63d21298967934bae2fe9d8e04aa0a06
+  support: supports
+  summary: Loss of Thi2, Thi3 or Pdc2 greatly reduced starvation induction at THI20.
+    THI4 retained substantial activity in the thi2 mutant. An ADH1-driven PDC1 copy
+    supported the PDC2 disruption. The authors did not measure PHO3 in this comparison.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: thi-yfp-inventory
+  kind: primary_source
+  reference: DOI:10.1371/journal.pone.0286744.s001
+  locator: S1 Table, Sheet1 A5:B10, A60:B60 and A68:B70.
+  snapshot_sha256: 1c9ff5b155c1951b0c1dfaf304b68d1d546dff3b8b5d70fe1d06d8bd4e3b9a59
+  support: supports
+  summary: The inventory distinguishes DC235 and DC311 and identifies DB411 as the
+    PDC1 bypass. DB266 and DB439 encode the THI4 and THI20 reporters. The list does
+    not label individual bars or establish a PHO3 result for DB426.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: hst1-repression
+  kind: primary_source
+  reference: PMID:20439498
+  locator: PMC2897578, strains, RT-PCR and ChIP methods and Results accompanying Figs.
+    4–6.
+  snapshot_sha256: 55330773dbd8eab185f50d8627d210528b9de67cdeab3e5030ba4dc36d690761
+  support: supports
+  summary: The deletion measurements used the JB740 background. RNA values were normalized
+    to ACT1. The chromosomal C-terminal 13Myc tag identifies the Hst1 preparation
+    in the promoter assay. Paralog discrimination for the THI13 readout remains uncertain.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: hst1-rna
+  kind: primary_source
+  reference: https://cdn.ncbi.nlm.nih.gov/pmc/blobs/e94f/2897578/69642958105b/zmb9991086680004.jpg
+  locator: PMC2897578, Fig. 4A and B, wild type and single hst1 deletion bars.
+  snapshot_sha256: 9c2f630331bd1db2ae02dea91e06e146ed43e3e953e91812ca8e45a0826037d1
+  support: supports
+  summary: The hst1 deletion increased the THI4 signal above five times wild type
+    and the THI13 signal above twice wild type. The double mutants are separate comparisons.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: hst1-association
+  kind: primary_source
+  reference: https://cdn.ncbi.nlm.nih.gov/pmc/blobs/e94f/2897578/0464b5216cb6/zmb9991086680005.jpg
+  locator: PMC2897578, Fig. 5A, B and F, THI4 regions and ATS1 control.
+  snapshot_sha256: b974011063ed906cb08fccf8419c677571f8fbc4e3fbfbb7602a1ed887c0add3
+  support: supports
+  summary: THI4 region A, at −800 to −747, is enriched in the Hst1 pull-down. The
+    other promoter studied here was THI71. There is no THI13 recruitment measurement
+    in this figure.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: hst1-histones
+  kind: primary_source
+  reference: https://cdn.ncbi.nlm.nih.gov/pmc/blobs/e94f/2897578/f6a1635d0af3/zmb9991086680006.jpg
+  locator: PMC2897578, Fig. 6A, H4 and H3 acetylation at THI4.
+  snapshot_sha256: 2e1b5dd6eb27c2883ee15555c136cc8847196752fb582ffd0c830b81bba817b9
+  support: supports
+  summary: HST1 deletion increased the histone H4 acetylation signal upstream of THI4.
+    The H3 comparison showed no corresponding increase.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: thi13-hmp-response
+  kind: primary_source
+  reference: PMID:12777485
+  locator: Tables 1 and 5, RWY11 genotype and THI5-family probe.
+  snapshot_sha256: 0f2513979b7458a4a5f09c2e2f5a8daa859fc2dc6c6e784b7dc1f99edfbfe2cf
+  support: supports
+  summary: In the strain retaining THI13 alone, the signals with HMP or thiamine were
+    8 and 7 relative to 100 without supplementation. Genotype narrows the assignment
+    of the family probe.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: thi6-growth-history
+  kind: primary_source
+  reference: PMID:1849514
+  locator: PMC207844, pp. 2717–2718, extract assay, Tables 1 and 2.
+  snapshot_sha256: 1f8ba5dda3a8c68666158dd29fc213f1181f5316c30f2db324a089046a94071d
+  support: supports
+  summary: Growth with thiamine reduced subsequent TMP synthesis activity from 37.2
+    to 0.9 in the parent and from 35.7 to 14.1 in the thi80-1 strain in the tabulated
+    units. The comparison does not measure acute inhibition of purified Thi6.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: thi20-both-steps
+  kind: primary_source
+  reference: PMID:15967475
+  locator: Indexed abstract, HMP and ATP incubation and kinase assignments.
+  snapshot_sha256: b48e6883a2d2aa8282e86ea15452aa652b6d564059468e70d956d904f6db3ae5
+  support: supports
+  summary: The authors assign both HMP and HMP phosphate kinase activities to yeast
+    Thi20. The abstract does not resolve the preparation or the separate rates.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: pho3-competition
+  kind: primary_source
+  reference: PMID:2407294
+  locator: Indexed abstract, results (a) and (b), thiamine phosphate substrates at
+    pH 5.
+  snapshot_sha256: 395efa643bafe0d5ea9eab28f374ec6c7cd7b950f5415841b6a2b365229c9415
+  support: supports
+  summary: Free thiamine competitively inhibited TMP hydrolysis with a reported Ki
+    of 2.2 µM. This observation concerns the periplasmic acid phosphatase and does
+    not identify the physiological route for de novo TMP turnover.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: kinase-pairs
+  kind: primary_source
+  reference: PMID:15614489
+  locator: Kawasaki et al., pp. 157–160, enzyme assay and Figs. 3–4.
+  snapshot_sha256: a89aa701a1a1c48bc0a7668be9bdafeebed22d097ac83dc3a0f00eb25c142153
+  support: supports
+  summary: Myc/His-tagged Thi20 and Thi21 were tested separately with Thi6. The two-hour
+    conversions from HMP and HMP-P were 26% and 43% for Thi20 and 1% and 11% for Thi21.
+    Hydrolysis of TMP preceded fluorescence measurement. The assay did not measure
+    physical transfer between paralogs.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: kinase-rescue
+  kind: primary_source
+  reference: PMID:15614489
+  locator: Kawasaki et al., pp. 157 and 160–161, Table 2 and Figs. 5–6.
+  snapshot_sha256: a89aa701a1a1c48bc0a7668be9bdafeebed22d097ac83dc3a0f00eb25c142153
+  support: supports
+  summary: The double deletion lost detectable activity from HMP. C-terminal V5 constructs
+    of THI20 and THI21 restored 192.5 and 15.8 pmol/min/mg in separate yeast extract
+    assays. Both single mutants grew without added thiamine.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: tmp-separation
+  kind: primary_source
+  reference: PMID:4289400
+  locator: Lewin, pp. 39–42, assay methods and Table III, rows 3–4.
+  snapshot_sha256: 7c897d42d2ec5121c1b6de626bb3d735accd4becbcedd7a5db61e0ec000b9519
+  support: supports
+  summary: Chromatography separated free thiamine and TMP in a baker’s yeast fraction.
+    From HMP-PP and thiazole phosphate the preparation gave 12.4 and 3.8 nmol, respectively.
+    With pyridoxal the products shifted to 3.3 and 11.5 nmol.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: tmp-hydrolysis
+  kind: primary_source
+  reference: PMID:4289400
+  locator: Lewin, pp. 39–42, thiochrome assay and Table IV, experiment I and footnote.
+  snapshot_sha256: 7c897d42d2ec5121c1b6de626bb3d735accd4becbcedd7a5db61e0ec000b9519
+  support: supports
+  summary: The ammonium sulfate fraction of yeast autolysate released 20.6 nmol thiamine
+    per mL from TMP without pyridoxal and 8.2 with 10 mM pyridoxal. Experiment II
+    concerns a calf preparation. The study establishes extract activity without assigning
+    a catalyst.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: tmp-first-product
+  kind: primary_source
+  reference: PMID:13807175
+  locator: Camiener and Brown, OpenAlex W1825071869, abstract_inverted_index, positions
+    0–92.
+  snapshot_sha256: 6bfed56810ff8ca8cbc485787bed5d65e060945262f4c4f33df95e603d8bda87
+  support: supports
+  summary: The indexed article opening identifies TMP as the initial coupling product.
+    Its conversion to free thiamine precedes diphosphate synthesis. The available
+    text does not establish the identity or intracellular location of the phosphatase.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: tpk-balanced
+  kind: database
+  reference: RHEA:11576
+  locator: Rhea RDF, 11577/rh:substrates → 11576_L/rh:contains1 → Participant_11576_compound_4164/rh:compound
+    → Compound_4164. / Rhea RDF, 11577/rh:products → 11576_R/rh:contains1 → Participant_11576_compound_5328/rh:compound
+    → Compound_5328.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  summary: Rhea 11577 assigns thiamine (CHEBI:18385) to the substrates with coefficient
+    1. Rhea 11577 assigns thiamine diphosphate (CHEBI:58937) to the products with
+    coefficient 1.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: hmpp-phosphorylation
+  kind: database
+  reference: RHEA:19893
+  locator: Rhea RDF, 19894/rh:substrates → 19893_L/rh:contains1 → Participant_19893_compound_1332/rh:compound
+    → Compound_1332. / Rhea RDF, 19894/rh:products → 19893_R/rh:contains1 → Participant_19893_compound_4541/rh:compound
+    → Compound_4541.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  summary: Rhea 19894 assigns 4-amino-2-methyl-5-(phosphooxymethyl)pyrimidine (CHEBI:58354)
+    to the substrates with coefficient 1. Rhea 19894 assigns 4-amino-2-methyl-5-(diphosphooxymethyl)pyrimidine
+    (CHEBI:57841) to the products with coefficient 1.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: thi6-pairing
+  kind: database
+  reference: RHEA:22328
+  locator: Rhea RDF, 22329/rh:substrates → 22328_L/rh:contains1 → Participant_22328_compound_5335/rh:compound
+    → Compound_5335. / Rhea RDF, 22329/rh:substrates → 22328_L/rh:contains1 → Participant_22328_compound_4541/rh:compound
+    → Compound_4541. / Rhea RDF, 22329/rh:products → 22328_R/rh:contains1 → Participant_22328_compound_5658/rh:compound
+    → Compound_5658.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  summary: Rhea 22329 assigns 4-methyl-5-(2-phosphooxyethyl)-thiazole (CHEBI:58296)
+    to the substrates with coefficient 1. Rhea 22329 assigns 4-amino-2-methyl-5-(diphosphooxymethyl)pyrimidine
+    (CHEBI:57841) to the substrates with coefficient 1. Rhea 22329 assigns thiamine
+    phosphate (CHEBI:37575) to the products with coefficient 1.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: hmp-phosphorylation
+  kind: database
+  reference: RHEA:23096
+  locator: Rhea RDF, 23097/rh:substrates → 23096_L/rh:contains1 → Participant_23096_compound_2080/rh:compound
+    → Compound_2080. / Rhea RDF, 23097/rh:products → 23096_R/rh:contains1 → Participant_23096_compound_1332/rh:compound
+    → Compound_1332.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  summary: Rhea 23097 assigns 4-amino-5-hydroxymethyl-2-methylpyrimidine (CHEBI:16892)
+    to the substrates with coefficient 1. Rhea 23097 assigns 4-amino-2-methyl-5-(phosphooxymethyl)pyrimidine
+    (CHEBI:58354) to the products with coefficient 1.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: tmp-roles
+  kind: database
+  reference: RHEA:47948
+  locator: Rhea RDF, 47949/rh:substrates → 47948_L/rh:contains1 → Participant_47948_compound_5658/rh:compound
+    → Compound_5658. / Rhea RDF, 47949/rh:substrates → 47948_L/rh:contains1 → Participant_47948_compound_1283/rh:compound
+    → Compound_1283. / Rhea RDF, 47949/rh:products → 47948_R/rh:contains1 → Participant_47948_compound_4164/rh:compound
+    → Compound_4164. / Rhea RDF, 47949/rh:products → 47948_R/rh:contains1 → Participant_47948_compound_5518/rh:compound
+    → Compound_5518.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  summary: Rhea 47949 assigns thiamine phosphate (CHEBI:37575) to the substrates with
+    coefficient 1. Rhea 47949 assigns H2O (CHEBI:15377) to the substrates with coefficient
+    1. Rhea 47949 assigns thiamine (CHEBI:18385) to the products with coefficient
+    1. Rhea 47949 assigns phosphate (CHEBI:43474) to the products with coefficient
+    1.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: thi4-residue-states
+  kind: database
+  reference: RHEA:55708
+  locator: Rhea RDF, 55709/rh:substrates → 55708_L/rh:contains1 → Participant_55708_compound_14264/rh:compound
+    → Compound_14264. Compound_14264/rh:reactivePart → Compound_14264_rp1/rh:chebi.
+    / Rhea RDF, 55709/rh:products → 55708_R/rh:contains1 → Participant_55708_compound_14265/rh:compound
+    → Compound_14265. Compound_14265/rh:reactivePart → Compound_14265_rp1/rh:chebi.
+    / Rhea RDF, 55709/rh:products → 55708_R/rh:contains1 → Participant_55708_compound_14262/rh:compound
+    → Compound_14262.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  summary: Rhea 55709 assigns [ADP-thiazole synthase]-L-cysteine (RHEA-COMP:14264)
+    to the substrates with coefficient 1. The reactive residue is CHEBI:29950. The
+    whole protein carries that residue. Rhea 55709 assigns [ADP-thiazole synthase]-dehydroalanine
+    (RHEA-COMP:14265) to the products with coefficient 1. The reactive residue is
+    CHEBI:90873. The whole protein carries that residue. Rhea 55709 assigns ADP-5-ethyl-4-methylthiazole-2-carboxylate
+    (CHEBI:139151) to the products with coefficient 1.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: thiazole-phosphorylation
+  kind: database
+  reference: RHEA:24212
+  locator: Rhea RDF, 24213/rh:substrates → 24212_L/rh:contains1 → Participant_24212_compound_1006/rh:compound
+    → Compound_1006. / Rhea RDF, 24213/rh:substrates → 24212_L/rh:contains1 → Participant_24212_compound_6372/rh:compound
+    → Compound_6372. / Rhea RDF, 24213/rh:products → 24212_R/rh:contains1 → Participant_24212_compound_5335/rh:compound
+    → Compound_5335. / Rhea RDF, 24213/rh:products → 24212_R/rh:contains1 → Participant_24212_compound_2710/rh:compound
+    → Compound_2710. / Rhea RDF, 24213/rh:products → 24212_R/rh:contains1 → Participant_24212_compound_3249/rh:compound
+    → Compound_3249.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  summary: Rhea 24213 assigns 5-(2-hydroxyethyl)-4-methylthiazole (CHEBI:17957) to
+    the substrates with coefficient 1. Rhea 24213 assigns ATP (CHEBI:30616) to the
+    substrates with coefficient 1. Rhea 24213 assigns 4-methyl-5-(2-phosphooxyethyl)-thiazole
+    (CHEBI:58296) to the products with coefficient 1. Rhea 24213 assigns ADP (CHEBI:456216)
+    to the products with coefficient 1. Rhea 24213 assigns H(+) (CHEBI:15378) to the
+    products with coefficient 1.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: import-sidedness
+  kind: database
+  reference: RHEA:34919
+  locator: Rhea RDF, 34921/rh:substrates → 34919_R/rh:contains1 → Participant_34919_compound_4164_out/rh:compound
+    → Compound_4164. Participant_34919_compound_4164_out/rh:location. / Rhea RDF,
+    34921/rh:products → 34919_L/rh:contains1 → Participant_34919_compound_4164_in/rh:compound
+    → Compound_4164. Participant_34919_compound_4164_in/rh:location.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  summary: Rhea 34921 assigns coefficient 1 to thiamine (CHEBI:18385) as the extracellular
+    substrate (Out). Rhea 34921 assigns coefficient 1 to thiamine (CHEBI:18385) as
+    the intracellular product (In).
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: atlas-design
+  kind: primary_source
+  reference: DOI:10.1093/nar/gkt933
+  locator: Original article, first page (D726), Introduction, GFP library and scoring.
+    See p. D727, localization categories.
+  snapshot_sha256: cd7208baef193038737d86f83a5c589d8fdda3ca52aceeccb7fb0471a4eb86ca
+  support: supports
+  summary: The atlas used C-terminal GFP fusions under the genes’ own promoters. The
+    authors scored localization in 13 categories and reported a separate below-threshold
+    designation.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: atlas-filter
+  kind: database
+  reference: PMID:24150937
+  locator: Sheet1 rows 2–5331, filter F for below threshold and compare columns K,
+    P, U, V and AA.
+  snapshot_sha256: 9ad7901893ba0cc015d941a9f25540f041d9131f59bf1b92dd8f83000a0e43e7
+  support: supports
+  summary: Among 2,429 rows below threshold in the control, 2,371 list cytosol in
+    K, P and U and below threshold in V and AA. This recurrent pattern alone gives
+    limited evidence for a specific protein location or a stress-induced shift.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: thi13-thi80-locations
+  kind: database
+  reference: PMID:24150937
+  locator: Sheet1 row 2803, columns A, B, D, F, K, P, U, V and AA. Compare the headings
+    in row 1. / Sheet1 row 1961, columns A, B, D, F, K, P, U, V and AA. Compare the
+    headings in row 1.
+  snapshot_sha256: 9ad7901893ba0cc015d941a9f25540f041d9131f59bf1b92dd8f83000a0e43e7
+  support: supports
+  summary: The THI13 reporter was assigned to the cytosol in all six conditions. Its
+    control median was 19.45. The THI5 reporter at YFL058W has a separate row (3667).
+    The THI80 reporter was assigned to the cytosol in all six conditions. Its control
+    median fluorescence was 26.55.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: pho3-gfp-location
+  kind: database
+  reference: PMID:24150937
+  locator: Sheet1 row 2380, columns A, B, D, F, K, P, U, V and AA. Compare the headings
+    in row 1.
+  snapshot_sha256: 9ad7901893ba0cc015d941a9f25540f041d9131f59bf1b92dd8f83000a0e43e7
+  support: supports
+  summary: All six localization columns for the PHO3 fusion list the vacuole. Column
+    C describes the periplasmic function. The fluorescence screen does not test the
+    integrity or catalytic activity of the imaged material.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: regulator-atlas-locations
+  kind: database
+  reference: PMID:24150937
+  locator: Sheet1 row 2034, columns A, B, D, F, K, P, U, V and AA. Compare the headings
+    in row 1. / Sheet1 row 2222, columns A, B, D, F, K, P, U, V and AA. Compare the
+    headings in row 1.
+  snapshot_sha256: 9ad7901893ba0cc015d941a9f25540f041d9131f59bf1b92dd8f83000a0e43e7
+  support: supports
+  summary: All six assignments for the HST1 fusion are nuclear. Its control median
+    was 22.44. PDC2 has a nuclear assignment in control medium, DTT, peroxide, nitrogen
+    starvation and MA3. The Pup2-DAmP column instead lists the vacuole.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: thi7-atlas-control
+  kind: database
+  reference: PMID:24150937
+  locator: Sheet1 row 1003, columns A, B, D, F, K, P, U, V and AA. Compare the headings
+    in row 1.
+  snapshot_sha256: 9ad7901893ba0cc015d941a9f25540f041d9131f59bf1b92dd8f83000a0e43e7
+  support: supports
+  summary: In a separate collection the THI7 reporter was at the cell periphery under
+    control conditions. Peroxide gave a punctate assignment. These categories do not
+    distinguish all membrane compartments.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: uptake-atlas-threshold
+  kind: database
+  reference: PMID:24150937
+  locator: Sheet1 row 3634, columns A, B, D, F, K, P, U, V and AA. Compare the headings
+    in row 1. / Sheet1 row 3056, columns A, B, D, F, K, P, U, V and AA. Compare the
+    headings in row 1.
+  snapshot_sha256: 9ad7901893ba0cc015d941a9f25540f041d9131f59bf1b92dd8f83000a0e43e7
+  support: supports
+  summary: YOR071C is below threshold in the control, Pup2-DAmP and MA3 columns. The
+    DTT, peroxide and starvation columns list cytosol. These conditions differ from
+    the targeted assays. YOR192C is below threshold in the control, Pup2-DAmP and
+    MA3 columns. The DTT, peroxide and starvation columns list cytosol. These conditions
+    differ from the targeted assays.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: kinase-atlas-threshold
+  kind: database
+  reference: PMID:24150937
+  locator: Sheet1 row 2404, columns A, B, D, F, K, P, U, V and AA. Compare the headings
+    in row 1. / Sheet1 row 4894, columns A, B, D, F, K, P, U, V and AA. Compare the
+    headings in row 1.
+  snapshot_sha256: 9ad7901893ba0cc015d941a9f25540f041d9131f59bf1b92dd8f83000a0e43e7
+  support: supports
+  summary: YPL214C is below threshold in the control, Pup2-DAmP and MA3 columns. The
+    DTT, peroxide and starvation columns list cytosol. These conditions differ from
+    the targeted assays. YPL258C is below threshold in the control, Pup2-DAmP and
+    MA3 columns. The DTT, peroxide and starvation columns list cytosol. These conditions
+    differ from the targeted assays.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: cleavage-product-detection
+  kind: primary_source
+  reference: PMID:16734458
+  locator: Figure 2a–b, substrate 2, AMP and compound 3, enzyme-treated and no-enzyme
+    traces. / Figure 2a–c and paragraph beginning with the test of the thiazole moiety
+    in compound 2.
+  snapshot_sha256: b1dcd9f823b219797d35590ffe209809a1839292bff89483ba28f0928469809b
+  support: supports
+  summary: With nucleotide pyrophosphatase, the UV chromatogram contains peaks labeled
+    AMP and compound 3. The no-enzyme trace retains intact compound 2. The scheme
+    identifies compound 3 as the carboxylated thiazole phosphate. The cleavage mixture
+    was tested with ThiE and HMP-PP. Detection of thiochrome phosphate followed coupling
+    and oxidation. The authors propose loss of CO₂ after coupling. These traces do
+    not show free decarboxylated Th-P before coupling.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: thi6-coupling-order
+  kind: primary_source
+  reference: PMID:20968298
+  locator: Discussion, comparison of the THI6 product and substrate complexes and
+    proposed mechanism. Compare the Results on the enzyme assays.
+  snapshot_sha256: 7a5700dbdb1f0b397faf64fea5bc0fea2c3da8efa1615b717c00a972962026a7
+  support: supports
+  summary: The authors discuss a route in which the pyrimidine first reacts with a
+    carboxylated thiazole phosphate and carbon dioxide is lost later. They leave the
+    decarboxylation mechanism open. Their THI6 assays concern a different yeast species.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: thi6-substrate-alternatives
+  kind: authority
+  reference: UniProtKB:P41835
+  locator: '#/comments/4/reaction / #/comments/2/reaction, #/comments/3/reaction'
+  snapshot_sha256: 5dc678fa1c75c489a2d462f7e73ebad79b2281fe674a4303257f7c22a7a67d85
+  support: supports
+  summary: The reaction with Th-P and HMP-PP uses Rhea 22328. The thiazole substrate
+    is CHEBI:58296. This entry assigns that reaction and the preceding thiazole kinase
+    activity to the same protein. Two further EC 2.5.1.3 annotations join HMP-PP with
+    a carboxylated thiazole phosphate, CHEBI:62899 or CHEBI:62890, and include CO₂
+    among the products. Neither entry identifies a yeast assay or an ADT hydrolase.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: thi6-kinase-and-coupling
+  kind: primary_source
+  reference: PMID:8394314
+  locator: p. 5153, Enzyme assays, and p. 5154, Figure 1, step 3. See p. 5156, Table
+    3. / Kawasaki, IFO 10483, pp. 5156–5157, Figure 5 and comparison at two hours.
+    / p. 5154, Figure 1, reactions 3 and 4.
+  snapshot_sha256: cdc3c0a45670585be66f40aca004bbe3e85f27331f65e2b1aa19559743429c69
+  support: supports
+  summary: The kinase assay followed transfer of the radiolabeled thiazole into the
+    chromatographic spot of hydroxyethylthiazole monophosphate, using an authentic
+    standard. The assay contained ATP and Mg²⁺. Free hydroxyethylthiazole with ATP
+    and Mg²⁺ gave 35.7% of the TMP obtained with Th-P and Mg²⁺ at two hours. Both
+    arms received HMP-PP. The pathway drawing pairs ATP with ADP in reaction 3. The
+    resulting thiazole phosphate joins the pyrimidine diphosphate in reaction 4. ADP
+    was not the product quantified by the radiotracer assay.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: thi6-substitutions
+  kind: primary_source
+  reference: PMID:8394314
+  locator: p. 5157, Table 4, Metals, and footnote a. See p. 5156, comparison with
+    magnesium. / pp. 5156–5157, Table 4, nucleotides and footnote a.
+  snapshot_sha256: cdc3c0a45670585be66f40aca004bbe3e85f27331f65e2b1aa19559743429c69
+  support: supports
+  summary: With ATP as donor, the purified kinase gave 14,064 with Mg²⁺, 14,459 with
+    Co²⁺ and 6,002 with Mn²⁺ in nmol per mg in 30 minutes. Each ion replaced the others.
+    The assay did not measure native metal occupancy. With the same magnesium concentration
+    the thiazole kinase activity was greatest with ATP. UTP supported 75.1% of the
+    ATP value. The screen compared phosphate donors without identifying the physiological
+    donor by flux analysis.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: thi6-complementation
+  kind: primary_source
+  reference: PMID:7982968
+  locator: p. 30511, Table I, NKC4 and ATR7. See p. 30514, Figure 4A–B, last two activity
+    columns. / p. 30514, Figure 4A, thi6-3 versus wild type, and text below the figure.
+  snapshot_sha256: 8cc554b3df7ae8143b84f1ccada1ef0e87aad0df5def25ca1cb029fd90a92754
+  support: supports
+  summary: In the THI6 disruption background the vector gave no detectable activity
+    in either assay. Intact THI6 restored hydroxyethylthiazole kinase and TMP synthase
+    activities to 18.2 and 13.9 nmol per mg in 30 minutes, respectively. The thi6-3
+    sample had no detectable hydroxyethylthiazole kinase activity while TMP synthase
+    retained 13.8 of the wild-type 18.4 nmol per mg in 30 minutes. The authors assign
+    the free thiazole kinase to salvage.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: pho3-kinetics
+  kind: primary_source
+  reference: PMID:2407294
+  locator: Indexed abstract, results (a) and (b), pH 5.0.
+  snapshot_sha256: 395efa643bafe0d5ea9eab28f374ec6c7cd7b950f5415841b6a2b365229c9415
+  support: supports
+  summary: The PHO3 acid phosphatase had reported Km values of 1.6 µM for thiamine
+    monophosphate and 1.7 µM for thiamine diphosphate. Free thiamine competitively
+    inhibited monophosphate hydrolysis with Ki 2.2 µM and had little effect with p-nitrophenyl
+    phosphate.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: pho3-uptake-defect
+  kind: primary_source
+  reference: PMID:2676709
+  locator: Indexed abstract, genetic identification and parent versus pho3 comparison.
+  snapshot_sha256: f0fadf0402cb0c57d1731bc93a1fe2046b289cc6bcb8ef8a8052f247263a236d
+  support: supports
+  summary: Genetic analysis links PHO3 to the soluble periplasmic thiamine-binding
+    phosphatase. The pho3 mutant had much lower uptake of label supplied in thiamine
+    phosphates than its parent.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: phosphate-selectivity
+  kind: primary_source
+  reference: PMID:2665373
+  locator: Indexed abstract, the two phosphatase-defective isolates and final uptake
+    comparison.
+  snapshot_sha256: 84b41bfe7299a6e9e5be11e05daf57a62b2aaaf52c80da8fa08d913753ef6820
+  support: supports
+  summary: The phosphatase-deficient cells showed sharply reduced uptake of label
+    from thiamine mono- and diphosphate, with nearly unchanged free thiamine uptake.
+    Both binding and phosphatase activities were associated with the purified glycoprotein.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: wall-loss-control
+  kind: primary_source
+  reference: PMID:7040346
+  locator: p. 960, initial uptake rates and residual binding. See p. 961, Table 1,
+    both rows and footnotes. / pp. 960–961, Table 3 and comparison across the page
+    break.
+  snapshot_sha256: 2613fc45d1a1c4aede487955cf65ef4dfd4dfed4b2398cad4d699bb547f624d1
+  support: supports
+  summary: The baker’s yeast isolate gave thiamine uptake rates of 64.5 and 67.4 in
+    protoplasts versus 60.5 and 70.2 in intact cells, in pmol per million cells per
+    minute. Protoplasts retained only 2.4% of the soluble thiamine-binding activity.
+    Relative to free thiamine at 100 in each preparation, uptake of label from thiamine
+    monophosphate was 51.8 in whole cells and 7.1 in protoplasts. The corresponding
+    diphosphate results were 36.3 and 0. The label tracked the thiamine moiety.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: thiamine-in-medium
+  kind: primary_source
+  reference: PMID:7040346
+  locator: p. 960, final paragraph through p. 961 below Table 1 and Table 3.
+  snapshot_sha256: 2613fc45d1a1c4aede487955cf65ef4dfd4dfed4b2398cad4d699bb547f624d1
+  support: supports
+  summary: Free thiamine appeared in the medium during the whole-cell phosphate uptake
+    experiment. The authors infer periplasmic hydrolysis before uptake, with less
+    certainty for the monophosphate. This comparison predates identification of the
+    responsible genes.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: uptake-repression
+  kind: primary_source
+  reference: PMID:791939
+  locator: pp. 855–856, Table 1, thiamine column. See also Figure 1 and preceding
+    interpretation.
+  snapshot_sha256: 774542b89c30058f2d621931d9fc65f85fad57107dda1c698637b5587b67421b
+  support: supports
+  summary: After growth without added thiamine or with 0.1 or 0.5 µM, subsequent thiamine
+    uptake was 9.9, 3.4 and 0.70 nmol per mg dry weight in two minutes, respectively.
+    Preloading after growth did not reproduce the full loss of uptake.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: protoplast-repression
+  kind: primary_source
+  reference: PMID:7040346
+  locator: p. 961, Table 2, both preparations and both conditions.
+  snapshot_sha256: 2613fc45d1a1c4aede487955cf65ef4dfd4dfed4b2398cad4d699bb547f624d1
+  support: supports
+  summary: Prior thiamine exposure lowered subsequent uptake in protoplasts from 56.6
+    to 0.28 and in intact cells from 54.9 to 0.13 pmol per million cells per minute.
+    Most soluble binding activity had been removed from the protoplasts.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: uptake-retention
+  kind: primary_source
+  reference: PMID:3060416
+  locator: Indexed abstract, exit and counterflow comparisons.
+  snapshot_sha256: 293f76944061688b15fb1dbdad7da0f8fb0563011fc4b87a385f7fbae5b4bb09
+  support: supports
+  summary: The authors detected neither efflux nor counterflow release of preloaded
+    thiamine in the wild type or a mutant with slower phosphorylation. This is a retention
+    result under the tested conditions.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: carrier-sequence-identity
+  kind: primary_source
+  reference: PMID:9235906
+  locator: p. 19165, sequence deposition footnote and Experimental Procedures. See
+    p. 19166, sequence comparison. / pp. 19165–19166, Experimental Procedures, and
+    p. 19167, Table II, individual plasmid rows and footnotes.
+  snapshot_sha256: 7c23883a09fa5852d3270579cce01e3e898eef87ee4b54fa1cc13ecd9b611fff
+  support: supports
+  summary: THI10 was deposited as D55634. The sequence matches L8083.2 (U19027). The
+    other two yeast loci in the comparison are YOR071c (Z74979) and YOR192c (Z75100).
+    Each of the three coding regions was expressed separately from the GAL1 promoter
+    on pYES2 in the THI10 disruption strain NKC6. The vector control is distinct from
+    NKC6 without a plasmid.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: carrier-assay-control
+  kind: primary_source
+  reference: PMID:9235906
+  locator: p. 19166, Determination of Thiamin Transport and Thiamin-binding Activities.
+    See p. 19167, Table II, NKC6. / p. 19166, Table I, and pp. 19167 and 19169, Table
+    II footnotes and Fig. 5.
+  snapshot_sha256: 7c23883a09fa5852d3270579cce01e3e898eef87ee4b54fa1cc13ecd9b611fff
+  support: supports
+  summary: With the vector alone, neither radiolabeled thiamine uptake nor specific
+    membrane binding was detectable. With THI10 the reported rate was 82.5 pmol per
+    million cells per minute and the binding value was 32.6 pmol per mg of membrane
+    protein. NKC6 is the YPH500-derived disruption verified by Southern blot. Table
+    II distinguishes uptake in cells from equilibrium dialysis of a membrane fraction.
+    It marks undetected and untested values separately.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: alternate-carriers
+  kind: primary_source
+  reference: PMID:9235906
+  locator: p. 19167, Table II and comparison of YOR071c and YOR192c.
+  snapshot_sha256: 7c23883a09fa5852d3270579cce01e3e898eef87ee4b54fa1cc13ecd9b611fff
+  support: supports
+  summary: The separate NKC6 transformants expressing YOR071c and YOR192c took up
+    11.3 and 33.9 pmol of thiamine per million cells per minute, respectively. Membrane
+    binding was not tested in these two rows. These rates do not measure affinity.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: thi7-activity-and-rna
+  kind: primary_source
+  reference: PMID:9358046
+  locator: Indexed abstract, THI7 clone, predicted protein length and coding changes.
+    / Indexed abstract, last sentence.
+  snapshot_sha256: e93fbb254ac1e5238b1c592d8f6149029301fee63081c90dc44707e561d92875
+  support: supports
+  summary: An independent study identifies THI7 as the gene for a 598-residue thiamine
+    transporter. Changes in its coding region greatly reduced transport. The abstract
+    does not give the individual uptake rates. A separate cloning study reports rapid
+    loss of transporter mRNA after addition of thiamine. Its abstract gives neither
+    a numerical time course nor a specific fold change.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: thi7-locus
+  kind: authority
+  reference: Entrez:850938
+  locator: NCBI Gene XML, Gene-track_geneid, Gene-ref locus, synonyms and SGD Dbtag.
+    See Entrezgene_locus, nested RNA and protein Gene-commentary products.
+  snapshot_sha256: 3b91f7374b85e6163a52be8e2ee494d7056d93b7b79962266d9a8876c7291698
+  support: supports
+  summary: S288C gene 850938 is THI7 (also THI10) at YLR237W, with SGD identifier
+    S000004227. The RNA NM_001182124.1 has protein product NP_013338.1.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: nrt1-locus
+  kind: authority
+  reference: Entrez:854237
+  locator: NCBI Gene XML, Gene-track_geneid, Gene-ref locus, synonyms and SGD Dbtag.
+    See Entrezgene_locus, nested RNA and protein Gene-commentary products.
+  snapshot_sha256: 0c3e4fbf186c35212f973abbe8c3d25af4cb098bc8dc8c5d4af0e64799f21585
+  support: supports
+  summary: S288C gene 854237 is NRT1 (also THI71) at YOR071C, with SGD identifier
+    S000005597. The RNA NM_001183490.1 has protein product NP_014714.1.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: thi72-locus
+  kind: authority
+  reference: Entrez:854364
+  locator: NCBI Gene XML, Gene-track_geneid, Gene-ref locus, synonyms and SGD Dbtag.
+    See Entrezgene_locus, nested RNA and protein Gene-commentary products.
+  snapshot_sha256: 87878c93584cca0f1f3707cee96c2eba567aa3187705e07521e8503508fc612b
+  support: supports
+  summary: S288C gene 854364 is THI72 at YOR192C, with SGD identifier S000005718.
+    The RNA NM_001183611.3 has protein product NP_014835.3.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: art2-alias
+  kind: authority
+  reference: Entrez:852173
+  locator: NCBI Gene XML, Gene-track_geneid, Gene-ref locus, synonyms and SGD Dbtag.
+    See Entrezgene_locus, nested RNA and protein Gene-commentary products.
+  snapshot_sha256: 6a8df68a02a04928444e913e2da539e4c020e64c91393fed1bb3a4fd619a481e
+  support: supports
+  summary: S288C gene 852173 is ECM21 (also ART2) at YBL101C, with SGD identifier
+    S000000197. The RNA NM_001178341.1 has protein product NP_009449.1.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: thi7-reference
+  kind: authority
+  reference: UniProtKB:Q05998
+  locator: '#/genes/0, #/uniProtKBCrossReferences/17, #/uniProtKBCrossReferences/20,
+    #/uniProtKBCrossReferences/4 / #/genes/0, #/uniProtKBCrossReferences/1 / #/genes/0/synonyms/0,
+    #/uniProtKBCrossReferences/35'
+  snapshot_sha256: f95fab27769000a66aa76c0f0b10075ca1cdfac6fd084367360dd3a2dec317d7
+  support: supports
+  summary: The reviewed THI7 entry for YLR237W links GeneID 850938 and SGD S000004227
+    to the same RefSeq pair, NM_001182124.1 and NP_013338.1. The YLR237W entry for
+    THI7 cross-references D55634. The match identifies the locus. It does not verify
+    the sequence of every experimental construct. THI10 is a synonym of THI7. The
+    annotation for GO:0015234 cites the two yeast transporter studies.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: nrt1-reference
+  kind: authority
+  reference: UniProtKB:Q08485
+  locator: '#/genes/0, #/uniProtKBCrossReferences/18, #/uniProtKBCrossReferences/21,
+    #/uniProtKBCrossReferences/4 / #/genes/0, #/uniProtKBCrossReferences/1 / #/comments/0'
+  snapshot_sha256: 61e36dbb5bdb65c1c2e07a67855353a28a59576278e47b53f1b805aa9b013d48
+  support: supports
+  summary: The reviewed NRT1 entry for YOR071C links GeneID 854237 and SGD S000005597
+    to the same RefSeq pair, NM_001183490.1 and NP_014714.1. The YOR071C entry for
+    NRT1 cross-references Z74979. The match identifies the locus. It does not verify
+    the sequence of every experimental construct. The reviewed entry distinguishes
+    low-affinity thiamine transport from its high-affinity nicotinamide riboside transport.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: thi72-reference
+  kind: authority
+  reference: UniProtKB:Q08579
+  locator: '#/genes/0, #/uniProtKBCrossReferences/14, #/uniProtKBCrossReferences/17,
+    #/uniProtKBCrossReferences/3 / #/genes/0, #/uniProtKBCrossReferences/0 / #/comments/0'
+  snapshot_sha256: 4f5957aeabde6589f42f14dd4f72aa351ec0a8649f7823de78633f9da141ee56
+  support: supports
+  summary: The reviewed THI72 entry for YOR192C links GeneID 854364 and SGD S000005718
+    to the same RefSeq pair, NM_001183611.3 and NP_014835.3. The YOR192C entry for
+    THI72 cross-references Z75100. The match identifies the locus. It does not verify
+    the sequence of every experimental construct. The reviewed entry assigns thiamine
+    uptake to Thi72 but leaves its principal physiological substrate open.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: ecm21-reference
+  kind: authority
+  reference: UniProtKB:P38167
+  locator: '#/genes/0, #/uniProtKBCrossReferences/19, #/uniProtKBCrossReferences/22,
+    #/uniProtKBCrossReferences/4'
+  snapshot_sha256: 9020aeb88ab8808a130a02ad1a425e0288329d81ae0be797626855ee49bc45c1
+  support: supports
+  summary: The reviewed ECM21 entry for YBL101C links GeneID 852173 and SGD S000000197
+    to the same RefSeq pair, NM_001178341.1 and NP_009449.1.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: transport-strains
+  kind: primary_source
+  reference: DOI:10.1371/journal.pbio.3000512.s011
+  locator: S3 Table, rows 24 and 25, names and genotypes of CVY3 and CVY4. / S3 Table,
+    rows 2, 4–5 and 20–21, counting the header as row 1.
+  snapshot_sha256: 4729265361e39a7b303e426ee39e275477356a2bea833c5fb968645e4d389260
+  support: supports
+  summary: The transporter deletions in CVY3 and CVY4 correspond to YLR237w, YOR071c
+    and YOR192c. CVY4 also lacks THI4 (YGR144w). Both are BY4742 derivatives. The
+    table lists BY4742 as wild type and lists art2 strains in both BY4742 and BY4741.
+    Both disruptions affect YBL101c. Separate genomic THI7-EYFP strains appear in
+    the same table. The GFP plots do not specify one art2 background.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: reporter-plasmids
+  kind: primary_source
+  reference: DOI:10.1371/journal.pbio.3000512.s012
+  locator: S4 Table, rows 10–12, especially row 11. / S4 Table, rows 13–15, especially
+    row 14. / S4 Table, rows 16–18, especially row 17.
+  snapshot_sha256: 0ba1585e3e77c36f3a3f751656d7c36a6f06d4b761055489f72651250fc31e67
+  support: supports
+  summary: The THI7-GFP entry specifies the THI7 promoter and a C-terminal yEGFP fusion
+    in pRS316. Adjacent rows distinguish the untagged and N-terminally tagged forms.
+    The NRT1-GFP entry specifies the THI7 promoter and a C-terminal yEGFP fusion in
+    pRS416. Adjacent rows distinguish the untagged and N-terminally tagged forms.
+    The THI72-GFP entry specifies the THI7 promoter and a C-terminal yEGFP fusion
+    in pRS416. Adjacent rows distinguish the untagged and N-terminally tagged forms.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: art2-rescue-plasmid
+  kind: primary_source
+  reference: DOI:10.1371/journal.pbio.3000512.s012
+  locator: S4 Table, row 8, name and plasmid description.
+  snapshot_sha256: 0ba1585e3e77c36f3a3f751656d7c36a6f06d4b761055489f72651250fc31e67
+  support: supports
+  summary: The YCplac111 entry lists 3xHA-ART2 with the ART2 promoter and an N-terminal
+    triple HA tag.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: tagged-comparison
+  kind: primary_source
+  reference: PMID:31658248
+  locator: p. 6, Results, low-thiamine growth comparison with the quadruple deletion
+    strain. / p. 29, microscopy and Fluorescence quantification. See Figures 1B and
+    2B on pp. 8–9.
+  snapshot_sha256: 2dc4adda9791b5e7d0579ea17baf0722e56cdc472f8a1f9bebcb5c8f3e8d977b
+  support: supports
+  summary: For each of the three transporters, cells expressing the C-terminal GFP
+    fusion grew similarly to cells expressing the untagged form. The empty-vector
+    strain grew only at the highest thiamine level. This test measures growth and
+    does not establish equal uptake rates. Images were acquired at 0 and 180 minutes.
+    The ratio compares internal fluorescence with plasma membrane fluorescence. The
+    internal region includes nonvacuolar signal. Individual ratios are not fluxes
+    or counts of transporters.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: thi7-response
+  kind: primary_source
+  reference: PMID:31658248
+  locator: pp. 7–8, Figure 1B, thiamine and control images. / p. 8, Figure 1A, bottom
+    panel, and p. 7, thiamine results. / pp. 7–8, last paragraph on Thi7 internalization
+    and Figure 1C.
+  snapshot_sha256: 2dc4adda9791b5e7d0579ea17baf0722e56cdc472f8a1f9bebcb5c8f3e8d977b
+  support: supports
+  summary: Thi7-GFP was visible at the plasma membrane before thiamine addition. After
+    exposure, the wild type showed increased internal signal. In the art2 deletion,
+    more signal remained at the cell surface. The labeled Thi7-GFP band intensities
+    after 120 minutes of thiamine were 24% in wild type and 53% in art2 cells, each
+    relative to its water control. Pma1 was the loading control. These values describe
+    the displayed blot. In art2 cells the amino-terminally HA-tagged Art2 construct
+    restored thiamine-induced redistribution of Thi7-GFP relative to the empty vector.
+    This rescue panel concerns Thi7.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: nrt1-response
+  kind: primary_source
+  reference: PMID:31658248
+  locator: pp. 9–10, Figure 2B, Nrt1-GFP images and accompanying text. / p. 9, Figure
+    2A, upper panel.
+  snapshot_sha256: 2dc4adda9791b5e7d0579ea17baf0722e56cdc472f8a1f9bebcb5c8f3e8d977b
+  support: supports
+  summary: Nrt1-GFP was visible at the plasma membrane before thiamine addition. After
+    exposure, the wild type showed increased internal signal. In the art2 deletion,
+    more signal remained at the cell surface. The labeled Nrt1-GFP band intensities
+    after 120 minutes of thiamine were 40% in wild type and 80% in art2 cells, each
+    relative to its water control. Pma1 was the loading control. These values describe
+    the displayed blot.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: thi72-response
+  kind: primary_source
+  reference: PMID:31658248
+  locator: pp. 9–10, Figure 2B, Thi72-GFP images and accompanying text. / p. 9, Figure
+    2A, lower panel.
+  snapshot_sha256: 2dc4adda9791b5e7d0579ea17baf0722e56cdc472f8a1f9bebcb5c8f3e8d977b
+  support: supports
+  summary: Thi72-GFP was visible at the plasma membrane before thiamine addition.
+    After exposure, the wild type showed increased internal signal. In the art2 deletion,
+    more signal remained at the cell surface. The labeled Thi72-GFP band intensities
+    after 120 minutes of thiamine were 46% in wild type and 81% in art2 cells, each
+    relative to its water control. Pma1 was the loading control. These values describe
+    the displayed blot.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: thi7-intensity-ratios
+  kind: primary_source
+  reference: DOI:10.1371/journal.pbio.3000512.s013
+  locator: S1 Data, sheet “Figure 1B (Thi7 endocytosis)”, A2:A71, C2:C53, D2:D33,
+    F2:F41.
+  snapshot_sha256: 75620b0c84c2b112f87d02783aac5ead19fcb45e45e2995c799697ab2ed03af3
+  support: supports
+  summary: Recalculated medians of the internal to membrane fluorescence ratio for
+    Thi7-GFP changed from 0.584 to 1.677 in wild type and 0.462 to 0.528 in art2 cells
+    (0 h to 3 h with thiamine). The columns contain 70, 52, 32, 40 values, respectively.
+    The initial group is labeled 0 h.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: nrt1-intensity-ratios
+  kind: primary_source
+  reference: DOI:10.1371/journal.pbio.3000512.s014
+  locator: S2 Data, sheet “Figure 2B (Nrt1 endocytosis)”, A2:A27, B2:B41, C2:C32,
+    D2:D51.
+  snapshot_sha256: 1ed07a66d1f8e5a3027a7aebe344f9b5bed7211b47e47ba96daabd89e9eb9796
+  support: supports
+  summary: Recalculated medians of the internal to membrane fluorescence ratio for
+    Nrt1-GFP changed from 0.663 to 1.244 in wild type and 0.469 to 0.521 in art2 cells
+    (0 h to 3 h with thiamine). The columns contain 26, 40, 31, 50 values, respectively.
+    These counts differ from the caption’s n > 50 and do not imply independent replicates.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: thi72-intensity-ratios
+  kind: primary_source
+  reference: DOI:10.1371/journal.pbio.3000512.s014
+  locator: S2 Data, sheet “Figure 2B (Thi72 endocytosis)”, A2:A27, B2:B50, C2:C41,
+    D2:D43.
+  snapshot_sha256: 1ed07a66d1f8e5a3027a7aebe344f9b5bed7211b47e47ba96daabd89e9eb9796
+  support: supports
+  summary: Recalculated medians of the internal to membrane fluorescence ratio for
+    Thi72-GFP changed from 0.704 to 1.300 in wild type and 0.489 to 0.539 in art2
+    cells (0 h to 3 h with thiamine). The columns contain 26, 49, 40, 42 values, respectively.
+    These counts differ from the caption’s n > 50 and do not imply independent replicates.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: thi7-northern
+  kind: primary_source
+  reference: PMID:9235906
+  locator: p. 19169, Figure 6, THI10 and URA3 panels, and Results on the 1.9 kb transcript.
+  snapshot_sha256: 7c23883a09fa5852d3270579cce01e3e898eef87ee4b54fa1cc13ecd9b611fff
+  support: supports
+  summary: X2180-1A shows abundant THI10 RNA at low thiamine and very little at high
+    thiamine (lanes 1–2). The thi80 and thi2 samples retain more signal at high thiamine
+    (lanes 3–6). TRS3 (thi3) lacks a clear THI10 band in lanes 7–8. The URA3 signal
+    is weaker in lane 8.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: thi7-array
+  kind: primary_source
+  reference: PMID:16194233
+  locator: p. 469, Table 1, YLR237W (THI10), footnote b and p. 471, mutant comparisons.
+    / pp. 468–470, transcript screen and Tables 1–2. Compare p. 476, strain and medium
+    definitions.
+  snapshot_sha256: 8fae51f9f0e970bef9cf72d505bcdcd74f0336848085f1f466aadb4c9eca2035
+  support: supports
+  summary: The THI10 array signal rose from 1,650 at high thiamine to 41,000 at low
+    thiamine, a reported ratio of 24.8. Full induction was impaired in the thi3 comparison
+    and retained in the thi2 comparison. The Agilent screen used X2180-1A and independent
+    RNA preparations. The high condition was 1 µM thiamine. The Results give 1 nM
+    for low thiamine and the general methods give 10 nM. The direction of the comparison
+    is clear, while the exact low dose is uncertain.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: thi72-array-and-rt-pcr
+  kind: primary_source
+  reference: PMID:16194233
+  locator: p. 469, Table 1, YOR192C, signal columns and footnote b. / pp. 469–471,
+    Table 1, YOR192C, final two dependence columns and footnote b. See the RT-PCR
+    and mutant discussion.
+  snapshot_sha256: 8fae51f9f0e970bef9cf72d505bcdcd74f0336848085f1f466aadb4c9eca2035
+  support: supports
+  summary: For YOR192C the high and low thiamine signals were 130 and 2,000, respectively.
+    The reported low to high ratio is 15.4. The tentative substrate annotation in
+    this table was not the basis for identifying the transported compound. The authors
+    score impaired induction in both the thi2 and thi3 comparisons. They identify
+    YOR192c among the RT-PCR tests for which individual data are not shown. The array
+    intensities come from the wild type.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: thi7-promoter
+  kind: primary_source
+  reference: PMID:37285346
+  locator: pp. 3–4 and 8, S. cerevisiae reporters. See p. 10, Figure 4A, leftmost
+    ScTHI10pr group. / pp. 3–4, strains and plasmids, and p. 10, Figure 4A.
+  snapshot_sha256: ff88e178d1b18fb26ff2db31423e4bcd63d21298967934bae2fe9d8e04aa0a06
+  support: supports
+  summary: Wild-type S. cerevisiae showed higher THI10 promoter-driven YFP without
+    added thiamine. In that condition the thi3 deletion gave much less signal and
+    the pdc2 deletion nearly none. The thi2 deletion retained a strong signal. Panel
+    B uses another host. The authors describe bypassing the PDC2 requirement with
+    constitutively expressed PDC1. The S. cerevisiae reporter plot distinguishes the
+    pdc2 deletion by genotype without specifying the marker.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: thi7-reporter-strains
+  kind: primary_source
+  reference: DOI:10.1371/journal.pone.0286744.s001
+  locator: Sheet1, A67:B67, A7:B8. / Sheet1, A6:B6, A10:B10 and A67:B67.
+  snapshot_sha256: 1c9ff5b155c1951b0c1dfaf304b68d1d546dff3b8b5d70fe1d06d8bd4e3b9a59
+  support: supports
+  summary: DB574 is the S. cerevisiae THI10 promoter–YFP construct in pRS313. The
+    strain list includes DC143 with a THI3 disruption and DC126 with a THI2 disruption.
+    The PDC2 disruption in DC235 is accompanied by a PDC1 plasmid driven by the ADH1
+    promoter. DC311 has a different disruption marker. DB574 carries the THI10 reporter.
+    Figure 4A gives no strain number.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: thi6-northern
+  kind: primary_source
+  reference: PMID:7982968
+  locator: p. 30514, Figure 5, THI6 and URA3 panels, lanes 1–8, and accompanying text.
+  snapshot_sha256: 8cc554b3df7ae8143b84f1ccada1ef0e87aad0df5def25ca1cb029fd90a92754
+  support: supports
+  summary: Thiamine sharply lowered THI6 RNA in X2180-1A. The authors report undetectable
+    THI6 RNA in O58-M5 (thi2), little RNA in TRS3 (thi3) and less repression in T36-2A
+    (thi80). The comparison concerns RNA abundance.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: thi80-northern
+  kind: primary_source
+  reference: PMID:8394343
+  locator: Page-labeled text, Results L485–L503 and L537–L541, Figure 6 legend L557–L564
+    and Discussion L647–L654. / Page-labeled text, L500–L503 and L537–L541, account
+    of Figure 6A, lanes 1 and 7, and 6B.
+  snapshot_sha256: 047f54b3bb2dc3fa9fdbd8f8104ec36732a6f6749de5c1fb05d99c2ffa97de0a
+  support: supports
+  summary: The authors report reduced THI80 RNA after thiamine addition in the wild
+    type and low levels in thi2 and thi3 mutants. Pyrophosphokinase activity tracked
+    the expression pattern. Repression in wild type was incomplete. The original blot
+    was unavailable for rescoring. The authors report comparable low-thiamine THI80
+    RNA in wild type and thi80-2 despite much lower kinase activity in the mutant.
+    RNA alone is insufficient to infer active enzyme or thiamine diphosphate abundance.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: thi20-kinase-transfer
+  kind: primary_source
+  reference: PMID:15614489
+  locator: Kawasaki et al., pp. 157–160, expression and assay methods, Results and
+    Fig. 4, open and filled diamonds at 120 min. / Kawasaki et al., pp. 157–160, expression
+    and assay methods, Results and Fig. 4, open and filled circles at 120 min. / Kawasaki
+    et al., pp. 160–161, Table 2, untransformed strains, and Fig. 5.
+  snapshot_sha256: a89aa701a1a1c48bc0a7668be9bdafeebed22d097ac83dc3a0f00eb25c142153
+  support: supports
+  summary: Partially purified myc/His-tagged Thi20 paired with similarly tagged Thi6
+    gave 26% conversion from HMP and 43% from HMP-P after two hours. The authors measured
+    TMP after hydrolysis to thiamine. The coupled readout does not directly quantify
+    HMP-P or HMP-PP. Partially purified myc/His-tagged Thi21 paired with similarly
+    tagged Thi6 gave 1% conversion from HMP and 11% from HMP-P after two hours. The
+    authors measured TMP after hydrolysis to thiamine. The coupled readout does not
+    directly quantify HMP-P or HMP-PP. With HMP and thiazole, extract TMP synthesis
+    was 19.0 pmol/min/mg in YPH500, 4.7 in NKC9 lacking Thi20 and 20.7 in NKC10 lacking
+    Thi21. It was undetectable in the double deletion NKC11. Both single mutants grew
+    without added thiamine.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: rhea-direction-crosswalk
+  kind: database
+  reference: https://ftp.expasy.org/databases/rhea/tsv/rhea-directions.tsv
+  locator: RHEA_ID_MASTER entries 11576, 19893, 22328, 23096, 24212, 34919, 47948
+    and 55708. Compare rows 47844 and 47848.
+  snapshot_sha256: deae1911da372c70ee8fc97992809c7923e63b288a8702fc4396edcb2633fb04
+  support: supports
+  summary: Uptake follows the RL identifier 34921. The other seven chosen directions
+    use the LR identifiers 11577, 19894, 22329, 23097, 24213, 47949 and 55709. Directions
+    47845 and 47849 describe alternative coupling chemistry. A direction identifier
+    alone gives no evidence of yeast flux.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+assessments:
+- assessment_id: current-scope
+  area: graph
+  topic: Microbial pathway identity and current graph
+  outcome: supported
+  summary: Thi6 phosphorylates free thiazole in salvage. Periplasmic Pho3 releases
+    thiamine from external TMP. Three yeast transporters support uptake, and Art2
+    affects their redistribution. The evidence leaves three de novo assignments open.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-17
+  evidence_ids:
+  - native
+  - tpk-balanced
+  - hmpp-phosphorylation
+  - thi6-pairing
+  - hmp-phosphorylation
+  - tmp-roles
+  - thi4-residue-states
+  - thiazole-phosphorylation
+  - import-sidedness
+  - atlas-design
+  - atlas-filter
+  - thi13-thi80-locations
+  - pho3-gfp-location
+  - regulator-atlas-locations
+  - thi7-atlas-control
+  - uptake-atlas-threshold
+  - kinase-atlas-threshold
+  - cleavage-product-detection
+  - thi6-coupling-order
+  - thi6-substrate-alternatives
+  - thi6-kinase-and-coupling
+  - thi6-substitutions
+  - thi6-complementation
+  - pho3-kinetics
+  - pho3-uptake-defect
+  - phosphate-selectivity
+  - wall-loss-control
+  - thiamine-in-medium
+  - uptake-repression
+  - protoplast-repression
+  - uptake-retention
+  - carrier-sequence-identity
+  - carrier-assay-control
+  - alternate-carriers
+  - thi7-activity-and-rna
+  - thi7-locus
+  - nrt1-locus
+  - thi72-locus
+  - art2-alias
+  - thi7-reference
+  - nrt1-reference
+  - thi72-reference
+  - ecm21-reference
+  - transport-strains
+  - reporter-plasmids
+  - art2-rescue-plasmid
+  - tagged-comparison
+  - thi7-response
+  - nrt1-response
+  - thi72-response
+  - thi7-intensity-ratios
+  - nrt1-intensity-ratios
+  - thi72-intensity-ratios
+  - thi7-northern
+  - thi7-array
+  - thi72-array-and-rt-pcr
+  - thi7-promoter
+  - thi7-reporter-strains
+  - thi6-northern
+  - thi80-northern
+  - thi20-kinase-transfer
+  - rhea-direction-crosswalk
+- assessment_id: source-specific-support
+  area: evidence
+  topic: Claim-specific source support and causal interpretation
+  outcome: supported
+  summary: A coupled preparation and a separating mutant distinguish the two Thi6
+    activities. Selective loss of phosphate utilization after wall removal supports
+    extracellular hydrolysis. Native Pho3 assays and the GFP atlas measure different
+    endpoints. Uptake, binding, transcription, fluorescence and protein abundance
+    are distinct readouts. The gene–protein links agree on the S288C loci, SGD identifiers
+    and versioned RefSeq products. The two fluorescence workbooks show larger shifts
+    in internal relative to membrane signal in wild type than in art2 cells for all
+    three reporters. The ART2 rescue concerns Thi7. The separate THI10 promoter experiment
+    supports a role for Thi3 and Pdc2 with strong induction retained without Thi2.
+    The same thiamine identifier occurs on opposite sides of the Rhea transport reaction.
+    The two hydrolysis reactions occupy different compartments.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-17
+  evidence_ids:
+  - native
+  - tpk-balanced
+  - hmpp-phosphorylation
+  - thi6-pairing
+  - hmp-phosphorylation
+  - tmp-roles
+  - thi4-residue-states
+  - thiazole-phosphorylation
+  - import-sidedness
+  - atlas-design
+  - atlas-filter
+  - thi13-thi80-locations
+  - pho3-gfp-location
+  - regulator-atlas-locations
+  - thi7-atlas-control
+  - uptake-atlas-threshold
+  - kinase-atlas-threshold
+  - cleavage-product-detection
+  - thi6-coupling-order
+  - thi6-substrate-alternatives
+  - thi6-kinase-and-coupling
+  - thi6-substitutions
+  - thi6-complementation
+  - pho3-kinetics
+  - pho3-uptake-defect
+  - phosphate-selectivity
+  - wall-loss-control
+  - thiamine-in-medium
+  - uptake-repression
+  - protoplast-repression
+  - uptake-retention
+  - carrier-sequence-identity
+  - carrier-assay-control
+  - alternate-carriers
+  - thi7-activity-and-rna
+  - thi7-locus
+  - nrt1-locus
+  - thi72-locus
+  - art2-alias
+  - thi7-reference
+  - nrt1-reference
+  - thi72-reference
+  - ecm21-reference
+  - transport-strains
+  - reporter-plasmids
+  - art2-rescue-plasmid
+  - tagged-comparison
+  - thi7-response
+  - nrt1-response
+  - thi72-response
+  - thi7-intensity-ratios
+  - nrt1-intensity-ratios
+  - thi72-intensity-ratios
+  - thi7-northern
+  - thi7-array
+  - thi72-array-and-rt-pcr
+  - thi7-promoter
+  - thi7-reporter-strains
+  - thi6-northern
+  - thi80-northern
+  - thi20-kinase-transfer
+  - rhea-direction-crosswalk
+- assessment_id: remaining-gaps
+  area: completeness
+  topic: Reassessment of previous findings and remaining evidence gaps
+  outcome: concern
+  summary: Retain all three findings. A Thi13 fusion in the cytosol does not establish
+    product balance. The added thiazole kinase starts with a free alcohol. It cannot
+    place decarboxylation or identify the ADT hydrolase. Periplasmic salvage does
+    not identify the catalyst or flux of cytosolic TMP hydrolysis.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-17
+  evidence_ids:
+  - native
+  - tpk-balanced
+  - hmpp-phosphorylation
+  - thi6-pairing
+  - hmp-phosphorylation
+  - tmp-roles
+  - thi4-residue-states
+  - thiazole-phosphorylation
+  - import-sidedness
+  - atlas-design
+  - atlas-filter
+  - thi13-thi80-locations
+  - pho3-gfp-location
+  - regulator-atlas-locations
+  - thi7-atlas-control
+  - uptake-atlas-threshold
+  - kinase-atlas-threshold
+  - cleavage-product-detection
+  - thi6-coupling-order
+  - thi6-substrate-alternatives
+  - thi6-kinase-and-coupling
+  - thi6-substitutions
+  - thi6-complementation
+  - pho3-kinetics
+  - pho3-uptake-defect
+  - phosphate-selectivity
+  - wall-loss-control
+  - thiamine-in-medium
+  - uptake-repression
+  - protoplast-repression
+  - uptake-retention
+  - carrier-sequence-identity
+  - carrier-assay-control
+  - alternate-carriers
+  - thi7-activity-and-rna
+  - thi7-locus
+  - nrt1-locus
+  - thi72-locus
+  - art2-alias
+  - thi7-reference
+  - nrt1-reference
+  - thi72-reference
+  - ecm21-reference
+  - transport-strains
+  - reporter-plasmids
+  - art2-rescue-plasmid
+  - tagged-comparison
+  - thi7-response
+  - nrt1-response
+  - thi72-response
+  - thi7-intensity-ratios
+  - nrt1-intensity-ratios
+  - thi72-intensity-ratios
+  - thi7-northern
+  - thi7-array
+  - thi72-array-and-rt-pcr
+  - thi7-promoter
+  - thi7-reporter-strains
+  - thi6-northern
+  - thi80-northern
+  - thi20-kinase-transfer
+  - rhea-direction-crosswalk
+  - predecessor
+- assessment_id: projection-agreement
+  area: representation
+  topic: Native and generated graph agreement
+  outcome: supported
+  summary: The installed graph preserves the verified reaction input, product, evidence,
+    coefficient and qualifier fields.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-17
+  evidence_ids:
+  - projection
+findings:
+- finding_id: thi13-net-chemistry
+  issue_key: thiamin-yeast-20261211-thi13-net-chemistry
+  category: evidence
+  severity: major
+  status: open
+  certainty: confirmed
+  title: THI13 supports the aerobic HMP branch while its complete enzyme chemistry
+    remains unresolved
+  description: The THI13-only strain supports the aerobic pyrimidine branch and the
+    tagged Thi13 strain has cytosolic fluorescence. The characterized structures concern
+    Thi5. Neither the kinase assays nor the tagged protein distribution establish
+    all products, metal occupancy or redox balance for Thi13.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-17
+  field_paths:
+  - mechanistic_edges
+  - mechanistic_edges[id=edge-021]
+  - mechanistic_edges[id=edge-086]
+  - mechanistic_edges[id=function-65069bb6ff1e]
+  - mechanistic_edges[id=function-c890fae71f8d]
+  - mechanistic_edges[id=function-22e6814dd574]
+  - mechanistic_edges[id=thi13-aerobic-hmp-genetic-contribution]
+  - mechanistic_edges[id=thi13-gfp-cytosolic]
+  evidence_ids:
+  - native
+  - thi20-thi21-coupling
+  - thi6-substrates
+  - cto1-tagged-location
+  - cto1-microscopy-design
+  - cto1-metal-activation
+  - cto1-deletion-data
+  - cto1-cellular-assay
+  - thi4-bound-adt
+  - adt-assay-cleavage
+  - adt-assay-preparations
+  - thi4-crystal-product
+  - thi4-2gjc-assembly
+  - thi13-only-aerobic-phenotype
+  - thi13-only-rna-response
+  - thi5-comparator-4h65
+  - thi5-comparator-4h67
+  - thi5-comparator-4h6d
+  - predecessor
+  - source-bindings
+  - thi13-gene
+  - thi-rna-array
+  - thi13-hmp-response
+  - hst1-repression
+  - hst1-rna
+  - thi20-both-steps
+  - kinase-pairs
+  - kinase-rescue
+  - thi13-thi80-locations
+  - atlas-design
+  - atlas-filter
+  - thi20-kinase-transfer
+  - hmpp-phosphorylation
+  normalization_reason: The coupled assays start with a supplied pyrimidine and report
+    downstream TMP. They do not test the formation of HMP-P by Thi13. The aerobic
+    genetic phenotype and the Thi5 structures retain distinct scopes.
+  owner_paths:
+  - repository: CultureBotAI/PathwayMech
+    path: data/pathways/thiamine-biosynthesis.yaml
+    role: maintained pathway record
+  previous_occurrences:
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261212T101113Z-thiamin-yeast-causal-graph
+    finding_id: thi13-net-chemistry
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261215T011152Z-thiamin-primary-followup
+    finding_id: thi13-net-chemistry
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261215T184330Z-yeast-thiamine-cto1-localization
+    finding_id: thi13-net-chemistry
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261215T214147Z-thiamine-biosynthesis-knowledge-level
+    finding_id: thi13-net-chemistry
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261217T052925Z-thiamin-thi6-thi80
+    finding_id: thi13-net-chemistry
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261219T005553Z-yeast-thiamine-feedback-and-salvage
+    finding_id: thi13-net-chemistry
+- finding_id: adt-conversion
+  issue_key: thiamin-yeast-20261211-adt-conversion
+  category: evidence
+  severity: major
+  status: open
+  certainty: confirmed
+  title: The yeast enzyme and physiological steps connecting ADT to thiazole phosphate
+    remain unresolved
+  description: Cleavage of isolated ADT with an added pyrophosphatase yielded AMP
+    and a carboxylated phosphate. The downstream assay allows carbon loss after coupling.
+    Thi6 phosphorylation of a free alcohol is a separate salvage route. The yeast
+    hydrolase and the order of ADT processing, coupling and carbon dioxide release
+    remain unknown.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-17
+  field_paths:
+  - mechanistic_edges
+  - mechanistic_edges[id=edge-005]
+  - mechanistic_edges[id=edge-020]
+  - mechanistic_edges[id=edge-046]
+  - mechanistic_edges[id=edge-055]
+  - mechanistic_edges[id=thi6-thiazole-kinase]
+  - mechanistic_edges[id=thi6-salvage-to-coupling]
+  evidence_ids:
+  - native
+  - thi6-history
+  - thi6-separation
+  - thi6-native
+  - thi6-substrates
+  - cto1-tagged-location
+  - cto1-microscopy-design
+  - cto1-metal-activation
+  - cto1-deletion-data
+  - cto1-cellular-assay
+  - thi4-bound-adt
+  - adt-assay-cleavage
+  - adt-assay-preparations
+  - thi4-crystal-product
+  - thi4-2gjc-assembly
+  - thi13-only-aerobic-phenotype
+  - thi13-only-rna-response
+  - thi5-comparator-4h65
+  - thi5-comparator-4h67
+  - thi5-comparator-4h6d
+  - predecessor
+  - source-bindings
+  - thi4-gene
+  - thi-rna-array
+  - thi-recruitment
+  - thi-yfp-comparison
+  - thi-yfp-inventory
+  - hst1-repression
+  - hst1-rna
+  - hst1-association
+  - hst1-histones
+  - cleavage-product-detection
+  - thi6-coupling-order
+  - thi6-substrate-alternatives
+  - thi6-complementation
+  - thi4-residue-states
+  - thiazole-phosphorylation
+  - thi6-pairing
+  normalization_reason: The active substrate of yeast Thi6 and the distinction between
+    the historical locus names are supported directly. The thiazole kinase phenotype
+    constrains the salvage alternative. Neither study identifies a physiological ADT-processing
+    enzyme or demonstrates decarboxylation in yeast.
+  owner_paths:
+  - repository: CultureBotAI/PathwayMech
+    path: data/pathways/thiamine-biosynthesis.yaml
+    role: maintained pathway record
+  previous_occurrences:
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261212T101113Z-thiamin-yeast-causal-graph
+    finding_id: adt-conversion
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261215T011152Z-thiamin-primary-followup
+    finding_id: adt-conversion
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261215T184330Z-yeast-thiamine-cto1-localization
+    finding_id: adt-conversion
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261215T214147Z-thiamine-biosynthesis-knowledge-level
+    finding_id: adt-conversion
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261217T052925Z-thiamin-thi6-thi80
+    finding_id: adt-conversion
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261219T005553Z-yeast-thiamine-feedback-and-salvage
+    finding_id: adt-conversion
+- finding_id: cytosolic-tmp-phosphatase
+  issue_key: thiamin-yeast-20261211-cytosolic-tmp-phosphatase
+  category: evidence
+  severity: major
+  status: open
+  certainty: confirmed
+  title: The physiological contribution of cytosolic Cto1 to de novo TMP hydrolysis
+    remains unresolved
+  description: Cto1 hydrolyzes TMP in vitro and its fusion is cytosolic. The deletion
+    result does not establish a contribution to the de novo route in vivo. The contrast
+    between external phosphate and free thiamine uptake supports periplasmic salvage.
+    It does not resolve the intervening cytosolic activity between Thi6 and Thi80.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-17
+  field_paths:
+  - mechanistic_edges
+  - mechanistic_edges[id=edge-062]
+  - mechanistic_edges[id=edge-084]
+  - mechanistic_edges[id=edge-087]
+  - mechanistic_edges[id=thiamin-curated-001]
+  - mechanistic_edges[id=cto1-tmp-phosphatase-in-vitro]
+  - mechanistic_edges[id=cto1-gfp-cytosol]
+  - mechanistic_edges[id=pho3-external-tmp]
+  - mechanistic_edges[id=pho3-hydrolysis-periplasm]
+  - mechanistic_edges[id=pho3-supplies-thiamine-import]
+  - mechanistic_edges[id=import-supplies-thi80]
+  - mechanistic_edges[id=thi80-gfp-cytosolic]
+  evidence_ids:
+  - native
+  - thi6-substrates
+  - thi80-extract
+  - thi80-pools
+  - thi80-fusion
+  - thi80-substrate
+  - thi80-bound
+  - cto1-tagged-location
+  - cto1-microscopy-design
+  - cto1-metal-activation
+  - cto1-deletion-data
+  - cto1-cellular-assay
+  - thi4-bound-adt
+  - adt-assay-cleavage
+  - adt-assay-preparations
+  - thi4-crystal-product
+  - thi4-2gjc-assembly
+  - thi13-only-aerobic-phenotype
+  - thi13-only-rna-response
+  - thi5-comparator-4h65
+  - thi5-comparator-4h67
+  - thi5-comparator-4h6d
+  - predecessor
+  - source-bindings
+  - pho3-gene
+  - thi80-gene
+  - pho3-competition
+  - thi6-growth-history
+  - thi3-tdp-comparison
+  - tmp-separation
+  - tmp-hydrolysis
+  - tmp-first-product
+  - tmp-roles
+  - tpk-balanced
+  - thi13-thi80-locations
+  - pho3-kinetics
+  - phosphate-selectivity
+  - wall-loss-control
+  - thiamine-in-medium
+  - pho3-gfp-location
+  - carrier-assay-control
+  - import-sidedness
+  normalization_reason: The fusion assay discriminates between thiamine and TMP. The
+    Thi80 structure shows thiamine at the dimer interface. Both observations support
+    the need for dephosphorylation along this route. Neither the NTR7 concentrations
+    nor the Cto1 deletion data identify the native flux through the intervening step.
+  owner_paths:
+  - repository: CultureBotAI/PathwayMech
+    path: data/pathways/thiamine-biosynthesis.yaml
+    role: maintained pathway record
+  previous_occurrences:
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261212T101113Z-thiamin-yeast-causal-graph
+    finding_id: cytosolic-tmp-phosphatase
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261215T011152Z-thiamin-primary-followup
+    finding_id: cytosolic-tmp-phosphatase
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261215T184330Z-yeast-thiamine-cto1-localization
+    finding_id: cytosolic-tmp-phosphatase
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261215T214147Z-thiamine-biosynthesis-knowledge-level
+    finding_id: cytosolic-tmp-phosphatase
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261217T052925Z-thiamin-thi6-thi80
+    finding_id: cytosolic-tmp-phosphatase
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261219T005553Z-yeast-thiamine-feedback-and-salvage
+    finding_id: cytosolic-tmp-phosphatase
+actions:
+- action_id: resolve-thi13-net-chemistry
+  description: Seek direct measurements on sequence-identified Thi13 for substrates,
+    products and redox stoichiometry. Retain the established aerobic genetic phenotype
+    and the separately measured Thi5 structures.
+  finding_ids:
+  - thi13-net-chemistry
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-17
+  owner_paths:
+  - repository: CultureBotAI/PathwayMech
+    path: data/pathways/thiamine-biosynthesis.yaml
+    role: maintained pathway record
+  acceptance_checks:
+  - Inspect exact source, organism, protein and experimental preparation for any new
+    mechanistic assignment.
+  - Record supported chemistry and remaining uncertainty through native curation,
+    regenerate projections, pass required gates and save a successor scientific review.
+- action_id: resolve-adt-conversion
+  description: Seek direct measurements of ADT cleavage and thiazole-phosphate formation
+    with a defined yeast preparation. Establish which yeast proteins and products
+    participate and where decarboxylation occurs.
+  finding_ids:
+  - adt-conversion
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-17
+  owner_paths:
+  - repository: CultureBotAI/PathwayMech
+    path: data/pathways/thiamine-biosynthesis.yaml
+    role: maintained pathway record
+  acceptance_checks:
+  - Inspect exact source, organism, protein and experimental preparation for any new
+    mechanistic assignment.
+  - Record supported chemistry and remaining uncertainty through native curation,
+    regenerate projections, pass required gates and save a successor scientific review.
+- action_id: resolve-cytosolic-tmp-phosphatase
+  description: Find direct organism-specific evidence linking Cto1 or another phosphatase
+    to de novo TMP turnover in living yeast. Preserve the independently measured cytosolic
+    distribution, the recombinant metal assay results and the separate Pho3 salvage
+    reaction.
+  finding_ids:
+  - cytosolic-tmp-phosphatase
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-17
+  owner_paths:
+  - repository: CultureBotAI/PathwayMech
+    path: data/pathways/thiamine-biosynthesis.yaml
+    role: maintained pathway record
+  acceptance_checks:
+  - Inspect exact source, organism, protein and experimental preparation for any new
+    mechanistic assignment.
+  - Record supported chemistry and remaining uncertainty through native curation,
+    regenerate projections, pass required gates and save a successor scientific review.
+limitations:
+- The LoQAtE evidence is a protein-level localization call on the GFP fusion. Raw
+  image fields for this exact strain were not inspected.
+- The Cto1 construct donor allele, resting cellular metal occupancy and fractional
+  contribution to in vivo pathway flux are unmeasured.
+- The Cto1 deletion pool data concern one growth condition. Growth and transcript
+  measurements on RWY11 establish the in vivo contribution and regulation of its single
+  intact paralog. They leave the molecular turnover of purified Thi13 unmeasured.
+- Neither the heterologous cleavage reaction nor the crystal ligand identifies an
+  endogenous yeast ADT hydrolase or directly measures CO2 release. The second HPLC
+  experiment measures thiochrome phosphate following coupling and oxidation.
+- The THI80 cloning paper was available as page-labeled text from an author copy.
+  Image-only details and ambiguous OCR were excluded. The structure paper is represented
+  by the indexed abstract and the separate coordinate deposit. The 1991 extract and
+  pool measurements were read in the original page scans. The assay interval in the
+  text differs from the common normalization in Table 1. The comparison uses the reported
+  ratio.
+- The THI6 study separates the two activities in yeast. Its growth test supplied pyrimidine
+  and thiazole. The yeast metal substitution panel addresses thiazole kinase only.
+  The coupled reactions do not measure HMP-PP directly or demonstrate channeling.
+- RNA signals, promoter fusions, chromatin association and extract activity use different
+  yeast backgrounds. The low thiamine concentration and the molar TDP ratios in the
+  2005 paper have internal discrepancies. The Thi3 sensing model remains a prediction.
+  The Pho3 inhibition result and one independent report on Thi20 are available here
+  as indexed abstracts. The paired kinase measurements come from the full Kawasaki
+  study. Only the indexed opening was inspected for the 1960 Camiener and Brown study.
+  The 1967 baker’s yeast preparation lacks a strain designation and cannot localize
+  TMP turnover.
+- The thiazole metal substitutions measure activity in vitro. The balanced ionic equations
+  do not locate catalysis, identify a coupling ion or show physical transfer between
+  proteins. The two mixed Thi20 and Thi21 sequences remain predictions.
+- The transporter comparison used GAL1-driven expression in NKC6. The Nrt1 and Thi72
+  rows did not measure membrane binding. The specific uptake rates do not give physiological
+  shares or affinities. The separate studies of THI7 coding changes and thiamine retention
+  were read as abstracts.
+- THI7 promoter-driven GFP, genomic EYFP and the natural-promoter atlas are distinct.
+  Two art2 backgrounds are listed. The plotted groups are not assigned to a specific
+  deletion strain without an explicit label. The workbooks use 0 h baselines. The
+  Nrt1 and Thi72 group sizes vary and do not match the figure caption. Internal signal
+  includes multiple compartments.
+- The atlas has a recurrent localization pattern in 2,371 of 2,429 rows below threshold
+  in the control. Those rows alone do not justify assigning cytosolic catalysis. The
+  vacuolar PHO3 reporter does not establish intact active enzyme in that compartment.
+- Individual mutant RT-PCR results for YOR192C were not shown. The PDC2 reporter comparison
+  has a possible PDC1 bypass. None of the new expression edges asserts direct DNA
+  contact.
+related_reviews:
+- repository: CultureBotAI/PathwayMech
+  review_id: 20261219T005553Z-yeast-thiamine-feedback-and-salvage
+  relationship: Scientific successor explicitly reassessing every prior finding with
+    exact lineage and current source scope.
+notes:
+- The Thi6 kinase acts on free hydroxyethylthiazole. Evidence for that activity cannot
+  identify the enzyme that processes the Thi4 product. Pho3 hydrolyzes an external
+  phosphate ester. Its location leaves cytosolic TMP hydrolysis unassigned.
+- Historical evidence remains in the linked immutable predecessor. Current counts
+  and access statements refer only to this inspected revision.
+```

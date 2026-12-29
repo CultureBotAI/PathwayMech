@@ -28,6 +28,7 @@ CURIE_MAP = (
     ("PathBank", "https://w3id.org/culturebotai/pathwaymech/pathbank/"),
     ("PubChem", "https://identifiers.org/pubchem.compound:"),
     ("Reactome", "https://identifiers.org/reactome:"),
+    ("RHEA", "https://www.rhea-db.org/rhea/"),
     ("semapv", "https://w3id.org/semapv/vocab/"),
     ("SGD", "https://identifiers.org/sgd:"),
     ("skos", "http://www.w3.org/2004/02/skos/core#"),

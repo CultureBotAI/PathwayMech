@@ -29,6 +29,7 @@ EDGE_COLUMNS = (
     "agent_type",
     "source_records",
     "description",
+    "coefficient",
     "evidence",
     "reference_metadata",
     "endpoint_qualifiers",
@@ -128,6 +129,7 @@ class KgxEdge:
     agent_type: str = "manual_validation_of_automated_agent"
     source_records: str = ""
     description: str = ""
+    coefficient: int | None = None
     evidence: str = ""
     reference_metadata: str = ""
     endpoint_qualifiers: str = ""
@@ -206,8 +208,10 @@ def kgx_edges(records: list[PathwayRecord]) -> list[KgxEdge]:
                     subject=edge["subject"],
                     predicate=predicate,
                     object=edge["object"],
+                    knowledge_level=edge.get("knowledge_level", "knowledge_assertion"),
                     source_records="|".join(source_records),
                     description=edge.get("description", ""),
+                    coefficient=edge.get("coefficient"),
                     evidence=json.dumps(edge["evidence"], ensure_ascii=False, sort_keys=True),
                     reference_metadata=json.dumps(
                         [references[identifier] for identifier in source_records],

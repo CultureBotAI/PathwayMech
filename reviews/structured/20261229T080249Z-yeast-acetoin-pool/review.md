@@ -1,0 +1,3262 @@
+# Scientific successor review of pyruvate fermentation to acetoin III
+
+- Review: 20261229T080249Z-yeast-acetoin-pool
+- Repository: CultureBotAI/PathwayMech
+- Started UTC: 2026-12-29T08:02:41.705108Z
+- Finished UTC: 2026-12-29T08:02:49.278693Z
+- Reviewer: codex (self_review)
+- Completion: completed
+- Verdict: needs_curation
+- Scientific review: true
+
+## Summary
+
+D28A and E477Q formed R-enriched acetoin from pyruvate and acetaldehyde. The H14 double deletion had less total decarboxylase activity yet accumulated more acetoin. Other enzymes can form or consume acetoin, so the cellular comparison cannot establish a Pdc6 reaction. Five assignments remain open.
+
+## Scope And Provenance
+
+Complete exact maintained microbial record and generated projection, including claim-specific evidence and all predecessor findings.
+
+Selection: One yeast pyruvate fermentation record. Check the complete pathway, all five open assignments, the Pdc1 preparations, the stereochemical assays and the meaning of cellular acetoin concentrations.
+Coverage: full; 1 reviewed / 1 in the declared population.
+Source: working_tree at Git base 16eb55b17130508514a827f151a5077535c93a1a.
+Working-tree hashes do not imply those bytes were committed.
+
+| Target | Path / selector | Kind | Label |
+| --- | --- | --- | --- |
+| gomodel:YeastPathways_PWY3O-440 | data/pathways/pyruvate-fermentation-to-acetoin-iii.yaml | maintained | pyruvate fermentation to acetoin III |
+
+## Validation
+
+| Check | Status | Required | Targets | Result |
+| --- | --- | --- | --- | --- |
+| just render-pages | passed | True | gomodel:YeastPathways_PWY3O-440 | Passed on the curated inputs. |
+| just sssom-export | passed | True | gomodel:YeastPathways_PWY3O-440 | Passed on the curated inputs. |
+| just kgx-export --output-dir .temp/causal-graphs-2026-12-10/m5-acetoin-pool-1229/kgx | passed | True | gomodel:YeastPathways_PWY3O-440 | Passed on the curated inputs. |
+| just lint | passed | True | gomodel:YeastPathways_PWY3O-440 | Passed on the curated inputs. |
+| just validate-strict | passed | True | gomodel:YeastPathways_PWY3O-440 | Passed on the curated inputs. |
+| just check-identifiers | passed | True | gomodel:YeastPathways_PWY3O-440 | Passed on the curated inputs. |
+| just validate-history | passed | True | gomodel:YeastPathways_PWY3O-440 | Passed on the curated inputs. |
+| just check-pages | passed | True | gomodel:YeastPathways_PWY3O-440 | Passed on the curated inputs. |
+| just validate | passed | True | gomodel:YeastPathways_PWY3O-440 | Passed on the curated inputs. |
+| just test | passed | True | gomodel:YeastPathways_PWY3O-440 | 8448 passed, 3 skipped, 22 warnings in 820.03s (0:13:40) |
+| git diff --check | passed | True | gomodel:YeastPathways_PWY3O-440 | No whitespace errors in the curation diff. |
+
+## Scientific And Domain Assessments
+
+### Microbial pathway identity and current graph
+
+graph: supported. Targets: gomodel:YeastPathways_PWY3O-440.
+
+The yeast record retains 124 edges, 38 predictions and a two-stage model of pyruvate decarboxylation. The ten revised edges distinguish product identity, enantiomeric excess, yield and cellular accumulation. The graph leaves acetoin stereochemistry unspecified because both yeast variants produced mixtures.
+
+### Claim-specific source support and causal interpretation
+
+evidence: supported. Targets: gomodel:YeastPathways_PWY3O-440.
+
+Chiral chromatography gave 88% R excess for D28A and 94% for E477Q. The reported yields were 68% and 98%, respectively. Earlier optical estimates depended on the assumed wild-type value. The D28A experiment also detected acetolactate. The separate H14 comparison measured net acetoin accumulation.
+
+### Reassessment of previous findings and remaining evidence gaps
+
+completeness: concern. Targets: gomodel:YeastPathways_PWY3O-440.
+
+Condensation of two acetaldehydes by Pdc1 remains unresolved. Neither the pyruvate requirement in the variant assays nor the H14 comparison identifies Pdc5 or Pdc6 as a catalyst with either substrate pair. The observed concentration reflects both acetoin production and removal.
+
+### Native and generated graph agreement
+
+representation: supported. Targets: gomodel:YeastPathways_PWY3O-440.
+
+All 124 exported edges match the record, including the two updated construct qualifiers. All 18,561 other edges, the node table, the 58 detailed mechanism evidence entries and the mapping export remained unchanged.
+
+## Findings
+
+### isozyme-carboligation: Resolve the five remaining isozyme-specific acetoin side reactions
+
+major / open / confirmed; issue key: acetoin-20261212-isozyme-carboligation.
+
+The six imported assignments share citations to unresolved yeast preparations. A brewery preparation formed acetoin from acetaldehyde. The recombinant study reported no measurable acetoin without pyruvate for wild type, D28A and E477Q. This control limits extrapolation from the mixed reaction to acetaldehyde-only condensation. The brewery result does not identify Pdc1. Neither study isolates Pdc5 or Pdc6 for either reaction.
+
+Disposition: Both yeast variants received pyruvate and acetaldehyde. Their R preference cannot establish acetaldehyde-only condensation by wild-type Pdc1. Loss of Pdc1 and Pdc5 together changes the acetoin pool without assigning a reaction to Pdc6. The comparison cannot separate the two deleted proteins, diacetyl reduction or the removal of acetoin.
+
+## Recommended Actions And Acceptance Checks
+
+### resolve-carboligation
+
+Check forward acetoin measurements for Pdc1 with acetaldehyde alone and for Pdc5 and Pdc6 with either substrate pair. Verify the protein identity, reactants present and product readout. Retain the brewery and mixed-substrate measurements under their own preparation identities.
+
+- Separate PDC isozyme decarboxylation from acetoin carboligation evidence.
+- Persist justified changes through native history and save a successor scientific review.
+
+## Category Boundaries
+
+
+## Evidence
+
+| Evidence | Reference / locator | Support | Observation |
+| --- | --- | --- | --- |
+| native | data/pathways/pyruvate-fermentation-to-acetoin-iii.yaml; Complete maintained record including source mappings, enzyme qualifiers, reaction detail, and evidence for each link. | supports | The yeast record retains 124 edges, 38 predictions and a two-stage model of pyruvate decarboxylation. The ten revised edges distinguish product identity, enantiomeric excess, yield and cellular accumulation. The graph leaves acetoin stereochemistry unspecified because both yeast variants produced mixtures. |
+| predecessor | reviews/structured/20261228T235314Z-yeast-pdc1-pyruvate-omission/review.yaml; Exact immutable predecessor findings, supporting observations and limitations. | context_only | The previous assessment distinguished a positive acetaldehyde-only result in a brewery preparation from the negative pyruvate omission control in the recombinant study. It treated the later chiral assay as contextual evidence. |
+| projection | pages/records/gomodel_YeastPathways_PWY3O-440.html; Generated record, Pdc1 mechanism, 124 graph rows, map, browser, landing page and three SGD mappings. | supports | All 124 exported edges match the record, including the two updated construct qualifiers. All 18,561 other edges, the node table, the 58 detailed mechanism evidence entries and the mapping export remained unchanged. |
+| source-bindings | research/causal_graphs/2026-12-10/yeast-acetoin-pool-1229-application.json; Native history, amended edges, construct qualifiers and reference digests. | supports | Ten revised edges carry 32 additional direct evidence entries and two additional qualifier entries. The four new graph references include the previously assessed manuscript and three indexed abstracts. |
+| wt-carboligation | PMID:11412091 https://doi.org/10.1021/bi002856m; Original article pp. 7369–7372 and 7375–7376. Publicly indexed original PDF text read; local artifact is an attributed selection with printed-page and line locators, textual fragments and experimental observations. | supports | The yeast WT reference and E477Q were C-terminal His6 proteins expressed in E. coli BL21 and purified on Talon. A coupled 2,3-butanediol dehydrogenase/NADH assay monitored acetoin. A parallel acetolactate assay additionally used acetolactate decarboxylase. WT formed acetoin with pyruvate and added acetaldehyde. At 100 mM added acetaldehyde the WT acetoin rate increased by about 10%; the authors attribute the product to one pyruvate-derived intermediate and one acetaldehyde. The assay also generates free acetaldehyde from pyruvate. The wild-type preparation is distinct from E477Q, D28A and D28N. |
+| wt-gene-lineage | PMID:17182735 https://doi.org/10.1073/pnas.0609973104; Original NIH PMC full article, Materials and Methods, Bacterial Strains and Plasmids, Overexpression and Purification of Proteins, reference 36 and independent Crossref bibliography. | supports | The same laboratory names its His6 enzyme construct pET22b(+)-pdcI and attributes both construction and purification to Liu et al. 2001, DOI 10.1021/bi002855u. The original carboligation study cites that preparation as reference 12. The PNAS paper supplies construct lineage and does not present the acetoin assay. |
+| variant-provenance | PMID:19246454 https://doi.org/10.1074/jbc.M806228200; Original NIH PMC full article, Enzyme Purification, data collection, deposited variants and acknowledgments. | context_only | The authors identify the Jordan laboratory as the source of the D28A and E477Q variants and link the structures to deposits 2VK1 and 2VK8. A crystal does not establish turnover of the WT reagent. |
+| d28a-coordinates | DOI:10.2210/pdb2vk1/pdb https://doi.org/10.2210/pdb2vk1/pdb; Original wwPDB coordinates, _entity_poly, _struct_ref, _struct_ref_seq and _struct_ref_seq_dif; complete 563-residue comparison. | context_only | The deposited D28A polymer is assigned to P06169 in four chains. Compared with S288C P06169 the polymer has D28A, A206V, V208D, T336A and I538V. The whole sequence supports the isozyme family while retaining strain-level differences. |
+| e477q-coordinates | DOI:10.2210/pdb2vk8/pdb https://doi.org/10.2210/pdb2vk8/pdb; Original wwPDB coordinates, _entity_poly, _struct_ref, _struct_ref_seq and _struct_ref_seq_dif; complete 563-residue comparison. | context_only | The deposited E477Q polymer is assigned to P06169 in four chains and contains A206V, V208D, E477Q and I538V relative to S288C P06169. Both deposited variant sequences are substantially closer to P06169 than to P16467/P26263. Neither determines the WT assay vial sequence. |
+| pdc1-allelic-fermentation | hdl:11388/250639 https://hdl.handle.net/11388/250639; Original Sassari doctoral thesis, chapter 4, Methods pp. 86–90 and results pp. 105–110, Fig. 11 and Fig. 12 A-C pixels. | context_only | CEN.PK111-61A lacked PDC1, PDC5 and PDC6. Wine K1 or flor 2D alleles were inserted separately at PDC1. The flor allele has a PDC5-derived central region. Gas chromatography measured supernatant acetoin during fermentation on modified synthetic must. The two genotypes showed transient, overlapping acetoin profiles across three independent experiments. Aerobic growth in flor medium produced concentrations below quantification. This whole-cell evidence does not distinguish carboligation routes or exclude acetolactate-derived acetoin. |
+| brewing-aldehyde | PMID:6383467 https://doi.org/10.1021/bi00311a002; Original printed pp. 3577–3579, GLC controls, Figs. 3/4, Table I; p. 3581 yeast supplier. Selected attributed reading of the indexed print pages. | supports | An ion-exchange-purified brewer’s yeast PDC preparation produced acetoin with acetaldehyde as the sole carbon substrate. The product appeared in the enzyme-containing assay and was compared to authentic acetoin. A separate series measured acetoin with pyruvate and added acetaldehyde. |
+| commercial-chiral | DOI:10.1039/p19930000309 https://doi.org/10.1039/P19930000309; Original p. 309, Table 1, acetaldehyde-only and mixed-substrate rows; Methods and footnotes. Selected attributed reading. | supports | After 21 hours the commercial yeast preparation gave 44 ± 4% R enantiomeric excess from acetaldehyde alone and 46 ± 1% from pyruvate plus acetaldehyde. |
+| commercial-thesis | University of Warwick, Stephen Bornemann, deposit 110304. https://wrap.warwick.ac.uk/id/eprint/110304/; Original institutional PDF, printed p. 95 Table 2.9 and p. 139 preparation and analytical methods. | supports | The thesis identifies the as-supplied 12 U/mg commercial enzyme, distinct from the additionally gel-filtered stock. The triplicate measurements directly corroborate the later article’s table. |
+| brewery-alpha4-tracer | PMID:8257682; Stivers and Washabaugh, pp. 13473–13475, Figure 1A–C, methods for the carbon tracer; p. 13477, isotope result preceding Table II. | supports | Initial-rate data identify acetoin formation from acetaldehyde by a separated brewery α4 fraction. In the separate experiment with labeled acetaldehyde, unlabeled pyruvate and pyruvamide, HPLC-isolated acetoin contained radioactivity and the competitive isotope discrimination was 1.10 ± 0.02 across four measurements. |
+| brewery-fraction-identity | PMID:3512552; Kuo et al., JBC 261, 3316–3319. Table I and Figures 1–3 on p. 3317; Results on p. 3318. | supports | The ion-exchange separation cited by the later authors gave distinct single- and double-band fractions with retained elution and gel patterns after rechromatography. The activity readout here was pyruvate decarboxylation. The study did not assign the underlying S288C gene products. |
+| pdc5-thdp-extracts | PMID:2185016; Printed pp. 617–620, Table 1b, Fig. 5 and p. 620 Discussion, “Pyruvate decarboxylase structure”. The discussion reports the ThDP comparison as data not shown. | supports | The authors compared the Pdc1 and Pdc5 activities in reciprocal-deletion yeast extracts and reported no detectable difference in apparent affinity for thiamin diphosphate. They did not give numerical ThDP values or determine bound cofactor stoichiometry. |
+| pdc1-gene | Entrez:850733; S288C Gene-track_geneid, Gene-ref_locus, Gene-ref_locus-tag, SGD and organism fields. | supports | PDC1 at YLR044C maps to SGD S000004034. The reviewed P06169 sequence entry links the same gene and SGD identifiers. These reference links do not identify the source of a brewery fraction. |
+| pdc6-gene | Entrez:852978; S288C Gene-track_geneid, Gene-ref_locus, Gene-ref_locus-tag, SGD and organism fields. | supports | PDC6 at YGR087C maps to SGD S000003319. The reviewed P26263 sequence entry links the same gene and SGD identifiers. These reference links do not identify the source of a brewery fraction. |
+| pdc5-gene | Entrez:850825; S288C Gene-track_geneid, Gene-ref_locus, Gene-ref_locus-tag, SGD and organism fields. | supports | PDC5 at YLR134W maps to SGD S000004124. The reviewed P16467 sequence entry links the same gene and SGD identifiers. These reference links do not identify the source of a brewery fraction. |
+| pdc2-sequence | UniProtKB:P32896; Version 193, results[0], genes[0], organism, sequence and GeneID and SGD links. | supports | Pdc2 is the 925-residue transcriptional regulator at YDR081C, GeneID 851654 and SGD S000002488. The three catalytic isozymes have separate identities. |
+| cofactor-source | UniProtKB:P06169; Version 247, comments[10] and [11], cofactor and stoichiometry evidence. | supports | Both Pdc1 cofactor annotations point to the preparation described in PMID:10651824. The strain behind that citation requires separate verification. |
+| brewery-template | PMID:10651824; pp. 862–863, preparation, model refinement and structure quality. | supports | The authors lacked the gene sequence of the brewer’s yeast preparation. They fitted a PDC1 template to the density. The two modeled chains have two magnesium ions and two thiamine diphosphates in total. |
+| brewery-sample | DOI:10.2210/pdb1qpb/pdb; Revision 1.3, _entity_src_nat, _struct_ref, _struct_ref_seq_dif and _pdbx_nonpoly_scheme. | supports | The sample is S. pastorianus Weihenstephan 34/70. Both chains map to P06169 but differ at positions 206, 208, 336 and 538. The alignment cannot establish an S288C isozyme assignment. |
+| cofactor-2vk1 | DOI:10.2210/pdb2vk1/pdb; Revision 2.2, _entity_src_gen, _entity_poly, _struct_ref_seq, _atom_site and _struct_conn for A–D. | supports | D28A also differs from P06169 at A206V, V208D, T336A and I538V. Each chain models residues 2–563 with one Mg²⁺ and one TPP. The distances from Mg²⁺ to O1A and O3B span 2.057–2.240 Å. These are coordinate observations in recombinant variants. |
+| cofactor-2vk8 | DOI:10.2210/pdb2vk8/pdb; Revision 1.4, _entity_src_gen, _entity_poly, _struct_ref_seq, _atom_site and _struct_conn for A–D. | supports | E477Q also differs from P06169 at A206V, V208D and I538V. Each chain models residues 2–563 with one Mg²⁺ and one TPP. The distances from Mg²⁺ to O1A and O3B span 2.045–2.111 Å. These are coordinate observations in recombinant variants. |
+| pdc-segregants | PMID:2185016; pp. 616–620, Table 1b–d and Figs. 2, 4, 5 and 6. | supports | The full-length PDC RNA signals in reciprocal deletion strains are stronger on glucose. A separate S1 assay identifies PDC5 RNA in the PDC1 deletion. Table 1b prints 0.5 for the double deletion despite the textual non-detection. The pdc2-122 comparison measures total activity. |
+| pdc6-deletions | PMID:1744053; pp. 7963–7967, Tables 1–2, Figs. 3–4 and probe discussion. | supports | The YSH strains retaining only PDC6 among the three PDC genes fell below the same activity limits as the triple deletion. Loss of PDC6 alone reduced total activity on ethanol. The authors flag possible RNA cross-hybridization. These results constrain the interpretation of forced expression in IMZ031. |
+| pdc1-feedback | PMID:10231381; pp. 192–198, Figs. 1, 2, 4, 6 and 7 and Tables 1–5. | supports | The pdc1-8 and pdc1-14 strains produced protein and retained repression despite low activity. The full deletion in Table 3 differs from the partial deletion in Fig. 2. The wild-type recombinant preparation was assayed for pyruvate decarboxylation using coupled detection. |
+| pdc5-thiamine | PMID:10338141; pp. 246–249, Figs. 1–4 and Tables 1 and 2, reporter normalization and mass identification of spot 1. | supports | Removing thiamine increased wild-type PDC5-lacZ from 1 to 34% of the supplemented PDC1-lacZ reference. Wild type without thiamine and the pdc1 deletion under both conditions showed a Pdc5 signal. Total specific activity did not increase with thiamine omission. |
+| pdc-rna-array | PMID:16194233; pp. 468–471 and 476–477, Tables 1–2, expression results, strains and medium. | supports | The PDC5 signal saturated, giving a lower bound of 50.7-fold. The PDC6 ratio was 4.88. The text and methods differ on low thiamine. The displayed PDC1 intensities do not reproduce its stated ratio. |
+| pdc5-promoter | PMID:22404710; pp. 141–146, Table 1 and Figs. 1–3, position B, full promoter and probe 5-1. | supports | ChIP detected C-terminally V5-tagged Pdc2 at the PDC5 promoter with similar recovery at both thiamine levels. The N-terminally His-tagged 1–581 fragment bound a shorter promoter segment in vitro. The integrated reporters showed thiamine responsiveness. |
+| pdc-yfp-assay | PMID:37285346; pp. 3–4 and 6–7, methods, Fig. 2A, results and the S1 Fig legend. | supports | The paired yeast reporters show that Pdc2 supports both PDC1 and PDC5. The PDC5 response to thiamine deprivation persisted after THI2 or THI3 deletion. The PDC2 disruption was supported by ADH1-driven PDC1. |
+| pdc-yfp-inventory | DOI:10.1371/journal.pone.0286744.s001; S1 Table, Sheet1 A5:B10, A60:B60 and A65:B66. | supports | DB397 and DB398 are the PDC1 and PDC5 promoter reporters. The inventory distinguishes DC235 and DC311 and identifies the bypass as DB411. It does not specify which strain supplied each bar. |
+| pdc-yfp-feedback | DOI:10.1371/journal.pone.0286744.s003; S1 Fig, original EPS, embedded preview of the wild-type and pdc1 deletion groups. | supports | The PDC5 reporter signal increased after loss of PDC1 both with and without added thiamine. This comparison provides a second type of reporter for the feedback response. |
+| pdc-tagged-kinetics | PMID:23423327; pp. 9440–9446, donor and expression host, purification, enzyme assays, Figs. 1–4 and Table 2. | supports | Separately purified C-terminally His-tagged Pdc1, Pdc5 and Pdc6 from BY4741 genes expressed in pdc-null yeast gave fitted maximum rates of 35.3, 50.1 and 15.8 µmol per minute per mg. The separate carboligation experiment used benzaldehyde and measured a different product. The printed Hill equation leaves the meaning of the affinity parameter uncertain. |
+| pdc6-locus | UniProtKB:P26263; Version 211, genes[0], sequence and uniProtKBCrossReferences[20, 23]. / #/uniProtKBCrossReferences/41 | supports | The reviewed 563-residue Pdc6 entry links PDC6 at YGR087C to GeneID 852978 and SGD S000003319. PDC6 has a cytosol cross-reference to GO:0005829 with evidence IBA:GO_Central. The source uses ancestral inference. |
+| pdc1-locus | UniProtKB:P06169; Version 247, genes[0], sequence and uniProtKBCrossReferences[30, 33]. / #/genes/0/orderedLocusNames/0, #/uniProtKBCrossReferences/9, #/sequence/length | supports | The reviewed 563-residue Pdc1 entry links PDC1 at YLR044C to GeneID 850733 and SGD S000004034. The reviewed YLR044C entry records a 563-residue product and pairs RefSeq protein NP_013145.1 with transcript NM_001181931.1. The ORF on the GFP page matches this locus. |
+| pdc5-locus | UniProtKB:P16467; Version 218, genes[0], sequence and uniProtKBCrossReferences[21, 24]. / #/genes/0/orderedLocusNames/0, #/uniProtKBCrossReferences/6, #/sequence/length | supports | The reviewed 563-residue Pdc5 entry links PDC5 at YLR134W to GeneID 850825 and SGD S000004124. The reviewed YLR134W entry records a 563-residue product and pairs RefSeq protein NP_013235.1 with transcript NM_001182021.1. The ORF on the GFP page matches this locus. |
+| decarboxylation-balance | RHEA:45484; Rhea RDF, 45485/rh:substrates → 45484_L/rh:contains1 → Participant_45484_compound_3719/rh:compound → Compound_3719. / Rhea RDF, 45485/rh:substrates → 45484_L/rh:contains1 → Participant_45484_compound_3249/rh:compound → Compound_3249. / Rhea RDF, 45485/rh:products → 45484_R/rh:contains1 → Participant_45484_compound_3952/rh:compound → Compound_3952. / Rhea RDF, 45485/rh:products → 45484_R/rh:contains1 → Participant_45484_compound_4391/rh:compound → Compound_4391. | supports | Rhea 45485 specifies pyruvate (CHEBI:15361) as a substrate with coefficient 1. Rhea 45485 specifies H(+) (CHEBI:15378) as a substrate with coefficient 1. Rhea 45485 specifies acetaldehyde (CHEBI:15343) as a product with coefficient 1. Rhea 45485 specifies CO2 (CHEBI:16526) as a product with coefficient 1. |
+| aldehyde-condensation | RHEA:54364; Rhea RDF, 54365/rh:equation and 54365/rh:citation. / Rhea RDF, 54365/rh:substrates → 54364_L/rh:contains2 → Participant_54364_compound_3952/rh:compound → Compound_3952. / Rhea RDF, 54365/rh:products → 54364_R/rh:contains1 → Participant_54364_compound_1221/rh:compound → Compound_1221. | supports | The forward equation 2 acetaldehyde =&gt; acetoin cites PMID:6383467. The citation concerns brewer’s yeast pyruvate decarboxylase. Rhea 54365 specifies acetaldehyde (CHEBI:15343) as a substrate with coefficient 2. Rhea 54365 specifies acetoin (CHEBI:15688) as a product with coefficient 1. |
+| mixed-reaction | RHEA:54368; Rhea RDF, 54369/rh:equation and 54369/rh:citation. / Rhea RDF, 54369/rh:substrates → 54368_L/rh:contains1 → Participant_54368_compound_3952/rh:compound → Compound_3952. / Rhea RDF, 54369/rh:substrates → 54368_L/rh:contains1 → Participant_54368_compound_3719/rh:compound → Compound_3719. / Rhea RDF, 54369/rh:substrates → 54368_L/rh:contains1 → Participant_54368_compound_3249/rh:compound → Compound_3249. / Rhea RDF, 54369/rh:products → 54368_R/rh:contains1 → Participant_54368_compound_1221/rh:compound → Compound_1221. / Rhea RDF, 54369/rh:products → 54368_R/rh:contains1 → Participant_54368_compound_4391/rh:compound → Compound_4391. | supports | The forward equation acetaldehyde + pyruvate + H(+) =&gt; acetoin + CO2 cites PMID:6383467. The citation concerns brewer’s yeast pyruvate decarboxylase. Rhea 54369 specifies acetaldehyde (CHEBI:15343) as a substrate with coefficient 1. Rhea 54369 specifies pyruvate (CHEBI:15361) as a substrate with coefficient 1. Rhea 54369 specifies H(+) (CHEBI:15378) as a substrate with coefficient 1. Rhea 54369 specifies acetoin (CHEBI:15688) as a product with coefficient 1. Rhea 54369 specifies CO2 (CHEBI:16526) as a product with coefficient 1. |
+| pdc1-acetoin-annotations | UniProtKB:P06169; #/comments/8/reaction/evidences / #/comments/9/reaction/evidences | supports | For condensation of two acetaldehydes, the Pdc1 entry cites PMID:11141278 as experimental evidence (ECO:0000269) and PMID:6383467 as curator inference (ECO:0000305). The same pair occurs on the other acetoin reaction and on both other isozymes. For the reaction of pyruvate with acetaldehyde, the Pdc1 entry cites PMID:11141278 as experimental evidence (ECO:0000269) and PMID:6383467 as curator inference (ECO:0000305). The same pair occurs on the other acetoin reaction and on both other isozymes. |
+| pdc5-acetoin-annotations | UniProtKB:P16467; #/comments/9/reaction/evidences / #/comments/8/reaction/evidences | supports | For the reaction of pyruvate with acetaldehyde, the Pdc5 entry cites PMID:11141278 as experimental evidence (ECO:0000269) and PMID:6383467 as curator inference (ECO:0000305). The same pair occurs on the other acetoin reaction and on both other isozymes. For condensation of two acetaldehydes, the Pdc5 entry cites PMID:11141278 as experimental evidence (ECO:0000269) and PMID:6383467 as curator inference (ECO:0000305). The same pair occurs on the other acetoin reaction and on both other isozymes. |
+| pdc6-acetoin-annotations | UniProtKB:P26263; #/comments/9/reaction/evidences / #/comments/8/reaction/evidences | supports | For the reaction of pyruvate with acetaldehyde, the Pdc6 entry cites PMID:11141278 as experimental evidence (ECO:0000269) and PMID:6383467 as curator inference (ECO:0000305). The same pair occurs on the other acetoin reaction and on both other isozymes. For condensation of two acetaldehydes, the Pdc6 entry cites PMID:11141278 as experimental evidence (ECO:0000269) and PMID:6383467 as curator inference (ECO:0000305). The same pair occurs on the other acetoin reaction and on both other isozymes. |
+| neuser-assay | PMID:11141278; p. 6191, preparation of crude extracts. pp. 6192–6193, crude extract comparison and Table 3 heading. | supports | The S. cerevisiae material came from retail baker’s yeast. The comparison used crude extracts, pyruvate and hexanal or (E)-2-hexenal. The reported products are eight-carbon acyloins. This experiment does not identify a yeast isozyme that makes acetoin. |
+| neuser-samples | PMID:11141278; p. 6193, Natural Occurrence and Table 4, compound 1. Compare the substrates and products in Table 3. | supports | Table 4 identifies 3-hydroxy-2-butanone (acetoin) in sherry and soy sauce. The food samples do not identify the producing enzyme or distinguish the two substrate combinations. |
+| chen-alone | PMID:6383467; Printed pp. 3577–3579, Fig. 4 and Table I. Reading, reaction and preparation. | supports | With acetaldehyde as the carbon substrate, the chromatogram was compared with an authentic acetoin standard. The pH 6 column reports 1.28 mM acetoin at 60 minutes and 1.54 mM at 120 minutes. The brewing preparation was not resolved by gene. |
+| chen-mixed | PMID:6383467; Chen and Jordan, pp. 3577 and 3579. Purification of Brewers’ Yeast Pyruvate Decarboxylase and Kinetics of Acetoin Formation by Different Pathways. | supports | The authors measured initial acetoin formation by GLC with pyruvate and three concentrations of added acetaldehyde. The brewer’s yeast PDC preparation was purified by ion exchange and provided a predominant 58–60 kDa band. Its constituent gene products were unassigned. |
+| brewery-fraction | PMID:8257682; Printed pp. 13473–13475, Experimental Procedures and Fig. 1. Reading, preparation. / Printed pp. 13473–13475, preparation, initial-rate experiments and Figure 1A–C; Results comparing the chromatographic and colorimetric readouts. | supports | The authors identify the starting mixture as S. carlsbergensis. The separated α₄ fraction is a biochemical preparation. This analysis does not assign the fraction to the reference PDC1, PDC5 or PDC6 gene. Stivers and Washabaugh compared acetoin formation from acetaldehyde by a brewery PDC mixture and its chromatographically separated α4 fraction. Figure 1 reports separate curves for the two preparations with and without the effector pyruvamide. |
+| brewery-mixed-isotope | PMID:8257682; Printed p. 13475, determination of the carbon isotope effect; p. 13477, Results before Table II. | supports | The α4 fraction received [1,2-¹⁴C]acetaldehyde, unlabeled pyruvate and pyruvamide. After free acetaldehyde was removed, acetoin was isolated by reversed-phase HPLC. Product radioactivity and acetoin concentration gave a competitive isotope discrimination of 1.10 ± 0.02 (n = 4). |
+| wt-lag | PMID:11412091; Printed pp. 7370–7372 and 7375–7376, wild-type assay and interpretation of the lag. Reading, observations 2–3. | supports | With pyruvate, the recombinant wild type formed acetoin after a lag. Added acetaldehyde eliminated the lag. The authors attribute this to the time needed to generate free acetaldehyde. They tested pyruvate turnover in both conditions. |
+| recombinant-history | PMID:17182735; Materials and Methods, Bacterial Strains and Plasmids; Overexpression and Purification of Proteins; reference 36, DOI 10.1021/bi002855u. | supports | The same laboratory identifies pET22b(+)-pdcI as the source of the C-terminal His6-tagged yeast PDC. It attributes cloning and purification to Liu et al. 2001 (reference 36), the preparation paper cited by Sergienko and Jordan for WT and E477Q. |
+| allele-pools | hdl:11388/250639; Coi doctoral thesis, chapter 4, pp. 86–90 and 105–110; strain table, allelic replacement, analytical methods, Figs. 9–12. Figure 12 legends and panels A–C. | supports | K1 wine and 2D flor PDC1 alleles were separately placed at the PDC1 locus of the CEN.PK111-61A pdc1Δ pdc5Δ pdc6Δ recipient. Figure 12A shows transient acetoin in both fermentations by supernatant GC. The two strains did not differ significantly. The aerobic cultures gave levels too low to quantify. |
+| individual-extracts | PMID:22904058; p. 7542, 2-Oxo-acid decarboxylase assays, first paragraph and Results on single-gene expression. / pp. 7542–7543, Table 4, pyruvate rows for IMZ002 and IMZ025, footnote a. | supports | For pyruvate, the authors followed NADH loss in extracts containing an individual untagged yeast protein. The assay included alcohol dehydrogenase, MgCl₂ and thiamine pyrophosphate. It measured activity with both cofactors supplied, without a separate binding or omission test. The ARO10-only and THI3-only extracts gave pyruvate activity below the stated detection limit of 0.02 µmol per mg protein per minute. These are comparators for the individual PDC extracts. |
+| individual-pyruvate-kinetics | PMID:22904058; p. 7543, Table 4, pyruvate, IMZ030 and footnote a. / p. 7543, Table 4, pyruvate, IMZ024 and footnote a. / p. 7543, Table 4, pyruvate, IMZ031 and footnote a. | supports | The Pdc1 extract gave a reported maximum rate of 1.5 ± 0.1 µmol per mg total protein per minute and a pyruvate Km of 2.8 ± 0.1 mM. The Hill coefficient was 1.9. The authors fitted the rate and Km separately from the Hill coefficient. The comparison used duplicate cultures. The Pdc5 extract gave a reported maximum rate of 1.3 ± 0.1 µmol per mg total protein per minute and a pyruvate Km of 5.1 ± 0.1 mM. The Hill coefficient was 2.3. The authors fitted the rate and Km separately from the Hill coefficient. The comparison used duplicate cultures. The Pdc6 extract gave a reported maximum rate of 1.5 ± 0.1 µmol per mg total protein per minute and a pyruvate Km of 2.9 ± 0.1 mM. The Hill coefficient was 2.2. The authors fitted the rate and Km separately from the Hill coefficient. The comparison used duplicate cultures. |
+| purified-rate-comparison | PMID:23423327; pp. 9442–9443, pyruvate decarboxylase assay, kinetic methods and complementation results. / pp. 9442, 9444 and 9446, assay descriptions and Figs. 3–4. | supports | Each yeast isozyme restored growth on glucose in the pdc-null host. Purified preparations were tested across pyruvate concentrations with added thiamine diphosphate and MgCl₂. The assay measured NADH loss through alcohol dehydrogenase at 340 nm. The printed Hill equation leaves K₀.₅ unexponentiated, so the graph reports the fitted rate and Hill coefficient without inferring affinity. Extract decarboxylation activity ranked Pdc5 above Pdc1 above Pdc6. The separate carboligation assay used benzaldehyde and measured a different product. It cannot establish acetoin formation. |
+| pdc1-reporter-and-tags | PMID:35304512; pp. 7–9, Tables 2–3 and methods for the recombinant protein. / pp. 3–4, Table 1, Results and Fig. 2, and p. 7, Table 2. | supports | The source of the cloned yeast PDC1 coding sequence was X2180-1A. The bacterial expression construct is described with N-terminal Strep and C-terminal His tags. The distinct chromosomal yeast reporter carried a C-terminal myc7His tag. The X2180-1A-derived chromosomal reporter showed an increased anti-nitrotyrosine signal after acidified nitrite exposure. The separate peptide analysis inferred nitration from aminotyrosine. The authors could not quantify individual site occupancy. |
+| nitration-turnover | PMID:35304512; pp. 3–4, Fig. 3C–D and accompanying Results. / p. 8, PDC and ADH activity. Compare Fig. 1C on p. 3 with Fig. 3D on p. 4. | supports | The purified recombinant wild type had pyruvate decarboxylase activity. Proteins carrying nitrotyrosine at position 157 or 344 had lower activity than wild type. The position 38 comparison lacks the significance marker shown for the other two. The pyruvate assay measured NADH consumption coupled to alcohol dehydrogenase with thiamine diphosphate and magnesium present. The yeast extract readout combines enzymes, whereas the recombinant series tests Pdc1. Neither readout measures acetoin. |
+| gfp-library | PMID:14562095; p. 690, Methods, Construction of GFP-tagged yeast strains and Microscopic imaging of GFP-tagged strains. | supports | Huh and colleagues attached GFP at the chromosomal C terminus of each tested ORF in the haploid ATCC 201388 parent. The localization measurements used fluorescence microscopy. |
+| pdc1-gfp-calls | SGD:S000004034; ORF YLR044C page, gene heading and SGD link, localization icons o1392I0, o1392I1, o1392I2, o1392F0, o1392F1, o1392F2. | supports | The PDC1 page for YLR044C lists the same labels in both sets of icons, including ambiguous, cytoplasm, nucleus. Both sets point to the same clips. |
+| pdc5-gfp-calls | SGD:S000004124; ORF YLR134W page, gene heading and SGD link, localization icons o1393I0, o1393I1, o1393F0, o1393F1. | supports | The PDC5 page for YLR134W lists the same labels in both sets of icons, including cytoplasm, nucleus. Both sets point to the same clips. |
+| pdc6-gfp-calls | SGD:S000003319; ORF YGR087C page, gene heading and SGD link, localization icons o1391I0, o1391F0. | supports | The PDC6 page for YGR087C lists the same labels in both sets of icons, including cytoplasm. Both sets point to the same clips. |
+| proteome-design | DOI:10.1093/nar/gkt933; Advance Access PDF p. 1, abstract and Introduction, right column. | supports | The atlas reports microscopy of yeast proteins with C-terminal GFP under their own promoters. The authors classified locations separately from intensity-based abundance. The study includes three environmental and two genetic perturbations. |
+| pdc1-atlas-contrast | PMID:24150937; LoQAtE Proteome Summary, Sheet1, row 207, A–B and F, K, P, U, V and AA. Headers in row 1. / LoQAtE Proteome Summary, Sheet1, row 207, A–B and F, L–P. Headers in row 1. | supports | YLR044C, PDC1, is classified as cytosol in the control, DTT, starvation, Pup2-DAmP and MA3 columns. The peroxide column has a different localization call. The PDC1 localization call changes from cytosol in control to nucleus in the peroxide column. The peroxide median, standard deviation and fold change are NA. The row cannot quantify a change in protein abundance under peroxide. |
+| pdc6-atlas-contrast | PMID:24150937; LoQAtE Proteome Summary, Sheet1, row 1041, A–B and F, K, P, U, V and AA. Headers in row 1. / LoQAtE Proteome Summary, Sheet1, row 1041, A–B and D, F and Q–U. Headers in row 1. | supports | YGR087C, PDC6, is classified as nucleus in all six localization columns, including the control. This differs from the cytoplasm label in the earlier GFP database. For PDC6, the median fluorescence in nitrogen starvation was 770.22 compared with 28.24 in control. The reported 27.27-fold ratio agrees with those medians. Both localization columns say nucleus. |
+| pdc2-atlas-signal | PMID:24150937; LoQAtE Proteome Summary, Sheet1, row 2222, A–B and F, K, P, U, V and AA. Headers in row 1. | supports | YDR081C, PDC2, is classified as nucleus in control, DTT, peroxide, starvation and MA3. Pup2-DAmP has a vacuole call. This comparison leaves the localization of untagged Pdc2 under each condition unresolved. |
+| pdc2-nuclear-annotation | UniProtKB:P32896; UniProtKB P32896 version 193, results[0], genes[0], organism, sequence and uniProtKBCrossReferences[19, 22]. / #/results/0/uniProtKBCrossReferences/34 | supports | The 925-residue S288C reference Pdc2 is encoded at YDR081C, GeneID 851654, SGD S000002488. Pdc2 regulates transcription and is separate from the three pyruvate decarboxylase isozymes. The reviewed Pdc2 entry links to GO:0005634 with IBA evidence from GO Central. This annotation uses ancestral inference. |
+| reported-nuclear-enrichment | PMID:16850348; Europe PMC MED JSON, #/resultList/result/0/abstractText, Pdc1 and Pdc5 enrichment and metabolic coordination. | supports | The authors report enrichment of Pdc1 and Pdc5 in the nucleus. They discuss autoregulation and regulation by glucose and Pdc2. The abstract does not identify an assay of nuclear decarboxylation or acetoin synthesis. |
+| soluble-decarboxylation | PMID:2665820; pp. 79–82, Cell fractionation, Enzyme assays, Results and Table I, S. cerevisiae rows and footnotes a–d. / pp. 79 and 81, description of P1 and correction of pyruvate dehydrogenase measurements. | supports | For S. cerevisiae CBS 8066, pyruvate decarboxylase total activity was 16.28 µmol/min before separation and 15.84 in soluble fraction S. Fractions P1 and P2 gave 0.38 and 0.005. The assay used pyruvate and coupled NADH oxidation. The preparation was not resolved by isozyme. The authors describe contamination of the mitochondrial fraction with cytosolic decarboxylase and correct a separate dehydrogenase assay for the contribution. The small particulate signal cannot assign mitochondrial decarboxylation by a particular Pdc protein. |
+| thi3-allele-series | PMID:25494835; pp. 4–5 and 9, THI3 allele comparison, Yeast strains and Strain construction. / pp. 5–6 and 10, Fig. 5 caption and qPCR methods. | supports | The recipients were from 59A, a haploid descendant of EC1118. The authors compared its own THI3 allele, replacement with the S288C allele in 59A and a separate THI3 deletion in 59A. The authors measured RNA at 70% of fermentation, used three technical replicates for qPCR and normalized to UBC6. The plot shows relative expression on a log2 scale in two temperature series. |
+| thi3-pdc1-contrast | PMID:25494835; pp. 5–6, Fig. 5, PDC1 and THI11 panels, both groups of three bars. / p. 8, Discussion of the Pdc2, Thi3 and Thi2 complex. | supports | PDC1 RNA was lowest with the 59A allele, about two log2 units higher with the S288C replacement and highest after THI3 deletion at both temperatures. THI11 showed the opposite order. The authors propose that assembly with Thi3 and Thi2 could reduce the amount of Pdc2 available for PDC1 activation. The transcript comparison did not measure free Pdc2 or promoter occupancy. |
+| thi3-pdc5-contrast | PMID:25494835; pp. 5–6 and 8, Fig. 5, lower panel and interpretation of the deletion. | supports | In 59A the THI3 deletion increased PDC5 expression more than the allelic switch did. The authors suggest greater thiamine deficiency as an indirect explanation for the deletion phenotype. |
+| vitamin-expression | PMID:16194233; p. 469, Table 1, YLR134W and saturation footnote. See p. 471 for the mutant comparison. / p. 470, Table 2, YGR087C, and p. 471, RT-PCR description. | supports | In X2180-1A the PDC5 RNA signal rose from 2960 to above 150000, a lower bound of 50.7-fold. The low-thiamine signal saturated. Induction persisted in the thi2 and thi3 mutants. In X2180-1A the PDC6 signal rose from 445 to 2170, a ratio of 4.88. The table flags a contribution of Thi2 and Thi3 to full induction. The underlying mutant RT-PCR data are not shown. |
+| vitamin-alleles | PMID:16194233; pp. 470–471, Table 2, YGR087C and footnote b, plus text spanning the page break. / pp. 470–471, text accompanying Tables 1 and 2, first paragraph continued below Fig. 1. | supports | Both the THI2 and THI3 columns mark impaired full induction of PDC6 in mutants. The authors attribute this comparison to RT-PCR and give no individual mutant RNA values. The displayed high and low signals compare thiamine conditions, not two genotypes. The authors tested thi2-1 and thi3-1 for PDC6. They predict a Gly29Ala change for thi2-1 and premature termination at codon 236 for thi3-1. They distinguish this analysis from the separate promoter reporters with deletions. |
+| thi2-reference | UniProtKB:P38141; #/results/0/genes/0, #/results/0/organism/taxonId, #/results/0/uniProtKBCrossReferences/14, #/results/0/uniProtKBCrossReferences/17, #/results/0/uniProtKBCrossReferences/4 | supports | The reviewed S288C THI2 entry maps YBR240C to GeneID 852542, SGD S000000444 and NP_009799.3. This identifies the reference protein. Alleles and strain backgrounds are specified by the experiments. |
+| thi3-reference | UniProtKB:Q07471; #/results/0/genes/0, #/results/0/organism/taxonId, #/results/0/uniProtKBCrossReferences/16, #/results/0/uniProtKBCrossReferences/19, #/results/0/uniProtKBCrossReferences/4 | supports | The reviewed S288C THI3 entry maps YDL080C to GeneID 851479, SGD S000002238 and NP_010203.1. This identifies the reference protein. Alleles and strain backgrounds are specified by the experiments. |
+| met4-reference | UniProtKB:P32389; #/genes/0, #/organism/taxonId, #/uniProtKBCrossReferences/6, #/uniProtKBCrossReferences/21, #/uniProtKBCrossReferences/24 | supports | The reviewed S288C record identifies MET4 at YNL103W and links the 672-residue protein to NP_014296.4, GeneID 855620 and SGD S000005047. The reference sequence does not establish the experimental background. |
+| cbf1-reference | UniProtKB:P17106; #/genes/0, #/organism/taxonId, #/uniProtKBCrossReferences/8, #/uniProtKBCrossReferences/30, #/uniProtKBCrossReferences/33 | supports | The reviewed S288C record identifies CBF1 at YJR060W and links the 351-residue protein to NP_012594.1, GeneID 853523 and SGD S000003821. The reference sequence does not establish the experimental background. |
+| met28-reference | UniProtKB:P40573; #/genes/0, #/organism/taxonId, #/uniProtKBCrossReferences/4, #/uniProtKBCrossReferences/19, #/uniProtKBCrossReferences/22 | supports | The reviewed S288C record identifies MET28 at YIR017C and links the 187-residue protein to NP_012282.3, GeneID 854834 and SGD S000001456. The reference sequence does not establish the experimental background. |
+| met31-reference | UniProtKB:Q03081; #/genes/0, #/organism/taxonId, #/uniProtKBCrossReferences/3, #/uniProtKBCrossReferences/16, #/uniProtKBCrossReferences/19 | supports | The reviewed S288C record identifies MET31 at YPL038W and links the 177-residue protein to NP_015287.1, GeneID 856069 and SGD S000005959. The reference sequence does not establish the experimental background. |
+| met32-reference | UniProtKB:Q12041; #/genes/0, #/organism/taxonId, #/uniProtKBCrossReferences/5, #/uniProtKBCrossReferences/17, #/uniProtKBCrossReferences/20 | supports | The reviewed S288C record identifies MET32 at YDR253C and links the 191-residue protein to NP_010539.1, GeneID 851840 and SGD S000002661. The reference sequence does not establish the experimental background. |
+| met4-rna | PMID:20392822; pp. 4999–5001, Strains, Table 1, Fig. 1A and caption. / p. 5001, Fig. 1A, WT and met4Δ columns, 180 min. / pp. 5000–5002, Table 1, CC932-8B and Fig. 2A–B. | supports | The yeast strains derive from W303. The authors compared mutant and wild-type PDC6 RNA during cadmium exposure by quantitative RT-PCR. Panel A shows means of two experiments normalized to 25S ribosomal RNA and expressed on a common relative scale. The PDC6 RNA value after cadmium exposure was 0.2 in met4Δ and 97.9 in wild type on the plotted scale. The signal in the met31Δ met32Δ double mutant was 0.4. PDC6 RNA increased during sulfur limitation in wild type. In a distinct experiment with GAL1-driven MET4 and MET30 disrupted, induction of MET4 in rich medium was followed by increased PDC6 RNA. |
+| met4-occupancy | PMID:20392822; pp. 5000–5001, Table 1 and Fig. 1B, Met4 panel, 0 and 180 min. | supports | With Myc antibody in Y461 (Met4 with 18Myc), ChIP enrichment of the PDC6 promoter region (−455 to −306) relative to the IME2 control increased from 0.6 to 16.1 during cadmium exposure. This measures association with chromatin. |
+| cbf1-response | PMID:20392822; p. 5001, Fig. 1A, WT and cbf1Δ columns, 180 min. / pp. 5000–5001, Table 1 and Fig. 1B, Cbf1 panel, 0 and 180 min. | supports | The PDC6 RNA value after cadmium exposure was 0.7 in cbf1Δ and 97.9 in wild type on the plotted scale. The signal in the met31Δ met32Δ double mutant was 0.4. With Myc antibody in Y465 (Cbf1 with 9Myc), ChIP enrichment of the PDC6 promoter region (−455 to −306) relative to the IME2 control increased from 0.8 to 19.0 during cadmium exposure. This measures association with chromatin. |
+| cbf1-promoter-dissection | PMID:20392822; pp. 5003–5004, Cbf1 association and Fig. 5C, lanes 1–7. / pp. 5004–5005, Fig. 6, PDC6 and MET3 panels and legend. | supports | The recombinant His-tagged Cbf1 segment covering residues 210–351 shifted the wild-type 40-base PDC6 promoter fragment in vitro. The altered fragment showed no comparable shift. With PDC6 at URA3 in a pdc6 deletion strain, removal of the promoter motif reduced the PDC6 RNA response but substantial induction persisted. Removing this site had a smaller effect than loss of Cbf1 in Fig. 1A. |
+| met28-response | PMID:20392822; p. 5001, Fig. 1A, WT and met28Δ columns, 180 min. / pp. 5000–5001, Table 1 and Fig. 1B, Met28 panel, 0 and 180 min. | supports | The PDC6 RNA value after cadmium exposure was 29.1 in met28Δ and 97.9 in wild type on the plotted scale. The signal in the met31Δ met32Δ double mutant was 0.4. With antibody to Met28, ChIP enrichment of the PDC6 promoter region (−455 to −306) relative to the IME2 control increased from 2.1 to 6.5 during cadmium exposure. This measures association with chromatin. |
+| met31-response | PMID:20392822; p. 5001, Fig. 1A, WT and met31Δ columns, 180 min. / p. 5001, Results below Fig. 1, exception for Met31. / pp. 4999–5000 and 5002–5003, Gel shift assays and Fig. 4A–B. | supports | The PDC6 RNA value after cadmium exposure was 35.7 in met31Δ and 97.9 in wild type on the plotted scale. The signal in the met31Δ met32Δ double mutant was 0.4. The authors omitted Met31 from promoter ChIP. They lacked an antibody and the tagged proteins were functionally impaired in their test. Met31 occupancy in living cells cannot be read from the Met32 panel. Bacterial extracts containing His-tagged Met31 or Met32 shifted a yeast PDC6 promoter probe spanning −535 to −438. The shorter site 1 probe shifted more strongly with Met31 than with Met32. These shifts concern recombinant proteins in extracts. |
+| met32-response | PMID:20392822; p. 5001, Fig. 1A, WT and met32Δ columns, 180 min. / pp. 5000–5001, Table 1 and Fig. 1B, Met32 panel, 0 and 180 min. | supports | The PDC6 RNA value after cadmium exposure was 0.5 in met32Δ and 97.9 in wild type on the plotted scale. The signal in the met31Δ met32Δ double mutant was 0.4. With Myc antibody in Y464 (Met32 with 9Myc), ChIP enrichment of the PDC6 promoter region (−455 to −306) relative to the IME2 control increased from 0.8 to 5.6 during cadmium exposure. This measures association with chromatin. |
+| proximal-site | PMID:20392822; pp. 5002–5003, Fig. 3A–C, chromosomal PDC6 derivatives, anti-Met32 ChIP. | supports | Loss of the proximal site nearly abolished the RNA response. Loss of the distal site partly reduced it. After cadmium exposure, the reported Met32 occupancy values were 12.2, 1.8 and 4.7 for the reference, proximal deletion and distal deletion respectively. The MET3 control retained enrichment. |
+| ethanol-fragments | PMID:8866484; Europe PMC MED JSON, #/resultList/result/0/abstractText, promoter response to loss of genomic PDC1. / Europe PMC MED JSON, #/resultList/result/0/abstractText, comparison of carbon sources and cis-acting element. | supports | Removing genomic PDC1 increased transcription from both PDC1 and PDC5 promoters. The authors connect the response to the PDC1 element involved in ethanol repression. The abstract does not demonstrate direct binding of Pdc1 to DNA. The authors tested yeast PDC1 promoter fragments in a basal CYC1 promoter context. They mapped a sequence mediating the response to ethanol and interpret the PDC1 response as ethanol repression. Binding activities in extracts persisted with either carbon source. |
+| truncated-pdc1 | PMID:2185016; pp. 620–621, Fig. 6, lanes 9–12, S1 mapping results and Discussion on autoregulation. / pp. 618–620, Table 1b, Fig. 4, lanes 3–4, and expression analysis. | supports | The PDC1-specific signal was stronger in the disruption strain than in wild type. The retained portion produces a truncated transcript. The authors allow altered RNA stability. The signal does not measure intact Pdc1 protein in the deletion strain. The full-length PDC RNA band in the pdc5 deletion segregant was stronger on glucose than on glycerol plus ethanol. The coding probe recognizes both major transcripts. The segregant retains intact PDC1. Its corresponding extract activities were 1380 and 250 mU/mg. |
+| pdc1-deletion-response | PMID:10231381; pp. 195–196, Fig. 4A, lanes 1–4 and caption. Compare p. 198, autoregulation discussion. / pp. 193–195, Table 2 and Fig. 2, low-copy YCp and high-copy pYX panels. | supports | A shorter PDC1 RNA was detectable after partial deletion. The complete coding deletion and the larger deletion removing the promoter lacked that band. All three strains showed higher PDC5 RNA. The authors distinguish increased output from a retained promoter from expression of functional Pdc1. In the partial deletion strain, expression of Pdc1 D291N or S455F reduced PDC5 RNA even from low-copy plasmids. E51A gave clear repression only with strong expression. The high-copy comparison used the TPI1 promoter. The activity data in Table 3 use a different deletion background. |
+| pdc1-carbon-reporter | PMID:10338141; p. 246, methods 2.1–2.3 and Fig. 1A, circular symbols. | supports | In the separate wild-type PDC1-lacZ strain, reporter activity increased after the shift from ethanol to glucose both with and without thiamine. The lacZ construct was integrated at URA3. |
+| ert1-reference | UniProtKB:P38140; #/genes/0, #/organism/taxonId, #/uniProtKBCrossReferences/3, #/uniProtKBCrossReferences/15, #/uniProtKBCrossReferences/18 | supports | The reviewed S288C record identifies ERT1 at YBR239C and links the 529-residue protein to NP_009798.3, GeneID 852541 and SGD S000000443. The reference sequence does not establish the experimental background. |
+| ert1-occupancy | PMID:25123508; PMC4196612, Table 1, SC12, Chromatin immunoprecipitation, Table 2, YLR044C, and Fig. 1 legend. / PMC4196612, Results on direct binding, Figs. 6–7, and description of GST removal. | supports | The chromatin experiment used an N-terminal triple-HA Ert1 derivative of BY4741. PDC1 promoter enrichment was 4.8 on glucose and 26 on ethanol in the ChIP-chip table. The study also reports a separate qPCR confirmation with an untagged control. The purified Ert1 DNA-binding domain, residues 1–152 after removal of GST, shifted two nonoverlapping PDC1 promoter probes. Altering the respective binding sites disrupted the shifts. This assay used a fragment apart from the full-length yeast chromatin experiment. |
+| ert1-rna | PMID:25123508; PMC4196612, Fig. 4A and Results on target gene expression. / PMC4196612, Table 1, SC105A and SC14, Fig. 4B–C and corresponding Results. | supports | Wild-type BY4741 had about 33-fold lower PDC1 RNA with ethanol than with glucose. The comparison changes both the presence of glucose and the presence of ethanol. With ethanol present, PDC1 RNA increased nearly threefold in the BY4741 ert1 deletion and 2.8-fold in the W303-1A deletion versus the respective controls. The text for panel B also mentions 0.2% glucose. The legend lists ethanol alone. |
+| ert1-reporter | PMID:25123508; PMC4196612, Table 1 and reporter construction, Fig. 8 and accompanying Results. | supports | The PDC1-lacZ reporter was integrated at URA3 in YPH499. Selected clones had two copies. Either individual site change that disrupted binding increased expression with ethanol. The single-site reporters gave similar activities to the reference reporter with glucose. |
+| sit4-reference | UniProtKB:P20604; #/genes/0, #/organism/taxonId, #/uniProtKBCrossReferences/5, #/uniProtKBCrossReferences/21, #/uniProtKBCrossReferences/24 | supports | The reviewed S288C record identifies SIT4 at YDL047W and links the 311-residue protein to NP_010236.1, GeneID 851513 and SGD S000002205. The reference sequence does not establish the experimental background. |
+| sit4-kinetic-comparisons | PMID:23692511; Europe PMC MED JSON, #/resultList/result/0/abstractText, phosphoserine signal and growth phase. / Europe PMC MED JSON, #/resultList/result/0/abstractText, kinetic comparisons in extracts and purified material. | supports | The authors found a phosphoserine signal on affinity-purified Pdc1 and report that the high phosphorylation in logarithmic growth depended on SIT4. Loss of SIT4 reduced total decarboxylase activity without reducing expression. This does not show direct modification by Sit4. Apparent thiamine diphosphate Km in total yeast extracts was 81 µM in wild type and 205 µM in the sit4 deletion. With a separate purified preparation, alkaline phosphatase treatment changed apparent Km from 20 to 84 µM. These assay values do not measure cofactor occupancy. |
+| sit4-assay-scope | DOI:10.1111/1567-1364.12052; Attributed reading, #/observations/0. Results on fermentation and Pdc1 activity, opening paragraph, comparison for Fig. 1c. / Attributed reading, #/observations/1. Fig. 3 legend, panels a and b, with the indexed text for the Results on Pdc1 phosphorylation. / Attributed reading, #/observations/2. Methods for pyruvate decarboxylase activity and Fig. 3c legend. | supports | The text reports approximately 35% less total pyruvate decarboxylase activity in exponential-phase lysates after SIT4 deletion. The protein comparison did not show a reduction in Pdc1 abundance. The authors tested the phosphoserine signal on TAP-tagged Pdc1 after treatment of a pdc5 deletion lysate with alkaline phosphatase. They compared phosphate labeling on the immunoprecipitated TAP protein in pdc5 and pdc5 sit4 deletion backgrounds. The activity methods distinguish total protein lysate from a commercial baker’s yeast enzyme preparation. Panel c used purified decarboxylase. The purified activity comparison cannot be identified as the tagged-protein experiment on this basis. |
+| model-activity-membership | gomodel:YeastPathways_PWY3O-440; Noctua model YeastPathways_PWY3O-440, facts array, in particular offsets 22 and 29 and referenced individuals. | supports | All 69 facts match the yeast activity graph. The two BFO:0000050 statements for the mixed reaction assigned to Pdc6 and Pdc5 lack evidence individuals. The remaining 67 facts use ECO:0000245 and GO_REF:0000123. The model alone cannot establish substrate specificity or local flux. |
+| acetoin-direction-crosswalk | https://ftp.expasy.org/databases/rhea/tsv/rhea-directions.tsv; RHEA_ID_MASTER entries 45484, 54364 and 54368, RHEA_ID_LR column. | supports | The three forward equations are 45485 for pyruvate decarboxylation, 54365 for condensation of two acetaldehydes and 54369 for the reaction with pyruvate and acetaldehyde. Each decarboxylation produces one acetaldehyde. Two decarboxylations are needed to supply the condensation from pyruvate alone. |
+| acetoin-profile-pdc6-soluble | DOI:10.1038/s41467-025-66946-8; Supplementary Data 1, (B) Cytosolic pool estimates, A826–G826 and M826 | supports | For P26263 (PDC6), four maps provided a measurement. The estimated cytosolic fraction in each was 1.0. Two maps were unquantified. This result cannot exclude a minor pool elsewhere. |
+| acetoin-profile-design | PMID:41330938; Results, steady-state maps, Figure 1a–b and Methods, Yeast strains and Cytosolic pool analysis | supports | Unperturbed W303-derived yeast was mapped in three biological replicates with two technical replicates each. The authors estimated the cytosolic fraction using intensities weighted by protein recovery across all seven fractions. |
+| acetoin-profile-release | PMID:41330938; Results, recovery in the cytosol fraction, Figure 1 and Supplementary Figure 1 callout | supports | Some organelle contents entered the supernatant. The authors specifically caution that damaged nuclei can release proteins into this fraction. Conversely, cytosolic complexes may sediment with organelles. A recovery estimate need not equal the fraction in the cytosol of intact cells. |
+| acetoin-profile-supernatant | PMID:28658629; Table S2A row 1352, A–M, O, Q, S, U and individual peptide counts V–BO | supports | The single-protein group 1403 identifies Pdc6 in three of four total lysates and all four postmitochondrial supernatants. Neither mitochondrial fraction yielded a quantified value in this experiment. The corresponding mean intensity cells L and M are blank. |
+| acetoin-profile-ratio | PMID:28658629; Table S2B row 676, A–Q, and Table S2C row 1329, A–K | supports | A separate mitochondrial comparison identified Pdc6 in group 1529 with 12 unique peptides and 49.2% sequence coverage. The four log2 ratios of purified to crude fractions are 0.35428, −0.10090, 0.14086 and 0.04100. The mean is 0.10881. The authors retained this group in class 1. |
+| acetoin-profile-classification | DOI:10.1016/j.celrep.2017.06.014; Table S1, Results - Summary of Study, row 2638, A–B, F, L–M, AO–AX and BH. Compare Table S2A row 1352. | supports | Pdc6 appears in List A and in the high-confidence mitochondrial set. The two zero mitochondrial intensities summarize a survey with zero quantified replicates in those fractions. A different measurement supplies the class 1 assignment. Column BH gives no submitochondrial site. |
+| acetoin-profile-pdc1-soluble | DOI:10.1038/s41467-025-66946-8; Supplementary Data 1, (B) Cytosolic pool estimates, A141–G141 and M141 | supports | P06169 (PDC1) has a mean cytosolic fraction of 0.9317 with standard deviation 0.0036 across six measurements. The complementary estimate of 0.0683 combines the sedimented fractions. |
+| acetoin-profile-group | PMID:28658629; Table S2A row 2293 (A–D, I), S2G row 820 (A–D, M) and S2H row 823 (A–D) | supports | Group 2344 of the subcellular survey and group 934 of the submitochondrial survey each include both YLR044C and YLR134W. The leading accession is P06169 in both. Neither group assigns a mitochondrial signal to Pdc1 or Pdc5 individually. |
+| acetoin-profile-depleted | PMID:28658629; Table S2B rows 3072 and 3191, A–Q. Table S2C rows 2210 and 2259, A–K. | supports | The mitochondrial comparison distinguishes Pdc1 and Pdc5, reporting 107 and 6 unique peptides, respectively. Each of the four log2 ratios of purified to crude mitochondrial abundance is negative for both proteins. The means are −2.485 and −2.696. Neither protein entered the filtered class 1 set. |
+| acetoin-profile-pdc5-soluble | DOI:10.1038/s41467-025-66946-8; Supplementary Data 1, (B) Cytosolic pool estimates, A456–G456 and M456 | supports | P16467 (PDC5) has a mean cytosolic fraction of 0.7759 with standard deviation 0.3850 across six measurements. The mean masks considerable variation among maps. |
+| acetoin-profile-marker | DOI:10.1038/s41467-025-66946-8; Supplementary Data 1, (C) SVM predictions, A59–F59. Compare Supplementary Data 2, (B) row 39 and Supplementary Data 3, SVM predictions row 59. | supports | The classifier assigns Pdc1 to the cytosol with very high confidence. Pdc1 itself was a cytosolic marker. The classification is not independent confirmation of the marker annotation. The recovery estimate comes from a separate calculation. |
+| acetoin-profile-identity | DOI:10.1016/j.celrep.2017.06.014; Table S1, Results - Summary of Study, A–B, F, H and AS, AX, BJ in rows 4310, 4400 and 2638 | supports | The sequence for each of Pdc1, Pdc5 and Pdc6 matches its reviewed yeast reference. The group numbers change between experiments. Pdc1 and Pdc5 share groups 2344 and 934 in two experiments but have separate groups 2419 and 2469 in the purified versus crude mitochondrial comparison. |
+| acetoin-profile-dispersion | PMID:28658629; Table S2B K676–L676 and L2, compared with Table S2C H1329–K1329 | supports | Column L is headed SEM. For Pdc6 its value of 0.19136 matches the sample standard deviation of the four log2 ratios. The standard error calculated from those four values is 0.09568. Membership in the authors’ class does not demonstrate a specific intramitochondrial location. |
+| acetoin-profile-marker-list | https://pmc-oa-opendata.s3.amazonaws.com/PMC12672650.1/41467_2025_66946_MOESM5_ESM.xlsx; Supplementary Data 2, (B) row 39 and (A) rows 729, 1099 and 1503. | supports | All three reference labels say cytosol. Among these isozymes only Pdc1 is listed as a compartment marker. The labels for Pdc5 and Pdc6 in the reference table are not classifier outputs. |
+| acetoin-profile-linked-pools | https://pmc-oa-opendata.s3.amazonaws.com/PMC12672650.1/41467_2025_66946_MOESM6_ESM.xlsx; Supplementary Data 3, MC split rows 981, 1543 and 1718, columns A–S. Check ReferenceMaps_normalized_data row 112 and SVM predictions row 59. | supports | The means, standard deviations and counts of measured maps agree with Supplementary Data 1. Only Pdc1 has a complete set of sedimented profiles and an SVM call among these three. Its classifier score of 0.9938 and cytosolic recovery of 0.9317 are distinct quantities. |
+| acetoin-profile-raw-isozymes | https://pmc-oa-opendata.s3.amazonaws.com/PMC12672650.1/41467_2025_66946_MOESM17_ESM.zip; Supplementary Data 14, Steady State Maps, ProteinGroups_Yeast_Steady_State_Maps.txt lines 192, 538 and 925 with header counted. Check majority IDs, peptide counts and all six LFQ maps. | supports | The Pdc1, Pdc5 and Pdc6 rows contain single accessions with 35, 5 and 1 unique peptides, respectively. Pdc5 has zero cytosolic intensity in map 1 and zero sedimented intensities in map 5. For Pdc6 only maps 1, 2, 4 and 6 have signal, all in the cytosolic fraction. Zero intensity is not proof of absence. |
+| acetoin-profile-six-profiles | https://pmc-oa-opendata.s3.amazonaws.com/PMC12672650.1/41467_2025_66946_MOESM17_ESM.zip; Supplementary Data 14, Steady State Maps, domqc_settings, YeastMarkers and AnalysedDatasets, 0/1 normalized data. Compare Supplementary Data 3 row 112. | supports | The profile settings exclude the cytosol channel. The 36 Pdc1 normalized values agree with division by each map’s six-fraction total. The paper separately weights seven fractions by protein recovery for the cytosolic estimate. Raw intensity ratios alone cannot reproduce that estimate. |
+| acetoin-profile-classification-method | https://pmc-oa-opendata.s3.amazonaws.com/PMC5494306.1/PMC5494306.1.xml; Morgenstern et al., Figures 1 and 2, high-confidence set criteria and Table S2 legend, parts A–C. | supports | The filtered class 1 group required greater than 20% coverage and standard deviation below 0.75. Subcellular profiling and the four-replicate purified versus crude comparison have distinct depositions, PXD006128 and PXD006151. The experiments do not measure acetoin. |
+| acetoin-profile-fraction-control | https://pmc-oa-opendata.s3.amazonaws.com/PMC5494306.1/mmc1.pdf; Document S1, Figure S5A, third ratio panel, pp. 12–13, and Table S4A, third block, p. 18. | supports | Figure S5A includes a Pdc6 ratio point. The separate Pdc6 entry at YGR087C in Table S4A is in regular type. The caption reserves boldface for proteins selected for additional experimental validation. The point does not by itself demonstrate mitochondrial import. |
+| acetoin-profile-third-table | https://pmc-oa-opendata.s3.amazonaws.com/PMC5494306.1/mmc4.xlsx; Table S3, Legend &amp; Footnotes and High-confidence mito. proteome, A318–J318. | supports | The list includes P26263 at YGR087C without a submitochondrial assignment. Columns G through I give the same rounded whole-cell copy numbers as Table S2D row 1506. These numbers are not copies within mitochondria. |
+| acetoin-profile-precision | PMID:28658629; Table S2C H2210–K2210 and H2259–K2259, compared with Table S2B K3072–L3072 and K3191–L3191. | supports | For Pdc1 and Pdc5, column L also reproduces the sample standard deviation of the four ratios, 0.43907 and 0.14372. Dividing by two gives the standard errors. The site assignment does not depend on a significance test inferred from that heading. |
+| acetoin-profile-whole-cell | PMID:28658629; Table S2D row 1506, A–N and Table S2E row 1506, A–I. Compare Table S1 row 2638, AZ–BD. | supports | In the absolute quantification experiment Pdc6 has its own group 1588 with eight unique peptides. The estimates round to 101, 106 and 487 copies per cell on glucose, galactose and glycerol. The authors grade their accuracy as medium. No compartment was assigned by these counts. |
+| pdc-cycle-prep | PMID:22300533; Experimental procedures, overexpression and purification of YPDC variants. References 22 (DOI 10.1021/bi002855u) and 24. | supports | The authors expressed yeast PDC in Escherichia coli BL21(DE3). The YPDC reference protein carried a C-terminal His6 tag. Their purification citation includes Liu et al. The article distinguishes this preparation from the substituted proteins. |
+| pdc-cycle-lineage | PMID:17182735; Materials and Methods, bacterial strains and plasmids and purification of proteins. Reference 36 (DOI 10.1021/bi002855u). | supports | This laboratory identifies pET22b(+)-pdcI as its source of C-terminal His6 yeast PDC and cites the same Liu et al. preparation. This supports the Pdc1 assignment by provenance. The complete sequence of the later assay sample remains unverified. |
+| pdc-cycle-assay | PMID:22300533; Experimental procedures, determination of YPDC activity. Table 1, YPDC row. | supports | The assay coupled acetaldehyde from pyruvate to alcohol dehydrogenase and followed NADH loss at 340 nm with ThDP and Mg²⁺ present. Table 1 reports a turnover number of 60 per second per subunit for YPDC. |
+| pdc-cycle-hill | PMID:22300533; Table 1, YPDC row and footnote d. Results, steady-state kinetics. | supports | The reference enzyme shows substrate activation with a Hill coefficient of 1.88 ± 0.06 and half-maximal rate at 1.1 ± 0.2 mM pyruvate. The C221E/C222A row is a prior double-mutant result. |
+| pdc-cycle-route | PMID:22300533; Introduction, first paragraph and discussion of Scheme 1A. Compare Discussion on the 310 nm signal. | supports | The authors describe pyruvate addition to bound ThDP to give lactyl-ThDP, decarboxylation to an enamine and formation of hydroxyethyl-ThDP before acetaldehyde release. The cofactor participates throughout the catalytic cycle. |
+| pdc-cycle-nmr | PMID:22300533; Results, transient-state NMR paragraph for YPDC and Figure 8, bottom two traces and caption. Compare Figure 9. | supports | The authors report lactyl-ThDP, hydroxyethyl-ThDP and ThDP after quenching YPDC with pyruvate at 35 ms. They group hydroxyethyl-ThDP and enamine in the steady-state interpretation. The 54.4% and 59% values in the upper traces belong to E51D and E477Q. |
+| pdc-cycle-quench | PMID:15888311; Review, discussion of acid quenching and the E1 component of the Escherichia coli pyruvate dehydrogenase complex near Figure 6. | context_only | The review explains that acid quenching can convert enamine into hydroxyethyl-ThDP. This example supplies a methodological caution for the yeast spectra. It does not measure either intermediate in yeast. |
+| pdc-cycle-reverse | PMID:19476485; Figure 9 and adjacent text on mixing yeast PDC with acetaldehyde. | context_only | The authors assign a signal near 310 nm after adding acetaldehyde to yeast PDC to the iminopyrimidine form of hydroxyethyl-ThDP. They credit unpublished observations. The reverse experiment gives neither a forward release rate nor an isozyme assignment. |
+| pdc-cycle-identity | CHEBI:58939; ChEBI 255, term CHEBI:58939, label, definition, chemrof:generalized_empirical_formula and chemrof:charge. | supports | ChEBI defines the hydroxyethyl adduct as a dianion with formula C14H20N4O8P2S. The specified charge describes the chosen formal representation. The entry does not specify the configuration of the hydroxyethyl group. |
+| pdc-cycle-balance | CHEBI:58939; ChEBI 255, formula and charge fields for CHEBI:58937, CHEBI:58939 and CHEBI:15343. | supports | The dianions of ThDP and hydroxyethyl-ThDP differ by C2H4O, the formula of acetaldehyde. Regeneration of one ThDP with release of one acetaldehyde conserves atoms and charge. This is a formal balance check. |
+| pdc-cycle-site | PMID:19246454; Results, comparison of PYR–ScPDC D28A and E477Q structures around Table 1 and discussion of the regulatory site. | supports | The paper assigns pyruvate near Cys221 in both variants and near thiamine diphosphate in D28A. It considers an equilibrium between covalent and noncovalent binding at the regulatory site. The Kluyveromyces lactis complex used a substrate analogue. |
+| pdc-cycle-d28 | DOI:10.2210/pdb2vk1/pdb; 2VK1, _atom_site, author chains A–D, Cys221 SG, TPP 600 C2, PYR 602 and 603 CA. | supports | Across the four D28A chains the mean separation of PYR 603 from Cys221 is 2.12 Å. A different ligand, PYR 602, lies a mean 1.69 Å from ThDP C2. The two positions distinguish regulatory and catalytic sites. |
+| pdc-cycle-e477 | DOI:10.2210/pdb2vk8/pdb; 2VK8, _chem_comp and _atom_site, chains A–D, Cys221 SG and 2OP 1566 CA. | context_only | The E477Q model places 2OP at distances of 1.955–2.107 Å from Cys221. The deposit names this component (2S)-2-hydroxypropanoic acid. The paper interprets a pyruvate adduct here. The component code alone cannot establish pyruvate identity. |
+| pdc-cycle-early | PMID:8180188; MED abstract, C221S, C222S and double-substitution comparison. | context_only | The authors report loss of substrate activation with C221S and retention with C222S in yeast PDC. These comparisons concern particular substitutions. The abstract does not establish the same response for every change at residue 221. |
+| pdc-cycle-late | PMID:28170226; MED abstract, steady-state and transient measurements of six variants including C221A/C222A. | context_only | The later study reports residual activation in all tested variants and associates covalent binding with efficient activation. It distinguishes a faster transition from an absolute requirement for the covalent bond. |
+| pdc-cycle-kin | PMID:11412092; MED abstract, kinetic interpretation of D28 and E477 variants. | context_only | The authors interpret the variant data as compatible with catalysis by enzyme that has yet to undergo substrate activation. The proposed kinetic model allows more than one catalytic route. |
+| pdc-cycle-pur1 | PMID:23423327; pp. 9442–9445, purified proteins, Figure 2 and Table 2, ScPDC1. | supports | Purified Pdc1 showed a sigmoidal response to pyruvate with a Hill coefficient of 1.9. The authors interpret the response as substrate activation during decarboxylation. The assay coupled acetaldehyde reduction to NADH loss. |
+| pdc-cycle-ext1 | PMID:22904058; pp. 7542–7543, pyruvate assay and Table 4, IMZ030, footnote a. | supports | An independent extract expressing untagged Pdc1 gave a Hill coefficient of 1.9 ± 0.1 for pyruvate. The authors used a separate fit for the Michaelis constant and maximum rate. The extract measurement does not locate a regulatory site. |
+| pdc-cycle-pur5 | PMID:23423327; pp. 9442–9445, purified proteins, Figure 2 and Table 2, ScPDC5. | supports | Purified Pdc5 showed a sigmoidal response to pyruvate with a Hill coefficient of 1.6. The authors interpret the response as substrate activation during decarboxylation. The assay coupled acetaldehyde reduction to NADH loss. |
+| pdc-cycle-ext5 | PMID:22904058; pp. 7542–7543, pyruvate assay and Table 4, IMZ024, footnote a. | supports | An independent extract expressing untagged Pdc5 gave a Hill coefficient of 2.3 ± 0.2 for pyruvate. The authors used a separate fit for the Michaelis constant and maximum rate. The extract measurement does not locate a regulatory site. |
+| pdc-cycle-pur6 | PMID:23423327; pp. 9442–9445, purified proteins, Figure 2 and Table 2, ScPDC6. | supports | Purified Pdc6 showed a sigmoidal response to pyruvate with a Hill coefficient of 1.7. The authors interpret the response as substrate activation during decarboxylation. The assay coupled acetaldehyde reduction to NADH loss. |
+| pdc-cycle-ext6 | PMID:22904058; pp. 7542–7543, pyruvate assay and Table 4, IMZ031, footnote a. | supports | An independent extract expressing untagged Pdc6 gave a Hill coefficient of 2.2 ± 0.1 for pyruvate. The authors used a separate fit for the Michaelis constant and maximum rate. The extract measurement does not locate a regulatory site. |
+| pdc-cycle-pyr | RHEA:45484; Rhea RDF, 45485/rh:substrates → 45484_L/rh:contains1 → Participant_45484_compound_3719/rh:compound → Compound_3719. | supports | Rhea 45485 specifies pyruvate (CHEBI:15361) as a substrate with coefficient 1. |
+| pdc-cycle-hyd | RHEA:45484; Rhea RDF, 45485/rh:substrates → 45484_L/rh:contains1 → Participant_45484_compound_3249/rh:compound → Compound_3249. | supports | Rhea 45485 specifies H(+) (CHEBI:15378) as a substrate with coefficient 1. |
+| pdc-cycle-ald | RHEA:45484; Rhea RDF, 45485/rh:products → 45484_R/rh:contains1 → Participant_45484_compound_3952/rh:compound → Compound_3952. | supports | Rhea 45485 specifies acetaldehyde (CHEBI:15343) as a product with coefficient 1. |
+| pdc-cycle-gas | RHEA:45484; Rhea RDF, 45485/rh:products → 45484_R/rh:contains1 → Participant_45484_compound_4391/rh:compound → Compound_4391. | supports | Rhea 45485 specifies CO2 (CHEBI:16526) as a product with coefficient 1. |
+| pdc-cycle-mixed-variants | PMID:17083961; PMC1702321, author manuscript, sections 2.4 and 3.2, Figures 5–6 and Table 1 discussion. | context_only | The E477Q and D28A acetoin assays included acetaldehyde and started with pyruvate. Product identification included GC-MS and proton NMR. A wild-type yield appears in the introductory discussion. The variant results leave the five native isozyme assignments open. |
+| pdc-cycle-different-product | PMID:26022970; MED abstract, stated objective and product in the pdc-null background. | context_only | The altered Pdc1 experiment measured phenylacetylcarbinol. Its outcome does not resolve acetoin production by an individual isozyme. |
+| pdc-cycle-two-readouts | PMID:11327837; MED abstract, C221A/C222A steady-state and progress-curve observations. | context_only | The authors describe loss of the steady-state activation signature in C221A/C222A and a lag in progress curves. The later variant study reports residual activation. These results caution against declaring activity or activation absolutely dependent on a single bond. |
+| pdc-cycle-order | PMID:11900538; MED abstract, transitions in wild-type yeast PDC and E477Q. | context_only | The authors distinguish two transitions and propose that regulatory and active-site binding can occur in either order. An effect of added acetaldehyde on conformation is insufficient to establish formation of acetoin from two acetaldehydes. |
+| pdc-cycle-histidine | PMID:9477949; MED abstract, Hill coefficients in the H92 substitution series. | context_only | Substituting glycine, alanine or cysteine for H92 reduced the reported Hill coefficient from 2.0 to 1.2–1.3. These measurements support a change in the response to substrate and provide no assay of the two acetoin routes. |
+| acetoin-control-construct | PMID:11412091 https://doi.org/10.1021/bi002856m; p. 7370, Enzyme Purification, WT and E477Q | supports | The recombinant wild type and E477Q each carried a C-terminal His₆ tag. Both came from E. coli BL21 and underwent metal affinity purification. The article does not report complete sequences for the preparations used in the assays. |
+| acetoin-control-d28prep | PMID:11412091 https://doi.org/10.1021/bi002856m; p. 7370, Enzyme Purification, D28A and D28N | supports | The authors expressed both Asp28 variants in E. coli BL21 and purified them by salt fractionation and anion exchange. They describe the C-terminal His₆ tag specifically for wild type and E477Q. |
+| acetoin-control-assays | PMID:11412091 https://doi.org/10.1021/bi002856m; pp. 7370–7371, YPDC Assays and p. 7373, Studies of Acetolactate Production | context_only | Different coupled assays followed acetaldehyde and acetoin. For acetoin, butanediol dehydrogenase coupled product reduction to NADH loss. Adding acetolactate decarboxylase allowed the authors to estimate acetolactate by subtraction. |
+| acetoin-control-omission | PMID:11412091 https://doi.org/10.1021/bi002856m; p. 7372, Results, final sentence on acetoin production before Figure 4 on p. 7373 | supports | The authors report no measurable acetoin without pyruvate for wild-type yeast PDC, E477Q or D28A. They do not include D28N in that statement. The result concerns these preparations under the assay conditions and supplies no numerical upper bound. |
+| acetoin-control-sensitivity | PMID:11412091 https://doi.org/10.1021/bi002856m; p. 7373, Studies of Acetolactate Production, wild type at pH 5.1 | context_only | The authors place a possible wild-type acetolactate rate of 0.01 unit/mg at the sensitivity limit. That estimate concerns the difference between two assays. It cannot set a detection threshold for acetoin when pyruvate was omitted. |
+| acetoin-control-lag | PMID:11412091 https://doi.org/10.1021/bi002856m; p. 7375, Discussion, Acetoin Production by Wild-Type YPDC and Its Variants | supports | With pyruvate present, more wild-type enzyme shortened the delay before acetoin appeared. Added acetaldehyde eliminated it. The authors describe these circular dichroism traces without showing them. They attribute the delay to accumulation of acetaldehyde. |
+| acetoin-control-wtKm | PMID:11412091 https://doi.org/10.1021/bi002856m; p. 7372, Table 2 notes a and b and pp. 7375–7376, Discussion of wild-type rates | supports | Rapid acetaldehyde production prevented a direct determination of its apparent Km for wild-type acetoin formation. The estimate of about 5 mM assumes constant acetaldehyde accumulation. The authors caution that the actual value could be lower. |
+| acetoin-control-e477response | PMID:11412091 https://doi.org/10.1021/bi002856m; pp. 7371–7372, Results and Figure 2A–B, E477Q | supports | Adding acetaldehyde during pyruvate turnover increased the E477Q acetoin rate about 54-fold. The authors report only about a 10% increase for wild type. The E477Q acetaldehyde series in Figure 2A retained pyruvate and the pyruvate series in Figure 2B retained acetaldehyde. |
+| acetoin-control-e477cd | PMID:11412091 https://doi.org/10.1021/bi002856m; p. 7373, Figure 4 and Results on circular dichroism | supports | Adding pyruvate to E477Q and acetaldehyde produced a negative circular dichroism signal assigned to acetoin. The signal persisted after heating. The separate acetolactate signal from Asp28 variants changed on heating. |
+| acetoin-control-d28a | PMID:11412091 https://doi.org/10.1021/bi002856m; pp. 7372–7373, Results on D28A and Figure 3A–B | supports | D28A formed acetoin as added acetaldehyde increased at fixed pyruvate. With acetaldehyde present, the pyruvate series showed a rising rate followed by a decline. The figure distinguishes acetoin, acetolactate and acetaldehyde formation. |
+| acetoin-control-inhibition | PMID:11412091 https://doi.org/10.1021/bi002856m; p. 7372, Table 2, pyruvate dependence of D28A acetoin formation and Results for Figure 3B | supports | The D28A acetoin rate increased at low pyruvate and declined at higher pyruvate. The fit gives a half-saturation concentration of 0.96 mM and an inhibition constant near 12 mM. The residual rate stayed above zero. These values describe a kinetic fit to this variant. |
+| acetoin-control-d28n | PMID:11412091 https://doi.org/10.1021/bi002856m; p. 7372, Table 1 footnote c and Results on D28N | context_only | D28N also formed acetoin with both substrates. Its acetoin row used a different pyruvate concentration from the table heading. The reported substrate inhibition did not permit a reliable limiting rate at high pyruvate. D28N was a separate preparation from D28A. |
+| acetoin-control-contrast | PMID:11412091 https://doi.org/10.1021/bi002856m; pp. 7373–7374, Studies of Acetolactate Production and Figure 5 | context_only | D28A and D28N produced substantial acetolactate as well as acetoin. The authors report no detectable acetolactate with E477Q in the pH range tested. Heating the Asp28 products could convert acetolactate into racemic acetoin. |
+| acetoin-control-standard | PMID:11412091 https://doi.org/10.1021/bi002856m; p. 7371, circular dichroism methods and p. 7374, Table 3 | context_only | The authors calibrated acetoin ellipticity by assuming 50% enantiomeric excess for wild type at pH 6.0. The wild-type entry of 50.00% in Table 3 is therefore a calibration point. It cannot independently confirm the stereochemical composition of a brewery preparation. |
+| acetoin-control-chiral | PMID:11412091 https://doi.org/10.1021/bi002856m; p. 7374, Table 3, acetoin column at pH 6.0 and abstract | context_only | The paper assigns the excess to the R enantiomer. Relative to the assumed wild-type value of 50%, the authors estimated 65.76% for E477Q, 63.86% for D28A and 53.52% for D28N at pH 6.0. All four values describe mixtures. |
+| acetoin-control-partition | PMID:11412091 https://doi.org/10.1021/bi002856m; pp. 7375 and 7379, Discussion of acetoin formation and post-decarboxylation rates | supports | The authors propose that the enamine formed after carbon dioxide loss can react with acetaldehyde to give acetoin. The E477Q rate comparison supports a slow step after decarboxylation on the acetaldehyde branch. The comparison does not time individual steps in wild type. |
+| acetoin-control-companion | PMID:11412090 https://pubmed.ncbi.nlm.nih.gov/11412090/; Abstract, substitutions and exchange at C2 | context_only | The companion yeast decarboxylase study lists D28A and E477Q among four active-site substitutions. It reports altered kinetic constants without a detectable change in C2 hydrogen exchange for those two variants. It does not list D28N among the four. |
+| acetoin-control-abstract | PMID:11412091 https://pubmed.ncbi.nlm.nih.gov/11412091/; Indexed abstract, carboligation products and variant rate comparison. | context_only | The abstract distinguishes acetoin from acetolactate and compares E477Q, D28A and D28N. It reports higher acetoin rates for E477Q and D28N than for wild type. The omission result comes from the Results section of this same paper. |
+| acetoin-pool-branch | PMID:17083961 https://pmc.ncbi.nlm.nih.gov/articles/PMC1702321/; Baykal et al., Figure 1, arrows from the enamine and labels beneath the products. | context_only | In the proposed mechanism the ThDP-bound enamine adds to acetaldehyde to give acetoin. Addition to a second pyruvate gives acetolactate. Protonation of the enamine instead leads toward acetaldehyde release. |
+| acetoin-pool-start | PMID:17083961 https://pmc.ncbi.nlm.nih.gov/articles/PMC1702321/; Section 2.4, first and last sentences for the yeast variants and initiation of acetoin formation. | supports | The D28A and E477Q yeast enzymes were supplied with 100 mM acetaldehyde, MgCl₂ and thiamine diphosphate at pH 6.0. Addition of 20 mM pyruvate started the assay. These measurements cannot establish condensation of acetaldehyde alone. |
+| acetoin-pool-dprep | PMID:17083961 https://pmc.ncbi.nlm.nih.gov/articles/PMC1702321/; Sections 2.4 and 2.8, D28A concentration and preparation. | supports | The yeast D28A preparation was present at 3.35 mg/mL. The authors refer to an earlier purification protocol for this variant. They explicitly describe a His₆ tag for E477Q only among the two yeast preparations. |
+| acetoin-pool-eprep | PMID:17083961 https://pmc.ncbi.nlm.nih.gov/articles/PMC1702321/; Sections 2.4 and 2.8, E477Q concentration and purification. | supports | The yeast E477Q preparation carried a C-terminal His₆ tag and was purified on Talon resin. Its assay concentration was 0.24 mg/mL. The D28A comparison used a different protein concentration. |
+| acetoin-pool-ident | PMID:17083961 https://pmc.ncbi.nlm.nih.gov/articles/PMC1702321/; Section 3.2, opening paragraph and Figure 5, curves a–d. | supports | The authors confirmed acetoin by GC-MS and proton NMR. The D28A and E477Q traces c and d show negative circular dichroism near 278 nm, assigned to an excess of R-acetoin. The two positive traces belong to bacterial E1 variants. |
+| acetoin-pool-dgc | PMID:17083961 https://pmc.ncbi.nlm.nih.gov/articles/PMC1702321/; Section 3.2 and Table 1, YPDC-D28A row, Acetoin column and footnotes a and b. | supports | The authors report 68% acetoin yield for D28A and 88% enantiomeric excess in favor of R-acetoin by chiral gas chromatography. Table 1 reports the yield in parentheses. The chromatograms in Figure 6 omit D28A. |
+| acetoin-pool-egc | PMID:17083961 https://pmc.ncbi.nlm.nih.gov/articles/PMC1702321/; Section 3.2, Table 1, YPDC-E477Q Acetoin column, and Figure 6, middle trace. | supports | The authors report 98% acetoin yield and 94% R enantiomeric excess for E477Q. In Figure 6 the yeast preparation gives a larger R peak than S peak. The racemic reference and the bacterial E636Q comparison occupy separate traces. |
+| acetoin-pool-split | PMID:17083961 https://pmc.ncbi.nlm.nih.gov/articles/PMC1702321/; Section 3.2, paragraph after Table 1, D28A proton NMR comparison. | supports | With both substrates present the authors found a 30 to 70 molar ratio of acetolactate to acetoin for D28A. They suggest diversion to acetolactate helps explain the lower acetoin yield. The ratio compares the amounts of two different products. |
+| acetoin-pool-heat | PMID:17083961 https://pmc.ncbi.nlm.nih.gov/articles/PMC1702321/; Section 3.3, opening discussion of acetolactate stability and circular dichroism. | context_only | The authors report conversion of heated acetolactate to racemic acetoin. They estimated acetolactate enantiomeric excess from circular dichroism. Its thermal behavior limits interpretation of an acetoin signal without product controls. |
+| acetoin-pool-loss | PMID:33881948 https://pubmed.ncbi.nlm.nih.gov/33881948/; Europe PMC MED 33881948, resultList.result[0].abstractText, H14 and H14-02 comparison. | context_only | In H14-02, lacking PDC1 and PDC5, Zhang et al. report a 40.91% drop in total pyruvate decarboxylase activity and a 12.79-fold increase in acetoin concentration relative to H14. The abstract reports similar trends in the second haploid background. |
+| acetoin-pool-diol | PMID:33881948 https://pubmed.ncbi.nlm.nih.gov/33881948/; Europe PMC MED 33881948, resultList.result[0].abstractText, final product comparisons. | context_only | The H14 parent yielded very little 2,3-butanediol. The double deletion strain H14-02 contained 1.420 ± 0.063 g/L of this diol. The abstract does not separate acetoin formation from its subsequent conversion or report a Pdc6 product assay. |
+| acetoin-pool-drain | PMID:19966022 https://pubmed.ncbi.nlm.nih.gov/19966022/; Europe PMC MED 19966022, resultList.result[0].abstractText, BDH1 and BDH2 deletions. | context_only | Loss of BDH1 increased acetoin and decreased 2,3-butanediol in two yeast strains under two growth conditions. The authors found no significant change in either pool after loss of BDH2. Acetoin concentration therefore depends on the enzymes that consume it. |
+| acetoin-pool-alternative | PMID:2180695 https://pubmed.ncbi.nlm.nih.gov/2180695/; Europe PMC MED 2180695, resultList.result[0].abstractText, initial separation and product assignments. | context_only | Two NADPH-dependent enzymes purified from the cytosolic fraction of baker’s yeast reduced diacetyl to different acetoin enantiomers. One formed R-acetoin and the other S-acetoin. Neither activity was assigned to a PDC gene. |
+| acetoin-pool-wine | PMID:19329666 https://pubmed.ncbi.nlm.nih.gov/19329666/; Europe PMC MED 19329666, resultList.result[0].abstractText, comparison of native and altered Bdh1. | context_only | In a glycerol-overproducing wine strain, Ehsani et al. attributed conversion of 85 to 90% of accumulated acetoin to 2,3-butanediol to increased levels of native or altered Bdh1. This separate background cannot quantify acetoin consumption in H14-02. |
+
+## Limits And Additional Notes
+
+- The 2001 original publisher-PDF bytes remained unavailable from the checked direct routes. The source artifact binds a selected and attributed reading of publicly indexed original pages. The independently authenticated PNAS original identifies the construct.
+- The crystal sequences contain reported and observed changes relative to the current S288C issuer. Historical WT donor strain, full WT assay sequence, and in-vivo flux remain unmeasured.
+- CEN.PK whole-cell fermentation includes metabolic alternatives and does not identify which two carbon donors formed the product. The K1 and flor-recombined 2D alleles retain their experimental scopes.
+- The two historical brewer’s yeast preparations do not identify their PDC genes. The measured R enantiomeric excess is preparation-, substrate- and time-specific. Native S288C flux, compartmental activity and single-enantiomer formation remain unresolved.
+- The Stivers and Washabaugh PDF could be read as indexed original text. The local artifact contains a curator-authored reading. Its carbon tracer experiment measured radioactivity in pooled HPLC-isolated acetoin with unlabeled pyruvate and the non-substrate effector pyruvamide present. The separate acetaldehyde-only kinetics and the historical molecular-weight fractions do not establish a reference-gene identity.
+- The RNA, promoter, pulse-label and total activity comparisons concern different strains and readouts. The PDC6 probe may cross-hybridize. The two Pdc1 variants show cofactor geometry without establishing native occupancy. The WS34/70 preparation is from another species.
+- The Neuser digest covers an attributed reading of indexed article text. The tabular layout is imperfect. Only the stated enzyme sources, substrates, product identities and sample types were used. The food measurements neither establish an enzyme assignment nor rule out any of the five reactions.
+- The CBS 8066 fractionation measured total decarboxylation. The original GFP labels are database calls. The atlas records nuclear Pdc6 even in the control, whereas the earlier screen assigned cytoplasm. PDC1 lacks a peroxide median and PDC5 is absent from the workbook. The nuclear enrichment report is available here through the author abstract. Protein location cannot locate acetoin production.
+- The Met31 shift used a bacterial extract. A functional yeast ChIP result was unavailable for Met31. Promoter site comparisons and the factor deletions are distinct. The Thi2 and Thi3 dependence of PDC6 appears in Table 2 without the underlying mutant RNA data. The 59A comparison does not identify direct binding of Thi3 to PDC1.
+- The early ethanol repression study was assessed from the author abstract. In the Ert1 paper the Results for Figure 4B mention low glucose alongside ethanol while the legend lists ethanol. The article also uses BT4741 once where the strain table, figure legend and comparison name BY4741. The reporter and expression experiments used different strains.
+- The Sit4 analysis combines the author abstract and an attributed reading of indexed Results and legends from the same study. The TAP assay, extract kinetics and purified preparation are distinct. The site-specific nitrotyrosine comparisons used recombinant tagged proteins. Neither phosphorylation nor nitration measurements establish activity on the acetoin branch.
+- The steady-state maps comprise three biological replicates measured twice. The Pdc5 pool varies substantially. Pdc6 has one unique peptide in these input data and two maps without signal. Soluble recovery does not imply exclusive localization in intact cells.
+- Pdc1 served as a cytosolic marker. The classifier is not independent of that annotation. In the older survey, the subcellular and submitochondrial measurements each group Pdc1 with Pdc5. The purified versus crude comparison has separate groups.
+- The Pdc6 mitochondrial prediction rests on a filtered mass spectrometry assignment without an individual import or topology measurement. The dispersion values in Table S2B match sample standard deviations despite the SEM heading. The word high-confidence describes membership in the authors’ set. It does not establish mitochondrial acetoin production.
+- The untagged S288C genes were expressed separately in a CEN.PK derivative. The purified tagged series used BY4741 inserts and a different expression host. Their Hill coefficients describe rates across pyruvate concentrations and do not measure binding affinities.
+- Only the Pdc1 variants have the structural comparison here. The 2VK8 file names 2OP as a hydroxy acid at the site the paper interprets as a pyruvate adduct. No equivalence between these ligand identifiers or obligatory covalent activation is assumed.
+- The tagged reference preparation is assigned to Pdc1 through its published expression lineage. The donor strain and complete sequence remain uncertain. The two lower traces in Figure 8 include different activation conditions. The assignments follow the manuscript text and caption without remeasuring traces.
+- The supplied ionic forms conserve atoms and charge. The net hydron does not locate an individual proton transfer. The model leaves lactyl-ThDP and enamine in the step description and assigns no free pool, compartment, stereochemical measurement or exchange between enzymes to the adduct.
+- The acid-quench example comes from a different enzyme. The reverse acetaldehyde spectrum is attributed to unpublished data in a review. Neither observation assigns a forward acetoin reaction. The additional regulatory comparisons are limited to the available abstracts.
+- The indexed Results text gives a qualitative negative result without pyruvate. It does not specify an acetoin detection limit or name D28N in that result. The publisher PDF was unavailable.
+- The companion abstract covers D28A and E477Q. Sequence differences in related crystal structures preclude treating them as verified sequences of the assayed proteins. D28N remains a comparison.
+- The 50% wild-type enantiomeric excess at pH 6 served as the calibration assumption. It cannot independently establish the stereochemistry or gene identity of a brewery preparation.
+- The fitted inhibition constant applies to the decreasing part of the D28A response with acetaldehyde present. The residual activity remains above zero. This result cannot establish inhibition of wild-type Pdc1.
+- Baykal et al. used different concentrations of D28A and E477Q, and only E477Q appears among the yeast chromatograms in Figure 6. The D28A result comes from Table 1 and the text. Product yields alone cannot establish relative catalytic rates.
+- The chiral measurements of 88% and 94% R excess differ from the earlier optical estimates of 63.86% and 65.76%. The latter depend on a 50% assumption for wild type. The data do not establish the cause of the differences or the composition of a brewery preparation.
+- The D28A proton NMR ratio compares acetolactate with acetoin. Thermal conversion of acetolactate could affect an acetoin measurement. The paper gives no correction that can be transferred across assays.
+- H14-02 lacks Pdc1 and Pdc5 together. The abstract reports a 12.79-fold increase in acetoin and a 40.91% decrease in decarboxylase activity. It does not assign the residual activity to Pdc6, measure instantaneous flux or distinguish the two substrate pairs.
+- Purified diacetyl reductases provide a separate source of both acetoin enantiomers. The BDH1 studies show that consumption can affect the observed concentration. These studies do not identify which reactions account for the H14-02 phenotype.
+- The assessment retains 169 earlier source observations and adds 13 statements from the graph and one wine strain comparison. The Baykal manuscript now supports specific graph edges. Its earlier general observation and original digest are preserved.
+- The variant assessment uses the primary manuscript, Table 1 and Figures 1, 5 and 6. The H14 study, the diacetyl reduction study and both Bdh1 comparisons were assessed at abstract level. Their full methods and tables remain unverified.
+
+## Complete Structured Record
+
+The sibling review.yaml is authoritative.
+
+```yaml
+schema_version: 1.0.0
+review_id: 20261229T080249Z-yeast-acetoin-pool
+kind: record
+repository: CultureBotAI/PathwayMech
+title: Scientific successor review of pyruvate fermentation to acetoin III
+started_at: '2026-12-29T08:02:41.705108Z'
+finished_at: '2026-12-29T08:02:49.278693Z'
+reviewer:
+  identity: codex
+  kind: agent
+  model: gpt-6
+  independence: self_review
+  independence_basis: The same agent curated and assessed this record. This is a self-review.
+skill: review-yaml-record via curate-causal-graphs
+completion: completed
+verdict: needs_curation
+scientific_review: true
+summary: D28A and E477Q formed R-enriched acetoin from pyruvate and acetaldehyde.
+  The H14 double deletion had less total decarboxylase activity yet accumulated more
+  acetoin. Other enzymes can form or consume acetoin, so the cellular comparison cannot
+  establish a Pdc6 reaction. Five assignments remain open.
+source:
+  git_revision: 16eb55b17130508514a827f151a5077535c93a1a
+  state: working_tree
+  inputs:
+  - path: conf/identifier_sources.json
+    sha256: ab070bdcd2d522c93d499a4206aef2c3321ea888171d471b3b18982a6425e1a4
+    role: context
+  - path: data/identifier_authorities/ontology.json
+    sha256: 95efe78f2050a5d6499031a15f8e00983ce5f366b75c53d9d1d6caa03108ed3e
+    role: context
+  - path: data/identifier_authorities/sources.json
+    sha256: 755c4ec7a9175e218d29d5abfd6acba6bf7bccd64c84c24bc808d4268b662933
+    role: context
+  - path: data/pathways/pyruvate-fermentation-to-acetoin-iii.yaml
+    sha256: 4ba7cba66d36425c452ed27ab41d93db1521d9486724f1b2bc340ffe9a733f3a
+    role: target
+  - path: docs/CAUSAL_GRAPHS.md
+    sha256: b20616d4c3504a1b2bfa4f0e044772467932c23b0c5a6827490eb14dce7e8230
+    role: context
+  - path: research/causal_graphs/2026-12-10/yeast-acetoin-pool-1229-application.json
+    sha256: 138937da51cc7d27c19ba22601bceb2998ab37f578bc09ec50ddcc4fefd934f4
+    role: context
+  - path: reviews/structured/20261228T235314Z-yeast-pdc1-pyruvate-omission/review.yaml
+    sha256: cb18115b3deb4e4e9eb82e979f95858f4cd808057a75b52c15c4a1568d8f2a4e
+    role: context
+  - path: src/pathwaymech/kgx.py
+    sha256: d74a41ee95659b8c2beab578e29f63568b8dfe761f050faabde27c1c4a9f9856
+    role: context
+  - path: src/pathwaymech/reaction_mechanisms.py
+    sha256: 6b9efe0e147ba6356fd7a686bbc8f6325902224f15bcf62ee08a974c37a28d07
+    role: context
+  - path: src/pathwaymech/schema.py
+    sha256: 6bb972fb00127699599edb26c21c5b5115dc5bbb8e20597e218c0e34fa5fba17
+    role: context
+  - path: src/pathwaymech/schema/pathwaymech.yaml
+    sha256: d34c1af555125f17f65b91beb47fd16d3ecf69cbaa7ebda5acbacf0d1d28077b
+    role: context
+targets:
+- target_id: gomodel:YeastPathways_PWY3O-440
+  path: data/pathways/pyruvate-fermentation-to-acetoin-iii.yaml
+  label: pyruvate fermentation to acetoin III
+  kind: maintained
+  owner_paths:
+  - repository: CultureBotAI/PathwayMech
+    path: data/pathways/pyruvate-fermentation-to-acetoin-iii.yaml
+    role: maintained pathway record
+scope:
+  description: Complete exact maintained microbial record and generated projection,
+    including claim-specific evidence and all predecessor findings.
+  selection: One yeast pyruvate fermentation record. Check the complete pathway, all
+    five open assignments, the Pdc1 preparations, the stereochemical assays and the
+    meaning of cellular acetoin concentrations.
+  coverage: full
+  population_size: 1
+  reviewed_target_ids:
+  - gomodel:YeastPathways_PWY3O-440
+checks:
+- check_id: gate-1
+  command: just render-pages
+  name: just render-pages
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Passed on the curated inputs.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-440
+- check_id: gate-2
+  command: just sssom-export
+  name: just sssom-export
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Passed on the curated inputs.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-440
+- check_id: gate-3
+  command: just kgx-export --output-dir .temp/causal-graphs-2026-12-10/m5-acetoin-pool-1229/kgx
+  name: just kgx-export --output-dir .temp/causal-graphs-2026-12-10/m5-acetoin-pool-1229/kgx
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Passed on the curated inputs.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-440
+- check_id: gate-4
+  command: just lint
+  name: just lint
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Passed on the curated inputs.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-440
+- check_id: gate-5
+  command: just validate-strict
+  name: just validate-strict
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Passed on the curated inputs.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-440
+- check_id: gate-6
+  command: just check-identifiers
+  name: just check-identifiers
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Passed on the curated inputs.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-440
+- check_id: gate-7
+  command: just validate-history
+  name: just validate-history
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Passed on the curated inputs.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-440
+- check_id: gate-8
+  command: just check-pages
+  name: just check-pages
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Passed on the curated inputs.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-440
+- check_id: gate-9
+  command: just validate
+  name: just validate
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Passed on the curated inputs.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-440
+- check_id: full-suite
+  name: just test
+  command: just test
+  status: passed
+  required: true
+  exit_code: 0
+  summary: 8448 passed, 3 skipped, 22 warnings in 820.03s (0:13:40)
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-440
+- check_id: diff-check
+  name: git diff --check
+  command: git diff --check
+  status: passed
+  required: true
+  exit_code: 0
+  summary: No whitespace errors in the curation diff.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-440
+evidence:
+- evidence_id: native
+  kind: record_content
+  reference: data/pathways/pyruvate-fermentation-to-acetoin-iii.yaml
+  locator: Complete maintained record including source mappings, enzyme qualifiers,
+    reaction detail, and evidence for each link.
+  accessed_at: '2026-12-29T08:02:49.278693Z'
+  support: supports
+  snapshot_sha256: 4ba7cba66d36425c452ed27ab41d93db1521d9486724f1b2bc340ffe9a733f3a
+  summary: The yeast record retains 124 edges, 38 predictions and a two-stage model
+    of pyruvate decarboxylation. The ten revised edges distinguish product identity,
+    enantiomeric excess, yield and cellular accumulation. The graph leaves acetoin
+    stereochemistry unspecified because both yeast variants produced mixtures.
+- evidence_id: predecessor
+  kind: record_content
+  reference: reviews/structured/20261228T235314Z-yeast-pdc1-pyruvate-omission/review.yaml
+  locator: Exact immutable predecessor findings, supporting observations and limitations.
+  accessed_at: '2026-12-29T08:02:49.278693Z'
+  support: context_only
+  snapshot_sha256: cb18115b3deb4e4e9eb82e979f95858f4cd808057a75b52c15c4a1568d8f2a4e
+  summary: The previous assessment distinguished a positive acetaldehyde-only result
+    in a brewery preparation from the negative pyruvate omission control in the recombinant
+    study. It treated the later chiral assay as contextual evidence.
+- evidence_id: projection
+  kind: record_content
+  reference: pages/records/gomodel_YeastPathways_PWY3O-440.html
+  locator: Generated record, Pdc1 mechanism, 124 graph rows, map, browser, landing
+    page and three SGD mappings.
+  accessed_at: '2026-12-29T08:02:49.278693Z'
+  support: supports
+  summary: All 124 exported edges match the record, including the two updated construct
+    qualifiers. All 18,561 other edges, the node table, the 58 detailed mechanism
+    evidence entries and the mapping export remained unchanged.
+  snapshot_sha256: 500c295b3b319cdd8faaaf087abe95f440d26362d5dd2ea24c99ce31f03d4ada
+- evidence_id: source-bindings
+  kind: record_content
+  reference: research/causal_graphs/2026-12-10/yeast-acetoin-pool-1229-application.json
+  locator: Native history, amended edges, construct qualifiers and reference digests.
+  accessed_at: '2026-12-29T08:02:49.278693Z'
+  support: supports
+  snapshot_sha256: 138937da51cc7d27c19ba22601bceb2998ab37f578bc09ec50ddcc4fefd934f4
+  summary: Ten revised edges carry 32 additional direct evidence entries and two additional
+    qualifier entries. The four new graph references include the previously assessed
+    manuscript and three indexed abstracts.
+- evidence_id: wt-carboligation
+  kind: primary_source
+  reference: PMID:11412091 https://doi.org/10.1021/bi002856m
+  locator: Original article pp. 7369–7372 and 7375–7376. Publicly indexed original
+    PDF text read; local artifact is an attributed selection with printed-page and
+    line locators, textual fragments and experimental observations.
+  support: supports
+  snapshot_sha256: 63f6bb9a1776eb33f944f7d66050c76dbbfa7a2068a249d28755e6014c939f31
+  summary: The yeast WT reference and E477Q were C-terminal His6 proteins expressed
+    in E. coli BL21 and purified on Talon. A coupled 2,3-butanediol dehydrogenase/NADH
+    assay monitored acetoin. A parallel acetolactate assay additionally used acetolactate
+    decarboxylase. WT formed acetoin with pyruvate and added acetaldehyde. At 100
+    mM added acetaldehyde the WT acetoin rate increased by about 10%; the authors
+    attribute the product to one pyruvate-derived intermediate and one acetaldehyde.
+    The assay also generates free acetaldehyde from pyruvate. The wild-type preparation
+    is distinct from E477Q, D28A and D28N.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: wt-gene-lineage
+  kind: primary_source
+  reference: PMID:17182735 https://doi.org/10.1073/pnas.0609973104
+  locator: Original NIH PMC full article, Materials and Methods, Bacterial Strains
+    and Plasmids, Overexpression and Purification of Proteins, reference 36 and independent
+    Crossref bibliography.
+  support: supports
+  snapshot_sha256: 00923d610f76685f29842e20e9cb57ec96295e130ee2d48a56134c791daada85
+  summary: The same laboratory names its His6 enzyme construct pET22b(+)-pdcI and
+    attributes both construction and purification to Liu et al. 2001, DOI 10.1021/bi002855u.
+    The original carboligation study cites that preparation as reference 12. The PNAS
+    paper supplies construct lineage and does not present the acetoin assay.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: variant-provenance
+  kind: primary_source
+  reference: PMID:19246454 https://doi.org/10.1074/jbc.M806228200
+  locator: Original NIH PMC full article, Enzyme Purification, data collection, deposited
+    variants and acknowledgments.
+  support: context_only
+  snapshot_sha256: 06182d62588fcfae1d3c878b066c8b5772e5758b7152e157834af161e89f1586
+  summary: The authors identify the Jordan laboratory as the source of the D28A and
+    E477Q variants and link the structures to deposits 2VK1 and 2VK8. A crystal does
+    not establish turnover of the WT reagent.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: d28a-coordinates
+  kind: database
+  reference: DOI:10.2210/pdb2vk1/pdb https://doi.org/10.2210/pdb2vk1/pdb
+  locator: Original wwPDB coordinates, _entity_poly, _struct_ref, _struct_ref_seq
+    and _struct_ref_seq_dif; complete 563-residue comparison.
+  support: context_only
+  snapshot_sha256: 04b95bc7c726cf5c075fc34a16e575f9e56770b22fb4d2114f044e8be7dcebe8
+  summary: The deposited D28A polymer is assigned to P06169 in four chains. Compared
+    with S288C P06169 the polymer has D28A, A206V, V208D, T336A and I538V. The whole
+    sequence supports the isozyme family while retaining strain-level differences.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: e477q-coordinates
+  kind: database
+  reference: DOI:10.2210/pdb2vk8/pdb https://doi.org/10.2210/pdb2vk8/pdb
+  locator: Original wwPDB coordinates, _entity_poly, _struct_ref, _struct_ref_seq
+    and _struct_ref_seq_dif; complete 563-residue comparison.
+  support: context_only
+  snapshot_sha256: 36e3dbfc317e405d16e356e29af02011a54a0446b5f8429f313bf1e1b7672e8c
+  summary: The deposited E477Q polymer is assigned to P06169 in four chains and contains
+    A206V, V208D, E477Q and I538V relative to S288C P06169. Both deposited variant
+    sequences are substantially closer to P06169 than to P16467/P26263. Neither determines
+    the WT assay vial sequence.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: pdc1-allelic-fermentation
+  kind: primary_source
+  reference: hdl:11388/250639 https://hdl.handle.net/11388/250639
+  locator: Original Sassari doctoral thesis, chapter 4, Methods pp. 86–90 and results
+    pp. 105–110, Fig. 11 and Fig. 12 A-C pixels.
+  support: context_only
+  snapshot_sha256: e595277c5f39928f0f691b4556a08a47697da00a2b082dd2e62223c38936c4dd
+  summary: CEN.PK111-61A lacked PDC1, PDC5 and PDC6. Wine K1 or flor 2D alleles were
+    inserted separately at PDC1. The flor allele has a PDC5-derived central region.
+    Gas chromatography measured supernatant acetoin during fermentation on modified
+    synthetic must. The two genotypes showed transient, overlapping acetoin profiles
+    across three independent experiments. Aerobic growth in flor medium produced concentrations
+    below quantification. This whole-cell evidence does not distinguish carboligation
+    routes or exclude acetolactate-derived acetoin.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: brewing-aldehyde
+  kind: primary_source
+  reference: PMID:6383467 https://doi.org/10.1021/bi00311a002
+  locator: Original printed pp. 3577–3579, GLC controls, Figs. 3/4, Table I; p. 3581
+    yeast supplier. Selected attributed reading of the indexed print pages.
+  support: supports
+  snapshot_sha256: c67254965ee032bedcc3d36b1dee553ce1355136557e3aeea899287c5a66a99e
+  summary: An ion-exchange-purified brewer’s yeast PDC preparation produced acetoin
+    with acetaldehyde as the sole carbon substrate. The product appeared in the enzyme-containing
+    assay and was compared to authentic acetoin. A separate series measured acetoin
+    with pyruvate and added acetaldehyde.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: commercial-chiral
+  kind: primary_source
+  reference: DOI:10.1039/p19930000309 https://doi.org/10.1039/P19930000309
+  locator: Original p. 309, Table 1, acetaldehyde-only and mixed-substrate rows; Methods
+    and footnotes. Selected attributed reading.
+  support: supports
+  snapshot_sha256: 4065e5e03b457879a583cf6ce38344552f178d3cd9096f8bcfcd13ad8f841be8
+  summary: After 21 hours the commercial yeast preparation gave 44 ± 4% R enantiomeric
+    excess from acetaldehyde alone and 46 ± 1% from pyruvate plus acetaldehyde.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: commercial-thesis
+  kind: primary_source
+  reference: University of Warwick, Stephen Bornemann, deposit 110304. https://wrap.warwick.ac.uk/id/eprint/110304/
+  locator: Original institutional PDF, printed p. 95 Table 2.9 and p. 139 preparation
+    and analytical methods.
+  support: supports
+  snapshot_sha256: a11dd662302ea4d5e829b9707883de409306e400107ad98081181f8d28d0b5dd
+  summary: The thesis identifies the as-supplied 12 U/mg commercial enzyme, distinct
+    from the additionally gel-filtered stock. The triplicate measurements directly
+    corroborate the later article’s table.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: brewery-alpha4-tracer
+  kind: primary_source
+  reference: PMID:8257682
+  locator: Stivers and Washabaugh, pp. 13473–13475, Figure 1A–C, methods for the carbon
+    tracer; p. 13477, isotope result preceding Table II.
+  support: supports
+  snapshot_sha256: 93b748a37dff257c3aa4851ac1d9f5cd848aa16de09d7ca1d68b0599244e7dad
+  summary: Initial-rate data identify acetoin formation from acetaldehyde by a separated
+    brewery α4 fraction. In the separate experiment with labeled acetaldehyde, unlabeled
+    pyruvate and pyruvamide, HPLC-isolated acetoin contained radioactivity and the
+    competitive isotope discrimination was 1.10 ± 0.02 across four measurements.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: brewery-fraction-identity
+  kind: primary_source
+  reference: PMID:3512552
+  locator: Kuo et al., JBC 261, 3316–3319. Table I and Figures 1–3 on p. 3317; Results
+    on p. 3318.
+  support: supports
+  snapshot_sha256: aa622d698b27d39785977984479107763cb0877dbaf68053f255ba818b66bc5c
+  summary: The ion-exchange separation cited by the later authors gave distinct single-
+    and double-band fractions with retained elution and gel patterns after rechromatography.
+    The activity readout here was pyruvate decarboxylation. The study did not assign
+    the underlying S288C gene products.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: pdc5-thdp-extracts
+  kind: primary_source
+  reference: PMID:2185016
+  locator: Printed pp. 617–620, Table 1b, Fig. 5 and p. 620 Discussion, “Pyruvate
+    decarboxylase structure”. The discussion reports the ThDP comparison as data not
+    shown.
+  snapshot_sha256: e437935c3360bcad4aa7dd012d4726fcfce3c61dc43f0c60e17531d966345428
+  support: supports
+  summary: The authors compared the Pdc1 and Pdc5 activities in reciprocal-deletion
+    yeast extracts and reported no detectable difference in apparent affinity for
+    thiamin diphosphate. They did not give numerical ThDP values or determine bound
+    cofactor stoichiometry.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: pdc1-gene
+  kind: database
+  reference: Entrez:850733
+  locator: S288C Gene-track_geneid, Gene-ref_locus, Gene-ref_locus-tag, SGD and organism
+    fields.
+  snapshot_sha256: 12d42fcc4a9ccad87fd85abe73457704849a8513d58238ec519b1432b26c1416
+  support: supports
+  summary: PDC1 at YLR044C maps to SGD S000004034. The reviewed P06169 sequence entry
+    links the same gene and SGD identifiers. These reference links do not identify
+    the source of a brewery fraction.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: pdc6-gene
+  kind: database
+  reference: Entrez:852978
+  locator: S288C Gene-track_geneid, Gene-ref_locus, Gene-ref_locus-tag, SGD and organism
+    fields.
+  snapshot_sha256: 70bab24af1c56007bf699e4cab8beea65e5c913c0dd31d1e4ecafa3cf2fd90c3
+  support: supports
+  summary: PDC6 at YGR087C maps to SGD S000003319. The reviewed P26263 sequence entry
+    links the same gene and SGD identifiers. These reference links do not identify
+    the source of a brewery fraction.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: pdc5-gene
+  kind: database
+  reference: Entrez:850825
+  locator: S288C Gene-track_geneid, Gene-ref_locus, Gene-ref_locus-tag, SGD and organism
+    fields.
+  snapshot_sha256: 26ba0e9f04828c4d650df2c399f4ea9d9fc41685b1ff3a1339fb39db6f4cfcfb
+  support: supports
+  summary: PDC5 at YLR134W maps to SGD S000004124. The reviewed P16467 sequence entry
+    links the same gene and SGD identifiers. These reference links do not identify
+    the source of a brewery fraction.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: pdc2-sequence
+  kind: database
+  reference: UniProtKB:P32896
+  locator: Version 193, results[0], genes[0], organism, sequence and GeneID and SGD
+    links.
+  snapshot_sha256: 0cd4dcd4a72049fc020f64697999470f53577afa69d7037ea3fed9950f4e866e
+  support: supports
+  summary: Pdc2 is the 925-residue transcriptional regulator at YDR081C, GeneID 851654
+    and SGD S000002488. The three catalytic isozymes have separate identities.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: cofactor-source
+  kind: database
+  reference: UniProtKB:P06169
+  locator: Version 247, comments[10] and [11], cofactor and stoichiometry evidence.
+  snapshot_sha256: 6a765792cf66f2a77144dc6b626f1288713e34130b08cc9f37ae44abfe03711e
+  support: supports
+  summary: Both Pdc1 cofactor annotations point to the preparation described in PMID:10651824.
+    The strain behind that citation requires separate verification.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: brewery-template
+  kind: primary_source
+  reference: PMID:10651824
+  locator: pp. 862–863, preparation, model refinement and structure quality.
+  snapshot_sha256: 314207e7f508e3a27a00abb5922b9af2489adb786f5063b4cbcc94d0df8bba7f
+  support: supports
+  summary: The authors lacked the gene sequence of the brewer’s yeast preparation.
+    They fitted a PDC1 template to the density. The two modeled chains have two magnesium
+    ions and two thiamine diphosphates in total.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: brewery-sample
+  kind: database
+  reference: DOI:10.2210/pdb1qpb/pdb
+  locator: Revision 1.3, _entity_src_nat, _struct_ref, _struct_ref_seq_dif and _pdbx_nonpoly_scheme.
+  snapshot_sha256: a6039180bd0a7a3c60ad4b906b59bfa52454d58afc5d818792147368c0d8b101
+  support: supports
+  summary: The sample is S. pastorianus Weihenstephan 34/70. Both chains map to P06169
+    but differ at positions 206, 208, 336 and 538. The alignment cannot establish
+    an S288C isozyme assignment.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: cofactor-2vk1
+  kind: database
+  reference: DOI:10.2210/pdb2vk1/pdb
+  locator: Revision 2.2, _entity_src_gen, _entity_poly, _struct_ref_seq, _atom_site
+    and _struct_conn for A–D.
+  snapshot_sha256: 04b95bc7c726cf5c075fc34a16e575f9e56770b22fb4d2114f044e8be7dcebe8
+  support: supports
+  summary: D28A also differs from P06169 at A206V, V208D, T336A and I538V. Each chain
+    models residues 2–563 with one Mg²⁺ and one TPP. The distances from Mg²⁺ to O1A
+    and O3B span 2.057–2.240 Å. These are coordinate observations in recombinant variants.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: cofactor-2vk8
+  kind: database
+  reference: DOI:10.2210/pdb2vk8/pdb
+  locator: Revision 1.4, _entity_src_gen, _entity_poly, _struct_ref_seq, _atom_site
+    and _struct_conn for A–D.
+  snapshot_sha256: 36e3dbfc317e405d16e356e29af02011a54a0446b5f8429f313bf1e1b7672e8c
+  support: supports
+  summary: E477Q also differs from P06169 at A206V, V208D and I538V. Each chain models
+    residues 2–563 with one Mg²⁺ and one TPP. The distances from Mg²⁺ to O1A and O3B
+    span 2.045–2.111 Å. These are coordinate observations in recombinant variants.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: pdc-segregants
+  kind: primary_source
+  reference: PMID:2185016
+  locator: pp. 616–620, Table 1b–d and Figs. 2, 4, 5 and 6.
+  snapshot_sha256: e437935c3360bcad4aa7dd012d4726fcfce3c61dc43f0c60e17531d966345428
+  support: supports
+  summary: The full-length PDC RNA signals in reciprocal deletion strains are stronger
+    on glucose. A separate S1 assay identifies PDC5 RNA in the PDC1 deletion. Table
+    1b prints 0.5 for the double deletion despite the textual non-detection. The pdc2-122
+    comparison measures total activity.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: pdc6-deletions
+  kind: primary_source
+  reference: PMID:1744053
+  locator: pp. 7963–7967, Tables 1–2, Figs. 3–4 and probe discussion.
+  snapshot_sha256: e884034460a73d610e3ba50c6a0d6bf08052bba02da5676d5e4ef1a3f91f3922
+  support: supports
+  summary: The YSH strains retaining only PDC6 among the three PDC genes fell below
+    the same activity limits as the triple deletion. Loss of PDC6 alone reduced total
+    activity on ethanol. The authors flag possible RNA cross-hybridization. These
+    results constrain the interpretation of forced expression in IMZ031.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: pdc1-feedback
+  kind: primary_source
+  reference: PMID:10231381
+  locator: pp. 192–198, Figs. 1, 2, 4, 6 and 7 and Tables 1–5.
+  snapshot_sha256: d5e158f18cd70950b365dc4665071ef2ab66b20bad194eb12f100e6add98d785
+  support: supports
+  summary: The pdc1-8 and pdc1-14 strains produced protein and retained repression
+    despite low activity. The full deletion in Table 3 differs from the partial deletion
+    in Fig. 2. The wild-type recombinant preparation was assayed for pyruvate decarboxylation
+    using coupled detection.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: pdc5-thiamine
+  kind: primary_source
+  reference: PMID:10338141
+  locator: pp. 246–249, Figs. 1–4 and Tables 1 and 2, reporter normalization and mass
+    identification of spot 1.
+  snapshot_sha256: e89677b6b0d3f47d9cfaf9c0d6842bf9525dda653caacda71c1a737dc214f08e
+  support: supports
+  summary: Removing thiamine increased wild-type PDC5-lacZ from 1 to 34% of the supplemented
+    PDC1-lacZ reference. Wild type without thiamine and the pdc1 deletion under both
+    conditions showed a Pdc5 signal. Total specific activity did not increase with
+    thiamine omission.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: pdc-rna-array
+  kind: primary_source
+  reference: PMID:16194233
+  locator: pp. 468–471 and 476–477, Tables 1–2, expression results, strains and medium.
+  snapshot_sha256: 8fae51f9f0e970bef9cf72d505bcdcd74f0336848085f1f466aadb4c9eca2035
+  support: supports
+  summary: The PDC5 signal saturated, giving a lower bound of 50.7-fold. The PDC6
+    ratio was 4.88. The text and methods differ on low thiamine. The displayed PDC1
+    intensities do not reproduce its stated ratio.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: pdc5-promoter
+  kind: primary_source
+  reference: PMID:22404710
+  locator: pp. 141–146, Table 1 and Figs. 1–3, position B, full promoter and probe
+    5-1.
+  snapshot_sha256: 84c0fe453f4ad0b4033337afbb4f67744fe840c68b982d2856a21f6a67969903
+  support: supports
+  summary: ChIP detected C-terminally V5-tagged Pdc2 at the PDC5 promoter with similar
+    recovery at both thiamine levels. The N-terminally His-tagged 1–581 fragment bound
+    a shorter promoter segment in vitro. The integrated reporters showed thiamine
+    responsiveness.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: pdc-yfp-assay
+  kind: primary_source
+  reference: PMID:37285346
+  locator: pp. 3–4 and 6–7, methods, Fig. 2A, results and the S1 Fig legend.
+  snapshot_sha256: ff88e178d1b18fb26ff2db31423e4bcd63d21298967934bae2fe9d8e04aa0a06
+  support: supports
+  summary: The paired yeast reporters show that Pdc2 supports both PDC1 and PDC5.
+    The PDC5 response to thiamine deprivation persisted after THI2 or THI3 deletion.
+    The PDC2 disruption was supported by ADH1-driven PDC1.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: pdc-yfp-inventory
+  kind: primary_source
+  reference: DOI:10.1371/journal.pone.0286744.s001
+  locator: S1 Table, Sheet1 A5:B10, A60:B60 and A65:B66.
+  snapshot_sha256: 1c9ff5b155c1951b0c1dfaf304b68d1d546dff3b8b5d70fe1d06d8bd4e3b9a59
+  support: supports
+  summary: DB397 and DB398 are the PDC1 and PDC5 promoter reporters. The inventory
+    distinguishes DC235 and DC311 and identifies the bypass as DB411. It does not
+    specify which strain supplied each bar.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: pdc-yfp-feedback
+  kind: primary_source
+  reference: DOI:10.1371/journal.pone.0286744.s003
+  locator: S1 Fig, original EPS, embedded preview of the wild-type and pdc1 deletion
+    groups.
+  snapshot_sha256: 87bc153a078be415208d5d9c322db82f4f80d31e1c8439173c358b9a528325f2
+  support: supports
+  summary: The PDC5 reporter signal increased after loss of PDC1 both with and without
+    added thiamine. This comparison provides a second type of reporter for the feedback
+    response.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: pdc-tagged-kinetics
+  kind: primary_source
+  reference: PMID:23423327
+  locator: pp. 9440–9446, donor and expression host, purification, enzyme assays,
+    Figs. 1–4 and Table 2.
+  snapshot_sha256: 2a92135b12348d6d19d5202bf2275c1e66b7c3e71ab53662fda76f0c053c9b47
+  support: supports
+  summary: Separately purified C-terminally His-tagged Pdc1, Pdc5 and Pdc6 from BY4741
+    genes expressed in pdc-null yeast gave fitted maximum rates of 35.3, 50.1 and
+    15.8 µmol per minute per mg. The separate carboligation experiment used benzaldehyde
+    and measured a different product. The printed Hill equation leaves the meaning
+    of the affinity parameter uncertain.
+  accessed_at: '2026-12-19T00:55:53.546063Z'
+- evidence_id: pdc6-locus
+  kind: authority
+  reference: UniProtKB:P26263
+  locator: 'Version 211, genes[0], sequence and uniProtKBCrossReferences[20, 23].
+    / #/uniProtKBCrossReferences/41'
+  snapshot_sha256: 1fefd05cceb2443f3712bd642fb9b704f3197af28473b5dd6769724cd1886963
+  support: supports
+  summary: The reviewed 563-residue Pdc6 entry links PDC6 at YGR087C to GeneID 852978
+    and SGD S000003319. PDC6 has a cytosol cross-reference to GO:0005829 with evidence
+    IBA:GO_Central. The source uses ancestral inference.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: pdc1-locus
+  kind: authority
+  reference: UniProtKB:P06169
+  locator: 'Version 247, genes[0], sequence and uniProtKBCrossReferences[30, 33].
+    / #/genes/0/orderedLocusNames/0, #/uniProtKBCrossReferences/9, #/sequence/length'
+  snapshot_sha256: 6a765792cf66f2a77144dc6b626f1288713e34130b08cc9f37ae44abfe03711e
+  support: supports
+  summary: The reviewed 563-residue Pdc1 entry links PDC1 at YLR044C to GeneID 850733
+    and SGD S000004034. The reviewed YLR044C entry records a 563-residue product and
+    pairs RefSeq protein NP_013145.1 with transcript NM_001181931.1. The ORF on the
+    GFP page matches this locus.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: pdc5-locus
+  kind: authority
+  reference: UniProtKB:P16467
+  locator: 'Version 218, genes[0], sequence and uniProtKBCrossReferences[21, 24].
+    / #/genes/0/orderedLocusNames/0, #/uniProtKBCrossReferences/6, #/sequence/length'
+  snapshot_sha256: a085fb4745c107746a7656f3bbf6bee06e39d581674714dc6fb591510c8304d7
+  support: supports
+  summary: The reviewed 563-residue Pdc5 entry links PDC5 at YLR134W to GeneID 850825
+    and SGD S000004124. The reviewed YLR134W entry records a 563-residue product and
+    pairs RefSeq protein NP_013235.1 with transcript NM_001182021.1. The ORF on the
+    GFP page matches this locus.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: decarboxylation-balance
+  kind: database
+  reference: RHEA:45484
+  locator: Rhea RDF, 45485/rh:substrates → 45484_L/rh:contains1 → Participant_45484_compound_3719/rh:compound
+    → Compound_3719. / Rhea RDF, 45485/rh:substrates → 45484_L/rh:contains1 → Participant_45484_compound_3249/rh:compound
+    → Compound_3249. / Rhea RDF, 45485/rh:products → 45484_R/rh:contains1 → Participant_45484_compound_3952/rh:compound
+    → Compound_3952. / Rhea RDF, 45485/rh:products → 45484_R/rh:contains1 → Participant_45484_compound_4391/rh:compound
+    → Compound_4391.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  summary: Rhea 45485 specifies pyruvate (CHEBI:15361) as a substrate with coefficient
+    1. Rhea 45485 specifies H(+) (CHEBI:15378) as a substrate with coefficient 1.
+    Rhea 45485 specifies acetaldehyde (CHEBI:15343) as a product with coefficient
+    1. Rhea 45485 specifies CO2 (CHEBI:16526) as a product with coefficient 1.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: aldehyde-condensation
+  kind: database
+  reference: RHEA:54364
+  locator: Rhea RDF, 54365/rh:equation and 54365/rh:citation. / Rhea RDF, 54365/rh:substrates
+    → 54364_L/rh:contains2 → Participant_54364_compound_3952/rh:compound → Compound_3952.
+    / Rhea RDF, 54365/rh:products → 54364_R/rh:contains1 → Participant_54364_compound_1221/rh:compound
+    → Compound_1221.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  summary: The forward equation 2 acetaldehyde => acetoin cites PMID:6383467. The
+    citation concerns brewer’s yeast pyruvate decarboxylase. Rhea 54365 specifies
+    acetaldehyde (CHEBI:15343) as a substrate with coefficient 2. Rhea 54365 specifies
+    acetoin (CHEBI:15688) as a product with coefficient 1.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: mixed-reaction
+  kind: database
+  reference: RHEA:54368
+  locator: Rhea RDF, 54369/rh:equation and 54369/rh:citation. / Rhea RDF, 54369/rh:substrates
+    → 54368_L/rh:contains1 → Participant_54368_compound_3952/rh:compound → Compound_3952.
+    / Rhea RDF, 54369/rh:substrates → 54368_L/rh:contains1 → Participant_54368_compound_3719/rh:compound
+    → Compound_3719. / Rhea RDF, 54369/rh:substrates → 54368_L/rh:contains1 → Participant_54368_compound_3249/rh:compound
+    → Compound_3249. / Rhea RDF, 54369/rh:products → 54368_R/rh:contains1 → Participant_54368_compound_1221/rh:compound
+    → Compound_1221. / Rhea RDF, 54369/rh:products → 54368_R/rh:contains1 → Participant_54368_compound_4391/rh:compound
+    → Compound_4391.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  summary: The forward equation acetaldehyde + pyruvate + H(+) => acetoin + CO2 cites
+    PMID:6383467. The citation concerns brewer’s yeast pyruvate decarboxylase. Rhea
+    54369 specifies acetaldehyde (CHEBI:15343) as a substrate with coefficient 1.
+    Rhea 54369 specifies pyruvate (CHEBI:15361) as a substrate with coefficient 1.
+    Rhea 54369 specifies H(+) (CHEBI:15378) as a substrate with coefficient 1. Rhea
+    54369 specifies acetoin (CHEBI:15688) as a product with coefficient 1. Rhea 54369
+    specifies CO2 (CHEBI:16526) as a product with coefficient 1.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: pdc1-acetoin-annotations
+  kind: authority
+  reference: UniProtKB:P06169
+  locator: '#/comments/8/reaction/evidences / #/comments/9/reaction/evidences'
+  snapshot_sha256: 6a765792cf66f2a77144dc6b626f1288713e34130b08cc9f37ae44abfe03711e
+  support: supports
+  summary: For condensation of two acetaldehydes, the Pdc1 entry cites PMID:11141278
+    as experimental evidence (ECO:0000269) and PMID:6383467 as curator inference (ECO:0000305).
+    The same pair occurs on the other acetoin reaction and on both other isozymes.
+    For the reaction of pyruvate with acetaldehyde, the Pdc1 entry cites PMID:11141278
+    as experimental evidence (ECO:0000269) and PMID:6383467 as curator inference (ECO:0000305).
+    The same pair occurs on the other acetoin reaction and on both other isozymes.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: pdc5-acetoin-annotations
+  kind: authority
+  reference: UniProtKB:P16467
+  locator: '#/comments/9/reaction/evidences / #/comments/8/reaction/evidences'
+  snapshot_sha256: a085fb4745c107746a7656f3bbf6bee06e39d581674714dc6fb591510c8304d7
+  support: supports
+  summary: For the reaction of pyruvate with acetaldehyde, the Pdc5 entry cites PMID:11141278
+    as experimental evidence (ECO:0000269) and PMID:6383467 as curator inference (ECO:0000305).
+    The same pair occurs on the other acetoin reaction and on both other isozymes.
+    For condensation of two acetaldehydes, the Pdc5 entry cites PMID:11141278 as experimental
+    evidence (ECO:0000269) and PMID:6383467 as curator inference (ECO:0000305). The
+    same pair occurs on the other acetoin reaction and on both other isozymes.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: pdc6-acetoin-annotations
+  kind: authority
+  reference: UniProtKB:P26263
+  locator: '#/comments/9/reaction/evidences / #/comments/8/reaction/evidences'
+  snapshot_sha256: 1fefd05cceb2443f3712bd642fb9b704f3197af28473b5dd6769724cd1886963
+  support: supports
+  summary: For the reaction of pyruvate with acetaldehyde, the Pdc6 entry cites PMID:11141278
+    as experimental evidence (ECO:0000269) and PMID:6383467 as curator inference (ECO:0000305).
+    The same pair occurs on the other acetoin reaction and on both other isozymes.
+    For condensation of two acetaldehydes, the Pdc6 entry cites PMID:11141278 as experimental
+    evidence (ECO:0000269) and PMID:6383467 as curator inference (ECO:0000305). The
+    same pair occurs on the other acetoin reaction and on both other isozymes.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: neuser-assay
+  kind: primary_source
+  reference: PMID:11141278
+  locator: p. 6191, preparation of crude extracts. pp. 6192–6193, crude extract comparison
+    and Table 3 heading.
+  snapshot_sha256: e97f039957e1880f86bf608eab7ef0a11b7230d14ded320a4c00aa5e4f3ef46d
+  support: supports
+  summary: The S. cerevisiae material came from retail baker’s yeast. The comparison
+    used crude extracts, pyruvate and hexanal or (E)-2-hexenal. The reported products
+    are eight-carbon acyloins. This experiment does not identify a yeast isozyme that
+    makes acetoin.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: neuser-samples
+  kind: primary_source
+  reference: PMID:11141278
+  locator: p. 6193, Natural Occurrence and Table 4, compound 1. Compare the substrates
+    and products in Table 3.
+  snapshot_sha256: e97f039957e1880f86bf608eab7ef0a11b7230d14ded320a4c00aa5e4f3ef46d
+  support: supports
+  summary: Table 4 identifies 3-hydroxy-2-butanone (acetoin) in sherry and soy sauce.
+    The food samples do not identify the producing enzyme or distinguish the two substrate
+    combinations.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: chen-alone
+  kind: primary_source
+  reference: PMID:6383467
+  locator: Printed pp. 3577–3579, Fig. 4 and Table I. Reading, reaction and preparation.
+  snapshot_sha256: c67254965ee032bedcc3d36b1dee553ce1355136557e3aeea899287c5a66a99e
+  support: supports
+  summary: With acetaldehyde as the carbon substrate, the chromatogram was compared
+    with an authentic acetoin standard. The pH 6 column reports 1.28 mM acetoin at
+    60 minutes and 1.54 mM at 120 minutes. The brewing preparation was not resolved
+    by gene.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: chen-mixed
+  kind: primary_source
+  reference: PMID:6383467
+  locator: Chen and Jordan, pp. 3577 and 3579. Purification of Brewers’ Yeast Pyruvate
+    Decarboxylase and Kinetics of Acetoin Formation by Different Pathways.
+  snapshot_sha256: c67254965ee032bedcc3d36b1dee553ce1355136557e3aeea899287c5a66a99e
+  support: supports
+  summary: The authors measured initial acetoin formation by GLC with pyruvate and
+    three concentrations of added acetaldehyde. The brewer’s yeast PDC preparation
+    was purified by ion exchange and provided a predominant 58–60 kDa band. Its constituent
+    gene products were unassigned.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: brewery-fraction
+  kind: primary_source
+  reference: PMID:8257682
+  locator: Printed pp. 13473–13475, Experimental Procedures and Fig. 1. Reading, preparation.
+    / Printed pp. 13473–13475, preparation, initial-rate experiments and Figure 1A–C;
+    Results comparing the chromatographic and colorimetric readouts.
+  snapshot_sha256: 93b748a37dff257c3aa4851ac1d9f5cd848aa16de09d7ca1d68b0599244e7dad
+  support: supports
+  summary: The authors identify the starting mixture as S. carlsbergensis. The separated
+    α₄ fraction is a biochemical preparation. This analysis does not assign the fraction
+    to the reference PDC1, PDC5 or PDC6 gene. Stivers and Washabaugh compared acetoin
+    formation from acetaldehyde by a brewery PDC mixture and its chromatographically
+    separated α4 fraction. Figure 1 reports separate curves for the two preparations
+    with and without the effector pyruvamide.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: brewery-mixed-isotope
+  kind: primary_source
+  reference: PMID:8257682
+  locator: Printed p. 13475, determination of the carbon isotope effect; p. 13477,
+    Results before Table II.
+  snapshot_sha256: 93b748a37dff257c3aa4851ac1d9f5cd848aa16de09d7ca1d68b0599244e7dad
+  support: supports
+  summary: The α4 fraction received [1,2-¹⁴C]acetaldehyde, unlabeled pyruvate and
+    pyruvamide. After free acetaldehyde was removed, acetoin was isolated by reversed-phase
+    HPLC. Product radioactivity and acetoin concentration gave a competitive isotope
+    discrimination of 1.10 ± 0.02 (n = 4).
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: wt-lag
+  kind: primary_source
+  reference: PMID:11412091
+  locator: Printed pp. 7370–7372 and 7375–7376, wild-type assay and interpretation
+    of the lag. Reading, observations 2–3.
+  snapshot_sha256: 63f6bb9a1776eb33f944f7d66050c76dbbfa7a2068a249d28755e6014c939f31
+  support: supports
+  summary: With pyruvate, the recombinant wild type formed acetoin after a lag. Added
+    acetaldehyde eliminated the lag. The authors attribute this to the time needed
+    to generate free acetaldehyde. They tested pyruvate turnover in both conditions.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: recombinant-history
+  kind: primary_source
+  reference: PMID:17182735
+  locator: Materials and Methods, Bacterial Strains and Plasmids; Overexpression and
+    Purification of Proteins; reference 36, DOI 10.1021/bi002855u.
+  snapshot_sha256: 00923d610f76685f29842e20e9cb57ec96295e130ee2d48a56134c791daada85
+  support: supports
+  summary: The same laboratory identifies pET22b(+)-pdcI as the source of the C-terminal
+    His6-tagged yeast PDC. It attributes cloning and purification to Liu et al. 2001
+    (reference 36), the preparation paper cited by Sergienko and Jordan for WT and
+    E477Q.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: allele-pools
+  kind: primary_source
+  reference: hdl:11388/250639
+  locator: Coi doctoral thesis, chapter 4, pp. 86–90 and 105–110; strain table, allelic
+    replacement, analytical methods, Figs. 9–12. Figure 12 legends and panels A–C.
+  snapshot_sha256: e595277c5f39928f0f691b4556a08a47697da00a2b082dd2e62223c38936c4dd
+  support: supports
+  summary: K1 wine and 2D flor PDC1 alleles were separately placed at the PDC1 locus
+    of the CEN.PK111-61A pdc1Δ pdc5Δ pdc6Δ recipient. Figure 12A shows transient acetoin
+    in both fermentations by supernatant GC. The two strains did not differ significantly.
+    The aerobic cultures gave levels too low to quantify.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: individual-extracts
+  kind: primary_source
+  reference: PMID:22904058
+  locator: p. 7542, 2-Oxo-acid decarboxylase assays, first paragraph and Results on
+    single-gene expression. / pp. 7542–7543, Table 4, pyruvate rows for IMZ002 and
+    IMZ025, footnote a.
+  snapshot_sha256: 5f7829f14a79f652d43ec10a4fd6ad1f8cf5c5a1367232276bc31c80de8c2247
+  support: supports
+  summary: For pyruvate, the authors followed NADH loss in extracts containing an
+    individual untagged yeast protein. The assay included alcohol dehydrogenase, MgCl₂
+    and thiamine pyrophosphate. It measured activity with both cofactors supplied,
+    without a separate binding or omission test. The ARO10-only and THI3-only extracts
+    gave pyruvate activity below the stated detection limit of 0.02 µmol per mg protein
+    per minute. These are comparators for the individual PDC extracts.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: individual-pyruvate-kinetics
+  kind: primary_source
+  reference: PMID:22904058
+  locator: p. 7543, Table 4, pyruvate, IMZ030 and footnote a. / p. 7543, Table 4,
+    pyruvate, IMZ024 and footnote a. / p. 7543, Table 4, pyruvate, IMZ031 and footnote
+    a.
+  snapshot_sha256: 5f7829f14a79f652d43ec10a4fd6ad1f8cf5c5a1367232276bc31c80de8c2247
+  support: supports
+  summary: The Pdc1 extract gave a reported maximum rate of 1.5 ± 0.1 µmol per mg
+    total protein per minute and a pyruvate Km of 2.8 ± 0.1 mM. The Hill coefficient
+    was 1.9. The authors fitted the rate and Km separately from the Hill coefficient.
+    The comparison used duplicate cultures. The Pdc5 extract gave a reported maximum
+    rate of 1.3 ± 0.1 µmol per mg total protein per minute and a pyruvate Km of 5.1
+    ± 0.1 mM. The Hill coefficient was 2.3. The authors fitted the rate and Km separately
+    from the Hill coefficient. The comparison used duplicate cultures. The Pdc6 extract
+    gave a reported maximum rate of 1.5 ± 0.1 µmol per mg total protein per minute
+    and a pyruvate Km of 2.9 ± 0.1 mM. The Hill coefficient was 2.2. The authors fitted
+    the rate and Km separately from the Hill coefficient. The comparison used duplicate
+    cultures.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: purified-rate-comparison
+  kind: primary_source
+  reference: PMID:23423327
+  locator: pp. 9442–9443, pyruvate decarboxylase assay, kinetic methods and complementation
+    results. / pp. 9442, 9444 and 9446, assay descriptions and Figs. 3–4.
+  snapshot_sha256: 2a92135b12348d6d19d5202bf2275c1e66b7c3e71ab53662fda76f0c053c9b47
+  support: supports
+  summary: Each yeast isozyme restored growth on glucose in the pdc-null host. Purified
+    preparations were tested across pyruvate concentrations with added thiamine diphosphate
+    and MgCl₂. The assay measured NADH loss through alcohol dehydrogenase at 340 nm.
+    The printed Hill equation leaves K₀.₅ unexponentiated, so the graph reports the
+    fitted rate and Hill coefficient without inferring affinity. Extract decarboxylation
+    activity ranked Pdc5 above Pdc1 above Pdc6. The separate carboligation assay used
+    benzaldehyde and measured a different product. It cannot establish acetoin formation.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: pdc1-reporter-and-tags
+  kind: primary_source
+  reference: PMID:35304512
+  locator: pp. 7–9, Tables 2–3 and methods for the recombinant protein. / pp. 3–4,
+    Table 1, Results and Fig. 2, and p. 7, Table 2.
+  snapshot_sha256: fe0150ee822fa80b7b523db41f73b35e23b1f1e6552eeaf6400759a9ed24d545
+  support: supports
+  summary: The source of the cloned yeast PDC1 coding sequence was X2180-1A. The bacterial
+    expression construct is described with N-terminal Strep and C-terminal His tags.
+    The distinct chromosomal yeast reporter carried a C-terminal myc7His tag. The
+    X2180-1A-derived chromosomal reporter showed an increased anti-nitrotyrosine signal
+    after acidified nitrite exposure. The separate peptide analysis inferred nitration
+    from aminotyrosine. The authors could not quantify individual site occupancy.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: nitration-turnover
+  kind: primary_source
+  reference: PMID:35304512
+  locator: pp. 3–4, Fig. 3C–D and accompanying Results. / p. 8, PDC and ADH activity.
+    Compare Fig. 1C on p. 3 with Fig. 3D on p. 4.
+  snapshot_sha256: fe0150ee822fa80b7b523db41f73b35e23b1f1e6552eeaf6400759a9ed24d545
+  support: supports
+  summary: The purified recombinant wild type had pyruvate decarboxylase activity.
+    Proteins carrying nitrotyrosine at position 157 or 344 had lower activity than
+    wild type. The position 38 comparison lacks the significance marker shown for
+    the other two. The pyruvate assay measured NADH consumption coupled to alcohol
+    dehydrogenase with thiamine diphosphate and magnesium present. The yeast extract
+    readout combines enzymes, whereas the recombinant series tests Pdc1. Neither readout
+    measures acetoin.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: gfp-library
+  kind: primary_source
+  reference: PMID:14562095
+  locator: p. 690, Methods, Construction of GFP-tagged yeast strains and Microscopic
+    imaging of GFP-tagged strains.
+  snapshot_sha256: 664a4205db1726d46b115fa5a856b3683da811f2a0112ba26d4bada34d40f65c
+  support: supports
+  summary: Huh and colleagues attached GFP at the chromosomal C terminus of each tested
+    ORF in the haploid ATCC 201388 parent. The localization measurements used fluorescence
+    microscopy.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: pdc1-gfp-calls
+  kind: database
+  reference: SGD:S000004034
+  locator: ORF YLR044C page, gene heading and SGD link, localization icons o1392I0,
+    o1392I1, o1392I2, o1392F0, o1392F1, o1392F2.
+  snapshot_sha256: d78fc0e36ca20b2a003553fb5bfddc0e630122f91176a91d40852b364363e5f9
+  support: supports
+  summary: The PDC1 page for YLR044C lists the same labels in both sets of icons,
+    including ambiguous, cytoplasm, nucleus. Both sets point to the same clips.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: pdc5-gfp-calls
+  kind: database
+  reference: SGD:S000004124
+  locator: ORF YLR134W page, gene heading and SGD link, localization icons o1393I0,
+    o1393I1, o1393F0, o1393F1.
+  snapshot_sha256: 8aecaf422345939b43102db23edbbdb4047b2104697f8d7d6334d02485d4f84f
+  support: supports
+  summary: The PDC5 page for YLR134W lists the same labels in both sets of icons,
+    including cytoplasm, nucleus. Both sets point to the same clips.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: pdc6-gfp-calls
+  kind: database
+  reference: SGD:S000003319
+  locator: ORF YGR087C page, gene heading and SGD link, localization icons o1391I0,
+    o1391F0.
+  snapshot_sha256: 8c9f62b8552aee0f4b39085d072ef254bbe3c3b9f489ab0e3fd35796420dc6c1
+  support: supports
+  summary: The PDC6 page for YGR087C lists the same labels in both sets of icons,
+    including cytoplasm. Both sets point to the same clips.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: proteome-design
+  kind: primary_source
+  reference: DOI:10.1093/nar/gkt933
+  locator: Advance Access PDF p. 1, abstract and Introduction, right column.
+  snapshot_sha256: cd7208baef193038737d86f83a5c589d8fdda3ca52aceeccb7fb0471a4eb86ca
+  support: supports
+  summary: The atlas reports microscopy of yeast proteins with C-terminal GFP under
+    their own promoters. The authors classified locations separately from intensity-based
+    abundance. The study includes three environmental and two genetic perturbations.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: pdc1-atlas-contrast
+  kind: database
+  reference: PMID:24150937
+  locator: LoQAtE Proteome Summary, Sheet1, row 207, A–B and F, K, P, U, V and AA.
+    Headers in row 1. / LoQAtE Proteome Summary, Sheet1, row 207, A–B and F, L–P.
+    Headers in row 1.
+  snapshot_sha256: 9ad7901893ba0cc015d941a9f25540f041d9131f59bf1b92dd8f83000a0e43e7
+  support: supports
+  summary: YLR044C, PDC1, is classified as cytosol in the control, DTT, starvation,
+    Pup2-DAmP and MA3 columns. The peroxide column has a different localization call.
+    The PDC1 localization call changes from cytosol in control to nucleus in the peroxide
+    column. The peroxide median, standard deviation and fold change are NA. The row
+    cannot quantify a change in protein abundance under peroxide.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: pdc6-atlas-contrast
+  kind: database
+  reference: PMID:24150937
+  locator: LoQAtE Proteome Summary, Sheet1, row 1041, A–B and F, K, P, U, V and AA.
+    Headers in row 1. / LoQAtE Proteome Summary, Sheet1, row 1041, A–B and D, F and
+    Q–U. Headers in row 1.
+  snapshot_sha256: 9ad7901893ba0cc015d941a9f25540f041d9131f59bf1b92dd8f83000a0e43e7
+  support: supports
+  summary: YGR087C, PDC6, is classified as nucleus in all six localization columns,
+    including the control. This differs from the cytoplasm label in the earlier GFP
+    database. For PDC6, the median fluorescence in nitrogen starvation was 770.22
+    compared with 28.24 in control. The reported 27.27-fold ratio agrees with those
+    medians. Both localization columns say nucleus.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: pdc2-atlas-signal
+  kind: database
+  reference: PMID:24150937
+  locator: LoQAtE Proteome Summary, Sheet1, row 2222, A–B and F, K, P, U, V and AA.
+    Headers in row 1.
+  snapshot_sha256: 9ad7901893ba0cc015d941a9f25540f041d9131f59bf1b92dd8f83000a0e43e7
+  support: supports
+  summary: YDR081C, PDC2, is classified as nucleus in control, DTT, peroxide, starvation
+    and MA3. Pup2-DAmP has a vacuole call. This comparison leaves the localization
+    of untagged Pdc2 under each condition unresolved.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: pdc2-nuclear-annotation
+  kind: authority
+  reference: UniProtKB:P32896
+  locator: 'UniProtKB P32896 version 193, results[0], genes[0], organism, sequence
+    and uniProtKBCrossReferences[19, 22]. / #/results/0/uniProtKBCrossReferences/34'
+  snapshot_sha256: 0cd4dcd4a72049fc020f64697999470f53577afa69d7037ea3fed9950f4e866e
+  support: supports
+  summary: The 925-residue S288C reference Pdc2 is encoded at YDR081C, GeneID 851654,
+    SGD S000002488. Pdc2 regulates transcription and is separate from the three pyruvate
+    decarboxylase isozymes. The reviewed Pdc2 entry links to GO:0005634 with IBA evidence
+    from GO Central. This annotation uses ancestral inference.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: reported-nuclear-enrichment
+  kind: primary_source
+  reference: PMID:16850348
+  locator: 'Europe PMC MED JSON, #/resultList/result/0/abstractText, Pdc1 and Pdc5
+    enrichment and metabolic coordination.'
+  snapshot_sha256: d4b69751eea20cfd1bf6c0396452044aaac4a3f056fc1635f4bc67e92fa6759c
+  support: supports
+  summary: The authors report enrichment of Pdc1 and Pdc5 in the nucleus. They discuss
+    autoregulation and regulation by glucose and Pdc2. The abstract does not identify
+    an assay of nuclear decarboxylation or acetoin synthesis.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: soluble-decarboxylation
+  kind: primary_source
+  reference: PMID:2665820
+  locator: pp. 79–82, Cell fractionation, Enzyme assays, Results and Table I, S. cerevisiae
+    rows and footnotes a–d. / pp. 79 and 81, description of P1 and correction of pyruvate
+    dehydrogenase measurements.
+  snapshot_sha256: d4351ee35d1d776233b6ddea27a65639f09091369114946fd171578262f3df1b
+  support: supports
+  summary: For S. cerevisiae CBS 8066, pyruvate decarboxylase total activity was 16.28
+    µmol/min before separation and 15.84 in soluble fraction S. Fractions P1 and P2
+    gave 0.38 and 0.005. The assay used pyruvate and coupled NADH oxidation. The preparation
+    was not resolved by isozyme. The authors describe contamination of the mitochondrial
+    fraction with cytosolic decarboxylase and correct a separate dehydrogenase assay
+    for the contribution. The small particulate signal cannot assign mitochondrial
+    decarboxylation by a particular Pdc protein.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: thi3-allele-series
+  kind: primary_source
+  reference: PMID:25494835
+  locator: pp. 4–5 and 9, THI3 allele comparison, Yeast strains and Strain construction.
+    / pp. 5–6 and 10, Fig. 5 caption and qPCR methods.
+  snapshot_sha256: 0677e5128f742cf9d8c2dc0c2a00427121e0e489b073f8d76485b53d505835af
+  support: supports
+  summary: The recipients were from 59A, a haploid descendant of EC1118. The authors
+    compared its own THI3 allele, replacement with the S288C allele in 59A and a separate
+    THI3 deletion in 59A. The authors measured RNA at 70% of fermentation, used three
+    technical replicates for qPCR and normalized to UBC6. The plot shows relative
+    expression on a log2 scale in two temperature series.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: thi3-pdc1-contrast
+  kind: primary_source
+  reference: PMID:25494835
+  locator: pp. 5–6, Fig. 5, PDC1 and THI11 panels, both groups of three bars. / p.
+    8, Discussion of the Pdc2, Thi3 and Thi2 complex.
+  snapshot_sha256: 0677e5128f742cf9d8c2dc0c2a00427121e0e489b073f8d76485b53d505835af
+  support: supports
+  summary: PDC1 RNA was lowest with the 59A allele, about two log2 units higher with
+    the S288C replacement and highest after THI3 deletion at both temperatures. THI11
+    showed the opposite order. The authors propose that assembly with Thi3 and Thi2
+    could reduce the amount of Pdc2 available for PDC1 activation. The transcript
+    comparison did not measure free Pdc2 or promoter occupancy.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: thi3-pdc5-contrast
+  kind: primary_source
+  reference: PMID:25494835
+  locator: pp. 5–6 and 8, Fig. 5, lower panel and interpretation of the deletion.
+  snapshot_sha256: 0677e5128f742cf9d8c2dc0c2a00427121e0e489b073f8d76485b53d505835af
+  support: supports
+  summary: In 59A the THI3 deletion increased PDC5 expression more than the allelic
+    switch did. The authors suggest greater thiamine deficiency as an indirect explanation
+    for the deletion phenotype.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: vitamin-expression
+  kind: primary_source
+  reference: PMID:16194233
+  locator: p. 469, Table 1, YLR134W and saturation footnote. See p. 471 for the mutant
+    comparison. / p. 470, Table 2, YGR087C, and p. 471, RT-PCR description.
+  snapshot_sha256: 8fae51f9f0e970bef9cf72d505bcdcd74f0336848085f1f466aadb4c9eca2035
+  support: supports
+  summary: In X2180-1A the PDC5 RNA signal rose from 2960 to above 150000, a lower
+    bound of 50.7-fold. The low-thiamine signal saturated. Induction persisted in
+    the thi2 and thi3 mutants. In X2180-1A the PDC6 signal rose from 445 to 2170,
+    a ratio of 4.88. The table flags a contribution of Thi2 and Thi3 to full induction.
+    The underlying mutant RT-PCR data are not shown.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: vitamin-alleles
+  kind: primary_source
+  reference: PMID:16194233
+  locator: pp. 470–471, Table 2, YGR087C and footnote b, plus text spanning the page
+    break. / pp. 470–471, text accompanying Tables 1 and 2, first paragraph continued
+    below Fig. 1.
+  snapshot_sha256: 8fae51f9f0e970bef9cf72d505bcdcd74f0336848085f1f466aadb4c9eca2035
+  support: supports
+  summary: Both the THI2 and THI3 columns mark impaired full induction of PDC6 in
+    mutants. The authors attribute this comparison to RT-PCR and give no individual
+    mutant RNA values. The displayed high and low signals compare thiamine conditions,
+    not two genotypes. The authors tested thi2-1 and thi3-1 for PDC6. They predict
+    a Gly29Ala change for thi2-1 and premature termination at codon 236 for thi3-1.
+    They distinguish this analysis from the separate promoter reporters with deletions.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: thi2-reference
+  kind: authority
+  reference: UniProtKB:P38141
+  locator: '#/results/0/genes/0, #/results/0/organism/taxonId, #/results/0/uniProtKBCrossReferences/14,
+    #/results/0/uniProtKBCrossReferences/17, #/results/0/uniProtKBCrossReferences/4'
+  snapshot_sha256: 4795d42da3221bcbec107912f83c5bd864fa7a28bb54b662485dc316579528d9
+  support: supports
+  summary: The reviewed S288C THI2 entry maps YBR240C to GeneID 852542, SGD S000000444
+    and NP_009799.3. This identifies the reference protein. Alleles and strain backgrounds
+    are specified by the experiments.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: thi3-reference
+  kind: authority
+  reference: UniProtKB:Q07471
+  locator: '#/results/0/genes/0, #/results/0/organism/taxonId, #/results/0/uniProtKBCrossReferences/16,
+    #/results/0/uniProtKBCrossReferences/19, #/results/0/uniProtKBCrossReferences/4'
+  snapshot_sha256: 2f6b0763cfdd3497862c82ba11049beaca2ebec9d4e4261389a27e2cdb07a3c2
+  support: supports
+  summary: The reviewed S288C THI3 entry maps YDL080C to GeneID 851479, SGD S000002238
+    and NP_010203.1. This identifies the reference protein. Alleles and strain backgrounds
+    are specified by the experiments.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: met4-reference
+  kind: authority
+  reference: UniProtKB:P32389
+  locator: '#/genes/0, #/organism/taxonId, #/uniProtKBCrossReferences/6, #/uniProtKBCrossReferences/21,
+    #/uniProtKBCrossReferences/24'
+  snapshot_sha256: 7138c0a6d2d1a688a232e3fc4d5c1fb18aa7c3ed064447fe2d42ead5873e7f06
+  support: supports
+  summary: The reviewed S288C record identifies MET4 at YNL103W and links the 672-residue
+    protein to NP_014296.4, GeneID 855620 and SGD S000005047. The reference sequence
+    does not establish the experimental background.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: cbf1-reference
+  kind: authority
+  reference: UniProtKB:P17106
+  locator: '#/genes/0, #/organism/taxonId, #/uniProtKBCrossReferences/8, #/uniProtKBCrossReferences/30,
+    #/uniProtKBCrossReferences/33'
+  snapshot_sha256: 9e754ccce6ebbcb01ab2b597d99f24fc6660ba4ed67de8f9f78d038db6dbd77a
+  support: supports
+  summary: The reviewed S288C record identifies CBF1 at YJR060W and links the 351-residue
+    protein to NP_012594.1, GeneID 853523 and SGD S000003821. The reference sequence
+    does not establish the experimental background.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: met28-reference
+  kind: authority
+  reference: UniProtKB:P40573
+  locator: '#/genes/0, #/organism/taxonId, #/uniProtKBCrossReferences/4, #/uniProtKBCrossReferences/19,
+    #/uniProtKBCrossReferences/22'
+  snapshot_sha256: c43f42dab665438aa992cd6daff4ccdc1cc4909058d98b3284b58dc2783f9c46
+  support: supports
+  summary: The reviewed S288C record identifies MET28 at YIR017C and links the 187-residue
+    protein to NP_012282.3, GeneID 854834 and SGD S000001456. The reference sequence
+    does not establish the experimental background.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: met31-reference
+  kind: authority
+  reference: UniProtKB:Q03081
+  locator: '#/genes/0, #/organism/taxonId, #/uniProtKBCrossReferences/3, #/uniProtKBCrossReferences/16,
+    #/uniProtKBCrossReferences/19'
+  snapshot_sha256: 7c092f4471f4e138a4e081c40b85a81dfae77be5d552495035dbc8b3d493216b
+  support: supports
+  summary: The reviewed S288C record identifies MET31 at YPL038W and links the 177-residue
+    protein to NP_015287.1, GeneID 856069 and SGD S000005959. The reference sequence
+    does not establish the experimental background.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: met32-reference
+  kind: authority
+  reference: UniProtKB:Q12041
+  locator: '#/genes/0, #/organism/taxonId, #/uniProtKBCrossReferences/5, #/uniProtKBCrossReferences/17,
+    #/uniProtKBCrossReferences/20'
+  snapshot_sha256: 596c3f10961225fce6d3ddb1dccc45cb327a09c15ad1b9acf03d7bf042cda773
+  support: supports
+  summary: The reviewed S288C record identifies MET32 at YDR253C and links the 191-residue
+    protein to NP_010539.1, GeneID 851840 and SGD S000002661. The reference sequence
+    does not establish the experimental background.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: met4-rna
+  kind: primary_source
+  reference: PMID:20392822
+  locator: pp. 4999–5001, Strains, Table 1, Fig. 1A and caption. / p. 5001, Fig. 1A,
+    WT and met4Δ columns, 180 min. / pp. 5000–5002, Table 1, CC932-8B and Fig. 2A–B.
+  snapshot_sha256: fce221e4588099ddb2168bf5b2773d1f76fbe6685a5603dbc41a629668bce9ae
+  support: supports
+  summary: The yeast strains derive from W303. The authors compared mutant and wild-type
+    PDC6 RNA during cadmium exposure by quantitative RT-PCR. Panel A shows means of
+    two experiments normalized to 25S ribosomal RNA and expressed on a common relative
+    scale. The PDC6 RNA value after cadmium exposure was 0.2 in met4Δ and 97.9 in
+    wild type on the plotted scale. The signal in the met31Δ met32Δ double mutant
+    was 0.4. PDC6 RNA increased during sulfur limitation in wild type. In a distinct
+    experiment with GAL1-driven MET4 and MET30 disrupted, induction of MET4 in rich
+    medium was followed by increased PDC6 RNA.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: met4-occupancy
+  kind: primary_source
+  reference: PMID:20392822
+  locator: pp. 5000–5001, Table 1 and Fig. 1B, Met4 panel, 0 and 180 min.
+  snapshot_sha256: fce221e4588099ddb2168bf5b2773d1f76fbe6685a5603dbc41a629668bce9ae
+  support: supports
+  summary: With Myc antibody in Y461 (Met4 with 18Myc), ChIP enrichment of the PDC6
+    promoter region (−455 to −306) relative to the IME2 control increased from 0.6
+    to 16.1 during cadmium exposure. This measures association with chromatin.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: cbf1-response
+  kind: primary_source
+  reference: PMID:20392822
+  locator: p. 5001, Fig. 1A, WT and cbf1Δ columns, 180 min. / pp. 5000–5001, Table
+    1 and Fig. 1B, Cbf1 panel, 0 and 180 min.
+  snapshot_sha256: fce221e4588099ddb2168bf5b2773d1f76fbe6685a5603dbc41a629668bce9ae
+  support: supports
+  summary: The PDC6 RNA value after cadmium exposure was 0.7 in cbf1Δ and 97.9 in
+    wild type on the plotted scale. The signal in the met31Δ met32Δ double mutant
+    was 0.4. With Myc antibody in Y465 (Cbf1 with 9Myc), ChIP enrichment of the PDC6
+    promoter region (−455 to −306) relative to the IME2 control increased from 0.8
+    to 19.0 during cadmium exposure. This measures association with chromatin.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: cbf1-promoter-dissection
+  kind: primary_source
+  reference: PMID:20392822
+  locator: pp. 5003–5004, Cbf1 association and Fig. 5C, lanes 1–7. / pp. 5004–5005,
+    Fig. 6, PDC6 and MET3 panels and legend.
+  snapshot_sha256: fce221e4588099ddb2168bf5b2773d1f76fbe6685a5603dbc41a629668bce9ae
+  support: supports
+  summary: The recombinant His-tagged Cbf1 segment covering residues 210–351 shifted
+    the wild-type 40-base PDC6 promoter fragment in vitro. The altered fragment showed
+    no comparable shift. With PDC6 at URA3 in a pdc6 deletion strain, removal of the
+    promoter motif reduced the PDC6 RNA response but substantial induction persisted.
+    Removing this site had a smaller effect than loss of Cbf1 in Fig. 1A.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: met28-response
+  kind: primary_source
+  reference: PMID:20392822
+  locator: p. 5001, Fig. 1A, WT and met28Δ columns, 180 min. / pp. 5000–5001, Table
+    1 and Fig. 1B, Met28 panel, 0 and 180 min.
+  snapshot_sha256: fce221e4588099ddb2168bf5b2773d1f76fbe6685a5603dbc41a629668bce9ae
+  support: supports
+  summary: The PDC6 RNA value after cadmium exposure was 29.1 in met28Δ and 97.9 in
+    wild type on the plotted scale. The signal in the met31Δ met32Δ double mutant
+    was 0.4. With antibody to Met28, ChIP enrichment of the PDC6 promoter region (−455
+    to −306) relative to the IME2 control increased from 2.1 to 6.5 during cadmium
+    exposure. This measures association with chromatin.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: met31-response
+  kind: primary_source
+  reference: PMID:20392822
+  locator: p. 5001, Fig. 1A, WT and met31Δ columns, 180 min. / p. 5001, Results below
+    Fig. 1, exception for Met31. / pp. 4999–5000 and 5002–5003, Gel shift assays and
+    Fig. 4A–B.
+  snapshot_sha256: fce221e4588099ddb2168bf5b2773d1f76fbe6685a5603dbc41a629668bce9ae
+  support: supports
+  summary: The PDC6 RNA value after cadmium exposure was 35.7 in met31Δ and 97.9 in
+    wild type on the plotted scale. The signal in the met31Δ met32Δ double mutant
+    was 0.4. The authors omitted Met31 from promoter ChIP. They lacked an antibody
+    and the tagged proteins were functionally impaired in their test. Met31 occupancy
+    in living cells cannot be read from the Met32 panel. Bacterial extracts containing
+    His-tagged Met31 or Met32 shifted a yeast PDC6 promoter probe spanning −535 to
+    −438. The shorter site 1 probe shifted more strongly with Met31 than with Met32.
+    These shifts concern recombinant proteins in extracts.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: met32-response
+  kind: primary_source
+  reference: PMID:20392822
+  locator: p. 5001, Fig. 1A, WT and met32Δ columns, 180 min. / pp. 5000–5001, Table
+    1 and Fig. 1B, Met32 panel, 0 and 180 min.
+  snapshot_sha256: fce221e4588099ddb2168bf5b2773d1f76fbe6685a5603dbc41a629668bce9ae
+  support: supports
+  summary: The PDC6 RNA value after cadmium exposure was 0.5 in met32Δ and 97.9 in
+    wild type on the plotted scale. The signal in the met31Δ met32Δ double mutant
+    was 0.4. With Myc antibody in Y464 (Met32 with 9Myc), ChIP enrichment of the PDC6
+    promoter region (−455 to −306) relative to the IME2 control increased from 0.8
+    to 5.6 during cadmium exposure. This measures association with chromatin.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: proximal-site
+  kind: primary_source
+  reference: PMID:20392822
+  locator: pp. 5002–5003, Fig. 3A–C, chromosomal PDC6 derivatives, anti-Met32 ChIP.
+  snapshot_sha256: fce221e4588099ddb2168bf5b2773d1f76fbe6685a5603dbc41a629668bce9ae
+  support: supports
+  summary: Loss of the proximal site nearly abolished the RNA response. Loss of the
+    distal site partly reduced it. After cadmium exposure, the reported Met32 occupancy
+    values were 12.2, 1.8 and 4.7 for the reference, proximal deletion and distal
+    deletion respectively. The MET3 control retained enrichment.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: ethanol-fragments
+  kind: primary_source
+  reference: PMID:8866484
+  locator: 'Europe PMC MED JSON, #/resultList/result/0/abstractText, promoter response
+    to loss of genomic PDC1. / Europe PMC MED JSON, #/resultList/result/0/abstractText,
+    comparison of carbon sources and cis-acting element.'
+  snapshot_sha256: 341714e4b258430ee5a16b923392cab73cbac73afcabe548821b821d58d800a5
+  support: supports
+  summary: Removing genomic PDC1 increased transcription from both PDC1 and PDC5 promoters.
+    The authors connect the response to the PDC1 element involved in ethanol repression.
+    The abstract does not demonstrate direct binding of Pdc1 to DNA. The authors tested
+    yeast PDC1 promoter fragments in a basal CYC1 promoter context. They mapped a
+    sequence mediating the response to ethanol and interpret the PDC1 response as
+    ethanol repression. Binding activities in extracts persisted with either carbon
+    source.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: truncated-pdc1
+  kind: primary_source
+  reference: PMID:2185016
+  locator: pp. 620–621, Fig. 6, lanes 9–12, S1 mapping results and Discussion on autoregulation.
+    / pp. 618–620, Table 1b, Fig. 4, lanes 3–4, and expression analysis.
+  snapshot_sha256: e437935c3360bcad4aa7dd012d4726fcfce3c61dc43f0c60e17531d966345428
+  support: supports
+  summary: The PDC1-specific signal was stronger in the disruption strain than in
+    wild type. The retained portion produces a truncated transcript. The authors allow
+    altered RNA stability. The signal does not measure intact Pdc1 protein in the
+    deletion strain. The full-length PDC RNA band in the pdc5 deletion segregant was
+    stronger on glucose than on glycerol plus ethanol. The coding probe recognizes
+    both major transcripts. The segregant retains intact PDC1. Its corresponding extract
+    activities were 1380 and 250 mU/mg.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: pdc1-deletion-response
+  kind: primary_source
+  reference: PMID:10231381
+  locator: pp. 195–196, Fig. 4A, lanes 1–4 and caption. Compare p. 198, autoregulation
+    discussion. / pp. 193–195, Table 2 and Fig. 2, low-copy YCp and high-copy pYX
+    panels.
+  snapshot_sha256: d5e158f18cd70950b365dc4665071ef2ab66b20bad194eb12f100e6add98d785
+  support: supports
+  summary: A shorter PDC1 RNA was detectable after partial deletion. The complete
+    coding deletion and the larger deletion removing the promoter lacked that band.
+    All three strains showed higher PDC5 RNA. The authors distinguish increased output
+    from a retained promoter from expression of functional Pdc1. In the partial deletion
+    strain, expression of Pdc1 D291N or S455F reduced PDC5 RNA even from low-copy
+    plasmids. E51A gave clear repression only with strong expression. The high-copy
+    comparison used the TPI1 promoter. The activity data in Table 3 use a different
+    deletion background.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: pdc1-carbon-reporter
+  kind: primary_source
+  reference: PMID:10338141
+  locator: p. 246, methods 2.1–2.3 and Fig. 1A, circular symbols.
+  snapshot_sha256: e89677b6b0d3f47d9cfaf9c0d6842bf9525dda653caacda71c1a737dc214f08e
+  support: supports
+  summary: In the separate wild-type PDC1-lacZ strain, reporter activity increased
+    after the shift from ethanol to glucose both with and without thiamine. The lacZ
+    construct was integrated at URA3.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: ert1-reference
+  kind: authority
+  reference: UniProtKB:P38140
+  locator: '#/genes/0, #/organism/taxonId, #/uniProtKBCrossReferences/3, #/uniProtKBCrossReferences/15,
+    #/uniProtKBCrossReferences/18'
+  snapshot_sha256: b2e1fbf194e8ff093052a22485b305aa5ced6ffc69104128f95fe939e94bc3da
+  support: supports
+  summary: The reviewed S288C record identifies ERT1 at YBR239C and links the 529-residue
+    protein to NP_009798.3, GeneID 852541 and SGD S000000443. The reference sequence
+    does not establish the experimental background.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: ert1-occupancy
+  kind: primary_source
+  reference: PMID:25123508
+  locator: PMC4196612, Table 1, SC12, Chromatin immunoprecipitation, Table 2, YLR044C,
+    and Fig. 1 legend. / PMC4196612, Results on direct binding, Figs. 6–7, and description
+    of GST removal.
+  snapshot_sha256: 1511a307065e110b170be70af09fe446d1d589937d7872a77603f7a4f8f872d4
+  support: supports
+  summary: The chromatin experiment used an N-terminal triple-HA Ert1 derivative of
+    BY4741. PDC1 promoter enrichment was 4.8 on glucose and 26 on ethanol in the ChIP-chip
+    table. The study also reports a separate qPCR confirmation with an untagged control.
+    The purified Ert1 DNA-binding domain, residues 1–152 after removal of GST, shifted
+    two nonoverlapping PDC1 promoter probes. Altering the respective binding sites
+    disrupted the shifts. This assay used a fragment apart from the full-length yeast
+    chromatin experiment.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: ert1-rna
+  kind: primary_source
+  reference: PMID:25123508
+  locator: PMC4196612, Fig. 4A and Results on target gene expression. / PMC4196612,
+    Table 1, SC105A and SC14, Fig. 4B–C and corresponding Results.
+  snapshot_sha256: 1511a307065e110b170be70af09fe446d1d589937d7872a77603f7a4f8f872d4
+  support: supports
+  summary: Wild-type BY4741 had about 33-fold lower PDC1 RNA with ethanol than with
+    glucose. The comparison changes both the presence of glucose and the presence
+    of ethanol. With ethanol present, PDC1 RNA increased nearly threefold in the BY4741
+    ert1 deletion and 2.8-fold in the W303-1A deletion versus the respective controls.
+    The text for panel B also mentions 0.2% glucose. The legend lists ethanol alone.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: ert1-reporter
+  kind: primary_source
+  reference: PMID:25123508
+  locator: PMC4196612, Table 1 and reporter construction, Fig. 8 and accompanying
+    Results.
+  snapshot_sha256: 1511a307065e110b170be70af09fe446d1d589937d7872a77603f7a4f8f872d4
+  support: supports
+  summary: The PDC1-lacZ reporter was integrated at URA3 in YPH499. Selected clones
+    had two copies. Either individual site change that disrupted binding increased
+    expression with ethanol. The single-site reporters gave similar activities to
+    the reference reporter with glucose.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: sit4-reference
+  kind: authority
+  reference: UniProtKB:P20604
+  locator: '#/genes/0, #/organism/taxonId, #/uniProtKBCrossReferences/5, #/uniProtKBCrossReferences/21,
+    #/uniProtKBCrossReferences/24'
+  snapshot_sha256: 15c816dfc9aa26746a494d15d26ddc1689c4643a79b853fea751f953fa83ebcf
+  support: supports
+  summary: The reviewed S288C record identifies SIT4 at YDL047W and links the 311-residue
+    protein to NP_010236.1, GeneID 851513 and SGD S000002205. The reference sequence
+    does not establish the experimental background.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: sit4-kinetic-comparisons
+  kind: primary_source
+  reference: PMID:23692511
+  locator: 'Europe PMC MED JSON, #/resultList/result/0/abstractText, phosphoserine
+    signal and growth phase. / Europe PMC MED JSON, #/resultList/result/0/abstractText,
+    kinetic comparisons in extracts and purified material.'
+  snapshot_sha256: 2a7b394704a7e074e14a7bdc155d8295055994736d1d01d30988aa3937386a25
+  support: supports
+  summary: The authors found a phosphoserine signal on affinity-purified Pdc1 and
+    report that the high phosphorylation in logarithmic growth depended on SIT4. Loss
+    of SIT4 reduced total decarboxylase activity without reducing expression. This
+    does not show direct modification by Sit4. Apparent thiamine diphosphate Km in
+    total yeast extracts was 81 µM in wild type and 205 µM in the sit4 deletion. With
+    a separate purified preparation, alkaline phosphatase treatment changed apparent
+    Km from 20 to 84 µM. These assay values do not measure cofactor occupancy.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: sit4-assay-scope
+  kind: primary_source
+  reference: DOI:10.1111/1567-1364.12052
+  locator: 'Attributed reading, #/observations/0. Results on fermentation and Pdc1
+    activity, opening paragraph, comparison for Fig. 1c. / Attributed reading, #/observations/1.
+    Fig. 3 legend, panels a and b, with the indexed text for the Results on Pdc1 phosphorylation.
+    / Attributed reading, #/observations/2. Methods for pyruvate decarboxylase activity
+    and Fig. 3c legend.'
+  snapshot_sha256: d235e4f1b96a90d317dfe3518d09f675f1d6a63564112bf345391fa4dd28629b
+  support: supports
+  summary: The text reports approximately 35% less total pyruvate decarboxylase activity
+    in exponential-phase lysates after SIT4 deletion. The protein comparison did not
+    show a reduction in Pdc1 abundance. The authors tested the phosphoserine signal
+    on TAP-tagged Pdc1 after treatment of a pdc5 deletion lysate with alkaline phosphatase.
+    They compared phosphate labeling on the immunoprecipitated TAP protein in pdc5
+    and pdc5 sit4 deletion backgrounds. The activity methods distinguish total protein
+    lysate from a commercial baker’s yeast enzyme preparation. Panel c used purified
+    decarboxylase. The purified activity comparison cannot be identified as the tagged-protein
+    experiment on this basis.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: model-activity-membership
+  kind: database
+  reference: gomodel:YeastPathways_PWY3O-440
+  locator: Noctua model YeastPathways_PWY3O-440, facts array, in particular offsets
+    22 and 29 and referenced individuals.
+  snapshot_sha256: 7a6999245e9265f2167d6e47c7565adb17433ad26611f1a877dc79564279523b
+  support: supports
+  summary: All 69 facts match the yeast activity graph. The two BFO:0000050 statements
+    for the mixed reaction assigned to Pdc6 and Pdc5 lack evidence individuals. The
+    remaining 67 facts use ECO:0000245 and GO_REF:0000123. The model alone cannot
+    establish substrate specificity or local flux.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: acetoin-direction-crosswalk
+  kind: database
+  reference: https://ftp.expasy.org/databases/rhea/tsv/rhea-directions.tsv
+  locator: RHEA_ID_MASTER entries 45484, 54364 and 54368, RHEA_ID_LR column.
+  snapshot_sha256: deae1911da372c70ee8fc97992809c7923e63b288a8702fc4396edcb2633fb04
+  support: supports
+  summary: The three forward equations are 45485 for pyruvate decarboxylation, 54365
+    for condensation of two acetaldehydes and 54369 for the reaction with pyruvate
+    and acetaldehyde. Each decarboxylation produces one acetaldehyde. Two decarboxylations
+    are needed to supply the condensation from pyruvate alone.
+  accessed_at: '2026-12-20T06:47:42.800012Z'
+- evidence_id: acetoin-profile-pdc6-soluble
+  kind: primary_source
+  reference: DOI:10.1038/s41467-025-66946-8
+  locator: Supplementary Data 1, (B) Cytosolic pool estimates, A826–G826 and M826
+  snapshot_sha256: 0d8d363adab87aa42d9cc291ab69d6585128bc058d47cca8808b887a125c9a09
+  support: supports
+  summary: For P26263 (PDC6), four maps provided a measurement. The estimated cytosolic
+    fraction in each was 1.0. Two maps were unquantified. This result cannot exclude
+    a minor pool elsewhere.
+  accessed_at: '2026-12-28T08:46:06.330787Z'
+- evidence_id: acetoin-profile-design
+  kind: primary_source
+  reference: PMID:41330938
+  locator: Results, steady-state maps, Figure 1a–b and Methods, Yeast strains and
+    Cytosolic pool analysis
+  snapshot_sha256: 40e548d5bca26c46d3fb4facf256c81a840314e065823a2c62e6334fab8c28bd
+  support: supports
+  summary: Unperturbed W303-derived yeast was mapped in three biological replicates
+    with two technical replicates each. The authors estimated the cytosolic fraction
+    using intensities weighted by protein recovery across all seven fractions.
+  accessed_at: '2026-12-28T08:46:06.330967Z'
+- evidence_id: acetoin-profile-release
+  kind: primary_source
+  reference: PMID:41330938
+  locator: Results, recovery in the cytosol fraction, Figure 1 and Supplementary Figure
+    1 callout
+  snapshot_sha256: 40e548d5bca26c46d3fb4facf256c81a840314e065823a2c62e6334fab8c28bd
+  support: supports
+  summary: Some organelle contents entered the supernatant. The authors specifically
+    caution that damaged nuclei can release proteins into this fraction. Conversely,
+    cytosolic complexes may sediment with organelles. A recovery estimate need not
+    equal the fraction in the cytosol of intact cells.
+  accessed_at: '2026-12-28T08:46:06.331079Z'
+- evidence_id: acetoin-profile-supernatant
+  kind: primary_source
+  reference: PMID:28658629
+  locator: Table S2A row 1352, A–M, O, Q, S, U and individual peptide counts V–BO
+  snapshot_sha256: 1792892f06a12d4e1c80644720d8f6fd9ec0c87be044224a914186946cdc60b5
+  support: supports
+  summary: The single-protein group 1403 identifies Pdc6 in three of four total lysates
+    and all four postmitochondrial supernatants. Neither mitochondrial fraction yielded
+    a quantified value in this experiment. The corresponding mean intensity cells
+    L and M are blank.
+  accessed_at: '2026-12-28T08:46:06.343155Z'
+- evidence_id: acetoin-profile-ratio
+  kind: primary_source
+  reference: PMID:28658629
+  locator: Table S2B row 676, A–Q, and Table S2C row 1329, A–K
+  snapshot_sha256: 1792892f06a12d4e1c80644720d8f6fd9ec0c87be044224a914186946cdc60b5
+  support: supports
+  summary: A separate mitochondrial comparison identified Pdc6 in group 1529 with
+    12 unique peptides and 49.2% sequence coverage. The four log2 ratios of purified
+    to crude fractions are 0.35428, −0.10090, 0.14086 and 0.04100. The mean is 0.10881.
+    The authors retained this group in class 1.
+  accessed_at: '2026-12-28T08:46:06.354977Z'
+- evidence_id: acetoin-profile-classification
+  kind: primary_source
+  reference: DOI:10.1016/j.celrep.2017.06.014
+  locator: Table S1, Results - Summary of Study, row 2638, A–B, F, L–M, AO–AX and
+    BH. Compare Table S2A row 1352.
+  snapshot_sha256: 6ba5e58d420dccfa4369e75ce1c33796197fb236ac579bf43088004443da64e7
+  support: supports
+  summary: Pdc6 appears in List A and in the high-confidence mitochondrial set. The
+    two zero mitochondrial intensities summarize a survey with zero quantified replicates
+    in those fractions. A different measurement supplies the class 1 assignment. Column
+    BH gives no submitochondrial site.
+  accessed_at: '2026-12-28T08:46:06.357356Z'
+- evidence_id: acetoin-profile-pdc1-soluble
+  kind: primary_source
+  reference: DOI:10.1038/s41467-025-66946-8
+  locator: Supplementary Data 1, (B) Cytosolic pool estimates, A141–G141 and M141
+  snapshot_sha256: 0d8d363adab87aa42d9cc291ab69d6585128bc058d47cca8808b887a125c9a09
+  support: supports
+  summary: P06169 (PDC1) has a mean cytosolic fraction of 0.9317 with standard deviation
+    0.0036 across six measurements. The complementary estimate of 0.0683 combines
+    the sedimented fractions.
+  accessed_at: '2026-12-28T08:46:06.357958Z'
+- evidence_id: acetoin-profile-group
+  kind: primary_source
+  reference: PMID:28658629
+  locator: Table S2A row 2293 (A–D, I), S2G row 820 (A–D, M) and S2H row 823 (A–D)
+  snapshot_sha256: 1792892f06a12d4e1c80644720d8f6fd9ec0c87be044224a914186946cdc60b5
+  support: supports
+  summary: Group 2344 of the subcellular survey and group 934 of the submitochondrial
+    survey each include both YLR044C and YLR134W. The leading accession is P06169
+    in both. Neither group assigns a mitochondrial signal to Pdc1 or Pdc5 individually.
+  accessed_at: '2026-12-28T08:46:06.370067Z'
+- evidence_id: acetoin-profile-depleted
+  kind: primary_source
+  reference: PMID:28658629
+  locator: Table S2B rows 3072 and 3191, A–Q. Table S2C rows 2210 and 2259, A–K.
+  snapshot_sha256: 1792892f06a12d4e1c80644720d8f6fd9ec0c87be044224a914186946cdc60b5
+  support: supports
+  summary: The mitochondrial comparison distinguishes Pdc1 and Pdc5, reporting 107
+    and 6 unique peptides, respectively. Each of the four log2 ratios of purified
+    to crude mitochondrial abundance is negative for both proteins. The means are
+    −2.485 and −2.696. Neither protein entered the filtered class 1 set.
+  accessed_at: '2026-12-28T08:46:06.381428Z'
+- evidence_id: acetoin-profile-pdc5-soluble
+  kind: primary_source
+  reference: DOI:10.1038/s41467-025-66946-8
+  locator: Supplementary Data 1, (B) Cytosolic pool estimates, A456–G456 and M456
+  snapshot_sha256: 0d8d363adab87aa42d9cc291ab69d6585128bc058d47cca8808b887a125c9a09
+  support: supports
+  summary: P16467 (PDC5) has a mean cytosolic fraction of 0.7759 with standard deviation
+    0.3850 across six measurements. The mean masks considerable variation among maps.
+  accessed_at: '2026-12-28T08:46:06.382148Z'
+- evidence_id: acetoin-profile-marker
+  kind: primary_source
+  reference: DOI:10.1038/s41467-025-66946-8
+  locator: Supplementary Data 1, (C) SVM predictions, A59–F59. Compare Supplementary
+    Data 2, (B) row 39 and Supplementary Data 3, SVM predictions row 59.
+  snapshot_sha256: 0d8d363adab87aa42d9cc291ab69d6585128bc058d47cca8808b887a125c9a09
+  support: supports
+  summary: The classifier assigns Pdc1 to the cytosol with very high confidence. Pdc1
+    itself was a cytosolic marker. The classification is not independent confirmation
+    of the marker annotation. The recovery estimate comes from a separate calculation.
+  accessed_at: '2026-12-28T08:46:06.382748Z'
+- evidence_id: acetoin-profile-identity
+  kind: primary_source
+  reference: DOI:10.1016/j.celrep.2017.06.014
+  locator: Table S1, Results - Summary of Study, A–B, F, H and AS, AX, BJ in rows
+    4310, 4400 and 2638
+  snapshot_sha256: 6ba5e58d420dccfa4369e75ce1c33796197fb236ac579bf43088004443da64e7
+  support: supports
+  summary: The sequence for each of Pdc1, Pdc5 and Pdc6 matches its reviewed yeast
+    reference. The group numbers change between experiments. Pdc1 and Pdc5 share groups
+    2344 and 934 in two experiments but have separate groups 2419 and 2469 in the
+    purified versus crude mitochondrial comparison.
+  accessed_at: '2026-12-28T08:46:06.385097Z'
+- evidence_id: acetoin-profile-dispersion
+  kind: primary_source
+  reference: PMID:28658629
+  locator: Table S2B K676–L676 and L2, compared with Table S2C H1329–K1329
+  snapshot_sha256: 1792892f06a12d4e1c80644720d8f6fd9ec0c87be044224a914186946cdc60b5
+  support: supports
+  summary: Column L is headed SEM. For Pdc6 its value of 0.19136 matches the sample
+    standard deviation of the four log2 ratios. The standard error calculated from
+    those four values is 0.09568. Membership in the authors’ class does not demonstrate
+    a specific intramitochondrial location.
+  accessed_at: '2026-12-28T08:46:06.397398Z'
+- evidence_id: acetoin-profile-marker-list
+  kind: primary_source
+  reference: https://pmc-oa-opendata.s3.amazonaws.com/PMC12672650.1/41467_2025_66946_MOESM5_ESM.xlsx
+  locator: Supplementary Data 2, (B) row 39 and (A) rows 729, 1099 and 1503.
+  snapshot_sha256: d78659c95201f2e44f4ddf2003b78908d410e9c4c19519cedc799fa82c84bead
+  support: supports
+  summary: All three reference labels say cytosol. Among these isozymes only Pdc1
+    is listed as a compartment marker. The labels for Pdc5 and Pdc6 in the reference
+    table are not classifier outputs.
+  accessed_at: '2026-12-28T08:46:06.397714Z'
+- evidence_id: acetoin-profile-linked-pools
+  kind: primary_source
+  reference: https://pmc-oa-opendata.s3.amazonaws.com/PMC12672650.1/41467_2025_66946_MOESM6_ESM.xlsx
+  locator: Supplementary Data 3, MC split rows 981, 1543 and 1718, columns A–S. Check
+    ReferenceMaps_normalized_data row 112 and SVM predictions row 59.
+  snapshot_sha256: 95f0a55f7e759e5f0ab46c3e99b8eb2c1f72bf9081db6542177c54b139a2bc0b
+  support: supports
+  summary: The means, standard deviations and counts of measured maps agree with Supplementary
+    Data 1. Only Pdc1 has a complete set of sedimented profiles and an SVM call among
+    these three. Its classifier score of 0.9938 and cytosolic recovery of 0.9317 are
+    distinct quantities.
+  accessed_at: '2026-12-28T08:46:06.401013Z'
+- evidence_id: acetoin-profile-raw-isozymes
+  kind: primary_source
+  reference: https://pmc-oa-opendata.s3.amazonaws.com/PMC12672650.1/41467_2025_66946_MOESM17_ESM.zip
+  locator: Supplementary Data 14, Steady State Maps, ProteinGroups_Yeast_Steady_State_Maps.txt
+    lines 192, 538 and 925 with header counted. Check majority IDs, peptide counts
+    and all six LFQ maps.
+  snapshot_sha256: f54c1f5f519732a75b35e86a7a9aa6f32e769968ac9671644f33ec3b1b020945
+  support: supports
+  summary: The Pdc1, Pdc5 and Pdc6 rows contain single accessions with 35, 5 and 1
+    unique peptides, respectively. Pdc5 has zero cytosolic intensity in map 1 and
+    zero sedimented intensities in map 5. For Pdc6 only maps 1, 2, 4 and 6 have signal,
+    all in the cytosolic fraction. Zero intensity is not proof of absence.
+  accessed_at: '2026-12-28T08:46:06.408985Z'
+- evidence_id: acetoin-profile-six-profiles
+  kind: primary_source
+  reference: https://pmc-oa-opendata.s3.amazonaws.com/PMC12672650.1/41467_2025_66946_MOESM17_ESM.zip
+  locator: Supplementary Data 14, Steady State Maps, domqc_settings, YeastMarkers
+    and AnalysedDatasets, 0/1 normalized data. Compare Supplementary Data 3 row 112.
+  snapshot_sha256: f54c1f5f519732a75b35e86a7a9aa6f32e769968ac9671644f33ec3b1b020945
+  support: supports
+  summary: The profile settings exclude the cytosol channel. The 36 Pdc1 normalized
+    values agree with division by each map’s six-fraction total. The paper separately
+    weights seven fractions by protein recovery for the cytosolic estimate. Raw intensity
+    ratios alone cannot reproduce that estimate.
+  accessed_at: '2026-12-28T08:46:06.414150Z'
+- evidence_id: acetoin-profile-classification-method
+  kind: primary_source
+  reference: https://pmc-oa-opendata.s3.amazonaws.com/PMC5494306.1/PMC5494306.1.xml
+  locator: Morgenstern et al., Figures 1 and 2, high-confidence set criteria and Table
+    S2 legend, parts A–C.
+  snapshot_sha256: ab2f9743a73c577a37e97da77ae21c372cd5b53414c489ea59706cc807c493f2
+  support: supports
+  summary: The filtered class 1 group required greater than 20% coverage and standard
+    deviation below 0.75. Subcellular profiling and the four-replicate purified versus
+    crude comparison have distinct depositions, PXD006128 and PXD006151. The experiments
+    do not measure acetoin.
+  accessed_at: '2026-12-28T08:46:06.414285Z'
+- evidence_id: acetoin-profile-fraction-control
+  kind: primary_source
+  reference: https://pmc-oa-opendata.s3.amazonaws.com/PMC5494306.1/mmc1.pdf
+  locator: Document S1, Figure S5A, third ratio panel, pp. 12–13, and Table S4A, third
+    block, p. 18.
+  snapshot_sha256: df6965a750e713388342d3af9b948647ad22b6f56b9e39c4fd3b8746dd1ad7e3
+  support: supports
+  summary: Figure S5A includes a Pdc6 ratio point. The separate Pdc6 entry at YGR087C
+    in Table S4A is in regular type. The caption reserves boldface for proteins selected
+    for additional experimental validation. The point does not by itself demonstrate
+    mitochondrial import.
+  accessed_at: '2026-12-28T08:46:06.426821Z'
+- evidence_id: acetoin-profile-third-table
+  kind: primary_source
+  reference: https://pmc-oa-opendata.s3.amazonaws.com/PMC5494306.1/mmc4.xlsx
+  locator: Table S3, Legend & Footnotes and High-confidence mito. proteome, A318–J318.
+  snapshot_sha256: c2dc382128a4338e01153f530b0544b9d0e0e16b20bc02039f114a97a44e6f1a
+  support: supports
+  summary: The list includes P26263 at YGR087C without a submitochondrial assignment.
+    Columns G through I give the same rounded whole-cell copy numbers as Table S2D
+    row 1506. These numbers are not copies within mitochondria.
+  accessed_at: '2026-12-28T08:46:06.426991Z'
+- evidence_id: acetoin-profile-precision
+  kind: primary_source
+  reference: PMID:28658629
+  locator: Table S2C H2210–K2210 and H2259–K2259, compared with Table S2B K3072–L3072
+    and K3191–L3191.
+  snapshot_sha256: 1792892f06a12d4e1c80644720d8f6fd9ec0c87be044224a914186946cdc60b5
+  support: supports
+  summary: For Pdc1 and Pdc5, column L also reproduces the sample standard deviation
+    of the four ratios, 0.43907 and 0.14372. Dividing by two gives the standard errors.
+    The site assignment does not depend on a significance test inferred from that
+    heading.
+  accessed_at: '2026-12-28T08:46:06.439111Z'
+- evidence_id: acetoin-profile-whole-cell
+  kind: primary_source
+  reference: PMID:28658629
+  locator: Table S2D row 1506, A–N and Table S2E row 1506, A–I. Compare Table S1 row
+    2638, AZ–BD.
+  snapshot_sha256: 1792892f06a12d4e1c80644720d8f6fd9ec0c87be044224a914186946cdc60b5
+  support: supports
+  summary: In the absolute quantification experiment Pdc6 has its own group 1588 with
+    eight unique peptides. The estimates round to 101, 106 and 487 copies per cell
+    on glucose, galactose and glycerol. The authors grade their accuracy as medium.
+    No compartment was assigned by these counts.
+  accessed_at: '2026-12-28T08:46:06.451481Z'
+- evidence_id: pdc-cycle-prep
+  kind: primary_source
+  reference: PMID:22300533
+  locator: Experimental procedures, overexpression and purification of YPDC variants.
+    References 22 (DOI 10.1021/bi002855u) and 24.
+  summary: The authors expressed yeast PDC in Escherichia coli BL21(DE3). The YPDC
+    reference protein carried a C-terminal His6 tag. Their purification citation includes
+    Liu et al. The article distinguishes this preparation from the substituted proteins.
+  snapshot_sha256: de054efb5d7c6bb4171539f4d18c8b839027e6e26926cb5f42135b27a8690c0d
+  support: supports
+  accessed_at: '2026-12-28T13:20:11.300479Z'
+- evidence_id: pdc-cycle-lineage
+  kind: primary_source
+  reference: PMID:17182735
+  locator: Materials and Methods, bacterial strains and plasmids and purification
+    of proteins. Reference 36 (DOI 10.1021/bi002855u).
+  summary: This laboratory identifies pET22b(+)-pdcI as its source of C-terminal His6
+    yeast PDC and cites the same Liu et al. preparation. This supports the Pdc1 assignment
+    by provenance. The complete sequence of the later assay sample remains unverified.
+  snapshot_sha256: 00923d610f76685f29842e20e9cb57ec96295e130ee2d48a56134c791daada85
+  support: supports
+  accessed_at: '2026-12-28T13:20:11.300479Z'
+- evidence_id: pdc-cycle-assay
+  kind: primary_source
+  reference: PMID:22300533
+  locator: Experimental procedures, determination of YPDC activity. Table 1, YPDC
+    row.
+  summary: The assay coupled acetaldehyde from pyruvate to alcohol dehydrogenase and
+    followed NADH loss at 340 nm with ThDP and Mg²⁺ present. Table 1 reports a turnover
+    number of 60 per second per subunit for YPDC.
+  snapshot_sha256: de054efb5d7c6bb4171539f4d18c8b839027e6e26926cb5f42135b27a8690c0d
+  support: supports
+  accessed_at: '2026-12-28T13:20:11.300479Z'
+- evidence_id: pdc-cycle-hill
+  kind: primary_source
+  reference: PMID:22300533
+  locator: Table 1, YPDC row and footnote d. Results, steady-state kinetics.
+  summary: The reference enzyme shows substrate activation with a Hill coefficient
+    of 1.88 ± 0.06 and half-maximal rate at 1.1 ± 0.2 mM pyruvate. The C221E/C222A
+    row is a prior double-mutant result.
+  snapshot_sha256: de054efb5d7c6bb4171539f4d18c8b839027e6e26926cb5f42135b27a8690c0d
+  support: supports
+  accessed_at: '2026-12-28T13:20:11.300479Z'
+- evidence_id: pdc-cycle-route
+  kind: primary_source
+  reference: PMID:22300533
+  locator: Introduction, first paragraph and discussion of Scheme 1A. Compare Discussion
+    on the 310 nm signal.
+  summary: The authors describe pyruvate addition to bound ThDP to give lactyl-ThDP,
+    decarboxylation to an enamine and formation of hydroxyethyl-ThDP before acetaldehyde
+    release. The cofactor participates throughout the catalytic cycle.
+  snapshot_sha256: de054efb5d7c6bb4171539f4d18c8b839027e6e26926cb5f42135b27a8690c0d
+  support: supports
+  accessed_at: '2026-12-28T13:20:11.300479Z'
+- evidence_id: pdc-cycle-nmr
+  kind: primary_source
+  reference: PMID:22300533
+  locator: Results, transient-state NMR paragraph for YPDC and Figure 8, bottom two
+    traces and caption. Compare Figure 9.
+  summary: The authors report lactyl-ThDP, hydroxyethyl-ThDP and ThDP after quenching
+    YPDC with pyruvate at 35 ms. They group hydroxyethyl-ThDP and enamine in the steady-state
+    interpretation. The 54.4% and 59% values in the upper traces belong to E51D and
+    E477Q.
+  snapshot_sha256: de054efb5d7c6bb4171539f4d18c8b839027e6e26926cb5f42135b27a8690c0d
+  support: supports
+  accessed_at: '2026-12-28T13:20:11.300479Z'
+- evidence_id: pdc-cycle-quench
+  kind: primary_source
+  reference: PMID:15888311
+  locator: Review, discussion of acid quenching and the E1 component of the Escherichia
+    coli pyruvate dehydrogenase complex near Figure 6.
+  summary: The review explains that acid quenching can convert enamine into hydroxyethyl-ThDP.
+    This example supplies a methodological caution for the yeast spectra. It does
+    not measure either intermediate in yeast.
+  snapshot_sha256: 2d8a15f47b222d9905dd11714c46105702abaa5fb6204faf2b43c9f3cab597b7
+  support: context_only
+  accessed_at: '2026-12-28T13:20:11.300479Z'
+- evidence_id: pdc-cycle-reverse
+  kind: primary_source
+  reference: PMID:19476485
+  locator: Figure 9 and adjacent text on mixing yeast PDC with acetaldehyde.
+  summary: The authors assign a signal near 310 nm after adding acetaldehyde to yeast
+    PDC to the iminopyrimidine form of hydroxyethyl-ThDP. They credit unpublished
+    observations. The reverse experiment gives neither a forward release rate nor
+    an isozyme assignment.
+  snapshot_sha256: be7b25fc3170bc49ee70697160f4d0b8f5d6a5dfeae66bc236d882f810abc08e
+  support: context_only
+  accessed_at: '2026-12-28T13:20:11.300479Z'
+- evidence_id: pdc-cycle-identity
+  kind: authority
+  reference: CHEBI:58939
+  locator: ChEBI 255, term CHEBI:58939, label, definition, chemrof:generalized_empirical_formula
+    and chemrof:charge.
+  summary: ChEBI defines the hydroxyethyl adduct as a dianion with formula C14H20N4O8P2S.
+    The specified charge describes the chosen formal representation. The entry does
+    not specify the configuration of the hydroxyethyl group.
+  snapshot_sha256: 268a6d196e4b038d75f87885c9fc0aa91a749604a1181c6a2b064847e09b3318
+  support: supports
+  accessed_at: '2026-12-28T13:20:11.300479Z'
+- evidence_id: pdc-cycle-balance
+  kind: authority
+  reference: CHEBI:58939
+  locator: ChEBI 255, formula and charge fields for CHEBI:58937, CHEBI:58939 and CHEBI:15343.
+  summary: The dianions of ThDP and hydroxyethyl-ThDP differ by C2H4O, the formula
+    of acetaldehyde. Regeneration of one ThDP with release of one acetaldehyde conserves
+    atoms and charge. This is a formal balance check.
+  snapshot_sha256: 268a6d196e4b038d75f87885c9fc0aa91a749604a1181c6a2b064847e09b3318
+  support: supports
+  accessed_at: '2026-12-28T13:20:11.300479Z'
+- evidence_id: pdc-cycle-site
+  kind: primary_source
+  reference: PMID:19246454
+  locator: Results, comparison of PYR–ScPDC D28A and E477Q structures around Table
+    1 and discussion of the regulatory site.
+  summary: The paper assigns pyruvate near Cys221 in both variants and near thiamine
+    diphosphate in D28A. It considers an equilibrium between covalent and noncovalent
+    binding at the regulatory site. The Kluyveromyces lactis complex used a substrate
+    analogue.
+  snapshot_sha256: 06182d62588fcfae1d3c878b066c8b5772e5758b7152e157834af161e89f1586
+  support: supports
+  accessed_at: '2026-12-28T13:20:11.300479Z'
+- evidence_id: pdc-cycle-d28
+  kind: database
+  reference: DOI:10.2210/pdb2vk1/pdb
+  locator: 2VK1, _atom_site, author chains A–D, Cys221 SG, TPP 600 C2, PYR 602 and
+    603 CA.
+  summary: Across the four D28A chains the mean separation of PYR 603 from Cys221
+    is 2.12 Å. A different ligand, PYR 602, lies a mean 1.69 Å from ThDP C2. The two
+    positions distinguish regulatory and catalytic sites.
+  snapshot_sha256: 04b95bc7c726cf5c075fc34a16e575f9e56770b22fb4d2114f044e8be7dcebe8
+  support: supports
+  accessed_at: '2026-12-28T13:20:11.300479Z'
+- evidence_id: pdc-cycle-e477
+  kind: database
+  reference: DOI:10.2210/pdb2vk8/pdb
+  locator: 2VK8, _chem_comp and _atom_site, chains A–D, Cys221 SG and 2OP 1566 CA.
+  summary: The E477Q model places 2OP at distances of 1.955–2.107 Å from Cys221. The
+    deposit names this component (2S)-2-hydroxypropanoic acid. The paper interprets
+    a pyruvate adduct here. The component code alone cannot establish pyruvate identity.
+  snapshot_sha256: 36e3dbfc317e405d16e356e29af02011a54a0446b5f8429f313bf1e1b7672e8c
+  support: context_only
+  accessed_at: '2026-12-28T13:20:11.300479Z'
+- evidence_id: pdc-cycle-early
+  kind: primary_source
+  reference: PMID:8180188
+  locator: MED abstract, C221S, C222S and double-substitution comparison.
+  summary: The authors report loss of substrate activation with C221S and retention
+    with C222S in yeast PDC. These comparisons concern particular substitutions. The
+    abstract does not establish the same response for every change at residue 221.
+  snapshot_sha256: 26f3003e0f4de991785cab09e4cf5ebf5b20113f32a8c5782426df55938414ae
+  support: context_only
+  accessed_at: '2026-12-28T13:20:11.300479Z'
+- evidence_id: pdc-cycle-late
+  kind: primary_source
+  reference: PMID:28170226
+  locator: MED abstract, steady-state and transient measurements of six variants including
+    C221A/C222A.
+  summary: The later study reports residual activation in all tested variants and
+    associates covalent binding with efficient activation. It distinguishes a faster
+    transition from an absolute requirement for the covalent bond.
+  snapshot_sha256: 87dc764509a165e7354d39558120a8f7366372ccffd6dd97e5e1808efa5a8107
+  support: context_only
+  accessed_at: '2026-12-28T13:20:11.300479Z'
+- evidence_id: pdc-cycle-kin
+  kind: primary_source
+  reference: PMID:11412092
+  locator: MED abstract, kinetic interpretation of D28 and E477 variants.
+  summary: The authors interpret the variant data as compatible with catalysis by
+    enzyme that has yet to undergo substrate activation. The proposed kinetic model
+    allows more than one catalytic route.
+  snapshot_sha256: 117fcc8f0b1553a825ea82ffcaf30d783398a4e9689d8ae8c45d4d2a836b39a0
+  support: context_only
+  accessed_at: '2026-12-28T13:20:11.300479Z'
+- evidence_id: pdc-cycle-pur1
+  kind: primary_source
+  reference: PMID:23423327
+  locator: pp. 9442–9445, purified proteins, Figure 2 and Table 2, ScPDC1.
+  summary: Purified Pdc1 showed a sigmoidal response to pyruvate with a Hill coefficient
+    of 1.9. The authors interpret the response as substrate activation during decarboxylation.
+    The assay coupled acetaldehyde reduction to NADH loss.
+  snapshot_sha256: 2a92135b12348d6d19d5202bf2275c1e66b7c3e71ab53662fda76f0c053c9b47
+  support: supports
+  accessed_at: '2026-12-28T13:20:11.300479Z'
+- evidence_id: pdc-cycle-ext1
+  kind: primary_source
+  reference: PMID:22904058
+  locator: pp. 7542–7543, pyruvate assay and Table 4, IMZ030, footnote a.
+  summary: An independent extract expressing untagged Pdc1 gave a Hill coefficient
+    of 1.9 ± 0.1 for pyruvate. The authors used a separate fit for the Michaelis constant
+    and maximum rate. The extract measurement does not locate a regulatory site.
+  snapshot_sha256: 5f7829f14a79f652d43ec10a4fd6ad1f8cf5c5a1367232276bc31c80de8c2247
+  support: supports
+  accessed_at: '2026-12-28T13:20:11.300479Z'
+- evidence_id: pdc-cycle-pur5
+  kind: primary_source
+  reference: PMID:23423327
+  locator: pp. 9442–9445, purified proteins, Figure 2 and Table 2, ScPDC5.
+  summary: Purified Pdc5 showed a sigmoidal response to pyruvate with a Hill coefficient
+    of 1.6. The authors interpret the response as substrate activation during decarboxylation.
+    The assay coupled acetaldehyde reduction to NADH loss.
+  snapshot_sha256: 2a92135b12348d6d19d5202bf2275c1e66b7c3e71ab53662fda76f0c053c9b47
+  support: supports
+  accessed_at: '2026-12-28T13:20:11.300479Z'
+- evidence_id: pdc-cycle-ext5
+  kind: primary_source
+  reference: PMID:22904058
+  locator: pp. 7542–7543, pyruvate assay and Table 4, IMZ024, footnote a.
+  summary: An independent extract expressing untagged Pdc5 gave a Hill coefficient
+    of 2.3 ± 0.2 for pyruvate. The authors used a separate fit for the Michaelis constant
+    and maximum rate. The extract measurement does not locate a regulatory site.
+  snapshot_sha256: 5f7829f14a79f652d43ec10a4fd6ad1f8cf5c5a1367232276bc31c80de8c2247
+  support: supports
+  accessed_at: '2026-12-28T13:20:11.300479Z'
+- evidence_id: pdc-cycle-pur6
+  kind: primary_source
+  reference: PMID:23423327
+  locator: pp. 9442–9445, purified proteins, Figure 2 and Table 2, ScPDC6.
+  summary: Purified Pdc6 showed a sigmoidal response to pyruvate with a Hill coefficient
+    of 1.7. The authors interpret the response as substrate activation during decarboxylation.
+    The assay coupled acetaldehyde reduction to NADH loss.
+  snapshot_sha256: 2a92135b12348d6d19d5202bf2275c1e66b7c3e71ab53662fda76f0c053c9b47
+  support: supports
+  accessed_at: '2026-12-28T13:20:11.300479Z'
+- evidence_id: pdc-cycle-ext6
+  kind: primary_source
+  reference: PMID:22904058
+  locator: pp. 7542–7543, pyruvate assay and Table 4, IMZ031, footnote a.
+  summary: An independent extract expressing untagged Pdc6 gave a Hill coefficient
+    of 2.2 ± 0.1 for pyruvate. The authors used a separate fit for the Michaelis constant
+    and maximum rate. The extract measurement does not locate a regulatory site.
+  snapshot_sha256: 5f7829f14a79f652d43ec10a4fd6ad1f8cf5c5a1367232276bc31c80de8c2247
+  support: supports
+  accessed_at: '2026-12-28T13:20:11.300479Z'
+- evidence_id: pdc-cycle-pyr
+  kind: authority
+  reference: RHEA:45484
+  locator: Rhea RDF, 45485/rh:substrates → 45484_L/rh:contains1 → Participant_45484_compound_3719/rh:compound
+    → Compound_3719.
+  summary: Rhea 45485 specifies pyruvate (CHEBI:15361) as a substrate with coefficient
+    1.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  accessed_at: '2026-12-28T13:20:11.300479Z'
+- evidence_id: pdc-cycle-hyd
+  kind: authority
+  reference: RHEA:45484
+  locator: Rhea RDF, 45485/rh:substrates → 45484_L/rh:contains1 → Participant_45484_compound_3249/rh:compound
+    → Compound_3249.
+  summary: Rhea 45485 specifies H(+) (CHEBI:15378) as a substrate with coefficient
+    1.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  accessed_at: '2026-12-28T13:20:11.300479Z'
+- evidence_id: pdc-cycle-ald
+  kind: authority
+  reference: RHEA:45484
+  locator: Rhea RDF, 45485/rh:products → 45484_R/rh:contains1 → Participant_45484_compound_3952/rh:compound
+    → Compound_3952.
+  summary: Rhea 45485 specifies acetaldehyde (CHEBI:15343) as a product with coefficient
+    1.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  accessed_at: '2026-12-28T13:20:11.300479Z'
+- evidence_id: pdc-cycle-gas
+  kind: authority
+  reference: RHEA:45484
+  locator: Rhea RDF, 45485/rh:products → 45484_R/rh:contains1 → Participant_45484_compound_4391/rh:compound
+    → Compound_4391.
+  summary: Rhea 45485 specifies CO2 (CHEBI:16526) as a product with coefficient 1.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  accessed_at: '2026-12-28T13:20:11.300479Z'
+- evidence_id: pdc-cycle-mixed-variants
+  kind: primary_source
+  reference: PMID:17083961
+  locator: PMC1702321, author manuscript, sections 2.4 and 3.2, Figures 5–6 and Table
+    1 discussion.
+  summary: The E477Q and D28A acetoin assays included acetaldehyde and started with
+    pyruvate. Product identification included GC-MS and proton NMR. A wild-type yield
+    appears in the introductory discussion. The variant results leave the five native
+    isozyme assignments open.
+  snapshot_sha256: 5ce89157b0b6957d5b33f6dc7ad463d33d9106957a1a9f629673115a2ea92fbb
+  support: context_only
+  accessed_at: '2026-12-28T13:20:11.300479Z'
+- evidence_id: pdc-cycle-different-product
+  kind: primary_source
+  reference: PMID:26022970
+  locator: MED abstract, stated objective and product in the pdc-null background.
+  summary: The altered Pdc1 experiment measured phenylacetylcarbinol. Its outcome
+    does not resolve acetoin production by an individual isozyme.
+  snapshot_sha256: af997889119673f3e7d42e1cb404501ac8b0baecffec581d80061c87fb0b0716
+  support: context_only
+  accessed_at: '2026-12-28T13:20:11.300479Z'
+- evidence_id: pdc-cycle-two-readouts
+  kind: primary_source
+  reference: PMID:11327837
+  locator: MED abstract, C221A/C222A steady-state and progress-curve observations.
+  summary: The authors describe loss of the steady-state activation signature in C221A/C222A
+    and a lag in progress curves. The later variant study reports residual activation.
+    These results caution against declaring activity or activation absolutely dependent
+    on a single bond.
+  snapshot_sha256: 16f2cd554f1acf83e3cec0059956482bbabfee8b83a2c5e4c214f2fec7a0ff88
+  support: context_only
+  accessed_at: '2026-12-28T13:20:11.300479Z'
+- evidence_id: pdc-cycle-order
+  kind: primary_source
+  reference: PMID:11900538
+  locator: MED abstract, transitions in wild-type yeast PDC and E477Q.
+  summary: The authors distinguish two transitions and propose that regulatory and
+    active-site binding can occur in either order. An effect of added acetaldehyde
+    on conformation is insufficient to establish formation of acetoin from two acetaldehydes.
+  snapshot_sha256: 34e6f02063a65ea6088a6f6cbff6f99ab7d5dbc079912fa06d45e1abd3291eb7
+  support: context_only
+  accessed_at: '2026-12-28T13:20:11.300479Z'
+- evidence_id: pdc-cycle-histidine
+  kind: primary_source
+  reference: PMID:9477949
+  locator: MED abstract, Hill coefficients in the H92 substitution series.
+  summary: Substituting glycine, alanine or cysteine for H92 reduced the reported
+    Hill coefficient from 2.0 to 1.2–1.3. These measurements support a change in the
+    response to substrate and provide no assay of the two acetoin routes.
+  snapshot_sha256: ada5d4497504a945eebb944a46e5200cbc1a655f9da715f894cfbf3ae1dd1444
+  support: context_only
+  accessed_at: '2026-12-28T13:20:11.300479Z'
+- evidence_id: acetoin-control-construct
+  kind: primary_source
+  reference: PMID:11412091 https://doi.org/10.1021/bi002856m
+  locator: p. 7370, Enzyme Purification, WT and E477Q
+  summary: The recombinant wild type and E477Q each carried a C-terminal His₆ tag.
+    Both came from E. coli BL21 and underwent metal affinity purification. The article
+    does not report complete sequences for the preparations used in the assays.
+  snapshot_sha256: 2678182e685e669ded8624acb4222489c2c7fe2eddc12205e954d1cd7bc3c210
+  support: supports
+  accessed_at: '2026-12-28T23:53:14.682038Z'
+- evidence_id: acetoin-control-d28prep
+  kind: primary_source
+  reference: PMID:11412091 https://doi.org/10.1021/bi002856m
+  locator: p. 7370, Enzyme Purification, D28A and D28N
+  summary: The authors expressed both Asp28 variants in E. coli BL21 and purified
+    them by salt fractionation and anion exchange. They describe the C-terminal His₆
+    tag specifically for wild type and E477Q.
+  snapshot_sha256: 2678182e685e669ded8624acb4222489c2c7fe2eddc12205e954d1cd7bc3c210
+  support: supports
+  accessed_at: '2026-12-28T23:53:14.682038Z'
+- evidence_id: acetoin-control-assays
+  kind: primary_source
+  reference: PMID:11412091 https://doi.org/10.1021/bi002856m
+  locator: pp. 7370–7371, YPDC Assays and p. 7373, Studies of Acetolactate Production
+  summary: Different coupled assays followed acetaldehyde and acetoin. For acetoin,
+    butanediol dehydrogenase coupled product reduction to NADH loss. Adding acetolactate
+    decarboxylase allowed the authors to estimate acetolactate by subtraction.
+  snapshot_sha256: 2678182e685e669ded8624acb4222489c2c7fe2eddc12205e954d1cd7bc3c210
+  support: context_only
+  accessed_at: '2026-12-28T23:53:14.682038Z'
+- evidence_id: acetoin-control-omission
+  kind: primary_source
+  reference: PMID:11412091 https://doi.org/10.1021/bi002856m
+  locator: p. 7372, Results, final sentence on acetoin production before Figure 4
+    on p. 7373
+  summary: The authors report no measurable acetoin without pyruvate for wild-type
+    yeast PDC, E477Q or D28A. They do not include D28N in that statement. The result
+    concerns these preparations under the assay conditions and supplies no numerical
+    upper bound.
+  snapshot_sha256: 2678182e685e669ded8624acb4222489c2c7fe2eddc12205e954d1cd7bc3c210
+  support: supports
+  accessed_at: '2026-12-28T23:53:14.682038Z'
+- evidence_id: acetoin-control-sensitivity
+  kind: primary_source
+  reference: PMID:11412091 https://doi.org/10.1021/bi002856m
+  locator: p. 7373, Studies of Acetolactate Production, wild type at pH 5.1
+  summary: The authors place a possible wild-type acetolactate rate of 0.01 unit/mg
+    at the sensitivity limit. That estimate concerns the difference between two assays.
+    It cannot set a detection threshold for acetoin when pyruvate was omitted.
+  snapshot_sha256: 2678182e685e669ded8624acb4222489c2c7fe2eddc12205e954d1cd7bc3c210
+  support: context_only
+  accessed_at: '2026-12-28T23:53:14.682038Z'
+- evidence_id: acetoin-control-lag
+  kind: primary_source
+  reference: PMID:11412091 https://doi.org/10.1021/bi002856m
+  locator: p. 7375, Discussion, Acetoin Production by Wild-Type YPDC and Its Variants
+  summary: With pyruvate present, more wild-type enzyme shortened the delay before
+    acetoin appeared. Added acetaldehyde eliminated it. The authors describe these
+    circular dichroism traces without showing them. They attribute the delay to accumulation
+    of acetaldehyde.
+  snapshot_sha256: 2678182e685e669ded8624acb4222489c2c7fe2eddc12205e954d1cd7bc3c210
+  support: supports
+  accessed_at: '2026-12-28T23:53:14.682038Z'
+- evidence_id: acetoin-control-wtKm
+  kind: primary_source
+  reference: PMID:11412091 https://doi.org/10.1021/bi002856m
+  locator: p. 7372, Table 2 notes a and b and pp. 7375–7376, Discussion of wild-type
+    rates
+  summary: Rapid acetaldehyde production prevented a direct determination of its apparent
+    Km for wild-type acetoin formation. The estimate of about 5 mM assumes constant
+    acetaldehyde accumulation. The authors caution that the actual value could be
+    lower.
+  snapshot_sha256: 2678182e685e669ded8624acb4222489c2c7fe2eddc12205e954d1cd7bc3c210
+  support: supports
+  accessed_at: '2026-12-28T23:53:14.682038Z'
+- evidence_id: acetoin-control-e477response
+  kind: primary_source
+  reference: PMID:11412091 https://doi.org/10.1021/bi002856m
+  locator: pp. 7371–7372, Results and Figure 2A–B, E477Q
+  summary: Adding acetaldehyde during pyruvate turnover increased the E477Q acetoin
+    rate about 54-fold. The authors report only about a 10% increase for wild type.
+    The E477Q acetaldehyde series in Figure 2A retained pyruvate and the pyruvate
+    series in Figure 2B retained acetaldehyde.
+  snapshot_sha256: 2678182e685e669ded8624acb4222489c2c7fe2eddc12205e954d1cd7bc3c210
+  support: supports
+  accessed_at: '2026-12-28T23:53:14.682038Z'
+- evidence_id: acetoin-control-e477cd
+  kind: primary_source
+  reference: PMID:11412091 https://doi.org/10.1021/bi002856m
+  locator: p. 7373, Figure 4 and Results on circular dichroism
+  summary: Adding pyruvate to E477Q and acetaldehyde produced a negative circular
+    dichroism signal assigned to acetoin. The signal persisted after heating. The
+    separate acetolactate signal from Asp28 variants changed on heating.
+  snapshot_sha256: 2678182e685e669ded8624acb4222489c2c7fe2eddc12205e954d1cd7bc3c210
+  support: supports
+  accessed_at: '2026-12-28T23:53:14.682038Z'
+- evidence_id: acetoin-control-d28a
+  kind: primary_source
+  reference: PMID:11412091 https://doi.org/10.1021/bi002856m
+  locator: pp. 7372–7373, Results on D28A and Figure 3A–B
+  summary: D28A formed acetoin as added acetaldehyde increased at fixed pyruvate.
+    With acetaldehyde present, the pyruvate series showed a rising rate followed by
+    a decline. The figure distinguishes acetoin, acetolactate and acetaldehyde formation.
+  snapshot_sha256: 2678182e685e669ded8624acb4222489c2c7fe2eddc12205e954d1cd7bc3c210
+  support: supports
+  accessed_at: '2026-12-28T23:53:14.682038Z'
+- evidence_id: acetoin-control-inhibition
+  kind: primary_source
+  reference: PMID:11412091 https://doi.org/10.1021/bi002856m
+  locator: p. 7372, Table 2, pyruvate dependence of D28A acetoin formation and Results
+    for Figure 3B
+  summary: The D28A acetoin rate increased at low pyruvate and declined at higher
+    pyruvate. The fit gives a half-saturation concentration of 0.96 mM and an inhibition
+    constant near 12 mM. The residual rate stayed above zero. These values describe
+    a kinetic fit to this variant.
+  snapshot_sha256: 2678182e685e669ded8624acb4222489c2c7fe2eddc12205e954d1cd7bc3c210
+  support: supports
+  accessed_at: '2026-12-28T23:53:14.682038Z'
+- evidence_id: acetoin-control-d28n
+  kind: primary_source
+  reference: PMID:11412091 https://doi.org/10.1021/bi002856m
+  locator: p. 7372, Table 1 footnote c and Results on D28N
+  summary: D28N also formed acetoin with both substrates. Its acetoin row used a different
+    pyruvate concentration from the table heading. The reported substrate inhibition
+    did not permit a reliable limiting rate at high pyruvate. D28N was a separate
+    preparation from D28A.
+  snapshot_sha256: 2678182e685e669ded8624acb4222489c2c7fe2eddc12205e954d1cd7bc3c210
+  support: context_only
+  accessed_at: '2026-12-28T23:53:14.682038Z'
+- evidence_id: acetoin-control-contrast
+  kind: primary_source
+  reference: PMID:11412091 https://doi.org/10.1021/bi002856m
+  locator: pp. 7373–7374, Studies of Acetolactate Production and Figure 5
+  summary: D28A and D28N produced substantial acetolactate as well as acetoin. The
+    authors report no detectable acetolactate with E477Q in the pH range tested. Heating
+    the Asp28 products could convert acetolactate into racemic acetoin.
+  snapshot_sha256: 2678182e685e669ded8624acb4222489c2c7fe2eddc12205e954d1cd7bc3c210
+  support: context_only
+  accessed_at: '2026-12-28T23:53:14.682038Z'
+- evidence_id: acetoin-control-standard
+  kind: primary_source
+  reference: PMID:11412091 https://doi.org/10.1021/bi002856m
+  locator: p. 7371, circular dichroism methods and p. 7374, Table 3
+  summary: The authors calibrated acetoin ellipticity by assuming 50% enantiomeric
+    excess for wild type at pH 6.0. The wild-type entry of 50.00% in Table 3 is therefore
+    a calibration point. It cannot independently confirm the stereochemical composition
+    of a brewery preparation.
+  snapshot_sha256: 2678182e685e669ded8624acb4222489c2c7fe2eddc12205e954d1cd7bc3c210
+  support: context_only
+  accessed_at: '2026-12-28T23:53:14.682038Z'
+- evidence_id: acetoin-control-chiral
+  kind: primary_source
+  reference: PMID:11412091 https://doi.org/10.1021/bi002856m
+  locator: p. 7374, Table 3, acetoin column at pH 6.0 and abstract
+  summary: The paper assigns the excess to the R enantiomer. Relative to the assumed
+    wild-type value of 50%, the authors estimated 65.76% for E477Q, 63.86% for D28A
+    and 53.52% for D28N at pH 6.0. All four values describe mixtures.
+  snapshot_sha256: 2678182e685e669ded8624acb4222489c2c7fe2eddc12205e954d1cd7bc3c210
+  support: context_only
+  accessed_at: '2026-12-28T23:53:14.682038Z'
+- evidence_id: acetoin-control-partition
+  kind: primary_source
+  reference: PMID:11412091 https://doi.org/10.1021/bi002856m
+  locator: pp. 7375 and 7379, Discussion of acetoin formation and post-decarboxylation
+    rates
+  summary: The authors propose that the enamine formed after carbon dioxide loss can
+    react with acetaldehyde to give acetoin. The E477Q rate comparison supports a
+    slow step after decarboxylation on the acetaldehyde branch. The comparison does
+    not time individual steps in wild type.
+  snapshot_sha256: 2678182e685e669ded8624acb4222489c2c7fe2eddc12205e954d1cd7bc3c210
+  support: supports
+  accessed_at: '2026-12-28T23:53:14.682038Z'
+- evidence_id: acetoin-control-companion
+  kind: primary_source
+  reference: PMID:11412090 https://pubmed.ncbi.nlm.nih.gov/11412090/
+  locator: Abstract, substitutions and exchange at C2
+  summary: The companion yeast decarboxylase study lists D28A and E477Q among four
+    active-site substitutions. It reports altered kinetic constants without a detectable
+    change in C2 hydrogen exchange for those two variants. It does not list D28N among
+    the four.
+  snapshot_sha256: 7adb589a4e02f96ad8d03e51967916dec29eb59be867faaf963165ef56242765
+  support: context_only
+  accessed_at: '2026-12-28T23:53:14.682038Z'
+- evidence_id: acetoin-control-abstract
+  kind: primary_source
+  reference: PMID:11412091 https://pubmed.ncbi.nlm.nih.gov/11412091/
+  locator: Indexed abstract, carboligation products and variant rate comparison.
+  summary: The abstract distinguishes acetoin from acetolactate and compares E477Q,
+    D28A and D28N. It reports higher acetoin rates for E477Q and D28N than for wild
+    type. The omission result comes from the Results section of this same paper.
+  snapshot_sha256: fb73e548399f8abb6aa0bd689963a71dfc86bb898be840843f6c138a243deff7
+  support: context_only
+  accessed_at: '2026-12-28T23:53:14.682038Z'
+- evidence_id: acetoin-pool-branch
+  kind: primary_source
+  reference: PMID:17083961 https://pmc.ncbi.nlm.nih.gov/articles/PMC1702321/
+  locator: Baykal et al., Figure 1, arrows from the enamine and labels beneath the
+    products.
+  summary: In the proposed mechanism the ThDP-bound enamine adds to acetaldehyde to
+    give acetoin. Addition to a second pyruvate gives acetolactate. Protonation of
+    the enamine instead leads toward acetaldehyde release.
+  snapshot_sha256: 5ce89157b0b6957d5b33f6dc7ad463d33d9106957a1a9f629673115a2ea92fbb
+  support: context_only
+  accessed_at: '2026-12-29T08:02:49.278693Z'
+- evidence_id: acetoin-pool-start
+  kind: primary_source
+  reference: PMID:17083961 https://pmc.ncbi.nlm.nih.gov/articles/PMC1702321/
+  locator: Section 2.4, first and last sentences for the yeast variants and initiation
+    of acetoin formation.
+  summary: The D28A and E477Q yeast enzymes were supplied with 100 mM acetaldehyde,
+    MgCl₂ and thiamine diphosphate at pH 6.0. Addition of 20 mM pyruvate started the
+    assay. These measurements cannot establish condensation of acetaldehyde alone.
+  snapshot_sha256: 5ce89157b0b6957d5b33f6dc7ad463d33d9106957a1a9f629673115a2ea92fbb
+  support: supports
+  accessed_at: '2026-12-29T08:02:49.278693Z'
+- evidence_id: acetoin-pool-dprep
+  kind: primary_source
+  reference: PMID:17083961 https://pmc.ncbi.nlm.nih.gov/articles/PMC1702321/
+  locator: Sections 2.4 and 2.8, D28A concentration and preparation.
+  summary: The yeast D28A preparation was present at 3.35 mg/mL. The authors refer
+    to an earlier purification protocol for this variant. They explicitly describe
+    a His₆ tag for E477Q only among the two yeast preparations.
+  snapshot_sha256: 5ce89157b0b6957d5b33f6dc7ad463d33d9106957a1a9f629673115a2ea92fbb
+  support: supports
+  accessed_at: '2026-12-29T08:02:49.278693Z'
+- evidence_id: acetoin-pool-eprep
+  kind: primary_source
+  reference: PMID:17083961 https://pmc.ncbi.nlm.nih.gov/articles/PMC1702321/
+  locator: Sections 2.4 and 2.8, E477Q concentration and purification.
+  summary: The yeast E477Q preparation carried a C-terminal His₆ tag and was purified
+    on Talon resin. Its assay concentration was 0.24 mg/mL. The D28A comparison used
+    a different protein concentration.
+  snapshot_sha256: 5ce89157b0b6957d5b33f6dc7ad463d33d9106957a1a9f629673115a2ea92fbb
+  support: supports
+  accessed_at: '2026-12-29T08:02:49.278693Z'
+- evidence_id: acetoin-pool-ident
+  kind: primary_source
+  reference: PMID:17083961 https://pmc.ncbi.nlm.nih.gov/articles/PMC1702321/
+  locator: Section 3.2, opening paragraph and Figure 5, curves a–d.
+  summary: The authors confirmed acetoin by GC-MS and proton NMR. The D28A and E477Q
+    traces c and d show negative circular dichroism near 278 nm, assigned to an excess
+    of R-acetoin. The two positive traces belong to bacterial E1 variants.
+  snapshot_sha256: 5ce89157b0b6957d5b33f6dc7ad463d33d9106957a1a9f629673115a2ea92fbb
+  support: supports
+  accessed_at: '2026-12-29T08:02:49.278693Z'
+- evidence_id: acetoin-pool-dgc
+  kind: primary_source
+  reference: PMID:17083961 https://pmc.ncbi.nlm.nih.gov/articles/PMC1702321/
+  locator: Section 3.2 and Table 1, YPDC-D28A row, Acetoin column and footnotes a
+    and b.
+  summary: The authors report 68% acetoin yield for D28A and 88% enantiomeric excess
+    in favor of R-acetoin by chiral gas chromatography. Table 1 reports the yield
+    in parentheses. The chromatograms in Figure 6 omit D28A.
+  snapshot_sha256: 5ce89157b0b6957d5b33f6dc7ad463d33d9106957a1a9f629673115a2ea92fbb
+  support: supports
+  accessed_at: '2026-12-29T08:02:49.278693Z'
+- evidence_id: acetoin-pool-egc
+  kind: primary_source
+  reference: PMID:17083961 https://pmc.ncbi.nlm.nih.gov/articles/PMC1702321/
+  locator: Section 3.2, Table 1, YPDC-E477Q Acetoin column, and Figure 6, middle trace.
+  summary: The authors report 98% acetoin yield and 94% R enantiomeric excess for
+    E477Q. In Figure 6 the yeast preparation gives a larger R peak than S peak. The
+    racemic reference and the bacterial E636Q comparison occupy separate traces.
+  snapshot_sha256: 5ce89157b0b6957d5b33f6dc7ad463d33d9106957a1a9f629673115a2ea92fbb
+  support: supports
+  accessed_at: '2026-12-29T08:02:49.278693Z'
+- evidence_id: acetoin-pool-split
+  kind: primary_source
+  reference: PMID:17083961 https://pmc.ncbi.nlm.nih.gov/articles/PMC1702321/
+  locator: Section 3.2, paragraph after Table 1, D28A proton NMR comparison.
+  summary: With both substrates present the authors found a 30 to 70 molar ratio of
+    acetolactate to acetoin for D28A. They suggest diversion to acetolactate helps
+    explain the lower acetoin yield. The ratio compares the amounts of two different
+    products.
+  snapshot_sha256: 5ce89157b0b6957d5b33f6dc7ad463d33d9106957a1a9f629673115a2ea92fbb
+  support: supports
+  accessed_at: '2026-12-29T08:02:49.278693Z'
+- evidence_id: acetoin-pool-heat
+  kind: primary_source
+  reference: PMID:17083961 https://pmc.ncbi.nlm.nih.gov/articles/PMC1702321/
+  locator: Section 3.3, opening discussion of acetolactate stability and circular
+    dichroism.
+  summary: The authors report conversion of heated acetolactate to racemic acetoin.
+    They estimated acetolactate enantiomeric excess from circular dichroism. Its thermal
+    behavior limits interpretation of an acetoin signal without product controls.
+  snapshot_sha256: 5ce89157b0b6957d5b33f6dc7ad463d33d9106957a1a9f629673115a2ea92fbb
+  support: context_only
+  accessed_at: '2026-12-29T08:02:49.278693Z'
+- evidence_id: acetoin-pool-loss
+  kind: primary_source
+  reference: PMID:33881948 https://pubmed.ncbi.nlm.nih.gov/33881948/
+  locator: Europe PMC MED 33881948, resultList.result[0].abstractText, H14 and H14-02
+    comparison.
+  summary: In H14-02, lacking PDC1 and PDC5, Zhang et al. report a 40.91% drop in
+    total pyruvate decarboxylase activity and a 12.79-fold increase in acetoin concentration
+    relative to H14. The abstract reports similar trends in the second haploid background.
+  snapshot_sha256: 6fd8794c3709ab97cc06165c26ad6e9de6f43e7c05742860709706e2247b5dd5
+  support: context_only
+  accessed_at: '2026-12-29T08:02:49.278693Z'
+- evidence_id: acetoin-pool-diol
+  kind: primary_source
+  reference: PMID:33881948 https://pubmed.ncbi.nlm.nih.gov/33881948/
+  locator: Europe PMC MED 33881948, resultList.result[0].abstractText, final product
+    comparisons.
+  summary: The H14 parent yielded very little 2,3-butanediol. The double deletion
+    strain H14-02 contained 1.420 ± 0.063 g/L of this diol. The abstract does not
+    separate acetoin formation from its subsequent conversion or report a Pdc6 product
+    assay.
+  snapshot_sha256: 6fd8794c3709ab97cc06165c26ad6e9de6f43e7c05742860709706e2247b5dd5
+  support: context_only
+  accessed_at: '2026-12-29T08:02:49.278693Z'
+- evidence_id: acetoin-pool-drain
+  kind: primary_source
+  reference: PMID:19966022 https://pubmed.ncbi.nlm.nih.gov/19966022/
+  locator: Europe PMC MED 19966022, resultList.result[0].abstractText, BDH1 and BDH2
+    deletions.
+  summary: Loss of BDH1 increased acetoin and decreased 2,3-butanediol in two yeast
+    strains under two growth conditions. The authors found no significant change in
+    either pool after loss of BDH2. Acetoin concentration therefore depends on the
+    enzymes that consume it.
+  snapshot_sha256: 83c4cc7ea6a913fb596cf9404e8d4a7cb4dfffddcb0402d11bfdf17002ac8340
+  support: context_only
+  accessed_at: '2026-12-29T08:02:49.278693Z'
+- evidence_id: acetoin-pool-alternative
+  kind: primary_source
+  reference: PMID:2180695 https://pubmed.ncbi.nlm.nih.gov/2180695/
+  locator: Europe PMC MED 2180695, resultList.result[0].abstractText, initial separation
+    and product assignments.
+  summary: Two NADPH-dependent enzymes purified from the cytosolic fraction of baker’s
+    yeast reduced diacetyl to different acetoin enantiomers. One formed R-acetoin
+    and the other S-acetoin. Neither activity was assigned to a PDC gene.
+  snapshot_sha256: 2143305ebd0ce55421dc90d102523ef8c15e47e81374e88043a4dc18e5ca4cbc
+  support: context_only
+  accessed_at: '2026-12-29T08:02:49.278693Z'
+- evidence_id: acetoin-pool-wine
+  kind: primary_source
+  reference: PMID:19329666 https://pubmed.ncbi.nlm.nih.gov/19329666/
+  locator: Europe PMC MED 19329666, resultList.result[0].abstractText, comparison
+    of native and altered Bdh1.
+  summary: In a glycerol-overproducing wine strain, Ehsani et al. attributed conversion
+    of 85 to 90% of accumulated acetoin to 2,3-butanediol to increased levels of native
+    or altered Bdh1. This separate background cannot quantify acetoin consumption
+    in H14-02.
+  snapshot_sha256: 212516f676ad7acdc5ef33bb09cf8f355e0b32b5e8f968a205e9ed5c7cc93681
+  support: context_only
+  accessed_at: '2026-12-29T08:02:49.278693Z'
+assessments:
+- assessment_id: current-scope
+  area: graph
+  topic: Microbial pathway identity and current graph
+  outcome: supported
+  summary: The yeast record retains 124 edges, 38 predictions and a two-stage model
+    of pyruvate decarboxylation. The ten revised edges distinguish product identity,
+    enantiomeric excess, yield and cellular accumulation. The graph leaves acetoin
+    stereochemistry unspecified because both yeast variants produced mixtures.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-440
+  evidence_ids:
+  - native
+  - acetoin-profile-pdc6-soluble
+  - acetoin-profile-design
+  - acetoin-profile-release
+  - acetoin-profile-supernatant
+  - acetoin-profile-ratio
+  - acetoin-profile-classification
+  - acetoin-profile-pdc1-soluble
+  - acetoin-profile-group
+  - acetoin-profile-depleted
+  - acetoin-profile-pdc5-soluble
+  - acetoin-profile-marker
+  - acetoin-profile-identity
+  - acetoin-profile-dispersion
+  - acetoin-profile-marker-list
+  - acetoin-profile-linked-pools
+  - acetoin-profile-raw-isozymes
+  - acetoin-profile-six-profiles
+  - acetoin-profile-classification-method
+  - acetoin-profile-fraction-control
+  - acetoin-profile-third-table
+  - acetoin-profile-precision
+  - acetoin-profile-whole-cell
+  - pdc-cycle-prep
+  - pdc-cycle-lineage
+  - pdc-cycle-assay
+  - pdc-cycle-hill
+  - pdc-cycle-route
+  - pdc-cycle-nmr
+  - pdc-cycle-quench
+  - pdc-cycle-reverse
+  - pdc-cycle-identity
+  - pdc-cycle-balance
+  - pdc-cycle-site
+  - pdc-cycle-d28
+  - pdc-cycle-e477
+  - pdc-cycle-early
+  - pdc-cycle-late
+  - pdc-cycle-kin
+  - pdc-cycle-pur1
+  - pdc-cycle-ext1
+  - pdc-cycle-pur5
+  - pdc-cycle-ext5
+  - pdc-cycle-pur6
+  - pdc-cycle-ext6
+  - pdc-cycle-pyr
+  - pdc-cycle-hyd
+  - pdc-cycle-ald
+  - pdc-cycle-gas
+  - pdc-cycle-mixed-variants
+  - pdc-cycle-different-product
+  - pdc-cycle-two-readouts
+  - pdc-cycle-order
+  - pdc-cycle-histidine
+  - acetoin-control-construct
+  - acetoin-control-d28prep
+  - acetoin-control-assays
+  - acetoin-control-omission
+  - acetoin-control-sensitivity
+  - acetoin-control-lag
+  - acetoin-control-wtKm
+  - acetoin-control-e477response
+  - acetoin-control-e477cd
+  - acetoin-control-d28a
+  - acetoin-control-inhibition
+  - acetoin-control-d28n
+  - acetoin-control-contrast
+  - acetoin-control-standard
+  - acetoin-control-chiral
+  - acetoin-control-partition
+  - acetoin-control-companion
+  - acetoin-control-abstract
+  - acetoin-pool-branch
+  - acetoin-pool-start
+  - acetoin-pool-dprep
+  - acetoin-pool-eprep
+  - acetoin-pool-ident
+  - acetoin-pool-dgc
+  - acetoin-pool-egc
+  - acetoin-pool-split
+  - acetoin-pool-heat
+  - acetoin-pool-loss
+  - acetoin-pool-diol
+  - acetoin-pool-drain
+  - acetoin-pool-alternative
+  - acetoin-pool-wine
+- assessment_id: source-specific-support
+  area: evidence
+  topic: Claim-specific source support and causal interpretation
+  outcome: supported
+  summary: Chiral chromatography gave 88% R excess for D28A and 94% for E477Q. The
+    reported yields were 68% and 98%, respectively. Earlier optical estimates depended
+    on the assumed wild-type value. The D28A experiment also detected acetolactate.
+    The separate H14 comparison measured net acetoin accumulation.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-440
+  evidence_ids:
+  - native
+  - acetoin-profile-pdc6-soluble
+  - acetoin-profile-design
+  - acetoin-profile-release
+  - acetoin-profile-supernatant
+  - acetoin-profile-ratio
+  - acetoin-profile-classification
+  - acetoin-profile-pdc1-soluble
+  - acetoin-profile-group
+  - acetoin-profile-depleted
+  - acetoin-profile-pdc5-soluble
+  - acetoin-profile-marker
+  - acetoin-profile-identity
+  - acetoin-profile-dispersion
+  - acetoin-profile-marker-list
+  - acetoin-profile-linked-pools
+  - acetoin-profile-raw-isozymes
+  - acetoin-profile-six-profiles
+  - acetoin-profile-classification-method
+  - acetoin-profile-fraction-control
+  - acetoin-profile-third-table
+  - acetoin-profile-precision
+  - acetoin-profile-whole-cell
+  - pdc-cycle-prep
+  - pdc-cycle-lineage
+  - pdc-cycle-assay
+  - pdc-cycle-hill
+  - pdc-cycle-route
+  - pdc-cycle-nmr
+  - pdc-cycle-quench
+  - pdc-cycle-reverse
+  - pdc-cycle-identity
+  - pdc-cycle-balance
+  - pdc-cycle-site
+  - pdc-cycle-d28
+  - pdc-cycle-e477
+  - pdc-cycle-early
+  - pdc-cycle-late
+  - pdc-cycle-kin
+  - pdc-cycle-pur1
+  - pdc-cycle-ext1
+  - pdc-cycle-pur5
+  - pdc-cycle-ext5
+  - pdc-cycle-pur6
+  - pdc-cycle-ext6
+  - pdc-cycle-pyr
+  - pdc-cycle-hyd
+  - pdc-cycle-ald
+  - pdc-cycle-gas
+  - pdc-cycle-mixed-variants
+  - pdc-cycle-different-product
+  - pdc-cycle-two-readouts
+  - pdc-cycle-order
+  - pdc-cycle-histidine
+  - acetoin-control-construct
+  - acetoin-control-d28prep
+  - acetoin-control-assays
+  - acetoin-control-omission
+  - acetoin-control-sensitivity
+  - acetoin-control-lag
+  - acetoin-control-wtKm
+  - acetoin-control-e477response
+  - acetoin-control-e477cd
+  - acetoin-control-d28a
+  - acetoin-control-inhibition
+  - acetoin-control-d28n
+  - acetoin-control-contrast
+  - acetoin-control-standard
+  - acetoin-control-chiral
+  - acetoin-control-partition
+  - acetoin-control-companion
+  - acetoin-control-abstract
+  - acetoin-pool-branch
+  - acetoin-pool-start
+  - acetoin-pool-dprep
+  - acetoin-pool-eprep
+  - acetoin-pool-ident
+  - acetoin-pool-dgc
+  - acetoin-pool-egc
+  - acetoin-pool-split
+  - acetoin-pool-heat
+  - acetoin-pool-loss
+  - acetoin-pool-diol
+  - acetoin-pool-drain
+  - acetoin-pool-alternative
+  - acetoin-pool-wine
+- assessment_id: remaining-gaps
+  area: completeness
+  topic: Reassessment of previous findings and remaining evidence gaps
+  outcome: concern
+  summary: Condensation of two acetaldehydes by Pdc1 remains unresolved. Neither the
+    pyruvate requirement in the variant assays nor the H14 comparison identifies Pdc5
+    or Pdc6 as a catalyst with either substrate pair. The observed concentration reflects
+    both acetoin production and removal.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-440
+  evidence_ids:
+  - native
+  - acetoin-profile-pdc6-soluble
+  - acetoin-profile-design
+  - acetoin-profile-release
+  - acetoin-profile-supernatant
+  - acetoin-profile-ratio
+  - acetoin-profile-classification
+  - acetoin-profile-pdc1-soluble
+  - acetoin-profile-group
+  - acetoin-profile-depleted
+  - acetoin-profile-pdc5-soluble
+  - acetoin-profile-marker
+  - acetoin-profile-identity
+  - acetoin-profile-dispersion
+  - acetoin-profile-marker-list
+  - acetoin-profile-linked-pools
+  - acetoin-profile-raw-isozymes
+  - acetoin-profile-six-profiles
+  - acetoin-profile-classification-method
+  - acetoin-profile-fraction-control
+  - acetoin-profile-third-table
+  - acetoin-profile-precision
+  - acetoin-profile-whole-cell
+  - predecessor
+  - pdc-cycle-prep
+  - pdc-cycle-lineage
+  - pdc-cycle-assay
+  - pdc-cycle-hill
+  - pdc-cycle-route
+  - pdc-cycle-nmr
+  - pdc-cycle-reverse
+  - pdc-cycle-pur1
+  - pdc-cycle-ext1
+  - pdc-cycle-pur5
+  - pdc-cycle-ext5
+  - pdc-cycle-pur6
+  - pdc-cycle-ext6
+  - pdc-cycle-mixed-variants
+  - pdc-cycle-different-product
+  - pdc-cycle-order
+  - acetoin-control-construct
+  - acetoin-control-d28prep
+  - acetoin-control-assays
+  - acetoin-control-omission
+  - acetoin-control-sensitivity
+  - acetoin-control-lag
+  - acetoin-control-e477response
+  - acetoin-control-d28a
+  - acetoin-control-inhibition
+  - acetoin-control-d28n
+  - acetoin-control-standard
+  - acetoin-control-companion
+  - acetoin-pool-start
+  - acetoin-pool-dprep
+  - acetoin-pool-eprep
+  - acetoin-pool-ident
+  - acetoin-pool-dgc
+  - acetoin-pool-egc
+  - acetoin-pool-split
+  - acetoin-pool-heat
+  - acetoin-pool-loss
+  - acetoin-pool-diol
+  - acetoin-pool-drain
+  - acetoin-pool-alternative
+  - acetoin-pool-wine
+- assessment_id: projection-agreement
+  area: representation
+  topic: Native and generated graph agreement
+  outcome: supported
+  summary: All 124 exported edges match the record, including the two updated construct
+    qualifiers. All 18,561 other edges, the node table, the 58 detailed mechanism
+    evidence entries and the mapping export remained unchanged.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-440
+  evidence_ids:
+  - projection
+findings:
+- finding_id: isozyme-carboligation
+  issue_key: acetoin-20261212-isozyme-carboligation
+  category: evidence
+  severity: major
+  status: open
+  certainty: confirmed
+  title: Resolve the five remaining isozyme-specific acetoin side reactions
+  description: The six imported assignments share citations to unresolved yeast preparations.
+    A brewery preparation formed acetoin from acetaldehyde. The recombinant study
+    reported no measurable acetoin without pyruvate for wild type, D28A and E477Q.
+    This control limits extrapolation from the mixed reaction to acetaldehyde-only
+    condensation. The brewery result does not identify Pdc1. Neither study isolates
+    Pdc5 or Pdc6 for either reaction.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-440
+  field_paths:
+  - mechanistic_edges[id=edge-014]
+  - mechanistic_edges[id=edge-034]
+  - mechanistic_edges[id=edge-045]
+  - mechanistic_edges[id=edge-056]
+  - mechanistic_edges[id=edge-062]
+  - mechanistic_edges[id=edge-069]
+  - mechanistic_edges[id=pdc1-d28a-acetoin]
+  - mechanistic_edges[id=pdc1-e477q-acetoin]
+  - mechanistic_edges[id=pyruvate-inhibits-pdc1-d28a-acetoin]
+  - mechanistic_edges[id=edge-037]
+  - mechanistic_edges[id=edge-066]
+  - mechanistic_edges[id=edge-068]
+  - references[id=PMID:17083961]
+  - references[id=PMID:33881948]
+  - references[id=PMID:19966022]
+  - references[id=PMID:2180695]
+  evidence_ids:
+  - native
+  - brewing-aldehyde
+  - commercial-chiral
+  - commercial-thesis
+  - wt-carboligation
+  - wt-gene-lineage
+  - predecessor
+  - brewery-alpha4-tracer
+  - brewery-fraction-identity
+  - source-bindings
+  - pdc1-gene
+  - pdc5-gene
+  - pdc6-gene
+  - brewery-template
+  - brewery-sample
+  - cofactor-2vk1
+  - cofactor-2vk8
+  - pdc-segregants
+  - pdc6-deletions
+  - pdc1-feedback
+  - pdc5-thiamine
+  - pdc-tagged-kinetics
+  - model-activity-membership
+  - aldehyde-condensation
+  - mixed-reaction
+  - pdc1-acetoin-annotations
+  - pdc5-acetoin-annotations
+  - pdc6-acetoin-annotations
+  - neuser-assay
+  - neuser-samples
+  - chen-alone
+  - chen-mixed
+  - brewery-fraction
+  - brewery-mixed-isotope
+  - wt-lag
+  - recombinant-history
+  - allele-pools
+  - individual-extracts
+  - individual-pyruvate-kinetics
+  - purified-rate-comparison
+  - nitration-turnover
+  - acetoin-direction-crosswalk
+  - acetoin-profile-raw-isozymes
+  - acetoin-profile-group
+  - acetoin-profile-ratio
+  - acetoin-profile-fraction-control
+  - pdc-cycle-prep
+  - pdc-cycle-lineage
+  - pdc-cycle-assay
+  - pdc-cycle-hill
+  - pdc-cycle-route
+  - pdc-cycle-nmr
+  - pdc-cycle-reverse
+  - pdc-cycle-pur1
+  - pdc-cycle-ext1
+  - pdc-cycle-pur5
+  - pdc-cycle-ext5
+  - pdc-cycle-pur6
+  - pdc-cycle-ext6
+  - pdc-cycle-mixed-variants
+  - pdc-cycle-different-product
+  - pdc-cycle-order
+  - acetoin-control-construct
+  - acetoin-control-d28prep
+  - acetoin-control-assays
+  - acetoin-control-omission
+  - acetoin-control-sensitivity
+  - acetoin-control-lag
+  - acetoin-control-e477response
+  - acetoin-control-d28a
+  - acetoin-control-inhibition
+  - acetoin-control-d28n
+  - acetoin-control-standard
+  - acetoin-control-companion
+  - acetoin-pool-branch
+  - acetoin-pool-start
+  - acetoin-pool-dprep
+  - acetoin-pool-eprep
+  - acetoin-pool-ident
+  - acetoin-pool-dgc
+  - acetoin-pool-egc
+  - acetoin-pool-split
+  - acetoin-pool-heat
+  - acetoin-pool-loss
+  - acetoin-pool-diol
+  - acetoin-pool-drain
+  - acetoin-pool-alternative
+  - acetoin-pool-wine
+  normalization_reason: The product, controls and substrate regimes strengthen the
+    chemical assignments. Yeast supplier, purification, apparent subunit mass and
+    stereochemical measurements do not identify the S288C gene product.
+  owner_paths:
+  - repository: CultureBotAI/PathwayMech
+    path: data/pathways/pyruvate-fermentation-to-acetoin-iii.yaml
+    role: maintained pathway record
+  previous_occurrences:
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261213T202638Z-pyruvate-acetoin-yeast-causal-graph
+    finding_id: isozyme-carboligation
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261215T143113Z-acetoin-pdc1-mixed-carboligation
+    finding_id: isozyme-carboligation
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261215T184330Z-acetoin-brewing-yeast-primary-assays
+    finding_id: isozyme-carboligation
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261215T214147Z-pyruvate-fermentation-to-acetoin-iii-evidence-levels
+    finding_id: isozyme-carboligation
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261219T005553Z-yeast-pdc-isozyme-expression-and-cofactors
+    finding_id: isozyme-carboligation
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261220T064742Z-yeast-pdc-regulation-and-acetoin-evidence
+    finding_id: isozyme-carboligation
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261228T084606Z-yeast-acetoin-isozyme-fractionation
+    finding_id: isozyme-carboligation
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261228T132011Z-yeast-pdc1-thdp
+    finding_id: isozyme-carboligation
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261228T235314Z-yeast-pdc1-pyruvate-omission
+    finding_id: isozyme-carboligation
+  disposition_reason: Both yeast variants received pyruvate and acetaldehyde. Their
+    R preference cannot establish acetaldehyde-only condensation by wild-type Pdc1.
+    Loss of Pdc1 and Pdc5 together changes the acetoin pool without assigning a reaction
+    to Pdc6. The comparison cannot separate the two deleted proteins, diacetyl reduction
+    or the removal of acetoin.
+actions:
+- action_id: resolve-carboligation
+  description: Check forward acetoin measurements for Pdc1 with acetaldehyde alone
+    and for Pdc5 and Pdc6 with either substrate pair. Verify the protein identity,
+    reactants present and product readout. Retain the brewery and mixed-substrate
+    measurements under their own preparation identities.
+  finding_ids:
+  - isozyme-carboligation
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-440
+  owner_paths:
+  - repository: CultureBotAI/PathwayMech
+    path: data/pathways/pyruvate-fermentation-to-acetoin-iii.yaml
+    role: maintained pathway record
+  acceptance_checks:
+  - Separate PDC isozyme decarboxylation from acetoin carboligation evidence.
+  - Persist justified changes through native history and save a successor scientific
+    review.
+limitations:
+- The 2001 original publisher-PDF bytes remained unavailable from the checked direct
+  routes. The source artifact binds a selected and attributed reading of publicly
+  indexed original pages. The independently authenticated PNAS original identifies
+  the construct.
+- The crystal sequences contain reported and observed changes relative to the current
+  S288C issuer. Historical WT donor strain, full WT assay sequence, and in-vivo flux
+  remain unmeasured.
+- CEN.PK whole-cell fermentation includes metabolic alternatives and does not identify
+  which two carbon donors formed the product. The K1 and flor-recombined 2D alleles
+  retain their experimental scopes.
+- The two historical brewer’s yeast preparations do not identify their PDC genes.
+  The measured R enantiomeric excess is preparation-, substrate- and time-specific.
+  Native S288C flux, compartmental activity and single-enantiomer formation remain
+  unresolved.
+- The Stivers and Washabaugh PDF could be read as indexed original text. The local
+  artifact contains a curator-authored reading. Its carbon tracer experiment measured
+  radioactivity in pooled HPLC-isolated acetoin with unlabeled pyruvate and the non-substrate
+  effector pyruvamide present. The separate acetaldehyde-only kinetics and the historical
+  molecular-weight fractions do not establish a reference-gene identity.
+- The RNA, promoter, pulse-label and total activity comparisons concern different
+  strains and readouts. The PDC6 probe may cross-hybridize. The two Pdc1 variants
+  show cofactor geometry without establishing native occupancy. The WS34/70 preparation
+  is from another species.
+- The Neuser digest covers an attributed reading of indexed article text. The tabular
+  layout is imperfect. Only the stated enzyme sources, substrates, product identities
+  and sample types were used. The food measurements neither establish an enzyme assignment
+  nor rule out any of the five reactions.
+- The CBS 8066 fractionation measured total decarboxylation. The original GFP labels
+  are database calls. The atlas records nuclear Pdc6 even in the control, whereas
+  the earlier screen assigned cytoplasm. PDC1 lacks a peroxide median and PDC5 is
+  absent from the workbook. The nuclear enrichment report is available here through
+  the author abstract. Protein location cannot locate acetoin production.
+- The Met31 shift used a bacterial extract. A functional yeast ChIP result was unavailable
+  for Met31. Promoter site comparisons and the factor deletions are distinct. The
+  Thi2 and Thi3 dependence of PDC6 appears in Table 2 without the underlying mutant
+  RNA data. The 59A comparison does not identify direct binding of Thi3 to PDC1.
+- The early ethanol repression study was assessed from the author abstract. In the
+  Ert1 paper the Results for Figure 4B mention low glucose alongside ethanol while
+  the legend lists ethanol. The article also uses BT4741 once where the strain table,
+  figure legend and comparison name BY4741. The reporter and expression experiments
+  used different strains.
+- The Sit4 analysis combines the author abstract and an attributed reading of indexed
+  Results and legends from the same study. The TAP assay, extract kinetics and purified
+  preparation are distinct. The site-specific nitrotyrosine comparisons used recombinant
+  tagged proteins. Neither phosphorylation nor nitration measurements establish activity
+  on the acetoin branch.
+- The steady-state maps comprise three biological replicates measured twice. The Pdc5
+  pool varies substantially. Pdc6 has one unique peptide in these input data and two
+  maps without signal. Soluble recovery does not imply exclusive localization in intact
+  cells.
+- Pdc1 served as a cytosolic marker. The classifier is not independent of that annotation.
+  In the older survey, the subcellular and submitochondrial measurements each group
+  Pdc1 with Pdc5. The purified versus crude comparison has separate groups.
+- The Pdc6 mitochondrial prediction rests on a filtered mass spectrometry assignment
+  without an individual import or topology measurement. The dispersion values in Table
+  S2B match sample standard deviations despite the SEM heading. The word high-confidence
+  describes membership in the authors’ set. It does not establish mitochondrial acetoin
+  production.
+- The untagged S288C genes were expressed separately in a CEN.PK derivative. The purified
+  tagged series used BY4741 inserts and a different expression host. Their Hill coefficients
+  describe rates across pyruvate concentrations and do not measure binding affinities.
+- Only the Pdc1 variants have the structural comparison here. The 2VK8 file names
+  2OP as a hydroxy acid at the site the paper interprets as a pyruvate adduct. No
+  equivalence between these ligand identifiers or obligatory covalent activation is
+  assumed.
+- The tagged reference preparation is assigned to Pdc1 through its published expression
+  lineage. The donor strain and complete sequence remain uncertain. The two lower
+  traces in Figure 8 include different activation conditions. The assignments follow
+  the manuscript text and caption without remeasuring traces.
+- The supplied ionic forms conserve atoms and charge. The net hydron does not locate
+  an individual proton transfer. The model leaves lactyl-ThDP and enamine in the step
+  description and assigns no free pool, compartment, stereochemical measurement or
+  exchange between enzymes to the adduct.
+- The acid-quench example comes from a different enzyme. The reverse acetaldehyde
+  spectrum is attributed to unpublished data in a review. Neither observation assigns
+  a forward acetoin reaction. The additional regulatory comparisons are limited to
+  the available abstracts.
+- The indexed Results text gives a qualitative negative result without pyruvate. It
+  does not specify an acetoin detection limit or name D28N in that result. The publisher
+  PDF was unavailable.
+- The companion abstract covers D28A and E477Q. Sequence differences in related crystal
+  structures preclude treating them as verified sequences of the assayed proteins.
+  D28N remains a comparison.
+- The 50% wild-type enantiomeric excess at pH 6 served as the calibration assumption.
+  It cannot independently establish the stereochemistry or gene identity of a brewery
+  preparation.
+- The fitted inhibition constant applies to the decreasing part of the D28A response
+  with acetaldehyde present. The residual activity remains above zero. This result
+  cannot establish inhibition of wild-type Pdc1.
+- Baykal et al. used different concentrations of D28A and E477Q, and only E477Q appears
+  among the yeast chromatograms in Figure 6. The D28A result comes from Table 1 and
+  the text. Product yields alone cannot establish relative catalytic rates.
+- The chiral measurements of 88% and 94% R excess differ from the earlier optical
+  estimates of 63.86% and 65.76%. The latter depend on a 50% assumption for wild type.
+  The data do not establish the cause of the differences or the composition of a brewery
+  preparation.
+- The D28A proton NMR ratio compares acetolactate with acetoin. Thermal conversion
+  of acetolactate could affect an acetoin measurement. The paper gives no correction
+  that can be transferred across assays.
+- H14-02 lacks Pdc1 and Pdc5 together. The abstract reports a 12.79-fold increase
+  in acetoin and a 40.91% decrease in decarboxylase activity. It does not assign the
+  residual activity to Pdc6, measure instantaneous flux or distinguish the two substrate
+  pairs.
+- Purified diacetyl reductases provide a separate source of both acetoin enantiomers.
+  The BDH1 studies show that consumption can affect the observed concentration. These
+  studies do not identify which reactions account for the H14-02 phenotype.
+related_reviews:
+- repository: CultureBotAI/PathwayMech
+  review_id: 20261228T235314Z-yeast-pdc1-pyruvate-omission
+  relationship: Reassesses the five isozyme assignments using stereochemical measurements,
+    a double deletion and independent evidence for other routes of acetoin formation
+    and consumption.
+notes:
+- The assessment retains 169 earlier source observations and adds 13 statements from
+  the graph and one wine strain comparison. The Baykal manuscript now supports specific
+  graph edges. Its earlier general observation and original digest are preserved.
+- The variant assessment uses the primary manuscript, Table 1 and Figures 1, 5 and
+  6. The H14 study, the diacetyl reduction study and both Bdh1 comparisons were assessed
+  at abstract level. Their full methods and tables remain unverified.
+```

@@ -345,6 +345,8 @@ def display_graph_html(
         lines = (textwrap.wrap(label, 20) if "coefficient" in edge else [label])
         if edge.get("assertion_status"):
             lines.append(edge["assertion_status"])
+        if "knowledge_level" in edge:
+            lines.append(edge["knowledge_level"].replace("_", " "))
         if edge.get("source_reported"):
             lines.append("source-reported")
         edge_labels.append(lines)
@@ -354,8 +356,12 @@ def display_graph_html(
             y + _LABEL_SPACING * (len(lines) - 1)
             for (_, y), lines in zip(label_positions, edge_labels, strict=True)
         ) + _LABEL_BELOW + _MARGIN))
+    predictions = sum(edge.get("knowledge_level") == "prediction" for edge in edges)
+    edge_type = "directed" if predictions else "asserted directed"
     count = (f'{len(nodes)} node{"" if len(nodes) == 1 else "s"} · '
-             f'{len(edges)} asserted directed edge{"" if len(edges) == 1 else "s"}')
+             f'{len(edges)} {edge_type} edge{"" if len(edges) == 1 else "s"}')
+    if predictions:
+        count += f' · {predictions} prediction{"" if predictions == 1 else "s"}'
     out = [start, f'<p class="graph-status" role="status" aria-live="polite">{count}</p>',
            '<p class="graph-help">Arrows show recorded subject → object relationships, '
            'not necessarily metabolic flow. Select a node for details or an arrow for evidence. '
@@ -427,6 +433,8 @@ def display_graph_html(
         native_subject = edge.get("_native_subject", subject)
         native_object = edge.get("_native_object", obj)
         detail = f'{nodes[subject]["label"]} — {predicate_label} → {nodes[obj]["label"]}'
+        if "knowledge_level" in edge:
+            detail += "; " + edge["knowledge_level"].replace("_", " ")
         for qualifier in edge.get("endpoint_qualifiers", []):
             detail += "; " + qualifier["endpoint"] + " " + _qualifier_detail(qualifier)
         if edge.get("description"):

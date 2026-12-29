@@ -224,6 +224,20 @@ def test_deterministic_markup_progressive_controls_and_plain_text_picker():
     assert marker(item) != marker(other)
 
 
+@pytest.mark.parametrize(("levels", "expected"), [
+    (["knowledge_assertion"], "1 node · 1 asserted directed edge"),
+    (["prediction"], "1 node · 1 directed edge · 1 prediction"),
+    (["knowledge_assertion", "prediction"], "1 node · 2 directed edges · 1 prediction"),
+    (["prediction", "prediction"], "1 node · 2 directed edges · 2 predictions"),
+])
+def test_prediction_counts_in_visible_and_accessible_graph_captions(levels, expected):
+    edges = [{**edge("a", "a"), "knowledge_level": level} for level in levels]
+    rendered = graph_html(record(participants=[{"id": "a", "label": "A"}],
+                                 mechanistic_edges=edges), {}, {})
+    assert f'aria-live="polite">{expected}</p>' in rendered
+    assert f'>{expected}. Every arrow' in rendered
+
+
 def test_identifier_prefix_does_not_infer_a_category_or_silently_override_roles():
     item = record(participants=[{"id": "CHEBI:1", "label": "Unclassified"},
                                 {"id": "same", "label": "Shared", "category": "protein"}],
