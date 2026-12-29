@@ -1,6 +1,6 @@
 # Microbial causal graph review
 
-All 285 microbial pathway records have a native causal graph and a completed scientific self-review at commit `d300b5411b8d07b37861ba7bf2924d87b6e23e0c`. The curation changed 285 pathway records. The [starting inventory](inventory.json.gz) contained 14,871 directed edges. The reviewed records contain 18,848 top-level mechanistic edges with 61,191 evidence entries attached directly to them. Of these edges, 882 are explicitly labeled as predictions. The [record-by-record index](checkpoint.json) links each pathway file to its scientific review.
+All 285 microbial pathway records have a native causal graph and a completed scientific self-review at commit `26aa32cb0620aedb2d4ec120a5433a98a032985b`. The curation changed 285 pathway records. The [starting inventory](inventory.json.gz) contained 14,871 directed edges. The reviewed records contain 18,852 top-level mechanistic edges with 61,256 evidence entries attached directly to them. Of these edges, 882 are explicitly labeled as predictions. The [record-by-record index](checkpoint.json) links each pathway file to its scientific review.
 
 In yeast, mitochondrial proteomics identifies lipoylated Lys102 on Gcv3. In *Escherichia coli* B, a crystal structure identifies two magnesium sites on ligand-bound glutathione synthetase. The graph distinguishes those structural observations from activity measured in a separate enzyme preparation. [Yeast folate interconversions](../../../data/pathways/folate-interconversions.yaml) · [Bacterial glutathione biosynthesis](../../../data/pathways/glutathione-biosynthesis.yaml)
 
@@ -8,7 +8,7 @@ In yeast, mitochondrial proteomics identifies lipoylated Lys102 on Gcv3. In *Esc
 
 Of the 37 records marked as needing further curation, 17 still lack direct support for a required pathway connection. In 19, the evidence supports the principal route at its stated resolution, while narrower questions about individual assignments remain open. One record has an unresolved discrepancy between versions of a source reaction.
 
-Each of these 37 graphs includes evidence for a material input or product and for a catalyst or other enabling participant. Together they contain 5,497 edges, including 808 predictions.
+Each of these 37 graphs includes evidence for a material input or product and for a catalyst or other enabling participant. Together they contain 5,501 edges, including 808 predictions.
 
 ## A required pathway connection remains open
 
@@ -30,7 +30,7 @@ Each of these 37 graphs includes evidence for a material input or product and fo
 | [petrobactin biosynthesis](../../../data/pathways/petrobactin-biosynthesis.yaml) | The saved graph contains a source-defined carrier-maturation prerequisite. Its physiological catalytic connection in the scoped organism remains unresolved; other source-supported assembly assertions stand. | [Review](../../../reviews/structured/20261213T161720Z-petrobactin-bacteria-causal-graph/review.md) |
 | [salvage pathways of pyrimidine ribonucleotides](../../../data/pathways/salvage-pathways-of-pyrimidine-ribonucleotides.yaml) | Recombinant Das2 converted uridine to UMP with GTP. Deleting URK1 lowered tagged Das2, complicating the extract results. Urk1 activity with GTP and cytidine and Ura6 activity with ATP and CMP remain unresolved. | [Review](../../../reviews/structured/20261229T095338Z-yeast-das2-uridine/review.md) |
 | [thiamine biosynthesis](../../../data/pathways/thiamine-biosynthesis.yaml) | Thi3 enhances Thi2 and Pdc2 activation. The family RNA assay cannot resolve THI13 from THI11 in S288C. The complete Thi13 reaction, ADT processing and physiological cytosolic TMP phosphatase remain unresolved. | [Review](../../../reviews/structured/20261229T140200Z-yeast-thiamine-alleles/review.md) |
-| [Ubiquinol-6 biosynthesis from 4-hydroxybenzoate](../../../data/pathways/ubiquinol-6-biosynthesis-from-4-hydroxybenzoate.yaml) | C97 yeast retained the carboxyl label in the early prenylated acid. A later peak appeared only with uniformly labeled precursor. Mass spectrometry identified DMQ6 in a related strain. The order of carbon loss, C1 oxygenation and C5 modification remains unresolved, as does the role of a free methoxyphenol. | [Review](../../../reviews/structured/20261229T052002Z-yeast-q6-carboxyl-label/review.md) |
+| [Ubiquinol-6 biosynthesis from 4-hydroxybenzoate](../../../data/pathways/ubiquinol-6-biosynthesis-from-4-hydroxybenzoate.yaml) | The prenylated acid retains the carboxyl label. The order of C1 oxygenation, carbon loss and C5 modification remains open. The manganese study cites a method that oxidizes quinols before separation, leaving the redox form supplied to Coq7 unresolved. | [Review](../../../reviews/structured/20261229T145747Z-yeast-q6-redox/review.md) |
 
 ## The principal route is supported and a narrower finding remains
 
