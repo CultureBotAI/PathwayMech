@@ -48,6 +48,14 @@ description: 'In Saccharomyces cerevisiae, Pox1 oxidizes a fatty acyl-CoA. Fox2 
   hydration of the 2,4 diene.
 
 
+  During oleate oxidation, a proposed C14 branch shifts a double bond from 2E to 3E while retaining
+  5Z. Hydrolysis of this 3,5 diene would release CoA and a free acid. Alternatively, conversion to a
+  2E,4E diene could allow reduction by Sps19 followed by a shift back to 2E. The yeast model couples
+  the four reactions from the first shift through the return to 2E. It omits hydrolysis of the 3,5
+  intermediate and direct hydration of the 2,4 intermediate. The experiments leave the split between
+  these routes unresolved.
+
+
   Tes1, also called Pte1, can hydrolyze a C14 diene thioester. Its proposed role in maintaining free CoA
   for thiolysis remains indirect. Yeast fractionation supports both peroxisomal and mitochondrial pools.
   Both import of radiolabeled Tes1 and compartment labeling support a mitochondrial matrix pool.
@@ -274,6 +282,24 @@ participants:
 - id: CHEBI:57642
   label: glycerone phosphate(2-)
   category: small_molecule
+- id: CHEBI:87701
+  label: (2E,5Z)-tetradecadienoyl-CoA(4-)
+  category: lipid
+- id: CHEBI:71586
+  label: (3E,5Z)-tetradecadienoyl-CoA(4-)
+  category: lipid
+- id: CHEBI:87712
+  label: (2E,4E)-tetradecadienoyl-CoA(4-)
+  category: lipid
+- id: CHEBI:87710
+  label: (3E)-tetradecenoyl-CoA(4-)
+  category: lipid
+- id: CHEBI:61405
+  label: trans-tetradec-2-enoyl-CoA(4-)
+  category: lipid
+- id: CHEBI:71590
+  label: (3E,5Z)-tetradecadienoate
+  category: lipid
 reactions:
 - id: gomodel:ACYLCOASYN-RXN
   label: a 2,3,4-saturated fatty acid + ATP + coenzyme A -> a 2,3,4-saturated fatty acyl CoA
@@ -355,6 +381,26 @@ reactions:
   direction: left_to_right
 - id: RHEA:21434
   label: oxaloacetate + NADH + H(+) => (S)-malate + NAD(+)
+  category: molecular_activity
+  direction: left_to_right
+- id: RHEA:47466
+  label: (2E,5Z)-tetradecadienoyl-CoA => (3E,5Z)-tetradecadienoyl-CoA
+  category: molecular_activity
+  direction: right_to_left
+- id: RHEA:47470
+  label: (3E,5Z)-tetradecadienoyl-CoA => (2E,4E)-tetradecadienoyl-CoA
+  category: molecular_activity
+  direction: right_to_left
+- id: RHEA:47473
+  label: (2E,4E)-tetradecadienoyl-CoA + NADPH + H(+) => (3E)-tetradecenoyl-CoA + NADP(+)
+  category: molecular_activity
+  direction: left_to_right
+- id: RHEA:47477
+  label: (3E)-tetradecenoyl-CoA => (2E)-tetradecenoyl-CoA
+  category: molecular_activity
+  direction: left_to_right
+- id: RHEA:55045
+  label: (3E,5Z)-tetradecadienoyl-CoA + H2O => (3E,5Z)-tetradecadienoate + CoA + H(+)
   category: molecular_activity
   direction: left_to_right
 mechanistic_edges:
@@ -2393,10 +2439,24 @@ mechanistic_edges:
     source_assertion: The authors label the first C11 positional shift only as an isomerization. Their
       proposed left branch runs through the 3E,5Z and 2E,4E dienes, then Sps19, Eci1 and Fox2 to H11:0.
       Direct hydration of the 2E,5Z precursor yields H11:1 on the right.
-  description: The 2E enoyl thioester formed by Pox1 oxidation supplies Fox2 hydration. This order combines
-    the shared chemical species, the yeast pathway assignment and the separate C10 hydration assay. The
-    isotope reporter follows a downstream derivative. The H11:1 marker fits direct hydration of the 2E,5Z
-    C11 precursor. It is distinct from the poorly captured 4E product.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: SBML compartment p, r_2247, r_2265 and r_2299. Species s_2900, s_2901, s_2913 and
+      s_2930.
+    source_assertion: The model assigns YGL205W to oxidize the 5Z C14 ester with oxygen and release peroxide.
+      Its 2E,5Z product s_2901 can enter hydration or isomerization. The neutral product has a chemical
+      name and formula but lacks a ChEBI link.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: SBML r_2265, gene YKR009C and product s_2913, name and ChEBI annotation.
+    source_assertion: The model calls the product of C14 diene hydration an R hydroxy ester and links
+      it to CHEBI:88072.
+  - reference_id: CHEBI:88072
+    source_locator: ChEBI 255, rdfs:label for CHEBI:88072 and CHEBI:87705 and RO:0018034 from CHEBI:88072.
+    source_assertion: The neutral compound CHEBI:88072 and its conjugate base CHEBI:87705 both have 3S,5Z
+      configuration. Normalizing charge cannot change the stereocenter to 3R.
+  description: The 2E product of Pox1 can supply Fox2. The C10 assay supports the reaction order and the
+    C11 marker fits hydration before further isomerization. For the C14 diene, the model names the hydroxy
+    product as R but links to a 3S compound. The graph retains the yeast 3R chemistry. The C11 marker
+    does not report hydration of the later 2E,4E intermediate.
 - id: edge-045
   subject: RHEA:38960
   predicate: has_input
@@ -6095,11 +6155,10 @@ mechanistic_edges:
   predicate: provides_input_for
   knowledge_level: prediction
   object: RHEA:26528
-  description: A conditional route leads from a 2E,4E diene to Fox2 hydration. The class relation and
-    the utilization of trans,trans substrates without Sps19 support compatibility. The reporter and growth
-    studies do not establish obligatory flux from RHEA:45241 or the identity of its catalyst. The reporter
-    poorly captures the product retaining a 4E bond. H11:1 instead reports hydration of a precursor retaining
-    the 5Z bond.
+  description: The 2E,4E diene could enter Fox2 hydration directly. Utilization without Sps19 supports
+    this conditional route. The yeast model routes the C14 product through reduction, and the reporter
+    poorly captures a product retaining 4E. H11:1 instead reflects hydration of a precursor retaining
+    5Z. No experiment measures the fraction supplied by the disputed isomerase.
   evidence:
   - reference_id: PMID:11032827
     quote: directly via Fox2p
@@ -6171,6 +6230,17 @@ mechanistic_edges:
     source_assertion: The authors label the first C11 positional shift only as an isomerization. Their
       proposed left branch runs through the 3E,5Z and 2E,4E dienes, then Sps19, Eci1 and Fox2 to H11:0.
       Direct hydration of the 2E,5Z precursor yields H11:1 on the right.
+  - reference_id: PMID:12697341
+    source_locator: Section 4.3, paragraph comparing trans,trans and trans,cis 2,4 intermediates.
+    source_assertion: The review describes direct use of the trans,trans diene by Fox2 and a sequence
+      through Sps19 and Eci1 for the trans,cis form. The model assigns reduction to the trans,trans C14
+      diene as well.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: SBML listOfReactions, all entries containing s_2930, s_2933 or s_2931, and listOfSpecies
+      boundaryCondition.
+    source_assertion: Each of these internal species has one producer and one consumer at unit stoichiometry.
+      The four forward reactions r_2299, r_2302, r_2304 and r_2300 therefore carry equal flux at steady
+      state in this model. Their lower bounds allow zero flux.
 - id: sps19-route-45913-has_input-85101
   subject: RHEA:45913
   predicate: has_input
@@ -6870,11 +6940,10 @@ mechanistic_edges:
   predicate: provides_input_for
   knowledge_level: prediction
   object: RHEA:45913
-  description: This conditional branch can supply Sps19 with a 2E,4E diene formed by isomerization. The
-    reporter study supports a reductase branch, and the yeast C6 assay establishes substrate compatibility.
-    Neither establishes the native diene catalyst or the fraction following this route instead of hydration.
-    The H11:0 response is consistent with this sequence. Dependence on Sps19 alone cannot locate the reduction
-    because the proposed C19 route also uses Sps19 earlier.
+  description: This conditional branch can supply Sps19 with a 2E,4E diene. The C6 assay supports compatibility.
+    The C11 marker also depends on an earlier reduction. The C14 model couples this step to isomerization.
+    Its C12 counterpart has conflicting identifiers. None of these results establishes the native diene
+    catalyst or the split between reduction and hydration.
   evidence:
   - reference_id: RHEA:45241
     source_assertion: The dienoyl-isomerization equation produces CHEBI:85111, a (2E,4E)-(5,6-saturated)-dienoyl-CoA.
@@ -6974,6 +7043,29 @@ mechanistic_edges:
     source_assertion: The C17 model places Sps19 and then Eci1 at the 2E,4Z C11 intermediate. The C19
       model draws an earlier Sps19 and Eci1 sequence at C13. An upstream defect can prevent the formation
       of either C11 marker from C19.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: SBML r_2302, s_2930, s_2933, geneProductAssociation and PubMed annotation.
+    source_assertion: The model assigns YOR180C to conversion of the 3E,5Z C14 diene to the 2E,4E diene.
+      The product maps to CHEBI:88084. The reaction cites PMID 12697341, a review.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: SBML r_2304, YNL202W, substrates s_2933, s_1215 and s_0801, products s_2931 and s_1211.
+    source_assertion: The model consumes the 2E,4E C14 ester, NADPH and a proton. It assigns Sps19 to
+      production of the 3E monoene and NADP. The acyl species are neutral, and the nicotinamide cofactors
+      carry charges of −4 and −3.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: SBML listOfReactions, all entries containing s_2930, s_2933 or s_2931, and listOfSpecies
+      boundaryCondition.
+    source_assertion: Each of these internal species has one producer and one consumer at unit stoichiometry.
+      The four forward reactions r_2299, r_2302, r_2304 and r_2300 therefore carry equal flux at steady
+      state in this model. Their lower bounds allow zero flux.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: SBML s_2932 name and ChEBI annotation, r_2301 and r_2303.
+    source_assertion: The C12 intermediate between isomerization and reduction carries the name trans-2,trans-4-dodecadienoyl-CoA
+      and the identifier CHEBI:28002.
+  - reference_id: CHEBI:28002
+    source_locator: ChEBI 255, CHEBI:28002 rdfs:label and chemrof:generalized_empirical_formula.
+    source_assertion: CHEBI:28002 denotes the 3Z,6Z dodecadienoyl ester. Its formula agrees with s_2932
+      but both double-bond positions and configurations differ from the model name.
 - id: sps19-product-to-eci1-trans-isomerization
   subject: RHEA:45913
   predicate: provides_input_for
@@ -7066,10 +7158,10 @@ mechanistic_edges:
   subject: RHEA:45229
   predicate: provides_input_for
   object: RHEA:26528
-  description: Both Eci1 isomerizations yield a trans-2 substrate class for Fox2 hydration. The coupled
-    C6 assay required added hydratase and did not directly measure a transfer to yeast Fox2. The pathway
-    order is supported by the product identity and the yeast physiological study. The C17 comparison supports
-    a route to saturated hydroxy products through this sequence. It does not trace the handoff.
+  description: The 2E monoene can supply Fox2. The C6 assay used an added hydratase and the C17 experiment
+    measured downstream products. The modeled C14 substrate belongs to the same class. Its modeled hydration
+    gives a 3S product, which conflicts with the 3R intermediate supported by the yeast study. Only the
+    substrate connection is retained.
   evidence:
   - reference_id: RHEA:45229
     source_assertion: The isomerase produces CHEBI:85097, a 4-saturated trans-2-enoyl-CoA.
@@ -7139,6 +7231,20 @@ mechanistic_edges:
     source_assertion: The authors label the first C11 positional shift only as an isomerization. Their
       proposed left branch runs through the 3E,5Z and 2E,4E dienes, then Sps19, Eci1 and Fox2 to H11:0.
       Direct hydration of the 2E,5Z precursor yields H11:1 on the right.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: SBML r_2300, r_0125 and r_2250. Species s_2931, s_0801 and s_1519.
+    source_assertion: The model assigns YLR284C to convert a neutral 3E C14 ester to a 2E ester of charge
+      −4 and four protons. The latter ester also arises from oxidation of a saturated substrate. YKR009C
+      uses this shared product for hydration.
+  - reference_id: CHEBI:61405
+    source_locator: ChEBI 255, CHEBI:61405, CHEBI:85097 and CHEBI:58856, labels and rdfs:subClassOf.
+    source_assertion: CHEBI:61405 is the 2E C14 monoene of charge −4. It belongs to CHEBI:85097, a subclass
+      of the trans-2 substrate class CHEBI:58856.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: SBML r_2250, YKR009C, s_1519, s_0809 and s_0054, species name.
+    source_assertion: The C14 monoene enters a hydration reaction in the model. Its product s_0054 is
+      explicitly named as the S hydroxy ester. This product conflicts with the stereochemistry supported
+      by the yeast Fox2 study.
 - id: diene-c20-45225-has_input-85090
   subject: RHEA:45225
   predicate: has_input
@@ -9336,9 +9442,10 @@ mechanistic_edges:
   subject: RHEA:45230
   predicate: provides_input_for
   object: RHEA:16782
-  description: The proposed C14 route from oleate supplies a 3,5 diene thioester for Tes1 hydrolysis as
-    an alternative to further isomerization. The positional change and the hydrolysis were not measured
-    together. The exact 3E geometry follows the proposed chemistry.
+  description: This class-level connection represents the proposed C14 route from RHEA:47466 to RHEA:55045.
+    Hydrolysis competes with further isomerization. The yeast model consumes the entire 3,5 pool by isomerization
+    at steady state. The thioesterase assay tested a supplied substrate and did not establish its formation
+    in vivo or resolve its full stereochemistry.
   evidence:
   - reference_id: RHEA:45230
     source_locator: Rhea 142 RDF, rh:45230 rh:substrates rh:45228_R and rh:products rh:45228_L. Master
@@ -9370,6 +9477,29 @@ mechanistic_edges:
     source_assertion: Deletion of YOR180c had little effect on growth with oleate or palmitate. The PTE1
       deletion impaired growth on oleate. Expression of a human isomerase improved the PTE1 mutant phenotype.
       A heterologous bypass does not assign the native yeast enzyme.
+  - reference_id: RHEA:47466
+    source_locator: Rhea 142 RDF, rh:47464 rh:directionalReaction rh:47466. Substrates 47464_R, products
+      47464_L, rh:contains1 and rh:compound for each participant.
+    source_assertion: (2E,5Z)-tetradecadienoyl-CoA => (3E,5Z)-tetradecadienoyl-CoA. The reaction runs
+      from 47464_R to 47464_L with coefficient one for each participant. Rhea places this direction under
+      RHEA:45230.
+  - reference_id: RHEA:55045
+    source_locator: Rhea 142 RDF, rh:55044 rh:directionalReaction rh:55045. Substrates 55044_L, products
+      55044_R, rh:contains1 and rh:compound for each participant.
+    source_assertion: (3E,5Z)-tetradecadienoyl-CoA + H2O => (3E,5Z)-tetradecadienoate + CoA + H(+). The
+      reaction runs from 55044_L to 55044_R with coefficient one for each participant. Rhea places this
+      direction under RHEA:67681.
+  - reference_id: PMID:19830908
+    source_locator: PMC3005976, P5, P12, P14–P16, Scheme 1 and Figure 3.
+    source_assertion: The authors prepared and purified C14 thioesters, measured free thiol at 412 nm
+      with the MBP fusion and proposed release of the acid from compound VI. The separate 300 nm diene
+      rearrangement experiment used C8. It did not follow the fate of the C14 substrate.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: SBML listOfReactions, all entries containing s_2930, s_2933 or s_2931, and listOfSpecies
+      boundaryCondition.
+    source_assertion: Each of these internal species has one producer and one consumer at unit stoichiometry.
+      The four forward reactions r_2299, r_2302, r_2304 and r_2300 therefore carry equal flux at steady
+      state in this model. Their lower bounds allow zero flux.
   knowledge_level: prediction
 - id: tes1-coa-to-pot1
   subject: RHEA:16782
@@ -12171,6 +12301,1088 @@ mechanistic_edges:
         in the Dci1-enriched eci1 deletion preparation. They give no trace for this comparison. Activity
         with trans-3-hexenoyl-CoA in the opposite direction was below detection.
   knowledge_level: prediction
+- id: c14-shift-has-input-87701
+  subject: RHEA:47466
+  predicate: has_input
+  object: CHEBI:87701
+  description: The C14 equation consumes one molecule of (2E,5Z)-tetradecadienoyl-CoA(4-) on side 47464_R.
+    The 5Z double bond is retained.
+  evidence:
+  - reference_id: RHEA:47466
+    source_locator: Rhea 142 RDF, rh:47464 rh:directionalReaction rh:47466. Substrates 47464_R, products
+      47464_L, rh:contains1 and rh:compound for each participant.
+    source_assertion: (2E,5Z)-tetradecadienoyl-CoA => (3E,5Z)-tetradecadienoyl-CoA. The reaction runs
+      from 47464_R to 47464_L with coefficient one for each participant. Rhea places this direction
+      under RHEA:45230.
+  - reference_id: RHEA:47466
+    source_locator: Rhea 142 RDF, rh:47464_R rh:contains1 rh:Participant_47464_compound_11825, rh:compound
+      rh:Compound_11825.
+    source_assertion: Compound_11825 has accession CHEBI:87701, formula C35H54N7O17P3S and charge -4.
+      The coefficient on this side is one.
+- id: c14-shift-has-output-71586
+  subject: RHEA:47466
+  predicate: has_output
+  object: CHEBI:71586
+  description: The C14 equation produces one molecule of (3E,5Z)-tetradecadienoyl-CoA(4-) on side 47464_L.
+    The 5Z double bond is retained.
+  evidence:
+  - reference_id: RHEA:47466
+    source_locator: Rhea 142 RDF, rh:47464 rh:directionalReaction rh:47466. Substrates 47464_R, products
+      47464_L, rh:contains1 and rh:compound for each participant.
+    source_assertion: (2E,5Z)-tetradecadienoyl-CoA => (3E,5Z)-tetradecadienoyl-CoA. The reaction runs
+      from 47464_R to 47464_L with coefficient one for each participant. Rhea places this direction
+      under RHEA:45230.
+  - reference_id: RHEA:47466
+    source_locator: Rhea 142 RDF, rh:47464_L rh:contains1 rh:Participant_47464_compound_11828, rh:compound
+      rh:Compound_11828.
+    source_assertion: Compound_11828 has accession CHEBI:71586, formula C35H54N7O17P3S and charge -4.
+      The coefficient on this side is one.
+- id: c14-diene-has-input-71586
+  subject: RHEA:47470
+  predicate: has_input
+  object: CHEBI:71586
+  description: The C14 equation consumes one molecule of (3E,5Z)-tetradecadienoyl-CoA(4-) on side 47468_R.
+    The two double bonds move to positions 2 and 4.
+  evidence:
+  - reference_id: RHEA:47470
+    source_locator: Rhea 142 RDF, rh:47468 rh:directionalReaction rh:47470. Substrates 47468_R, products
+      47468_L, rh:contains1 and rh:compound for each participant.
+    source_assertion: (3E,5Z)-tetradecadienoyl-CoA => (2E,4E)-tetradecadienoyl-CoA. The reaction runs
+      from 47468_R to 47468_L with coefficient one for each participant. Rhea places this direction
+      under RHEA:45241.
+  - reference_id: RHEA:47470
+    source_locator: Rhea 142 RDF, rh:47468_R rh:contains1 rh:Participant_47468_compound_11828, rh:compound
+      rh:Compound_11828.
+    source_assertion: Compound_11828 has accession CHEBI:71586, formula C35H54N7O17P3S and charge -4.
+      The coefficient on this side is one.
+- id: c14-diene-has-output-87712
+  subject: RHEA:47470
+  predicate: has_output
+  object: CHEBI:87712
+  description: The C14 equation produces one molecule of (2E,4E)-tetradecadienoyl-CoA(4-) on side 47468_L.
+    The two double bonds move to positions 2 and 4.
+  evidence:
+  - reference_id: RHEA:47470
+    source_locator: Rhea 142 RDF, rh:47468 rh:directionalReaction rh:47470. Substrates 47468_R, products
+      47468_L, rh:contains1 and rh:compound for each participant.
+    source_assertion: (3E,5Z)-tetradecadienoyl-CoA => (2E,4E)-tetradecadienoyl-CoA. The reaction runs
+      from 47468_R to 47468_L with coefficient one for each participant. Rhea places this direction
+      under RHEA:45241.
+  - reference_id: RHEA:47470
+    source_locator: Rhea 142 RDF, rh:47468_L rh:contains1 rh:Participant_47468_compound_11829, rh:compound
+      rh:Compound_11829.
+    source_assertion: Compound_11829 has accession CHEBI:87712, formula C35H54N7O17P3S and charge -4.
+      The coefficient on this side is one.
+- id: c14-reduction-has-input-87712
+  subject: RHEA:47473
+  predicate: has_input
+  object: CHEBI:87712
+  description: The C14 equation consumes one molecule of (2E,4E)-tetradecadienoyl-CoA(4-) on side 47472_L.
+    The reduced ester retains one 3E double bond in this equation.
+  evidence:
+  - reference_id: RHEA:47473
+    source_locator: Rhea 142 RDF, rh:47472 rh:directionalReaction rh:47473. Substrates 47472_L, products
+      47472_R, rh:contains1 and rh:compound for each participant.
+    source_assertion: (2E,4E)-tetradecadienoyl-CoA + NADPH + H(+) => (3E)-tetradecenoyl-CoA + NADP(+).
+      The reaction runs from 47472_L to 47472_R with coefficient one for each participant. Rhea places
+      this direction under RHEA:45913.
+  - reference_id: RHEA:47473
+    source_locator: Rhea 142 RDF, rh:47472_L rh:contains1 rh:Participant_47472_compound_11829, rh:compound
+      rh:Compound_11829.
+    source_assertion: Compound_11829 has accession CHEBI:87712, formula C35H54N7O17P3S and charge -4.
+      The coefficient on this side is one.
+- id: c14-reduction-has-input-57783
+  subject: RHEA:47473
+  predicate: has_input
+  object: CHEBI:57783
+  description: The C14 equation consumes one molecule of NADPH(4-) on side 47472_L. The reduced ester
+    retains one 3E double bond in this equation.
+  evidence:
+  - reference_id: RHEA:47473
+    source_locator: Rhea 142 RDF, rh:47472 rh:directionalReaction rh:47473. Substrates 47472_L, products
+      47472_R, rh:contains1 and rh:compound for each participant.
+    source_assertion: (2E,4E)-tetradecadienoyl-CoA + NADPH + H(+) => (3E)-tetradecenoyl-CoA + NADP(+).
+      The reaction runs from 47472_L to 47472_R with coefficient one for each participant. Rhea places
+      this direction under RHEA:45913.
+  - reference_id: RHEA:47473
+    source_locator: Rhea 142 RDF, rh:47472_L rh:contains1 rh:Participant_47472_compound_3438, rh:compound
+      rh:Compound_3438.
+    source_assertion: Compound_3438 has accession CHEBI:57783, formula C21H26N7O17P3 and charge -4.
+      The coefficient on this side is one.
+- id: c14-reduction-has-input-15378
+  subject: RHEA:47473
+  predicate: has_input
+  object: CHEBI:15378
+  description: The C14 equation consumes one hydron on side 47472_L. The reduced ester retains one 3E
+    double bond in this equation.
+  evidence:
+  - reference_id: RHEA:47473
+    source_locator: Rhea 142 RDF, rh:47472 rh:directionalReaction rh:47473. Substrates 47472_L, products
+      47472_R, rh:contains1 and rh:compound for each participant.
+    source_assertion: (2E,4E)-tetradecadienoyl-CoA + NADPH + H(+) => (3E)-tetradecenoyl-CoA + NADP(+).
+      The reaction runs from 47472_L to 47472_R with coefficient one for each participant. Rhea places
+      this direction under RHEA:45913.
+  - reference_id: RHEA:47473
+    source_locator: Rhea 142 RDF, rh:47472_L rh:contains1 rh:Participant_47472_compound_3249, rh:compound
+      rh:Compound_3249.
+    source_assertion: Compound_3249 has accession CHEBI:15378, formula H and charge 1. The coefficient
+      on this side is one.
+- id: c14-reduction-has-output-87710
+  subject: RHEA:47473
+  predicate: has_output
+  object: CHEBI:87710
+  description: The C14 equation produces one molecule of (3E)-tetradecenoyl-CoA(4-) on side 47472_R.
+    The reduced ester retains one 3E double bond in this equation.
+  evidence:
+  - reference_id: RHEA:47473
+    source_locator: Rhea 142 RDF, rh:47472 rh:directionalReaction rh:47473. Substrates 47472_L, products
+      47472_R, rh:contains1 and rh:compound for each participant.
+    source_assertion: (2E,4E)-tetradecadienoyl-CoA + NADPH + H(+) => (3E)-tetradecenoyl-CoA + NADP(+).
+      The reaction runs from 47472_L to 47472_R with coefficient one for each participant. Rhea places
+      this direction under RHEA:45913.
+  - reference_id: RHEA:47473
+    source_locator: Rhea 142 RDF, rh:47472_R rh:contains1 rh:Participant_47472_compound_11830, rh:compound
+      rh:Compound_11830.
+    source_assertion: Compound_11830 has accession CHEBI:87710, formula C35H56N7O17P3S and charge -4.
+      The coefficient on this side is one.
+- id: c14-reduction-has-output-58349
+  subject: RHEA:47473
+  predicate: has_output
+  object: CHEBI:58349
+  description: The C14 equation produces one molecule of NADP(3-) on side 47472_R. The reduced ester
+    retains one 3E double bond in this equation.
+  evidence:
+  - reference_id: RHEA:47473
+    source_locator: Rhea 142 RDF, rh:47472 rh:directionalReaction rh:47473. Substrates 47472_L, products
+      47472_R, rh:contains1 and rh:compound for each participant.
+    source_assertion: (2E,4E)-tetradecadienoyl-CoA + NADPH + H(+) => (3E)-tetradecenoyl-CoA + NADP(+).
+      The reaction runs from 47472_L to 47472_R with coefficient one for each participant. Rhea places
+      this direction under RHEA:45913.
+  - reference_id: RHEA:47473
+    source_locator: Rhea 142 RDF, rh:47472_R rh:contains1 rh:Participant_47472_compound_5188, rh:compound
+      rh:Compound_5188.
+    source_assertion: Compound_5188 has accession CHEBI:58349, formula C21H25N7O17P3 and charge -3.
+      The coefficient on this side is one.
+- id: c14-return-has-input-87710
+  subject: RHEA:47477
+  predicate: has_input
+  object: CHEBI:87710
+  description: The C14 equation consumes one molecule of (3E)-tetradecenoyl-CoA(4-) on side 47476_L.
+    Both CoA esters have charge −4 in this equation.
+  evidence:
+  - reference_id: RHEA:47477
+    source_locator: Rhea 142 RDF, rh:47476 rh:directionalReaction rh:47477. Substrates 47476_L, products
+      47476_R, rh:contains1 and rh:compound for each participant.
+    source_assertion: (3E)-tetradecenoyl-CoA => (2E)-tetradecenoyl-CoA. The reaction runs from 47476_L
+      to 47476_R with coefficient one for each participant. Rhea places this direction under RHEA:45229.
+  - reference_id: RHEA:47477
+    source_locator: Rhea 142 RDF, rh:47476_L rh:contains1 rh:Participant_47476_compound_11830, rh:compound
+      rh:Compound_11830.
+    source_assertion: Compound_11830 has accession CHEBI:87710, formula C35H56N7O17P3S and charge -4.
+      The coefficient on this side is one.
+- id: c14-return-has-output-61405
+  subject: RHEA:47477
+  predicate: has_output
+  object: CHEBI:61405
+  description: The C14 equation produces one molecule of trans-tetradec-2-enoyl-CoA(4-) on side 47476_R.
+    Both CoA esters have charge −4 in this equation.
+  evidence:
+  - reference_id: RHEA:47477
+    source_locator: Rhea 142 RDF, rh:47476 rh:directionalReaction rh:47477. Substrates 47476_L, products
+      47476_R, rh:contains1 and rh:compound for each participant.
+    source_assertion: (3E)-tetradecenoyl-CoA => (2E)-tetradecenoyl-CoA. The reaction runs from 47476_L
+      to 47476_R with coefficient one for each participant. Rhea places this direction under RHEA:45229.
+  - reference_id: RHEA:47477
+    source_locator: Rhea 142 RDF, rh:47476_R rh:contains1 rh:Participant_47476_compound_6440, rh:compound
+      rh:Compound_6440.
+    source_assertion: Compound_6440 has accession CHEBI:61405, formula C35H56N7O17P3S and charge -4.
+      The coefficient on this side is one.
+- id: c14-hydrolysis-has-input-71586
+  subject: RHEA:55045
+  predicate: has_input
+  object: CHEBI:71586
+  description: The C14 equation consumes one molecule of (3E,5Z)-tetradecadienoyl-CoA(4-) on side 55044_L.
+    The equation specifies the acid geometry independently of the medium analysis.
+  evidence:
+  - reference_id: RHEA:55045
+    source_locator: Rhea 142 RDF, rh:55044 rh:directionalReaction rh:55045. Substrates 55044_L, products
+      55044_R, rh:contains1 and rh:compound for each participant.
+    source_assertion: (3E,5Z)-tetradecadienoyl-CoA + H2O => (3E,5Z)-tetradecadienoate + CoA + H(+).
+      The reaction runs from 55044_L to 55044_R with coefficient one for each participant. Rhea places
+      this direction under RHEA:67681.
+  - reference_id: RHEA:55045
+    source_locator: Rhea 142 RDF, rh:55044_L rh:contains1 rh:Participant_55044_compound_11828, rh:compound
+      rh:Compound_11828.
+    source_assertion: Compound_11828 has accession CHEBI:71586, formula C35H54N7O17P3S and charge -4.
+      The coefficient on this side is one.
+- id: c14-hydrolysis-has-input-15377
+  subject: RHEA:55045
+  predicate: has_input
+  object: CHEBI:15377
+  description: The C14 equation consumes one molecule of water on side 55044_L. The equation specifies
+    the acid geometry independently of the medium analysis.
+  evidence:
+  - reference_id: RHEA:55045
+    source_locator: Rhea 142 RDF, rh:55044 rh:directionalReaction rh:55045. Substrates 55044_L, products
+      55044_R, rh:contains1 and rh:compound for each participant.
+    source_assertion: (3E,5Z)-tetradecadienoyl-CoA + H2O => (3E,5Z)-tetradecadienoate + CoA + H(+).
+      The reaction runs from 55044_L to 55044_R with coefficient one for each participant. Rhea places
+      this direction under RHEA:67681.
+  - reference_id: RHEA:55045
+    source_locator: Rhea 142 RDF, rh:55044_L rh:contains1 rh:Participant_55044_compound_1283, rh:compound
+      rh:Compound_1283.
+    source_assertion: Compound_1283 has accession CHEBI:15377, formula H2O and charge 0. The coefficient
+      on this side is one.
+- id: c14-hydrolysis-has-output-71590
+  subject: RHEA:55045
+  predicate: has_output
+  object: CHEBI:71590
+  description: The C14 equation produces one molecule of (3E,5Z)-tetradecadienoate on side 55044_R.
+    The equation specifies the acid geometry independently of the medium analysis.
+  evidence:
+  - reference_id: RHEA:55045
+    source_locator: Rhea 142 RDF, rh:55044 rh:directionalReaction rh:55045. Substrates 55044_L, products
+      55044_R, rh:contains1 and rh:compound for each participant.
+    source_assertion: (3E,5Z)-tetradecadienoyl-CoA + H2O => (3E,5Z)-tetradecadienoate + CoA + H(+).
+      The reaction runs from 55044_L to 55044_R with coefficient one for each participant. Rhea places
+      this direction under RHEA:67681.
+  - reference_id: RHEA:55045
+    source_locator: Rhea 142 RDF, rh:55044_R rh:contains1 rh:Participant_55044_compound_14075, rh:compound
+      rh:Compound_14075.
+    source_assertion: Compound_14075 has accession CHEBI:71590, formula C14H23O2 and charge -1. The
+      coefficient on this side is one.
+- id: c14-hydrolysis-has-output-57287
+  subject: RHEA:55045
+  predicate: has_output
+  object: CHEBI:57287
+  description: The C14 equation produces one molecule of coenzyme A(4-) on side 55044_R. The equation
+    specifies the acid geometry independently of the medium analysis.
+  evidence:
+  - reference_id: RHEA:55045
+    source_locator: Rhea 142 RDF, rh:55044 rh:directionalReaction rh:55045. Substrates 55044_L, products
+      55044_R, rh:contains1 and rh:compound for each participant.
+    source_assertion: (3E,5Z)-tetradecadienoyl-CoA + H2O => (3E,5Z)-tetradecadienoate + CoA + H(+).
+      The reaction runs from 55044_L to 55044_R with coefficient one for each participant. Rhea places
+      this direction under RHEA:67681.
+  - reference_id: RHEA:55045
+    source_locator: Rhea 142 RDF, rh:55044_R rh:contains1 rh:Participant_55044_compound_1264, rh:compound
+      rh:Compound_1264.
+    source_assertion: Compound_1264 has accession CHEBI:57287, formula C21H32N7O16P3S and charge -4.
+      The coefficient on this side is one.
+- id: c14-hydrolysis-has-output-15378
+  subject: RHEA:55045
+  predicate: has_output
+  object: CHEBI:15378
+  description: The C14 equation produces one hydron on side 55044_R. The equation specifies the acid
+    geometry independently of the medium analysis.
+  evidence:
+  - reference_id: RHEA:55045
+    source_locator: Rhea 142 RDF, rh:55044 rh:directionalReaction rh:55045. Substrates 55044_L, products
+      55044_R, rh:contains1 and rh:compound for each participant.
+    source_assertion: (3E,5Z)-tetradecadienoyl-CoA + H2O => (3E,5Z)-tetradecadienoate + CoA + H(+).
+      The reaction runs from 55044_L to 55044_R with coefficient one for each participant. Rhea places
+      this direction under RHEA:67681.
+  - reference_id: RHEA:55045
+    source_locator: Rhea 142 RDF, rh:55044_R rh:contains1 rh:Participant_55044_compound_3249, rh:compound
+      rh:Compound_3249.
+    source_assertion: Compound_3249 has accession CHEBI:15378, formula H and charge 1. The coefficient
+      on this side is one.
+- id: c14-pox1-to-shift
+  subject: RHEA:38960
+  predicate: provides_input_for
+  object: RHEA:47466
+  description: Oxidation of a 5Z C14 ester could supply the 2E,5Z diene for a positional shift. The
+    model gives the diene a name without a ChEBI link. Its formula and name fit the neutral form of
+    the Rhea substrate. The same precursor could instead enter hydration.
+  evidence:
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: SBML compartment p, r_2247, r_2265 and r_2299. Species s_2900, s_2901, s_2913 and
+      s_2930.
+    source_assertion: The model assigns YGL205W to oxidize the 5Z C14 ester with oxygen and release
+      peroxide. Its 2E,5Z product s_2901 can enter hydration or isomerization. The neutral product has
+      a chemical name and formula but lacks a ChEBI link.
+  - reference_id: CHEBI:71586
+    source_locator: ChEBI 255, CHEBI:87701 and CHEBI:71586 labels, charges, formulas and rdfs:subClassOf.
+    source_assertion: CHEBI:87701 and CHEBI:71586 are distinct C14 dienes of charge −4. The first belongs
+      to CHEBI:85097 and CHEBI:58856. The second belongs to CHEBI:85110. Both retain the 5Z bond.
+  - reference_id: RHEA:47466
+    source_locator: Rhea 142 RDF, rh:47464 rh:directionalReaction rh:47466. Substrates 47464_R, products
+      47464_L, rh:contains1 and rh:compound for each participant.
+    source_assertion: (2E,5Z)-tetradecadienoyl-CoA => (3E,5Z)-tetradecadienoyl-CoA. The reaction runs
+      from 47464_R to 47464_L with coefficient one for each participant. Rhea places this direction
+      under RHEA:45230.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: SBML r_2299, YLR284C, reactant s_2901 and product s_2930 in p.
+    source_assertion: The model assigns the 2E,5Z to 3E,5Z shift on C14 to Eci1. Its product maps to
+      CHEBI:72001. This direction differs from the 3E to 2E shift assigned to the same gene after reduction.
+  - reference_id: UniProtKB:P13711
+    source_locator: '#/comments/0/reaction, #/comments/2'
+    source_assertion: The Pox1 reaction specifies a 2,3-saturated acyl-CoA and O₂ on the substrate side,
+      a 2E enoyl thioester and peroxide on the product side. It links to master 38959. The pathway comment
+      assigns the reaction to peroxisomal fatty acid beta-oxidation.
+  - reference_id: PMID:19830908
+    source_locator: PMC3005976, Scheme 1, P14–P15 and P18, compounds VI and X.
+    source_assertion: The authors propose that a 2,5 C14 intermediate from oleate supplies a 3,5 diene
+      thioester. Hydrolysis would release the acid and compete with further isomerization. The kinetic
+      comparison did not trace the upstream C14 isomerization in the same assay.
+  - reference_id: RHEA:38960
+    source_assertion: The selected oriented equation assigns coefficient 1 to CHEBI:58856 on the products
+      side.
+    source_locator: http://rdf.rhea-db.org/38959_R / rh:contains1 / http://rdf.rhea-db.org/Participant_38959_compound_4404
+      / rh:compound
+  knowledge_level: prediction
+- id: c14-eci1-upstream-shift
+  subject: SGD:S000004274
+  predicate: enables
+  object: RHEA:47466
+  description: The model assigns the 2E to 3E shift to Eci1. The proposed C14 route retains the 5Z bond.
+    The coupled assay with recombinant Eci1 instead used a C6 monoene in the reverse direction. The
+    yeast study does not isolate turnover of the C14 diene by Eci1.
+  evidence:
+  - reference_id: RHEA:47466
+    source_locator: Rhea 142 RDF, rh:47464 rh:directionalReaction rh:47466. Substrates 47464_R, products
+      47464_L, rh:contains1 and rh:compound for each participant.
+    source_assertion: (2E,5Z)-tetradecadienoyl-CoA => (3E,5Z)-tetradecadienoyl-CoA. The reaction runs
+      from 47464_R to 47464_L with coefficient one for each participant. Rhea places this direction
+      under RHEA:45230.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: SBML r_2299, YLR284C, reactant s_2901 and product s_2930 in p.
+    source_assertion: The model assigns the 2E,5Z to 3E,5Z shift on C14 to Eci1. Its product maps to
+      CHEBI:72001. This direction differs from the 3E to 2E shift assigned to the same gene after reduction.
+  - reference_id: CHEBI:71586
+    source_locator: ChEBI 255, CHEBI:87701 and CHEBI:71586 labels, charges, formulas and rdfs:subClassOf.
+    source_assertion: CHEBI:87701 and CHEBI:71586 are distinct C14 dienes of charge −4. The first belongs
+      to CHEBI:85097 and CHEBI:58856. The second belongs to CHEBI:85110. Both retain the 5Z bond.
+  - reference_id: UniProtKB:Q05871
+    source_locator: '#/organism/taxonId, #/uniProtKBCrossReferences/31'
+    source_assertion: Q05871 in the S288C reference proteome has the SGD gene cross-reference SGD:S000004274.
+      The mapping identifies the gene product and does not determine the sequence in other strains.
+  - reference_id: PMID:9813046
+    source_locator: Enzyme Assays, pp. 31368–31369. Figure 6 and Results, p. 31371. Table III, p. 31372.
+    source_assertion: The coupled assay followed a downstream Mg²⁺–3-ketohexanoyl-CoA signal at 303
+      nm. The trans-3-hexenoyl-CoA series gave a reported Km of 21.5 µM. Table III lists 11.2 µmol/min/mg
+      for the final bacterial preparation.
+  - reference_id: PMID:9813046
+    source_locator: Table I, p. 31367. Plasmid Constructions and Expression, p. 31368, pUC18::ECI1 and
+      pET3a::ECI1.
+    source_assertion: The authors report an M25I difference in the sequenced pUC18 insert transferred
+      to pET3a. BL21(DE3)pLysS supplied the purified protein. The separate yeast rescue used pAG766.
+      The article does not establish that both constructs carry M25I.
+  - reference_id: PMID:19830908
+    source_locator: PMC3005976, Scheme 1, P14–P15 and P18, compounds VI and X.
+    source_assertion: The authors propose that a 2,5 C14 intermediate from oleate supplies a 3,5 diene
+      thioester. Hydrolysis would release the acid and compete with further isomerization. The kinetic
+      comparison did not trace the upstream C14 isomerization in the same assay.
+  knowledge_level: prediction
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: The purified pET3a::ECI1 product in BL21(DE3)pLysS carried M25I relative to the yeast
+      reference. The pAG766 rescue in yeast is a different preparation. The study did not assign the
+      bacterial kinetic parameters to the S288C allele. The later bacterial extract and the p413GPD
+      yeast reporter are separate preparations. Neither is assigned the earlier M25I sequence.
+    evidence:
+    - reference_id: PMID:9813046
+      source_locator: Table I, p. 31367. Plasmid Constructions and Expression, p. 31368, pUC18::ECI1
+        and pET3a::ECI1.
+      source_assertion: The authors report an M25I difference in the sequenced pUC18 insert transferred
+        to pET3a. BL21(DE3)pLysS supplied the purified protein. The separate yeast rescue used pAG766.
+        The article does not establish that both constructs carry M25I.
+    - reference_id: UniProtKB:Q05871
+      source_locator: '#/sequence'
+      source_assertion: The S288C reference has 280 residues and methionine at position 25. The purified
+        recombinant preparation in PMID 9813046 differs at that position.
+    - reference_id: PMID:9813046
+      source_locator: Enzyme Assays, pp. 31368–31369. Figure 6 and Results, p. 31371. Table III, p.
+        31372.
+      source_assertion: The coupled assay followed a downstream Mg²⁺–3-ketohexanoyl-CoA signal at 303
+        nm. The trans-3-hexenoyl-CoA series gave a reported Km of 21.5 µM. Table III lists 11.2 µmol/min/mg
+        for the final bacterial preparation.
+    - reference_id: PMID:9813046
+      source_locator: Table I and Figure 5A–B, pp. 31367 and 31371, and Results below Figure 5.
+      source_assertion: The pAG766 yeast extract yAG826 gave 60 nmol/min/mg. The vector control yAG827
+        and wild-type crude extract had undetectable activity in this assay. ECI1 restored arachidonate
+        clearing to the deletion strain. The extract and purified protein rates concern different preparations.
+    - reference_id: DOI:10.2210/pdb9fgz/pdb
+      source_locator: _em_3d_reconstruction.resolution, _pdbx_struct_assembly, _entity_poly, _struct_ref_seq
+        and _atom_site, author chains A–F.
+      source_assertion: The 2.7 Å reconstruction contains six Eci1 chains. The polymer sequence matches
+        Q05871 and Met25 is modeled in all six. Only chain A extends to Leu280 in the coordinates. The
+        remaining five end at Gln270. These endpoints describe resolved density.
+    - reference_id: DOI:10.2210/pdb4zdc/pdb
+      source_locator: _entity_poly, _struct_ref_seq, _struct_ref_seq_dif, _pdbx_struct_mod_residue and
+        _atom_site. Author chains A–C.
+      source_assertion: The yeast segment aligned to Q05871 follows a 20-residue extension. Its sole
+        canonical sequence difference is M25I, modeled on all three chains. The deposited form also
+        contains modified Cys190. Shared Ile25 does not establish identity to the kinetic preparation.
+    - reference_id: PMID:18657232
+      source_locator: Table 1 and Results on in vitro activity, p. 736.
+      source_assertion: In bacterial extracts expressing yeast Eci1, the coupled 3E-hexenoyl-CoA assay
+        gave 0.91 ± 0.28 µmol per minute per mg (n = 3). The plant AtDCI1 control was below detection.
+        This assay measures the trans-3 to trans-2 direction with downstream coupling enzymes.
+    - reference_id: PMID:18657232
+      source_locator: Experimental procedures, p. 739, Yeast strains and plasmid construction. Figures
+        8 and 9.
+      source_assertion: The authors used an eci1 dci1 double mutant in the BY4742 series with a peroxisomal
+        PHA reporter. The yeast ScECI1 insert came from p423GPD-ScECI1 and was expressed from p413GPD.
+        The plant genes were tested separately.
+- id: c14-shift-to-diene
+  subject: RHEA:47466
+  predicate: provides_input_for
+  object: RHEA:47470
+  description: The proposed rearrangement and Tes1 hydrolysis both consume the 3E,5Z C14 ester. Yeast-GEM
+    sends it entirely to rearrangement at steady state because the model lacks the hydrolytic exit for
+    this intermediate. The native distribution is unknown.
+  evidence:
+  - reference_id: RHEA:47466
+    source_locator: Rhea 142 RDF, rh:47464 rh:directionalReaction rh:47466. Substrates 47464_R, products
+      47464_L, rh:contains1 and rh:compound for each participant.
+    source_assertion: (2E,5Z)-tetradecadienoyl-CoA => (3E,5Z)-tetradecadienoyl-CoA. The reaction runs
+      from 47464_R to 47464_L with coefficient one for each participant. Rhea places this direction
+      under RHEA:45230.
+  - reference_id: RHEA:47470
+    source_locator: Rhea 142 RDF, rh:47468 rh:directionalReaction rh:47470. Substrates 47468_R, products
+      47468_L, rh:contains1 and rh:compound for each participant.
+    source_assertion: (3E,5Z)-tetradecadienoyl-CoA => (2E,4E)-tetradecadienoyl-CoA. The reaction runs
+      from 47468_R to 47468_L with coefficient one for each participant. Rhea places this direction
+      under RHEA:45241.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: SBML r_2299, YLR284C, reactant s_2901 and product s_2930 in p.
+    source_assertion: The model assigns the 2E,5Z to 3E,5Z shift on C14 to Eci1. Its product maps to
+      CHEBI:72001. This direction differs from the 3E to 2E shift assigned to the same gene after reduction.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: SBML r_2302, s_2930, s_2933, geneProductAssociation and PubMed annotation.
+    source_assertion: The model assigns YOR180C to conversion of the 3E,5Z C14 diene to the 2E,4E diene.
+      The product maps to CHEBI:88084. The reaction cites PMID 12697341, a review.
+  - reference_id: CHEBI:71586
+    source_locator: ChEBI 255, RO:0018034 restrictions on CHEBI:72001, CHEBI:88084 and CHEBI:88083.
+      Direct parents of the conjugate bases.
+    source_assertion: The conjugate bases of the neutral C14 species are CHEBI:71586, CHEBI:87712 and
+      CHEBI:87710 respectively. These belong to the 3E,5Z diene, 2E,4E diene and 3E monoene classes
+      CHEBI:85110, CHEBI:85111 and CHEBI:58521.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: SBML listOfReactions, all entries containing s_2930, s_2933 or s_2931, and listOfSpecies
+      boundaryCondition.
+    source_assertion: Each of these internal species has one producer and one consumer at unit stoichiometry.
+      The four forward reactions r_2299, r_2302, r_2304 and r_2300 therefore carry equal flux at steady
+      state in this model. Their lower bounds allow zero flux.
+  - reference_id: PMID:19830908
+    source_locator: PMC3005976, Scheme 1, P14–P15 and P18, compounds VI and X.
+    source_assertion: The authors propose that a 2,5 C14 intermediate from oleate supplies a 3,5 diene
+      thioester. Hydrolysis would release the acid and compete with further isomerization. The kinetic
+      comparison did not trace the upstream C14 isomerization in the same assay.
+  - reference_id: PMID:19830908
+    source_locator: PMC3005976, P5, P10–P12, P15 and Figure 3 caption, 3,5C14 and C14.
+    source_assertion: The purified yeast MBP-Pte1 fusion made in E. coli hydrolyzed 3,5-tetradecadienoyl-CoA
+      nearly twice as fast as the saturated C14 ester. The thiol assay measured released CoA. The authors
+      also tested 2,5 and 3,5 substrates separately.
+  knowledge_level: prediction
+- id: c14-diene-in-oxidation
+  subject: RHEA:47470
+  predicate: part_of
+  object: GO:0019395
+  description: The model assigns YOR180C to this C14 rearrangement. A review cites activity after overproduction.
+    Positive C20 and C6 extract results, retained C8 activity after deletion and a negative MBP fusion
+    assay leave the native catalyst unresolved. The proposed C14 reaction has no assigned yeast enzyme
+    or reaction site here.
+  evidence:
+  - reference_id: RHEA:47470
+    source_locator: Rhea 142 RDF, rh:47468 rh:directionalReaction rh:47470. Substrates 47468_R, products
+      47468_L, rh:contains1 and rh:compound for each participant.
+    source_assertion: (3E,5Z)-tetradecadienoyl-CoA => (2E,4E)-tetradecadienoyl-CoA. The reaction runs
+      from 47468_R to 47468_L with coefficient one for each participant. Rhea places this direction
+      under RHEA:45241.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: SBML r_2302, s_2930, s_2933, geneProductAssociation and PubMed annotation.
+    source_assertion: The model assigns YOR180C to conversion of the 3E,5Z C14 diene to the 2E,4E diene.
+      The product maps to CHEBI:88084. The reaction cites PMID 12697341, a review.
+  - reference_id: PMID:12697341
+    source_locator: Section 4.3, discussion of Dci1 and Eci1, overproduction and purification. References
+      149–150.
+    source_assertion: The review reports activity in soluble extracts after overproduction and difficulty
+      obtaining active purified yeast Dci1. It cites the earlier Geisbrecht and Gurvitz studies. The
+      review and the model citation do not supply independent enzyme assays.
+  - reference_id: PMID:19830908
+    source_locator: PMC3005976, P16, Table 2, Figures 4 and 5.
+    source_assertion: The YOR180C deletion extract retained conversion of the 3,5 C8 diene and showed
+      higher activity than the parent. The purified MBP fusion lacked detectable activity. The result
+      does not identify the catalyst for the C14 substrate.
+  - reference_id: PMID:10455114
+    source_locator: Table I and Enzyme Assays, p. 24515. Results pp. 24518–24519, Figure 5A–C, p. 24519.
+    source_assertion: The BJ1991 dci1Δ overexpression extract yAG851 gave an absorbance increase for
+      the C20 substrate, reported as 6 nmol/min/mg. The empty vector trace was flat. Purified rat enzyme
+      was the positive control. Activity with the C6 diene was reported without a displayed trace.
+  - reference_id: PMID:19830908
+    source_locator: PMC3005976, Table 1, P5–P6, P10–P12, P16, Table 2 and its footnote.
+    source_assertion: With a C8 diene, wild-type and YOR180c-deletion extracts gave 9.2 and 39.1 mU/mg.
+      Purified MBP-Yor180c from E. coli was below the stated 0.46 mU/mg detection limit. The W3031A
+      comparison differs in strain, preparation and chain length from the earlier BJ1991 assay.
+  - reference_id: PMID:19830908
+    source_locator: PMC3005976, P16, Figure 4A–C and Figure 5A–C captions.
+    source_assertion: Both yeast extracts showed spectral changes. The HPLC product was compared with
+      a trans-2,trans-4 C8 standard and was present after deletion of YOR180c. The purified reference
+      in the spectral comparison was rat enzyme. The evidence establishes conversion in extracts without
+      identifying the yeast catalyst.
+  - reference_id: PMID:19830908
+    source_locator: PMC3005976, Table 1, P14, P17–P18 and Figures 1A–B and 6.
+    source_assertion: Deletion of YOR180c had little effect on growth with oleate or palmitate. The
+      PTE1 deletion impaired growth on oleate. Expression of a human isomerase improved the PTE1 mutant
+      phenotype. A heterologous bypass does not assign the native yeast enzyme.
+  knowledge_level: prediction
+- id: c14-shift-to-tes1
+  subject: RHEA:47466
+  predicate: provides_input_for
+  object: RHEA:55045
+  description: If the positional shift yields the proposed 3E,5Z ester, hydrolysis can divert it from
+    the reductase route. The yeast study measured released thiol with a supplied 3,5 substrate. Neither
+    that assay nor the methylated acid in the medium establishes the exact isomer formed in vivo.
+  evidence:
+  - reference_id: RHEA:47466
+    source_locator: Rhea 142 RDF, rh:47464 rh:directionalReaction rh:47466. Substrates 47464_R, products
+      47464_L, rh:contains1 and rh:compound for each participant.
+    source_assertion: (2E,5Z)-tetradecadienoyl-CoA => (3E,5Z)-tetradecadienoyl-CoA. The reaction runs
+      from 47464_R to 47464_L with coefficient one for each participant. Rhea places this direction
+      under RHEA:45230.
+  - reference_id: RHEA:55045
+    source_locator: Rhea 142 RDF, rh:55044 rh:directionalReaction rh:55045. Substrates 55044_L, products
+      55044_R, rh:contains1 and rh:compound for each participant.
+    source_assertion: (3E,5Z)-tetradecadienoyl-CoA + H2O => (3E,5Z)-tetradecadienoate + CoA + H(+).
+      The reaction runs from 55044_L to 55044_R with coefficient one for each participant. Rhea places
+      this direction under RHEA:67681.
+  - reference_id: PMID:19830908
+    source_locator: PMC3005976, P5, P12, P14–P16, Scheme 1 and Figure 3.
+    source_assertion: The authors prepared and purified C14 thioesters, measured free thiol at 412 nm
+      with the MBP fusion and proposed release of the acid from compound VI. The separate 300 nm diene
+      rearrangement experiment used C8. It did not follow the fate of the C14 substrate.
+  - reference_id: CHEBI:71586
+    source_locator: ChEBI 255, RO:0018034 restrictions on CHEBI:72001, CHEBI:88084 and CHEBI:88083.
+      Direct parents of the conjugate bases.
+    source_assertion: The conjugate bases of the neutral C14 species are CHEBI:71586, CHEBI:87712 and
+      CHEBI:87710 respectively. These belong to the 3E,5Z diene, 2E,4E diene and 3E monoene classes
+      CHEBI:85110, CHEBI:85111 and CHEBI:58521.
+  - reference_id: PMID:19830908
+    source_locator: PMC3005976, Scheme 1, P14–P15 and P18, compounds VI and X.
+    source_assertion: The authors propose that a 2,5 C14 intermediate from oleate supplies a 3,5 diene
+      thioester. Hydrolysis would release the acid and compete with further isomerization. The kinetic
+      comparison did not trace the upstream C14 isomerization in the same assay.
+  - reference_id: PMID:19830908
+    source_locator: PMC3005976, P5, P10–P12, P15 and Figure 3 caption, 3,5C14 and C14.
+    source_assertion: The purified yeast MBP-Pte1 fusion made in E. coli hydrolyzed 3,5-tetradecadienoyl-CoA
+      nearly twice as fast as the saturated C14 ester. The thiol assay measured released CoA. The authors
+      also tested 2,5 and 3,5 substrates separately.
+  - reference_id: PMID:19830908
+    source_locator: PMC3005976, Table 1, P13–P15, Figures 1 and 2.
+    source_assertion: The authors detected a methylated C14 diene candidate with molecular ion m/z 238
+      in medium from wild type on oleate. That signal was absent in the PTE1 deletion on oleate and
+      in wild type on palmitate. The fraction had impurities. Mass alone does not specify double-bond
+      geometry.
+  knowledge_level: prediction
+- id: c14-tes1-hydrolysis
+  subject: SGD:S000003780
+  predicate: catalyzes
+  object: RHEA:55045
+  description: The yeast MBP-Pte1 fusion hydrolyzed the supplied 3,5 C14 ester. The exact 3E,5Z assignment
+    is a prediction. The medium analysis detected a candidate methyl ester, and the thiol assay followed
+    free CoA. Neither readout identifies both double-bond configurations.
+  evidence:
+  - reference_id: RHEA:55045
+    source_locator: Rhea 142 RDF, rh:55044 rh:directionalReaction rh:55045. Substrates 55044_L, products
+      55044_R, rh:contains1 and rh:compound for each participant.
+    source_assertion: (3E,5Z)-tetradecadienoyl-CoA + H2O => (3E,5Z)-tetradecadienoate + CoA + H(+).
+      The reaction runs from 55044_L to 55044_R with coefficient one for each participant. Rhea places
+      this direction under RHEA:67681.
+  - reference_id: PMID:19830908
+    source_locator: PMC3005976, P5, P12, P14–P16, Scheme 1 and Figure 3.
+    source_assertion: The authors prepared and purified C14 thioesters, measured free thiol at 412 nm
+      with the MBP fusion and proposed release of the acid from compound VI. The separate 300 nm diene
+      rearrangement experiment used C8. It did not follow the fate of the C14 substrate.
+  - reference_id: UniProtKB:P41903
+    source_locator: '#/genes/0, #/organism/taxonId, #/uniProtKBCrossReferences/22'
+    source_assertion: The yeast reference maps TES1, also called PTE1 and YJR019C, to SGD:S000003780.
+      The experimental strains need not carry the S288C sequence.
+  - reference_id: PMID:19830908
+    source_locator: PMC3005976, P5, P10–P12, P15 and Figure 3 caption, 3,5C14 and C14.
+    source_assertion: The purified yeast MBP-Pte1 fusion made in E. coli hydrolyzed 3,5-tetradecadienoyl-CoA
+      nearly twice as fast as the saturated C14 ester. The thiol assay measured released CoA. The authors
+      also tested 2,5 and 3,5 substrates separately.
+  - reference_id: PMID:19830908
+    source_locator: PMC3005976, Table 1, P13–P15, Figures 1 and 2.
+    source_assertion: The authors detected a methylated C14 diene candidate with molecular ion m/z 238
+      in medium from wild type on oleate. That signal was absent in the PTE1 deletion on oleate and
+      in wild type on palmitate. The fraction had impurities. Mass alone does not specify double-bond
+      geometry.
+  - reference_id: PMID:19830908
+    source_locator: PMC3005976, Table 1, P14, P17–P18 and Figures 1A–B and 6.
+    source_assertion: Deletion of YOR180c had little effect on growth with oleate or palmitate. The
+      PTE1 deletion impaired growth on oleate. Expression of a human isomerase improved the PTE1 mutant
+      phenotype. A heterologous bypass does not assign the native yeast enzyme.
+  knowledge_level: prediction
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: The C14 comparison used recombinant MBP-Pte1 from E. coli. The assay did not use untagged
+      S288C protein. The W3031A deletion series and its medium analysis were separate.
+    evidence:
+    - reference_id: PMID:19830908
+      source_locator: PMC3005976, P5, P10–P12, P15 and Figure 3 caption, 3,5C14 and C14.
+      source_assertion: The purified yeast MBP-Pte1 fusion made in E. coli hydrolyzed 3,5-tetradecadienoyl-CoA
+        nearly twice as fast as the saturated C14 ester. The thiol assay measured released CoA. The
+        authors also tested 2,5 and 3,5 substrates separately.
+    - reference_id: PMID:19830908
+      source_locator: PMC3005976, Table 1, P13–P15, Figures 1 and 2.
+      source_assertion: The authors detected a methylated C14 diene candidate with molecular ion m/z
+        238 in medium from wild type on oleate. That signal was absent in the PTE1 deletion on oleate
+        and in wild type on palmitate. The fraction had impurities. Mass alone does not specify double-bond
+        geometry.
+    - reference_id: PMID:19830908
+      source_locator: PMC3005976, Table 1, P14, P17–P18 and Figures 1A–B and 6.
+      source_assertion: Deletion of YOR180c had little effect on growth with oleate or palmitate. The
+        PTE1 deletion impaired growth on oleate. Expression of a human isomerase improved the PTE1 mutant
+        phenotype. A heterologous bypass does not assign the native yeast enzyme.
+- id: c14-hydrolysis-to-thiolysis
+  subject: RHEA:55045
+  predicate: provides_input_for
+  object: RHEA:21566
+  description: Hydrolysis would return one free CoA to the pool used for thiolysis. The PTE1 phenotype
+    is also compatible with removal of an inhibitory ester. No experiment traced this CoA into a Pot1
+    reaction.
+  evidence:
+  - reference_id: RHEA:55045
+    source_locator: Rhea 142 RDF, rh:55044 rh:directionalReaction rh:55045. Substrates 55044_L, products
+      55044_R, rh:contains1 and rh:compound for each participant.
+    source_assertion: (3E,5Z)-tetradecadienoyl-CoA + H2O => (3E,5Z)-tetradecadienoate + CoA + H(+).
+      The reaction runs from 55044_L to 55044_R with coefficient one for each participant. Rhea places
+      this direction under RHEA:67681.
+  - reference_id: PMID:19830908
+    source_locator: PMC3005976, P5, P12, P14–P16, Scheme 1 and Figure 3.
+    source_assertion: The authors prepared and purified C14 thioesters, measured free thiol at 412 nm
+      with the MBP fusion and proposed release of the acid from compound VI. The separate 300 nm diene
+      rearrangement experiment used C8. It did not follow the fate of the C14 substrate.
+  - reference_id: PMID:16490786
+    source_locator: Figure 9A–B and Discussion, pp. 11734–11735.
+    source_assertion: The proposed model balances esterification and hydrolysis to maintain free CoA
+      for thiolase. The authors also consider removal of inhibitory esters. The model does not measure
+      transfer to Pot1 or partitioning of CoA between enzymes.
+  - reference_id: PMID:19830908
+    source_locator: PMC3005976, P5, P10–P12, P15 and Figure 3 caption, 3,5C14 and C14.
+    source_assertion: The purified yeast MBP-Pte1 fusion made in E. coli hydrolyzed 3,5-tetradecadienoyl-CoA
+      nearly twice as fast as the saturated C14 ester. The thiol assay measured released CoA. The authors
+      also tested 2,5 and 3,5 substrates separately.
+  - reference_id: PMID:16490786
+    source_locator: Figure 7B and text p. 11733. Compare Figure 8 p. 11734.
+    source_assertion: Free CoA decreased thioesterase activity with octanoyl-CoA in the purified preparation.
+      The authors estimate half-maximal inhibition near 30 µM. This is a different substrate from oleoyl-CoA
+      or the C14 diene.
+  - reference_id: RHEA:21566
+    source_assertion: The selected oriented equation assigns coefficient 1 to CHEBI:57287 on the substrates
+      side.
+    source_locator: http://rdf.rhea-db.org/21564_R / rh:contains1 / http://rdf.rhea-db.org/Participant_21564_compound_1264
+      / rh:compound
+  knowledge_level: prediction
+- id: c14-diene-to-reduction
+  subject: RHEA:47470
+  predicate: provides_input_for
+  object: RHEA:47473
+  description: The 2E,4E C14 ester could enter reduction. The model couples its production to consumption
+    by Sps19, while the yeast literature also allows direct hydration. A shorter trans,trans ester was
+    tested with Sps19. The C14 split remains unknown.
+  evidence:
+  - reference_id: RHEA:47470
+    source_locator: Rhea 142 RDF, rh:47468 rh:directionalReaction rh:47470. Substrates 47468_R, products
+      47468_L, rh:contains1 and rh:compound for each participant.
+    source_assertion: (3E,5Z)-tetradecadienoyl-CoA => (2E,4E)-tetradecadienoyl-CoA. The reaction runs
+      from 47468_R to 47468_L with coefficient one for each participant. Rhea places this direction
+      under RHEA:45241.
+  - reference_id: RHEA:47473
+    source_locator: Rhea 142 RDF, rh:47472 rh:directionalReaction rh:47473. Substrates 47472_L, products
+      47472_R, rh:contains1 and rh:compound for each participant.
+    source_assertion: (2E,4E)-tetradecadienoyl-CoA + NADPH + H(+) => (3E)-tetradecenoyl-CoA + NADP(+).
+      The reaction runs from 47472_L to 47472_R with coefficient one for each participant. Rhea places
+      this direction under RHEA:45913.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: SBML r_2302, s_2930, s_2933, geneProductAssociation and PubMed annotation.
+    source_assertion: The model assigns YOR180C to conversion of the 3E,5Z C14 diene to the 2E,4E diene.
+      The product maps to CHEBI:88084. The reaction cites PMID 12697341, a review.
+  - reference_id: CHEBI:71586
+    source_locator: ChEBI 255, RO:0018034 restrictions on CHEBI:72001, CHEBI:88084 and CHEBI:88083.
+      Direct parents of the conjugate bases.
+    source_assertion: The conjugate bases of the neutral C14 species are CHEBI:71586, CHEBI:87712 and
+      CHEBI:87710 respectively. These belong to the 3E,5Z diene, 2E,4E diene and 3E monoene classes
+      CHEBI:85110, CHEBI:85111 and CHEBI:58521.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: SBML r_2304, YNL202W, substrates s_2933, s_1215 and s_0801, products s_2931 and
+      s_1211.
+    source_assertion: The model consumes the 2E,4E C14 ester, NADPH and a proton. It assigns Sps19 to
+      production of the 3E monoene and NADP. The acyl species are neutral, and the nicotinamide cofactors
+      carry charges of −4 and −3.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: SBML listOfReactions, all entries containing s_2930, s_2933 or s_2931, and listOfSpecies
+      boundaryCondition.
+    source_assertion: Each of these internal species has one producer and one consumer at unit stoichiometry.
+      The four forward reactions r_2299, r_2302, r_2304 and r_2300 therefore carry equal flux at steady
+      state in this model. Their lower bounds allow zero flux.
+  - reference_id: PMID:12697341
+    source_locator: Section 4.3, paragraph comparing trans,trans and trans,cis 2,4 intermediates.
+    source_assertion: The review describes direct use of the trans,trans diene by Fox2 and a sequence
+      through Sps19 and Eci1 for the trans,cis form. The model assigns reduction to the trans,trans
+      C14 diene as well.
+  - reference_id: PMID:9268358
+    source_locator: Enzyme Assays, pp. 22141–22142. Figure 4B, p. 22145, arrows 1–3 and Table II, p.
+      22144.
+    source_assertion: The purified enzyme consumed NADPH after addition of the CoA ester made from trans-2,trans-4-hexadienoic
+      acid. The 340 nm trace monitors oxidation of the reductant. The assay did not compare the two
+      4-position geometries.
+  - reference_id: PMID:11032827
+    source_locator: Figure 5, p. 900. Figures 6–7, p. 901, and Discussion and Scheme 2, p. 902.
+    source_assertion: The plate assays distinguish utilization of trans,trans linolelaidate from cis,cis
+      linoleate. Figure 7 compares yeast Fox2 and rat MFE type 1 in fox2 and fox2 sps19 backgrounds.
+      The authors infer a route through hydration of 2E,4E intermediates without Sps19.
+  knowledge_level: prediction
+- id: c14-diene-to-fox2
+  subject: RHEA:47470
+  predicate: provides_input_for
+  object: RHEA:26528
+  description: The trans,trans product could instead supply Fox2. Yeast can use trans,trans substrates
+    without Sps19. This conditional alternative is absent for s_2933 in the model. Neither the growth
+    comparison nor the C10 Fox2 assay tested direct transfer of this C14 diene.
+  evidence:
+  - reference_id: RHEA:47470
+    source_locator: Rhea 142 RDF, rh:47468 rh:directionalReaction rh:47470. Substrates 47468_R, products
+      47468_L, rh:contains1 and rh:compound for each participant.
+    source_assertion: (3E,5Z)-tetradecadienoyl-CoA => (2E,4E)-tetradecadienoyl-CoA. The reaction runs
+      from 47468_R to 47468_L with coefficient one for each participant. Rhea places this direction
+      under RHEA:45241.
+  - reference_id: CHEBI:71586
+    source_locator: ChEBI 255, RO:0018034 restrictions on CHEBI:72001, CHEBI:88084 and CHEBI:88083.
+      Direct parents of the conjugate bases.
+    source_assertion: The conjugate bases of the neutral C14 species are CHEBI:71586, CHEBI:87712 and
+      CHEBI:87710 respectively. These belong to the 3E,5Z diene, 2E,4E diene and 3E monoene classes
+      CHEBI:85110, CHEBI:85111 and CHEBI:58521.
+  - reference_id: PMID:12697341
+    source_locator: Section 4.3, paragraph comparing trans,trans and trans,cis 2,4 intermediates.
+    source_assertion: The review describes direct use of the trans,trans diene by Fox2 and a sequence
+      through Sps19 and Eci1 for the trans,cis form. The model assigns reduction to the trans,trans
+      C14 diene as well.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: SBML listOfReactions, all entries containing s_2930, s_2933 or s_2931, and listOfSpecies
+      boundaryCondition.
+    source_assertion: Each of these internal species has one producer and one consumer at unit stoichiometry.
+      The four forward reactions r_2299, r_2302, r_2304 and r_2300 therefore carry equal flux at steady
+      state in this model. Their lower bounds allow zero flux.
+  - reference_id: CHEBI:85111
+    source_assertion: CHEBI:85111 is a subclass of CHEBI:85101, which is a subclass of CHEBI:58856.
+      This establishes chemical-class inclusion without equating the three identifiers.
+    source_locator: /selected_rows/CHEBI:85111 and /selected_rows/CHEBI:85101; predicate rdfs:subClassOf
+  - reference_id: PMID:11032827
+    source_locator: Figure 5, p. 900. Figures 6–7, p. 901, and Discussion and Scheme 2, p. 902.
+    source_assertion: The plate assays distinguish utilization of trans,trans linolelaidate from cis,cis
+      linoleate. Figure 7 compares yeast Fox2 and rat MFE type 1 in fox2 and fox2 sps19 backgrounds.
+      The authors infer a route through hydration of 2E,4E intermediates without Sps19.
+  - reference_id: PMID:11032827
+    source_locator: Table I and Figure 7, p. 901, yAG1203, yAG1204, yAG1206 and yAG1207.
+    source_assertion: In Figure 7 the yeast Fox2 transformants are yAG1204 and yAG1207, while yAG1203
+      and yAG1206 contain rat MFE. The comparison supports utilization in vivo without following transfer
+      from a specific isomerase or measuring purified Fox2 with the product of the diene assay.
+  - reference_id: PMID:1551874
+    source_locator: Figure 7D–F, p. 6649, Figure 8, p. 6650, and summary in Figure 9B, p. 6651.
+    source_assertion: Full-length Fox2 produced NADH from trans-2-decenoyl-CoA with NAD⁺. The shortened
+      preparation failed in this coupled assay despite retaining D-specific dehydrogenase activity.
+      The proposed sequence is hydration to the D intermediate followed by oxidation to the keto ester.
+  - reference_id: RHEA:26528
+    source_locator: Rhea 142 RDF, rh:26528 rh:substrates rh:26526_R and rh:products rh:26526_L. Master
+      rh:26526 rh:directionalReaction rh:26528.
+    source_assertion: The approved reaction uses master 26526 from side R to side L. Its equation is
+      a (2E)-enoyl-CoA + H2O => a (3R)-3-hydroxyacyl-CoA.
+  knowledge_level: prediction
+- id: c14-sps19-reduction
+  subject: UniProtKB:P32573
+  predicate: enables
+  object: RHEA:47473
+  description: Sps19 is the proposed C14 reductase. The yeast study measured NADPH consumption with
+    a trans,trans C6 substrate. The product retained a double bond at position 3, but the experiment
+    left its geometry uncertain. Both C14 turnover and the specified 3E product remain predictions for
+    yeast.
+  evidence:
+  - reference_id: RHEA:47473
+    source_locator: Rhea 142 RDF, rh:47472 rh:directionalReaction rh:47473. Substrates 47472_L, products
+      47472_R, rh:contains1 and rh:compound for each participant.
+    source_assertion: (2E,4E)-tetradecadienoyl-CoA + NADPH + H(+) => (3E)-tetradecenoyl-CoA + NADP(+).
+      The reaction runs from 47472_L to 47472_R with coefficient one for each participant. Rhea places
+      this direction under RHEA:45913.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: SBML r_2304, YNL202W, substrates s_2933, s_1215 and s_0801, products s_2931 and
+      s_1211.
+    source_assertion: The model consumes the 2E,4E C14 ester, NADPH and a proton. It assigns Sps19 to
+      production of the 3E monoene and NADP. The acyl species are neutral, and the nicotinamide cofactors
+      carry charges of −4 and −3.
+  - reference_id: CHEBI:71586
+    source_locator: ChEBI 255, RO:0018034 restrictions on CHEBI:72001, CHEBI:88084 and CHEBI:88083.
+      Direct parents of the conjugate bases.
+    source_assertion: The conjugate bases of the neutral C14 species are CHEBI:71586, CHEBI:87712 and
+      CHEBI:87710 respectively. These belong to the 3E,5Z diene, 2E,4E diene and 3E monoene classes
+      CHEBI:85110, CHEBI:85111 and CHEBI:58521.
+  - reference_id: UniProtKB:P32573
+    source_locator: '#/comments/2/reaction'
+    source_assertion: The (2E,4E) annotation links Rhea master 45912 to CHEBI:85101 with NADPH and a
+      proton. The annotated product pair includes the 3E isomer CHEBI:85493 and NADP⁺. The geometry
+      comes from the curated equation.
+  - reference_id: PMID:9268358
+    source_locator: End Product Accumulation, pp. 22142–22143. Figure 4C and legend, p. 22145, arrows
+      4–7.
+    source_assertion: After removal of Sps19, the filtrate gave no sustained keto product signal with
+      the mammalian dehydrogenase and hydratase. Addition of Δ3,Δ2-isomerase triggered an absorbance
+      increase. This supports a 3-enoyl product. The added enzymes do not constitute a native yeast
+      transfer assay.
+  - reference_id: PMID:9268358
+    source_locator: Discussion, p. 22146, right column, paragraph comparing the mammalian products with
+      Figure 4A–C.
+    source_assertion: The authors favor a trans-3 product by analogy to mammalian reductases. Their
+      product assay distinguished double-bond position but left the geometry uncertain. They separately
+      infer processing of a 2E,4Z intermediate during petroselinate utilization.
+  - reference_id: PMID:9268358
+    source_locator: Enzyme Assays, pp. 22141–22142. Figure 4B, p. 22145, arrows 1–3 and Table II, p.
+      22144.
+    source_assertion: The purified enzyme consumed NADPH after addition of the CoA ester made from trans-2,trans-4-hexadienoic
+      acid. The 340 nm trace monitors oxidation of the reductant. The assay did not compare the two
+      4-position geometries.
+  - reference_id: PMID:9268358
+    source_locator: Table I, p. 22141, yAG162 and pJC18. Purification, p. 22142. Figure 3 and Table
+      II, p. 22144.
+    source_assertion: The oleate-induced yAG162 strain carried multicopy pJC18. The final Resource S
+      preparation had an activity of 1.79 µmol/min/mg on the C6 diene and a reported yield of 26.6%.
+      This is a preparation-specific rate.
+  - reference_id: PMID:9268358
+    source_locator: Purification and Characterization, pp. 22142–22143, microsequencing paragraph and
+      Figure 1A, yeast row.
+    source_assertion: The reported amino terminus has alanine after the LDG segment. The authors discuss
+      two possible starts and favor initiation at the internal methionine in their longer sequence.
+      The experiment did not sequence the entire purified protein.
+  - reference_id: UniProtKB:P32573
+    source_locator: '#/sequence, #/comments/8, #/comments/9, #/comments/10, #/comments/11'
+    source_assertion: The 292-residue reference has lysine at position 10 after LDG, ends in SKL and
+      carries initiation cautions for four older translations. The cautions concern the extended amino
+      terminus and do not explain the internal alanine versus lysine difference.
+  knowledge_level: prediction
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: Sps19 purified from oleate-induced yAG162 carrying pJC18. The reported amino terminus
+      contains alanine where the P32573 reference has Lys10. The data do not establish whether this
+      reflects an allele or a measurement difference.
+    evidence:
+    - reference_id: PMID:9268358
+      source_locator: Table I, p. 22141, yAG162 and pJC18. Purification, p. 22142. Figure 3 and Table
+        II, p. 22144.
+      source_assertion: The oleate-induced yAG162 strain carried multicopy pJC18. The final Resource
+        S preparation had an activity of 1.79 µmol/min/mg on the C6 diene and a reported yield of 26.6%.
+        This is a preparation-specific rate.
+    - reference_id: PMID:9268358
+      source_locator: Purification and Characterization, pp. 22142–22143, microsequencing paragraph
+        and Figure 1A, yeast row.
+      source_assertion: The reported amino terminus has alanine after the LDG segment. The authors discuss
+        two possible starts and favor initiation at the internal methionine in their longer sequence.
+        The experiment did not sequence the entire purified protein.
+    - reference_id: UniProtKB:P32573
+      source_locator: '#/sequence, #/comments/8, #/comments/9, #/comments/10, #/comments/11'
+      source_assertion: The 292-residue reference has lysine at position 10 after LDG, ends in SKL and
+        carries initiation cautions for four older translations. The cautions concern the extended amino
+        terminus and do not explain the internal alanine versus lysine difference.
+- id: c14-reduction-to-return
+  subject: RHEA:47473
+  predicate: provides_input_for
+  object: RHEA:47477
+  description: If reduction gives the 3E monoene, it can enter the second Eci1 reaction. The four protons
+    in the model’s return step account for a change from a neutral substrate to an anionic product.
+    The Rhea equation uses anions on both sides. The C6 assays used separate preparations.
+  evidence:
+  - reference_id: RHEA:47473
+    source_locator: Rhea 142 RDF, rh:47472 rh:directionalReaction rh:47473. Substrates 47472_L, products
+      47472_R, rh:contains1 and rh:compound for each participant.
+    source_assertion: (2E,4E)-tetradecadienoyl-CoA + NADPH + H(+) => (3E)-tetradecenoyl-CoA + NADP(+).
+      The reaction runs from 47472_L to 47472_R with coefficient one for each participant. Rhea places
+      this direction under RHEA:45913.
+  - reference_id: RHEA:47477
+    source_locator: Rhea 142 RDF, rh:47476 rh:directionalReaction rh:47477. Substrates 47476_L, products
+      47476_R, rh:contains1 and rh:compound for each participant.
+    source_assertion: (3E)-tetradecenoyl-CoA => (2E)-tetradecenoyl-CoA. The reaction runs from 47476_L
+      to 47476_R with coefficient one for each participant. Rhea places this direction under RHEA:45229.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: SBML r_2304, YNL202W, substrates s_2933, s_1215 and s_0801, products s_2931 and
+      s_1211.
+    source_assertion: The model consumes the 2E,4E C14 ester, NADPH and a proton. It assigns Sps19 to
+      production of the 3E monoene and NADP. The acyl species are neutral, and the nicotinamide cofactors
+      carry charges of −4 and −3.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: SBML r_2300, r_0125 and r_2250. Species s_2931, s_0801 and s_1519.
+    source_assertion: The model assigns YLR284C to convert a neutral 3E C14 ester to a 2E ester of charge
+      −4 and four protons. The latter ester also arises from oxidation of a saturated substrate. YKR009C
+      uses this shared product for hydration.
+  - reference_id: CHEBI:71586
+    source_locator: ChEBI 255, RO:0018034 restrictions on CHEBI:72001, CHEBI:88084 and CHEBI:88083.
+      Direct parents of the conjugate bases.
+    source_assertion: The conjugate bases of the neutral C14 species are CHEBI:71586, CHEBI:87712 and
+      CHEBI:87710 respectively. These belong to the 3E,5Z diene, 2E,4E diene and 3E monoene classes
+      CHEBI:85110, CHEBI:85111 and CHEBI:58521.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: SBML listOfReactions, all entries containing s_2930, s_2933 or s_2931, and listOfSpecies
+      boundaryCondition.
+    source_assertion: Each of these internal species has one producer and one consumer at unit stoichiometry.
+      The four forward reactions r_2299, r_2302, r_2304 and r_2300 therefore carry equal flux at steady
+      state in this model. Their lower bounds allow zero flux.
+  - reference_id: PMID:9268358
+    source_locator: Discussion, p. 22146, right column, paragraph comparing the mammalian products with
+      Figure 4A–C.
+    source_assertion: The authors favor a trans-3 product by analogy to mammalian reductases. Their
+      product assay distinguished double-bond position but left the geometry uncertain. They separately
+      infer processing of a 2E,4Z intermediate during petroselinate utilization.
+  - reference_id: PMID:9813046
+    source_locator: Enzyme Assays, pp. 31368–31369. Figure 6 and Results, p. 31371. Table III, p. 31372.
+    source_assertion: The coupled assay followed a downstream Mg²⁺–3-ketohexanoyl-CoA signal at 303
+      nm. The trans-3-hexenoyl-CoA series gave a reported Km of 21.5 µM. Table III lists 11.2 µmol/min/mg
+      for the final bacterial preparation.
+  knowledge_level: prediction
+- id: c14-eci1-return
+  subject: SGD:S000004274
+  predicate: enables
+  object: RHEA:47477
+  description: The second proposed Eci1 reaction moves the 3E bond of a C14 monoene to 2E. This direction
+    agrees with the recombinant C6 assay. The longer substrate and its delivery by Sps19 were not tested
+    in that assay.
+  evidence:
+  - reference_id: RHEA:47477
+    source_locator: Rhea 142 RDF, rh:47476 rh:directionalReaction rh:47477. Substrates 47476_L, products
+      47476_R, rh:contains1 and rh:compound for each participant.
+    source_assertion: (3E)-tetradecenoyl-CoA => (2E)-tetradecenoyl-CoA. The reaction runs from 47476_L
+      to 47476_R with coefficient one for each participant. Rhea places this direction under RHEA:45229.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: SBML r_2300, r_0125 and r_2250. Species s_2931, s_0801 and s_1519.
+    source_assertion: The model assigns YLR284C to convert a neutral 3E C14 ester to a 2E ester of charge
+      −4 and four protons. The latter ester also arises from oxidation of a saturated substrate. YKR009C
+      uses this shared product for hydration.
+  - reference_id: CHEBI:61405
+    source_locator: ChEBI 255, CHEBI:61405, CHEBI:85097 and CHEBI:58856, labels and rdfs:subClassOf.
+    source_assertion: CHEBI:61405 is the 2E C14 monoene of charge −4. It belongs to CHEBI:85097, a subclass
+      of the trans-2 substrate class CHEBI:58856.
+  - reference_id: UniProtKB:Q05871
+    source_locator: '#/comments/2/reaction'
+    source_assertion: The trans-3 annotation links Rhea master 45228 to CHEBI:58521 and CHEBI:85097.
+      This annotation has the same trans-2 product as the cis-3 reaction.
+  - reference_id: PMID:9813046
+    source_locator: Enzyme Assays, pp. 31368–31369. Figure 6 and Results, p. 31371. Table III, p. 31372.
+    source_assertion: The coupled assay followed a downstream Mg²⁺–3-ketohexanoyl-CoA signal at 303
+      nm. The trans-3-hexenoyl-CoA series gave a reported Km of 21.5 µM. Table III lists 11.2 µmol/min/mg
+      for the final bacterial preparation.
+  - reference_id: UniProtKB:Q05871
+    source_locator: '#/organism/taxonId, #/uniProtKBCrossReferences/31'
+    source_assertion: Q05871 in the S288C reference proteome has the SGD gene cross-reference SGD:S000004274.
+      The mapping identifies the gene product and does not determine the sequence in other strains.
+  - reference_id: PMID:9813046
+    source_locator: Table I, p. 31367. Plasmid Constructions and Expression, p. 31368, pUC18::ECI1 and
+      pET3a::ECI1.
+    source_assertion: The authors report an M25I difference in the sequenced pUC18 insert transferred
+      to pET3a. BL21(DE3)pLysS supplied the purified protein. The separate yeast rescue used pAG766.
+      The article does not establish that both constructs carry M25I.
+  knowledge_level: prediction
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: The purified pET3a::ECI1 product in BL21(DE3)pLysS carried M25I relative to the yeast
+      reference. The pAG766 rescue in yeast is a different preparation. The study did not assign the
+      bacterial kinetic parameters to the S288C allele. The later bacterial extract and the p413GPD
+      yeast reporter are separate preparations. Neither is assigned the earlier M25I sequence.
+    evidence:
+    - reference_id: PMID:9813046
+      source_locator: Table I, p. 31367. Plasmid Constructions and Expression, p. 31368, pUC18::ECI1
+        and pET3a::ECI1.
+      source_assertion: The authors report an M25I difference in the sequenced pUC18 insert transferred
+        to pET3a. BL21(DE3)pLysS supplied the purified protein. The separate yeast rescue used pAG766.
+        The article does not establish that both constructs carry M25I.
+    - reference_id: UniProtKB:Q05871
+      source_locator: '#/sequence'
+      source_assertion: The S288C reference has 280 residues and methionine at position 25. The purified
+        recombinant preparation in PMID 9813046 differs at that position.
+    - reference_id: PMID:9813046
+      source_locator: Enzyme Assays, pp. 31368–31369. Figure 6 and Results, p. 31371. Table III, p.
+        31372.
+      source_assertion: The coupled assay followed a downstream Mg²⁺–3-ketohexanoyl-CoA signal at 303
+        nm. The trans-3-hexenoyl-CoA series gave a reported Km of 21.5 µM. Table III lists 11.2 µmol/min/mg
+        for the final bacterial preparation.
+    - reference_id: PMID:9813046
+      source_locator: Table I and Figure 5A–B, pp. 31367 and 31371, and Results below Figure 5.
+      source_assertion: The pAG766 yeast extract yAG826 gave 60 nmol/min/mg. The vector control yAG827
+        and wild-type crude extract had undetectable activity in this assay. ECI1 restored arachidonate
+        clearing to the deletion strain. The extract and purified protein rates concern different preparations.
+    - reference_id: DOI:10.2210/pdb9fgz/pdb
+      source_locator: _em_3d_reconstruction.resolution, _pdbx_struct_assembly, _entity_poly, _struct_ref_seq
+        and _atom_site, author chains A–F.
+      source_assertion: The 2.7 Å reconstruction contains six Eci1 chains. The polymer sequence matches
+        Q05871 and Met25 is modeled in all six. Only chain A extends to Leu280 in the coordinates. The
+        remaining five end at Gln270. These endpoints describe resolved density.
+    - reference_id: DOI:10.2210/pdb4zdc/pdb
+      source_locator: _entity_poly, _struct_ref_seq, _struct_ref_seq_dif, _pdbx_struct_mod_residue and
+        _atom_site. Author chains A–C.
+      source_assertion: The yeast segment aligned to Q05871 follows a 20-residue extension. Its sole
+        canonical sequence difference is M25I, modeled on all three chains. The deposited form also
+        contains modified Cys190. Shared Ile25 does not establish identity to the kinetic preparation.
+    - reference_id: PMID:18657232
+      source_locator: Table 1 and Results on in vitro activity, p. 736.
+      source_assertion: In bacterial extracts expressing yeast Eci1, the coupled 3E-hexenoyl-CoA assay
+        gave 0.91 ± 0.28 µmol per minute per mg (n = 3). The plant AtDCI1 control was below detection.
+        This assay measures the trans-3 to trans-2 direction with downstream coupling enzymes.
+    - reference_id: PMID:18657232
+      source_locator: Experimental procedures, p. 739, Yeast strains and plasmid construction. Figures
+        8 and 9.
+      source_assertion: The authors used an eci1 dci1 double mutant in the BY4742 series with a peroxisomal
+        PHA reporter. The yeast ScECI1 insert came from p423GPD-ScECI1 and was expressed from p413GPD.
+        The plant genes were tested separately.
+- id: c14-return-to-fox2
+  subject: RHEA:47477
+  predicate: provides_input_for
+  object: RHEA:26528
+  description: The 2E C14 monoene is a possible substrate for Fox2. The same ester could arise from
+    oxidation of saturated C14 acyl-CoA. The model labels the hydration product as 3S. This link uses
+    the substrate identity and the yeast 3R route, leaving turnover of this chain length conditional.
+  evidence:
+  - reference_id: RHEA:47477
+    source_locator: Rhea 142 RDF, rh:47476 rh:directionalReaction rh:47477. Substrates 47476_L, products
+      47476_R, rh:contains1 and rh:compound for each participant.
+    source_assertion: (3E)-tetradecenoyl-CoA => (2E)-tetradecenoyl-CoA. The reaction runs from 47476_L
+      to 47476_R with coefficient one for each participant. Rhea places this direction under RHEA:45229.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: SBML r_2300, r_0125 and r_2250. Species s_2931, s_0801 and s_1519.
+    source_assertion: The model assigns YLR284C to convert a neutral 3E C14 ester to a 2E ester of charge
+      −4 and four protons. The latter ester also arises from oxidation of a saturated substrate. YKR009C
+      uses this shared product for hydration.
+  - reference_id: CHEBI:61405
+    source_locator: ChEBI 255, CHEBI:61405, CHEBI:85097 and CHEBI:58856, labels and rdfs:subClassOf.
+    source_assertion: CHEBI:61405 is the 2E C14 monoene of charge −4. It belongs to CHEBI:85097, a subclass
+      of the trans-2 substrate class CHEBI:58856.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: SBML r_2250, YKR009C, s_1519, s_0809 and s_0054, species name.
+    source_assertion: The C14 monoene enters a hydration reaction in the model. Its product s_0054 is
+      explicitly named as the S hydroxy ester. This product conflicts with the stereochemistry supported
+      by the yeast Fox2 study.
+  - reference_id: PMID:1551874
+    source_locator: Figure 7D–F, p. 6649, Figure 8, p. 6650, and summary in Figure 9B, p. 6651.
+    source_assertion: Full-length Fox2 produced NADH from trans-2-decenoyl-CoA with NAD⁺. The shortened
+      preparation failed in this coupled assay despite retaining D-specific dehydrogenase activity.
+      The proposed sequence is hydration to the D intermediate followed by oxidation to the keto ester.
+  - reference_id: RHEA:26528
+    source_locator: Rhea 142 RDF, rh:26528 rh:substrates rh:26526_R and rh:products rh:26526_L. Master
+      rh:26526 rh:directionalReaction rh:26528.
+    source_assertion: The approved reaction uses master 26526 from side R to side L. Its equation is
+      a (2E)-enoyl-CoA + H2O => a (3R)-3-hydroxyacyl-CoA.
+  - reference_id: PMID:1551874
+    source_locator: Figure 7A–C and legend, p. 6649. Stereospecificity discussion and Figure 8, p. 6650.
+    source_assertion: The full and shortened preparations oxidized the D component of racemic 3-hydroxydecanoyl-CoA.
+      An L-specific auxiliary enzyme consumed the complementary fraction. The authors found no evidence
+      for the previously proposed epimerase step.
+  - reference_id: RHEA:26528
+    source_assertion: The selected oriented equation assigns coefficient 1 to CHEBI:58856 on the substrates
+      side.
+    source_locator: http://rdf.rhea-db.org/26526_R / rh:contains1 / http://rdf.rhea-db.org/Participant_26526_compound_4404
+      / rh:compound
+  knowledge_level: prediction
 source_mappings:
 - subject_id: SGD:S000004860
   subject_label: FAA4 Scer
@@ -13122,6 +14334,77 @@ references:
   source_version: Wiley publisher PDF, The Plant Journal 56, 728–742 (2008). Figures 7–9, Table 1, Results
     and Experimental procedures. The yeast ScECI1 controls are distinguished from the plant proteins.
   source_sha256: 9076275fe28bf8c35c99af82896b1e256844a8bc20f21d8d83fa8a5dc420af7b
+- id: RHEA:47466
+  title: Rhea oriented reaction RHEA:47466
+  url: https://www.rhea-db.org/rhea/47466
+  source_version: Rhea release 142, 2026-09-02. The digest covers the original RDF gzip. Checked approved
+    status, master 47464, sides 47464_R and 47464_L, coefficients, element counts and charge.
+  source_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+- id: RHEA:47470
+  title: Rhea oriented reaction RHEA:47470
+  url: https://www.rhea-db.org/rhea/47470
+  source_version: Rhea release 142, 2026-09-02. The digest covers the original RDF gzip. Checked approved
+    status, master 47468, sides 47468_R and 47468_L, coefficients, element counts and charge.
+  source_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+- id: RHEA:47473
+  title: Rhea oriented reaction RHEA:47473
+  url: https://www.rhea-db.org/rhea/47473
+  source_version: Rhea release 142, 2026-09-02. The digest covers the original RDF gzip. Checked approved
+    status, master 47472, sides 47472_L and 47472_R, coefficients, element counts and charge.
+  source_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+- id: RHEA:47477
+  title: Rhea oriented reaction RHEA:47477
+  url: https://www.rhea-db.org/rhea/47477
+  source_version: Rhea release 142, 2026-09-02. The digest covers the original RDF gzip. Checked approved
+    status, master 47476, sides 47476_L and 47476_R, coefficients, element counts and charge.
+  source_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+- id: RHEA:55045
+  title: Rhea oriented reaction RHEA:55045
+  url: https://www.rhea-db.org/rhea/55045
+  source_version: Rhea release 142, 2026-09-02. The digest covers the original RDF gzip. Checked approved
+    status, master 55044, sides 55044_L and 55044_R, coefficients, element counts and charge.
+  source_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+- id: DOI:10.5281/zenodo.14210050
+  title: 'SysBioChalmers/yeast-GEM: yeast 9.0.2'
+  url: https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.0.2/model/yeast-GEM.xml
+  source_version: Yeast-GEM v9.0.2, model/yeast-GEM.xml at the archived tag. Checked peroxisomal C14
+    species, stoichiometry, direction, bounds, gene rules and citations. The C12 diene and C14 hydroxyacyl
+    cross-references conflict with their names.
+  source_sha256: 9fd2c572cace73c2ea835205617313554d1bf89f4ef077f49defbdfa219a4ad7
+- id: PMID:12697341
+  title: The biochemistry of peroxisomal beta-oxidation in the yeast Saccharomyces cerevisiae.
+  url: https://academic.oup.com/femsre/article/27/1/35/500066
+  source_version: Hiltunen et al., FEMS Microbiology Reviews 27 (2003), 35–64. Publisher HTML, section
+    4.3 and references 149–150. This review discusses the earlier yeast assays.
+  source_sha256: 38ab0ad73b87b838187dd24272c17034931388b5f579d00f3cc5ca15a7ad726b
+- id: CHEBI:71586
+  title: ChEBI 255, (3E,5Z)-tetradecadienoyl-CoA(4-)
+  url: http://purl.obolibrary.org/obo/CHEBI_71586
+  source_version: Selected statements from ChEBI 255 with the source database digest. The local comparison
+    records labels, formulas, charges, direct parents and explicit conjugate bases alongside the Rhea
+    142 equations.
+  source_sha256: 0ba17c92a523417159ddd4347d4f515b241247a6d97597b6364c77594ab7cb11
+- id: CHEBI:28002
+  title: ChEBI 255, (3Z,6Z)-dodecadienoyl-CoA
+  url: http://purl.obolibrary.org/obo/CHEBI_28002
+  source_version: Selected statements from ChEBI 255 with the source database digest. The local comparison
+    records labels, formulas, charges, direct parents and explicit conjugate bases alongside the Rhea
+    142 equations.
+  source_sha256: 0ba17c92a523417159ddd4347d4f515b241247a6d97597b6364c77594ab7cb11
+- id: CHEBI:88072
+  title: ChEBI 255, (3S,5Z)-3-hydroxytetradec-5-enoyl-CoA
+  url: http://purl.obolibrary.org/obo/CHEBI_88072
+  source_version: Selected statements from ChEBI 255 with the source database digest. The local comparison
+    records labels, formulas, charges, direct parents and explicit conjugate bases alongside the Rhea
+    142 equations.
+  source_sha256: 0ba17c92a523417159ddd4347d4f515b241247a6d97597b6364c77594ab7cb11
+- id: CHEBI:61405
+  title: ChEBI 255, trans-tetradec-2-enoyl-CoA(4-)
+  url: http://purl.obolibrary.org/obo/CHEBI_61405
+  source_version: Selected statements from ChEBI 255 with the source database digest. The local comparison
+    records labels, formulas, charges, direct parents and explicit conjugate bases alongside the Rhea
+    142 equations.
+  source_sha256: 0ba17c92a523417159ddd4347d4f515b241247a6d97597b6364c77594ab7cb11
 curation_history:
 - timestamp: '2026-10-05T06:05:08Z'
   curator: Codex
