@@ -12,7 +12,7 @@ from importlib.resources import files
 from pathlib import Path
 
 VIEWER_REVISION = "170639fd63574d85ee2256cb31e00f9592ceef59"
-VIEWPORT_REVISION = "06c0bbc4a87e0a663372b4c99e1447215135ebda"
+VIEWPORT_REVISION = "94df088b0e488298dc2caff365e7db10b1f0c92b"
 VIEWER_DIR = "src/kg_microbe_embeddings/viewer"
 
 
