@@ -79,9 +79,11 @@ def hover_label(row):
     return row["label"] if row["label"] == row["id"] else f"{row['label']} ({row['id']})"
 
 
-def crowded_label(rows, nearby):
-    # Pixel rounding can change which of several coincident points is nearest.
-    names = "|".join(re.escape(hover_label(rows[i])) for i in nearby)
+def crowded_label(rows, nearby, centers, index):
+    # Aim at this center. Allow up to half a CSS pixel of rounding per axis
+    # in the pointer, which can favor another center at most sqrt(2) px away.
+    closest = [i for i in nearby if math.dist(centers[i], centers[index]) <= math.sqrt(2)]
+    names = "|".join(re.escape(hover_label(rows[i])) for i in closest)
     return re.compile(rf"^(?:{names}) · {len(nearby)} nearby points\. Click to choose\.$")
 
 
@@ -126,7 +128,7 @@ def check_toolbar(page, canvas, controls, reset, rows, width, height):
         index, nearby = hit_case(rows, centers, width, height, "crowded")
         point = pointer_at(page, canvas, centers[index])
         expect(page.locator("[data-map-hover]")).to_have_text(
-            crowded_label(rows, nearby)
+            crowded_label(rows, nearby, centers, index)
         )
         page.mouse.click(*point)
         selected = page.locator("[data-map-selected] > [data-map-point]")
@@ -257,7 +259,7 @@ def check_view(page, base, route, rows, identities, alternate, touch):
         pointer = pointer_at(page, canvas, centers[index])
         expected_hover = hover_label(row)
         if len(nearby) > 1:
-            expected_hover = crowded_label(rows, nearby)
+            expected_hover = crowded_label(rows, nearby, centers, index)
         expect(page.locator("[data-map-hover]")).to_have_text(expected_hover)
         layout(page)
         page.mouse.click(*pointer)
