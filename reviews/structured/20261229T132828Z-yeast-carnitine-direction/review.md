@@ -1,0 +1,7322 @@
+# Scientific successor review of carnitine shuttle
+
+- Review: 20261229T132828Z-yeast-carnitine-direction
+- Repository: CultureBotAI/PathwayMech
+- Started UTC: 2026-12-29T13:28:20.565248Z
+- Finished UTC: 2026-12-29T13:28:28.182863Z
+- Reviewer: codex (self_review)
+- Completion: completed
+- Verdict: needs_curation
+- Scientific review: true
+
+## Summary
+
+Carnitine restored a respiratory profile in glucose-limited yeast lacking PDA1 and ACH1. Two evolved lines lacking ACS1 and ACS2 instead needed mitochondrial pyruvate dehydrogenase for carnitine-dependent growth. The comparisons support opposite directions of acetyl supply under different constraints. They leave Yat2 catalysis, Yat1 topology and two membrane crossings unresolved.
+
+## Scope And Provenance
+
+Complete exact maintained microbial record and generated projection, including claim-specific evidence and all predecessor findings.
+
+Selection: One complete S. cerevisiae carnitine shuttle record. Compare inferred acetyl transfer with respiration and population growth in defined strain backgrounds. Recheck the entire graph, all sources, previous findings, qualifiers and generated projections.
+Coverage: full; 1 reviewed / 1 in the declared population.
+Source: working_tree at Git base fd3edb6e29cee22d5321e955b390040ddc3cdcf9.
+Working-tree hashes do not imply those bytes were committed.
+
+| Target | Path / selector | Kind | Label |
+| --- | --- | --- | --- |
+| gomodel:YeastPathways_PWY3O-4 | data/pathways/carnitine-shuttle.yaml | maintained | carnitine shuttle |
+
+## Validation
+
+| Check | Status | Required | Targets | Result |
+| --- | --- | --- | --- | --- |
+| just render-pages | passed | True | gomodel:YeastPathways_PWY3O-4 | Passed on the curated inputs. |
+| just sssom-export | passed | True | gomodel:YeastPathways_PWY3O-4 | Passed on the curated inputs. |
+| just kgx-export --output-dir .temp/causal-graphs-2026-12-10/m5-carnitine-direction-1229/kgx | passed | True | gomodel:YeastPathways_PWY3O-4 | Passed on the curated inputs. |
+| just lint | passed | True | gomodel:YeastPathways_PWY3O-4 | Passed on the curated inputs. |
+| just validate-strict | passed | True | gomodel:YeastPathways_PWY3O-4 | Passed on the curated inputs. |
+| just check-identifiers | passed | True | gomodel:YeastPathways_PWY3O-4 | Passed on the curated inputs. |
+| just validate-history | passed | True | gomodel:YeastPathways_PWY3O-4 | Passed on the curated inputs. |
+| just check-pages | passed | True | gomodel:YeastPathways_PWY3O-4 | Passed on the curated inputs. |
+| just validate | passed | True | gomodel:YeastPathways_PWY3O-4 | Passed on the curated inputs. |
+| just test | passed | True | gomodel:YeastPathways_PWY3O-4 | 8448 passed, 3 skipped, 22 warnings in 727.56s (0:12:07) |
+| git diff --check | passed | True | gomodel:YeastPathways_PWY3O-4 | No whitespace errors in the curation diff. |
+
+## Scientific And Domain Assessments
+
+### Microbial pathway identity and current graph
+
+graph: supported. Targets: gomodel:YeastPathways_PWY3O-4.
+
+The complete S. cerevisiae record has 48 participants, ten reactions, 134 edges, 36 predictions and 117 references. Six new edges describe changes in respiration or population growth. The seventh predicts acetyl-CoA regeneration in the receiving compartment. All reaction identifiers and directions are preserved. The four SGD mappings still resolve to the same yeast proteins.
+
+### Claim-specific source support and causal interpretation
+
+evidence: supported. Targets: gomodel:YeastPathways_PWY3O-4.
+
+The respiratory quotient and ethanol measurements concern IMK640. The optical density comparisons concern separate batch cultures. The reciprocal loss of the shuttle cassettes or bacterial pyruvate dehydrogenase distinguishes two sources of cytosolic acetyl units in evolved yeast. Both lineages showed the same dependence on PDA1. Mct1 and Rtg2 effects refer to the specified variants and backgrounds.
+
+### Reassessment of previous findings and remaining evidence gaps
+
+completeness: concern. Targets: gomodel:YeastPathways_PWY3O-4.
+
+The experiments narrow the likely direction for the reported strains. Net flux in unmodified S288C, residual uptake, peroxisomal exit and mitochondrial outer membrane passage remain open. Plate growth and total extract activity cannot establish turnover by Yat2. Neither the six-gene cassette nor the growth comparisons locate the active face of Yat1.
+
+### Native and generated graph agreement
+
+representation: supported. Targets: gomodel:YeastPathways_PWY3O-4.
+
+All 134 exported edges agree with the native data, including endpoint qualifiers. The remaining 18,704 edge rows were unchanged. Five new nodes represent three proteins and two measured processes. The three protein labels appear in the pathway index.
+
+## Findings
+
+### yat2-catalysis: Cytosolic Yat2 and its conditional shuttle role are established, while direct catalysis remains unresolved
+
+major / open / confirmed; issue key: carnitine-shuttle-20261212-yat2-catalysis.
+
+Yat2 with an alpha tag gave a blue colony with the matrix reporter. Other GFP fusions gave a cytosolic signal. Growth and total extract activity do not identify a specific catalyst. Earlier experiments reported activity below detection for two expression constructs and for the strain retaining only YAT2 among the three candidates.
+
+Disposition: The Yat2 P58R growth comparison depends on the other alleles. The independent lineage carries a different MCT1 allele. The phenotype and total extract activities still do not identify an isolated Yat2 reaction.
+
+### yat1-topology: The DL-1 sequence is resolved while Yat1 membrane location and sidedness remain open
+
+minor / open / confirmed; issue key: carnitine-shuttle-20261212-yat1-topology.
+
+The DL1 fraction and FY23 reporter establish mitochondrial association. The newer outer membrane consensus cites the reporter and agrees with DeepMito. The reviewed entry favors the inner membrane. The high-confidence proteome row carries an annotation flag but no experimental compartment call. Protease accessibility after external delivery does not locate endogenous Yat1 or establish its exposed face.
+
+Disposition: The constitutive cassette includes YAT1 alongside five other genes. Neither respiratory rescue nor reciprocal cassette removal distinguishes the membrane or the exposed face of Yat1.
+
+### shuttle-membrane-transfer: Peroxisomal exit and outer-mitochondrial transfer remain unidentified
+
+minor / open / confirmed; issue key: carnitine-shuttle-20261212-shuttle-membrane-transfer.
+
+The inner membrane carrier and peroxisomal Cat2 activity are supported. Loss of both CRC1 and CIT2 leaves very little oleate oxidation. The pex11Δ cit2Δ bar lies close to pex11Δ, below cit2Δ, although the Results report no further decline relative to cit2Δ. The endpoint combines several routes and can change with peroxisomal redox balance. Residual surface uptake, peroxisomal exit, mitochondrial outer membrane passage and the net direction in cells remain open. In W303-1a, disruption of AGP2 leaves a small cell-associated signal. NaCl reduces cellular uptake, but independent RNA studies show that the sign of the AGP2 expression response cannot be generalized across conditions. Loss of HOG1 attenuates the early AGP2 RNA increase in BY4741. The HNM1 comparisons do not establish a corresponding change. Neither experiment measures membrane transfer. Octanoate oxidation integrates several reactions. The labeled acetylcarnitine assay starts with supplied ester and measures carbon dioxide. The Pex34 and Fzo1 perturbations distinguish organelle positioning from the partition of labeled octanoate products. Neither the images nor the mixing experiment measured ester passage.
+
+Disposition: The likely receiving pool differs between the double mutant with impaired mitochondrial supply and the evolved strains with impaired cytosolic supply. The data support this conditional inference without measuring net ester flux, the outer membrane crossing or peroxisomal exit.
+
+## Recommended Actions And Acceptance Checks
+
+### resolve-yat2-catalysis
+
+Look for direct product measurements from sequence-identified Yat2 with assay limits and controls. Match the tested protein to its strain. Keep whole-cell abundance, growth and total extract activity separate from intrinsic turnover.
+
+- Resolve the exact enzyme/substrate or compartment question with inspected primary evidence.
+- Identify donor, expression host, tag, mutation/truncation and assay conditions.
+- Separate negative assays, genetic requirement, extract activity, purified turnover and structural models.
+
+### resolve-yat1-topology
+
+Seek localization of endogenous Yat1 with controls that distinguish membrane identity and exposed face in the same yeast preparation. Track the assayed allele and separate post-translational binding from import in cells.
+
+- Resolve the exact enzyme/substrate or compartment question with inspected primary evidence.
+- Identify donor, expression host, tag, mutation/truncation and assay conditions.
+- Separate negative assays, genetic requirement, extract activity, purified turnover and structural models.
+
+### resolve-shuttle-membrane-transfer
+
+Distinguish residual uptake, peroxisomal exit and mitochondrial outer membrane passage using direct transport evidence. Keep the carbon source, strain, measured product and citrate alternative explicit.
+
+- Resolve the exact enzyme/substrate or compartment question with inspected primary evidence.
+- Identify donor, expression host, tag, mutation/truncation and assay conditions.
+- Separate negative assays, genetic requirement, extract activity, purified turnover and structural models.
+
+## Category Boundaries
+
+
+## Evidence
+
+| Evidence | Reference / locator | Support | Observation |
+| --- | --- | --- | --- |
+| native | data/pathways/carnitine-shuttle.yaml; All participants, reactions, edges, endpoint qualifiers, evidence, references and mappings. | supports | The complete S. cerevisiae record has 48 participants, ten reactions, 134 edges, 36 predictions and 117 references. Six new edges describe changes in respiration or population growth. The seventh predicts acetyl-CoA regeneration in the receiving compartment. All reaction identifiers and directions are preserved. The four SGD mappings still resolve to the same yeast proteins. |
+| predecessor | reviews/structured/20261229T113019Z-yeast-carnitine-exchange/review.yaml; Exact immutable predecessor findings, supporting observations and limitations. | context_only | The preceding review retained alternate peroxisomal exchange models and distinguished membrane associations from direct transport measurements. Three findings remained open. |
+| projection | pages/records/gomodel_YeastPathways_PWY3O-4.html; Generated record, graph downloads, four source mappings, indexes, history and map. | supports | All 134 exported edges agree with the native data, including endpoint qualifiers. The remaining 18,704 edge rows were unchanged. Five new nodes represent three proteins and two measured processes. The three protein labels appear in the pathway index. |
+| source-bindings | research/causal_graphs/2026-12-10/yeast-carnitine-direction-1229-application.json; Application report, authority additions, participant and evidence changes. | supports | Six references support this update. Seven new edges and three revisions add 53 direct and six qualifier evidence entries. Only the inferred acetyl-CoA output adds a prediction. |
+| yat1-deposit | NCBIProtein:CAA52647.1 https://www.ncbi.nlm.nih.gov/protein/CAA52647.1; Protein flat file, source, CDS /coded_by and ORIGIN. | supports | The historical YAT1 CDS from DL-1 encodes the deposited 688-residue CAA52647.1 protein. |
+| yat1-primary-cds | ENA:X74553.1 https://www.ebi.ac.uk/ena/browser/view/X74553.1; EMBL FT source and CDS qualifiers, author and journal lines. | supports | The original sequence deposit lists DL-1, the 1993 authors, and the Yat1 translation. Its amino acid sequence matches CAA52647.1. |
+| s288c-yat1-comparison | UniProtKB:P80235 https://www.uniprot.org/uniprotkb/P80235; 687-residue sequence, five sequence conflicts referencing CAA52647, and EMBL cross-reference. | supports | Applying the changes at positions 25, 392, 595–596, 653 and 660 to S288C Yat1 reproduces the complete DL-1 translation. |
+| fy23-gfp-imaging | PMID:18427809 https://doi.org/10.1007/s00294-008-0191-0; Original article pp. 352–354, fluorescent microscopy and Figure 3. Compare panel labels and caption with Results. | supports | Native-promoter C-terminal GFP fusions in FY23 associate Yat1 with mitochondria and place Yat2 in the cytosol. The Yat1/Cat2 caption letters are reversed relative to the panel labels. Signals and marker permit organelle-level inference. |
+| fy23-deletion-rescue | PMID:18427809 https://doi.org/10.1007/s00294-008-0191-0; Complementation Results p. 354, Figures 4 and 5A–C, strain-layout key p. 356. | supports | In each corresponding cit2 double mutant the cognate untagged gene restored growth on carnitine-supplemented nonfermentable medium. Cross-complementation failed. This experiment supports a conditional contribution to pathway function. |
+| yat1-submitochondrial-table | PMID:28658629 https://doi.org/10.1016/j.celrep.2017.06.014; Original Table S1, Results - Summary of Study, headings and YAR035W row 224, especially M/T, BE–BJ. | supports | The mitochondrial-proteome flag is present and the reference sequence agrees with P80235. The inner-membrane annotation flag predates the experimental subcompartment assignment columns, which are blank for this protein. |
+| yat2-swiegers-original | PMID:11329169 https://doi.org/10.1002/yea.712; Original publisher PDF, pp. 588–593, Materials and methods, Figures 1–3 and Table 3. | supports | The YER024W subclone complements CPAM-6 growth. The FY23-versus-yat2Δ extract difference uses equal harvested cells and an NADH-coupled total activity readout. |
+| yat2-same-laboratory-assays | hdl:10019.1/4611 https://hdl.handle.net/10019.1/4611; Stellenbosch original dissertation, Chapter 7, printed p. 137. | supports | Franken describes negative Yat1/Yat2 activity tests using spectrophotometry and ES-MS. The thesis gives a Cat2 fraction of at least 95% and explicitly labels the underlying data unshown. |
+| yat2-cenpk-extracts | PMID:27143389 https://doi.org/10.1128/mbio.00520-16; Tables 1 and 4 and Results on Yat2-dependent activity. | supports | Yat2-only ethanol extracts and single-copy/multicopy expression of WT or variant Yat2 are below 0.01 µmol per mg protein per minute. Whole-pathway, wild-type ethanol and CAT2 plasmid controls give positive signals. |
+| yat2-construct-supplement | DOI:10.1128/mBio.00520-16 https://doi.org/10.1128/mbio.00520-16; Original Table S3 DOCX, two YAT2 rows, underlined coding regions and full expression cassettes. | supports | Wild-type and variant inserts differ at a single base. ORF C173G yields P58R. Tables 1 and 4 link the constructs to pUDE390/pUDE391 and the respective single-copy strains. |
+| yat2-cytosolic-atlas | PMID:24150937 https://doi.org/10.1093/nar/gkt933; Proteome summary, Sheet1, header and YER024W/YAT2 row 1394, columns F/K/P/U/V/AA. | supports | All six localization columns assign the tagged protein to the cytosol, independently corroborating the separate FY23 GFP observation. |
+| yat2-library-accession | PMID:15090613 https://pubmed.ncbi.nlm.nih.gov/15090613/; Materials and Methods, the SOI3 complementation screen, ATCC accession 77162. | supports | The same accession is identified as a YPH1 CEN ARS LEU2 genomic library. The catalogue join establishes the source library and leaves the exact historical insert and FY23 endogenous allele unresolved. |
+| cat2-ps142-fraction | PMID:8420957; Printed pp. 1826–1827, PSY 142 disruption, Table I, Table II and Figure 5. | supports | Galactose-grown parent and CAT-disrupted PSY 142 gave mitochondrial activity of 550 ± 10 and 3 ± 2, whole homogenate 250 ± 10 and 12 ± 3, and cytosol 30 ± 5 and 30 ± 7 nmol/min/mg. The parental mitochondrial band was absent in the deletion. Parental acetylcarnitine was 43.5 nmol/g wet weight and the disrupted preparation was below detection, printed as 0.0. |
+| cat2-oleate-product | PMID:7628448; Printed pp. 3473–3474, Figure 2, Table I; p. 3478, strain and CAT assays. | supports | In oleate-grown BJ1991 roughly 95% of homogenate activity was in the organellar fraction and at least 25% of organellar activity was peroxisomal on average. Wild-type and disrupted lysates measured 300 ± 30 and 18 ± 5 nmol/min/mg. Acetylcarnitine derived from labeled acetyl-CoA was separated on a column and counted. No significant deletion activity was reported in either organelle gradient peak, with data unshown. |
+| cat2-carbon-source-start | PMID:7628448; Figures 3, 6 and 7 on pp. 3475–3476, Discussion p. 3477, constructs and primer extension p. 3478. | supports | Native oleate-grown cells had additional transcript starts between the two AUGs. Glycerol-grown cells showed mitochondrial-marker-associated CAT, with a similar acetate result described but unshown. The 66-bp-shorter construct started at the second AUG and gave peroxisomal activity under CTA1. Native peroxisomal N-terminal identity remains inferred. |
+| fy23-cat2-background | PMID:15155769; Original JBC PDF pp. 33900–33901, yeast expression system and fluorometric assay, Fig. 3 p. 33903. | context_only | The FY23 cat2 deletion retained YAT1 and YAT2. The authors report no detectable background transferase in their expression system. CoA release was assayed with a no-carnitine blank. Heterologous rat CrAT provided the positive preparation. |
+| fy23-cat2-background-controls | hdl:2445/36278; University of Barcelona original results chapter, printed pp. 99–100, sections 3.1–3.2. | context_only | The author identifies the galactose-grown pYES control and separately reports heterologous positive-control activities of 392 nmol/min/mg in mitochondrial-enriched pellet and 250 in supernatant. This is the same laboratory experiment, with no quantitative Yat-specific bound. |
+| yat1-isotonic-percent | PMID:8262985; Printed p. 27437 Results following Figure 9 and adjoining Table I, from retained page-indexed original PDF reader text. | context_only | About 20% of the translated label remained mitochondria-associated after two washes in the separate import assay. The reported intact-to-lysed percentages for DL1 parental, multicopy and disruption backgrounds were 12.8%, 11.3% and 8.1%, respectively. Leaked inner activity remained in intact preparations, including the deletion, precluding an estimate of purified Yat1 turnover or native membrane orientation. |
+| crc1-yeast-identity | UniProtKB:Q12289; UniProtKB Q12289, entry 182, genes/0 and cross-references 21, 35 and 37. | supports | The S288C CRC1 entry maps YOR100C to SGD S000005626. Both direct-assay GO annotations cite the same van Roermund study. |
+| cat2-yeast-identity | UniProtKB:P32796; UniProtKB P32796, entry 205, genes/0 and cross-reference 18. | supports | The S288C entry maps CAT2 to SGD S000004506 and lists CAT and YCAT as synonyms. It does not establish a sequence for the BJ1991 plasmid. |
+| crc1-nh-localization | PMID:10545096; Chapter 4 reprint, p. 52, Figure 2A–D, localization Results and p. 58, epitope tags. | supports | The N-terminally NH-tagged product associated with the mitochondrial marker and labeled cristae. The authors report complementation by this tagged construct. |
+| cat2-crc1-shuttle-growth | PMID:10545096; Chapter 4 reprint, pp. 51–52, Table I, double-deletion controls and CDAT mutant rows. | supports | CIT2 restored growth on oleate to both double mutants. CAT2 rescued cit2 cat2 and YOR100C rescued cit2 cac. They did not substitute for each other. |
+| crc1-oleate-oxidation | PMID:10545096; Chapter 4 reprint, p. 53, Figure 3, Results and legend. | supports | Only the combined loss of CIT2 and YOR100C severely impaired the oleate readout. Either gene restored it. The readout included soluble products and carbon dioxide. |
+| crc1-acetylcarnitine-oxidation | PMID:10545096; Chapter 4 reprint, p. 53, Figure 4A and Results. See pp. 57–58 for strain identity and Enzyme assays. | supports | Labeled acetylcarnitine supplied to spheroplasts yielded labeled carbon dioxide. Deleting YOR100C severely reduced the signal with or without CIT2. Complementation restored it. The assay bypassed peroxisomal synthesis. |
+| crc1-exchange-tracer | PMID:10622748; Palmieri et al., derived publisher text, pp. 474–475, indexed lines 158, 162, 198 and 206. | supports | External acetylcarnitine stimulated efflux of labeled carnitine. Internal acetylcarnitine supported uptake of external labeled carnitine. The authors proposed the physiological direction from the exchange measurements. |
+| carnitine-peroxisome-pools | PMID:41612055; Košir et al. (2026), pp. 3–7, Data analysis, Overview of the metabolomics data, carnitine Results, Figure 2b, d and e and its legend. | context_only | Whole-cell metabolite comparison in acetate-grown yeast. Relative to wild type, pex3 cells had carnitine at 0.69 and acetylcarnitine at 1.13. The latter falls below the stated absolute log2 effect threshold of 0.2. Neither the pool measurements nor the schematic establishes passage across an individual membrane. |
+| cat2-alternative-initiation | UniProtKB:P32796; #/comments/4/isoforms/1, #/features/10, #/sequence/value | supports | The peroxisomal isoform P32796-2 lacks residues 1–22. The next methionine is residue 23 of the displayed 670-residue sequence. The annotated event is alternative initiation. |
+| yat1-annotation-grade | UniProtKB:P80235; #/comments/3/subcellularLocations/0 | supports | The reviewed comment places peripheral Yat1 at the inner membrane on the intermembrane side. That entry gives no evidence code for this location, topology or orientation. |
+| yat2-reference-comparison | UniProtKB:P40017; #/sequence/value / #/comments/1/reaction/evidences/0, #/uniProtKBCrossReferences/32 | supports | Compared residue by residue to the two Table S3 translations, P40017 has G14, C32 and D215 where both study proteins have E14, R32 and G215. P58 agrees with the first translation. The second has R58. This comparison does not assign functional effects to the shared differences. The curated equation carries ECO:0000305 and the GO:0004092 activity assignment carries IMP. Both cite PMID 11329169. These annotations depend on the same genetic and extract study. |
+| cat-disruption-ester-pools | PMID:8420957; Kispál et al., p. 1827, Table II and first Results paragraph | supports | In galactose-grown PSY 142, parental and disrupted cells had free carnitine pools of 73.5 and 63.8 nmol/g wet weight. The acid-soluble ester readout changed from 43.5 to below detection. These are cell pools without compartment resolution. |
+| cat2-terminal-deletions | PMID:7628448; Elgersma et al., pp. 3474–3476, Table II, Figure 3D and Figure 5 / Elgersma et al., pp. 3474–3475, Table I, ΔN-CAT-ΔC and Figure 3 legend | supports | After removal of both targeting sequences the activity peak still followed the peroxisomal marker. The organellar fraction contained 40–60% of activity in ycat and pas7 ycat, versus 5–15% in pas10 ycat. The PAS10 two-hybrid signal also persisted after AKL removal. The double truncation was expressed from the CTA1 promoter in ycat. It retained 3,350 nmol/min/mg total activity. The panel D peak represents activity of a modified protein rather than the distribution of a wild-type isoform. |
+| crc1-original-efflux | PMID:10622748; Palmieri et al., pp. 473–475, section 2.4 and Figure 2, open and filled circles, section 3.2 / Palmieri et al., p. 474, Table 2, 13 mM internal substrates, none and legend / Palmieri et al., p. 474, Figure 3, and p. 475, section 3.3, carnitine exchange | supports | The filled circles show loss of intraliposomal tritiated carnitine after addition of external L-acetylcarnitine. The reported rate was 1,612 counts/min/min with 0.2 mM acetylcarnitine versus 112 with buffer. Slow efflux persisted without external substrate. Uptake of external tritiated carnitine was 8,890 with internal L-carnitine, 6,446 with L-acetylcarnitine, 6,090 with L-propionylcarnitine and 83 without internal substrate, in µmol per 15 min per g protein. The stereoisomer mixtures have separate rows. With 20 mM internal carnitine, the mean apparent Km for external carnitine was 1.9 ± 0.2 mM across ten experiments. Acetylcarnitine and propionylcarnitine competed with carnitine uptake, with Ki values of 1.5 ± 0.2 and 2.0 ± 0.1 mM. These are inhibition constants, not transport Km values for the esters. |
+| cat2-reverse-equation | RHEA:21136; Rhea 142 RDF, rh:21138 rh:substrates rh:21136_R and rh:products rh:21136_L. Master rh:21136 rh:directionalReaction rh:21138. | supports | The approved reaction uses master 21136 from side R to side L. Its equation is O-acetyl-(R)-carnitine + CoA =&gt; (R)-carnitine + acetyl-CoA. |
+| yat2-study-translations | DOI:10.1128/mBio.00520-16; Table S3, first two data rows, complete inserts and underlined open reading frames | supports | The two 4,247-base inserts differ only at coding base 173. Each underlined coding region translates to 923 residues and a stop. The substitutions relative to S288C are shared except for the proline-to-arginine change at position 58 in the second protein. |
+| peroxisome-exit-screen | PMID:10545096; Van Roermund et al., chapter 4 reprint, p. 57, Discussion, paragraph following the CAC name / Van Roermund et al., chapter 4 reprint, pp. 54 and 56, Figure 8A, BJ1991 series / Van Roermund et al., chapter 4 reprint, pp. 54 and 58, Figure 5 and epitope tagging | supports | The screen did not identify a separate acetylcarnitine exporter in the peroxisomal membrane. The authors consider permeability, redundancy and dual targeting. The location of the tagged carrier did not support the dual-targeting explanation. Uptake of L-[1-¹⁴C]carnitine was nearly abolished in agp2 cells and restored by AGP2. The wild type carrying the plasmid also showed increased uptake. The assay measured whole cells. Immunogold labeled the plasma membrane and ER in oleate-induced cells expressing Agp2 with a C-terminal HA tag from a single-copy plasmid. The text also reports vacuolar labeling. The tagged plasmid complemented the growth defect. |
+| crc1-inward-exchange | RHEA:49926; Rhea RDF, 49926 substrates 49924_R, products 49924_L. Each side has two contains1 entries with locations for compounds 4231 and 8726. | supports | The class equation exchanges one external O-acyl-(R)-carnitine for one internal (R)-carnitine. It specifies the formal ratio. The acetyl group, organelle and carrier identity require separate evidence. |
+| crc1-deposited-translation | NCBIProtein:CAB64359.1; AJ250124.1, RN [2] RX PUBMED, FT source 1..984, FT CDS /gene, /protein_id, /translation and /db_xref | supports | The record links PMID 10622748 to SEY6210 genomic DNA. Its crc1 translation CAB64359.1 matches Q12289 at all 327 positions and contains both reported peptides. This checks the deposited sequence. It does not substitute for sequencing the entire tagged preparation. |
+| acetylcarnitine-identity | CHEBI:57589; OLS4 term, #/obo_id, #/label, #/description/0 and #/annotation/generalized_empirical_formula/0 | supports | CHEBI:57589 is the acetyl member of the O-acyl-L-carnitine class and has formula C9H17NO4. This identifies the specific ester represented in the generic exchange reaction. |
+| hnm1-transport-phenotype | UniProtKB:P19807; #/uniProtKBCrossReferences/38 | supports | SGD assigns GO:1901235 to Hnm1 from the mutant phenotype in PMID 23755272. The annotation and Figure 3B describe the same evidence. |
+| agp2-transport-regulation | UniProtKB:P38090; #/uniProtKBCrossReferences/40 | supports | The SGD mutant-phenotype cross-reference assigns positive regulation of carnitine transport to Agp2 on the basis of PMID 23755272. |
+| carnitine-uptake-definition | GO:1901235; #/results/0/definition/text, #/results/0/aspect and #/results/0/children | supports | The molecular function moves (R)-carnitine across a membrane. The antiporter GO:0005476 is a narrower child term. The broad definition specifies neither coupling nor direction. |
+| hnm1-agp2-deletion-comparison | PMID:23755272; PMC3670898, Results s3c, text and Figure 3B / PMC3670898, Results s3c, Figure 3A and s3d, Figure 4 | supports | Loss of HNM1 reduced the velocity of carnitine uptake by 40–50% relative to the parent. The authors report complete deficiency in agp2Δ. Hnm1 alone does not account for the Agp2-dependent signal. HNM1 transcript was barely detectable in agp2Δ while ACT1 remained comparable. Multiplex expression analysis also found lower HNM1 expression. This supports an indirect contribution of Agp2 to uptake. |
+| agp2-osmotic-context | PMID:12132580; #/resultList/result/0/abstractText, AGP2 and uptake responses to NaCl | supports | The authors report reduced AGP2 expression under osmotic stress and reduced carnitine uptake with NaCl. This cellular response does not identify a coupled ion or an isolated transport protein. |
+| uptake-tracer-panel | DOI:10.1371/journal.pone.0065717.g003; Figure 3B, filled circles, inverted triangles and open circles, 0–20 minutes | supports | The parent and hnm1Δ traces separate by the first sampled interval after zero. At 20 minutes the hnm1Δ signal is approximately half the parental signal. The agp2Δ trace stays near baseline throughout. |
+| hnm1-reporter-control | PMID:24187140; PMC3861658, Tables 1 and 2, PMY764, HNM1 and HNM1-GFP rows, Results sec16 | supports | The study identifies the C-terminal Hnm1-GFP fusion at the chromosomal locus. The BY4741 strain list includes PMY764. Choline uptake was 10.1 ± 0.2 with untagged Hnm1 and 11.1 ± 0.2 with Hnm1-GFP, in pmol per minute per million cells. |
+| cat2-proximity-scoring | PMID:38377076; PMC10906886, Methods, quantification of microscopic data, paragraph on genotype masking | supports | Scoring was blind to genotype. A peroxisome was classified as mitochondria-associated if the two marker signals had no black pixels between them. This criterion measures spatial association. It cannot identify a membrane-binding pair or a transported molecule. |
+| cat2-carbon-dependent-abundance | PMID:41686312; PMC12904895, Table 1, YML042W and Results Par34 | supports | The estimates for Cat2 were 37,451 ± 5,498 copies per cell on oleate and 2,574 ± 2,130 on glucose, a reported 14.5-fold ratio. The calculation covers whole cells and cannot assign copies to either form. |
+| cat2-proximity-comparison | DOI:10.1371/journal.pbio.3002508; g002.jpg Figure 2C and S1 Data, s027.xlsx, sheets 2C(up) and 2C(down), A2:C31 / S2 Figure, s002.tif, panel C upper left and S1 Raw Images, s028.pdf p. 4, blot 8 / g002.jpg Figure 2G and S1 Data, s027.xlsx, 2G!A2:C46 | supports | With Cat2-RFP-HA versus Cat2-RFP-HA-PTS the mean fractions of mitochondria-associated peroxisomes were 0.618 and 0.807. Mean peroxisome counts per cell were 4.48 and 3.28. Each comparison has three groups of five images. The reported p values are 0.019 and 0.004. Endogenously tagged Cat2-3×Myc-PTS appears in early Por1-rich fractions and later fractions that contain Ant1-YFP. The gradient supports dual distribution. It does not distinguish the inner membrane from the mitochondrial matrix. Control, Cat2-3×Myc-PTS and Pxp2-3×Myc-PTS gave mean fractions of 0.546, 0.589 and 0.629. The Cat2 comparison with control is marked nonsignificant. The p = 0.0069 bracket compares Pxp2 with control. |
+| contact-site-scope | GO:0160189; #/results/0/definition/text and #/results/0/aspect | supports | The peroxisomal–mitochondrial contact site is defined at the peroxisomal and outer mitochondrial membranes. The assay uses organelle markers and does not resolve the membrane gap. |
+| tether-requirement | GO:0160190; #/results/0/definition/text and #/results/0/aspect | supports | This molecular function requires binding that brings the two membranes together. A change in the fraction of neighboring peroxisomes does not alone establish that function. |
+| oleate-fractions | PMID:8405946; #/resultList/result/0/abstractText, carbon-source comparison and fractionation | supports | Activity was tenfold higher on oleic acid than on glucose. Peroxisomal, mitochondrial and cytosolic fractions all had activity on oleic acid. The study does not assign a single gene to the three fractions. |
+| mitochondrial-matrix-preparation | PMID:1892891; #/resultList/result/0/abstractText, subcellular distribution | supports | The authors placed about 80% of the measured enzyme in mitochondria and localized mitochondrial activity to the matrix. This supports a matrix pool. It does not establish attachment to the inner membrane or identify a sequence. |
+| octanoate-products | PMID:29720625; PMC5932058, Figure 5c–d and Results Par38–39 | supports | With the contact reporter, Pex34 overexpression increased the share of label recovered as CO₂. Loss of CIT2 returned it near baseline. Loss of CAT2 partially reduced the increase. The stacked bars show relative distribution, without an absolute interorganellar transfer rate. |
+| acetylcarnitine-pool-scope | PMID:41612055; Košir et al., pp. 3–7, Data analysis, carnitine Results and Figure 2b, d–e | supports | The pex3 to wild-type abundance ratios were 0.69 for carnitine and 1.13 for acetylcarnitine. The latter is below the study’s absolute log₂ effect-size threshold of 0.2. The acetate-grown cell pools do not report membrane transport or a specific reaction rate. |
+| crc1-exchange-class | GO:0005476; #/results/0/definition/text and xrefs, RHEA 49924 | supports | GO specifies exchange with an acylcarnitine class between the cytoplasmic and mitochondrial sides. Rhea gives the class stoichiometry. Crc1 experiments identify acetylcarnitine as a substrate. |
+| shuttle-directions | https://ftp.expasy.org/databases/rhea/tsv/rhea-directions.tsv; Rhea 142 direction table, masters 21136 and 49924, columns RHEA_ID_LR and RHEA_ID_RL. | supports | Ester formation uses 21137 and the matrix model uses 21138. Inward transport of the acylcarnitine follows 49926. Stoichiometry and direction are formal properties of the selected equations. |
+| hnm1-surface-images | https://cdn.ncbi.nlm.nih.gov/pmc/blobs/4e3f/3861658/a41a51810189/zbc0021470440002.jpg; PMC3861658 Figure 2B, Hnm1-GFP images over 0–90 minutes. | supports | The surface signal decreases with choline. It is retained in the inhibitor comparison. These images establish plasma membrane localization in a choline experiment. |
+| pex34-product-figure | https://pmc-oa-opendata.s3.amazonaws.com/PMC5932058.1/41467_2018_3957_Fig5_HTML.jpg; PMC5932058 Figure 5d, stacked columns for the contact reporter and Pex34 comparisons. | supports | The carbon dioxide share rises from about 27% to 54% with Pex34 overexpression. The cit2 and cat2 comparisons give about 26% and 36%, respectively. These are approximate fractions of recovered products. |
+| peroxisome-position-scope | GO:0060151; QuickGO, GO:0060151, #/results/0/definition/text and aspect. | supports | This biological process includes maintaining the position of the organelle. The measured proximity phenotype does not by itself establish direct binding between membranes. |
+| cat-target-termini | PMID:7628448; Figure 3A–D and legend, p. 3475. Compare the activity measurements in Table I on p. 3474. / Elgersma et al., pp. 3474–3475, Table I, ΔN-CAT-ΔC and Figure 3 legend | supports | Under the same CTA1 promoter, retention of the N terminus gave a mitochondrial activity peak with or without AKL. Removing the N terminus gave a peroxisomal peak with or without AKL. Total activities differed across these four preparations. The double truncation was expressed from the CTA1 promoter in ycat. It retained 3,350 nmol/min/mg total activity. The panel D peak represents activity of a modified protein rather than the distribution of a wild-type isoform. |
+| cat-target-sequence | UniProtKB:P32796; #/sequence/value, positions 661–670. Compare the second AUG at residue 23 and the terminal motif at 668–670. / #/comments/4/isoforms/1, #/features/10, #/sequence/value / /genes/0, /organism/taxonId and /uniProtKBCrossReferences/18 / #/features/2, #/sequence/value | supports | The last ten residues of the reference Cat2 are ENENKRKAKL. The peroxisomal isoform annotation removes the N-terminal 22 residues and retains this sequence. The last nine residues match the native portion of both binding probes. The peroxisomal isoform P32796-2 lacks residues 1–22. The next methionine is residue 23 of the displayed 670-residue sequence. The annotated event is alternative initiation. The reviewed S288C CAT2 entry lists CAT and YCAT as synonyms, YML042W as the ordered locus and SGD:S000004506 as the gene identifier. The microbody targeting motif spans residues 668–670. The terminal twelve residues match the Cat2 sequence in S1 Table of PMID 38377076 and end in AKL. |
+| cat-target-acetate | PMID:40012703; Figure 2a–d and caption, p. 13, and Methods, pp. 23–26, on yeast cultures and MS analysis. / Figure 2 legend on p. 13 and MS data analysis on p. 26. Compare supplemental Table S1c, row 252. | supports | The authors compared acetate-grown BY4741 cells with and without PEX3. The RNA and protein data come from the same samples, with three biological replicates. The 0.05 threshold in Table S1 is nominal. The reported nonzero Pex3 ratio reflects data processing in the proteomics analysis. It does not supersede the absence of Pex3 in the deletion blot. The measurements cover whole cells. |
+| cat-target-group | DOI:10.15698/mic2025.02.842; Table S1a, B3075:E3075 and M3075:V3075, S1b, B4262:I4262, S1c, A3110:N3110 and S1d, row 3109. | supports | The Cat2 protein group contains P32796 and P32796-2. The pex3 to wild-type protein ratio was 1.018 (P = 0.709) and the CAT2 transcript ratio was 0.970 (P = 0.766). The assay combines both forms and does not establish equal abundance in either compartment. |
+| cat-target-copies | PMID:41686312; PMC12904895, Methods, Sec3, Sec4 and Sec8, and Results, Par13 / PMC12904895, Table 1, YML042W and Results Par34 / Table 1, YDR244W row for Pex5, oleate and glucose columns for mean and standard deviation. | supports | BY4741 whole-cell lysates from four independent cultures per carbon source were analyzed by LC–MS. The proteomic ruler estimates protein copies per cell. Neither the organelle fraction nor the fraction of active protein was measured. The estimates for Cat2 were 37,451 ± 5,498 copies per cell on oleate and 2,574 ± 2,130 on glucose, a reported 14.5-fold ratio. The calculation covers whole cells and cannot assign copies to either form. The authors estimated 274 ± 54 copies of Pex5 per cell on oleate and 49 ± 18 on glucose. These whole-cell estimates do not resolve the peroxisomal fraction. |
+| cat-target-model | gomodel:YeastPathways_PWY3O-4; ./YeastPathways_PWY3O-4.json#/facts/21/annotations and /individuals/27/type. Compare /facts/24 and /facts/10. | supports | The model identifies carnitine as an input at fact 21. The annotations provide a contributor, date and provider but no evidence link. The location in fact 24 and the Yat2 assignment in fact 10 are separate computational claims. |
+| cat-target-import | PMID:7628448; Table II, p. 3474, three columns for the two import controls and the doubly truncated enzyme. / Elgersma et al., pp. 3474–3476, Table II, Figure 3D and Figure 5 | supports | In the pas10 ycat strain the organellar fraction contained 5–15% of both the truncated Cat2 activity and the type 1 marker, but 50–70% of thiolase activity. In pas7 ycat the thiolase value was 1–10% while truncated Cat2 retained the 40–60% distribution seen in ycat. After removal of both targeting sequences the activity peak still followed the peroxisomal marker. The organellar fraction contained 40–60% of activity in ycat and pas7 ycat, versus 5–15% in pas10 ycat. The PAS10 two-hybrid signal also persisted after AKL removal. |
+| cat-target-library | PMID:36122347; Yeast library preparation and automated fluorescence microscopy, plasmid-borne receptor alleles and N-terminal library. / Figure 4A, category 3, and panel E, GFP-Cat2, Pex3-mCherry and merged columns. | supports | The recipient lacked chromosomal PEX5 but expressed a receptor allele from a plasmid. The Cat2 reporter placed GFP at its N terminus under a common promoter. This design does not reproduce the native transcription starts or test the unmodified mitochondrial targeting sequence. The authors scored Cat2 as peroxisomal with wild-type Pex5 and with Pex5 S507D/S523D. Puncta overlapped the peroxisomal marker in both comparisons and in the double alanine control. These images do not measure an import rate. |
+| cat-target-competition | PMID:32817524; Results introducing Figure 4, Figure 4A–B and Methods on genomic GFP-PTS1 fusions. / Figure 2C, discussion of targeting priority on both carbon sources, and Figure 2D–F controls. | supports | GFP with the last ten Cat2 residues retained efficient peroxisomal targeting under strong mCherry-SKL competition in glucose. The analogous Mdh3 fusion lost that advantage. This is a test of sufficiency in a reporter. The authors classify Cat2 as retaining targeting under competition on glucose and oleate. The sedimentation controls in Figure 2 compare four other cargoes. They do not quantify the distribution of Cat2. |
+| cat-target-affinity | PMID:32817524; Fluorescence Anisotropy methods, fluorescent Cat2 sequence. Compare the ten-residue description in the Results. / Figure 4C caption and Results on binding to full-length yeast Pex5. | supports | The listed Cat2 probe is FITC-YNENKRKAKL. Its tyrosine is an addition for concentration measurements, leaving nine native residues. The authors describe three independent experiments and a one-site fit. The fitted dissociation constant for the Cat2 peptide was 49.94 ± 4.1 nM. The mCherry-SKL peptide gave 9,844 ± 1,177 nM. These values describe labeled peptides in vitro. |
+| cat-target-crc1 | DOI:10.15698/mic2025.02.842; Table S1a, B2870:E2870 and M2870:V2870, S1b, B4732:I4732 and S1c, A2902:N2902. | supports | Crc1 protein and CRC1 RNA ratios in the pex3 comparison were 1.027 (P = 0.647) and 0.982 (P = 0.861). Whole-cell abundance of the carrier provides no estimate of the rate or direction of acetylcarnitine exchange. |
+| cat-target-exchange | RHEA:49926; Rhea 142, 49926 substrates 49924_R and products 49924_L. Participant_49924_compound_8726_out, Participant_49924_compound_8726_in and both 4231 participants. | supports | The approved reaction moves CHEBI:75659 inward while CHEBI:16347 moves outward. Each side has one copy of each species. The generic ester has formula C8H14NO4R. With a methyl substituent the neutral formula becomes C9H17NO4, matching the acetyl ester. |
+| cat-target-yat1 | DOI:10.15698/mic2025.02.842; Table S1a, B331:E331 and M331:V331, S1b, B972:I972 and S1c, A334:N334. | supports | The YAR035W row gives a Yat1 protein ratio of 0.876 (nominal P = 0.037) and YAT1 RNA ratio of 0.794 (P = 0.136) for pex3 relative to wild type. The protein change was small. The study did not separate the two faces of either mitochondrial membrane. |
+| cat-target-yat2 | DOI:10.15698/mic2025.02.842; Table S1a, B1344:E1344 and M1344:V1344, S1b, B1706:I1706 and S1c, A1359:N1359. | supports | P40017 was detected in the acetate comparison. The Yat2 protein ratio was 0.943 (P = 0.220) and YAT2 RNA ratio was 0.881 (P = 0.265) for pex3 relative to wild type. Presence of the protein in cells is distinct from measurable turnover. |
+| cat-target-gene | Entrez:852803; Gene-track_geneid, Gene-ref_locus, Gene-ref_locus-tag, Gene-ref_db, Org-ref_db and RefSeq Gene-commentary accessions. | supports | The HNM1 locus of S288C is YGL077C, NCBI Gene 852803 and SGD:S000003045. The record links NM_001180942.1 and NP_011438.1 to this locus. The species and strain assignment uses taxon 559292. |
+| cat-target-hnm1 | UniProtKB:P19807; #/genes/0 and #/uniProtKBCrossReferences/5, 20 and 23. Compare NCBI Gene 852803. / #/organism/taxonId, #/genes/0, #/sequence/length, #/uniProtKBCrossReferences/20, #/uniProtKBCrossReferences/23 | supports | The reviewed Hnm1 entry links the protein to the same HNM1 gene, SGD identifier, RefSeq protein and mRNA. The reference sequence identifies the gene product. Transcript measurements and protein activity remain separate observations. HNM1 maps to YGL077C, SGD:S000003045 and GeneID 852803 in the reviewed S288C record. The reference chain has 563 residues. Deletion phenotypes do not verify the full sequence of a different strain or a plasmid product. |
+| cat-target-uptake | PMID:23755272; PMC3670898, Results s3c, Figure 3A and s3d, Figure 4 / PMC3670898, Results s3c, text and Figure 3B / PMC3670898, Methods s2a, Table 1, BY4741 parent, agp2Δ and hnm1Δ rows | supports | HNM1 transcript was barely detectable in agp2Δ while ACT1 remained comparable. Multiplex expression analysis also found lower HNM1 expression. This supports an indirect contribution of Agp2 to uptake. Loss of HNM1 reduced the velocity of carnitine uptake by 40–50% relative to the parent. The authors report complete deficiency in agp2Δ. Hnm1 alone does not account for the Agp2-dependent signal. The hnm1Δ strain carries a KANMX replacement in BY4741. The table lists URA3 and KANMX versions of agp2Δ. The uptake figure does not specify which AGP2 replacement it used. |
+| cat-target-bands | DOI:10.1371/journal.pone.0065717.g003; Figure 3A, HNM1 and ACT1 lanes. Compare Figure 3B, parental and single-deletion time courses. | supports | The 643 bp HNM1 product was faint in the agp2 lane compared with the parent. Both lanes retained the 375 bp ACT1 product. In the uptake panel the hnm1 strain retained activity above the agp2 trace. |
+| cat-target-transcripts | PMID:23755272; PMC3670898, Results s3d, paragraph on multiplex measurements, Figure 4 and Discussion of the proposed model in Figure 7. / Results, first paragraph after Figure 3, three microarray experiments and transporter gene cluster. / PMC3670898, Discussion, proposed model accompanying Figure 7 | supports | The multiplex analysis compared 24 genes. HNM1 was among those with lower expression in agp2 cells. The authors report no such response for ACT1, FES1, AGP1, PDR13 or ZOU1. They leave the upstream ligand unresolved. The AGP2 deletion affected many transcripts including other membrane transporters. The HNM1 response does not imply direct promoter recognition or identify a carnitine-specific signal. The authors propose regulation through HNM1 expression. They leave the activating ligand uncertain. The expression response cannot distinguish all additional routes of Agp2-dependent uptake. |
+| cat-target-pas10 | UniProtKB:P35056; #/genes/0/geneName, #/genes/0/synonyms/0 and #/uniProtKBCrossReferences/25 / #/primaryAccession, #/organism/taxonId, #/genes/0, #/uniProtKBCrossReferences/25 and #/sequence/length / #/comments/0/texts/0 and #/sequence/value | supports | PAS10 is an earlier symbol for PEX5 at YDR244W. The reviewed yeast entry links the gene to SGD:S000002652. The reviewed S288C entry for Pex5 links YDR244W to SGD:S000002652. Its reference protein contains 612 residues. Pex5 is a receptor for proteins with a C-terminal type 1 targeting signal. The S288C sequence has serine at positions 507 and 523. This annotation does not identify which possible cargoes bind directly. |
+| cat-target-hybrid | PMID:7628448; Figure 5 and legend, p. 3476, both GAL4 fusions and the two single-insert controls. See also Results on p. 3475. | supports | The PAS10 activation-domain fusion gave a positive reporter with either N-terminally truncated Cat2 bait in PCY2, including the one lacking AKL. The two displayed single-insert controls were negative. The experiment does not locate the additional recognition site. |
+| cat-target-loss | PMID:38377076; Results on deletion of PEX5, Figure 3A–D and legend. Compare the Pxp2 comparison in panel C. | supports | Deleting PEX5 lowered the fraction of peroxisomes near mitochondria while increasing the number of peroxisomes per cell. The Pex3-GFP comparison tests general organelle positioning without selectively removing Cat2. |
+| cat-target-counts | DOI:10.1371/journal.pbio.3002508; S1 Data, s027.xlsx, sheets 3B and 3D, A2:C16 and A17:C31. Figure 3B and D, three experiment labels. / S4 Table, s026.xlsx, S. cerevisiae rows 68–69, and Figure 3A. | supports | The mean proximity fraction was 0.596 in controls and 0.472 with PEX5 deleted. Mean peroxisome counts rose from 3.48 to 5.69 per cell. Each estimate averages the three experiment means with five values per experiment. The BY4741 derivatives YEB552 and YEB554 carry Pex3-GFP and a red Tim50 marker. YEB554 also has a PEX5 disruption. Pex3 is the reporter in this comparison. |
+| cat-target-depletion | PMID:38377076; Figure 3E–G and legend, Results on rapid Pex13 depletion. / PMC10906886, Results, Pex13 depletion, Figures 3F–I and S5 | supports | The tagged Pex13 signal fell after auxin treatment while Por1 remained visible. The red matrix reporter became more diffuse. Matrix targeting was still visible in the tagged strain before depletion. Pex13 depletion reduced the fraction of peroxisomes near mitochondria in the presence and absence of overexpressed Cat2. This effect implicates the import system and does not selectively test binding by Cat2. |
+| cat-target-tag | DOI:10.1371/journal.pbio.3002508; S4 Table, s026.xlsx, S. cerevisiae row 38, Plamids row 47, and Figure 3E–I. / S1 Data, s027.xlsx, 3G, A2:D49, four groups of three experiments with four values each. Figure 3G, Ant1-YFP and RFP-PTS. | supports | YEB163 carries the Pex13 degron and HA tag with Ant1-YFP and Tim50-CFP in a BY4741 background. Panel I adds Cat2-RFP-HA-PTS to the comparison shown in H. Mean reporter correlation with the peroxisome marker was 0.326 without auxin and 0.173 with auxin in the Pex13-tagged cells. The control means were 0.560 and 0.575, respectively. The reporter is a general import control. |
+| cat-target-proximity | DOI:10.1371/journal.pbio.3002508; S1 Data, s027.xlsx, sheets 3H, 3I and S5C, columns A–E, treated rows 2–16, 32–46 and 62–76. See Figures 3H–I and S5C. / S1 Data, s027.xlsx, sheets 3H, 3I and S5C, columns A–C in rows 27–31, 57–61 and 87–91. | supports | Without the Cat2 reporter, mean proximity fractions at zero, two and four hours of Pex13 depletion were 0.649, 0.438 and 0.467. With the reporter they were 0.810, 0.527 and 0.565. The treated control carrying the reporter without the degron gave 0.796, 0.764 and 0.741. Each value averages three experiment means. For four hours without auxin, five entries carry replicate label 1 and ten carry label 3. None has label 2. These rows were excluded from the recalculated time series. |
+| cat-target-background | DOI:10.1371/journal.pbio.3002508; S4 Table, s026.xlsx, S. cerevisiae row 18 and Plamids rows 46–47. Compare Figure 6D and S11A Figure. / S1 Table, s023.xlsx, Tabelle1 row 3, S4 Table, s026.xlsx, S. cerevisiae rows 30–31 and Plamids rows 46–47 | supports | YTS364 has the mdm10 disruption and Ant1-YFP and Tim50-CFP markers in a BY4741 background. The plasmid table distinguishes the TEF1-driven Cat2-RFP-HA-PTS reporter from Cat2-RFP-HA without the terminal signal. The YML042W entry ends in AKL. The BY4741 list distinguishes chromosomal Cat2-3×Myc-PTS in YTS563 from TEF1-driven expression in YTS567. The separate RFP-HA comparison uses pJH12 without exposed PTS and pJH11 with it. |
+| cat-target-assembly | UniProtKB:P18409; #/comments/0/texts/0 and #/comments/3 | supports | The reviewed Mdm10 entry describes functions in ERMES and in assembly of the mitochondrial import machinery. An effect of MDM10 loss on Cat2 distribution need not involve a direct interaction with Cat2. |
+| cat-target-shift | PMID:38377076; Figure 6D legend and Results on competing targeting signals, comparison with Figures 6E–G. / PMC10906886, Figure 6D and accompanying Results, Cat2 versus Pxp2 localization | supports | The figure identifies Cat2-RFP-HA-PTS as the reporter, shortened to Cat2-RFP-PTS in the text. The other reporters in panel E showed reduced mitochondrial targeting with preserved peroxisomal targeting. The effect on Cat2 therefore does not describe every dual-targeted protein. In mdm10 deletion cells, the authors observed mitochondrial retention of the tagged Cat2 reporter and reduced peroxisomal targeting. Their quantification of Pxp2 foci in Figure 6G concerns a different protein. |
+| cat-target-images | DOI:10.1371/journal.pbio.3002508; Figure 6D and S11A Figure, control and mdm10 rows. Compare Figure 6G and the S1 Data sheet names. / g006.jpg Figure 6D and s011.tif S11A, control and Δmdm10 rows | supports | The comparisons show red Cat2 fluorescence relative to Ant1 and Tim50. Sheet 6G reports Pxp2 measurements. The spreadsheet contains no sheet 6D with a quantitative Cat2 comparison. Cat2-RFP-HA-PTS shows less overlap with Ant1-YFP in the deletion images. The mitochondrial pattern remains visible. The images give a qualitative comparison without a counted Cat2 import rate. |
+| cat-target-scoring | PMID:38377076; PMC10906886, Methods, quantification of microscopic data, paragraph on genotype masking | supports | Scoring was blind to genotype. A peroxisome was classified as mitochondria-associated if the two marker signals had no black pixels between them. This criterion measures spatial association. It cannot identify a membrane-binding pair or a transported molecule. |
+| cat-target-site | GO:0160189; #/results/0/definition/text and #/results/0/aspect | supports | The peroxisomal–mitochondrial contact site is defined at the peroxisomal and outer mitochondrial membranes. The assay uses organelle markers and does not resolve the membrane gap. |
+| cat-target-tether | GO:0160190; #/results/0/definition/text and #/results/0/aspect | supports | This molecular function requires binding that brings the two membranes together. A change in the fraction of neighboring peroxisomes does not alone establish that function. |
+| cat-target-query | DOI:10.1515/hsz-2022-0168; Table 5, p. 15, SC368 and the SWAT-GFP library. Compare the separate yMS4585 query. | supports | The receptor screen combined the Pex3-mCherry marker with a yeast library bearing N-terminal GFP. The separate GFP-Mdh3 deletion query is not a Cat2 test. |
+| cat-target-probe | PMID:36122347; Figure 5A–D legend, Cat2 replicate count, and Methods on fluorescence anisotropy. / Figure 5D, annotations on the blue and red curves. The Results round the wild-type uncertainty to 11.3 nM. | supports | The fluorescent Cat2 probe comprised an added tyrosine followed by NENKRKAKL. The authors used a one-site fit and report three independent experiments for this peptide. The substitutions in the receptor mimic charge and do not measure endogenous phosphorylation. The fitted dissociation constant for the Cat2 probe rose from 115.7 ± 11.25 nM with wild-type Pex5 to 896.5 ± 195.1 nM with S507D/S523D. The decrease in affinity did not correspond to a detectable targeting defect for this reporter. |
+| cat-target-docking | UniProtKB:P80667; #/comments/0/texts/0 and #/genes/0 / #/features/4 and #/sequence/length | supports | The reviewed entry identifies Pex13, also called Pas20, as a component of the matrix protein import machinery. Its function comment concerns proteins bound to receptors, including Pex5. It does not assign a role in metabolite exchange. The reference SH3 annotation covers residues 306–372 of 386. The fusion fragment tested for receptor binding includes flanking sequence. |
+| cat-target-fusions | PMID:8858167; Fusion constructs on p. 113, Results on p. 116 and Figure 8A and legend on p. 120. / Figure 8C on p. 120, lanes 7–9, and Discussion on p. 119. | supports | The Pex13 fragment spanning residues 286–386 gave a two-hybrid signal with Pex5. The Results and figure legend assign the DNA-binding and activation domains to opposite partners. The signal does not resolve the orientation. GST-Pex5 retained the MBP fusion bearing the Pex13 SH3 region in lane 8. MBP alone and the GST control were negative. The authors leave open whether the contact is the first docking event or a later step. The assay did not test Cat2. |
+| cat-target-mdm10 | UniProtKB:P18409; #/primaryAccession, #/organism/taxonId, #/genes/0, #/uniProtKBCrossReferences/25 and #/sequence/length / #/comments/3/subcellularLocations/0/location and #/uniProtKBCrossReferences/38 / #/uniProtKBCrossReferences/0 and #/sequence/length | supports | The reviewed S288C entry for Mdm10 links YAL010C to SGD:S000000008. Its reference protein contains 493 residues. The S288C entry gives SL-0172 for Mdm10. The SGD assignment to GO:0005741 cites the direct assay in PMID 8089171. The reviewed entry links EMBL X80874 and CAA56842.1 to the 493-residue reference protein. |
+| cat-target-morphology | PMID:8089171; Figures 2 and 3 on p. 1365. Compare the deletion control in Figure 6. / Figure 6 on p. 1367, wild type and null, mitochondrial fractions and antibody specificity. | supports | The electron micrographs show enlarged mitochondria in mdm10-1 cells. The paper separately describes a disruption replacing most of the coding region. Mitochondrial morphology can change independently of measurements of cargo distribution. The lower band present in MYY290 disappeared in the null strain MYY503. The upper cross-reacting band remained. Mdm10 was enriched in the mitochondrial fraction. |
+| cat-target-outer | PMID:8089171; Figure 7 on p. 1368, separated membrane fractions and protease protection. / Figure 7 on p. 1368, carbonate extraction and detergent partitioning. | supports | Mdm10 followed OM45 in the outer membrane fractions and separated from the inner membrane marker COX IV. It was protease accessible in mitochondria while cytochrome b2 remained protected. Mdm10 remained in the pellet after carbonate extraction and partitioned into detergent. These properties support integration into the membrane. |
+| cat-target-markers | PMID:8858167; Figure 4 on p. 117, Pcs60 and Fox3, and Figure 7 on p. 119, Pex11. / Methods on p. 113, Results on epitope tagging and Figure 3A on p. 115. | supports | Both matrix markers became diffuse in cells lacking Pex13 and returned to puncta on complementation. Pex11-positive membranes persisted in the deletion. Matrix marker localization and the presence of membranes are distinct readouts. The N-terminal Myc fusion restored growth on oleate to the pex13 deletion strain derived from UTL-7A. The authors report that the C-terminal HA construct failed this test. That construct is distinct from the later depletion reporter. |
+| cat-target-pex13 | UniProtKB:P80667; #/primaryAccession, #/organism/taxonId, #/genes/0, #/uniProtKBCrossReferences/29 and #/sequence/length / #/comments/3/subcellularLocations/0/location and #/uniProtKBCrossReferences/45 | supports | The reviewed S288C entry for Pex13 links YLR191W to SGD:S000004181. Its reference protein contains 386 residues. The Pex13 entry gives SL-0203 and GO:0005778. The ComplexPortal annotation cites four direct assays including PMID 8858167. This entry and the paper share evidence. |
+| cat-target-agp2 | UniProtKB:P38090; #/organism/taxonId, #/genes/0, #/sequence/length, #/uniProtKBCrossReferences/17, #/uniProtKBCrossReferences/20 / #/comments/0/texts/0 / #/uniProtKBCrossReferences/40 | supports | AGP2 maps to YBR132C, SGD:S000000336 and GeneID 852429 in the reviewed S288C record. The reference chain has 596 residues. Deletion phenotypes do not verify the full sequence of a different strain or a plasmid product. The reviewed function comment attributes transport to Agp2 based on PMID 10545096 and PMID 12132580. The separate GO cross-reference cites the later regulatory interpretation. The SGD mutant-phenotype cross-reference assigns positive regulation of carnitine transport to Agp2 on the basis of PMID 23755272. |
+| cat-target-pex3 | UniProtKB:P28795; #/primaryAccession, #/organism/taxonId, #/genes/0, #/uniProtKBCrossReferences/21 and #/sequence/length / #/comments/0/texts/0 and #/comments/3/subcellularLocations/0 / #/comments/3/subcellularLocations/0/location and #/uniProtKBCrossReferences/37 | supports | The reviewed S288C entry for Pex3 links YDR329C to SGD:S000002737. Its reference protein contains 441 residues. The reviewed entry places Pex3 at the peroxisomal membrane and links it to peroxisome formation and membrane protein insertion. Loss of this protein can affect matrix enzymes indirectly. Pex3 has a reviewed membrane location, SL-0203. The SGD GO:0005778 annotation records a direct assay from PMID 1894692. This is distinct from the role of the tagged protein as a marker in the proximity and cargo studies. |
+| cat-target-pellet | PMID:8858167; Figure 6B on p. 118, carbonate extraction, pellet and supernatant. / Figure 5A–C on p. 118, gradient markers and immunoblots. / Results on p. 115 and Figure 6A on p. 118, double labeling. | supports | Myc-Pex13 and Pex3 remained in the membrane pellet while Pcs60 and thiolase were released. This separates the membrane proteins from the matrix controls. Myc-Pex13 tracked the peroxisomal thiolase and catalase fractions rather than the mitochondrial fumarase peak. The larger gold particles marking Myc-Pex13 lay near the peroxisome boundary. The smaller thiolase particles labeled the matrix. |
+| cat-target-response | DOI:10.15698/mic2025.02.842; Supplemental PDF, Figure S1a–b, p. 2, and Table S3, p. 8. / Table S1c, A8:N8, and Table S1d, row 7. Compare S1a, B7:E7 and M7:V7, with S1b, B217:I217. / Supplementary Figure S2a–b, pp. 3–4, Pex5 and Pyc1, and panel e, PEX5 RNA. | supports | The BY4741 control and pex3 strain both grew on acetate. In the deletion strain the authors found no Pex3 band by immunoblot. Plasmid complementation restored the band and growth on oleate. For YDR244W the pex3 to wild-type Pex5 protein ratio was 2.735 (P = 3.75e-05). The PEX5 RNA ratio was 1.184 (P = 0.0143). All three log₂ values for the protein group P35056 match between the normalized and imputed columns to six decimal places. All three Pex5 immunoblot values are above zero on the relative log scale. The Pex5 band and normalized mass spectrometry signal are stronger in the pex3 comparison. Panel e separately shows PEX5 RNA with and without complementation. |
+| cat-target-numbering | PMID:8089171; Figure 4 on p. 1366, legend and rows beginning at residues 301 and 351. | supports | The legend gives X80874. The next printed start after 301 is 351 despite a line of 25 residues. The accession supports the identity without relying on the printed terminal numbering. |
+| cat-target-collection | https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&amp;format=json&amp;fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_cofactor%2Corganism_id%2Ccc_caution; S288C reviewed proteome, UniProtKB 2026_03, #/results/478, 2355, 1143 and 802. Compare the individual entries in 2026_04. | supports | The reviewed collection links Mdm10, Pex13, Pex5 and Pex3 to the same yeast loci and SGD records as the individual entries. It identifies the S288C proteins without assigning their sequences to the experimental strains. |
+| cat-target-cat2-image | https://cdn.ncbi.nlm.nih.gov/pmc/blobs/80ea/9929924/795af3625a89/j_hsz-2022-0168_fig_004.jpg; Figure 4A, category 3, and panel E, GFP-Cat2, Pex3-mCherry and merged columns. | supports | The authors scored Cat2 as peroxisomal with wild-type Pex5 and with Pex5 S507D/S523D. Puncta overlapped the peroxisomal marker in both comparisons and in the double alanine control. These images do not measure an import rate. |
+| cat-target-cat2-curve | https://cdn.ncbi.nlm.nih.gov/pmc/blobs/80ea/9929924/6519216b01f0/j_hsz-2022-0168_fig_005.jpg; Figure 5D, annotations on the blue and red curves. The Results round the wild-type uncertainty to 11.3 nM. | supports | The fitted dissociation constant for the Cat2 probe rose from 115.7 ± 11.25 nM with wild-type Pex5 to 896.5 ± 195.1 nM with S507D/S523D. The decrease in affinity did not correspond to a detectable targeting defect for this reporter. |
+| cat-target-mdm-index | https://europepmc.org/article/MED/8089171; Europe PMC MED 8089171, indexed abstract, mitochondrial morphology and the MDM10 product. | supports | The abstract places the gene product at the outer membrane and describes the large, round mitochondria in mutant cells. The band and fraction assignments come from the full article. |
+| cat-target-pex-index | https://europepmc.org/article/MED/8858167; Europe PMC MED 8858167, indexed abstract, binding and the deletion phenotype. | supports | The abstract describes a peroxisomal membrane protein that interacts with the type 1 targeting receptor. The full article distinguishes the two fusion assays and the membrane and matrix markers. |
+| shuttle-fractions-cat2-ratios | DOI:10.1038/s41467-017-00359-0; Supplementary Data 5, row 111, A–B, D–E, G–M (headings in row 2) | supports | CAT2 (YML042W) has mean supernatant-to-pellet ratios of 13.59 after sonication and 22.97 after carbonate treatment. The soluble and peripheral scores are 0.9815 and 0.0016, respectively. The integral score is zero. |
+| shuttle-fractions-cat2-matrix | DOI:10.1038/s41467-017-00359-0; Supplementary Data 5, row 111, G–J and N–Q (headings in row 2) | supports | The authors classify Cat2 as soluble and place it in the matrix. The row does not resolve an isoform by its amino terminus or measure the direction of acetyl transfer. |
+| shuttle-fractions-classes | PMID:28819139; Results, quantitative mapping (Figures 1–2) and Methods, statistical model and prediction | supports | In YPH499-derived yeast, distributions between supernatant and pellet after two treatments informed a statistical classification into soluble, peripheral and integral proteins. The class scores are distinct from organelle sidedness. |
+| shuttle-fractions-cat2-annotation | PMID:28658629; Table S1, Results - Summary of Study, row 4825, A–B, F, H, M, Q, T, BE–BJ and row 2 | supports | YML042W matches the Cat2 reference protein P32796. The inner membrane flag is in the GO annotation block. Ratios are reported for group 1029, but BH4825 contains no experimental compartment assignment. |
+| shuttle-fractions-yat1-outer | DOI:10.1038/s41467-026-72525-2; Supplementary Data 1, 740 yeast mt proteins, A675–F675 and M675, headings in rows 3 and 5 | supports | YAR035W (Yat1) has an outer membrane consensus (MOM). The literature column cites PMID 18427809. The manual assignment and the DeepMito prediction agree. This is a classification, without a direct membrane-face measurement. |
+| shuttle-fractions-selection | PMID:42086547; Results, AP-MS profiling of mitochondrial proteins, Figure 1b and Supplementary Data 1 callout | supports | The authors selected a core of 740 mitochondrial proteins before constructing the interaction network. The compartment labels describe that initial set. |
+| shuttle-fractions-yat1-topology-rule | DOI:10.1038/s41467-026-72525-2; Supplementary Data 1, 740 yeast mt proteins, C675, H675–J675, M675, AF675–AJ675 and column headings | supports | The rule cell combines literature and a cysteine flag. The topology block marks CX. The curated outer membrane list and both large-scale survey fields are unfilled for Yat1. The row does not record a beta-barrel call. |
+| shuttle-fractions-integration | PMID:28819139; Results, Integrating a map of submitochondrial protein distribution, Figure 4f | supports | The authors incorporated outer membrane and intermembrane space reference sets to assign compartments. A soluble classification alone does not distinguish matrix from intermembrane space. |
+| shuttle-fractions-mdm10-identity | UniProtKB:P18409; #/organism/taxonId, #/genes/0/geneName/value, #/genes/0/orderedLocusNames/0/value, #/uniProtKBCrossReferences/25 | supports | The S288C entry P18409 links MDM10, YAL010C and SGD:S000000008. This identifies the reference gene product without specifying the allele in a separate study. |
+| shuttle-fractions-mdm10-outer | DOI:10.1038/s41467-017-00359-0; Supplementary Data 5, row 415, A–B, D–E, I, M and N (headings in row 2) | supports | MDM10 (YAL010C) has mean supernatant-to-pellet ratios of 0.341 and 0.209 after sonication and carbonate treatment, respectively. The integral score is 0.9705. The map places Mdm10 at the outer membrane. |
+| shuttle-fractions-separation | PMID:28819139; Results, Deciphering integral inner and outer membrane proteins, Figure 4 and Methods, Identification of integral inner and outer membrane proteins | supports | For integral proteins the study compared outer membrane vesicles with total mitochondrial membranes. The final landscape distinguishes outer and inner membrane assignments. |
+| shuttle-fractions-cat2-identity | UniProtKB:P32796; #/organism/taxonId, #/genes/0/geneName/value, #/genes/0/orderedLocusNames/0/value, #/uniProtKBCrossReferences/18 | supports | The S288C entry P32796 links CAT2, YML042W and SGD:S000004506. This identifies the reference gene product without specifying the allele in a separate study. |
+| shuttle-fractions-crc1-identity | UniProtKB:Q12289; #/organism/taxonId, #/genes/0/geneName/value, #/genes/0/orderedLocusNames/0/value, #/uniProtKBCrossReferences/21 | supports | The S288C entry Q12289 links CRC1, YOR100C and SGD:S000005626. This identifies the reference gene product without specifying the allele in a separate study. |
+| shuttle-fractions-crc1-inner | DOI:10.1038/s41467-017-00359-0; Supplementary Data 5, row 185, A–B, D–E, I, M and O (headings in row 2) | supports | CRC1 (YOR100C) has mean supernatant-to-pellet ratios of 0.179 and 0.0732 after sonication and carbonate treatment, respectively. The integral score is 0.9175. The map places Crc1 at the inner membrane. |
+| shuttle-fractions-crc1-combined | PMID:28658629; Table S1, Results - Summary of Study, row 6015, A–B, F, H, M, T and BE–BJ | supports | YOR100C matches the reference carrier Q12289. The experimental submitochondrial field for protein group 1269 combines the intermembrane space and inner membrane. Column T is an annotation. |
+| shuttle-fractions-yat1-identity | UniProtKB:P80235; #/organism/taxonId, #/genes/0/geneName/value, #/genes/0/orderedLocusNames/0/value, #/uniProtKBCrossReferences/19 | supports | The S288C entry P80235 links YAT1, YAR035W and SGD:S000000080. This identifies the reference gene product without specifying the allele in a separate study. |
+| shuttle-fractions-pex5-identity | UniProtKB:P35056; #/organism/taxonId, #/genes/0/geneName/value, #/genes/0/orderedLocusNames/0/value, #/uniProtKBCrossReferences/25 | supports | The S288C entry P35056 links PEX5, YDR244W and SGD:S000002652. This identifies the reference gene product without specifying the allele in a separate study. |
+| shuttle-fractions-pex5-pellet | PMID:8858166; Figure 7A and Results, p. 105, Pex5p distribution in wild-type cells | supports | In oleate-grown wild-type yeast, most full-length Pex5 signal was in the supernatant, with a smaller signal in the organelle pellet. Thiolase was enriched in the pellet. |
+| shuttle-fractions-pex5-release | PMID:8858166; Figure 7C and Results, p. 105, differential release | supports | Pex5 followed cytosolic phosphoglucose isomerase during differential release. Most catalase was retained until later and the integral membrane control Pas21 was largely retained throughout. |
+| shuttle-fractions-pex5-estimate | PMID:8858166; Discussion, p. 106, A Role for Pex13p and Pex5p in Peroxisomal Protein Import | supports | The authors estimated that about 85% of Pex5 was cytosolic in the fractionation experiment. They proposed that the receptor delivers cargo to the peroxisomal membrane. |
+| shuttle-fractions-pex5-survey | DOI:10.1038/s41467-025-66946-8; Supplementary Data 1, (B) Cytosolic pool estimates, A1299–G1299 and M1299 | supports | P35056 (PEX5) has a mean cytosolic fraction of 0.4324 with standard deviation 0.2402 across six measurements. The complementary 0.5676 is the combined noncytosolic fraction. |
+| shuttle-fractions-pool-method | PMID:41330938; Figure 1a–b, Results on unperturbed maps and Methods, Yeast strains and Cytosolic pool analysis | supports | The study mapped unperturbed W303-derived yeast in three biological replicates with two technical replicates each. Cytosolic recovery used yield-weighted intensities across seven fractions. Leakage and sedimentation of soluble complexes can affect the estimate. |
+| shuttle-fractions-pex5-annotation | UniProtKB:P35056; #/comments/3/subcellularLocations/0/location, #/comments/3/subcellularLocations/1/location | supports | The reviewed receptor entry lists both cytosol and peroxisomal matrix. The two fractionation comparisons here support cytosolic and peroxisome-associated pools without distinguishing the matrix from the membrane. |
+| shuttle-fractions-pex5-gradient | PMID:8858166; Figure 7B and Results, p. 105, density gradient | supports | The sedimentable fraction of Pex5 followed peroxisomal 3-hydroxyacyl-CoA dehydrogenase. The mitochondrial succinate dehydrogenase peak was separate. This shows association with peroxisomes without resolving a membrane face or matrix entry. |
+| shuttle-fractions-pex5-classifier | DOI:10.1038/s41467-025-66946-8; Supplementary Data 1, (C) SVM predictions, A2193–F2193 | supports | The reference label and the medium-confidence classifier output for P35056 are both peroxisomal. The separate flag marks a cytosolic pool exceeding 30%. The score does not quantify receptor occupancy within peroxisomes. |
+| shuttle-fractions-markers | PMID:41330938; Results on steady-state compartment markers, Figure 1 and Supplementary Data 2a–b | supports | The study used annotations and matching classifications to define compartment markers. Predictions for these markers depend on the reference set. The separate pool estimates use the cytosolic fraction as well as the organelle fractions. |
+| shuttle-fractions-raw-ratios | https://pmc-oa-opendata.s3.amazonaws.com/PMC5561175.1/41467_2017_359_MOESM4_ESM.xlsx; Supplementary Data 2, rows 70, 321 and 362. D–E compared with S, AF, AS, BF, BS, CF, CS and DF. | supports | Four published ratios per treatment reproduce each average for Cat2, Mdm10 and Crc1. All eight Cat2 ratios favor the supernatant. All eight ratios for each membrane protein favor the pellet. |
+| shuttle-fractions-outer-fraction | https://pmc-oa-opendata.s3.amazonaws.com/PMC5561175.1/41467_2017_359_MOESM6_ESM.xlsx; Supplementary Data 4, rows 28 and 143, A–D. Individual datasets MQ, rows 29 and 144. | supports | The average relative outer membrane signal was 76.14 for Mdm10 and 0.276 for Crc1 on the published scale. Neither protein is a tracer of acetylcarnitine. |
+| shuttle-fractions-pool-reference | https://pmc-oa-opendata.s3.amazonaws.com/PMC12672650.1/41467_2025_66946_MOESM5_ESM.xlsx; Supplementary Data 2, reference rows 644, 1672, 3140, 3196 and 4474. Marker row 1545. | supports | Pex5 is a peroxisome marker. Cat2, Yat2, Yat1 and Crc1 have reference rows, but lack corresponding copy, cytosolic fraction and classifier entries in Supplementary Data 1. Their annotations are not new fraction measurements. |
+| shuttle-fractions-bait | https://pmc-oa-opendata.s3.amazonaws.com/PMC13350749.1/41467_2026_72525_MOESM4_ESM.xlsx; Supplementary Data 2, row 232, columns A–C. Compare Supplementary Data 1, BC675–BD675. | supports | One Yat1 bait purification is listed. The successful column has a dash. A purification count alone gives neither a localization nor evidence of a recovered bait complex. |
+| shuttle-fractions-network | https://pmc-oa-opendata.s3.amazonaws.com/PMC13350749.1/41467_2026_72525_MOESM5_ESM.xlsx; Supplementary Data 3, 13716 HC PPI, B–F, YAR035W checked in both positions. | supports | There are 91 unique high-confidence pairs involving Yat1. The source labels 90 as co-fractionation and one as affinity purification. The pair with YER024W is absent from this high-confidence table. |
+| shuttle-fractions-scores | https://pmc-oa-opendata.s3.amazonaws.com/PMC13350749.1/41467_2026_72525_MOESM6_ESM.xlsx; Supplementary Data 4, 1,648 OMM-non-mt PPIs sheet, row 19, B–O. | supports | The Yat1–Yat2 pair is explicitly below threshold. The AP-MS and CF-MS values are 5.26 and 2.97. The displayed numbers sum to 8.23 while the combined column reads 8.24. The individual values govern the comparison. |
+| shuttle-fractions-cutoffs | PMID:42086547; Results, Defining high-quality mtPPIs, Figure 2a. | supports | The AP-MS cutoff was 5.34 and the co-fractionation cutoff was 3.12 in the respiratory comparison. Neither individual score for Yat1 and Yat2 passes its cutoff. |
+| shuttle-fractions-subset | https://pmc-oa-opendata.s3.amazonaws.com/PMC13350749.1/41467_2026_72525_MOESM9_ESM.xlsx; Supplementary Data 7, Final from previous sheet, rows 3334 and 4569. Figure 3a sheet, columns B–M. | supports | The final labels are mitochondrial for Yat1 and cytosolic for Yat2. The outer membrane subset contains 81 of the 91 Yat1 pairs, all labeled as co-fractionation. No pair in the subset joins Yat1 and Yat2. |
+| shuttle-fractions-prior-rule | https://pmc-oa-opendata.s3.amazonaws.com/PMC13350749.1/41467_2026_72525_MOESM1_ESM.pdf; Supplementary Information, Supplementary Note 1, page 2. | supports | The authors used literature, reference assignments and computational rules for classification. The cysteine screen addresses potential intermembrane space proteins. It does not measure exposure at the outer membrane. |
+| shuttle-fractions-subsets | https://pmc-oa-opendata.s3.amazonaws.com/PMC13350749.1/41467_2026_72525_MOESM2_ESM.pdf; Description of Additional Supplementary Information, entries for Data 1–4 and 7. | supports | The authors distinguish the core bait list, counts of purification attempts, final association network and validation subsets. Inclusion in the table of pairs seen by both approaches is a separate criterion from high confidence. |
+| shuttle-fractions-network-abstract | https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A42086547+AND+SRC%3AMED&amp;format=json&amp;resultType=core&amp;pageSize=1; Europe PMC, MED 42086547, #/resultList/result/0/abstractText. | supports | The yeast connectivity study combines two approaches to protein associations. Its general scope does not establish Yat1 topology or a catalytic function for Yat2. |
+| shuttle-fractions-pex5-abstract | https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A8858166+AND+SRC%3AMED&amp;format=json&amp;resultType=core&amp;pageSize=1; Europe PMC, MED 8858166, #/resultList/result/0/abstractText. | supports | The summary distinguishes detection of the largely cytosolic receptor and its smaller peroxisome-associated pool from the proposed delivery model. |
+| oleate-genetics | PMID:43182557 https://doi.org/10.1016/j.bbadva.2026.100208; p. 7, Figure 6 and Results on the glyoxylate cycle, comparison of single and double deletions. | supports | The authors report 47% of wild-type oleate oxidation in crc1Δ, 45% in pex11Δ and 15% in pex11Δ crc1Δ. The cit2Δ crc1Δ control retained 4% by their account. |
+| oleate-readout | PMID:43182557 https://doi.org/10.1016/j.bbadva.2026.100208; p. 7, Figure 6 and accompanying Results. See p. 10, octanoate and oleate oxidation measurements. | supports | The oleate assay summed labeled carbon dioxide and acid-soluble products from [1-¹⁴C]oleate in whole yeast cells. It did not follow acetylcarnitine across a membrane. |
+| oleate-strains | PMID:43182557 https://doi.org/10.1016/j.bbadva.2026.100208; p. 9, Yeast strains, BY4742 deletion list and separate BJ1991 strains. | supports | The authors list crc1Δ, cit2Δ crc1Δ, pex11Δ crc1Δ and pex11Δ cit2Δ in BY4742. They list pex11Δ in both backgrounds and omit the cit2Δ single mutant from the strain list. |
+| oleate-plot | PMID:43182557 https://doi.org/10.1016/j.bbadva.2026.100208; p. 7, Figure 6, C18:1 axis and three bars for pex11Δ cit2Δ, pex11Δ and cit2Δ. See the legend and adjoining Results. | supports | The pex11Δ cit2Δ bar is near 22, the pex11Δ bar near 23 and the cit2Δ bar near 39 pmol per hour per million cells. The text reports no further decrease relative to cit2Δ. The legend specifies comparisons with wild type. |
+| oleate-redox | PMID:43182557 https://doi.org/10.1016/j.bbadva.2026.100208; p. 2, Figure 1C. See pp. 6–7, Figure 5B–C and the carnitine ester measurements. | supports | The pathway diagram proposes acetylcarnitine export. Figure 5B shows rescue of oleate oxidation by the heterologous NAD carrier. Figure 5C uses targeted human CPT2 to report hydroxy and keto C16 species, distinct from the two-carbon ester. |
+| oleate-text | PMC13864015.1; Results, Pex11p also functions in the glyoxylate cycle, closing comparison. Data availability. | context_only | The machine-readable Results also use cit2Δ as the comparator. The authors offer data on request. No mutant-to-mutant significance test can be inferred from the plotted difference. |
+| apex-compartments | PMID:40524011 https://doi.org/10.1038/s44318-025-00486-1; Figure 1G–J, Figure EV1 and Results on the distribution of proteins between the two reporter preparations. Data availability, Dataset EV1. | context_only | The intermembrane space reporter recovered outer membrane proteins. Inner membrane proteins had mixed patterns. The authors link Dataset EV1 to PXD057245. An intermembrane space signal alone cannot distinguish the membranes. |
+| apex-yat1 | PMID:40524011 https://doi.org/10.1038/s44318-025-00486-1; Dataset EV1, Description and Normalized signal sum, P80235 row 1113, AI, AJ, AS, AU and AV. All eight comparison sheets. | context_only | Five numerical signals occur for Yat1. They are in MR6IMS replicates 3 and 4 and WTIMS replicates 1, 3 and 4. The other 43 entries are NA. None of the comparison tables reports an estimate for this group. |
+| apex-yat2 | PMID:40524011 https://doi.org/10.1038/s44318-025-00486-1; Dataset EV1, Normalized signal sum, P40017 row 797, AI, AJ, AS and AV. All eight comparison sheets. | context_only | The four numerical signals for Yat2 fall in MR6IMS replicates 3 and 4 and WTIMS replicates 1 and 4. The eight comparison tables omit this group. Missing values do not establish the absence of the protein. |
+| apex-controls | PMID:40524011 https://doi.org/10.1038/s44318-025-00486-1; Dataset EV1, MR6 IMS - MR6 Su9, rows 42 and 428. Description sheet, logFC. | context_only | In the same wild-type contrast, the reported log2 differences for Cat2 and Crc1 are about −5.00 and +2.72. These control rows illustrate the direction of the comparison. They supply no effect size for Yat1 or Yat2. |
+| apex-run-key | PRIDE:PXD057245 https://www.ebi.ac.uk/pride/archive/projects/PXD057245; txt.zip, txt/summary.txt, Raw file and Experiment fields, S1 and S2 wild-type series. | context_only | S2_WT_2 maps to the MR6_2 run. The S2 and S1 wild-type IMS series map to the M_WT_IMS and W_WT_IMS files, respectively. Each series has four distinct runs. |
+| apex-yat1-search | PRIDE:PXD057245 https://www.ebi.ac.uk/pride/archive/projects/PXD057245; txt.zip, txt/proteinGroups.txt, line 1650, ID 1648, P80235. Unique peptides, Identification type and LFQ intensity across the 48 experiments. | context_only | The search assigns six unique peptides to Yat1. Both four-run wild-type IMS series and the S2_WT_2 control have MS/MS identifications. Only five IMS runs have nonzero LFQ intensity. Detection counts and quantitative coverage differ. |
+| apex-yat2-search | PRIDE:PXD057245 https://www.ebi.ac.uk/pride/archive/projects/PXD057245; txt.zip, txt/proteinGroups.txt, line 1170, ID 1168, P40017. Unique peptides, Identification type and LFQ intensity. | context_only | Six unique peptides are assigned across the study. In the wild-type series, Yat2 has MS/MS identifications in two S1 IMS runs and three S2 IMS runs, with only four nonzero LFQ values. Mutant preparations are separate. |
+| apex-mock-peptide | PRIDE:PXD057245 https://www.ebi.ac.uk/pride/archive/projects/PXD057245; txt.zip, txt/peptides.txt, Protein group IDs 1648 and 1168, six unique rows each. In particular, ID 23332 on line 23334 and the Identification type columns. | context_only | The Yat1 identification in the MR6 control is assigned to a distinct peptide. That peptide has no IMS identification in the table. The six peptide rows for each protein reproduce the reported group-level identification patterns when matching is distinguished from MS/MS. |
+| shuttle-salt-locus | Entrez:852429; Gene-track_geneid, Entrezgene_source/BioSource/BioSource_org/Org-ref, Gene-ref_locus, Gene-ref_locus-tag and Gene-ref_db, SGD | supports | NCBI Gene identifies AGP2 as YBR132C in S. cerevisiae S288C, taxon 559292, and links it to SGD S000000336. This is the reference locus for comparisons across yeast strains. |
+| shuttle-salt-product | Entrez:852429; Entrezgene_locus, Gene-commentary_products, Agp2p peptide accession and version. See also Other-source, UniProtKB/Swiss-Prot, P38090. | supports | The reference transcript has a peptide product labeled Agp2p with RefSeq accession NP_009690.1. The record includes the reviewed protein accession P38090. |
+| shuttle-salt-protein | UniProtKB:P38090; #/genes/0, #/organism/taxonId, #/uniProtKBCrossReferences/4, /17 and /20, #/sequence/length | supports | Reviewed P38090 links the 596-residue S288C protein to NP_009690.1, AGP2, YBR132C, GeneID 852429 and SGD S000000336. These cross-references identify the product independently of any transport annotation. |
+| shuttle-salt-pbs | UniProtKB:P08018; #/genes/0, #/proteinDescription/recommendedName, #/organism/taxonId, #/uniProtKBCrossReferences/5, /21 and /24 | supports | P08018 identifies S288C MAP kinase kinase Pbs2, locus YJL128C, with RefSeq NP_012407.2, GeneID 853313 and SGD S000003664. The reference entry does not specify the sequence of the assay plasmids. |
+| shuttle-salt-activity | GO:1901235; #/results/0/definition/text and #/results/0/aspect | supports | The molecular function covers transfer of (R)-carnitine across a membrane. In the intact-cell assays, inward uptake is inferred from retention of externally supplied tracer. This readout does not resolve individual transporters. |
+| shuttle-salt-salt | CHEBI:26710; #/obo_id, #/label, #/synonyms and #/is_obsolete | supports | ChEBI identifies NaCl as sodium chloride. The experiment adds the salt and does not resolve the separate contributions of its ions. |
+| shuttle-salt-potassium | CHEBI:32588; #/obo_id, #/label, #/synonyms and #/is_obsolete | supports | The KCl synonym identifies potassium chloride in the second exposure series. |
+| shuttle-salt-polyol | CHEBI:30911; #/obo_id, #/label, #/synonyms and #/is_obsolete | supports | ChEBI lists Sorbitol under glucitol. The paper does not specify an enantiomer, so the record uses the stereochemically broader term. |
+| shuttle-salt-deletion | DOI:10.1016/s1016-8478(23)15052-7; p. 408, Media, strains, and plasmids, W303-1a and agp2Δ | supports | The authors replaced the AGP2 coding region with URA3 in the W303-1a background and checked the disruption by Southern blotting. The resulting agp2 strain is distinct from the insertion reporter. |
+| shuttle-salt-retention | DOI:10.1016/s1016-8478(23)15052-7; p. 408, Carnitine uptake, and p. 410, Figure 3A legend | supports | The assay used 5 µM radiolabeled L-carnitine. The investigators filtered cells, washed them with buffer and counted retained radioactivity by scintillation. Accumulation over time can depend on processes beyond membrane passage. |
+| shuttle-salt-time | DOI:10.1016/s1016-8478(23)15052-7; pp. 409–410, Figure 3A, parent and agp2Δ traces and normalization | supports | In W303-1a the parental signal rose to the reference value at 120 minutes. The agp2 deletion remained near one tenth of that value at 120 minutes. This trace retains a small signal, so the assay does not establish zero uptake. |
+| shuttle-salt-dosage | DOI:10.1016/s1016-8478(23)15052-7; pp. 409–410, Results spanning the page break immediately before the NaCl uptake comparison | context_only | The authors report higher uptake with multicopy full-length AGP2 in wild-type cells than with vector alone. They do not show the data. This comparison differs from complementation of an agp2 deletion. |
+| shuttle-salt-double | DOI:10.1016/s1016-8478(23)15052-7; p. 408, Media, strains, and plasmids, SO622. See p. 410, Figure 4A, NaCl series and EtBr rows. | context_only | SO622 carries both ssk1::HIS3 and ste11::LEU2 in the W303-1a background. The untreated double mutant shows a weaker AGP2 RNA signal than the parent. Figure 4A also includes an ssn6 mutant, which Figure 4B omits. |
+| shuttle-salt-joint | DOI:10.1016/s1016-8478(23)15052-7; pp. 410–411, Figure 4A–B and Results preceding the PBS2 comparison | context_only | The authors report reduced uptake in the double mutant alongside lower AGP2 RNA. This paired phenotype does not attribute uptake to either deleted gene alone or establish that the RNA change mediates all of the effect. |
+| shuttle-salt-symbols | DOI:10.1016/s1016-8478(23)15052-7; p. 410, Figure 4B, inset and caption, and p. 408, Carnitine uptake | context_only | The inset assigns filled circles to wild type and open circles to the double mutant. The caption reverses them and specifies a carbon-1 tracer where Methods specifies methyl labeling. The Results support only the qualitative comparison used here. |
+| shuttle-salt-fusion | DOI:10.1016/s1016-8478(23)15052-7; pp. 408–409, mTn3 library, Figure 2A and 2C, plasmid rescue and Southern analysis | supports | The BWG7a screen yielded an in-frame lacZ insertion at AGP2 codon 290. The probe detected one band in the mutant lane. This reporter tests expression from the disrupted locus. |
+| shuttle-salt-reporter | DOI:10.1016/s1016-8478(23)15052-7; p. 409, Figure 2B, minus and plus NaCl, and figure legend | supports | After one hour at 1.0 M NaCl the mean reporter activity was roughly half the untreated value. The error bars give standard deviations across three independent experiments. The readout is β-galactosidase activity. |
+| shuttle-salt-blot | DOI:10.1016/s1016-8478(23)15052-7; pp. 408–409, Northern blot analysis, Figure 2D and caption | supports | The authors probed total RNA from exponentially growing W303-1a cells after one hour of treatment. Figure 2D shows AGP2, a control labeled ALD2, and ethidium bromide staining for each series. Methods spells the control ADL2. |
+| shuttle-salt-sodium-rna | DOI:10.1016/s1016-8478(23)15052-7; p. 409, Figure 2D, NaCl columns, 0–1.0 M. See also p. 410, Figure 4A, wild type. | supports | AGP2 signal weakens at higher NaCl concentrations relative to the untreated lane. The control transcript strengthens at intermediate salt. The untreated and salt-treated wild-type lanes in Figure 4A show the same direction for AGP2. |
+| shuttle-salt-kcl-rna | DOI:10.1016/s1016-8478(23)15052-7; p. 409, Figure 2D, KCl columns, 0–1.0 M | supports | The AGP2 band is much weaker in the 1.0 M KCl lane than in the untreated lane. The control signal increases at intermediate concentrations. These lanes measure steady-state RNA abundance. |
+| shuttle-salt-sorb-rna | DOI:10.1016/s1016-8478(23)15052-7; p. 409, Figure 2D, sorbitol columns, 0–1.0 M | supports | The AGP2 signal at the high end of the sorbitol series falls below the untreated signal while the control transcript increases. A nonionic solute thus reproduces the direction seen with the salts. |
+| shuttle-salt-nacl-uptake | DOI:10.1016/s1016-8478(23)15052-7; p. 410, Figure 3B, plot key and caption, and Results below the panel | supports | The paper reports that 0.8 M NaCl suppressed W303-1a uptake. The inset labels the lower trace as salt treated. The caption assigns the opposite symbols. The direction follows the Results and inset without using the curves to estimate a fold change. |
+| shuttle-salt-construct | DOI:10.1016/s1016-8478(23)15052-7; p. 408, Media, strains, and plasmids, and p. 411, Figure 5 legend | supports | TM260 carries pbs2::LEU2. The investigators compared functional PBS2 on 903CU-PBS2 with constitutively active PBS2DD on pGDG21. Both plasmids carry URA3. The paper does not establish matched kinase abundance. |
+| shuttle-salt-induction | DOI:10.1016/s1016-8478(23)15052-7; p. 411, Figure 5 legend and Results, glucose to galactose transfer | supports | For the GAL promoter experiment the cells were shifted to galactose medium at time zero. The figure specifies 5 µM L-[1-¹⁴C]carnitine. The general assay description on p. 408 names a methyl label. The comparison is confined to Figure 5. |
+| shuttle-salt-bars | DOI:10.1016/s1016-8478(23)15052-7; p. 411, Figure 5, paired PBS2 and PBS2DD bars at 5, 15, 30, 60 and 120 minutes | supports | The PBS2DD bar is shorter at every sampled time. At 120 minutes its height is about two thirds of the PBS2 control. Both series rise over time. The plot supplies no uncertainty estimates for these differences. |
+| shuttle-salt-rna-limit | DOI:10.1016/s1016-8478(23)15052-7; p. 411, Results and proposed model below Figure 5 | context_only | The authors report lower AGP2 mRNA with PBS2DD but show no corresponding RNA panel. They propose a role for Hog1. This comparison does not test direct kinase action on Agp2 or establish which protein carries carnitine. |
+| shuttle-rna-background | PMID:35265837; PMC8900196.1, SEC2-1, SEC2-2, SEC2-5 and SEC2-6. | context_only | The authors compared BY4741 with YGM61 (HOG1::KanMX4) after 15 minutes at 0.4 M NaCl. They analyzed a genotype-by-treatment interaction separately from the five-experiment wild-type catalog. |
+| shuttle-rna-atlas | https://raw.githubusercontent.com/CellSignaling/OsmoAtlas_StressFeatures_2021/d16baf2d9f4c676e801a2b4fe21cccc11cbad24d/tables/Supplementary_Table_1_OsmoAtlas.tab; Supplementary Table 1, lines 840 and 2619, YBR132C and YGL077C. | context_only | The pooled estimate for AGP2 is +2.513 on the log2 scale with adjusted P about 7.9 × 10⁻²⁹. HNM1 has an estimate of −0.813 and falls in the unresponsive class under the study threshold. The pooled catalog overlaps with the individual experiments. |
+| shuttle-rna-coding | https://raw.githubusercontent.com/CellSignaling/OsmoAtlas_StressFeatures_2021/d16baf2d9f4c676e801a2b4fe21cccc11cbad24d/1_yeast_stress_genes_catalog.Rmd; Yeast catalog analysis, lines 175–179, 229–233, 257–261, 284–288, 308–312 and 323–359. | context_only | Wild type and basal medium are the reference levels. The joint model tests an absolute interaction exceeding 0.25 on the log2 scale. The separate within-genotype tests use a threshold of 1. The interaction estimate comes from the joint fit. |
+| shuttle-rna-key | https://raw.githubusercontent.com/CellSignaling/OsmoAtlas_StressFeatures_2021/d16baf2d9f4c676e801a2b4fe21cccc11cbad24d/data/original_data/sample_classification_Mariona_mutant.tab; Sample, genotype and condition columns, lines 2–13. Compare experiment 2 of GSE171427. | context_only | Samples 01–06 correspond to wild type and 07–12 to HOG1_KO. In each group basal and salt samples alternate, beginning with basal. The sample order in the normalized output differs from this input order. |
+| shuttle-rna-counts | https://raw.githubusercontent.com/CellSignaling/OsmoAtlas_StressFeatures_2021/d16baf2d9f4c676e801a2b4fe21cccc11cbad24d/data/derived_data/counts/S_cerevisiae_Mariona.counts; Mariona count matrix, header and all 7,126 feature rows, in particular line 4177. | context_only | The feature IDs and all twelve raw count columns agree with GEO experiment 2 after replacing library codes with the condition headers. The normalized columns in the interaction file must be read by sample ID. |
+| shuttle-rna-first | https://ftp.ncbi.nlm.nih.gov/geo/series/GSE171nnn/GSE171427/suppl/GSE171427_S_cerevisiae_NaCl_experiment1_raw_readcounts.txt.gz; GSE171427, first count matrix, header and line 4177. | context_only | In the separate wild-type triplicates, YBR132C has 236, 243 and 272 reads at baseline and 1986, 1820 and 2488 under salt. A median-of-ratios check across positive rows gives the same upward direction. |
+| shuttle-rna-second | https://ftp.ncbi.nlm.nih.gov/geo/series/GSE171nnn/GSE171427/suppl/GSE171427_S_cerevisiae_NaCl_experiment2_HOG1KO_raw_readcounts.txt.gz; GSE171427, experiment 2 matrix, header and line 4177. | context_only | The three basal and salt counts for AGP2 are 169, 183, 283 and 1397, 949, 1080 in wild type. The corresponding sets are 252, 150, 209 and 283, 331, 363 in the deletion. These raw counts check direction and sample identity. The adjusted tests come from the deposited model. |
+| shuttle-rna-interaction | https://raw.githubusercontent.com/CellSignaling/OsmoAtlas_StressFeatures_2021/d16baf2d9f4c676e801a2b4fe21cccc11cbad24d/results/S_cerevisiae/hog1_dependency/results_hog1Dependency.tab; Hog1 dependency output, header and line 4177, YBR132C, columns 2–7. | context_only | The estimated log2 salt responses are +2.331 in wild type and +0.404 in the deletion. The interaction is −1.920 with adjusted P = 0.00121. The knockout attenuates early induction. The comparison does not establish direct promoter regulation. |
+| shuttle-rna-hnm | https://raw.githubusercontent.com/CellSignaling/OsmoAtlas_StressFeatures_2021/d16baf2d9f4c676e801a2b4fe21cccc11cbad24d/results/S_cerevisiae/hog1_dependency/results_hog1Dependency.tab; Hog1 dependency output, line 1728, YGL077C, columns 2–7. | context_only | For HNM1 the two within-genotype log2 estimates are −0.899 and −0.505. The interaction estimate is +0.401. All three adjusted P values are 1 under the specified thresholds. These results do not establish a matched HNM1 response to AGP2 induction. |
+| shuttle-rna-classification | https://raw.githubusercontent.com/CellSignaling/OsmoAtlas_StressFeatures_2021/d16baf2d9f4c676e801a2b4fe21cccc11cbad24d/results/S_cerevisiae/hog1_dependency/hog1Dependency_boxplot_data.tsv; Boxplot data, line 477, row index 4176, YBR132C and AGP2. | context_only | The authors classify AGP2 as upregulated and less upregulated in the mutant. This classification and the interaction coefficients derive from the same experiment. |
+| shuttle-rna-diploid | PMID:41509394; PMC12776145.1, preprint, sections S6, S8 and S11. | context_only | The study compared isogenic diploids after 45 minutes at 0.4 M NaCl. The investigators repeated the S288C comparison in triplicate after discovering that the initial deletion strain was haploid. They used an edgeR model with sample type and biological replicate. |
+| shuttle-rna-strains | https://pmc-oa-opendata.s3.amazonaws.com/PMC12776145.1/media-1.xlsx; Supplement 1, Table S1, rows 3 and 4, and Table S5, columns A–I. | context_only | JL518 and JL1630 are the S288C control and hog1 deletion. Table S5 uses HOG1 for the mutant and HOG1vsWT for the difference in responses. For both AGP2 and HNM1, subtraction of the wild-type estimate from the mutant estimate reproduces the reported contrast. |
+| shuttle-rna-later | https://pmc-oa-opendata.s3.amazonaws.com/PMC12776145.1/media-1.xlsx; Table S5 Diff Gene Expression, S288C, NaCl, YBR132C, rows 56817, 44226 and 55138. | context_only | The log2 AGP2 changes are +1.313 in wild type and +1.436 in the deletion, each with FDR below 0.0001. Their difference is +0.123 with FDR 0.912. This experiment detects induction in both backgrounds and does not establish equivalence. |
+| shuttle-rna-later-hnm | https://pmc-oa-opendata.s3.amazonaws.com/PMC12776145.1/media-1.xlsx; Table S5, S288C, NaCl, YGL077C, rows 61590, 49028 and 54158. | context_only | The HNM1 estimates are +0.141 in wild type and −0.157 in the deletion. The difference has FDR 0.808. The data do not establish coordinated expression or measure transport. |
+| shuttle-rna-crosscheck | https://ftp.ncbi.nlm.nih.gov/geo/series/GSE312nnn/GSE312455/suppl/GSE312455_HOG1_RSEM_raw_gene_counts.tsv.gz; GSE312455, RSEM gene counts, header and line 398. DBY8268 control and NaCl triplicates only. | context_only | In the DBY8268 wild type the AGP2 counts are 228, 208, 328 before treatment and 557, 627, 819 after salt. The matched deletion groups are 212, 192, 176 and 578, 559, 1291. Within this subset a median-of-ratios check gives increases in both groups, consistent with Table S5. |
+| shuttle-rna-macro-methods | https://pmc.ncbi.nlm.nih.gov/articles/PMC2685517/; PMID 19369426, Figure 1 legend and Methods on yeast strains, genomic run-on and mRNA amounts. | context_only | The W303-1A time course used 0.4 M NaCl and ended at 15 minutes. The authors describe normalization of hybridization signals and measurement of polyadenylated RNA per cell. The separate run-on experiment measures transcription rate. |
+| shuttle-rna-probe | https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL4nnn/GPL4565/soft/GPL4565_family.soft.gz; Platform table, header and line 2810, ID, ORF and Gene name. | context_only | The single platform row for YBR132C assigns spot R15 - C3 : 5 to AGP2. Its broad functional annotation does not determine transport specificity. |
+| shuttle-rna-early-wt | https://ftp.ncbi.nlm.nih.gov/geo/series/GSE13nnn/GSE13097/matrix/GSE13097_series_matrix.txt.gz; Series matrix, sample titles, processing and platform on lines 30, 49 and 50. Line 2653, R15 - C3 : 5. | context_only | In the three W303-1a series, the 15-minute array values exceed their own baselines (100.151 vs 80.919, 38.355 vs 21.614 and 209.131 vs 70.439). GEO describes background subtraction only. These are raw signal comparisons without the paper’s per-cell normalization. |
+| shuttle-rna-early-mutant | https://ftp.ncbi.nlm.nih.gov/geo/series/GSE13nnn/GSE13099/matrix/GSE13099_series_matrix.txt.gz; Series matrix, lines 31, 50, 51 and 2654, same platform spot and sampling times. | context_only | The 15-minute signal in the W303 hog1 mutant is higher than baseline in replicates 1 and 3 and lower in replicate 2. Neither a quantitative genotype effect nor an independent one-hour result follows from these unnormalized comparisons. |
+| shuttle-hog1-identity | UniProtKB:P32485; #/organism/taxonId, #/genes/0, #/uniProtKBCrossReferences/6, /20 and /23, #/sequence/length | supports | S288C HOG1 is YLR113W, with GeneID 850803, SGD S000004103 and RefSeq NP_013214.1. The reviewed reference protein has 435 residues. These identifiers do not specify the sequence of every experimental strain. |
+| shuttle-hog1-sites | UniProtKB:P32485; #/comments/10/texts/0, #/features/11 and /12, #/sequence/value | supports | The reviewed entry assigns activating phosphorylation by Pbs2 to Thr174 and Tyr176 in the TGY segment of Hog1. The reference also has lysines at positions 52 and 53. These are reference positions for the controls in Figure 2A. |
+| shuttle-hog1-kinase | UniProtKB:P08018; #/comments/0/texts/0, #/genes/0 and #/sequence/value | supports | Reviewed Pbs2 from YJL128C activates Hog1 by phosphorylation. The Pbs2 reference has Lys389, Ser514 and Thr518 at the positions changed in the kinase and activation-site controls. |
+| shuttle-hog1-background | PMID:32011004; Table 1, KT209, KT234 and KT235. Figure 2A–C legend. | supports | All three strains lack Ssk2, Ssk22, Sho1, Opy2, Hkr1 and Msb2. KT209 and KT235 carry STE11-Q301P. KT209 lacks chromosomal PBS2 and KT235 lacks HOG1. The authors used single-copy plasmids with the genes under their own promoters. |
+| shuttle-hog1-recipient | DOI:10.15252/embj.2019103444; Figure 2A, KT235, lanes 1–9, Hog1-P and total Hog1. | supports | At 1 M NaCl the phospho signal is visible with wild-type Hog1 and with the inactive K52S/K53N control. The T174A/Y176A lanes retain total Hog1 without a comparable phospho band. The assay does not determine occupancy at each site separately. |
+| shuttle-hog1-restoration | DOI:10.15252/embj.2019103444; Figure 2B, KT209, lanes 1–8. Compare the paired minus and plus NaCl lanes and the total Hog1 row. | supports | A clear phospho band appears after salt treatment with restored wild-type PBS2 in lane 4. Empty vector, Pbs2 S514A/T518A and Pbs2 K389M lack a comparable band under salt. Total Hog1 is detectable in each pair. |
+| shuttle-hog1-time | PMID:32011004; Results accompanying Figure 2A–C and legend, strain and exposure details. | supports | The immunoblots followed ten minutes of NaCl treatment. The authors identify K389M as a catalytic defect in Pbs2 and S514A/T518A as a loss of activating phosphorylation sites. The inactive Hog1 control argues against a requirement for Hog1 autophosphorylation in this assay. |
+| shuttle-hog1-variant | PMID:32011004; Table 1, KT234. Figure 2C–E and legend, plasmid and timing. | context_only | KT234 lacks Ste11 as well as Ssk2, Ssk22 and Pbs2. The study identifies a Pbs2 S514D/T518D construct on YCplac22I′. The five-minute Phos-tag series differs from the ten-minute immunoblot. The authors did not measure carnitine uptake in these comparisons. |
+| shuttle-hog1-signal | DOI:10.15252/embj.2019103444; Figure 2C, lanes 3, 6 and 9. Figure 2D, 0, 0.4 and 1 M lanes. | context_only | In KT234 at 1 M NaCl, a Hog1 phospho band is visible with Pbs2 S514D/T518D and lacks an equivalent in the vector and wild-type PBS2 lanes. The separate gel in panel D gives 0%, 5.1% and 20.2% for the three selected doses. These are example lane values. |
+| shuttle-hog1-boundary | DOI:10.1016/s1016-8478(23)15052-7; Lee et al., p. 408, Media, strains, and plasmids, and p. 411, Figure 5. Compare PMID 32011004, Figure 2D. | context_only | The uptake paper names pGDG21 and TM260. The phosphorylation experiment uses a different plasmid and background. The substitutions specified for the latter construct cannot be assigned to the uptake plasmid from the shared DD designation. |
+| shuttle-hog1-gene | Entrez:852429; Gene-track_geneid, Gene-ref_locus, Gene-ref_locus-tag and Gene-ref_db | supports | AGP2 in the S288C reference corresponds to YBR132C and SGD S000000336. YBR132C is the row key in both RNA analyses. |
+| shuttle-hog1-strains | PMID:35265837; PMC8900196.1, Methods SEC2-1 and SEC2-2, strain and stress conditions. | supports | The study compared BY4741 with its HOG1::KanMX4 derivative YGM61 in early log phase, with and without 0.4 M NaCl for 15 minutes. Each condition has three biological replicates. |
+| shuttle-hog1-model | PMID:35265837; Methods SEC2-5 and SEC2-6, definitions of responsive genes and Hog1 dependence. | supports | The genotype analysis used a genotype-by-stress interaction with an adjusted significance threshold of 0.05 and an absolute log2 interaction threshold of 0.25. The separate five-experiment catalog combines overlapping samples. |
+| shuttle-hog1-induction | DOI:10.1093/nargab/lqac018; results_hog1Dependency.tab, header and line 4177, YBR132C, columns 4–7. | supports | The estimated log2 salt response of AGP2 was +2.331 in wild type and +0.404 in the deletion. The respective adjusted P values were 0.00181 and 1. These estimates are within-genotype responses to salt. |
+| shuttle-hog1-interaction | DOI:10.1093/nargab/lqac018; results_hog1Dependency.tab, line 4177, YBR132C, lfc_interaction and padj_interaction. | supports | The joint model gives a log2 interaction of −1.920 with adjusted P = 0.00121. The deletion attenuated the early induction in this background. This is a genetic effect on RNA abundance and does not establish promoter binding. |
+| shuttle-hog1-separate | DOI:10.1093/nargab/lqac018; results_hog1Dependency.tab, line 1728, YGL077C, columns 2–7. | context_only | HNM1 has log2 estimates of −0.899 in wild type and −0.505 in the deletion. Its interaction estimate is +0.401 with adjusted P = 1. The early AGP2 response does not by itself establish a change in HNM1 expression or carnitine flux. |
+| shuttle-hog1-ploidy | PMID:41509394; PMC12776145.1, Methods S6, S8 and S11, sample collection, sequencing and differential expression. | supports | The preprint reports a 45-minute treatment with 0.4 M NaCl in the DBY8268 background. The investigators repeated the S288C comparison in biological triplicate with verified diploids after identifying a ploidy mismatch in the original deletion strain. |
+| shuttle-hog1-pair | DOI:10.64898/2025.12.28.696518; Supplement 1, Table S1, rows 3–4. Compare Table S5, S288C and NaCl, genotype column. | supports | JL518 is the control. JL1630 has both copies of HOG1 disrupted. The table labels the mutant response HOG1 and the difference in responses HOG1vsWT. For AGP2 the difference equals the mutant estimate minus the wild-type estimate. |
+| shuttle-hog1-response | DOI:10.64898/2025.12.28.696518; Table S5 Diff Gene Expression, YBR132C, S288C NaCl, rows 56817, 44226 and 55138, logFC and FDR. | supports | The 45-minute log2 estimates are +1.313 for wild type and +1.436 for the deletion, each with FDR below 0.0001. Their contrast is +0.123 with FDR 0.912. Both strains show induction. This comparison does not establish equivalence. |
+| shuttle-hog1-control | DOI:10.64898/2025.12.28.696518; Table S5, YGL077C, S288C NaCl, rows 61590, 49028 and 54158. | context_only | The HNM1 log2 estimates are +0.141 for wild type and −0.157 for the deletion. Neither meets the study threshold. The contrast has FDR 0.808. These RNA measurements do not test uptake. |
+| shuttle-cit2-cit2 | UniProtKB:P08679; #/organism/taxonId, #/genes/0, #/proteinDescription/recommendedName and #/uniProtKBCrossReferences/28. | supports | The reviewed yeast entry maps CIT2 at YCR005C to SGD S000000598 in S288C (taxon 559292). Its recommended protein name is Citrate synthase, peroxisomal. |
+| shuttle-cit2-crd1 | UniProtKB:Q07560; #/organism/taxonId, #/genes/0, #/proteinDescription/recommendedName and #/uniProtKBCrossReferences/19. | supports | The reviewed yeast entry maps CRD1 at YDL142C to SGD S000002301 in S288C (taxon 559292). Its recommended protein name is Cardiolipin synthase (CMP-forming). |
+| shuttle-cit2-ycat | UniProtKB:P32796; #/genes/0, geneName, synonyms and orderedLocusNames. | supports | The S288C record identifies CAT and YCAT as synonyms of CAT2 at YML042W. A disruption reported as ycat can affect more than one form of the same gene product. |
+| shuttle-cit2-growth | PMID:7628449; Chapter 2, p. 32, Figure 3A and B and legend. | supports | On oleate the cit2 and ycat single mutants retained growth. The double mutant showed little growth compared with either single. The low liquid trace does not establish an absolute zero. |
+| shuttle-cit2-background | PMID:7628449; Chapter 2, p. 35, yeast strains and cloning procedures. | context_only | The general strain description names BJ1991. The YCAT disruption paragraph names wild type BJ1991 and a cit2 recipient marked PSY142. The reported comparisons do not justify assuming that all four strains are isogenic. |
+| shuttle-cit2-intact | PMID:7628449; Chapter 2, pp. 33–34, Results and Figure 6A, lanes 1–4. | supports | Intact oleate-induced cells retained substantial labeled octanoate oxidation after either single disruption. The signal approached baseline after combined loss of CIT2 and YCAT. The plotted total includes carbon dioxide and water-soluble products. |
+| shuttle-cit2-lysed | PMID:7628449; Chapter 2, p. 34, Figure 6A and B, lanes 1, 3 and 4 and the two axis units. | context_only | In lysates the double mutant approached the ycat single mutant. Both bars were below wild type. The intact and lysate panels use different rate units. This comparison cannot quantify passage of any individual metabolite. |
+| shuttle-cit2-parallel | PMID:7628449; Chapter 2, p. 34, Figure 7, alternative uses of peroxisomal acetyl-CoA. | context_only | The model places citrate synthase and carnitine acetyltransferase on separate branches that consume peroxisomal acetyl-CoA and release CoA. The octanoate assay does not follow either product across a membrane. |
+| shuttle-cit2-pair | PMID:30731133; Results on the glyoxylate cycle and carnitine shuttle, Figure 4C and D. | supports | At 37 °C the authors report loss of growth when crd1 was combined separately with cit2 or crc1. The two growth interactions do not demonstrate direct protein contacts or inhibition of transport by cardiolipin deficiency. |
+| shuttle-cit2-marker | PMID:30731133; Table 1, crd1 single and double mutant rows, and Methods on synthetic interactions. | context_only | The authors describe crosses using a URA3-marked crd1 parent. The double mutant rows list KanMX4 at CRD1. Retain the gene combinations reported in Figure 4 without inferring the exact marker arrangement. |
+| shuttle-cit2-transcript | PMID:30731133; Table 1, Figure 3 and Results on glyoxylate cycle transcripts. | context_only | The ACT1-normalized CIT2 RNA signal increased in the cardiolipin-deficient strain in the FGY3 series. The BY4741 comparison did not show the same increase. These data measure neither protein abundance nor reaction rate. |
+| shuttle-cit2-rescue | PMID:30731133; Figure 6A and Results on growth at elevated temperature. | context_only | Adding carnitine or acetylcarnitine improved growth of crd1 cells at 39 °C. The panel compares wild type and crd1. It does not test whether Crc1 mediates this rescue. |
+| shuttle-cit2-assay | PMID:30731133; Methods for carnitine acetyltransferase and Figure 6B. | supports | The assay used homogenates of oleate-grown cells, carnitine and labeled acetyl-CoA. Separation of acetylcarnitine from the donor allowed label in the ester to be measured. The assay does not distinguish organelles. |
+| shuttle-cit2-cat | PMID:30731133; Figure 6B, wild type, crd1 and cat2 bars, and Table 1. | supports | The transferase readout was similar in wild type and crd1 and near baseline in the cat2 control. Table 1 does not give a separate genotype for that control. This assay cannot assign the small remaining signal to either Yat protein. |
+| shuttle-cit2-oxidation | PMID:30731133; Methods for carnitine acetylcarnitine translocase and Figure 6C. | supports | The authors supplied labeled acetylcarnitine to permeabilized spheroplasts from oleate-grown cells and trapped labeled carbon dioxide. The assay integrates entry and subsequent metabolism. It does not directly measure carrier exchange. |
+| shuttle-cit2-crc | PMID:30731133; Figure 6C, wild type, crd1 and crc1 bars. | supports | The crc1 mutant retained only a small fraction of the wild-type oxidation signal from supplied acetylcarnitine. The crd1 signal remained close to wild type despite the growth interaction between the two mutations. |
+| shuttle-cit2-supply | PMID:30731133; Figure 6D and Results on cellular carnitine. | context_only | The authors report a small decrease in free carnitine in the crd1 comparison that did not reach significance. The measurement does not separate uptake, intracellular distribution and use. |
+| shuttle-cit2-oleate | PMID:30731133; Figure 7A–C and Results on fatty acid oxidation. | supports | The crd1 mutant retained fatty acid oxidation and grew better with added oleate. With oleate at 39 °C the authors report acetyl-CoA at about 74% of wild type. The separate glucose comparison cited here gives about 11% of wild type. |
+| shuttle-cit2-glucose | PMID:27941023; Figure 3 and legend and Results on acetyl-CoA at elevated temperatures. | supports | HPLC-MS/MS of whole-cell extracts showed less acetyl-CoA in crd1 cells at elevated temperatures on glucose. At 39 °C the mutant bar is close to one tenth of wild type. The text reports an 80% decrease. The direction is clear despite the numerical difference. |
+| shuttle-cit2-acetate | PMID:27941023; Figure 6A and B, acetate at 30 °C. | supports | On acetate, crd1 cells had less acetyl-CoA and lower acetyl-CoA synthetase activity than wild type. The measurements concern separate readouts and do not identify a mitochondrial pool. |
+| shuttle-cit2-pdh | PMID:27941023; Figure 7C and D, pyruvate dehydrogenase activity. | context_only | The comparison of mitochondrial pyruvate dehydrogenase activity did not show a corresponding deficit in crd1. Cardiolipin addition in a separate assay does not resolve the source of the acetyl-CoA used in vivo. |
+| shuttle-cit2-plate | PMID:22876324; Strain table and Results on CIT2 disruption, Figure 1. | context_only | SCIYC06, a cit2 derivative of CEN.PK113-5D, grew on plates with glycerol, ethanol or acetate without added carnitine. The authors report a small growth reduction. This experiment did not test a YAT deletion. |
+| shuttle-cit2-liquid | PMID:22876324; Figure 2A and C and Results on glucose depletion. | context_only | In liquid culture SCIYC06 showed little further biomass increase after glucose depletion despite ethanol consumption and acetate accumulation. The plate and batch observations cannot identify the route used on plates. |
+| shuttle-cit2-genetic | PMID:3023912; Abstract, identification of CIT2 and comparison of gene disruptions. | supports | The investigators isolated a second yeast citrate synthase gene. Loss of both CIT1 and CIT2 was required for glutamate dependence and poor growth on rich lactate medium in that study. |
+| shuttle-cit2-peak | PMID:2181273; Abstract, wild-type density gradient and CIT1 disruption. | supports | Oleate-grown wild type had a major mitochondrial citrate synthase peak and a smaller peroxisomal peak. The latter was sensitive to alkaline incubation. With CIT1 disrupted the major peak tracked peroxisomes and the activity was alkali sensitive. |
+| shuttle-cit2-pleiotropy | PMID:2181273; Abstract, CIT2 disruption in oleate. | context_only | The authors also report impaired lipid mobilization and unstable peroxisomes in their cit2 strain. A defect on oleate need not reflect only the removal of a reaction. |
+| shuttle-cit2-locations | UniProtKB:P08679; #/comments/5/subcellularLocations/0 and /1. | supports | The reviewed Cit2 entry lists cytoplasm and peroxisome. The peroxisomal assignment cites the fractionation study. It does not establish an exclusive location. |
+| shuttle-cit2-synthase | UniProtKB:P08679; #/comments/1/reaction, name, ecNumber, reactionCrossReferences and evidences. | supports | The reviewed Cit2 entry assigns EC 2.3.3.16 and RHEA:16845 with six ChEBI participants. It cites PMID 3023912 and a sequence rule. The reaction annotation is separate from evidence for a particular cellular route. |
+| shuttle-cit2-crdmem | UniProtKB:Q07560; #/comments/0/texts and #/comments/5/subcellularLocations/0. | supports | The reviewed entry assigns cardiolipin synthesis to Crd1 and places it at the mitochondrial inner membrane. The location annotation cites PMID 9442089. Shared location does not demonstrate interaction with Crc1. |
+| shuttle-cit2-direction | RHEA:16845; RDF resources 16845 and 16846, equation, substrates, products and isTransport. | supports | The forward reaction 16846 uses oxaloacetate, acetyl-CoA and water to form citrate, CoA and a hydron. Rhea classifies it as balanced and not a transport reaction. |
+| shuttle-cit2-chem16452 | RHEA:16845; RDF 16846 substrates, 16845_L contains1, Participant_16845_compound_5219 and Compound_5219. | supports | Rhea places oxaloacetate (CHEBI:16452) with coefficient one on the substrate side of citrate formation. The formal ionization state is part of the balanced equation. |
+| shuttle-cit2-chem57288 | RHEA:16845; RDF 16846 substrates, 16845_L contains1, Participant_16845_compound_4271 and Compound_4271. | supports | Rhea places acetyl-CoA (CHEBI:57288) with coefficient one on the substrate side of citrate formation. The formal ionization state is part of the balanced equation. |
+| shuttle-cit2-chem15377 | RHEA:16845; RDF 16846 substrates, 16845_L contains1, Participant_16845_compound_1283 and Compound_1283. | supports | Rhea places H2O (CHEBI:15377) with coefficient one on the substrate side of citrate formation. The formal ionization state is part of the balanced equation. |
+| shuttle-cit2-chem16947 | RHEA:16845; RDF 16846 products, 16845_R contains1, Participant_16845_compound_5244 and Compound_5244. | supports | Rhea places citrate (CHEBI:16947) with coefficient one on the product side of citrate formation. The formal ionization state is part of the balanced equation. |
+| shuttle-cit2-chem57287 | RHEA:16845; RDF 16846 products, 16845_R contains1, Participant_16845_compound_1264 and Compound_1264. | supports | Rhea places CoA (CHEBI:57287) with coefficient one on the product side of citrate formation. The formal ionization state is part of the balanced equation. |
+| shuttle-cit2-chem15378 | RHEA:16845; RDF 16846 products, 16845_R contains1, Participant_16845_compound_3249 and Compound_3249. | supports | Rhea places H(+) (CHEBI:15378) with coefficient one on the product side of citrate formation. The formal ionization state is part of the balanced equation. |
+| shuttle-contact-pex | UniProtKB:P25584; P25584, genes, SGD cross-reference and sequence | supports | The reviewed S288C entry identifies PEX34 as YCL056C, SGD S000000561. Its 144 residues match the sequence printed in Figure 1E of the localization study. |
+| shuttle-contact-fzo | UniProtKB:P38297; P38297, genes, SGD cross-reference and residue 201 | supports | The S288C FZO1 reference maps YBR179C to SGD S000000383 and has serine at position 201. The reference sequence identifies the substitution site without establishing the complete sequence of each tagged protein. |
+| shuttle-contact-tag | PMID:21441307; Results, Pex34p localization and Figure 1A–C | supports | The authors identify YCL056C as PEX34. The N-terminal GFP fusion overlapped the Pot1 marker in puncta. In the gradient, GFP-Pex34 tracked Pot1 through both peaks. The strongest Sdh2 signal was in later fractions. |
+| shuttle-contact-pellet | PMID:21441307; Figure 1D–E and Results, organelle extraction | supports | After lysis, GFP-Pex34 remained in the membrane fraction while Pot1 entered the supernatant. After carbonate extraction, GFP-Pex34 and Pex3 remained in the pellet and Pex27 was released. The three proposed membrane spans are predictions. |
+| shuttle-contact-number | PMID:21441307; Results on peroxisome abundance and Figure 2A–B | context_only | Cells lacking PEX34 had fewer Pot1-GFP puncta per cell than wild type over the oleate time course. The count measures peroxisome abundance and cannot establish the fraction adjacent to mitochondria. |
+| shuttle-contact-screen | PMID:29720625; Figure 3a–b and Results, microscopy screen | context_only | The screen used N-terminal mCherry fusions under the TEF2 promoter. Overexpressing either Pex34 or Fzo1 expanded the split reporter signal. The authors found no clear loss of that signal on deletion of PEX34 alone. |
+| shuttle-contact-apposition | PMID:29720625; Figure 3c and Results on Pex34 localization | supports | Without the split reporter, the fraction of Pex3-GFP puncta overlapping the mitochondrial marker rose from 46% in control cells to 68% with mCherry-Pex34 overexpression. The authors also observed more peroxisomes. |
+| shuttle-contact-speed | PMID:29720625; Figure 3d–e, organelle markers and median speed labels | supports | Peroxisomes clustered near mitochondria with Fzo1 overexpression. The median speeds in µm/s were 0.359 for control, 0.210 for the split reporter, 0.205 for Fzo1 overexpression and 0.256 for Pex34 overexpression. The overexpression comparisons used cells without the split reporter. |
+| shuttle-contact-trunc | PMID:29720625; Figure 4a–b, control, full-length and Δ547 comparisons | supports | Full-length mCherry-Fzo1 concentrated in patches on mitochondria. A truncation lacking the N-terminal GTPase region also increased organelle overlap on overexpression. The authors report altered mitochondrial shape with full-length overexpression but no such change for the truncation. |
+| shuttle-contact-pool | PMID:29720625; Figure 4c–e and Results, Fzo1 distribution | context_only | The Fzo1-13Myc pellet contained porin. The extra-mitochondrial Fzo1 signal was clearer in cells lacking Mdm30. The investigators could not establish peroxisomal Fzo1 at endogenous levels in this study. |
+| shuttle-contact-reporter | PMID:29720625; Figure 5a–b and Results comparing oleate and ethanol | context_only | Oleate-grown cells showed more contact reporter puncta per cell than ethanol-grown cells despite similar peroxisome counts. The authors compared Pex11-mCherry and split reporter puncta across four experiments. |
+| shuttle-contact-axis | PMID:29720625; Figure 5c–d, horizontal axes and Methods, β-oxidation assays | supports | The panels plot the distribution of label between carbon dioxide and acid-soluble products after supplying labeled octanoate. Each stacked bar totals 100%. The methods give five experiments for panel c and three for panel d. The plots do not give absolute rates of acetylcarnitine transfer. |
+| shuttle-contact-control | PMID:29720625; Figure 5c, control and split reporter with or without Fzo1 overexpression | supports | The carbon dioxide share is close to 27% in all three bars. The reporter and overexpression of Fzo1 increased proximity in imaging assays without increasing this share in the oxidation experiment. |
+| shuttle-contact-deletions | PMID:29720625; Figure 5d–e and Results, comparison of the two export routes | supports | With Pex34 overexpression the carbon dioxide share reached about 54%. Loss of CIT2 brought it near the reporter control. Loss of CAT2 reduced it to about 36%. The authors favor a contribution from citrate. The mitochondrial partner of Pex34 remains unspecified in the model. |
+| shuttle-contact-wt | DOI:10.1371/journal.pbio.3002602.s007; S1 Table, MCY1675 and MCY1677, Figure 1 | context_only | The W303 derivatives carry FZO1-EGFP, PEX3-mCherry and mitochondrial BFP. MCY1675 is the control. The MCY1677 entry lists a disrupted MDM30 locus and a covering plasmid. The article distinguishes the deletion condition from the control. |
+| shuttle-contact-native | PMID:38669296; Results and Figure 1C–D, organelle capture from supernatant | supports | Pex3-6HA and Fzo1-13Myc were detectable in supernatant lacking detectable porin. The authors report a specific Myc signal after Pex3 capture from cells lacking Mdm30. A separate fluorescence experiment tested the wild-type background. Isolation of an organelle does not prove a direct interaction between its proteins. |
+| shuttle-contact-fluorescent | PMID:38669296; Figure 1A and E–H and Results on the independent capture assay | supports | Mitochondrial fluorescence overlapped a pool of Fzo1-GFP in cells. Capturing Pex3-mCherry from the supernatant recovered Fzo1-GFP without the mitochondrial BFP signal. Detergent removed the specific GFP signal. The authors detected this peroxisome-associated pool even in the control. |
+| shuttle-contact-alleles | DOI:10.1371/journal.pbio.3002602.s007; S1 Table, Figure 2C rows MCY1771, MCY1772 and MCY2112 | context_only | The strains are W303 derivatives lacking chromosomal FZO1. They express plasmid GFP-Fzo1 or GFP-Fzo1 S201N with Pex3-mCherry and mitochondrial BFP. The mgm1 deletion control carries the wild-type fusion. The table and panel indicate GFP-Fzo1 despite reversed tag order in the legend. |
+| shuttle-contact-cell | PMID:38669296; Figure 2A–C and Results, GTPase substitution | supports | The S201N preparation gave stronger peroxisome-associated GFP signal but a lower fraction of attached peroxisomes in cells. Removing Mgm1 did not produce a comparable decrease. More peroxisome-associated Fzo1 alone did not predict greater attachment. |
+| shuttle-contact-counts | DOI:10.1371/journal.pbio.3002602.s009; S1 Data, sheet 2C, rows 4, 9 and 14, columns B–D, F–H and J–L | supports | Averaging the three attached fractions gives 47.40% for wild type, 35.31% for S201N and 49.49% for the mgm1 deletion control. The S201N comparison is a decrease of 12.09 percentage points. These denominators count peroxisomes scored in whole cells. |
+| shuttle-contact-mixgen | DOI:10.1371/journal.pbio.3002602.s007; S1 Table, MCY1842, MCY1847, MCY1843 and MCY1978 | context_only | The capture controls differ in Pex3-mCherry labeling. MCY1843 and its pex34 derivative MCY1978 carry mitochondrial GFP. In the mixing comparison the PEX34 deletion applies to the source of the mitochondrial fraction. |
+| shuttle-contact-mix | PMID:38669296; Figure 2D–E and Results, organelle mixing | supports | Peroxisomes from the mdm30 background were captured separately before addition of mitochondrial fractions. With S201N on the mitochondrial side the specific signal fell to background. A residual signal remained with fractions from cells also lacking PEX34. |
+| shuttle-contact-denominator | DOI:10.1371/journal.pbio.3002602.s009; S1 Data, sheet 2E, rows 4–5 and 23–24, columns A–M and Q | supports | For wild type the attachment counts sum to 18 of 470 beads with the Pex3 tag and 12 of 451 without it. The corresponding frequencies are 3.83% and 2.66%. Dividing their difference by their sum and multiplying by 100 gives 18.01, the normalized contrast in Q23. |
+| shuttle-contact-scores | DOI:10.1371/journal.pbio.3002602.s009; S1 Data, sheet 2E, rows 8–17 and 27–36, especially Q27, Q31 and Q35 | supports | The normalized difference for S201N is −0.58. With the pex34 mitochondrial preparation the values are 42.61 for wild type and 25.76 for S201N. A negative difference reflects the control subtraction. These values cannot be read as percentages of peroxisomes attached in cells. |
+| shuttle-contact-dose | DOI:10.1371/journal.pbio.3002602.s009; S1 Data, sheets 3E and 3F, rows 2–7, attached and total columns | supports | In the CYC, native and TEF promoter conditions for OLE1, the mean attached fractions were 39.04%, 48.61% and 58.59% in sheet 3E and 37.94%, 45.51% and 55.62% with PEX34 deleted in sheet 3F. Each mean uses three replicates. |
+| shuttle-contact-markers | DOI:10.1371/journal.pbio.3002602.s007; S1 Table, MCY1861, MCY1863, MCY1865 and MCY2101 | context_only | The Figure 3E entries list mitochondrial GFP and Pex3-mCherry. The Figure 3F entry for MCY2101 lists Om45-GFP and RFP-SKL. The Figure 3 legend describes plasmid exchange in MCY2101. The table and the mCherry description for panel E cannot establish an identical peroxisome label across panels. |
+| shuttle-contact-series | PMID:38669296; Figure 3D–F and Results on fatty acid desaturation | context_only | The response to changing OLE1 expression persisted without Pex34. The mitochondrial markers differ between panels E and F. Within-series changes support a role for factors besides Pex34, while the small differences between panels cannot isolate a Pex34 effect. |
+| shuttle-contact-model | PMID:38669296; Discussion and Figure 8A–B, interpretation of citrate transfer | context_only | The proposed explanation for altered mitochondrial fusion includes changes in citrate transfer and competition from succinate. The authors present this as a model. The attachment measurements do not identify the metabolite crossing either membrane. |
+| reporter-alpha | PMID:37296670 https://pmc-oa-opendata.s3.amazonaws.com/PMC10252432.1/PMC10252432.1.xml; Results 2.1, first paragraph and Figure 1C–D. | supports | The authors fused the alpha fragment of beta-galactosidase to protein C termini at the native loci. A blue colony on X-gal indicated complementation with the omega fragment targeted to the mitochondrial matrix. |
+| reporter-mating | PMID:37296670 https://pmc-oa-opendata.s3.amazonaws.com/PMC10252432.1/PMC10252432.1.xml; Methods 4.5, C-SWAT Library. | supports | The donor strain yMS2085 carried the pMS859 alpha cassette. The authors mated the resulting tagged collection with BY4742 carrying the mitochondrial omega plasmid. They scored the colonies after 72 hours. |
+| reporter-yat2-blue | DOI:10.3390/cells12111550 https://pmc-oa-opendata.s3.amazonaws.com/PMC10252432.1/cells-12-01550-s001.zip; Table S8. S. cerevisiae Data, B3193:G3193. Legend D and key for B, W and LB. | supports | The row for YER024W (YAT2) records B in the mitochondrial omega column of the C-SWAT screen. The key defines B as a blue colony. The dual classification in column E comes from earlier annotations. |
+| reporter-yat2-validation | DOI:10.3390/cells12111550 https://pmc-oa-opendata.s3.amazonaws.com/PMC10252432.1/cells-12-01550-s001.zip; Table S8, G3193:J3193 and N3193:Q3193. Supplementary PDF, Table S2, pp. 7 and 12, YER024W. | supports | YAT2 appears in Table S2. Its two overexpression validation cells are blank in both tables. The targeting sequence and full-length follow-up columns in Table S8 are also blank. The original screen is the only positive result for this strain in these tables. |
+| reporter-validation | PMID:37296670 https://pmc-oa-opendata.s3.amazonaws.com/PMC10252432.1/PMC10252432.1.xml; Results 2.1, paragraph starting with the selection of genes for verification, and Figure S1. | context_only | The authors tested a subset of the genomic screen by overexpressing tagged proteins with separate cytosolic and mitochondrial reporters. These tests did not establish the distribution or abundance of endogenous Yat2. |
+| reporter-gfp | PMID:41400464 https://pmc-oa-opendata.s3.amazonaws.com/PMC12707816.1/PMC12707816.1.xml; Figure 1 and Results on the haploid and diploid BiG Mito-Split collections. | supports | The nuclear genes carried a C-terminal triple GFP11 tag under the native promoter. Mitochondrial DNA encoded GFP1–10. Fluorescence reports access of the tagged end to the mitochondrial matrix. |
+| reporter-diploid | PMID:41400464 https://pmc-oa-opendata.s3.amazonaws.com/PMC12707816.1/PMC12707816.1.xml; Materials and methods, construction of RKY250 and of the diploid BiG Mito-Split library. | supports | The authors mated the mitochondrial DNA-depleted tagged collection with RKY250. The negative controls carried the mitochondrial GFP fragment without the GFP11 tag. |
+| reporter-score | PMID:41400464 https://pmc-oa-opendata.s3.amazonaws.com/PMC12707816.1/PMC12707816.1.xml; Materials and methods, secondary screen of 543 selected strains, 123 controls and additional strains. Figure 2, figure supplement 1. | supports | The authors used the red mitochondrial marker to segment the images. They expressed median mitochondrial GFP intensity relative to the control mean and standard deviation. Scores above five standard deviations counted as confident signals. |
+| reporter-cat2-split | DOI:10.7554/eLife.98889 https://cdn.elifesciences.org/articles/98889/elife-98889-supp1-v1.xlsx; Data, A282:R282 (YML042W, plate 2, O19). Compare Newly_visualized, row 24 and Legend, rows 9–19. | supports | Cat2 scored 15.35 in glucose log phase, 37.03 in stationary phase, 7.23 under phosphate depletion and 14.72 with DTT. Four conditions exceeded the confidence threshold. The authors classified Cat2 as observed. |
+| reporter-oleate | DOI:10.7554/eLife.98889 https://cdn.elifesciences.org/articles/98889/elife-98889-supp1-v1.xlsx; Data, L282:M282. Compare columns C, E and M across rows 2–769, restricting the count to plate 2. | supports | The nitrogen starvation score for Cat2 was 2.64. Its oleate value of about −29.84 has the same underlying value in 99 plate 2 wells, including 17 controls and both wells marked empty. It cannot establish a decrease in import on oleate. |
+| reporter-sensitivity | PMID:41400464 https://pmc-oa-opendata.s3.amazonaws.com/PMC12707816.1/PMC12707816.1.xml; Discussion, paragraphs on assay sensitivity and inner membrane proteins. | context_only | Incomplete tagging, tag effects and failure of the fragments to interact can limit detection. The authors also consider transient matrix exposure during import. The assay alone does not establish steady-state membrane attachment. |
+| reporter-crc1 | DOI:10.7554/eLife.98889 https://cdn.elifesciences.org/articles/98889/elife-98889-supp1-v1.xlsx; Data, A620:R620 (YOR100C, plate 2, I13), and Legend, rows 4 and 9–19. | supports | Crc1 entered the quantitative panel from the initial visual screen. None of its six scores exceeded three standard deviations. The final classification was not observed. This result leaves the native orientation of Crc1 unresolved. |
+| reporter-counts | DOI:10.3390/cells12111550 https://pmc-oa-opendata.s3.amazonaws.com/PMC10252432.1/cells-12-01550-s001.zip; Table S8, G5:G5168 and I5:J5168. Compare the supplementary PDF, Tables S1 and S2, pp. 6–15. | context_only | The 386 blue and ten white entries in the mitochondrial screen account for the 396 distinct ORFs listed in Table S2. Inclusion in Table S2 alone does not establish a positive result. The Yat2 assignment uses the explicit score in Table S8. |
+| reporter-controls | DOI:10.3390/cells12111550 https://pmc-oa-opendata.s3.amazonaws.com/PMC10252432.1/cells-12-01550-s001.zip; Table S8, G98:J98 and the nonblank pairs in I5:J5168. Compare Figure S1 and Results 2.1. | context_only | The workbook has 20 blue pairs, seven blue and white pairs, three white pairs and one white and blue pair. That last row and Figure S1 identify Kgd2. The Results name Kgd1 and describe 20 positives and 11 negatives. The discrepancy does not change the blank Yat2 follow-up cells. |
+| reporter-blank | DOI:10.3390/cells12111550 https://pmc-oa-opendata.s3.amazonaws.com/PMC10252432.1/cells-12-01550-s001.zip; Table S8, rows 2292, 3193, 4674 and 4706. Columns B–J and legend A–F. | context_only | The mitochondrial C-SWAT cells for CAT2, CRC1 and YAT1 are blank. They differ from a recorded white colony. The GFP intensity in column H comes from another collection. It does not report complementation. |
+| reporter-panel | DOI:10.7554/eLife.98889 https://cdn.elifesciences.org/articles/98889/elife-98889-supp1-v1.xlsx; Data, columns A–C and Q–R, rows 2–769. Compare Legend and the Results on strain selection. | context_only | The 768 rows include 543 primary selections, 123 controls, 100 additional strains and two empty wells. Neither YAT1 nor YAT2 has a quantitative row under its gene name or systematic identifier. The two omissions supply no negative test of localization. |
+| reporter-calls | DOI:10.7554/eLife.98889 https://cdn.elifesciences.org/articles/98889/elife-98889-supp1-v1.xlsx; Legend, rows 15–19. Data, N2:R769. | context_only | Of 395 observed entries, 15 do not meet both numerical criteria in the displayed scores. Three of these 15 have the additional imaging flag. Cat2 and Crc1 agree with the thresholds and lack this flag. Their results can be interpreted without reconstructing the other calls. |
+| reporter-bias | PMID:41400464 https://pmc-oa-opendata.s3.amazonaws.com/PMC12707816.1/PMC12707816.1.xml; Results on the six growth conditions and Discussion of false negatives. | context_only | The authors explain that low signal can limit recovery under individual conditions. They recommend verification of each tagged strain before interpreting a negative result. In particular a weak signal cannot establish that a protein faces the intermembrane space. |
+| reporter-preimport | PMID:41400464 https://pmc-oa-opendata.s3.amazonaws.com/PMC12707816.1/PMC12707816.1.xml; Bykov et al., Introduction, final paragraph on the difference between nuclear and mitochondrial expression of the reporters. | context_only | With two nuclear constructs the fragments can meet in the cytosol before import. The BiG Mito-Split design restricts synthesis of GFP1–10 to mitochondria. This distinction limits what the earlier Yat2 complementation signal can establish. |
+| mito-profile-summary | PMID:28658629 https://doi.org/10.1016/j.celrep.2017.06.014; Table S1, Results, rows 224, 1918, 4825 and 6015, columns A–B, F, H, M, AT–AX and BE–BJ. | supports | The sequences match Yat1, Yat2, Cat2 and Crc1 in S288C. The high-confidence list includes Yat1, Cat2 and Crc1. Only Crc1 has an experimental compartment call among these rows, shared between the intermembrane space and inner membrane. |
+| mito-profile-yat1 | DOI:10.1016/j.celrep.2017.06.014 https://pmc-oa-opendata.s3.amazonaws.com/PMC5494306.1/mmc3.xlsx; Table S2A row 64, B–D, J–U and BF–BQ. S2B row 2450 and S2C row 78, H–K. | supports | Yat1 was quantified in all four crude fractions and none of the four gradient-purified fractions in S2A. In the separate purification comparison the four log₂ ratios ranged from −1.98 to −1.72. The mean was −1.842, placing Yat1 in class 3. |
+| mito-profile-yat2 | DOI:10.1016/j.celrep.2017.06.014 https://pmc-oa-opendata.s3.amazonaws.com/PMC5494306.1/mmc3.xlsx; Table S2A row 955, B–D, J–U and BF–BQ. S2B row 2670 and S2C row 955, H–K. | supports | The post-mitochondrial supernatant contained a Yat2 signal in all four replicates. The purified fraction yielded one value in four and no mean. The separate purified to crude comparison put Yat2 in class 3 with mean log₂ ratio −2.034 over four replicates. |
+| mito-profile-ycopy | DOI:10.1016/j.celrep.2017.06.014 https://pmc-oa-opendata.s3.amazonaws.com/PMC5494306.1/mmc3.xlsx; Table S2D rows 71 and 1070, K–N and Z–AX, groups 145 and 1151. | supports | Whole-cell estimates for growth on glucose, galactose and glycerol were 1,174, 1,369 and 8,293 copies per cell for Yat1 and 1,402, 1,826 and 7,857 for Yat2. The summaries match geometric means of three estimates per condition. These values do not measure enzyme activity. |
+| mito-profile-cat-pure | DOI:10.1016/j.celrep.2017.06.014 https://pmc-oa-opendata.s3.amazonaws.com/PMC5494306.1/mmc3.xlsx; Table S2A row 2569, J–U. S2B row 535, G–Q, and S2C row 2470, H–K. | supports | All four gradient-purified fractions yielded a Cat2 signal. In the separate comparison, 199 unique peptides supported group 2682. Its four log₂ ratios of purified to crude mitochondria ranged from 0.257 to 0.332 with mean 0.291, in class 1. |
+| mito-profile-crc-pure | DOI:10.1016/j.celrep.2017.06.014 https://pmc-oa-opendata.s3.amazonaws.com/PMC5494306.1/mmc3.xlsx; Table S2A row 3235, J–U. S2B row 391, G–Q, and S2C row 3106, H–K. | supports | Crc1 was quantified in each of the four purified fractions. The independent purification comparison reported 67 unique peptides for group 3324. The log₂ ratio of purified to crude mitochondria averaged 0.315 across four replicates, in class 1. |
+| mito-profile-copy | DOI:10.1016/j.celrep.2017.06.014 https://pmc-oa-opendata.s3.amazonaws.com/PMC5494306.1/mmc3.xlsx; Table S2D rows 2813 and 3546, K–N and Z–AX. See S2E for the three label assignments. | supports | For glucose, galactose and glycerol, the three-replicate geometric means were approximately 2,669, 4,095 and 22,420 copies of Cat2 per cell and 3,203, 2,914 and 9,393 of Crc1. These estimates cover whole cells. The Cat2 estimates combine the organelle pools. |
+| mito-profile-access | DOI:10.1016/j.celrep.2017.06.014 https://pmc-oa-opendata.s3.amazonaws.com/PMC5494306.1/mmc3.xlsx; Table S2G, columns N–W and Z–AQ, and S2H, P, D and T series. Compare Figure 5A–C of the article. | supports | The study compared protease treatment of intact mitochondria, mitochondria with the outer membrane opened and lysed mitochondria. S1/M, S2/M and S3/M express recovery relative to untreated mitochondria in that order. The order of isotope labels reverses in replicate 2. |
+| mito-profile-cat-access | DOI:10.1016/j.celrep.2017.06.014 https://pmc-oa-opendata.s3.amazonaws.com/PMC5494306.1/mmc3.xlsx; Table S2G row 912, N–W and Z–AQ. S2H row 915, group 1029. | supports | Cat2 gave mean ratios of 0.752, 0.792 and 1.061 in the three protease conditions. Its signal persisted even after lysis and the cluster field is blank. This series cannot establish matrix protection or membrane attachment. |
+| mito-profile-crc-access | DOI:10.1016/j.celrep.2017.06.014 https://pmc-oa-opendata.s3.amazonaws.com/PMC5494306.1/mmc3.xlsx; Table S2G row 1147, N–W and Z–AQ. S2H row 1150, group 1269. | supports | The Crc1 protein ratios averaged 0.747, 0.093 and 0.017 across three replicates. The largest decrease followed opening of the outer membrane. The study assigned cluster 2. The protein ratios use selected gel slices and differ from the individual peptide measurements. |
+| mito-profile-nterm | DOI:10.1016/j.celrep.2017.06.014 https://pmc-oa-opendata.s3.amazonaws.com/PMC5494306.1/mmc3.xlsx; Table S2I row 3655, A–U, peptide 21629, group 1269. PXD007618, combined/txt/peptides.txt, ID 21629. | supports | For Crc1 residues 2–22 the mean ratios were 0.793, 0.029 and 0.015. The three S2/M ratios calculated from deposited intensities were 0.024, 0.016 and 0.047. All six corresponding treated and control intensities were positive. The pattern supports exposure of this region to the intermembrane space. |
+| mito-profile-loop | DOI:10.1016/j.celrep.2017.06.014 https://pmc-oa-opendata.s3.amazonaws.com/PMC5494306.1/mmc3.xlsx; Table S2I rows 4231 and 1325, peptide IDs 24831 and 7962. PXD007618, combined/txt/peptides.txt, corresponding IDs. | supports | Residues 165–174 and 175–182 gave mean S2/M ratios of 0.565 and 0.641. After lysis the corresponding means were 0.030 and 0.025. Both peptides retained more signal than residues 2–22 in each S2 replicate. This contrast does not prove the orientation of the entire loop. |
+| mito-profile-cterm | DOI:10.1016/j.celrep.2017.06.014 https://pmc-oa-opendata.s3.amazonaws.com/PMC5494306.1/mmc3.xlsx; Table S2I rows 3407–3409, F–G and P–U. PXD007618 peptide IDs 20272–20274. | supports | The 304–327 peptide has no reported mean ratio. For 304–323, S2/M was about 1.007 with a reported error of 0.462. For 304–324 the table gives the upper plotting value of 1.3. These overlapping peptides do not locate the C terminus. |
+| mito-profile-helices | UniProtKB:Q12289 https://rest.uniprot.org/uniprotkb/Q12289.json; #/features, six Transmembrane entries, locations and ECO:0000255. #/sequence/value. | supports | The reference sequence of Crc1 has 327 residues. The first predicted helix starts at 33. The third ends at 162 and the fourth starts at 196. Lys174 and Lys186 both lie in this intervening segment. These boundaries are sequence predictions. |
+| mito-profile-study | PMID:32332106 https://pmc-oa-opendata.s3.amazonaws.com/PMC7338081.1/PMC7338081.1.xml; Experimental Procedures, yeast strains and data analysis. Results on carbon sources and Discussion of coverage. | supports | The authors studied isolated mitochondria from YPH499 derivatives. They searched replicate-specific sets of 400 abundant proteins. The 1% false discovery rate applies at spectrum level. More than one spectrum can describe the same residue pair. |
+| mito-profile-search | DOI:10.1074/mcp.RA120.002028 https://pmc-oa-opendata.s3.amazonaws.com/PMC7338081.1/159397_1_supp_517733_q93g1m.zip; Table S2, sheets A–D, Entry and Gene names. YML042W rows 143, 169, 380 and 376. YOR100C rows 175 and 319 in A and B. | context_only | Both glycerol search lists contain Cat2 and Crc1. Both glucose lists contain Cat2 and omit Crc1. The qualitative comparison therefore cannot test for loss of the Crc1 cross-link on glucose. |
+| mito-profile-limits | DOI:10.1074/mcp.RA120.002028 https://pmc-oa-opendata.s3.amazonaws.com/PMC7338081.1/159397_1_supp_517733_q93g1m.zip; Table S2, sheets A–O, accession, protein name and locus columns. | context_only | The 15 protein lists omit P80235 and P40017 as well as their YAR035W and YER024W loci. This experiment cannot place Yat1 or Yat2 from a failure to report cross-links. |
+| mito-profile-crc-pair | DOI:10.1074/mcp.RA120.002028 https://pmc-oa-opendata.s3.amazonaws.com/PMC7338081.1/159397_1_supp_517733_q93g1m.zip; Table S3, glycerol sheet B and pivot B2 row 571. Positions 174 and 186 on Q12289. | supports | The filtered glycerol data assign 16 spectra to a Crc1 Lys174–Lys186 pair. The two peptides span positions 167–182 and 183–195. The workbook classifies the link as internal to Crc1. This measurement alone cannot distinguish the two sides of the inner membrane. |
+| mito-profile-cat-pair | DOI:10.1074/mcp.RA120.002028 https://pmc-oa-opendata.s3.amazonaws.com/PMC7338081.1/159397_1_supp_517733_q93g1m.zip; Table S3, sheets B and D, filtered spectra. B2 row 465 and D2 row 272. | supports | Nine glycerol spectra and three glucose spectra support the same Cat2 Lys288–Lys433 pair. The workbook classifies this as an intraprotein link. The counts describe spectra and do not give a ratio of protein concentrations. |
+| mito-profile-cat-quant | DOI:10.1074/mcp.RA120.002028 https://pmc-oa-opendata.s3.amazonaws.com/PMC7338081.1/159397_1_supp_517733_q93g1m.zip; Table S1, F_Analysis_quant, rows 345–347, columns A–S. | supports | The four normalized log₂ glucose to glycerol ratios for the Cat2 Lys288–Lys433 pair averaged −2.297. Only this pair among the three Cat2 rows met both thresholds. A two-sided one-sample test gives nominal P = 0.0080. The signal was higher on glycerol. |
+| mito-profile-carbon | PMID:32332106 https://pmc-oa-opendata.s3.amazonaws.com/PMC7338081.1/PMC7338081.1.xml; Results, quantitative comparison. Discussion of glucose repression and intraprotein links. | context_only | The study reversed the isotope labels between preparations. A change in the amount of a protein can change recovery of its internal cross-links. This comparison cannot isolate a change in conformation from a change in abundance. |
+| mito-profile-sdh-pair | DOI:10.1074/mcp.RA120.002028 https://pmc-oa-opendata.s3.amazonaws.com/PMC7338081.1/159397_1_supp_517733_q93g1m.zip; Table S3, filtered glycerol sheet B rows 14427 and 14451 and B2 row 464. | supports | Two spectra from the same file pair Cat2 Lys70 with Sdh2 position 17. Both use the same peptide pair. The localization labels M and IM are annotations. The two spectra provide no independent replication of stable membrane attachment. |
+| mito-profile-sdh-site | UniProtKB:P21801 https://rest.uniprot.org/uniprotkb/P21801.json; #/sequence/value, #/genes/0 and #/features, Transit peptide and Chain. | supports | Residues 17–32 of S288C Sdh2 match the reported partner peptide. Lys17 precedes the tentative start of the mature chain at 21. The entry marks the processing boundary as uncertain. The match does not establish the maturation state of the protein. |
+| mito-profile-cat-id | UniProtKB:P32796 https://rest.uniprot.org/uniprotkb/P32796.json; #/sequence/value and #/genes/0, YML042W. | supports | Cat2 residues 61–83 match the peptide assigned to Lys70. The peptides carrying Lys288 and Lys433 also match the 670-residue reference. These shared regions do not distinguish targeting to mitochondria from targeting to peroxisomes. |
+| mito-profile-article | PMID:28658629 https://pmc-oa-opendata.s3.amazonaws.com/PMC5494306.1/PMC5494306.1.xml; Results, submitochondrial profiling, Figure 5A–F and Data and Software Availability. | context_only | The authors compared protease recovery for individual peptides to assess membrane topology. Their examples concern other proteins. The text lists PXD006128 for both subcellular and submitochondrial profiles. |
+| mito-profile-methods | PMID:28658629 https://pmc-oa-opendata.s3.amazonaws.com/PMC5494306.1/mmc1.pdf; Supplemental Experimental Procedures, PDF pp. 21, 25–26 and 33–36. | context_only | YPH499 Δarg4 supplied the carbon source comparison. Copy numbers use the proteomic ruler. Protein recovery uses selected gel slices. Peptide recovery sums intensities across all slices and requires at least two replicates. The authors describe setting a missing treated signal to a ratio of 0.01 and limiting plotted values to 1.3. |
+| mito-profile-high | PMID:28658629 https://pmc-oa-opendata.s3.amazonaws.com/PMC5494306.1/mmc4.xlsx; Table S3, High-confidence mito. proteome, rows 31, 627 and 785. | context_only | The list covers Yat1, Cat2 and Crc1. The text for Yat1 calls it an outer mitochondrial enzyme, but the experimental location column is blank. The Crc1 entry reads IMS/IM. These rows summarize the same study as Tables S1 and S2. |
+| mito-profile-project | PRIDE:PXD006128 https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD006128; Project title and sample processing protocol. | context_only | This accession identifies subcellular profiling. The protocol distinguishes lysate, post-mitochondrial supernatant and mitochondrial fractions. |
+| mito-profile-submito | PRIDE:PXD007618 https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD007618; Project title, citation and sample processing protocol. | context_only | The project cites PMID 28658629 and describes the three protease conditions. The treated sample carried heavy label in replicates 1 and 3 and light label in replicate 2. |
+| mito-profile-runs | PRIDE:PXD007618 https://ftp.pride.ebi.ac.uk/pride/data/archive/2017/12/PXD007618/combined.zip; combined/txt/summary.txt, Raw file and Experiment. | context_only | The 216 raw file names match 24 fractions for each of three treatments and three replicates. They match the public files listed for PXD007618. |
+| mito-profile-peptides | PRIDE:PXD007618 https://ftp.pride.ebi.ac.uk/pride/data/archive/2017/12/PXD007618/combined.zip; combined/txt/peptides.txt, YOR100C, protein group 1269. Compare S2I rows 3655, 4231, 1325, 1373 and 3407–3409. | context_only | All 32 peptides match the reference sequence. Of 96 cells, 34 lack a mean, 49 reproduce directly and 12 reproduce at the plotting ceiling. At row 1373 the reported S3/M of 0.01175 matches a zero for the second treated signal. The stated 0.01 substitution yields 0.01508. Neither convention affects residues 2–22, 165–174 or 175–182. |
+| mito-profile-other | PMID:32051233 https://pmc-oa-opendata.s3.amazonaws.com/PMC7124466.1/156666_1_supp_459898_q48453.xlsx; Makepeace et al., Supplemental Material 3, Sheet1, all 304 data rows. | context_only | The two protein columns contain 205 distinct accessions. The workbook gives no matching row for the four yeast shuttle proteins. Its scope is narrower than the counts in the article. |
+| mito-profile-other-paper | PMID:32051233 https://pmc-oa-opendata.s3.amazonaws.com/PMC7124466.1/PMC7124466.1.xml; Results, analysis of purified yeast mitochondria. | context_only | The authors report 338 distinct interactions involving 264 mitochondrial proteins. A negative search of the 304 workbook pairs cannot exclude additional interactions. |
+| crn-transfer-out | BiGG:ACRNtp https://bigg.ucsd.edu/api/v2/universal/reactions/ACRNtp; ACRNtp, bigg_id, reaction_string, metabolites and models_containing_reaction. | supports | BiGG lists iND750 and iMM904 for yeast S288C. The reversible equation reads from acrn_x to acrn_c with unit coefficients. The universal entry leaves the net direction open. |
+| crn-transfer-outnd | BiGG:iND750 https://bigg.ucsd.edu/static/models/iND750.json; iND750 JSON, reactions[97] (ACRNtp), metabolites, bounds and gene_reaction_rule, compartments.x and c. | supports | ACRNtp moves acrn_x to acrn_c. The bounds are 0 to 999999. The gene rule is empty. Compartment x denotes peroxisome or glyoxysome and c denotes cytosol. |
+| crn-transfer-outmm | BiGG:iMM904 https://bigg.ucsd.edu/static/models/iMM904.json; iMM904 JSON, reactions[101] (ACRNtp), metabolites, bounds and gene_reaction_rule, compartments.x and c. | supports | ACRNtp moves acrn_x to acrn_c. The bounds are 0 to 999999. The gene rule is empty. Compartment x denotes peroxisome or glyoxysome and c denotes cytosol. |
+| crn-transfer-outy | DOI:10.5281/zenodo.14210050 https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.0.2/model/yeast-GEM.xml; Yeast 9.0.2, r_1638, species references, flux bounds, notes and BiGG annotation ACRNtp. | supports | The yeast model connects s_1237 in p to s_1235 in c with unit coefficients. Flux bounds are 0 to 1000. The entry has confidence level 0 and no gene association. |
+| crn-transfer-in | BiGG:CRNtp https://bigg.ucsd.edu/api/v2/universal/reactions/CRNtp; CRNtp, bigg_id, reaction_string, metabolites and models_containing_reaction. | supports | BiGG lists iND750 and iMM904 for yeast S288C. The reversible equation reads from crn_c to crn_x with unit coefficients. The universal entry leaves the net direction open. |
+| crn-transfer-innd | BiGG:iND750 https://bigg.ucsd.edu/static/models/iND750.json; iND750 JSON, reactions[585] (CRNtp), metabolites, bounds and gene_reaction_rule, compartments.x and c. | supports | CRNtp moves crn_c to crn_x. The bounds are 0 to 999999. The gene rule is empty. Compartment x denotes peroxisome or glyoxysome and c denotes cytosol. |
+| crn-transfer-inmm | BiGG:iMM904 https://bigg.ucsd.edu/static/models/iMM904.json; iMM904 JSON, reactions[325] (CRNtp), metabolites, bounds and gene_reaction_rule, compartments.x and c. | supports | CRNtp moves crn_c to crn_x. The bounds are 0 to 999999. The gene rule is empty. Compartment x denotes peroxisome or glyoxysome and c denotes cytosol. |
+| crn-transfer-iny | DOI:10.5281/zenodo.14210050 https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.0.2/model/yeast-GEM.xml; Yeast 9.0.2, r_1673, species references, flux bounds, notes and BiGG annotation CRNtp. | supports | The yeast model connects s_0021 in c to s_0024 in p with unit coefficients. Flux bounds are 0 to 1000. The entry has confidence level 0 and no gene association. |
+| crn-transfer-both | BiGG:CRNCARtp https://bigg.ucsd.edu/api/v2/universal/reactions/CRNCARtp; CRNCARtp, bigg_id, reaction_string, metabolites and models_containing_reaction. | supports | BiGG lists iND750 and iMM904 for yeast S288C. The reversible equation reads from acrn_x and crn_c to acrn_c and crn_x with unit coefficients. The universal entry leaves the net direction open. |
+| crn-transfer-bothnd | BiGG:iND750 https://bigg.ucsd.edu/static/models/iND750.json; iND750 JSON, reactions[582] (CRNCARtp), metabolites, bounds and gene_reaction_rule, compartments.x and c. | supports | CRNCARtp moves acrn_x and crn_c to acrn_c and crn_x. The bounds are 0 to 999999. The gene rule is empty. Compartment x denotes peroxisome or glyoxysome and c denotes cytosol. |
+| crn-transfer-bothmm | BiGG:iMM904 https://bigg.ucsd.edu/static/models/iMM904.json; iMM904 JSON, reactions[318] (CRNCARtp), metabolites, bounds and gene_reaction_rule, compartments.x and c. | supports | CRNCARtp moves acrn_x and crn_c to acrn_c and crn_x. The bounds are 0 to 999999. The gene rule is empty. Compartment x denotes peroxisome or glyoxysome and c denotes cytosol. |
+| crn-transfer-bothy | DOI:10.5281/zenodo.14210050 https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.0.2/model/yeast-GEM.xml; Yeast 9.0.2, r_1674, species references, flux bounds, notes and BiGG annotation CRNCARtp. | supports | The yeast model connects s_1237 in p and s_0021 in c to s_1235 in c and s_0024 in p with unit coefficients. Flux bounds are 0 to 1000. The entry has confidence level 0 and no gene association. |
+| crn-transfer-identity | DOI:10.5281/zenodo.14210050 https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.0.2/model/yeast-GEM.xml; Yeast 9.0.2, species s_0021 to s_0024 and s_1235 to s_1237, compartment, chemicalFormula, charge and ChEBI annotation. | supports | The four free carnitine pools map to CHEBI:16347 with formula C7H15NO3. The three acetylcarnitine pools map to CHEBI:57589 with formula C9H17NO4. Each has net charge zero. Suffixes 0024 and 1237 designate the peroxisomal pools. |
+| crn-transfer-source | DOI:10.5281/zenodo.14210050 https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.0.2/model/yeast-GEM.xml; Yeast 9.0.2, r_0253 and r_0254, species, compartment and gene associations. | supports | In r_0253, peroxisomal carnitine and acetyl-CoA yield acetylcarnitine and CoA. In r_0254 the mitochondrial ester and CoA yield carnitine and acetyl-CoA. Both reactions list YML042W (CAT2). |
+| crn-transfer-equiv | DOI:10.5281/zenodo.14210050 https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.0.2/model/yeast-GEM.xml; Yeast 9.0.2, signed species references of r_1638, r_1673 and r_1674. | supports | One unit each of r_1638 and r_1673 gives exactly the signed species counts of one unit of r_1674. The sum accounts for both solutes without requiring them to cross together. |
+| crn-transfer-balance | DOI:10.5281/zenodo.14210050 https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.0.2/model/yeast-GEM.xml; Yeast 9.0.2, sum of r_0253, r_1674, r_1120 and r_0254 at unit coefficients. | supports | All carnitine and acetylcarnitine terms cancel. The net equation consumes peroxisomal acetyl-CoA and mitochondrial CoA and produces peroxisomal CoA and mitochondrial acetyl-CoA. This local sum does not establish cellular flux. |
+| crn-transfer-modes | DOI:10.5281/zenodo.14210050 https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.0.2/model/yeast-GEM.xml; Yeast 9.0.2, r_1120, r_1882 and r_1976, notes, geneProductAssociation, reactants and products. | supports | The model links YOR100C to exchange, free carnitine exit and ester entry. All three have confidence level 2. The latter two together equal the exchange. The model uses a single mitochondrial compartment and cannot resolve the outer membrane step. |
+| crn-transfer-mitond | BiGG:iND750 https://bigg.ucsd.edu/static/models/iND750.json; iND750 JSON, reactions[96] ACRNtm, [584] CRNtim and [581] CRNCARtm, metabolites, bounds and gene rules. | supports | Only the exchange carries YOR100C. Separate acetylcarnitine entry and carnitine exit have empty gene rules. Together their equations reproduce the exchange between cytosol and mitochondria. |
+| crn-transfer-poolsnd | BiGG:iND750 https://bigg.ucsd.edu/static/models/iND750.json; iND750 JSON, reactions[583] CRNt and [589] CSNATp, gene rules, bounds and metabolite signs. | supports | CRNt links YBR132C to reversible transfer of carnitine between medium and cytosol. In the forward direction, CSNATp uses carnitine in x to produce acetylcarnitine in x and lists YML042W. The two carnitine pools are distinct. |
+| crn-transfer-mitomm | BiGG:iMM904 https://bigg.ucsd.edu/static/models/iMM904.json; iMM904 JSON, reactions[100] ACRNtm, [323] CRNtim and [317] CRNCARtm, metabolites, bounds and gene rules. | supports | Only the exchange carries YOR100C. Separate acetylcarnitine entry and carnitine exit have empty gene rules. Together their equations reproduce the exchange between cytosol and mitochondria. |
+| crn-transfer-poolsmm | BiGG:iMM904 https://bigg.ucsd.edu/static/models/iMM904.json; iMM904 JSON, reactions[321] CRNt and [333] CSNATp, gene rules, bounds and metabolite signs. | supports | CRNt links YBR132C to reversible transfer of carnitine between medium and cytosol. In the forward direction, CSNATp uses carnitine in x to produce acetylcarnitine in x and lists YML042W. The two carnitine pools are distinct. |
+| crn-transfer-uptake | DOI:10.5281/zenodo.14210050 https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.0.2/model/yeast-GEM.xml; Yeast 9.0.2, r_1191 and r_1545, species s_0021 and s_0022, bounds and gene associations. | supports | The reversible exchange between medium and cytoplasm lists YBR132C (AGP2). The extracellular boundary reaction allows secretion only with the archived bounds. Net uptake from an external supply requires a change in medium constraints. |
+| crn-transfer-yat | BiGG:iMM904 https://bigg.ucsd.edu/static/models/iMM904.json; iMM904 JSON, reactions[334] CSNATr and [327] CSNATm, gene_reaction_rule and metabolites. | context_only | The cytosolic acetyltransferase rule lists YAR035W or YER024W. The mitochondrial reaction instead lists YML042W. A disjunction cannot establish that each gene product catalyzes the reaction. |
+| crn-transfer-older | BiGG:iND750 https://bigg.ucsd.edu/static/models/iND750.json; iND750 JSON, reactions[586] CSNATr, [587] CSNATm and [588] CSNATirm. | context_only | The cytosolic reaction lacks a gene rule. The mitochondrial acetyl-CoA forming reaction lists YAR035W and the separate ester forming reaction lists YML042W. These are gene assignments in a reconstruction. |
+| crn-transfer-policy | PMID:39134886 https://pmc.ncbi.nlm.nih.gov/articles/PMC11450192/; Zhang et al., Curation of transporter annotations and Discussion, paragraph beginning From a mathematical perspective. | context_only | The authors drew transporter annotations from databases including TCDB, SGD, UniProt and KEGG. They explain that many flux distributions are mathematically possible and some do not reflect physiology. |
+| crn-transfer-route | PMID:43182557 https://pubmed.ncbi.nlm.nih.gov/43182557/; Figure 1C and p. 7, opening of the Results subsection on the glyoxylate cycle, before Figure 6. | supports | The authors propose that Cat2 forms acetylcarnitine in peroxisomes. The ester reaches the cytosol before Crc1 mediates mitochondrial uptake. The diagram also shows a competing route through citrate. |
+| crn-transfer-pore | PMID:26597702 https://pubmed.ncbi.nlm.nih.gov/26597702/; Europe PMC MED 26597702, resultList.result[0].abstractText, channel properties. | context_only | The study reports 4.1 nS in 1 M KCl, a potassium to chloride permeability ratio of 1.85 and an estimated pore radius of about 0.6 nm for yeast Pex11. These values do not identify a carnitine substrate. |
+| crn-transfer-pex11 | UniProtKB:Q12462 https://www.uniprot.org/uniprotkb/Q12462/entry; Reviewed Q12462, genes[0], organism, sequence and uniProtKBCrossReferences[24]. | supports | The 236-residue S288C protein PMP27 is encoded by PEX11 (YOL147C). The entry also lists PMP24 and maps the protein to SGD S000005507. |
+| crn-transfer-pex25 | UniProtKB:Q02969 https://www.uniprot.org/uniprotkb/Q02969/entry; Reviewed Q02969, genes[0], organism, sequence and uniProtKBCrossReferences[20]. | supports | The reviewed S288C entry assigns the 394-residue Pex25 protein to YPL112C and SGD S000006033. This distinguishes Pex25 from the related Pex27. |
+| crn-transfer-membrane | PMID:14517338 https://pubmed.ncbi.nlm.nih.gov/14517338/; Europe PMC MED 14517338, resultList.result[0].abstractText, opening localization and deletion comparisons. | supports | The authors localized Pex11, Pex25 and Pex27 to the peroxisomal membrane. Loss of any one enlarged peroxisomes. An effect on organelle structure could contribute to a metabolic phenotype. |
+| crn-transfer-reporter | PMID:12135984 https://pubmed.ncbi.nlm.nih.gov/12135984/; Smith et al., p. 265, Figure 5B, Pex11-pA and Pex25-pA rows and legend. | supports | In oleate-induced haploid yeast, the punctate patterns of the Pex11 and Pex25 protein A fusions overlapped the peroxisomal marker DsRed-PTS1. The authors detected the protein A tags by immunofluorescence. |
+| crn-transfer-carbonate | PMID:12135984 https://pubmed.ncbi.nlm.nih.gov/12135984/; Smith et al., p. 265, Figure 6A, lanes 20kgP, Ti8S, Ti8P, CO₃S and CO₃P. | supports | Both Pex11-pA and Pex25-pA sedimented with membranes after lysis and were released by carbonate. The integral membrane control Pex13-pA remained in the pellet. The extraction supports peripheral association under these conditions. |
+| crn-transfer-gradient | PMID:12135984 https://pubmed.ncbi.nlm.nih.gov/12135984/; Smith et al., p. 265, Figure 6B, fractions 1–11, Fox2p and Sdh2 controls. | supports | Pex25-pA peaked in fraction 3 with the peroxisomal marker Fox2p. The mitochondrial marker Sdh2 peaked later in the gradient. Only Pex25 of the two candidate transport proteins was shown in this panel. |
+| crn-transfer-mito-ester | BiGG:ACRNtm https://bigg.ucsd.edu/api/v2/universal/reactions/ACRNtm; BiGG universal reaction ACRNtm, reaction_string, metabolites and models_containing_reaction. | context_only | The universal equation pairs acetylcarnitine in c with the same ester in m. No free carnitine occurs in this row. |
+| crn-transfer-mito-free | BiGG:CRNtim https://bigg.ucsd.edu/api/v2/universal/reactions/CRNtim; BiGG universal reaction CRNtim, reaction_string, metabolites and models_containing_reaction. | context_only | The universal equation pairs free carnitine in m with the same molecule in c. It does not specify a coupling substrate. |
+| crn-transfer-mito-pair | BiGG:CRNCARtm https://bigg.ucsd.edu/api/v2/universal/reactions/CRNCARtm; BiGG universal reaction CRNCARtm, reaction_string, metabolites and models_containing_reaction. | context_only | The universal equation couples acetylcarnitine in c and free carnitine in m to the reverse compartment pair. These two compartments omit the intermembrane space. |
+| crn-transfer-release | Yeast-GEM v9.1.2 https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.1.2/model/yeast-GEM.xml; SBML R_r_1638, R_r_1673, R_r_1674, R_r_0252 and R_r_1120, R_r_1882, R_r_1976, bounds, notes and gene associations. | context_only | The three peroxisomal transport rows still have confidence zero and no gene. All three mitochondrial rows list YOR100C. The cytoplasmic YAR035W or YER024W reaction has both bounds set to zero, with a note conditioning activity on carnitine in the medium. |
+| crn-direction-pda | UniProtKB:P16387 https://rest.uniprot.org/uniprotkb/P16387.json; #/genes/0, #/organism/taxonId, #/uniProtKBCrossReferences/23 and #/comments/4 | supports | S288C PDA1 (YER178W, SGD S000000980) encodes the mitochondrial E1 alpha subunit. E1 contains two alpha and two beta subunits within a larger pyruvate dehydrogenase complex. |
+| crn-direction-mct | UniProtKB:Q12283 https://rest.uniprot.org/uniprotkb/Q12283.json; #/genes/0, #/organism/taxonId, #/uniProtKBCrossReferences/19 and #/sequence/value, residues 98 and 214 | supports | S288C MCT1 (YOR221C, SGD S000005747) encodes the mitochondrial transacylase. Its reference sequence has Gln98 and Leu214. |
+| crn-direction-rtg | UniProtKB:P32608 https://rest.uniprot.org/uniprotkb/P32608.json; #/genes/0, #/organism/taxonId, #/uniProtKBCrossReferences/22 and #/sequence/value, residue 168 | supports | S288C RTG2 (YGL252C, SGD S000003221) encodes retrograde regulation protein 2. Its reference sequence has Trp168. |
+| crn-direction-aerobic | GO:0009060 https://www.ebi.ac.uk/QuickGO/services/ontology/go/terms/GO:0009060; #/results/0/id and #/results/0/definition/text | supports | Aerobic respiration uses oxygen as the terminal electron acceptor in energy release. |
+| crn-direction-population | GO:0008283 https://www.ebi.ac.uk/QuickGO/services/ontology/go/terms/GO:0008283; #/results/0/id and #/results/0/definition/text | supports | The term denotes an increase in the population through cell multiplication. |
+| crn-direction-inward | PMID:26895788 https://pmc.ncbi.nlm.nih.gov/articles/PMC5815053/; FEMS Yeast Research fow017, Figure 1 legend and Results on constitutive shuttle expression | context_only | The authors propose that the shuttle delivers cytosolic acetyl groups to mitochondria when carnitine is available. The model distinguishes this route from pyruvate oxidation and acetate activation in the mitochondrion. |
+| crn-direction-respiration | PMID:26895788 https://pmc.ncbi.nlm.nih.gov/articles/PMC5815053/; Table 4, IMK640 with and without L-carnitine, respiratory quotient, oxygen, ethanol and biomass yield rows | supports | In aerobic glucose-limited IMK640 lacking PDA1 and ACH1, carnitine shifted the respiratory quotient from 1.64 to 0.97 and ethanol production from 1.26 to 0.03 mmol per gram per hour. Oxygen uptake persisted. Biomass yield rose from 0.15 to 0.37 g/g versus 0.49 in the reference without carnitine. |
+| crn-direction-cassette | PMID:26895788 https://pmc.ncbi.nlm.nih.gov/articles/PMC5815053/; Table 1, IMX710, IMX744 and footnote a, and Results on constitutive shuttle expression | supports | IMX744 derives from the pda1Δ ach1Δ strain IMX710 and carries six constitutive expression cassettes at SGA1 for AGP2, HNM1, YAT2, YAT1, CRC1 and CAT2. Extract transferase activity was 3.56 units per mg in IMX744 and below 0.01 in IMX710. |
+| crn-direction-batch | PMID:26895788 https://pmc.ncbi.nlm.nih.gov/articles/PMC5815053/; Table 5, urea and glutamate columns, and Methods on growth measurements | supports | Glucose batch cultures of IMX744 had optical density based growth rates of 0.08 and 0.09 per hour without carnitine and 0.27 and 0.25 with it. IMX710 rose from 0.10 to 0.13 on each nitrogen source. IMX585 remained between 0.34 and 0.37. |
+| crn-direction-intact | PMID:26895788 https://pmc.ncbi.nlm.nih.gov/articles/PMC5815053/; Table 1, IMX868, and Results on respirofermentative metabolism with intact PDA1 and ACH1, paragraph accompanying Figure 2 | context_only | The authors report similar biomass and ethanol yields with and without carnitine in glucose batch cultures of IMX868, which carries the six cassettes and retains PDA1 and ACH1. |
+| crn-direction-outward | PMID:27143389 https://doi.org/10.1128/mbio.00520-16; mBio e00520-16, Figure 1C legend and Results on mitochondrial PDH | context_only | The proposed route in IMS0482 and IMS0483 takes acetyl groups from mitochondrial pyruvate oxidation through acetylcarnitine to cytosolic CoA. The legend describes a model of acetyl-CoA regeneration in the cytosol. |
+| crn-direction-lineage | PMID:27143389 https://doi.org/10.1128/mbio.00520-16; Table 1, IMX745, IMS0482 and IMS0483, and Figure 1B | supports | The two lines descend independently from IMX745, which lacks ACS1 and ACS2 and carries both the constitutive shuttle set and a bacterial cytosolic pyruvate dehydrogenase system that requires lipoate. |
+| crn-direction-parent | PMID:27143389 https://doi.org/10.1128/mbio.00520-16; Figure 3, all four rows, and Table 2, IMX745, IMS0482 and IMS0483 and footnotes a–d | supports | Both evolved lines grew on carnitine without lipoate. Table 2 reports rates of 0.14 and 0.10 per hour, respectively. IMX745 grew with lipoate but failed the carnitine comparison. Neither evolved line showed comparable plate growth without either supplement. |
+| crn-direction-remove | PMID:27143389 https://doi.org/10.1128/mbio.00520-16; Table 1, IMW074–IMW077, Figure 4 and accompanying Results | supports | Removing the constitutive shuttle cassettes left lipoate-supported growth in IMW074 and IMW076. Removing bacterial pyruvate dehydrogenase instead left carnitine-supported growth in IMW075 and IMW077. The pattern held in both lineages. |
+| crn-direction-sources | PMID:27143389 https://doi.org/10.1128/mbio.00520-16; Table 1, IMW078, IMW079, IMW081 and IMW082, Figure 5 and accompanying Results | supports | Disrupting ACH1 retained carnitine-supported growth in IMW078 and IMW081. Removing PDA1 abolished it in IMW079 and IMW082. All four strains grew with lipoate. The authors assign the main acetyl supply in this comparison to mitochondrial pyruvate dehydrogenase. |
+| crn-direction-alleles | PMID:27143389 https://doi.org/10.1128/mbio.00520-16; Table 3, IMS0482 and IMS0483, and Table 1, IMX909 and IMX913 | supports | IMS0482 carries Mct1 L214W, Rtg2 W168L and Yat2 P58R. The independent IMS0483 line carries an early MCT1 stop at Gln98 with other changes. The IMX909 and IMX913 reconstructions differ in RTG2. |
+| crn-direction-mctpair | PMID:27143389 https://doi.org/10.1128/mbio.00520-16; Table 1 and Figure 6, IMX907, IMX909, IMX911, IMX913 and IMX934 | supports | With Yat2 P58R, IMX909 and IMX913 carrying Mct1 L214W grew on carnitine. IMX907 and IMX911 with native MCT1 and IMX934 with mct1Δ failed that comparison. All five grew with lipoate. |
+| crn-direction-rtgpair | PMID:27143389 https://doi.org/10.1128/mbio.00520-16; Figure 6, IMX909, IMX913 and IMX933, Table 2, Figure 7A–B and Methods on growth studies | supports | The RTG2, W168L and deletion backgrounds all supported plate growth with Mct1 L214W and Yat2 P58R. With carnitine the optical density based growth rate of IMX909 fell from 0.10 to 0.06 per hour. IMX913 sustained 0.14 per hour. The curves without carnitine stayed near baseline. |
+| crn-direction-yatpair | PMID:27143389 https://doi.org/10.1128/mbio.00520-16; Figure 6 and Table 4, IMX852, IMX913 and IMX932 | supports | With Mct1 L214W and Rtg2 W168L, only the Yat2 P58R comparison grew on carnitine. Total extract transferase activities for the parental Yat2 cassette, the variant and the cassette lacking YAT2 were 2.92, 3.11 and 2.82 micromoles per mg per minute, respectively. |
+| crn-direction-figure3 | PMID:27143389 https://pmc-oa-opendata.s3.amazonaws.com/PMC4959659.1/mbo0021627990003.jpg; Figure 3, IMX585, IMX745, IMS0482 and IMS0483, three medium panels | supports | The evolved lines give clear spots with either supplement. The parental IMX745 row gives a series only with lipoate. The reference grows in all three panels. |
+| crn-direction-figure4 | PMID:27143389 https://pmc-oa-opendata.s3.amazonaws.com/PMC4959659.1/mbo0021627990004.jpg; Figure 4, IMW074 through IMW077, reciprocal cassette removals | supports | The strong lipoate series alternate with the strong carnitine series across the four rows. A few isolated marks in other positions are insufficient to establish a comparable response. |
+| crn-direction-figure5 | PMID:27143389 https://pmc-oa-opendata.s3.amazonaws.com/PMC4959659.1/mbo0021627990005.jpg; Figure 5, IMW078, IMW079, IMW081 and IMW082 | supports | All four lipoate rows show growth. Only the two ACH1 disruption rows show a dilution series on the carnitine side. |
+| crn-direction-figure6 | PMID:27143389 https://pmc-oa-opendata.s3.amazonaws.com/PMC4959659.1/mbo0021627990006.jpg; Figure 6, IMX907 through IMX934, allele and deletion comparisons | supports | The carnitine panel distinguishes IMX909 and IMX913 from IMX907, IMX911, IMX932 and IMX934. IMX933 has a weaker signal. The panel alone cannot quantify the Rtg2 effect. |
+| crn-direction-figure7 | PMID:27143389 https://pmc-oa-opendata.s3.amazonaws.com/PMC4959659.1/mbo0021627990007.jpg; Figure 7, Panels A and B, growth curves of IMX909 and IMX913 | supports | The red IMX913 curve overtakes the orange IMX909 curve in panel A. Without carnitine both remain close to the baseline in panel B. The plotted ordinate is optical density. |
+| crn-direction-identity | PMID:27143389 https://pmc.ncbi.nlm.nih.gov/articles/PMC4959659/; Results heading on the three mutations, accompanying text, Tables 1 and 3, Figures 6 and 7, and strain background in Methods | context_only | A Results heading names RTG1. The allele call, genotype rows, figures and Results text identify RTG2. All strains in this study are in the CEN.PK background. The S288C identifiers provide reference positions. |
+| crn-direction-acetate | PMID:25852051 https://pubmed.ncbi.nlm.nih.gov/25852051/; Europe PMC MED abstract, model in yeast lacking pyruvate decarboxylase | context_only | Chen and colleagues proposed transfer through acetate and cytosolic reactivation in a different strain. That abstract does not establish an Ach1 requirement in the evolved strains lacking both acetyl-CoA synthetases. |
+
+## Limits And Additional Notes
+
+- The 2008 Fig. 3 caption reverses the Yat1 and Cat2 panel letters. The Results, panel markings, and weak Yat1 signal support organelle association only.
+- Both deposited YAT2 coding regions translate to 923 residues. The study wild-type allele differs from S288C, and no sequence comparison here establishes the exact FY23 allele or the historical YPH1 insert.
+- The 2001 FY23 figure measures total extract activity. The 2009 same-laboratory report provides neither underlying data, a detection limit nor strain assignments for those assays. The 2016 CEN.PK detection limit applies to its specified extract preparations.
+- The 2000 Swiegers thesis addresses the earlier YAT1 screen and supplies no Yat2 turnover result. The LoQAtE row describes tagged-protein localization, and the 2016 supplement’s plate images report growth.
+- The full-length and truncated YCAT constructs, carbon-source-dependent transcripts and current P32796 annotation support a downstream start. The protein N terminus of native peroxisomal Cat2 was not directly sequenced in these experiments. Elgersma’s Discussion says residue 24, while current P32796 places its second methionine at 23.
+- Kispál’s PSY 142 and Elgersma’s BJ1991 experiments differ in carbon source, preparation and readout. Residual activities do not identify Yat1 or Yat2. The FY23 negative result has no reported numerical detection limit and its two author sources describe the same experiment.
+- The 1993 DL1 ratios are explicit in the publication Results represented in the retained source extract. The original table and figure pixels remain unverified.
+- The original Palmieri PDF supersedes the earlier indexed text for the new assessment. Two peptides and the deposited SEY6210 sequence support identity. Neither establishes the complete sequence of the tagged preparation, native orientation or a measured exchange ratio.
+- The transport experiments distinguish loss of HNM1 from loss of AGP2. The surface Hnm1 reporter responds to choline. Neither the reporter nor transcript abundance establishes the identity of every route for carnitine. Figure 8D and the accompanying text in the 1999 yeast study have inconsistent rate units.
+- The Cat2 contact comparison depends on the reporter. The RFP images and the Myc comparison gave different statistical outcomes. The Pex13 comparison uses the treated rows because untreated four-hour labels are inconsistent. Microscopic proximity cannot establish membrane binding or transfer.
+- The whole-cell Cat2 abundance estimates cannot be partitioned between organelles. The 2018 stacked bars show product proportions. The older isolation, oleate fractionation and osmotic response reports were available here as abstracts.
+- The 2026 study compared whole-cell metabolite pools with three biological replicates. Its reported acetylcarnitine log2 ratio of 0.18 falls below the stated magnitude threshold of 0.2 despite the schematic highlighting it. The comparison provides context only.
+- The Pex13 Results reverse the GAL4 fusion assignments in the Figure 8 legend. The separate pull-down supports binding of a fragment to Pex5. Neither comparison establishes the order of docking events or shows transfer of a metabolite.
+- The Cat2 peptide probes have nine native residues and an added tyrosine. The GFP competition reporter carries ten native residues. The independent fitted affinities do not measure binding of intact Cat2.
+- The Mdm10 sequence figure skips a row number interval. The accession links the reference protein without resolving alleles in the experimental strains. Figure 6G of the later targeting study quantifies Pxp2, so the Cat2 distribution comparison is qualitative.
+- Acetate whole-cell measurements do not separate Cat2 isoforms. The two indexed abstracts identify the same studies as the JCB scans. The figures, supplements and database annotations are not independent replications.
+- The matrix assignment integrates solubility and compartment references. Neither the proteomic class score nor matrix activity in an older preparation measures the fraction attached to the inner membrane. The two studies of Pex5 used different recovery methods. Their estimates cannot be pooled.
+- The 2026 study used prior compartment information to select and annotate proteins. Its pair lists cannot resolve Yat1 topology. The Yat1–Yat2 row is below both cutoffs. The difference of 0.01 between the displayed sum and the combined score does not change either comparison.
+- The Figure 6 activities for pex11Δ cit2Δ, pex11Δ and cit2Δ are estimates from the bar positions. The legend names wild type for statistical comparisons. The Methods list both backgrounds for pex11Δ and give no separate cit2Δ single-mutant entry. No underlying replicate file or direct test between those bars was used.
+- The PRIDE comparison uses the submitted MaxQuant tables, without reprocessing raw spectra. MS/MS identification, nonzero LFQ intensity and reporter enrichment are different measurements. An NA entry supplies no quantitative upper bound.
+- CBORG tools were unavailable in this session. The primary article, its figure, the retained mitochondrial supplement and the public PRIDE deposit were inspected directly. No external review or author contact occurred.
+- In Figures 3B and 4B of Lee et al. the plot keys and captions disagree. The Results and plot keys agree on direction. No numeric effect is assigned from either disputed curve. The methyl and carbon-1 tracer descriptions also differ.
+- The TM260 cells carry different PBS2 plasmids. The paper does not show the corresponding RNA blot or matched protein concentrations. Direct inhibition of Agp2 or Hnm1 cannot be inferred.
+- The one-hour W303-1a blots, the 15-minute BY4741 RNA experiment and the 45-minute diploid RNA experiment differ in multiple respects. They do not isolate time as the explanation for opposite signs. The diploid data come from a preprint.
+- RNA abundance does not measure transport. The raw count checks verify labels and direction. Adjusted statistics come from the authors’ deposited analyses. No new significance tests were performed.
+- The kinase study used engineered strains. Its phospho signal does not quantify occupancy at individual sites. The named substitutions in the KT234 Pbs2 construct cannot be transferred to the TM260 plasmid by the shared DD label.
+- The genotype-by-salt interaction comes from the authors’ joint model. The early RNA effect does not establish direct promoter binding. Neither HNM1 contrast establishes transport or excludes a smaller response.
+- The reprint names BJ1991 generally and PSY142 for the cit2 recipient in the disruption paragraph. The lysate and intact-cell axes have different units. Figure 7 shows the alternative branches. CoA release follows from the balanced reactions and is implicit in the discussion of free CoA on page 33. The double-mutant lysate bar approaches ycat but remains below wild type.
+- The deposited cardiolipin manuscript uses different CRD1 markers in the crosses and the double-mutant rows. PMID 31060928 indexes a corrigendum. Its complete text was unavailable. The assessment uses the named comparisons without inferring mating types or resolving the markers.
+- The glucose acetyl-CoA figure, its Results text and the subsequent paper differ on the magnitude of the reduction. All support a decrease. No matrix-specific concentration follows from these extracts.
+- The original abstract reports unstable peroxisomes in a cit2 background. Neither growth of SCIYC06 on plates nor the double-mutant oxidation comparison makes the citrate branch the only alternative in all strains.
+- The 2018 oxidation methods refer to activity relative to control. Figure 5c and d display product distributions with each stack totaling 100%. The graph uses approximate shares. Absolute transport rates cannot be reconstructed from these bars.
+- The whole-cell comparison in Figure 2C uses plasmid GFP-Fzo1 in W303 derivatives. The panel and S1 Table indicate an N-terminal tag despite the reverse order in the legend. The genomic fusion in Figure 1 is a separate construct.
+- For Figure 2E, dividing each attachment frequency by the sum of the tagged and untagged frequencies and taking their difference reproduces the reported values. The wild-type score of 18.01 is derived from frequencies of 3.83% and 2.66%. It cannot describe a fraction of peroxisomes in intact cells.
+- The marker combinations differ between the OLE1 promoter series. S1 Table lists RFP-SKL for MCY2101, whereas the Figure 3 legend refers back to the mCherry comparison. The within-series trend persists in both cases. The small offset between series cannot establish an isolated deletion effect.
+- A blue colony reports complementation in a particular tagged strain. The mitochondrial omega partner is synthesized outside mitochondria, so complementation before import remains possible. The separate full-length GFP experiments and the alpha screen do not quantify the relative mitochondrial and cytosolic pools of native Yat2. The earlier dual annotation in Table S8 could not be independently verified from the 2014 supplement.
+- The study reports 20 positives and 11 negatives in the validation selection. Table S8 lists 21 initial blue and ten initial white entries with paired validation scores. One row corresponds to Kgd2, which Figure S1 also labels. The Results name Kgd1. Yat2 has no score in either validation column.
+- The Cat2 GFP11 tag follows the native C terminus and changes the context of the AKL peroxisomal signal. The assay does not identify a translation start site, a fraction of protein at each organelle or a membrane attachment.
+- The value near −29.84 in the Cat2 oleate cell is repeated across 99 wells, including both empty wells. The other 45 control wells on plate 2 have a mean near zero and sample standard deviation near one. The origin of the repeated value is uncertain.
+- The S-BIAD2409 image file lists match CAT2 to plate 2 well O19 and CRC1 to plate 2 well I13 in all six conditions. I checked the metadata and quantified workbook. I did not remeasure the images or obtain a separate quantitative series for Yat1 or Yat2.
+- The article describes 102 added strains. The Data sheet labels 100 as additional strains and two as empty. Fifteen observed calls depart from the numerical rule in the legend. The Cat2 and Crc1 calls agree with the displayed scores.
+- The study lists PXD006128 twice. The submitochondrial protocol and 216 run names match PXD007618. I checked the processed peptide data without repeating raw spectrum searches.
+- The published ratio for residues 101–124 at row 1373 is consistent with zero for a missing signal. The method states 0.01. Neither convention affects residues 2–22 or 165–182. The peptide ending at residue 327 has no mean ratio.
+- Whole-cell estimates combine organelle pools. Recovery in purified fractions cannot distinguish all forms of association. The persistence of Cat2 after lysis limits interpretation of protease protection.
+- The two Cat2–Sdh2 spectra use one peptide pair in one file. Sdh2 Lys17 precedes the uncertain mature chain boundary. The data leave protein processing and stable attachment unresolved.
+- The search lists omitted Yat1 and Yat2. The second study supplied 304 pairs in its workbook and reported 338 interactions in the article. Neither search can establish absence.
+- BiGG displays reversible universal equations. The selected directions follow the yeast model bounds. The spelling peroxsiome in CRNtp and spacing in CRNCARtp reproduce the authority labels.
+- BiGG pools have multiple chemical cross-references. Yeast9 maps the carnitine and ester species to individual ChEBI terms. The carnitine balance is a local equation sum. It cannot establish feasibility of a whole-cell flux distribution.
+- Related yeast models share curation history. The four files provide no independent experimental replication. Their peroxisomal equations have no assigned proteins.
+- Protein A fusions support localization in oleate-induced cells. Pex11 channel properties and the deletion effects on organelle size come from abstracts. Neither demonstrates carnitine transport. The fraction gradient for Pex25 cannot be extended to Pex11.
+- Yeast9 v9.0.2 assigns either YAR035W or YER024W to cytoplasmic ester formation. Its bounds permit forward flux. The same reaction is fixed at zero in v9.1.2. The discrepancy concerns model settings and cannot establish enzyme activity.
+- Table 4 for IMK640 gives a small nonzero mean for ethanol production with carnitine, with uncertainty overlapping zero. The text describes its absence. Biomass yield remained below the reference.
+- The six-gene cassette includes uptake and intracellular shuttle components. The extract value is combined activity. The intact PDA1 ACH1 batch comparison does not support a universal change in fermentation.
+- The plate and liquid comparisons use different carnitine concentrations. The kinetics come from optical density in Table 2 and Figure 7. The images show outgrowth and do not measure individual division times or acetyl flux.
+- The sequence table and genotypes identify RTG2 despite a heading that names RTG1. The MCT1 requirement is specific to one reconstruction. A second evolved line carries an early stop. The acetate alternative comes from an abstract about a separate pyruvate decarboxylase deficient background.
+- The same curator reviewed the complete record and retained 381 earlier source observations. The new observations distinguish physiological responses, molecular identities and the authors’ proposed route. The interpretation of Figure 1C is restricted to the drawn acetyl transfer. The Figure 1A caption misnames the first enzyme of the bypass.
+- The three open findings retain their issue keys. The page and graph checks address the current revision. Earlier article observations retain their original access dates.
+
+## Complete Structured Record
+
+The sibling review.yaml is authoritative.
+
+```yaml
+schema_version: 1.0.0
+review_id: 20261229T132828Z-yeast-carnitine-direction
+kind: record
+repository: CultureBotAI/PathwayMech
+title: Scientific successor review of carnitine shuttle
+started_at: '2026-12-29T13:28:20.565248Z'
+finished_at: '2026-12-29T13:28:28.182863Z'
+reviewer:
+  identity: codex
+  kind: agent
+  model: gpt-6
+  independence: self_review
+  independence_basis: The same agent curated and assessed the record. This is a self-review.
+skill: review-yaml-record via curate-causal-graphs
+completion: completed
+verdict: needs_curation
+scientific_review: true
+summary: Carnitine restored a respiratory profile in glucose-limited yeast lacking
+  PDA1 and ACH1. Two evolved lines lacking ACS1 and ACS2 instead needed mitochondrial
+  pyruvate dehydrogenase for carnitine-dependent growth. The comparisons support opposite
+  directions of acetyl supply under different constraints. They leave Yat2 catalysis,
+  Yat1 topology and two membrane crossings unresolved.
+source:
+  git_revision: fd3edb6e29cee22d5321e955b390040ddc3cdcf9
+  state: working_tree
+  inputs:
+  - path: conf/identifier_sources.json
+    sha256: ffc299cb94e2f0582cf923971b93570fa13ade7874bd4b204ad398fc35fa54bc
+    role: context
+  - path: conf/rhea_directions.json
+    sha256: eab791833ef7a113b810a41eac35779028d2c39fd8b84e80511b6d90ecc14704
+    role: context
+  - path: conf/rhea_identifier_updates.json
+    sha256: 16759ad56228b79665332e7c361ac0b980e449576694246c987581a174b05268
+    role: context
+  - path: data/identifier_authorities/ontology.json
+    sha256: ee76238e9499f44c4c5bca81628bcee19db5bab74252c821c7ec83bbc2af7969
+    role: context
+  - path: data/identifier_authorities/sources.json
+    sha256: d48baad5ef9d7e66f73b9ae0d838b2c463c66a4f768cf8e1edc5816361d49dae
+    role: context
+  - path: data/pathways/carnitine-shuttle.yaml
+    sha256: 140709a49c79733496d2850e900d583becf0ab96b2d7565fc52fc4e5a67d41d8
+    role: target
+  - path: docs/CAUSAL_GRAPHS.md
+    sha256: b20616d4c3504a1b2bfa4f0e044772467932c23b0c5a6827490eb14dce7e8230
+    role: context
+  - path: research/causal_graphs/2026-12-10/yeast-carnitine-direction-1229-application.json
+    sha256: 56563506807bc0e8e21cc25d91e06f6726b3692dff0aa6cfbfdfdfe17563a955
+    role: context
+  - path: reviews/structured/20261229T113019Z-yeast-carnitine-exchange/review.yaml
+    sha256: de465a98fad64a29ce2f2b0196d1b7331c22948381b71af7754407f1e301eba6
+    role: context
+  - path: src/pathwaymech/kgx.py
+    sha256: d74a41ee95659b8c2beab578e29f63568b8dfe761f050faabde27c1c4a9f9856
+    role: context
+  - path: src/pathwaymech/reaction_mechanisms.py
+    sha256: 6b9efe0e147ba6356fd7a686bbc8f6325902224f15bcf62ee08a974c37a28d07
+    role: context
+  - path: src/pathwaymech/schema.py
+    sha256: 6bb972fb00127699599edb26c21c5b5115dc5bbb8e20597e218c0e34fa5fba17
+    role: context
+  - path: src/pathwaymech/schema/pathwaymech.yaml
+    sha256: d34c1af555125f17f65b91beb47fd16d3ecf69cbaa7ebda5acbacf0d1d28077b
+    role: context
+targets:
+- target_id: gomodel:YeastPathways_PWY3O-4
+  path: data/pathways/carnitine-shuttle.yaml
+  label: carnitine shuttle
+  kind: maintained
+  owner_paths:
+  - repository: CultureBotAI/PathwayMech
+    path: data/pathways/carnitine-shuttle.yaml
+    role: maintained pathway record
+scope:
+  description: Complete exact maintained microbial record and generated projection,
+    including claim-specific evidence and all predecessor findings.
+  selection: One complete S. cerevisiae carnitine shuttle record. Compare inferred
+    acetyl transfer with respiration and population growth in defined strain backgrounds.
+    Recheck the entire graph, all sources, previous findings, qualifiers and generated
+    projections.
+  coverage: full
+  population_size: 1
+  reviewed_target_ids:
+  - gomodel:YeastPathways_PWY3O-4
+checks:
+- check_id: gate-1
+  command: just render-pages
+  name: just render-pages
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Passed on the curated inputs.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-4
+- check_id: gate-2
+  command: just sssom-export
+  name: just sssom-export
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Passed on the curated inputs.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-4
+- check_id: gate-3
+  command: just kgx-export --output-dir .temp/causal-graphs-2026-12-10/m5-carnitine-direction-1229/kgx
+  name: just kgx-export --output-dir .temp/causal-graphs-2026-12-10/m5-carnitine-direction-1229/kgx
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Passed on the curated inputs.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-4
+- check_id: gate-4
+  command: just lint
+  name: just lint
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Passed on the curated inputs.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-4
+- check_id: gate-5
+  command: just validate-strict
+  name: just validate-strict
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Passed on the curated inputs.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-4
+- check_id: gate-6
+  command: just check-identifiers
+  name: just check-identifiers
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Passed on the curated inputs.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-4
+- check_id: gate-7
+  command: just validate-history
+  name: just validate-history
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Passed on the curated inputs.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-4
+- check_id: gate-8
+  command: just check-pages
+  name: just check-pages
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Passed on the curated inputs.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-4
+- check_id: gate-9
+  command: just validate
+  name: just validate
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Passed on the curated inputs.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-4
+- check_id: full-suite
+  name: just test
+  command: just test
+  status: passed
+  required: true
+  exit_code: 0
+  summary: 8448 passed, 3 skipped, 22 warnings in 727.56s (0:12:07)
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-4
+- check_id: diff-check
+  name: git diff --check
+  command: git diff --check
+  status: passed
+  required: true
+  exit_code: 0
+  summary: No whitespace errors in the curation diff.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-4
+evidence:
+- evidence_id: native
+  kind: record_content
+  reference: data/pathways/carnitine-shuttle.yaml
+  locator: All participants, reactions, edges, endpoint qualifiers, evidence, references
+    and mappings.
+  accessed_at: '2026-12-29T13:28:28.182863Z'
+  support: supports
+  snapshot_sha256: 140709a49c79733496d2850e900d583becf0ab96b2d7565fc52fc4e5a67d41d8
+  summary: The complete S. cerevisiae record has 48 participants, ten reactions, 134
+    edges, 36 predictions and 117 references. Six new edges describe changes in respiration
+    or population growth. The seventh predicts acetyl-CoA regeneration in the receiving
+    compartment. All reaction identifiers and directions are preserved. The four SGD
+    mappings still resolve to the same yeast proteins.
+- evidence_id: predecessor
+  kind: record_content
+  reference: reviews/structured/20261229T113019Z-yeast-carnitine-exchange/review.yaml
+  locator: Exact immutable predecessor findings, supporting observations and limitations.
+  accessed_at: '2026-12-29T13:28:28.182863Z'
+  support: context_only
+  snapshot_sha256: de465a98fad64a29ce2f2b0196d1b7331c22948381b71af7754407f1e301eba6
+  summary: The preceding review retained alternate peroxisomal exchange models and
+    distinguished membrane associations from direct transport measurements. Three
+    findings remained open.
+- evidence_id: projection
+  kind: record_content
+  reference: pages/records/gomodel_YeastPathways_PWY3O-4.html
+  locator: Generated record, graph downloads, four source mappings, indexes, history
+    and map.
+  accessed_at: '2026-12-29T13:28:28.182863Z'
+  support: supports
+  summary: All 134 exported edges agree with the native data, including endpoint qualifiers.
+    The remaining 18,704 edge rows were unchanged. Five new nodes represent three
+    proteins and two measured processes. The three protein labels appear in the pathway
+    index.
+  snapshot_sha256: 268bd806c3cdbd79cb0310ce88d9cee75619633ab6ee9bbfe9a54e5a0e6590fc
+- evidence_id: source-bindings
+  kind: record_content
+  reference: research/causal_graphs/2026-12-10/yeast-carnitine-direction-1229-application.json
+  locator: Application report, authority additions, participant and evidence changes.
+  accessed_at: '2026-12-29T13:28:28.182863Z'
+  support: supports
+  snapshot_sha256: 56563506807bc0e8e21cc25d91e06f6726b3692dff0aa6cfbfdfdfe17563a955
+  summary: Six references support this update. Seven new edges and three revisions
+    add 53 direct and six qualifier evidence entries. Only the inferred acetyl-CoA
+    output adds a prediction.
+- evidence_id: yat1-deposit
+  kind: database
+  reference: NCBIProtein:CAA52647.1 https://www.ncbi.nlm.nih.gov/protein/CAA52647.1
+  locator: Protein flat file, source, CDS /coded_by and ORIGIN.
+  snapshot_sha256: 6efc19bec674b35cea2f81a1664345b3db7e10c3dbe10e416ba760120e163046
+  support: supports
+  summary: The historical YAT1 CDS from DL-1 encodes the deposited 688-residue CAA52647.1
+    protein.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: yat1-primary-cds
+  kind: database
+  reference: ENA:X74553.1 https://www.ebi.ac.uk/ena/browser/view/X74553.1
+  locator: EMBL FT source and CDS qualifiers, author and journal lines.
+  snapshot_sha256: e451d63d2cf403b03d889615053e47263e528523e12eff155e0fcca1615b312b
+  support: supports
+  summary: The original sequence deposit lists DL-1, the 1993 authors, and the Yat1
+    translation. Its amino acid sequence matches CAA52647.1.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: s288c-yat1-comparison
+  kind: database
+  reference: UniProtKB:P80235 https://www.uniprot.org/uniprotkb/P80235
+  locator: 687-residue sequence, five sequence conflicts referencing CAA52647, and
+    EMBL cross-reference.
+  snapshot_sha256: 924a32a9bcec388131a16aae963be5384d238aef8b8c60f1395706e61903ffc4
+  support: supports
+  summary: Applying the changes at positions 25, 392, 595–596, 653 and 660 to S288C
+    Yat1 reproduces the complete DL-1 translation.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: fy23-gfp-imaging
+  kind: primary_source
+  reference: PMID:18427809 https://doi.org/10.1007/s00294-008-0191-0
+  locator: Original article pp. 352–354, fluorescent microscopy and Figure 3. Compare
+    panel labels and caption with Results.
+  snapshot_sha256: 0c1f5e71a076eec517cdbaa29793b51c07e8e15c883504c6ca638835095371e9
+  support: supports
+  summary: Native-promoter C-terminal GFP fusions in FY23 associate Yat1 with mitochondria
+    and place Yat2 in the cytosol. The Yat1/Cat2 caption letters are reversed relative
+    to the panel labels. Signals and marker permit organelle-level inference.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: fy23-deletion-rescue
+  kind: primary_source
+  reference: PMID:18427809 https://doi.org/10.1007/s00294-008-0191-0
+  locator: Complementation Results p. 354, Figures 4 and 5A–C, strain-layout key p.
+    356.
+  snapshot_sha256: 0c1f5e71a076eec517cdbaa29793b51c07e8e15c883504c6ca638835095371e9
+  support: supports
+  summary: In each corresponding cit2 double mutant the cognate untagged gene restored
+    growth on carnitine-supplemented nonfermentable medium. Cross-complementation
+    failed. This experiment supports a conditional contribution to pathway function.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: yat1-submitochondrial-table
+  kind: primary_source
+  reference: PMID:28658629 https://doi.org/10.1016/j.celrep.2017.06.014
+  locator: Original Table S1, Results - Summary of Study, headings and YAR035W row
+    224, especially M/T, BE–BJ.
+  snapshot_sha256: 6ba5e58d420dccfa4369e75ce1c33796197fb236ac579bf43088004443da64e7
+  support: supports
+  summary: The mitochondrial-proteome flag is present and the reference sequence agrees
+    with P80235. The inner-membrane annotation flag predates the experimental subcompartment
+    assignment columns, which are blank for this protein.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: yat2-swiegers-original
+  kind: primary_source
+  reference: PMID:11329169 https://doi.org/10.1002/yea.712
+  locator: Original publisher PDF, pp. 588–593, Materials and methods, Figures 1–3
+    and Table 3.
+  snapshot_sha256: 2344b2792988f580bb14340b7ea48b9c970163f1becd365ac5d48012b4256a14
+  support: supports
+  summary: The YER024W subclone complements CPAM-6 growth. The FY23-versus-yat2Δ extract
+    difference uses equal harvested cells and an NADH-coupled total activity readout.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: yat2-same-laboratory-assays
+  kind: primary_source
+  reference: hdl:10019.1/4611 https://hdl.handle.net/10019.1/4611
+  locator: Stellenbosch original dissertation, Chapter 7, printed p. 137.
+  snapshot_sha256: f577b401c5f11eaf8a312adf492c8b6bd20c176052d89a2bfcf97342028bdc34
+  support: supports
+  summary: Franken describes negative Yat1/Yat2 activity tests using spectrophotometry
+    and ES-MS. The thesis gives a Cat2 fraction of at least 95% and explicitly labels
+    the underlying data unshown.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: yat2-cenpk-extracts
+  kind: primary_source
+  reference: PMID:27143389 https://doi.org/10.1128/mbio.00520-16
+  locator: Tables 1 and 4 and Results on Yat2-dependent activity.
+  snapshot_sha256: a92c79588c269d7df1b0766ee19c53b2a059ea593e25cfc461ee44b5d7bdb5c9
+  support: supports
+  summary: Yat2-only ethanol extracts and single-copy/multicopy expression of WT or
+    variant Yat2 are below 0.01 µmol per mg protein per minute. Whole-pathway, wild-type
+    ethanol and CAT2 plasmid controls give positive signals.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: yat2-construct-supplement
+  kind: primary_source
+  reference: DOI:10.1128/mBio.00520-16 https://doi.org/10.1128/mbio.00520-16
+  locator: Original Table S3 DOCX, two YAT2 rows, underlined coding regions and full
+    expression cassettes.
+  snapshot_sha256: c9e315cdc6dc06017a9bf6d2bf7f7b380a20c453853dd4e08bd9acb3806ae4af
+  support: supports
+  summary: Wild-type and variant inserts differ at a single base. ORF C173G yields
+    P58R. Tables 1 and 4 link the constructs to pUDE390/pUDE391 and the respective
+    single-copy strains.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: yat2-cytosolic-atlas
+  kind: primary_source
+  reference: PMID:24150937 https://doi.org/10.1093/nar/gkt933
+  locator: Proteome summary, Sheet1, header and YER024W/YAT2 row 1394, columns F/K/P/U/V/AA.
+  snapshot_sha256: 9ad7901893ba0cc015d941a9f25540f041d9131f59bf1b92dd8f83000a0e43e7
+  support: supports
+  summary: All six localization columns assign the tagged protein to the cytosol,
+    independently corroborating the separate FY23 GFP observation.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: yat2-library-accession
+  kind: primary_source
+  reference: PMID:15090613 https://pubmed.ncbi.nlm.nih.gov/15090613/
+  locator: Materials and Methods, the SOI3 complementation screen, ATCC accession
+    77162.
+  snapshot_sha256: d588ff0d80a8c2a866c300a85842f49ae1fea23e22d1920e5feac8ba75bd622f
+  support: supports
+  summary: The same accession is identified as a YPH1 CEN ARS LEU2 genomic library.
+    The catalogue join establishes the source library and leaves the exact historical
+    insert and FY23 endogenous allele unresolved.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: cat2-ps142-fraction
+  kind: primary_source
+  reference: PMID:8420957
+  locator: Printed pp. 1826–1827, PSY 142 disruption, Table I, Table II and Figure
+    5.
+  support: supports
+  snapshot_sha256: 56debb0a3166ceab27e0764cbe945377b5ee2de222ee18e6fd799f22acf235f1
+  summary: Galactose-grown parent and CAT-disrupted PSY 142 gave mitochondrial activity
+    of 550 ± 10 and 3 ± 2, whole homogenate 250 ± 10 and 12 ± 3, and cytosol 30 ±
+    5 and 30 ± 7 nmol/min/mg. The parental mitochondrial band was absent in the deletion.
+    Parental acetylcarnitine was 43.5 nmol/g wet weight and the disrupted preparation
+    was below detection, printed as 0.0.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: cat2-oleate-product
+  kind: primary_source
+  reference: PMID:7628448
+  locator: Printed pp. 3473–3474, Figure 2, Table I; p. 3478, strain and CAT assays.
+  support: supports
+  snapshot_sha256: e836da6e3b34f6b031da646831a6dcf8ef68edabdf94045f6eadfb3f0082767b
+  summary: In oleate-grown BJ1991 roughly 95% of homogenate activity was in the organellar
+    fraction and at least 25% of organellar activity was peroxisomal on average. Wild-type
+    and disrupted lysates measured 300 ± 30 and 18 ± 5 nmol/min/mg. Acetylcarnitine
+    derived from labeled acetyl-CoA was separated on a column and counted. No significant
+    deletion activity was reported in either organelle gradient peak, with data unshown.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: cat2-carbon-source-start
+  kind: primary_source
+  reference: PMID:7628448
+  locator: Figures 3, 6 and 7 on pp. 3475–3476, Discussion p. 3477, constructs and
+    primer extension p. 3478.
+  support: supports
+  snapshot_sha256: e836da6e3b34f6b031da646831a6dcf8ef68edabdf94045f6eadfb3f0082767b
+  summary: Native oleate-grown cells had additional transcript starts between the
+    two AUGs. Glycerol-grown cells showed mitochondrial-marker-associated CAT, with
+    a similar acetate result described but unshown. The 66-bp-shorter construct started
+    at the second AUG and gave peroxisomal activity under CTA1. Native peroxisomal
+    N-terminal identity remains inferred.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: fy23-cat2-background
+  kind: primary_source
+  reference: PMID:15155769
+  locator: Original JBC PDF pp. 33900–33901, yeast expression system and fluorometric
+    assay, Fig. 3 p. 33903.
+  support: context_only
+  snapshot_sha256: 5ce5f0f3cea2ff2779cb59ad88308e4aabd7f62c8aef0fdd9941be59dc4bf13b
+  summary: The FY23 cat2 deletion retained YAT1 and YAT2. The authors report no detectable
+    background transferase in their expression system. CoA release was assayed with
+    a no-carnitine blank. Heterologous rat CrAT provided the positive preparation.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: fy23-cat2-background-controls
+  kind: primary_source
+  reference: hdl:2445/36278
+  locator: University of Barcelona original results chapter, printed pp. 99–100, sections
+    3.1–3.2.
+  support: context_only
+  snapshot_sha256: 3afe1f18c3eb1453f50319ae77b015d64ad347e16409d1abee324944049ea4a5
+  summary: The author identifies the galactose-grown pYES control and separately reports
+    heterologous positive-control activities of 392 nmol/min/mg in mitochondrial-enriched
+    pellet and 250 in supernatant. This is the same laboratory experiment, with no
+    quantitative Yat-specific bound.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: yat1-isotonic-percent
+  kind: primary_source
+  reference: PMID:8262985
+  locator: Printed p. 27437 Results following Figure 9 and adjoining Table I, from
+    retained page-indexed original PDF reader text.
+  support: context_only
+  snapshot_sha256: a2837582fb43997f9296c9e20c289dd77ae26a309011777c19f5cca71e308bca
+  summary: About 20% of the translated label remained mitochondria-associated after
+    two washes in the separate import assay. The reported intact-to-lysed percentages
+    for DL1 parental, multicopy and disruption backgrounds were 12.8%, 11.3% and 8.1%,
+    respectively. Leaked inner activity remained in intact preparations, including
+    the deletion, precluding an estimate of purified Yat1 turnover or native membrane
+    orientation.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: crc1-yeast-identity
+  kind: database
+  reference: UniProtKB:Q12289
+  locator: UniProtKB Q12289, entry 182, genes/0 and cross-references 21, 35 and 37.
+  snapshot_sha256: d45624dd4fbcdbc9dde401f3d52d2f082c989ae028a27c5140a8179b166c540f
+  support: supports
+  summary: The S288C CRC1 entry maps YOR100C to SGD S000005626. Both direct-assay
+    GO annotations cite the same van Roermund study.
+  accessed_at: '2026-12-18T01:21:38.445706Z'
+- evidence_id: cat2-yeast-identity
+  kind: database
+  reference: UniProtKB:P32796
+  locator: UniProtKB P32796, entry 205, genes/0 and cross-reference 18.
+  snapshot_sha256: 717133392614b96c97f4865e363465aeec8ca1c60da21a65ef63b7222135a7e6
+  support: supports
+  summary: The S288C entry maps CAT2 to SGD S000004506 and lists CAT and YCAT as synonyms.
+    It does not establish a sequence for the BJ1991 plasmid.
+  accessed_at: '2026-12-18T01:21:38.445706Z'
+- evidence_id: crc1-nh-localization
+  kind: primary_source
+  reference: PMID:10545096
+  locator: Chapter 4 reprint, p. 52, Figure 2A–D, localization Results and p. 58,
+    epitope tags.
+  snapshot_sha256: 1902dac28d4df95f5ce0e766e4e7ea20b7722bd05be3d1e2a34ec08c1824b2fb
+  support: supports
+  summary: The N-terminally NH-tagged product associated with the mitochondrial marker
+    and labeled cristae. The authors report complementation by this tagged construct.
+  accessed_at: '2026-12-18T01:21:38.445706Z'
+- evidence_id: cat2-crc1-shuttle-growth
+  kind: primary_source
+  reference: PMID:10545096
+  locator: Chapter 4 reprint, pp. 51–52, Table I, double-deletion controls and CDAT
+    mutant rows.
+  snapshot_sha256: 1902dac28d4df95f5ce0e766e4e7ea20b7722bd05be3d1e2a34ec08c1824b2fb
+  support: supports
+  summary: CIT2 restored growth on oleate to both double mutants. CAT2 rescued cit2
+    cat2 and YOR100C rescued cit2 cac. They did not substitute for each other.
+  accessed_at: '2026-12-18T01:21:38.445706Z'
+- evidence_id: crc1-oleate-oxidation
+  kind: primary_source
+  reference: PMID:10545096
+  locator: Chapter 4 reprint, p. 53, Figure 3, Results and legend.
+  snapshot_sha256: 1902dac28d4df95f5ce0e766e4e7ea20b7722bd05be3d1e2a34ec08c1824b2fb
+  support: supports
+  summary: Only the combined loss of CIT2 and YOR100C severely impaired the oleate
+    readout. Either gene restored it. The readout included soluble products and carbon
+    dioxide.
+  accessed_at: '2026-12-18T01:21:38.445706Z'
+- evidence_id: crc1-acetylcarnitine-oxidation
+  kind: primary_source
+  reference: PMID:10545096
+  locator: Chapter 4 reprint, p. 53, Figure 4A and Results. See pp. 57–58 for strain
+    identity and Enzyme assays.
+  snapshot_sha256: 1902dac28d4df95f5ce0e766e4e7ea20b7722bd05be3d1e2a34ec08c1824b2fb
+  support: supports
+  summary: Labeled acetylcarnitine supplied to spheroplasts yielded labeled carbon
+    dioxide. Deleting YOR100C severely reduced the signal with or without CIT2. Complementation
+    restored it. The assay bypassed peroxisomal synthesis.
+  accessed_at: '2026-12-18T01:21:38.445706Z'
+- evidence_id: crc1-exchange-tracer
+  kind: primary_source
+  reference: PMID:10622748
+  locator: Palmieri et al., derived publisher text, pp. 474–475, indexed lines 158,
+    162, 198 and 206.
+  snapshot_sha256: 8d83d6cacebfc3b07d805bd014674f7435e9b6e5dc4b9e58b436d95db05f1659
+  support: supports
+  summary: External acetylcarnitine stimulated efflux of labeled carnitine. Internal
+    acetylcarnitine supported uptake of external labeled carnitine. The authors proposed
+    the physiological direction from the exchange measurements.
+  accessed_at: '2026-12-18T01:21:38.445706Z'
+- evidence_id: carnitine-peroxisome-pools
+  kind: primary_source
+  reference: PMID:41612055
+  locator: Košir et al. (2026), pp. 3–7, Data analysis, Overview of the metabolomics
+    data, carnitine Results, Figure 2b, d and e and its legend.
+  snapshot_sha256: c2407e25a3d41a610aab914663833ef903a0201cf757299911f40777a4fd9ee1
+  support: context_only
+  summary: Whole-cell metabolite comparison in acetate-grown yeast. Relative to wild
+    type, pex3 cells had carnitine at 0.69 and acetylcarnitine at 1.13. The latter
+    falls below the stated absolute log2 effect threshold of 0.2. Neither the pool
+    measurements nor the schematic establishes passage across an individual membrane.
+  accessed_at: '2026-12-18T01:21:38.445706Z'
+- evidence_id: cat2-alternative-initiation
+  kind: database
+  reference: UniProtKB:P32796
+  locator: '#/comments/4/isoforms/1, #/features/10, #/sequence/value'
+  snapshot_sha256: 717133392614b96c97f4865e363465aeec8ca1c60da21a65ef63b7222135a7e6
+  support: supports
+  summary: The peroxisomal isoform P32796-2 lacks residues 1–22. The next methionine
+    is residue 23 of the displayed 670-residue sequence. The annotated event is alternative
+    initiation.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: yat1-annotation-grade
+  kind: database
+  reference: UniProtKB:P80235
+  locator: '#/comments/3/subcellularLocations/0'
+  snapshot_sha256: 924a32a9bcec388131a16aae963be5384d238aef8b8c60f1395706e61903ffc4
+  support: supports
+  summary: The reviewed comment places peripheral Yat1 at the inner membrane on the
+    intermembrane side. That entry gives no evidence code for this location, topology
+    or orientation.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: yat2-reference-comparison
+  kind: database
+  reference: UniProtKB:P40017
+  locator: '#/sequence/value / #/comments/1/reaction/evidences/0, #/uniProtKBCrossReferences/32'
+  snapshot_sha256: c51011f37bd928b4b23025451ba4c5520229e3e5f50aa684825db9eeaa595839
+  support: supports
+  summary: Compared residue by residue to the two Table S3 translations, P40017 has
+    G14, C32 and D215 where both study proteins have E14, R32 and G215. P58 agrees
+    with the first translation. The second has R58. This comparison does not assign
+    functional effects to the shared differences. The curated equation carries ECO:0000305
+    and the GO:0004092 activity assignment carries IMP. Both cite PMID 11329169. These
+    annotations depend on the same genetic and extract study.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: cat-disruption-ester-pools
+  kind: primary_source
+  reference: PMID:8420957
+  locator: Kispál et al., p. 1827, Table II and first Results paragraph
+  snapshot_sha256: 56debb0a3166ceab27e0764cbe945377b5ee2de222ee18e6fd799f22acf235f1
+  support: supports
+  summary: In galactose-grown PSY 142, parental and disrupted cells had free carnitine
+    pools of 73.5 and 63.8 nmol/g wet weight. The acid-soluble ester readout changed
+    from 43.5 to below detection. These are cell pools without compartment resolution.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: cat2-terminal-deletions
+  kind: primary_source
+  reference: PMID:7628448
+  locator: Elgersma et al., pp. 3474–3476, Table II, Figure 3D and Figure 5 / Elgersma
+    et al., pp. 3474–3475, Table I, ΔN-CAT-ΔC and Figure 3 legend
+  snapshot_sha256: e836da6e3b34f6b031da646831a6dcf8ef68edabdf94045f6eadfb3f0082767b
+  support: supports
+  summary: After removal of both targeting sequences the activity peak still followed
+    the peroxisomal marker. The organellar fraction contained 40–60% of activity in
+    ycat and pas7 ycat, versus 5–15% in pas10 ycat. The PAS10 two-hybrid signal also
+    persisted after AKL removal. The double truncation was expressed from the CTA1
+    promoter in ycat. It retained 3,350 nmol/min/mg total activity. The panel D peak
+    represents activity of a modified protein rather than the distribution of a wild-type
+    isoform.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: crc1-original-efflux
+  kind: primary_source
+  reference: PMID:10622748
+  locator: Palmieri et al., pp. 473–475, section 2.4 and Figure 2, open and filled
+    circles, section 3.2 / Palmieri et al., p. 474, Table 2, 13 mM internal substrates,
+    none and legend / Palmieri et al., p. 474, Figure 3, and p. 475, section 3.3,
+    carnitine exchange
+  snapshot_sha256: 4747ccb7b589729508b201aa76c66b8fc2f616232aaadb4bb8f776a36eae24a1
+  support: supports
+  summary: The filled circles show loss of intraliposomal tritiated carnitine after
+    addition of external L-acetylcarnitine. The reported rate was 1,612 counts/min/min
+    with 0.2 mM acetylcarnitine versus 112 with buffer. Slow efflux persisted without
+    external substrate. Uptake of external tritiated carnitine was 8,890 with internal
+    L-carnitine, 6,446 with L-acetylcarnitine, 6,090 with L-propionylcarnitine and
+    83 without internal substrate, in µmol per 15 min per g protein. The stereoisomer
+    mixtures have separate rows. With 20 mM internal carnitine, the mean apparent
+    Km for external carnitine was 1.9 ± 0.2 mM across ten experiments. Acetylcarnitine
+    and propionylcarnitine competed with carnitine uptake, with Ki values of 1.5 ±
+    0.2 and 2.0 ± 0.1 mM. These are inhibition constants, not transport Km values
+    for the esters.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: cat2-reverse-equation
+  kind: database
+  reference: RHEA:21136
+  locator: Rhea 142 RDF, rh:21138 rh:substrates rh:21136_R and rh:products rh:21136_L.
+    Master rh:21136 rh:directionalReaction rh:21138.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  summary: The approved reaction uses master 21136 from side R to side L. Its equation
+    is O-acetyl-(R)-carnitine + CoA => (R)-carnitine + acetyl-CoA.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: yat2-study-translations
+  kind: primary_source
+  reference: DOI:10.1128/mBio.00520-16
+  locator: Table S3, first two data rows, complete inserts and underlined open reading
+    frames
+  snapshot_sha256: c9e315cdc6dc06017a9bf6d2bf7f7b380a20c453853dd4e08bd9acb3806ae4af
+  support: supports
+  summary: The two 4,247-base inserts differ only at coding base 173. Each underlined
+    coding region translates to 923 residues and a stop. The substitutions relative
+    to S288C are shared except for the proline-to-arginine change at position 58 in
+    the second protein.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: peroxisome-exit-screen
+  kind: primary_source
+  reference: PMID:10545096
+  locator: Van Roermund et al., chapter 4 reprint, p. 57, Discussion, paragraph following
+    the CAC name / Van Roermund et al., chapter 4 reprint, pp. 54 and 56, Figure 8A,
+    BJ1991 series / Van Roermund et al., chapter 4 reprint, pp. 54 and 58, Figure
+    5 and epitope tagging
+  snapshot_sha256: 1902dac28d4df95f5ce0e766e4e7ea20b7722bd05be3d1e2a34ec08c1824b2fb
+  support: supports
+  summary: The screen did not identify a separate acetylcarnitine exporter in the
+    peroxisomal membrane. The authors consider permeability, redundancy and dual targeting.
+    The location of the tagged carrier did not support the dual-targeting explanation.
+    Uptake of L-[1-¹⁴C]carnitine was nearly abolished in agp2 cells and restored by
+    AGP2. The wild type carrying the plasmid also showed increased uptake. The assay
+    measured whole cells. Immunogold labeled the plasma membrane and ER in oleate-induced
+    cells expressing Agp2 with a C-terminal HA tag from a single-copy plasmid. The
+    text also reports vacuolar labeling. The tagged plasmid complemented the growth
+    defect.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: crc1-inward-exchange
+  kind: database
+  reference: RHEA:49926
+  locator: Rhea RDF, 49926 substrates 49924_R, products 49924_L. Each side has two
+    contains1 entries with locations for compounds 4231 and 8726.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  summary: The class equation exchanges one external O-acyl-(R)-carnitine for one
+    internal (R)-carnitine. It specifies the formal ratio. The acetyl group, organelle
+    and carrier identity require separate evidence.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: crc1-deposited-translation
+  kind: database
+  reference: NCBIProtein:CAB64359.1
+  locator: AJ250124.1, RN [2] RX PUBMED, FT source 1..984, FT CDS /gene, /protein_id,
+    /translation and /db_xref
+  snapshot_sha256: 692bcc7fe5a068386b52bbe1597c450931802a68859e397553f7333ad748c1bb
+  support: supports
+  summary: The record links PMID 10622748 to SEY6210 genomic DNA. Its crc1 translation
+    CAB64359.1 matches Q12289 at all 327 positions and contains both reported peptides.
+    This checks the deposited sequence. It does not substitute for sequencing the
+    entire tagged preparation.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: acetylcarnitine-identity
+  kind: database
+  reference: CHEBI:57589
+  locator: 'OLS4 term, #/obo_id, #/label, #/description/0 and #/annotation/generalized_empirical_formula/0'
+  snapshot_sha256: 60d54d98e98e70f5d345f5aee2a347d7011c32a16e055fe2558961f52b015dc7
+  support: supports
+  summary: CHEBI:57589 is the acetyl member of the O-acyl-L-carnitine class and has
+    formula C9H17NO4. This identifies the specific ester represented in the generic
+    exchange reaction.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: hnm1-transport-phenotype
+  kind: database
+  reference: UniProtKB:P19807
+  locator: '#/uniProtKBCrossReferences/38'
+  snapshot_sha256: 3afe34c985cc2dace35e690e7d0a9899cdfd076eaebca09c77ca4c6bcface009
+  support: supports
+  summary: SGD assigns GO:1901235 to Hnm1 from the mutant phenotype in PMID 23755272.
+    The annotation and Figure 3B describe the same evidence.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: agp2-transport-regulation
+  kind: database
+  reference: UniProtKB:P38090
+  locator: '#/uniProtKBCrossReferences/40'
+  snapshot_sha256: 680240bdd2e8a1e1cf4349104e5242b937e0ecb287b3284383708a2534657f88
+  support: supports
+  summary: The SGD mutant-phenotype cross-reference assigns positive regulation of
+    carnitine transport to Agp2 on the basis of PMID 23755272.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: carnitine-uptake-definition
+  kind: database
+  reference: GO:1901235
+  locator: '#/results/0/definition/text, #/results/0/aspect and #/results/0/children'
+  snapshot_sha256: 6ab63bd72adc891fdb866de89cd0d0965e74daab93b7c1130331f6a8fbe2df40
+  support: supports
+  summary: The molecular function moves (R)-carnitine across a membrane. The antiporter
+    GO:0005476 is a narrower child term. The broad definition specifies neither coupling
+    nor direction.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: hnm1-agp2-deletion-comparison
+  kind: primary_source
+  reference: PMID:23755272
+  locator: PMC3670898, Results s3c, text and Figure 3B / PMC3670898, Results s3c,
+    Figure 3A and s3d, Figure 4
+  snapshot_sha256: 565a8f81e346efb8b60545ea63a4b953d422b2cf9f8426555152e950cbc0dacb
+  support: supports
+  summary: Loss of HNM1 reduced the velocity of carnitine uptake by 40–50% relative
+    to the parent. The authors report complete deficiency in agp2Δ. Hnm1 alone does
+    not account for the Agp2-dependent signal. HNM1 transcript was barely detectable
+    in agp2Δ while ACT1 remained comparable. Multiplex expression analysis also found
+    lower HNM1 expression. This supports an indirect contribution of Agp2 to uptake.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: agp2-osmotic-context
+  kind: primary_source
+  reference: PMID:12132580
+  locator: '#/resultList/result/0/abstractText, AGP2 and uptake responses to NaCl'
+  snapshot_sha256: 837e541df9b3be59d39b99783f3cd03749839a2091adfb76208c057649eb2a23
+  support: supports
+  summary: The authors report reduced AGP2 expression under osmotic stress and reduced
+    carnitine uptake with NaCl. This cellular response does not identify a coupled
+    ion or an isolated transport protein.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: uptake-tracer-panel
+  kind: primary_source
+  reference: DOI:10.1371/journal.pone.0065717.g003
+  locator: Figure 3B, filled circles, inverted triangles and open circles, 0–20 minutes
+  snapshot_sha256: b8ed8d9099d69c85dd8c84b2d746f0f4a76694352b915c471f07fbc21c97443f
+  support: supports
+  summary: The parent and hnm1Δ traces separate by the first sampled interval after
+    zero. At 20 minutes the hnm1Δ signal is approximately half the parental signal.
+    The agp2Δ trace stays near baseline throughout.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: hnm1-reporter-control
+  kind: primary_source
+  reference: PMID:24187140
+  locator: PMC3861658, Tables 1 and 2, PMY764, HNM1 and HNM1-GFP rows, Results sec16
+  snapshot_sha256: 106b376eb710c4050fbc703b5df69660edcd01f1fbb01252517fb1be2178d5ec
+  support: supports
+  summary: The study identifies the C-terminal Hnm1-GFP fusion at the chromosomal
+    locus. The BY4741 strain list includes PMY764. Choline uptake was 10.1 ± 0.2 with
+    untagged Hnm1 and 11.1 ± 0.2 with Hnm1-GFP, in pmol per minute per million cells.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: cat2-proximity-scoring
+  kind: primary_source
+  reference: PMID:38377076
+  locator: PMC10906886, Methods, quantification of microscopic data, paragraph on
+    genotype masking
+  snapshot_sha256: 664c3939108390004216ee4ad741468e4c02b52204b935057acf2a8619260abf
+  support: supports
+  summary: Scoring was blind to genotype. A peroxisome was classified as mitochondria-associated
+    if the two marker signals had no black pixels between them. This criterion measures
+    spatial association. It cannot identify a membrane-binding pair or a transported
+    molecule.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: cat2-carbon-dependent-abundance
+  kind: primary_source
+  reference: PMID:41686312
+  locator: PMC12904895, Table 1, YML042W and Results Par34
+  snapshot_sha256: 34528871c1d47cb9f5e7a96f1a85e86f2739046c3d9a742c739e1c5dc9c804a5
+  support: supports
+  summary: The estimates for Cat2 were 37,451 ± 5,498 copies per cell on oleate and
+    2,574 ± 2,130 on glucose, a reported 14.5-fold ratio. The calculation covers whole
+    cells and cannot assign copies to either form.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: cat2-proximity-comparison
+  kind: primary_source
+  reference: DOI:10.1371/journal.pbio.3002508
+  locator: g002.jpg Figure 2C and S1 Data, s027.xlsx, sheets 2C(up) and 2C(down),
+    A2:C31 / S2 Figure, s002.tif, panel C upper left and S1 Raw Images, s028.pdf p.
+    4, blot 8 / g002.jpg Figure 2G and S1 Data, s027.xlsx, 2G!A2:C46
+  snapshot_sha256: a57a5d2c4e305ada94d303584270ddcb992c1ab60135808c387854cedc4dc262
+  support: supports
+  summary: With Cat2-RFP-HA versus Cat2-RFP-HA-PTS the mean fractions of mitochondria-associated
+    peroxisomes were 0.618 and 0.807. Mean peroxisome counts per cell were 4.48 and
+    3.28. Each comparison has three groups of five images. The reported p values are
+    0.019 and 0.004. Endogenously tagged Cat2-3×Myc-PTS appears in early Por1-rich
+    fractions and later fractions that contain Ant1-YFP. The gradient supports dual
+    distribution. It does not distinguish the inner membrane from the mitochondrial
+    matrix. Control, Cat2-3×Myc-PTS and Pxp2-3×Myc-PTS gave mean fractions of 0.546,
+    0.589 and 0.629. The Cat2 comparison with control is marked nonsignificant. The
+    p = 0.0069 bracket compares Pxp2 with control.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: contact-site-scope
+  kind: database
+  reference: GO:0160189
+  locator: '#/results/0/definition/text and #/results/0/aspect'
+  snapshot_sha256: 93b9bb8ec553f6ecd91cab387f16ce3b593a25f4c264b371b0ad478adcb3f66e
+  support: supports
+  summary: The peroxisomal–mitochondrial contact site is defined at the peroxisomal
+    and outer mitochondrial membranes. The assay uses organelle markers and does not
+    resolve the membrane gap.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: tether-requirement
+  kind: database
+  reference: GO:0160190
+  locator: '#/results/0/definition/text and #/results/0/aspect'
+  snapshot_sha256: 7382fd57d7e491699ae621567d85d261ee67ffe5f25aad603aa9efe1096cb0b0
+  support: supports
+  summary: This molecular function requires binding that brings the two membranes
+    together. A change in the fraction of neighboring peroxisomes does not alone establish
+    that function.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: oleate-fractions
+  kind: primary_source
+  reference: PMID:8405946
+  locator: '#/resultList/result/0/abstractText, carbon-source comparison and fractionation'
+  snapshot_sha256: 28026b75f2126e5f784d8356a5b17d2e9a263bbc4d0c102444f06964dc348318
+  support: supports
+  summary: Activity was tenfold higher on oleic acid than on glucose. Peroxisomal,
+    mitochondrial and cytosolic fractions all had activity on oleic acid. The study
+    does not assign a single gene to the three fractions.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: mitochondrial-matrix-preparation
+  kind: primary_source
+  reference: PMID:1892891
+  locator: '#/resultList/result/0/abstractText, subcellular distribution'
+  snapshot_sha256: 1caafd9bba7106ef5409d23c0bc4e84a37aaee03d6a10764403f7242236c620a
+  support: supports
+  summary: The authors placed about 80% of the measured enzyme in mitochondria and
+    localized mitochondrial activity to the matrix. This supports a matrix pool. It
+    does not establish attachment to the inner membrane or identify a sequence.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: octanoate-products
+  kind: primary_source
+  reference: PMID:29720625
+  locator: PMC5932058, Figure 5c–d and Results Par38–39
+  snapshot_sha256: 5de89a141d1d73dfff8248cad35d7f77b723b2c6291276b16ef669d987f9dcb1
+  support: supports
+  summary: With the contact reporter, Pex34 overexpression increased the share of
+    label recovered as CO₂. Loss of CIT2 returned it near baseline. Loss of CAT2 partially
+    reduced the increase. The stacked bars show relative distribution, without an
+    absolute interorganellar transfer rate.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: acetylcarnitine-pool-scope
+  kind: primary_source
+  reference: PMID:41612055
+  locator: Košir et al., pp. 3–7, Data analysis, carnitine Results and Figure 2b,
+    d–e
+  snapshot_sha256: c2407e25a3d41a610aab914663833ef903a0201cf757299911f40777a4fd9ee1
+  support: supports
+  summary: The pex3 to wild-type abundance ratios were 0.69 for carnitine and 1.13
+    for acetylcarnitine. The latter is below the study’s absolute log₂ effect-size
+    threshold of 0.2. The acetate-grown cell pools do not report membrane transport
+    or a specific reaction rate.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: crc1-exchange-class
+  kind: database
+  reference: GO:0005476
+  locator: '#/results/0/definition/text and xrefs, RHEA 49924'
+  snapshot_sha256: 6036b51e1d0a4c5693a56bd15c62266b59bd6fc943936cb639f699eebd80cef5
+  support: supports
+  summary: GO specifies exchange with an acylcarnitine class between the cytoplasmic
+    and mitochondrial sides. Rhea gives the class stoichiometry. Crc1 experiments
+    identify acetylcarnitine as a substrate.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: shuttle-directions
+  kind: database
+  reference: https://ftp.expasy.org/databases/rhea/tsv/rhea-directions.tsv
+  locator: Rhea 142 direction table, masters 21136 and 49924, columns RHEA_ID_LR and
+    RHEA_ID_RL.
+  snapshot_sha256: deae1911da372c70ee8fc97992809c7923e63b288a8702fc4396edcb2633fb04
+  support: supports
+  summary: Ester formation uses 21137 and the matrix model uses 21138. Inward transport
+    of the acylcarnitine follows 49926. Stoichiometry and direction are formal properties
+    of the selected equations.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: hnm1-surface-images
+  kind: primary_source
+  reference: https://cdn.ncbi.nlm.nih.gov/pmc/blobs/4e3f/3861658/a41a51810189/zbc0021470440002.jpg
+  locator: PMC3861658 Figure 2B, Hnm1-GFP images over 0–90 minutes.
+  snapshot_sha256: 7f5edf4f5428e3ce0113e71d3ce80cf7acb3f40b4f1b7b51933b380ec24d7fbb
+  support: supports
+  summary: The surface signal decreases with choline. It is retained in the inhibitor
+    comparison. These images establish plasma membrane localization in a choline experiment.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: pex34-product-figure
+  kind: primary_source
+  reference: https://pmc-oa-opendata.s3.amazonaws.com/PMC5932058.1/41467_2018_3957_Fig5_HTML.jpg
+  locator: PMC5932058 Figure 5d, stacked columns for the contact reporter and Pex34
+    comparisons.
+  snapshot_sha256: eee9cf6b489241e0583eefee45c693905838397044664cee00fa3f7bdbbcb3c0
+  support: supports
+  summary: The carbon dioxide share rises from about 27% to 54% with Pex34 overexpression.
+    The cit2 and cat2 comparisons give about 26% and 36%, respectively. These are
+    approximate fractions of recovered products.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: peroxisome-position-scope
+  kind: database
+  reference: GO:0060151
+  locator: 'QuickGO, GO:0060151, #/results/0/definition/text and aspect.'
+  snapshot_sha256: 4dba1ba091df7f6bf1639d46aeee4c055db1f5900d543be63cab14ab1101f540
+  support: supports
+  summary: This biological process includes maintaining the position of the organelle.
+    The measured proximity phenotype does not by itself establish direct binding between
+    membranes.
+  accessed_at: '2026-12-19T15:28:06.201766Z'
+- evidence_id: cat-target-termini
+  kind: primary_source
+  reference: PMID:7628448
+  locator: Figure 3A–D and legend, p. 3475. Compare the activity measurements in Table
+    I on p. 3474. / Elgersma et al., pp. 3474–3475, Table I, ΔN-CAT-ΔC and Figure
+    3 legend
+  snapshot_sha256: e836da6e3b34f6b031da646831a6dcf8ef68edabdf94045f6eadfb3f0082767b
+  support: supports
+  summary: Under the same CTA1 promoter, retention of the N terminus gave a mitochondrial
+    activity peak with or without AKL. Removing the N terminus gave a peroxisomal
+    peak with or without AKL. Total activities differed across these four preparations.
+    The double truncation was expressed from the CTA1 promoter in ycat. It retained
+    3,350 nmol/min/mg total activity. The panel D peak represents activity of a modified
+    protein rather than the distribution of a wild-type isoform.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-sequence
+  kind: database
+  reference: UniProtKB:P32796
+  locator: '#/sequence/value, positions 661–670. Compare the second AUG at residue
+    23 and the terminal motif at 668–670. / #/comments/4/isoforms/1, #/features/10,
+    #/sequence/value / /genes/0, /organism/taxonId and /uniProtKBCrossReferences/18
+    / #/features/2, #/sequence/value'
+  snapshot_sha256: 717133392614b96c97f4865e363465aeec8ca1c60da21a65ef63b7222135a7e6
+  support: supports
+  summary: The last ten residues of the reference Cat2 are ENENKRKAKL. The peroxisomal
+    isoform annotation removes the N-terminal 22 residues and retains this sequence.
+    The last nine residues match the native portion of both binding probes. The peroxisomal
+    isoform P32796-2 lacks residues 1–22. The next methionine is residue 23 of the
+    displayed 670-residue sequence. The annotated event is alternative initiation.
+    The reviewed S288C CAT2 entry lists CAT and YCAT as synonyms, YML042W as the ordered
+    locus and SGD:S000004506 as the gene identifier. The microbody targeting motif
+    spans residues 668–670. The terminal twelve residues match the Cat2 sequence in
+    S1 Table of PMID 38377076 and end in AKL.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-acetate
+  kind: primary_source
+  reference: PMID:40012703
+  locator: Figure 2a–d and caption, p. 13, and Methods, pp. 23–26, on yeast cultures
+    and MS analysis. / Figure 2 legend on p. 13 and MS data analysis on p. 26. Compare
+    supplemental Table S1c, row 252.
+  snapshot_sha256: 66713a79a455653711d7725f222224599cd4d359e6aa5f744ce485ed15c17b47
+  support: supports
+  summary: The authors compared acetate-grown BY4741 cells with and without PEX3.
+    The RNA and protein data come from the same samples, with three biological replicates.
+    The 0.05 threshold in Table S1 is nominal. The reported nonzero Pex3 ratio reflects
+    data processing in the proteomics analysis. It does not supersede the absence
+    of Pex3 in the deletion blot. The measurements cover whole cells.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-group
+  kind: primary_source
+  reference: DOI:10.15698/mic2025.02.842
+  locator: Table S1a, B3075:E3075 and M3075:V3075, S1b, B4262:I4262, S1c, A3110:N3110
+    and S1d, row 3109.
+  snapshot_sha256: c30cde9ad3e2307a0686a3614d26f9ad7d35b8bdfcadcd33d9a93282c5f7908d
+  support: supports
+  summary: The Cat2 protein group contains P32796 and P32796-2. The pex3 to wild-type
+    protein ratio was 1.018 (P = 0.709) and the CAT2 transcript ratio was 0.970 (P
+    = 0.766). The assay combines both forms and does not establish equal abundance
+    in either compartment.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-copies
+  kind: primary_source
+  reference: PMID:41686312
+  locator: PMC12904895, Methods, Sec3, Sec4 and Sec8, and Results, Par13 / PMC12904895,
+    Table 1, YML042W and Results Par34 / Table 1, YDR244W row for Pex5, oleate and
+    glucose columns for mean and standard deviation.
+  snapshot_sha256: 34528871c1d47cb9f5e7a96f1a85e86f2739046c3d9a742c739e1c5dc9c804a5
+  support: supports
+  summary: BY4741 whole-cell lysates from four independent cultures per carbon source
+    were analyzed by LC–MS. The proteomic ruler estimates protein copies per cell.
+    Neither the organelle fraction nor the fraction of active protein was measured.
+    The estimates for Cat2 were 37,451 ± 5,498 copies per cell on oleate and 2,574
+    ± 2,130 on glucose, a reported 14.5-fold ratio. The calculation covers whole cells
+    and cannot assign copies to either form. The authors estimated 274 ± 54 copies
+    of Pex5 per cell on oleate and 49 ± 18 on glucose. These whole-cell estimates
+    do not resolve the peroxisomal fraction.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-model
+  kind: database
+  reference: gomodel:YeastPathways_PWY3O-4
+  locator: ./YeastPathways_PWY3O-4.json#/facts/21/annotations and /individuals/27/type.
+    Compare /facts/24 and /facts/10.
+  snapshot_sha256: 7a6999245e9265f2167d6e47c7565adb17433ad26611f1a877dc79564279523b
+  support: supports
+  summary: The model identifies carnitine as an input at fact 21. The annotations
+    provide a contributor, date and provider but no evidence link. The location in
+    fact 24 and the Yat2 assignment in fact 10 are separate computational claims.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-import
+  kind: primary_source
+  reference: PMID:7628448
+  locator: Table II, p. 3474, three columns for the two import controls and the doubly
+    truncated enzyme. / Elgersma et al., pp. 3474–3476, Table II, Figure 3D and Figure
+    5
+  snapshot_sha256: e836da6e3b34f6b031da646831a6dcf8ef68edabdf94045f6eadfb3f0082767b
+  support: supports
+  summary: In the pas10 ycat strain the organellar fraction contained 5–15% of both
+    the truncated Cat2 activity and the type 1 marker, but 50–70% of thiolase activity.
+    In pas7 ycat the thiolase value was 1–10% while truncated Cat2 retained the 40–60%
+    distribution seen in ycat. After removal of both targeting sequences the activity
+    peak still followed the peroxisomal marker. The organellar fraction contained
+    40–60% of activity in ycat and pas7 ycat, versus 5–15% in pas10 ycat. The PAS10
+    two-hybrid signal also persisted after AKL removal.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-library
+  kind: primary_source
+  reference: PMID:36122347
+  locator: Yeast library preparation and automated fluorescence microscopy, plasmid-borne
+    receptor alleles and N-terminal library. / Figure 4A, category 3, and panel E,
+    GFP-Cat2, Pex3-mCherry and merged columns.
+  snapshot_sha256: bd1fa2735e570da2205d22c420199da9eab3f4e6c202ccf54122de229e0a8790
+  support: supports
+  summary: The recipient lacked chromosomal PEX5 but expressed a receptor allele from
+    a plasmid. The Cat2 reporter placed GFP at its N terminus under a common promoter.
+    This design does not reproduce the native transcription starts or test the unmodified
+    mitochondrial targeting sequence. The authors scored Cat2 as peroxisomal with
+    wild-type Pex5 and with Pex5 S507D/S523D. Puncta overlapped the peroxisomal marker
+    in both comparisons and in the double alanine control. These images do not measure
+    an import rate.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-competition
+  kind: primary_source
+  reference: PMID:32817524
+  locator: Results introducing Figure 4, Figure 4A–B and Methods on genomic GFP-PTS1
+    fusions. / Figure 2C, discussion of targeting priority on both carbon sources,
+    and Figure 2D–F controls.
+  snapshot_sha256: 127d525711e0b010ed8f5616d055789dedfb4d39a183027c8b8aede9d9a63c6d
+  support: supports
+  summary: GFP with the last ten Cat2 residues retained efficient peroxisomal targeting
+    under strong mCherry-SKL competition in glucose. The analogous Mdh3 fusion lost
+    that advantage. This is a test of sufficiency in a reporter. The authors classify
+    Cat2 as retaining targeting under competition on glucose and oleate. The sedimentation
+    controls in Figure 2 compare four other cargoes. They do not quantify the distribution
+    of Cat2.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-affinity
+  kind: primary_source
+  reference: PMID:32817524
+  locator: Fluorescence Anisotropy methods, fluorescent Cat2 sequence. Compare the
+    ten-residue description in the Results. / Figure 4C caption and Results on binding
+    to full-length yeast Pex5.
+  snapshot_sha256: 127d525711e0b010ed8f5616d055789dedfb4d39a183027c8b8aede9d9a63c6d
+  support: supports
+  summary: The listed Cat2 probe is FITC-YNENKRKAKL. Its tyrosine is an addition for
+    concentration measurements, leaving nine native residues. The authors describe
+    three independent experiments and a one-site fit. The fitted dissociation constant
+    for the Cat2 peptide was 49.94 ± 4.1 nM. The mCherry-SKL peptide gave 9,844 ±
+    1,177 nM. These values describe labeled peptides in vitro.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-crc1
+  kind: primary_source
+  reference: DOI:10.15698/mic2025.02.842
+  locator: Table S1a, B2870:E2870 and M2870:V2870, S1b, B4732:I4732 and S1c, A2902:N2902.
+  snapshot_sha256: c30cde9ad3e2307a0686a3614d26f9ad7d35b8bdfcadcd33d9a93282c5f7908d
+  support: supports
+  summary: Crc1 protein and CRC1 RNA ratios in the pex3 comparison were 1.027 (P =
+    0.647) and 0.982 (P = 0.861). Whole-cell abundance of the carrier provides no
+    estimate of the rate or direction of acetylcarnitine exchange.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-exchange
+  kind: database
+  reference: RHEA:49926
+  locator: Rhea 142, 49926 substrates 49924_R and products 49924_L. Participant_49924_compound_8726_out,
+    Participant_49924_compound_8726_in and both 4231 participants.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  summary: The approved reaction moves CHEBI:75659 inward while CHEBI:16347 moves
+    outward. Each side has one copy of each species. The generic ester has formula
+    C8H14NO4R. With a methyl substituent the neutral formula becomes C9H17NO4, matching
+    the acetyl ester.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-yat1
+  kind: primary_source
+  reference: DOI:10.15698/mic2025.02.842
+  locator: Table S1a, B331:E331 and M331:V331, S1b, B972:I972 and S1c, A334:N334.
+  snapshot_sha256: c30cde9ad3e2307a0686a3614d26f9ad7d35b8bdfcadcd33d9a93282c5f7908d
+  support: supports
+  summary: The YAR035W row gives a Yat1 protein ratio of 0.876 (nominal P = 0.037)
+    and YAT1 RNA ratio of 0.794 (P = 0.136) for pex3 relative to wild type. The protein
+    change was small. The study did not separate the two faces of either mitochondrial
+    membrane.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-yat2
+  kind: primary_source
+  reference: DOI:10.15698/mic2025.02.842
+  locator: Table S1a, B1344:E1344 and M1344:V1344, S1b, B1706:I1706 and S1c, A1359:N1359.
+  snapshot_sha256: c30cde9ad3e2307a0686a3614d26f9ad7d35b8bdfcadcd33d9a93282c5f7908d
+  support: supports
+  summary: P40017 was detected in the acetate comparison. The Yat2 protein ratio was
+    0.943 (P = 0.220) and YAT2 RNA ratio was 0.881 (P = 0.265) for pex3 relative to
+    wild type. Presence of the protein in cells is distinct from measurable turnover.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-gene
+  kind: database
+  reference: Entrez:852803
+  locator: Gene-track_geneid, Gene-ref_locus, Gene-ref_locus-tag, Gene-ref_db, Org-ref_db
+    and RefSeq Gene-commentary accessions.
+  snapshot_sha256: ed1c6134cb4885ac01d4cb56cfed93d97de095867b1e818e23dcd0cbf47a3963
+  support: supports
+  summary: The HNM1 locus of S288C is YGL077C, NCBI Gene 852803 and SGD:S000003045.
+    The record links NM_001180942.1 and NP_011438.1 to this locus. The species and
+    strain assignment uses taxon 559292.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-hnm1
+  kind: database
+  reference: UniProtKB:P19807
+  locator: '#/genes/0 and #/uniProtKBCrossReferences/5, 20 and 23. Compare NCBI Gene
+    852803. / #/organism/taxonId, #/genes/0, #/sequence/length, #/uniProtKBCrossReferences/20,
+    #/uniProtKBCrossReferences/23'
+  snapshot_sha256: 3afe34c985cc2dace35e690e7d0a9899cdfd076eaebca09c77ca4c6bcface009
+  support: supports
+  summary: The reviewed Hnm1 entry links the protein to the same HNM1 gene, SGD identifier,
+    RefSeq protein and mRNA. The reference sequence identifies the gene product. Transcript
+    measurements and protein activity remain separate observations. HNM1 maps to YGL077C,
+    SGD:S000003045 and GeneID 852803 in the reviewed S288C record. The reference chain
+    has 563 residues. Deletion phenotypes do not verify the full sequence of a different
+    strain or a plasmid product.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-uptake
+  kind: primary_source
+  reference: PMID:23755272
+  locator: PMC3670898, Results s3c, Figure 3A and s3d, Figure 4 / PMC3670898, Results
+    s3c, text and Figure 3B / PMC3670898, Methods s2a, Table 1, BY4741 parent, agp2Δ
+    and hnm1Δ rows
+  snapshot_sha256: 565a8f81e346efb8b60545ea63a4b953d422b2cf9f8426555152e950cbc0dacb
+  support: supports
+  summary: HNM1 transcript was barely detectable in agp2Δ while ACT1 remained comparable.
+    Multiplex expression analysis also found lower HNM1 expression. This supports
+    an indirect contribution of Agp2 to uptake. Loss of HNM1 reduced the velocity
+    of carnitine uptake by 40–50% relative to the parent. The authors report complete
+    deficiency in agp2Δ. Hnm1 alone does not account for the Agp2-dependent signal.
+    The hnm1Δ strain carries a KANMX replacement in BY4741. The table lists URA3 and
+    KANMX versions of agp2Δ. The uptake figure does not specify which AGP2 replacement
+    it used.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-bands
+  kind: primary_source
+  reference: DOI:10.1371/journal.pone.0065717.g003
+  locator: Figure 3A, HNM1 and ACT1 lanes. Compare Figure 3B, parental and single-deletion
+    time courses.
+  snapshot_sha256: b8ed8d9099d69c85dd8c84b2d746f0f4a76694352b915c471f07fbc21c97443f
+  support: supports
+  summary: The 643 bp HNM1 product was faint in the agp2 lane compared with the parent.
+    Both lanes retained the 375 bp ACT1 product. In the uptake panel the hnm1 strain
+    retained activity above the agp2 trace.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-transcripts
+  kind: primary_source
+  reference: PMID:23755272
+  locator: PMC3670898, Results s3d, paragraph on multiplex measurements, Figure 4
+    and Discussion of the proposed model in Figure 7. / Results, first paragraph after
+    Figure 3, three microarray experiments and transporter gene cluster. / PMC3670898,
+    Discussion, proposed model accompanying Figure 7
+  snapshot_sha256: 565a8f81e346efb8b60545ea63a4b953d422b2cf9f8426555152e950cbc0dacb
+  support: supports
+  summary: The multiplex analysis compared 24 genes. HNM1 was among those with lower
+    expression in agp2 cells. The authors report no such response for ACT1, FES1,
+    AGP1, PDR13 or ZOU1. They leave the upstream ligand unresolved. The AGP2 deletion
+    affected many transcripts including other membrane transporters. The HNM1 response
+    does not imply direct promoter recognition or identify a carnitine-specific signal.
+    The authors propose regulation through HNM1 expression. They leave the activating
+    ligand uncertain. The expression response cannot distinguish all additional routes
+    of Agp2-dependent uptake.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-pas10
+  kind: database
+  reference: UniProtKB:P35056
+  locator: '#/genes/0/geneName, #/genes/0/synonyms/0 and #/uniProtKBCrossReferences/25
+    / #/primaryAccession, #/organism/taxonId, #/genes/0, #/uniProtKBCrossReferences/25
+    and #/sequence/length / #/comments/0/texts/0 and #/sequence/value'
+  snapshot_sha256: 7aa6d30f5f32e55b27ed8dd8ecc136e9cc9959386abaf3947ea55b12a839ed70
+  support: supports
+  summary: PAS10 is an earlier symbol for PEX5 at YDR244W. The reviewed yeast entry
+    links the gene to SGD:S000002652. The reviewed S288C entry for Pex5 links YDR244W
+    to SGD:S000002652. Its reference protein contains 612 residues. Pex5 is a receptor
+    for proteins with a C-terminal type 1 targeting signal. The S288C sequence has
+    serine at positions 507 and 523. This annotation does not identify which possible
+    cargoes bind directly.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-hybrid
+  kind: primary_source
+  reference: PMID:7628448
+  locator: Figure 5 and legend, p. 3476, both GAL4 fusions and the two single-insert
+    controls. See also Results on p. 3475.
+  snapshot_sha256: e836da6e3b34f6b031da646831a6dcf8ef68edabdf94045f6eadfb3f0082767b
+  support: supports
+  summary: The PAS10 activation-domain fusion gave a positive reporter with either
+    N-terminally truncated Cat2 bait in PCY2, including the one lacking AKL. The two
+    displayed single-insert controls were negative. The experiment does not locate
+    the additional recognition site.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-loss
+  kind: primary_source
+  reference: PMID:38377076
+  locator: Results on deletion of PEX5, Figure 3A–D and legend. Compare the Pxp2 comparison
+    in panel C.
+  snapshot_sha256: 664c3939108390004216ee4ad741468e4c02b52204b935057acf2a8619260abf
+  support: supports
+  summary: Deleting PEX5 lowered the fraction of peroxisomes near mitochondria while
+    increasing the number of peroxisomes per cell. The Pex3-GFP comparison tests general
+    organelle positioning without selectively removing Cat2.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-counts
+  kind: primary_source
+  reference: DOI:10.1371/journal.pbio.3002508
+  locator: S1 Data, s027.xlsx, sheets 3B and 3D, A2:C16 and A17:C31. Figure 3B and
+    D, three experiment labels. / S4 Table, s026.xlsx, S. cerevisiae rows 68–69, and
+    Figure 3A.
+  snapshot_sha256: a57a5d2c4e305ada94d303584270ddcb992c1ab60135808c387854cedc4dc262
+  support: supports
+  summary: The mean proximity fraction was 0.596 in controls and 0.472 with PEX5 deleted.
+    Mean peroxisome counts rose from 3.48 to 5.69 per cell. Each estimate averages
+    the three experiment means with five values per experiment. The BY4741 derivatives
+    YEB552 and YEB554 carry Pex3-GFP and a red Tim50 marker. YEB554 also has a PEX5
+    disruption. Pex3 is the reporter in this comparison.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-depletion
+  kind: primary_source
+  reference: PMID:38377076
+  locator: Figure 3E–G and legend, Results on rapid Pex13 depletion. / PMC10906886,
+    Results, Pex13 depletion, Figures 3F–I and S5
+  snapshot_sha256: 664c3939108390004216ee4ad741468e4c02b52204b935057acf2a8619260abf
+  support: supports
+  summary: The tagged Pex13 signal fell after auxin treatment while Por1 remained
+    visible. The red matrix reporter became more diffuse. Matrix targeting was still
+    visible in the tagged strain before depletion. Pex13 depletion reduced the fraction
+    of peroxisomes near mitochondria in the presence and absence of overexpressed
+    Cat2. This effect implicates the import system and does not selectively test binding
+    by Cat2.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-tag
+  kind: primary_source
+  reference: DOI:10.1371/journal.pbio.3002508
+  locator: S4 Table, s026.xlsx, S. cerevisiae row 38, Plamids row 47, and Figure 3E–I.
+    / S1 Data, s027.xlsx, 3G, A2:D49, four groups of three experiments with four values
+    each. Figure 3G, Ant1-YFP and RFP-PTS.
+  snapshot_sha256: a57a5d2c4e305ada94d303584270ddcb992c1ab60135808c387854cedc4dc262
+  support: supports
+  summary: YEB163 carries the Pex13 degron and HA tag with Ant1-YFP and Tim50-CFP
+    in a BY4741 background. Panel I adds Cat2-RFP-HA-PTS to the comparison shown in
+    H. Mean reporter correlation with the peroxisome marker was 0.326 without auxin
+    and 0.173 with auxin in the Pex13-tagged cells. The control means were 0.560 and
+    0.575, respectively. The reporter is a general import control.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-proximity
+  kind: primary_source
+  reference: DOI:10.1371/journal.pbio.3002508
+  locator: S1 Data, s027.xlsx, sheets 3H, 3I and S5C, columns A–E, treated rows 2–16,
+    32–46 and 62–76. See Figures 3H–I and S5C. / S1 Data, s027.xlsx, sheets 3H, 3I
+    and S5C, columns A–C in rows 27–31, 57–61 and 87–91.
+  snapshot_sha256: a57a5d2c4e305ada94d303584270ddcb992c1ab60135808c387854cedc4dc262
+  support: supports
+  summary: Without the Cat2 reporter, mean proximity fractions at zero, two and four
+    hours of Pex13 depletion were 0.649, 0.438 and 0.467. With the reporter they were
+    0.810, 0.527 and 0.565. The treated control carrying the reporter without the
+    degron gave 0.796, 0.764 and 0.741. Each value averages three experiment means.
+    For four hours without auxin, five entries carry replicate label 1 and ten carry
+    label 3. None has label 2. These rows were excluded from the recalculated time
+    series.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-background
+  kind: primary_source
+  reference: DOI:10.1371/journal.pbio.3002508
+  locator: S4 Table, s026.xlsx, S. cerevisiae row 18 and Plamids rows 46–47. Compare
+    Figure 6D and S11A Figure. / S1 Table, s023.xlsx, Tabelle1 row 3, S4 Table, s026.xlsx,
+    S. cerevisiae rows 30–31 and Plamids rows 46–47
+  snapshot_sha256: a57a5d2c4e305ada94d303584270ddcb992c1ab60135808c387854cedc4dc262
+  support: supports
+  summary: YTS364 has the mdm10 disruption and Ant1-YFP and Tim50-CFP markers in a
+    BY4741 background. The plasmid table distinguishes the TEF1-driven Cat2-RFP-HA-PTS
+    reporter from Cat2-RFP-HA without the terminal signal. The YML042W entry ends
+    in AKL. The BY4741 list distinguishes chromosomal Cat2-3×Myc-PTS in YTS563 from
+    TEF1-driven expression in YTS567. The separate RFP-HA comparison uses pJH12 without
+    exposed PTS and pJH11 with it.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-assembly
+  kind: database
+  reference: UniProtKB:P18409
+  locator: '#/comments/0/texts/0 and #/comments/3'
+  snapshot_sha256: a9321f47bd4dbd775ce916f4058014f9741d3132388ed58356510911a576bef6
+  support: supports
+  summary: The reviewed Mdm10 entry describes functions in ERMES and in assembly of
+    the mitochondrial import machinery. An effect of MDM10 loss on Cat2 distribution
+    need not involve a direct interaction with Cat2.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-shift
+  kind: primary_source
+  reference: PMID:38377076
+  locator: Figure 6D legend and Results on competing targeting signals, comparison
+    with Figures 6E–G. / PMC10906886, Figure 6D and accompanying Results, Cat2 versus
+    Pxp2 localization
+  snapshot_sha256: 664c3939108390004216ee4ad741468e4c02b52204b935057acf2a8619260abf
+  support: supports
+  summary: The figure identifies Cat2-RFP-HA-PTS as the reporter, shortened to Cat2-RFP-PTS
+    in the text. The other reporters in panel E showed reduced mitochondrial targeting
+    with preserved peroxisomal targeting. The effect on Cat2 therefore does not describe
+    every dual-targeted protein. In mdm10 deletion cells, the authors observed mitochondrial
+    retention of the tagged Cat2 reporter and reduced peroxisomal targeting. Their
+    quantification of Pxp2 foci in Figure 6G concerns a different protein.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-images
+  kind: primary_source
+  reference: DOI:10.1371/journal.pbio.3002508
+  locator: Figure 6D and S11A Figure, control and mdm10 rows. Compare Figure 6G and
+    the S1 Data sheet names. / g006.jpg Figure 6D and s011.tif S11A, control and Δmdm10
+    rows
+  snapshot_sha256: a57a5d2c4e305ada94d303584270ddcb992c1ab60135808c387854cedc4dc262
+  support: supports
+  summary: The comparisons show red Cat2 fluorescence relative to Ant1 and Tim50.
+    Sheet 6G reports Pxp2 measurements. The spreadsheet contains no sheet 6D with
+    a quantitative Cat2 comparison. Cat2-RFP-HA-PTS shows less overlap with Ant1-YFP
+    in the deletion images. The mitochondrial pattern remains visible. The images
+    give a qualitative comparison without a counted Cat2 import rate.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-scoring
+  kind: primary_source
+  reference: PMID:38377076
+  locator: PMC10906886, Methods, quantification of microscopic data, paragraph on
+    genotype masking
+  snapshot_sha256: 664c3939108390004216ee4ad741468e4c02b52204b935057acf2a8619260abf
+  support: supports
+  summary: Scoring was blind to genotype. A peroxisome was classified as mitochondria-associated
+    if the two marker signals had no black pixels between them. This criterion measures
+    spatial association. It cannot identify a membrane-binding pair or a transported
+    molecule.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-site
+  kind: database
+  reference: GO:0160189
+  locator: '#/results/0/definition/text and #/results/0/aspect'
+  snapshot_sha256: 93b9bb8ec553f6ecd91cab387f16ce3b593a25f4c264b371b0ad478adcb3f66e
+  support: supports
+  summary: The peroxisomal–mitochondrial contact site is defined at the peroxisomal
+    and outer mitochondrial membranes. The assay uses organelle markers and does not
+    resolve the membrane gap.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-tether
+  kind: database
+  reference: GO:0160190
+  locator: '#/results/0/definition/text and #/results/0/aspect'
+  snapshot_sha256: 7382fd57d7e491699ae621567d85d261ee67ffe5f25aad603aa9efe1096cb0b0
+  support: supports
+  summary: This molecular function requires binding that brings the two membranes
+    together. A change in the fraction of neighboring peroxisomes does not alone establish
+    that function.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-query
+  kind: primary_source
+  reference: DOI:10.1515/hsz-2022-0168
+  locator: Table 5, p. 15, SC368 and the SWAT-GFP library. Compare the separate yMS4585
+    query.
+  snapshot_sha256: fa7978a845a481c8411fcb5be17fe7403583412fb44aec0d3c3b5a0a8885b4f5
+  support: supports
+  summary: The receptor screen combined the Pex3-mCherry marker with a yeast library
+    bearing N-terminal GFP. The separate GFP-Mdh3 deletion query is not a Cat2 test.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-probe
+  kind: primary_source
+  reference: PMID:36122347
+  locator: Figure 5A–D legend, Cat2 replicate count, and Methods on fluorescence anisotropy.
+    / Figure 5D, annotations on the blue and red curves. The Results round the wild-type
+    uncertainty to 11.3 nM.
+  snapshot_sha256: bd1fa2735e570da2205d22c420199da9eab3f4e6c202ccf54122de229e0a8790
+  support: supports
+  summary: The fluorescent Cat2 probe comprised an added tyrosine followed by NENKRKAKL.
+    The authors used a one-site fit and report three independent experiments for this
+    peptide. The substitutions in the receptor mimic charge and do not measure endogenous
+    phosphorylation. The fitted dissociation constant for the Cat2 probe rose from
+    115.7 ± 11.25 nM with wild-type Pex5 to 896.5 ± 195.1 nM with S507D/S523D. The
+    decrease in affinity did not correspond to a detectable targeting defect for this
+    reporter.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-docking
+  kind: database
+  reference: UniProtKB:P80667
+  locator: '#/comments/0/texts/0 and #/genes/0 / #/features/4 and #/sequence/length'
+  snapshot_sha256: a48ff06464c2ad4946bd2806b5b7d781f53a0a26f6e34a26ec8ea4aff2fe226b
+  support: supports
+  summary: The reviewed entry identifies Pex13, also called Pas20, as a component
+    of the matrix protein import machinery. Its function comment concerns proteins
+    bound to receptors, including Pex5. It does not assign a role in metabolite exchange.
+    The reference SH3 annotation covers residues 306–372 of 386. The fusion fragment
+    tested for receptor binding includes flanking sequence.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-fusions
+  kind: primary_source
+  reference: PMID:8858167
+  locator: Fusion constructs on p. 113, Results on p. 116 and Figure 8A and legend
+    on p. 120. / Figure 8C on p. 120, lanes 7–9, and Discussion on p. 119.
+  snapshot_sha256: 18d621415d0028e494c299811dc3ad31b9bb12f04e3501ba827f143af70c9614
+  support: supports
+  summary: The Pex13 fragment spanning residues 286–386 gave a two-hybrid signal with
+    Pex5. The Results and figure legend assign the DNA-binding and activation domains
+    to opposite partners. The signal does not resolve the orientation. GST-Pex5 retained
+    the MBP fusion bearing the Pex13 SH3 region in lane 8. MBP alone and the GST control
+    were negative. The authors leave open whether the contact is the first docking
+    event or a later step. The assay did not test Cat2.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-mdm10
+  kind: database
+  reference: UniProtKB:P18409
+  locator: '#/primaryAccession, #/organism/taxonId, #/genes/0, #/uniProtKBCrossReferences/25
+    and #/sequence/length / #/comments/3/subcellularLocations/0/location and #/uniProtKBCrossReferences/38
+    / #/uniProtKBCrossReferences/0 and #/sequence/length'
+  snapshot_sha256: a9321f47bd4dbd775ce916f4058014f9741d3132388ed58356510911a576bef6
+  support: supports
+  summary: The reviewed S288C entry for Mdm10 links YAL010C to SGD:S000000008. Its
+    reference protein contains 493 residues. The S288C entry gives SL-0172 for Mdm10.
+    The SGD assignment to GO:0005741 cites the direct assay in PMID 8089171. The reviewed
+    entry links EMBL X80874 and CAA56842.1 to the 493-residue reference protein.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-morphology
+  kind: primary_source
+  reference: PMID:8089171
+  locator: Figures 2 and 3 on p. 1365. Compare the deletion control in Figure 6. /
+    Figure 6 on p. 1367, wild type and null, mitochondrial fractions and antibody
+    specificity.
+  snapshot_sha256: 1009a94678806d8c75af56873fc704d5fb912066d3ca2abd98f129d3f1b0d367
+  support: supports
+  summary: The electron micrographs show enlarged mitochondria in mdm10-1 cells. The
+    paper separately describes a disruption replacing most of the coding region. Mitochondrial
+    morphology can change independently of measurements of cargo distribution. The
+    lower band present in MYY290 disappeared in the null strain MYY503. The upper
+    cross-reacting band remained. Mdm10 was enriched in the mitochondrial fraction.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-outer
+  kind: primary_source
+  reference: PMID:8089171
+  locator: Figure 7 on p. 1368, separated membrane fractions and protease protection.
+    / Figure 7 on p. 1368, carbonate extraction and detergent partitioning.
+  snapshot_sha256: 1009a94678806d8c75af56873fc704d5fb912066d3ca2abd98f129d3f1b0d367
+  support: supports
+  summary: Mdm10 followed OM45 in the outer membrane fractions and separated from
+    the inner membrane marker COX IV. It was protease accessible in mitochondria while
+    cytochrome b2 remained protected. Mdm10 remained in the pellet after carbonate
+    extraction and partitioned into detergent. These properties support integration
+    into the membrane.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-markers
+  kind: primary_source
+  reference: PMID:8858167
+  locator: Figure 4 on p. 117, Pcs60 and Fox3, and Figure 7 on p. 119, Pex11. / Methods
+    on p. 113, Results on epitope tagging and Figure 3A on p. 115.
+  snapshot_sha256: 18d621415d0028e494c299811dc3ad31b9bb12f04e3501ba827f143af70c9614
+  support: supports
+  summary: Both matrix markers became diffuse in cells lacking Pex13 and returned
+    to puncta on complementation. Pex11-positive membranes persisted in the deletion.
+    Matrix marker localization and the presence of membranes are distinct readouts.
+    The N-terminal Myc fusion restored growth on oleate to the pex13 deletion strain
+    derived from UTL-7A. The authors report that the C-terminal HA construct failed
+    this test. That construct is distinct from the later depletion reporter.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-pex13
+  kind: database
+  reference: UniProtKB:P80667
+  locator: '#/primaryAccession, #/organism/taxonId, #/genes/0, #/uniProtKBCrossReferences/29
+    and #/sequence/length / #/comments/3/subcellularLocations/0/location and #/uniProtKBCrossReferences/45'
+  snapshot_sha256: a48ff06464c2ad4946bd2806b5b7d781f53a0a26f6e34a26ec8ea4aff2fe226b
+  support: supports
+  summary: The reviewed S288C entry for Pex13 links YLR191W to SGD:S000004181. Its
+    reference protein contains 386 residues. The Pex13 entry gives SL-0203 and GO:0005778.
+    The ComplexPortal annotation cites four direct assays including PMID 8858167.
+    This entry and the paper share evidence.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-agp2
+  kind: database
+  reference: UniProtKB:P38090
+  locator: '#/organism/taxonId, #/genes/0, #/sequence/length, #/uniProtKBCrossReferences/17,
+    #/uniProtKBCrossReferences/20 / #/comments/0/texts/0 / #/uniProtKBCrossReferences/40'
+  snapshot_sha256: 680240bdd2e8a1e1cf4349104e5242b937e0ecb287b3284383708a2534657f88
+  support: supports
+  summary: AGP2 maps to YBR132C, SGD:S000000336 and GeneID 852429 in the reviewed
+    S288C record. The reference chain has 596 residues. Deletion phenotypes do not
+    verify the full sequence of a different strain or a plasmid product. The reviewed
+    function comment attributes transport to Agp2 based on PMID 10545096 and PMID
+    12132580. The separate GO cross-reference cites the later regulatory interpretation.
+    The SGD mutant-phenotype cross-reference assigns positive regulation of carnitine
+    transport to Agp2 on the basis of PMID 23755272.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-pex3
+  kind: database
+  reference: UniProtKB:P28795
+  locator: '#/primaryAccession, #/organism/taxonId, #/genes/0, #/uniProtKBCrossReferences/21
+    and #/sequence/length / #/comments/0/texts/0 and #/comments/3/subcellularLocations/0
+    / #/comments/3/subcellularLocations/0/location and #/uniProtKBCrossReferences/37'
+  snapshot_sha256: f19764d0045debf2608c16020e666d5b15b59855246d369d9f9eeafedb7ff1ae
+  support: supports
+  summary: The reviewed S288C entry for Pex3 links YDR329C to SGD:S000002737. Its
+    reference protein contains 441 residues. The reviewed entry places Pex3 at the
+    peroxisomal membrane and links it to peroxisome formation and membrane protein
+    insertion. Loss of this protein can affect matrix enzymes indirectly. Pex3 has
+    a reviewed membrane location, SL-0203. The SGD GO:0005778 annotation records a
+    direct assay from PMID 1894692. This is distinct from the role of the tagged protein
+    as a marker in the proximity and cargo studies.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-pellet
+  kind: primary_source
+  reference: PMID:8858167
+  locator: Figure 6B on p. 118, carbonate extraction, pellet and supernatant. / Figure
+    5A–C on p. 118, gradient markers and immunoblots. / Results on p. 115 and Figure
+    6A on p. 118, double labeling.
+  snapshot_sha256: 18d621415d0028e494c299811dc3ad31b9bb12f04e3501ba827f143af70c9614
+  support: supports
+  summary: Myc-Pex13 and Pex3 remained in the membrane pellet while Pcs60 and thiolase
+    were released. This separates the membrane proteins from the matrix controls.
+    Myc-Pex13 tracked the peroxisomal thiolase and catalase fractions rather than
+    the mitochondrial fumarase peak. The larger gold particles marking Myc-Pex13 lay
+    near the peroxisome boundary. The smaller thiolase particles labeled the matrix.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-response
+  kind: primary_source
+  reference: DOI:10.15698/mic2025.02.842
+  locator: Supplemental PDF, Figure S1a–b, p. 2, and Table S3, p. 8. / Table S1c,
+    A8:N8, and Table S1d, row 7. Compare S1a, B7:E7 and M7:V7, with S1b, B217:I217.
+    / Supplementary Figure S2a–b, pp. 3–4, Pex5 and Pyc1, and panel e, PEX5 RNA.
+  snapshot_sha256: c30cde9ad3e2307a0686a3614d26f9ad7d35b8bdfcadcd33d9a93282c5f7908d
+  support: supports
+  summary: The BY4741 control and pex3 strain both grew on acetate. In the deletion
+    strain the authors found no Pex3 band by immunoblot. Plasmid complementation restored
+    the band and growth on oleate. For YDR244W the pex3 to wild-type Pex5 protein
+    ratio was 2.735 (P = 3.75e-05). The PEX5 RNA ratio was 1.184 (P = 0.0143). All
+    three log₂ values for the protein group P35056 match between the normalized and
+    imputed columns to six decimal places. All three Pex5 immunoblot values are above
+    zero on the relative log scale. The Pex5 band and normalized mass spectrometry
+    signal are stronger in the pex3 comparison. Panel e separately shows PEX5 RNA
+    with and without complementation.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-numbering
+  kind: primary_source
+  reference: PMID:8089171
+  locator: Figure 4 on p. 1366, legend and rows beginning at residues 301 and 351.
+  snapshot_sha256: 1009a94678806d8c75af56873fc704d5fb912066d3ca2abd98f129d3f1b0d367
+  support: supports
+  summary: The legend gives X80874. The next printed start after 301 is 351 despite
+    a line of 25 residues. The accession supports the identity without relying on
+    the printed terminal numbering.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-collection
+  kind: database
+  reference: https://rest.uniprot.org/uniprotkb/stream?query=taxonomy_id%3A559292+AND+reviewed%3Atrue&format=json&fields=accession%2Cprotein_name%2Cxref_sgd%2Ccc_cofactor%2Corganism_id%2Ccc_caution
+  locator: 'S288C reviewed proteome, UniProtKB 2026_03, #/results/478, 2355, 1143
+    and 802. Compare the individual entries in 2026_04.'
+  snapshot_sha256: 1378282d22c5518215707964664b55946f468ba74a227a6ea1bbf27db69ddbc4
+  support: supports
+  summary: The reviewed collection links Mdm10, Pex13, Pex5 and Pex3 to the same yeast
+    loci and SGD records as the individual entries. It identifies the S288C proteins
+    without assigning their sequences to the experimental strains.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-cat2-image
+  kind: database
+  reference: https://cdn.ncbi.nlm.nih.gov/pmc/blobs/80ea/9929924/795af3625a89/j_hsz-2022-0168_fig_004.jpg
+  locator: Figure 4A, category 3, and panel E, GFP-Cat2, Pex3-mCherry and merged columns.
+  snapshot_sha256: 4a8ca71fc00f2c7e60e741826e4b2ccea623d827766e08615b32b4605fd0dc95
+  support: supports
+  summary: The authors scored Cat2 as peroxisomal with wild-type Pex5 and with Pex5
+    S507D/S523D. Puncta overlapped the peroxisomal marker in both comparisons and
+    in the double alanine control. These images do not measure an import rate.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-cat2-curve
+  kind: database
+  reference: https://cdn.ncbi.nlm.nih.gov/pmc/blobs/80ea/9929924/6519216b01f0/j_hsz-2022-0168_fig_005.jpg
+  locator: Figure 5D, annotations on the blue and red curves. The Results round the
+    wild-type uncertainty to 11.3 nM.
+  snapshot_sha256: 17a9dff95c62a6f8c1f1d8db7d16bebafdc61ada659b260e40d2c09ad9f10752
+  support: supports
+  summary: The fitted dissociation constant for the Cat2 probe rose from 115.7 ± 11.25
+    nM with wild-type Pex5 to 896.5 ± 195.1 nM with S507D/S523D. The decrease in affinity
+    did not correspond to a detectable targeting defect for this reporter.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-mdm-index
+  kind: database
+  reference: https://europepmc.org/article/MED/8089171
+  locator: Europe PMC MED 8089171, indexed abstract, mitochondrial morphology and
+    the MDM10 product.
+  snapshot_sha256: 8a8dc27a8b9104554cc9ac8233a580fef2e666f1f8a4606025844d010f238df4
+  support: supports
+  summary: The abstract places the gene product at the outer membrane and describes
+    the large, round mitochondria in mutant cells. The band and fraction assignments
+    come from the full article.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: cat-target-pex-index
+  kind: database
+  reference: https://europepmc.org/article/MED/8858167
+  locator: Europe PMC MED 8858167, indexed abstract, binding and the deletion phenotype.
+  snapshot_sha256: aff1c895f0da34f5290f1474f0accefee4dfabd6f85645544f6f5c2985b6f5d0
+  support: supports
+  summary: The abstract describes a peroxisomal membrane protein that interacts with
+    the type 1 targeting receptor. The full article distinguishes the two fusion assays
+    and the membrane and matrix markers.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: shuttle-fractions-cat2-ratios
+  kind: primary_source
+  reference: DOI:10.1038/s41467-017-00359-0
+  locator: Supplementary Data 5, row 111, A–B, D–E, G–M (headings in row 2)
+  snapshot_sha256: b31619df13a0b0b321f9f0e38b425e83f87534ad8ca1c7d454a356eb78f1d1f7
+  support: supports
+  summary: CAT2 (YML042W) has mean supernatant-to-pellet ratios of 13.59 after sonication
+    and 22.97 after carbonate treatment. The soluble and peripheral scores are 0.9815
+    and 0.0016, respectively. The integral score is zero.
+  accessed_at: '2026-12-28T08:23:46.843089Z'
+- evidence_id: shuttle-fractions-cat2-matrix
+  kind: primary_source
+  reference: DOI:10.1038/s41467-017-00359-0
+  locator: Supplementary Data 5, row 111, G–J and N–Q (headings in row 2)
+  snapshot_sha256: b31619df13a0b0b321f9f0e38b425e83f87534ad8ca1c7d454a356eb78f1d1f7
+  support: supports
+  summary: The authors classify Cat2 as soluble and place it in the matrix. The row
+    does not resolve an isoform by its amino terminus or measure the direction of
+    acetyl transfer.
+  accessed_at: '2026-12-28T08:23:46.843208Z'
+- evidence_id: shuttle-fractions-classes
+  kind: primary_source
+  reference: PMID:28819139
+  locator: Results, quantitative mapping (Figures 1–2) and Methods, statistical model
+    and prediction
+  snapshot_sha256: 25bbbde34f60fcc7a047ba8fcdd8971f4ea9c76acaf3827007613aad3d21b2df
+  support: supports
+  summary: In YPH499-derived yeast, distributions between supernatant and pellet after
+    two treatments informed a statistical classification into soluble, peripheral
+    and integral proteins. The class scores are distinct from organelle sidedness.
+  accessed_at: '2026-12-28T08:23:46.843300Z'
+- evidence_id: shuttle-fractions-cat2-annotation
+  kind: primary_source
+  reference: PMID:28658629
+  locator: Table S1, Results - Summary of Study, row 4825, A–B, F, H, M, Q, T, BE–BJ
+    and row 2
+  snapshot_sha256: 6ba5e58d420dccfa4369e75ce1c33796197fb236ac579bf43088004443da64e7
+  support: supports
+  summary: YML042W matches the Cat2 reference protein P32796. The inner membrane flag
+    is in the GO annotation block. Ratios are reported for group 1029, but BH4825
+    contains no experimental compartment assignment.
+  accessed_at: '2026-12-28T08:23:46.846335Z'
+- evidence_id: shuttle-fractions-yat1-outer
+  kind: primary_source
+  reference: DOI:10.1038/s41467-026-72525-2
+  locator: Supplementary Data 1, 740 yeast mt proteins, A675–F675 and M675, headings
+    in rows 3 and 5
+  snapshot_sha256: db3dc2e60a57b4cd83b49abefb6ab330f518f0cb06950a7d5cdfae2798d4a5a9
+  support: supports
+  summary: YAR035W (Yat1) has an outer membrane consensus (MOM). The literature column
+    cites PMID 18427809. The manual assignment and the DeepMito prediction agree.
+    This is a classification, without a direct membrane-face measurement.
+  accessed_at: '2026-12-28T08:23:46.846488Z'
+- evidence_id: shuttle-fractions-selection
+  kind: primary_source
+  reference: PMID:42086547
+  locator: Results, AP-MS profiling of mitochondrial proteins, Figure 1b and Supplementary
+    Data 1 callout
+  snapshot_sha256: 0676077f1719a62f1fca70f1b730fe46c652fe9a18c4b1e1c27fb09a98bcf54f
+  support: supports
+  summary: The authors selected a core of 740 mitochondrial proteins before constructing
+    the interaction network. The compartment labels describe that initial set.
+  accessed_at: '2026-12-28T08:23:46.846601Z'
+- evidence_id: shuttle-fractions-yat1-topology-rule
+  kind: primary_source
+  reference: DOI:10.1038/s41467-026-72525-2
+  locator: Supplementary Data 1, 740 yeast mt proteins, C675, H675–J675, M675, AF675–AJ675
+    and column headings
+  snapshot_sha256: db3dc2e60a57b4cd83b49abefb6ab330f518f0cb06950a7d5cdfae2798d4a5a9
+  support: supports
+  summary: The rule cell combines literature and a cysteine flag. The topology block
+    marks CX. The curated outer membrane list and both large-scale survey fields are
+    unfilled for Yat1. The row does not record a beta-barrel call.
+  accessed_at: '2026-12-28T08:23:46.846701Z'
+- evidence_id: shuttle-fractions-integration
+  kind: primary_source
+  reference: PMID:28819139
+  locator: Results, Integrating a map of submitochondrial protein distribution, Figure
+    4f
+  snapshot_sha256: 25bbbde34f60fcc7a047ba8fcdd8971f4ea9c76acaf3827007613aad3d21b2df
+  support: supports
+  summary: The authors incorporated outer membrane and intermembrane space reference
+    sets to assign compartments. A soluble classification alone does not distinguish
+    matrix from intermembrane space.
+  accessed_at: '2026-12-28T08:23:46.846778Z'
+- evidence_id: shuttle-fractions-mdm10-identity
+  kind: authority
+  reference: UniProtKB:P18409
+  locator: '#/organism/taxonId, #/genes/0/geneName/value, #/genes/0/orderedLocusNames/0/value,
+    #/uniProtKBCrossReferences/25'
+  snapshot_sha256: a9321f47bd4dbd775ce916f4058014f9741d3132388ed58356510911a576bef6
+  support: supports
+  summary: The S288C entry P18409 links MDM10, YAL010C and SGD:S000000008. This identifies
+    the reference gene product without specifying the allele in a separate study.
+  accessed_at: '2026-12-28T08:23:46.847383Z'
+- evidence_id: shuttle-fractions-mdm10-outer
+  kind: primary_source
+  reference: DOI:10.1038/s41467-017-00359-0
+  locator: Supplementary Data 5, row 415, A–B, D–E, I, M and N (headings in row 2)
+  snapshot_sha256: b31619df13a0b0b321f9f0e38b425e83f87534ad8ca1c7d454a356eb78f1d1f7
+  support: supports
+  summary: MDM10 (YAL010C) has mean supernatant-to-pellet ratios of 0.341 and 0.209
+    after sonication and carbonate treatment, respectively. The integral score is
+    0.9705. The map places Mdm10 at the outer membrane.
+  accessed_at: '2026-12-28T08:23:46.847591Z'
+- evidence_id: shuttle-fractions-separation
+  kind: primary_source
+  reference: PMID:28819139
+  locator: Results, Deciphering integral inner and outer membrane proteins, Figure
+    4 and Methods, Identification of integral inner and outer membrane proteins
+  snapshot_sha256: 25bbbde34f60fcc7a047ba8fcdd8971f4ea9c76acaf3827007613aad3d21b2df
+  support: supports
+  summary: For integral proteins the study compared outer membrane vesicles with total
+    mitochondrial membranes. The final landscape distinguishes outer and inner membrane
+    assignments.
+  accessed_at: '2026-12-28T08:23:46.847672Z'
+- evidence_id: shuttle-fractions-cat2-identity
+  kind: authority
+  reference: UniProtKB:P32796
+  locator: '#/organism/taxonId, #/genes/0/geneName/value, #/genes/0/orderedLocusNames/0/value,
+    #/uniProtKBCrossReferences/18'
+  snapshot_sha256: 717133392614b96c97f4865e363465aeec8ca1c60da21a65ef63b7222135a7e6
+  support: supports
+  summary: The S288C entry P32796 links CAT2, YML042W and SGD:S000004506. This identifies
+    the reference gene product without specifying the allele in a separate study.
+  accessed_at: '2026-12-28T08:23:46.848177Z'
+- evidence_id: shuttle-fractions-crc1-identity
+  kind: authority
+  reference: UniProtKB:Q12289
+  locator: '#/organism/taxonId, #/genes/0/geneName/value, #/genes/0/orderedLocusNames/0/value,
+    #/uniProtKBCrossReferences/21'
+  snapshot_sha256: d45624dd4fbcdbc9dde401f3d52d2f082c989ae028a27c5140a8179b166c540f
+  support: supports
+  summary: The S288C entry Q12289 links CRC1, YOR100C and SGD:S000005626. This identifies
+    the reference gene product without specifying the allele in a separate study.
+  accessed_at: '2026-12-28T08:23:46.848486Z'
+- evidence_id: shuttle-fractions-crc1-inner
+  kind: primary_source
+  reference: DOI:10.1038/s41467-017-00359-0
+  locator: Supplementary Data 5, row 185, A–B, D–E, I, M and O (headings in row 2)
+  snapshot_sha256: b31619df13a0b0b321f9f0e38b425e83f87534ad8ca1c7d454a356eb78f1d1f7
+  support: supports
+  summary: CRC1 (YOR100C) has mean supernatant-to-pellet ratios of 0.179 and 0.0732
+    after sonication and carbonate treatment, respectively. The integral score is
+    0.9175. The map places Crc1 at the inner membrane.
+  accessed_at: '2026-12-28T08:23:46.848613Z'
+- evidence_id: shuttle-fractions-crc1-combined
+  kind: primary_source
+  reference: PMID:28658629
+  locator: Table S1, Results - Summary of Study, row 6015, A–B, F, H, M, T and BE–BJ
+  snapshot_sha256: 6ba5e58d420dccfa4369e75ce1c33796197fb236ac579bf43088004443da64e7
+  support: supports
+  summary: YOR100C matches the reference carrier Q12289. The experimental submitochondrial
+    field for protein group 1269 combines the intermembrane space and inner membrane.
+    Column T is an annotation.
+  accessed_at: '2026-12-28T08:23:46.850870Z'
+- evidence_id: shuttle-fractions-yat1-identity
+  kind: authority
+  reference: UniProtKB:P80235
+  locator: '#/organism/taxonId, #/genes/0/geneName/value, #/genes/0/orderedLocusNames/0/value,
+    #/uniProtKBCrossReferences/19'
+  snapshot_sha256: 924a32a9bcec388131a16aae963be5384d238aef8b8c60f1395706e61903ffc4
+  support: supports
+  summary: The S288C entry P80235 links YAT1, YAR035W and SGD:S000000080. This identifies
+    the reference gene product without specifying the allele in a separate study.
+  accessed_at: '2026-12-28T08:23:46.851083Z'
+- evidence_id: shuttle-fractions-pex5-identity
+  kind: authority
+  reference: UniProtKB:P35056
+  locator: '#/organism/taxonId, #/genes/0/geneName/value, #/genes/0/orderedLocusNames/0/value,
+    #/uniProtKBCrossReferences/25'
+  snapshot_sha256: 7aa6d30f5f32e55b27ed8dd8ecc136e9cc9959386abaf3947ea55b12a839ed70
+  support: supports
+  summary: The S288C entry P35056 links PEX5, YDR244W and SGD:S000002652. This identifies
+    the reference gene product without specifying the allele in a separate study.
+  accessed_at: '2026-12-28T08:23:46.851641Z'
+- evidence_id: shuttle-fractions-pex5-pellet
+  kind: primary_source
+  reference: PMID:8858166
+  locator: Figure 7A and Results, p. 105, Pex5p distribution in wild-type cells
+  snapshot_sha256: 92f33a0a363416e58f9a19cd2214b5fdaa3788ac4ab311e4545ff4230a49c01a
+  support: supports
+  summary: In oleate-grown wild-type yeast, most full-length Pex5 signal was in the
+    supernatant, with a smaller signal in the organelle pellet. Thiolase was enriched
+    in the pellet.
+  accessed_at: '2026-12-28T08:23:46.853017Z'
+- evidence_id: shuttle-fractions-pex5-release
+  kind: primary_source
+  reference: PMID:8858166
+  locator: Figure 7C and Results, p. 105, differential release
+  snapshot_sha256: 92f33a0a363416e58f9a19cd2214b5fdaa3788ac4ab311e4545ff4230a49c01a
+  support: supports
+  summary: Pex5 followed cytosolic phosphoglucose isomerase during differential release.
+    Most catalase was retained until later and the integral membrane control Pas21
+    was largely retained throughout.
+  accessed_at: '2026-12-28T08:23:46.854040Z'
+- evidence_id: shuttle-fractions-pex5-estimate
+  kind: primary_source
+  reference: PMID:8858166
+  locator: Discussion, p. 106, A Role for Pex13p and Pex5p in Peroxisomal Protein
+    Import
+  snapshot_sha256: 92f33a0a363416e58f9a19cd2214b5fdaa3788ac4ab311e4545ff4230a49c01a
+  support: supports
+  summary: The authors estimated that about 85% of Pex5 was cytosolic in the fractionation
+    experiment. They proposed that the receptor delivers cargo to the peroxisomal
+    membrane.
+  accessed_at: '2026-12-28T08:23:46.855060Z'
+- evidence_id: shuttle-fractions-pex5-survey
+  kind: primary_source
+  reference: DOI:10.1038/s41467-025-66946-8
+  locator: Supplementary Data 1, (B) Cytosolic pool estimates, A1299–G1299 and M1299
+  snapshot_sha256: 0d8d363adab87aa42d9cc291ab69d6585128bc058d47cca8808b887a125c9a09
+  support: supports
+  summary: P35056 (PEX5) has a mean cytosolic fraction of 0.4324 with standard deviation
+    0.2402 across six measurements. The complementary 0.5676 is the combined noncytosolic
+    fraction.
+  accessed_at: '2026-12-28T08:23:46.855664Z'
+- evidence_id: shuttle-fractions-pool-method
+  kind: primary_source
+  reference: PMID:41330938
+  locator: Figure 1a–b, Results on unperturbed maps and Methods, Yeast strains and
+    Cytosolic pool analysis
+  snapshot_sha256: 40e548d5bca26c46d3fb4facf256c81a840314e065823a2c62e6334fab8c28bd
+  support: supports
+  summary: The study mapped unperturbed W303-derived yeast in three biological replicates
+    with two technical replicates each. Cytosolic recovery used yield-weighted intensities
+    across seven fractions. Leakage and sedimentation of soluble complexes can affect
+    the estimate.
+  accessed_at: '2026-12-28T08:23:46.855824Z'
+- evidence_id: shuttle-fractions-pex5-annotation
+  kind: authority
+  reference: UniProtKB:P35056
+  locator: '#/comments/3/subcellularLocations/0/location, #/comments/3/subcellularLocations/1/location'
+  snapshot_sha256: 7aa6d30f5f32e55b27ed8dd8ecc136e9cc9959386abaf3947ea55b12a839ed70
+  support: supports
+  summary: The reviewed receptor entry lists both cytosol and peroxisomal matrix.
+    The two fractionation comparisons here support cytosolic and peroxisome-associated
+    pools without distinguishing the matrix from the membrane.
+  accessed_at: '2026-12-28T08:23:46.855868Z'
+- evidence_id: shuttle-fractions-pex5-gradient
+  kind: primary_source
+  reference: PMID:8858166
+  locator: Figure 7B and Results, p. 105, density gradient
+  snapshot_sha256: 92f33a0a363416e58f9a19cd2214b5fdaa3788ac4ab311e4545ff4230a49c01a
+  support: supports
+  summary: The sedimentable fraction of Pex5 followed peroxisomal 3-hydroxyacyl-CoA
+    dehydrogenase. The mitochondrial succinate dehydrogenase peak was separate. This
+    shows association with peroxisomes without resolving a membrane face or matrix
+    entry.
+  accessed_at: '2026-12-28T08:23:46.856903Z'
+- evidence_id: shuttle-fractions-pex5-classifier
+  kind: primary_source
+  reference: DOI:10.1038/s41467-025-66946-8
+  locator: Supplementary Data 1, (C) SVM predictions, A2193–F2193
+  snapshot_sha256: 0d8d363adab87aa42d9cc291ab69d6585128bc058d47cca8808b887a125c9a09
+  support: supports
+  summary: The reference label and the medium-confidence classifier output for P35056
+    are both peroxisomal. The separate flag marks a cytosolic pool exceeding 30%.
+    The score does not quantify receptor occupancy within peroxisomes.
+  accessed_at: '2026-12-28T08:23:46.857470Z'
+- evidence_id: shuttle-fractions-markers
+  kind: primary_source
+  reference: PMID:41330938
+  locator: Results on steady-state compartment markers, Figure 1 and Supplementary
+    Data 2a–b
+  snapshot_sha256: 40e548d5bca26c46d3fb4facf256c81a840314e065823a2c62e6334fab8c28bd
+  support: supports
+  summary: The study used annotations and matching classifications to define compartment
+    markers. Predictions for these markers depend on the reference set. The separate
+    pool estimates use the cytosolic fraction as well as the organelle fractions.
+  accessed_at: '2026-12-28T08:23:46.857626Z'
+- evidence_id: shuttle-fractions-raw-ratios
+  kind: primary_source
+  reference: https://pmc-oa-opendata.s3.amazonaws.com/PMC5561175.1/41467_2017_359_MOESM4_ESM.xlsx
+  locator: Supplementary Data 2, rows 70, 321 and 362. D–E compared with S, AF, AS,
+    BF, BS, CF, CS and DF.
+  snapshot_sha256: 92817f80b8f41954a4379cd073a50efe3e829756663eedf792f718545d518a6b
+  support: supports
+  summary: Four published ratios per treatment reproduce each average for Cat2, Mdm10
+    and Crc1. All eight Cat2 ratios favor the supernatant. All eight ratios for each
+    membrane protein favor the pellet.
+  accessed_at: '2026-12-28T08:23:46.858120Z'
+- evidence_id: shuttle-fractions-outer-fraction
+  kind: primary_source
+  reference: https://pmc-oa-opendata.s3.amazonaws.com/PMC5561175.1/41467_2017_359_MOESM6_ESM.xlsx
+  locator: Supplementary Data 4, rows 28 and 143, A–D. Individual datasets MQ, rows
+    29 and 144.
+  snapshot_sha256: bd00afb977bd5ce92b9fcc09f8d79fe0b18d7d6735c4343ca54c9131819b3000
+  support: supports
+  summary: The average relative outer membrane signal was 76.14 for Mdm10 and 0.276
+    for Crc1 on the published scale. Neither protein is a tracer of acetylcarnitine.
+  accessed_at: '2026-12-28T08:23:46.858193Z'
+- evidence_id: shuttle-fractions-pool-reference
+  kind: primary_source
+  reference: https://pmc-oa-opendata.s3.amazonaws.com/PMC12672650.1/41467_2025_66946_MOESM5_ESM.xlsx
+  locator: Supplementary Data 2, reference rows 644, 1672, 3140, 3196 and 4474. Marker
+    row 1545.
+  snapshot_sha256: d78659c95201f2e44f4ddf2003b78908d410e9c4c19519cedc799fa82c84bead
+  support: supports
+  summary: Pex5 is a peroxisome marker. Cat2, Yat2, Yat1 and Crc1 have reference rows,
+    but lack corresponding copy, cytosolic fraction and classifier entries in Supplementary
+    Data 1. Their annotations are not new fraction measurements.
+  accessed_at: '2026-12-28T08:23:46.858409Z'
+- evidence_id: shuttle-fractions-bait
+  kind: primary_source
+  reference: https://pmc-oa-opendata.s3.amazonaws.com/PMC13350749.1/41467_2026_72525_MOESM4_ESM.xlsx
+  locator: Supplementary Data 2, row 232, columns A–C. Compare Supplementary Data
+    1, BC675–BD675.
+  snapshot_sha256: 68201bdcf2f1fac7a6d7e38573c52f4940521bbf8b444003fc80cbda3a05e760
+  support: supports
+  summary: One Yat1 bait purification is listed. The successful column has a dash.
+    A purification count alone gives neither a localization nor evidence of a recovered
+    bait complex.
+  accessed_at: '2026-12-28T08:23:46.858455Z'
+- evidence_id: shuttle-fractions-network
+  kind: primary_source
+  reference: https://pmc-oa-opendata.s3.amazonaws.com/PMC13350749.1/41467_2026_72525_MOESM5_ESM.xlsx
+  locator: Supplementary Data 3, 13716 HC PPI, B–F, YAR035W checked in both positions.
+  snapshot_sha256: 8b3b6bd2d57316de20ff1dd45490955b2e52e165e01b398fc3da066efe890ee0
+  support: supports
+  summary: There are 91 unique high-confidence pairs involving Yat1. The source labels
+    90 as co-fractionation and one as affinity purification. The pair with YER024W
+    is absent from this high-confidence table.
+  accessed_at: '2026-12-28T08:23:46.859666Z'
+- evidence_id: shuttle-fractions-scores
+  kind: primary_source
+  reference: https://pmc-oa-opendata.s3.amazonaws.com/PMC13350749.1/41467_2026_72525_MOESM6_ESM.xlsx
+  locator: Supplementary Data 4, 1,648 OMM-non-mt PPIs sheet, row 19, B–O.
+  snapshot_sha256: bba051c828d349fa1232a7b68b371a469f23b8655cdf96d333365090338cd132
+  support: supports
+  summary: The Yat1–Yat2 pair is explicitly below threshold. The AP-MS and CF-MS values
+    are 5.26 and 2.97. The displayed numbers sum to 8.23 while the combined column
+    reads 8.24. The individual values govern the comparison.
+  accessed_at: '2026-12-28T08:23:46.860604Z'
+- evidence_id: shuttle-fractions-cutoffs
+  kind: primary_source
+  reference: PMID:42086547
+  locator: Results, Defining high-quality mtPPIs, Figure 2a.
+  snapshot_sha256: 0676077f1719a62f1fca70f1b730fe46c652fe9a18c4b1e1c27fb09a98bcf54f
+  support: supports
+  summary: The AP-MS cutoff was 5.34 and the co-fractionation cutoff was 3.12 in the
+    respiratory comparison. Neither individual score for Yat1 and Yat2 passes its
+    cutoff.
+  accessed_at: '2026-12-28T08:23:46.860769Z'
+- evidence_id: shuttle-fractions-subset
+  kind: primary_source
+  reference: https://pmc-oa-opendata.s3.amazonaws.com/PMC13350749.1/41467_2026_72525_MOESM9_ESM.xlsx
+  locator: Supplementary Data 7, Final from previous sheet, rows 3334 and 4569. Figure
+    3a sheet, columns B–M.
+  snapshot_sha256: 8d3733c5e7eb5c35a0afdf56bd980f93ea41187648adf201bd5f47cdf9429549
+  support: supports
+  summary: The final labels are mitochondrial for Yat1 and cytosolic for Yat2. The
+    outer membrane subset contains 81 of the 91 Yat1 pairs, all labeled as co-fractionation.
+    No pair in the subset joins Yat1 and Yat2.
+  accessed_at: '2026-12-28T08:23:46.862202Z'
+- evidence_id: shuttle-fractions-prior-rule
+  kind: primary_source
+  reference: https://pmc-oa-opendata.s3.amazonaws.com/PMC13350749.1/41467_2026_72525_MOESM1_ESM.pdf
+  locator: Supplementary Information, Supplementary Note 1, page 2.
+  snapshot_sha256: 1154a97d49884e940ba07ec8fb9b184f66a0c5085e660bc61005a02cc6f279f8
+  support: supports
+  summary: The authors used literature, reference assignments and computational rules
+    for classification. The cysteine screen addresses potential intermembrane space
+    proteins. It does not measure exposure at the outer membrane.
+  accessed_at: '2026-12-28T08:23:46.864667Z'
+- evidence_id: shuttle-fractions-subsets
+  kind: primary_source
+  reference: https://pmc-oa-opendata.s3.amazonaws.com/PMC13350749.1/41467_2026_72525_MOESM2_ESM.pdf
+  locator: Description of Additional Supplementary Information, entries for Data 1–4
+    and 7.
+  snapshot_sha256: 5ac728884d84c5c41251fceb5d33444112421d37506998a0bb33ddf950c1797a
+  support: supports
+  summary: The authors distinguish the core bait list, counts of purification attempts,
+    final association network and validation subsets. Inclusion in the table of pairs
+    seen by both approaches is a separate criterion from high confidence.
+  accessed_at: '2026-12-28T08:23:46.865084Z'
+- evidence_id: shuttle-fractions-network-abstract
+  kind: primary_source
+  reference: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A42086547+AND+SRC%3AMED&format=json&resultType=core&pageSize=1
+  locator: 'Europe PMC, MED 42086547, #/resultList/result/0/abstractText.'
+  snapshot_sha256: 9ece7c0eb4cd02fa30665df44870c8d310a7a5074bbe8a5b6ec587d6897d5103
+  support: supports
+  summary: The yeast connectivity study combines two approaches to protein associations.
+    Its general scope does not establish Yat1 topology or a catalytic function for
+    Yat2.
+  accessed_at: '2026-12-28T08:23:46.865246Z'
+- evidence_id: shuttle-fractions-pex5-abstract
+  kind: primary_source
+  reference: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A8858166+AND+SRC%3AMED&format=json&resultType=core&pageSize=1
+  locator: 'Europe PMC, MED 8858166, #/resultList/result/0/abstractText.'
+  snapshot_sha256: 6dc6ba729e248321dafd4662c2c1e04048519e213688b5dab3d41736f72e4ab7
+  support: supports
+  summary: The summary distinguishes detection of the largely cytosolic receptor and
+    its smaller peroxisome-associated pool from the proposed delivery model.
+  accessed_at: '2026-12-28T08:23:46.865406Z'
+- evidence_id: oleate-genetics
+  kind: primary_source
+  reference: PMID:43182557 https://doi.org/10.1016/j.bbadva.2026.100208
+  locator: p. 7, Figure 6 and Results on the glyoxylate cycle, comparison of single
+    and double deletions.
+  summary: The authors report 47% of wild-type oleate oxidation in crc1Δ, 45% in pex11Δ
+    and 15% in pex11Δ crc1Δ. The cit2Δ crc1Δ control retained 4% by their account.
+  snapshot_sha256: 3c5963baefc626870bbd19979948cb45eb43f7488b3f7d80db0b892b2db3e017
+  support: supports
+  accessed_at: '2026-12-28T09:45:30.730904Z'
+- evidence_id: oleate-readout
+  kind: primary_source
+  reference: PMID:43182557 https://doi.org/10.1016/j.bbadva.2026.100208
+  locator: p. 7, Figure 6 and accompanying Results. See p. 10, octanoate and oleate
+    oxidation measurements.
+  summary: The oleate assay summed labeled carbon dioxide and acid-soluble products
+    from [1-¹⁴C]oleate in whole yeast cells. It did not follow acetylcarnitine across
+    a membrane.
+  snapshot_sha256: 3c5963baefc626870bbd19979948cb45eb43f7488b3f7d80db0b892b2db3e017
+  support: supports
+  accessed_at: '2026-12-28T09:45:30.730904Z'
+- evidence_id: oleate-strains
+  kind: primary_source
+  reference: PMID:43182557 https://doi.org/10.1016/j.bbadva.2026.100208
+  locator: p. 9, Yeast strains, BY4742 deletion list and separate BJ1991 strains.
+  summary: The authors list crc1Δ, cit2Δ crc1Δ, pex11Δ crc1Δ and pex11Δ cit2Δ in BY4742.
+    They list pex11Δ in both backgrounds and omit the cit2Δ single mutant from the
+    strain list.
+  snapshot_sha256: 3c5963baefc626870bbd19979948cb45eb43f7488b3f7d80db0b892b2db3e017
+  support: supports
+  accessed_at: '2026-12-28T09:45:30.730904Z'
+- evidence_id: oleate-plot
+  kind: primary_source
+  reference: PMID:43182557 https://doi.org/10.1016/j.bbadva.2026.100208
+  locator: p. 7, Figure 6, C18:1 axis and three bars for pex11Δ cit2Δ, pex11Δ and
+    cit2Δ. See the legend and adjoining Results.
+  summary: The pex11Δ cit2Δ bar is near 22, the pex11Δ bar near 23 and the cit2Δ bar
+    near 39 pmol per hour per million cells. The text reports no further decrease
+    relative to cit2Δ. The legend specifies comparisons with wild type.
+  snapshot_sha256: 3c5963baefc626870bbd19979948cb45eb43f7488b3f7d80db0b892b2db3e017
+  support: supports
+  accessed_at: '2026-12-28T09:45:30.730904Z'
+- evidence_id: oleate-redox
+  kind: primary_source
+  reference: PMID:43182557 https://doi.org/10.1016/j.bbadva.2026.100208
+  locator: p. 2, Figure 1C. See pp. 6–7, Figure 5B–C and the carnitine ester measurements.
+  summary: The pathway diagram proposes acetylcarnitine export. Figure 5B shows rescue
+    of oleate oxidation by the heterologous NAD carrier. Figure 5C uses targeted human
+    CPT2 to report hydroxy and keto C16 species, distinct from the two-carbon ester.
+  snapshot_sha256: 3c5963baefc626870bbd19979948cb45eb43f7488b3f7d80db0b892b2db3e017
+  support: supports
+  accessed_at: '2026-12-28T09:45:30.730904Z'
+- evidence_id: oleate-text
+  kind: primary_source
+  reference: PMC13864015.1
+  locator: Results, Pex11p also functions in the glyoxylate cycle, closing comparison.
+    Data availability.
+  summary: The machine-readable Results also use cit2Δ as the comparator. The authors
+    offer data on request. No mutant-to-mutant significance test can be inferred from
+    the plotted difference.
+  snapshot_sha256: cdb14fa341d148c397a234c02494bda0a7c724fe77f3e52514d95fcc69b0fb70
+  support: context_only
+  accessed_at: '2026-12-28T09:45:30.730904Z'
+- evidence_id: apex-compartments
+  kind: primary_source
+  reference: PMID:40524011 https://doi.org/10.1038/s44318-025-00486-1
+  locator: Figure 1G–J, Figure EV1 and Results on the distribution of proteins between
+    the two reporter preparations. Data availability, Dataset EV1.
+  summary: The intermembrane space reporter recovered outer membrane proteins. Inner
+    membrane proteins had mixed patterns. The authors link Dataset EV1 to PXD057245.
+    An intermembrane space signal alone cannot distinguish the membranes.
+  snapshot_sha256: 7ad3e924ff20dadef9f66abc3e599451733dc7fafb62045472dbf6468fdf7a62
+  support: context_only
+  accessed_at: '2026-12-28T09:45:30.730904Z'
+- evidence_id: apex-yat1
+  kind: primary_source
+  reference: PMID:40524011 https://doi.org/10.1038/s44318-025-00486-1
+  locator: Dataset EV1, Description and Normalized signal sum, P80235 row 1113, AI,
+    AJ, AS, AU and AV. All eight comparison sheets.
+  summary: Five numerical signals occur for Yat1. They are in MR6IMS replicates 3
+    and 4 and WTIMS replicates 1, 3 and 4. The other 43 entries are NA. None of the
+    comparison tables reports an estimate for this group.
+  snapshot_sha256: 25a5c005af2de355fe4fc23d41cac92dae9e2acbc5542e8325e55417f62db8d8
+  support: context_only
+  accessed_at: '2026-12-28T09:45:30.730904Z'
+- evidence_id: apex-yat2
+  kind: primary_source
+  reference: PMID:40524011 https://doi.org/10.1038/s44318-025-00486-1
+  locator: Dataset EV1, Normalized signal sum, P40017 row 797, AI, AJ, AS and AV.
+    All eight comparison sheets.
+  summary: The four numerical signals for Yat2 fall in MR6IMS replicates 3 and 4 and
+    WTIMS replicates 1 and 4. The eight comparison tables omit this group. Missing
+    values do not establish the absence of the protein.
+  snapshot_sha256: 25a5c005af2de355fe4fc23d41cac92dae9e2acbc5542e8325e55417f62db8d8
+  support: context_only
+  accessed_at: '2026-12-28T09:45:30.730904Z'
+- evidence_id: apex-controls
+  kind: primary_source
+  reference: PMID:40524011 https://doi.org/10.1038/s44318-025-00486-1
+  locator: Dataset EV1, MR6 IMS - MR6 Su9, rows 42 and 428. Description sheet, logFC.
+  summary: In the same wild-type contrast, the reported log2 differences for Cat2
+    and Crc1 are about −5.00 and +2.72. These control rows illustrate the direction
+    of the comparison. They supply no effect size for Yat1 or Yat2.
+  snapshot_sha256: 25a5c005af2de355fe4fc23d41cac92dae9e2acbc5542e8325e55417f62db8d8
+  support: context_only
+  accessed_at: '2026-12-28T09:45:30.730904Z'
+- evidence_id: apex-run-key
+  kind: primary_source
+  reference: PRIDE:PXD057245 https://www.ebi.ac.uk/pride/archive/projects/PXD057245
+  locator: txt.zip, txt/summary.txt, Raw file and Experiment fields, S1 and S2 wild-type
+    series.
+  summary: S2_WT_2 maps to the MR6_2 run. The S2 and S1 wild-type IMS series map to
+    the M_WT_IMS and W_WT_IMS files, respectively. Each series has four distinct runs.
+  snapshot_sha256: 2f4eb5f748b158348196b530f6040a9ac4148a45b470cfbb80cef933fbff1563
+  support: context_only
+  accessed_at: '2026-12-28T09:45:30.730904Z'
+- evidence_id: apex-yat1-search
+  kind: primary_source
+  reference: PRIDE:PXD057245 https://www.ebi.ac.uk/pride/archive/projects/PXD057245
+  locator: txt.zip, txt/proteinGroups.txt, line 1650, ID 1648, P80235. Unique peptides,
+    Identification type and LFQ intensity across the 48 experiments.
+  summary: The search assigns six unique peptides to Yat1. Both four-run wild-type
+    IMS series and the S2_WT_2 control have MS/MS identifications. Only five IMS runs
+    have nonzero LFQ intensity. Detection counts and quantitative coverage differ.
+  snapshot_sha256: c7259cf8cba97866fe0c0514c9d0f6a174025360a40b274a73879cf21b015c75
+  support: context_only
+  accessed_at: '2026-12-28T09:45:30.730904Z'
+- evidence_id: apex-yat2-search
+  kind: primary_source
+  reference: PRIDE:PXD057245 https://www.ebi.ac.uk/pride/archive/projects/PXD057245
+  locator: txt.zip, txt/proteinGroups.txt, line 1170, ID 1168, P40017. Unique peptides,
+    Identification type and LFQ intensity.
+  summary: Six unique peptides are assigned across the study. In the wild-type series,
+    Yat2 has MS/MS identifications in two S1 IMS runs and three S2 IMS runs, with
+    only four nonzero LFQ values. Mutant preparations are separate.
+  snapshot_sha256: c7259cf8cba97866fe0c0514c9d0f6a174025360a40b274a73879cf21b015c75
+  support: context_only
+  accessed_at: '2026-12-28T09:45:30.730904Z'
+- evidence_id: apex-mock-peptide
+  kind: primary_source
+  reference: PRIDE:PXD057245 https://www.ebi.ac.uk/pride/archive/projects/PXD057245
+  locator: txt.zip, txt/peptides.txt, Protein group IDs 1648 and 1168, six unique
+    rows each. In particular, ID 23332 on line 23334 and the Identification type columns.
+  summary: The Yat1 identification in the MR6 control is assigned to a distinct peptide.
+    That peptide has no IMS identification in the table. The six peptide rows for
+    each protein reproduce the reported group-level identification patterns when matching
+    is distinguished from MS/MS.
+  snapshot_sha256: 1c9a90530e0e5352da4f976f4a7ed9936eb3aa89f25c41e8ec58baa03fbf5d21
+  support: context_only
+  accessed_at: '2026-12-28T09:45:30.730904Z'
+- evidence_id: shuttle-salt-locus
+  kind: database
+  reference: Entrez:852429
+  locator: Gene-track_geneid, Entrezgene_source/BioSource/BioSource_org/Org-ref, Gene-ref_locus,
+    Gene-ref_locus-tag and Gene-ref_db, SGD
+  summary: NCBI Gene identifies AGP2 as YBR132C in S. cerevisiae S288C, taxon 559292,
+    and links it to SGD S000000336. This is the reference locus for comparisons across
+    yeast strains.
+  snapshot_sha256: 7584e08fb3a30ae89173e2f90fc225afcb7a1bfd0352c448b3fa890732e18e0a
+  support: supports
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-salt-product
+  kind: database
+  reference: Entrez:852429
+  locator: Entrezgene_locus, Gene-commentary_products, Agp2p peptide accession and
+    version. See also Other-source, UniProtKB/Swiss-Prot, P38090.
+  summary: The reference transcript has a peptide product labeled Agp2p with RefSeq
+    accession NP_009690.1. The record includes the reviewed protein accession P38090.
+  snapshot_sha256: 7584e08fb3a30ae89173e2f90fc225afcb7a1bfd0352c448b3fa890732e18e0a
+  support: supports
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-salt-protein
+  kind: database
+  reference: UniProtKB:P38090
+  locator: '#/genes/0, #/organism/taxonId, #/uniProtKBCrossReferences/4, /17 and /20,
+    #/sequence/length'
+  summary: Reviewed P38090 links the 596-residue S288C protein to NP_009690.1, AGP2,
+    YBR132C, GeneID 852429 and SGD S000000336. These cross-references identify the
+    product independently of any transport annotation.
+  snapshot_sha256: 680240bdd2e8a1e1cf4349104e5242b937e0ecb287b3284383708a2534657f88
+  support: supports
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-salt-pbs
+  kind: database
+  reference: UniProtKB:P08018
+  locator: '#/genes/0, #/proteinDescription/recommendedName, #/organism/taxonId, #/uniProtKBCrossReferences/5,
+    /21 and /24'
+  summary: P08018 identifies S288C MAP kinase kinase Pbs2, locus YJL128C, with RefSeq
+    NP_012407.2, GeneID 853313 and SGD S000003664. The reference entry does not specify
+    the sequence of the assay plasmids.
+  snapshot_sha256: 67df2ed301789011aa11dc53bfdc19b3d143efefff5bf5bd6ee819d3e0996a98
+  support: supports
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-salt-activity
+  kind: database
+  reference: GO:1901235
+  locator: '#/results/0/definition/text and #/results/0/aspect'
+  summary: The molecular function covers transfer of (R)-carnitine across a membrane.
+    In the intact-cell assays, inward uptake is inferred from retention of externally
+    supplied tracer. This readout does not resolve individual transporters.
+  snapshot_sha256: 6ab63bd72adc891fdb866de89cd0d0965e74daab93b7c1130331f6a8fbe2df40
+  support: supports
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-salt-salt
+  kind: database
+  reference: CHEBI:26710
+  locator: '#/obo_id, #/label, #/synonyms and #/is_obsolete'
+  summary: ChEBI identifies NaCl as sodium chloride. The experiment adds the salt
+    and does not resolve the separate contributions of its ions.
+  snapshot_sha256: fd859cc614aeccbad70c7a0f9e2dd5a5493c65e70e8760941445a48374cc2d7f
+  support: supports
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-salt-potassium
+  kind: database
+  reference: CHEBI:32588
+  locator: '#/obo_id, #/label, #/synonyms and #/is_obsolete'
+  summary: The KCl synonym identifies potassium chloride in the second exposure series.
+  snapshot_sha256: 64266a38b12eaa2c74e57308e447b30483974b2b8e0a9e5b1fbc429270d6a38b
+  support: supports
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-salt-polyol
+  kind: database
+  reference: CHEBI:30911
+  locator: '#/obo_id, #/label, #/synonyms and #/is_obsolete'
+  summary: ChEBI lists Sorbitol under glucitol. The paper does not specify an enantiomer,
+    so the record uses the stereochemically broader term.
+  snapshot_sha256: 58b6cd86c4f99c1a00aa4f4612c52b7787a222d785c59c1aa324e40e504479ed
+  support: supports
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-salt-deletion
+  kind: primary_source
+  reference: DOI:10.1016/s1016-8478(23)15052-7
+  locator: p. 408, Media, strains, and plasmids, W303-1a and agp2Δ
+  summary: The authors replaced the AGP2 coding region with URA3 in the W303-1a background
+    and checked the disruption by Southern blotting. The resulting agp2 strain is
+    distinct from the insertion reporter.
+  snapshot_sha256: 8054f7b654f9be4a2fcfb6dfc4814618b2d84bbc8cb562fe861a60be4f04f84d
+  support: supports
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-salt-retention
+  kind: primary_source
+  reference: DOI:10.1016/s1016-8478(23)15052-7
+  locator: p. 408, Carnitine uptake, and p. 410, Figure 3A legend
+  summary: The assay used 5 µM radiolabeled L-carnitine. The investigators filtered
+    cells, washed them with buffer and counted retained radioactivity by scintillation.
+    Accumulation over time can depend on processes beyond membrane passage.
+  snapshot_sha256: 8054f7b654f9be4a2fcfb6dfc4814618b2d84bbc8cb562fe861a60be4f04f84d
+  support: supports
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-salt-time
+  kind: primary_source
+  reference: DOI:10.1016/s1016-8478(23)15052-7
+  locator: pp. 409–410, Figure 3A, parent and agp2Δ traces and normalization
+  summary: In W303-1a the parental signal rose to the reference value at 120 minutes.
+    The agp2 deletion remained near one tenth of that value at 120 minutes. This trace
+    retains a small signal, so the assay does not establish zero uptake.
+  snapshot_sha256: 8054f7b654f9be4a2fcfb6dfc4814618b2d84bbc8cb562fe861a60be4f04f84d
+  support: supports
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-salt-dosage
+  kind: primary_source
+  reference: DOI:10.1016/s1016-8478(23)15052-7
+  locator: pp. 409–410, Results spanning the page break immediately before the NaCl
+    uptake comparison
+  summary: The authors report higher uptake with multicopy full-length AGP2 in wild-type
+    cells than with vector alone. They do not show the data. This comparison differs
+    from complementation of an agp2 deletion.
+  snapshot_sha256: 8054f7b654f9be4a2fcfb6dfc4814618b2d84bbc8cb562fe861a60be4f04f84d
+  support: context_only
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-salt-double
+  kind: primary_source
+  reference: DOI:10.1016/s1016-8478(23)15052-7
+  locator: p. 408, Media, strains, and plasmids, SO622. See p. 410, Figure 4A, NaCl
+    series and EtBr rows.
+  summary: SO622 carries both ssk1::HIS3 and ste11::LEU2 in the W303-1a background.
+    The untreated double mutant shows a weaker AGP2 RNA signal than the parent. Figure
+    4A also includes an ssn6 mutant, which Figure 4B omits.
+  snapshot_sha256: 8054f7b654f9be4a2fcfb6dfc4814618b2d84bbc8cb562fe861a60be4f04f84d
+  support: context_only
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-salt-joint
+  kind: primary_source
+  reference: DOI:10.1016/s1016-8478(23)15052-7
+  locator: pp. 410–411, Figure 4A–B and Results preceding the PBS2 comparison
+  summary: The authors report reduced uptake in the double mutant alongside lower
+    AGP2 RNA. This paired phenotype does not attribute uptake to either deleted gene
+    alone or establish that the RNA change mediates all of the effect.
+  snapshot_sha256: 8054f7b654f9be4a2fcfb6dfc4814618b2d84bbc8cb562fe861a60be4f04f84d
+  support: context_only
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-salt-symbols
+  kind: primary_source
+  reference: DOI:10.1016/s1016-8478(23)15052-7
+  locator: p. 410, Figure 4B, inset and caption, and p. 408, Carnitine uptake
+  summary: The inset assigns filled circles to wild type and open circles to the double
+    mutant. The caption reverses them and specifies a carbon-1 tracer where Methods
+    specifies methyl labeling. The Results support only the qualitative comparison
+    used here.
+  snapshot_sha256: 8054f7b654f9be4a2fcfb6dfc4814618b2d84bbc8cb562fe861a60be4f04f84d
+  support: context_only
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-salt-fusion
+  kind: primary_source
+  reference: DOI:10.1016/s1016-8478(23)15052-7
+  locator: pp. 408–409, mTn3 library, Figure 2A and 2C, plasmid rescue and Southern
+    analysis
+  summary: The BWG7a screen yielded an in-frame lacZ insertion at AGP2 codon 290.
+    The probe detected one band in the mutant lane. This reporter tests expression
+    from the disrupted locus.
+  snapshot_sha256: 8054f7b654f9be4a2fcfb6dfc4814618b2d84bbc8cb562fe861a60be4f04f84d
+  support: supports
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-salt-reporter
+  kind: primary_source
+  reference: DOI:10.1016/s1016-8478(23)15052-7
+  locator: p. 409, Figure 2B, minus and plus NaCl, and figure legend
+  summary: After one hour at 1.0 M NaCl the mean reporter activity was roughly half
+    the untreated value. The error bars give standard deviations across three independent
+    experiments. The readout is β-galactosidase activity.
+  snapshot_sha256: 8054f7b654f9be4a2fcfb6dfc4814618b2d84bbc8cb562fe861a60be4f04f84d
+  support: supports
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-salt-blot
+  kind: primary_source
+  reference: DOI:10.1016/s1016-8478(23)15052-7
+  locator: pp. 408–409, Northern blot analysis, Figure 2D and caption
+  summary: The authors probed total RNA from exponentially growing W303-1a cells after
+    one hour of treatment. Figure 2D shows AGP2, a control labeled ALD2, and ethidium
+    bromide staining for each series. Methods spells the control ADL2.
+  snapshot_sha256: 8054f7b654f9be4a2fcfb6dfc4814618b2d84bbc8cb562fe861a60be4f04f84d
+  support: supports
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-salt-sodium-rna
+  kind: primary_source
+  reference: DOI:10.1016/s1016-8478(23)15052-7
+  locator: p. 409, Figure 2D, NaCl columns, 0–1.0 M. See also p. 410, Figure 4A, wild
+    type.
+  summary: AGP2 signal weakens at higher NaCl concentrations relative to the untreated
+    lane. The control transcript strengthens at intermediate salt. The untreated and
+    salt-treated wild-type lanes in Figure 4A show the same direction for AGP2.
+  snapshot_sha256: 8054f7b654f9be4a2fcfb6dfc4814618b2d84bbc8cb562fe861a60be4f04f84d
+  support: supports
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-salt-kcl-rna
+  kind: primary_source
+  reference: DOI:10.1016/s1016-8478(23)15052-7
+  locator: p. 409, Figure 2D, KCl columns, 0–1.0 M
+  summary: The AGP2 band is much weaker in the 1.0 M KCl lane than in the untreated
+    lane. The control signal increases at intermediate concentrations. These lanes
+    measure steady-state RNA abundance.
+  snapshot_sha256: 8054f7b654f9be4a2fcfb6dfc4814618b2d84bbc8cb562fe861a60be4f04f84d
+  support: supports
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-salt-sorb-rna
+  kind: primary_source
+  reference: DOI:10.1016/s1016-8478(23)15052-7
+  locator: p. 409, Figure 2D, sorbitol columns, 0–1.0 M
+  summary: The AGP2 signal at the high end of the sorbitol series falls below the
+    untreated signal while the control transcript increases. A nonionic solute thus
+    reproduces the direction seen with the salts.
+  snapshot_sha256: 8054f7b654f9be4a2fcfb6dfc4814618b2d84bbc8cb562fe861a60be4f04f84d
+  support: supports
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-salt-nacl-uptake
+  kind: primary_source
+  reference: DOI:10.1016/s1016-8478(23)15052-7
+  locator: p. 410, Figure 3B, plot key and caption, and Results below the panel
+  summary: The paper reports that 0.8 M NaCl suppressed W303-1a uptake. The inset
+    labels the lower trace as salt treated. The caption assigns the opposite symbols.
+    The direction follows the Results and inset without using the curves to estimate
+    a fold change.
+  snapshot_sha256: 8054f7b654f9be4a2fcfb6dfc4814618b2d84bbc8cb562fe861a60be4f04f84d
+  support: supports
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-salt-construct
+  kind: primary_source
+  reference: DOI:10.1016/s1016-8478(23)15052-7
+  locator: p. 408, Media, strains, and plasmids, and p. 411, Figure 5 legend
+  summary: TM260 carries pbs2::LEU2. The investigators compared functional PBS2 on
+    903CU-PBS2 with constitutively active PBS2DD on pGDG21. Both plasmids carry URA3.
+    The paper does not establish matched kinase abundance.
+  snapshot_sha256: 8054f7b654f9be4a2fcfb6dfc4814618b2d84bbc8cb562fe861a60be4f04f84d
+  support: supports
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-salt-induction
+  kind: primary_source
+  reference: DOI:10.1016/s1016-8478(23)15052-7
+  locator: p. 411, Figure 5 legend and Results, glucose to galactose transfer
+  summary: For the GAL promoter experiment the cells were shifted to galactose medium
+    at time zero. The figure specifies 5 µM L-[1-¹⁴C]carnitine. The general assay
+    description on p. 408 names a methyl label. The comparison is confined to Figure
+    5.
+  snapshot_sha256: 8054f7b654f9be4a2fcfb6dfc4814618b2d84bbc8cb562fe861a60be4f04f84d
+  support: supports
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-salt-bars
+  kind: primary_source
+  reference: DOI:10.1016/s1016-8478(23)15052-7
+  locator: p. 411, Figure 5, paired PBS2 and PBS2DD bars at 5, 15, 30, 60 and 120
+    minutes
+  summary: The PBS2DD bar is shorter at every sampled time. At 120 minutes its height
+    is about two thirds of the PBS2 control. Both series rise over time. The plot
+    supplies no uncertainty estimates for these differences.
+  snapshot_sha256: 8054f7b654f9be4a2fcfb6dfc4814618b2d84bbc8cb562fe861a60be4f04f84d
+  support: supports
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-salt-rna-limit
+  kind: primary_source
+  reference: DOI:10.1016/s1016-8478(23)15052-7
+  locator: p. 411, Results and proposed model below Figure 5
+  summary: The authors report lower AGP2 mRNA with PBS2DD but show no corresponding
+    RNA panel. They propose a role for Hog1. This comparison does not test direct
+    kinase action on Agp2 or establish which protein carries carnitine.
+  snapshot_sha256: 8054f7b654f9be4a2fcfb6dfc4814618b2d84bbc8cb562fe861a60be4f04f84d
+  support: context_only
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-rna-background
+  kind: primary_source
+  reference: PMID:35265837
+  locator: PMC8900196.1, SEC2-1, SEC2-2, SEC2-5 and SEC2-6.
+  summary: The authors compared BY4741 with YGM61 (HOG1::KanMX4) after 15 minutes
+    at 0.4 M NaCl. They analyzed a genotype-by-treatment interaction separately from
+    the five-experiment wild-type catalog.
+  snapshot_sha256: 732be2cefc84b59a979775a2f589934888e89a6c9a5dfac5510858f3161316e3
+  support: context_only
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-rna-atlas
+  kind: primary_source
+  reference: https://raw.githubusercontent.com/CellSignaling/OsmoAtlas_StressFeatures_2021/d16baf2d9f4c676e801a2b4fe21cccc11cbad24d/tables/Supplementary_Table_1_OsmoAtlas.tab
+  locator: Supplementary Table 1, lines 840 and 2619, YBR132C and YGL077C.
+  summary: The pooled estimate for AGP2 is +2.513 on the log2 scale with adjusted
+    P about 7.9 × 10⁻²⁹. HNM1 has an estimate of −0.813 and falls in the unresponsive
+    class under the study threshold. The pooled catalog overlaps with the individual
+    experiments.
+  snapshot_sha256: e2a565dea1ad408562b8e766af2f45457c26ddcbca0cf5b89f9d9b83f721a2b4
+  support: context_only
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-rna-coding
+  kind: primary_source
+  reference: https://raw.githubusercontent.com/CellSignaling/OsmoAtlas_StressFeatures_2021/d16baf2d9f4c676e801a2b4fe21cccc11cbad24d/1_yeast_stress_genes_catalog.Rmd
+  locator: Yeast catalog analysis, lines 175–179, 229–233, 257–261, 284–288, 308–312
+    and 323–359.
+  summary: Wild type and basal medium are the reference levels. The joint model tests
+    an absolute interaction exceeding 0.25 on the log2 scale. The separate within-genotype
+    tests use a threshold of 1. The interaction estimate comes from the joint fit.
+  snapshot_sha256: 6a3517c2b0ee68532983047390ac5bb79d19fcfecef2b731a40f6eeec98fcb23
+  support: context_only
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-rna-key
+  kind: primary_source
+  reference: https://raw.githubusercontent.com/CellSignaling/OsmoAtlas_StressFeatures_2021/d16baf2d9f4c676e801a2b4fe21cccc11cbad24d/data/original_data/sample_classification_Mariona_mutant.tab
+  locator: Sample, genotype and condition columns, lines 2–13. Compare experiment
+    2 of GSE171427.
+  summary: Samples 01–06 correspond to wild type and 07–12 to HOG1_KO. In each group
+    basal and salt samples alternate, beginning with basal. The sample order in the
+    normalized output differs from this input order.
+  snapshot_sha256: 8452ac155625ffbd11c4c015488a323f50f0d568e4c1fb994820d4a33b35fa01
+  support: context_only
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-rna-counts
+  kind: primary_source
+  reference: https://raw.githubusercontent.com/CellSignaling/OsmoAtlas_StressFeatures_2021/d16baf2d9f4c676e801a2b4fe21cccc11cbad24d/data/derived_data/counts/S_cerevisiae_Mariona.counts
+  locator: Mariona count matrix, header and all 7,126 feature rows, in particular
+    line 4177.
+  summary: The feature IDs and all twelve raw count columns agree with GEO experiment
+    2 after replacing library codes with the condition headers. The normalized columns
+    in the interaction file must be read by sample ID.
+  snapshot_sha256: 8c9e81732c128dddf6109e33e0067f78685bba7a61edeb8273fc10ca27a48f50
+  support: context_only
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-rna-first
+  kind: primary_source
+  reference: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE171nnn/GSE171427/suppl/GSE171427_S_cerevisiae_NaCl_experiment1_raw_readcounts.txt.gz
+  locator: GSE171427, first count matrix, header and line 4177.
+  summary: In the separate wild-type triplicates, YBR132C has 236, 243 and 272 reads
+    at baseline and 1986, 1820 and 2488 under salt. A median-of-ratios check across
+    positive rows gives the same upward direction.
+  snapshot_sha256: 844ab5b7fa37c1eae8375af33ec876be988bd77a4f6a69a0107f2b44ff146c80
+  support: context_only
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-rna-second
+  kind: primary_source
+  reference: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE171nnn/GSE171427/suppl/GSE171427_S_cerevisiae_NaCl_experiment2_HOG1KO_raw_readcounts.txt.gz
+  locator: GSE171427, experiment 2 matrix, header and line 4177.
+  summary: The three basal and salt counts for AGP2 are 169, 183, 283 and 1397, 949,
+    1080 in wild type. The corresponding sets are 252, 150, 209 and 283, 331, 363
+    in the deletion. These raw counts check direction and sample identity. The adjusted
+    tests come from the deposited model.
+  snapshot_sha256: bf6db5976a9747ffa74c921c81299adf0b3249ee46508e621bac5accadc1d3df
+  support: context_only
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-rna-interaction
+  kind: primary_source
+  reference: https://raw.githubusercontent.com/CellSignaling/OsmoAtlas_StressFeatures_2021/d16baf2d9f4c676e801a2b4fe21cccc11cbad24d/results/S_cerevisiae/hog1_dependency/results_hog1Dependency.tab
+  locator: Hog1 dependency output, header and line 4177, YBR132C, columns 2–7.
+  summary: The estimated log2 salt responses are +2.331 in wild type and +0.404 in
+    the deletion. The interaction is −1.920 with adjusted P = 0.00121. The knockout
+    attenuates early induction. The comparison does not establish direct promoter
+    regulation.
+  snapshot_sha256: 97b6156e2eb3ac6a7d0841b64342d2a8fe0c291467703c1256e3f358e162ac32
+  support: context_only
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-rna-hnm
+  kind: primary_source
+  reference: https://raw.githubusercontent.com/CellSignaling/OsmoAtlas_StressFeatures_2021/d16baf2d9f4c676e801a2b4fe21cccc11cbad24d/results/S_cerevisiae/hog1_dependency/results_hog1Dependency.tab
+  locator: Hog1 dependency output, line 1728, YGL077C, columns 2–7.
+  summary: For HNM1 the two within-genotype log2 estimates are −0.899 and −0.505.
+    The interaction estimate is +0.401. All three adjusted P values are 1 under the
+    specified thresholds. These results do not establish a matched HNM1 response to
+    AGP2 induction.
+  snapshot_sha256: 97b6156e2eb3ac6a7d0841b64342d2a8fe0c291467703c1256e3f358e162ac32
+  support: context_only
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-rna-classification
+  kind: primary_source
+  reference: https://raw.githubusercontent.com/CellSignaling/OsmoAtlas_StressFeatures_2021/d16baf2d9f4c676e801a2b4fe21cccc11cbad24d/results/S_cerevisiae/hog1_dependency/hog1Dependency_boxplot_data.tsv
+  locator: Boxplot data, line 477, row index 4176, YBR132C and AGP2.
+  summary: The authors classify AGP2 as upregulated and less upregulated in the mutant.
+    This classification and the interaction coefficients derive from the same experiment.
+  snapshot_sha256: 025a8cf9b2b0f0bb5648ac40c22aaf4890c000dafdc6867266c9da9deb1d5455
+  support: context_only
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-rna-diploid
+  kind: primary_source
+  reference: PMID:41509394
+  locator: PMC12776145.1, preprint, sections S6, S8 and S11.
+  summary: The study compared isogenic diploids after 45 minutes at 0.4 M NaCl. The
+    investigators repeated the S288C comparison in triplicate after discovering that
+    the initial deletion strain was haploid. They used an edgeR model with sample
+    type and biological replicate.
+  snapshot_sha256: de36be6a53fe3928d6cd973bede0670e2ce9308a6ea96f3bdc5b82c6b5a9d115
+  support: context_only
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-rna-strains
+  kind: primary_source
+  reference: https://pmc-oa-opendata.s3.amazonaws.com/PMC12776145.1/media-1.xlsx
+  locator: Supplement 1, Table S1, rows 3 and 4, and Table S5, columns A–I.
+  summary: JL518 and JL1630 are the S288C control and hog1 deletion. Table S5 uses
+    HOG1 for the mutant and HOG1vsWT for the difference in responses. For both AGP2
+    and HNM1, subtraction of the wild-type estimate from the mutant estimate reproduces
+    the reported contrast.
+  snapshot_sha256: e7deb565ed6b3beff07e869b78379c33b42756ac4228614146331a16e3f5158e
+  support: context_only
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-rna-later
+  kind: primary_source
+  reference: https://pmc-oa-opendata.s3.amazonaws.com/PMC12776145.1/media-1.xlsx
+  locator: Table S5 Diff Gene Expression, S288C, NaCl, YBR132C, rows 56817, 44226
+    and 55138.
+  summary: The log2 AGP2 changes are +1.313 in wild type and +1.436 in the deletion,
+    each with FDR below 0.0001. Their difference is +0.123 with FDR 0.912. This experiment
+    detects induction in both backgrounds and does not establish equivalence.
+  snapshot_sha256: e7deb565ed6b3beff07e869b78379c33b42756ac4228614146331a16e3f5158e
+  support: context_only
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-rna-later-hnm
+  kind: primary_source
+  reference: https://pmc-oa-opendata.s3.amazonaws.com/PMC12776145.1/media-1.xlsx
+  locator: Table S5, S288C, NaCl, YGL077C, rows 61590, 49028 and 54158.
+  summary: The HNM1 estimates are +0.141 in wild type and −0.157 in the deletion.
+    The difference has FDR 0.808. The data do not establish coordinated expression
+    or measure transport.
+  snapshot_sha256: e7deb565ed6b3beff07e869b78379c33b42756ac4228614146331a16e3f5158e
+  support: context_only
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-rna-crosscheck
+  kind: primary_source
+  reference: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE312nnn/GSE312455/suppl/GSE312455_HOG1_RSEM_raw_gene_counts.tsv.gz
+  locator: GSE312455, RSEM gene counts, header and line 398. DBY8268 control and NaCl
+    triplicates only.
+  summary: In the DBY8268 wild type the AGP2 counts are 228, 208, 328 before treatment
+    and 557, 627, 819 after salt. The matched deletion groups are 212, 192, 176 and
+    578, 559, 1291. Within this subset a median-of-ratios check gives increases in
+    both groups, consistent with Table S5.
+  snapshot_sha256: c38fca5c2e0ed2151760eeb6b7ce2fa474370520455ea6540d5e0f2b9683ba04
+  support: context_only
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-rna-macro-methods
+  kind: primary_source
+  reference: https://pmc.ncbi.nlm.nih.gov/articles/PMC2685517/
+  locator: PMID 19369426, Figure 1 legend and Methods on yeast strains, genomic run-on
+    and mRNA amounts.
+  summary: The W303-1A time course used 0.4 M NaCl and ended at 15 minutes. The authors
+    describe normalization of hybridization signals and measurement of polyadenylated
+    RNA per cell. The separate run-on experiment measures transcription rate.
+  snapshot_sha256: b2785fa91b89bc8e8389d41c17dc3034af51b4fe3a6dd499322520968632482d
+  support: context_only
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-rna-probe
+  kind: primary_source
+  reference: https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL4nnn/GPL4565/soft/GPL4565_family.soft.gz
+  locator: Platform table, header and line 2810, ID, ORF and Gene name.
+  summary: 'The single platform row for YBR132C assigns spot R15 - C3 : 5 to AGP2.
+    Its broad functional annotation does not determine transport specificity.'
+  snapshot_sha256: 406a51011da6af74e5c23f6642a97d5f44580bb7fc71ac93f51b4fa9cbbb769d
+  support: context_only
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-rna-early-wt
+  kind: primary_source
+  reference: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE13nnn/GSE13097/matrix/GSE13097_series_matrix.txt.gz
+  locator: 'Series matrix, sample titles, processing and platform on lines 30, 49
+    and 50. Line 2653, R15 - C3 : 5.'
+  summary: In the three W303-1a series, the 15-minute array values exceed their own
+    baselines (100.151 vs 80.919, 38.355 vs 21.614 and 209.131 vs 70.439). GEO describes
+    background subtraction only. These are raw signal comparisons without the paper’s
+    per-cell normalization.
+  snapshot_sha256: 9358685c0e1ed761e2926ee542c2a1bbc17b2ba205f444f56302e89412578ae2
+  support: context_only
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-rna-early-mutant
+  kind: primary_source
+  reference: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE13nnn/GSE13099/matrix/GSE13099_series_matrix.txt.gz
+  locator: Series matrix, lines 31, 50, 51 and 2654, same platform spot and sampling
+    times.
+  summary: The 15-minute signal in the W303 hog1 mutant is higher than baseline in
+    replicates 1 and 3 and lower in replicate 2. Neither a quantitative genotype effect
+    nor an independent one-hour result follows from these unnormalized comparisons.
+  snapshot_sha256: ccaf3e05bf215dd5f541ecf41ca282dc6e34d6bda60f4ce1cc94ed5637a3d0e0
+  support: context_only
+  accessed_at: '2026-12-28T16:46:25.201889Z'
+- evidence_id: shuttle-hog1-identity
+  kind: database
+  reference: UniProtKB:P32485
+  locator: '#/organism/taxonId, #/genes/0, #/uniProtKBCrossReferences/6, /20 and /23,
+    #/sequence/length'
+  summary: S288C HOG1 is YLR113W, with GeneID 850803, SGD S000004103 and RefSeq NP_013214.1.
+    The reviewed reference protein has 435 residues. These identifiers do not specify
+    the sequence of every experimental strain.
+  snapshot_sha256: 7d9f23d99660c16fc818e15512d7de18c3a47283dbf6bc20d4448fb1426c0257
+  support: supports
+  accessed_at: '2026-12-28T17:08:23.275363Z'
+- evidence_id: shuttle-hog1-sites
+  kind: database
+  reference: UniProtKB:P32485
+  locator: '#/comments/10/texts/0, #/features/11 and /12, #/sequence/value'
+  summary: The reviewed entry assigns activating phosphorylation by Pbs2 to Thr174
+    and Tyr176 in the TGY segment of Hog1. The reference also has lysines at positions
+    52 and 53. These are reference positions for the controls in Figure 2A.
+  snapshot_sha256: 7d9f23d99660c16fc818e15512d7de18c3a47283dbf6bc20d4448fb1426c0257
+  support: supports
+  accessed_at: '2026-12-28T17:08:23.275363Z'
+- evidence_id: shuttle-hog1-kinase
+  kind: database
+  reference: UniProtKB:P08018
+  locator: '#/comments/0/texts/0, #/genes/0 and #/sequence/value'
+  summary: Reviewed Pbs2 from YJL128C activates Hog1 by phosphorylation. The Pbs2
+    reference has Lys389, Ser514 and Thr518 at the positions changed in the kinase
+    and activation-site controls.
+  snapshot_sha256: 67df2ed301789011aa11dc53bfdc19b3d143efefff5bf5bd6ee819d3e0996a98
+  support: supports
+  accessed_at: '2026-12-28T17:08:23.275363Z'
+- evidence_id: shuttle-hog1-background
+  kind: primary_source
+  reference: PMID:32011004
+  locator: Table 1, KT209, KT234 and KT235. Figure 2A–C legend.
+  summary: All three strains lack Ssk2, Ssk22, Sho1, Opy2, Hkr1 and Msb2. KT209 and
+    KT235 carry STE11-Q301P. KT209 lacks chromosomal PBS2 and KT235 lacks HOG1. The
+    authors used single-copy plasmids with the genes under their own promoters.
+  snapshot_sha256: da37a04cd103dd39246d2eb1bcc6220a0bc7dc793154d3226afa63d883d757f3
+  support: supports
+  accessed_at: '2026-12-28T17:08:23.275363Z'
+- evidence_id: shuttle-hog1-recipient
+  kind: primary_source
+  reference: DOI:10.15252/embj.2019103444
+  locator: Figure 2A, KT235, lanes 1–9, Hog1-P and total Hog1.
+  summary: At 1 M NaCl the phospho signal is visible with wild-type Hog1 and with
+    the inactive K52S/K53N control. The T174A/Y176A lanes retain total Hog1 without
+    a comparable phospho band. The assay does not determine occupancy at each site
+    separately.
+  snapshot_sha256: f79c90d1c8e250ddf796d8617424c68d7159e753dc53bae3f80c31125f47ab09
+  support: supports
+  accessed_at: '2026-12-28T17:08:23.275363Z'
+- evidence_id: shuttle-hog1-restoration
+  kind: primary_source
+  reference: DOI:10.15252/embj.2019103444
+  locator: Figure 2B, KT209, lanes 1–8. Compare the paired minus and plus NaCl lanes
+    and the total Hog1 row.
+  summary: A clear phospho band appears after salt treatment with restored wild-type
+    PBS2 in lane 4. Empty vector, Pbs2 S514A/T518A and Pbs2 K389M lack a comparable
+    band under salt. Total Hog1 is detectable in each pair.
+  snapshot_sha256: f79c90d1c8e250ddf796d8617424c68d7159e753dc53bae3f80c31125f47ab09
+  support: supports
+  accessed_at: '2026-12-28T17:08:23.275363Z'
+- evidence_id: shuttle-hog1-time
+  kind: primary_source
+  reference: PMID:32011004
+  locator: Results accompanying Figure 2A–C and legend, strain and exposure details.
+  summary: The immunoblots followed ten minutes of NaCl treatment. The authors identify
+    K389M as a catalytic defect in Pbs2 and S514A/T518A as a loss of activating phosphorylation
+    sites. The inactive Hog1 control argues against a requirement for Hog1 autophosphorylation
+    in this assay.
+  snapshot_sha256: da37a04cd103dd39246d2eb1bcc6220a0bc7dc793154d3226afa63d883d757f3
+  support: supports
+  accessed_at: '2026-12-28T17:08:23.275363Z'
+- evidence_id: shuttle-hog1-variant
+  kind: primary_source
+  reference: PMID:32011004
+  locator: Table 1, KT234. Figure 2C–E and legend, plasmid and timing.
+  summary: KT234 lacks Ste11 as well as Ssk2, Ssk22 and Pbs2. The study identifies
+    a Pbs2 S514D/T518D construct on YCplac22I′. The five-minute Phos-tag series differs
+    from the ten-minute immunoblot. The authors did not measure carnitine uptake in
+    these comparisons.
+  snapshot_sha256: da37a04cd103dd39246d2eb1bcc6220a0bc7dc793154d3226afa63d883d757f3
+  support: context_only
+  accessed_at: '2026-12-28T17:08:23.275363Z'
+- evidence_id: shuttle-hog1-signal
+  kind: primary_source
+  reference: DOI:10.15252/embj.2019103444
+  locator: Figure 2C, lanes 3, 6 and 9. Figure 2D, 0, 0.4 and 1 M lanes.
+  summary: In KT234 at 1 M NaCl, a Hog1 phospho band is visible with Pbs2 S514D/T518D
+    and lacks an equivalent in the vector and wild-type PBS2 lanes. The separate gel
+    in panel D gives 0%, 5.1% and 20.2% for the three selected doses. These are example
+    lane values.
+  snapshot_sha256: f79c90d1c8e250ddf796d8617424c68d7159e753dc53bae3f80c31125f47ab09
+  support: context_only
+  accessed_at: '2026-12-28T17:08:23.275363Z'
+- evidence_id: shuttle-hog1-boundary
+  kind: primary_source
+  reference: DOI:10.1016/s1016-8478(23)15052-7
+  locator: Lee et al., p. 408, Media, strains, and plasmids, and p. 411, Figure 5.
+    Compare PMID 32011004, Figure 2D.
+  summary: The uptake paper names pGDG21 and TM260. The phosphorylation experiment
+    uses a different plasmid and background. The substitutions specified for the latter
+    construct cannot be assigned to the uptake plasmid from the shared DD designation.
+  snapshot_sha256: 8054f7b654f9be4a2fcfb6dfc4814618b2d84bbc8cb562fe861a60be4f04f84d
+  support: context_only
+  accessed_at: '2026-12-28T17:08:23.275363Z'
+- evidence_id: shuttle-hog1-gene
+  kind: database
+  reference: Entrez:852429
+  locator: Gene-track_geneid, Gene-ref_locus, Gene-ref_locus-tag and Gene-ref_db
+  summary: AGP2 in the S288C reference corresponds to YBR132C and SGD S000000336.
+    YBR132C is the row key in both RNA analyses.
+  snapshot_sha256: 7584e08fb3a30ae89173e2f90fc225afcb7a1bfd0352c448b3fa890732e18e0a
+  support: supports
+  accessed_at: '2026-12-28T17:08:23.275363Z'
+- evidence_id: shuttle-hog1-strains
+  kind: primary_source
+  reference: PMID:35265837
+  locator: PMC8900196.1, Methods SEC2-1 and SEC2-2, strain and stress conditions.
+  summary: The study compared BY4741 with its HOG1::KanMX4 derivative YGM61 in early
+    log phase, with and without 0.4 M NaCl for 15 minutes. Each condition has three
+    biological replicates.
+  snapshot_sha256: 732be2cefc84b59a979775a2f589934888e89a6c9a5dfac5510858f3161316e3
+  support: supports
+  accessed_at: '2026-12-28T17:08:23.275363Z'
+- evidence_id: shuttle-hog1-model
+  kind: primary_source
+  reference: PMID:35265837
+  locator: Methods SEC2-5 and SEC2-6, definitions of responsive genes and Hog1 dependence.
+  summary: The genotype analysis used a genotype-by-stress interaction with an adjusted
+    significance threshold of 0.05 and an absolute log2 interaction threshold of 0.25.
+    The separate five-experiment catalog combines overlapping samples.
+  snapshot_sha256: 732be2cefc84b59a979775a2f589934888e89a6c9a5dfac5510858f3161316e3
+  support: supports
+  accessed_at: '2026-12-28T17:08:23.275363Z'
+- evidence_id: shuttle-hog1-induction
+  kind: primary_source
+  reference: DOI:10.1093/nargab/lqac018
+  locator: results_hog1Dependency.tab, header and line 4177, YBR132C, columns 4–7.
+  summary: The estimated log2 salt response of AGP2 was +2.331 in wild type and +0.404
+    in the deletion. The respective adjusted P values were 0.00181 and 1. These estimates
+    are within-genotype responses to salt.
+  snapshot_sha256: 97b6156e2eb3ac6a7d0841b64342d2a8fe0c291467703c1256e3f358e162ac32
+  support: supports
+  accessed_at: '2026-12-28T17:08:23.275363Z'
+- evidence_id: shuttle-hog1-interaction
+  kind: primary_source
+  reference: DOI:10.1093/nargab/lqac018
+  locator: results_hog1Dependency.tab, line 4177, YBR132C, lfc_interaction and padj_interaction.
+  summary: The joint model gives a log2 interaction of −1.920 with adjusted P = 0.00121.
+    The deletion attenuated the early induction in this background. This is a genetic
+    effect on RNA abundance and does not establish promoter binding.
+  snapshot_sha256: 97b6156e2eb3ac6a7d0841b64342d2a8fe0c291467703c1256e3f358e162ac32
+  support: supports
+  accessed_at: '2026-12-28T17:08:23.275363Z'
+- evidence_id: shuttle-hog1-separate
+  kind: primary_source
+  reference: DOI:10.1093/nargab/lqac018
+  locator: results_hog1Dependency.tab, line 1728, YGL077C, columns 2–7.
+  summary: HNM1 has log2 estimates of −0.899 in wild type and −0.505 in the deletion.
+    Its interaction estimate is +0.401 with adjusted P = 1. The early AGP2 response
+    does not by itself establish a change in HNM1 expression or carnitine flux.
+  snapshot_sha256: 97b6156e2eb3ac6a7d0841b64342d2a8fe0c291467703c1256e3f358e162ac32
+  support: context_only
+  accessed_at: '2026-12-28T17:08:23.275363Z'
+- evidence_id: shuttle-hog1-ploidy
+  kind: primary_source
+  reference: PMID:41509394
+  locator: PMC12776145.1, Methods S6, S8 and S11, sample collection, sequencing and
+    differential expression.
+  summary: The preprint reports a 45-minute treatment with 0.4 M NaCl in the DBY8268
+    background. The investigators repeated the S288C comparison in biological triplicate
+    with verified diploids after identifying a ploidy mismatch in the original deletion
+    strain.
+  snapshot_sha256: de36be6a53fe3928d6cd973bede0670e2ce9308a6ea96f3bdc5b82c6b5a9d115
+  support: supports
+  accessed_at: '2026-12-28T17:08:23.275363Z'
+- evidence_id: shuttle-hog1-pair
+  kind: primary_source
+  reference: DOI:10.64898/2025.12.28.696518
+  locator: Supplement 1, Table S1, rows 3–4. Compare Table S5, S288C and NaCl, genotype
+    column.
+  summary: JL518 is the control. JL1630 has both copies of HOG1 disrupted. The table
+    labels the mutant response HOG1 and the difference in responses HOG1vsWT. For
+    AGP2 the difference equals the mutant estimate minus the wild-type estimate.
+  snapshot_sha256: e7deb565ed6b3beff07e869b78379c33b42756ac4228614146331a16e3f5158e
+  support: supports
+  accessed_at: '2026-12-28T17:08:23.275363Z'
+- evidence_id: shuttle-hog1-response
+  kind: primary_source
+  reference: DOI:10.64898/2025.12.28.696518
+  locator: Table S5 Diff Gene Expression, YBR132C, S288C NaCl, rows 56817, 44226 and
+    55138, logFC and FDR.
+  summary: The 45-minute log2 estimates are +1.313 for wild type and +1.436 for the
+    deletion, each with FDR below 0.0001. Their contrast is +0.123 with FDR 0.912.
+    Both strains show induction. This comparison does not establish equivalence.
+  snapshot_sha256: e7deb565ed6b3beff07e869b78379c33b42756ac4228614146331a16e3f5158e
+  support: supports
+  accessed_at: '2026-12-28T17:08:23.275363Z'
+- evidence_id: shuttle-hog1-control
+  kind: primary_source
+  reference: DOI:10.64898/2025.12.28.696518
+  locator: Table S5, YGL077C, S288C NaCl, rows 61590, 49028 and 54158.
+  summary: The HNM1 log2 estimates are +0.141 for wild type and −0.157 for the deletion.
+    Neither meets the study threshold. The contrast has FDR 0.808. These RNA measurements
+    do not test uptake.
+  snapshot_sha256: e7deb565ed6b3beff07e869b78379c33b42756ac4228614146331a16e3f5158e
+  support: context_only
+  accessed_at: '2026-12-28T17:08:23.275363Z'
+- evidence_id: shuttle-cit2-cit2
+  kind: database
+  reference: UniProtKB:P08679
+  locator: '#/organism/taxonId, #/genes/0, #/proteinDescription/recommendedName and
+    #/uniProtKBCrossReferences/28.'
+  summary: The reviewed yeast entry maps CIT2 at YCR005C to SGD S000000598 in S288C
+    (taxon 559292). Its recommended protein name is Citrate synthase, peroxisomal.
+  snapshot_sha256: e80bf218e9ec0175dc1e7a8d348819144b09c369efe45e0368b4acc673a80cd8
+  support: supports
+  accessed_at: '2026-12-28T21:30:44.238989Z'
+- evidence_id: shuttle-cit2-crd1
+  kind: database
+  reference: UniProtKB:Q07560
+  locator: '#/organism/taxonId, #/genes/0, #/proteinDescription/recommendedName and
+    #/uniProtKBCrossReferences/19.'
+  summary: The reviewed yeast entry maps CRD1 at YDL142C to SGD S000002301 in S288C
+    (taxon 559292). Its recommended protein name is Cardiolipin synthase (CMP-forming).
+  snapshot_sha256: 5aad96b41858b90d0ac843362e8163c20967b12530fd09ccb86b04e7d48146dd
+  support: supports
+  accessed_at: '2026-12-28T21:30:44.238989Z'
+- evidence_id: shuttle-cit2-ycat
+  kind: database
+  reference: UniProtKB:P32796
+  locator: '#/genes/0, geneName, synonyms and orderedLocusNames.'
+  summary: The S288C record identifies CAT and YCAT as synonyms of CAT2 at YML042W.
+    A disruption reported as ycat can affect more than one form of the same gene product.
+  snapshot_sha256: 717133392614b96c97f4865e363465aeec8ca1c60da21a65ef63b7222135a7e6
+  support: supports
+  accessed_at: '2026-12-28T21:30:44.238989Z'
+- evidence_id: shuttle-cit2-growth
+  kind: primary_source
+  reference: PMID:7628449
+  locator: Chapter 2, p. 32, Figure 3A and B and legend.
+  summary: On oleate the cit2 and ycat single mutants retained growth. The double
+    mutant showed little growth compared with either single. The low liquid trace
+    does not establish an absolute zero.
+  snapshot_sha256: 607a062d48e5eb629123b16476c0aa73acfe7db4671e514b770b98ca285981ae
+  support: supports
+  accessed_at: '2026-12-28T21:30:44.238989Z'
+- evidence_id: shuttle-cit2-background
+  kind: primary_source
+  reference: PMID:7628449
+  locator: Chapter 2, p. 35, yeast strains and cloning procedures.
+  summary: The general strain description names BJ1991. The YCAT disruption paragraph
+    names wild type BJ1991 and a cit2 recipient marked PSY142. The reported comparisons
+    do not justify assuming that all four strains are isogenic.
+  snapshot_sha256: 607a062d48e5eb629123b16476c0aa73acfe7db4671e514b770b98ca285981ae
+  support: context_only
+  accessed_at: '2026-12-28T21:30:44.238989Z'
+- evidence_id: shuttle-cit2-intact
+  kind: primary_source
+  reference: PMID:7628449
+  locator: Chapter 2, pp. 33–34, Results and Figure 6A, lanes 1–4.
+  summary: Intact oleate-induced cells retained substantial labeled octanoate oxidation
+    after either single disruption. The signal approached baseline after combined
+    loss of CIT2 and YCAT. The plotted total includes carbon dioxide and water-soluble
+    products.
+  snapshot_sha256: 607a062d48e5eb629123b16476c0aa73acfe7db4671e514b770b98ca285981ae
+  support: supports
+  accessed_at: '2026-12-28T21:30:44.238989Z'
+- evidence_id: shuttle-cit2-lysed
+  kind: primary_source
+  reference: PMID:7628449
+  locator: Chapter 2, p. 34, Figure 6A and B, lanes 1, 3 and 4 and the two axis units.
+  summary: In lysates the double mutant approached the ycat single mutant. Both bars
+    were below wild type. The intact and lysate panels use different rate units. This
+    comparison cannot quantify passage of any individual metabolite.
+  snapshot_sha256: 607a062d48e5eb629123b16476c0aa73acfe7db4671e514b770b98ca285981ae
+  support: context_only
+  accessed_at: '2026-12-28T21:30:44.238989Z'
+- evidence_id: shuttle-cit2-parallel
+  kind: primary_source
+  reference: PMID:7628449
+  locator: Chapter 2, p. 34, Figure 7, alternative uses of peroxisomal acetyl-CoA.
+  summary: The model places citrate synthase and carnitine acetyltransferase on separate
+    branches that consume peroxisomal acetyl-CoA and release CoA. The octanoate assay
+    does not follow either product across a membrane.
+  snapshot_sha256: 607a062d48e5eb629123b16476c0aa73acfe7db4671e514b770b98ca285981ae
+  support: context_only
+  accessed_at: '2026-12-28T21:30:44.238989Z'
+- evidence_id: shuttle-cit2-pair
+  kind: primary_source
+  reference: PMID:30731133
+  locator: Results on the glyoxylate cycle and carnitine shuttle, Figure 4C and D.
+  summary: At 37 °C the authors report loss of growth when crd1 was combined separately
+    with cit2 or crc1. The two growth interactions do not demonstrate direct protein
+    contacts or inhibition of transport by cardiolipin deficiency.
+  snapshot_sha256: 6d42794ef4ae4e13e58c2a1caaf3497d7e8d1d7c898cefbd6da01571a00ab91d
+  support: supports
+  accessed_at: '2026-12-28T21:30:44.238989Z'
+- evidence_id: shuttle-cit2-marker
+  kind: primary_source
+  reference: PMID:30731133
+  locator: Table 1, crd1 single and double mutant rows, and Methods on synthetic interactions.
+  summary: The authors describe crosses using a URA3-marked crd1 parent. The double
+    mutant rows list KanMX4 at CRD1. Retain the gene combinations reported in Figure
+    4 without inferring the exact marker arrangement.
+  snapshot_sha256: 6d42794ef4ae4e13e58c2a1caaf3497d7e8d1d7c898cefbd6da01571a00ab91d
+  support: context_only
+  accessed_at: '2026-12-28T21:30:44.238989Z'
+- evidence_id: shuttle-cit2-transcript
+  kind: primary_source
+  reference: PMID:30731133
+  locator: Table 1, Figure 3 and Results on glyoxylate cycle transcripts.
+  summary: The ACT1-normalized CIT2 RNA signal increased in the cardiolipin-deficient
+    strain in the FGY3 series. The BY4741 comparison did not show the same increase.
+    These data measure neither protein abundance nor reaction rate.
+  snapshot_sha256: 6d42794ef4ae4e13e58c2a1caaf3497d7e8d1d7c898cefbd6da01571a00ab91d
+  support: context_only
+  accessed_at: '2026-12-28T21:30:44.238989Z'
+- evidence_id: shuttle-cit2-rescue
+  kind: primary_source
+  reference: PMID:30731133
+  locator: Figure 6A and Results on growth at elevated temperature.
+  summary: Adding carnitine or acetylcarnitine improved growth of crd1 cells at 39
+    °C. The panel compares wild type and crd1. It does not test whether Crc1 mediates
+    this rescue.
+  snapshot_sha256: 6d42794ef4ae4e13e58c2a1caaf3497d7e8d1d7c898cefbd6da01571a00ab91d
+  support: context_only
+  accessed_at: '2026-12-28T21:30:44.238989Z'
+- evidence_id: shuttle-cit2-assay
+  kind: primary_source
+  reference: PMID:30731133
+  locator: Methods for carnitine acetyltransferase and Figure 6B.
+  summary: The assay used homogenates of oleate-grown cells, carnitine and labeled
+    acetyl-CoA. Separation of acetylcarnitine from the donor allowed label in the
+    ester to be measured. The assay does not distinguish organelles.
+  snapshot_sha256: 6d42794ef4ae4e13e58c2a1caaf3497d7e8d1d7c898cefbd6da01571a00ab91d
+  support: supports
+  accessed_at: '2026-12-28T21:30:44.238989Z'
+- evidence_id: shuttle-cit2-cat
+  kind: primary_source
+  reference: PMID:30731133
+  locator: Figure 6B, wild type, crd1 and cat2 bars, and Table 1.
+  summary: The transferase readout was similar in wild type and crd1 and near baseline
+    in the cat2 control. Table 1 does not give a separate genotype for that control.
+    This assay cannot assign the small remaining signal to either Yat protein.
+  snapshot_sha256: 6d42794ef4ae4e13e58c2a1caaf3497d7e8d1d7c898cefbd6da01571a00ab91d
+  support: supports
+  accessed_at: '2026-12-28T21:30:44.238989Z'
+- evidence_id: shuttle-cit2-oxidation
+  kind: primary_source
+  reference: PMID:30731133
+  locator: Methods for carnitine acetylcarnitine translocase and Figure 6C.
+  summary: The authors supplied labeled acetylcarnitine to permeabilized spheroplasts
+    from oleate-grown cells and trapped labeled carbon dioxide. The assay integrates
+    entry and subsequent metabolism. It does not directly measure carrier exchange.
+  snapshot_sha256: 6d42794ef4ae4e13e58c2a1caaf3497d7e8d1d7c898cefbd6da01571a00ab91d
+  support: supports
+  accessed_at: '2026-12-28T21:30:44.238989Z'
+- evidence_id: shuttle-cit2-crc
+  kind: primary_source
+  reference: PMID:30731133
+  locator: Figure 6C, wild type, crd1 and crc1 bars.
+  summary: The crc1 mutant retained only a small fraction of the wild-type oxidation
+    signal from supplied acetylcarnitine. The crd1 signal remained close to wild type
+    despite the growth interaction between the two mutations.
+  snapshot_sha256: 6d42794ef4ae4e13e58c2a1caaf3497d7e8d1d7c898cefbd6da01571a00ab91d
+  support: supports
+  accessed_at: '2026-12-28T21:30:44.238989Z'
+- evidence_id: shuttle-cit2-supply
+  kind: primary_source
+  reference: PMID:30731133
+  locator: Figure 6D and Results on cellular carnitine.
+  summary: The authors report a small decrease in free carnitine in the crd1 comparison
+    that did not reach significance. The measurement does not separate uptake, intracellular
+    distribution and use.
+  snapshot_sha256: 6d42794ef4ae4e13e58c2a1caaf3497d7e8d1d7c898cefbd6da01571a00ab91d
+  support: context_only
+  accessed_at: '2026-12-28T21:30:44.238989Z'
+- evidence_id: shuttle-cit2-oleate
+  kind: primary_source
+  reference: PMID:30731133
+  locator: Figure 7A–C and Results on fatty acid oxidation.
+  summary: The crd1 mutant retained fatty acid oxidation and grew better with added
+    oleate. With oleate at 39 °C the authors report acetyl-CoA at about 74% of wild
+    type. The separate glucose comparison cited here gives about 11% of wild type.
+  snapshot_sha256: 6d42794ef4ae4e13e58c2a1caaf3497d7e8d1d7c898cefbd6da01571a00ab91d
+  support: supports
+  accessed_at: '2026-12-28T21:30:44.238989Z'
+- evidence_id: shuttle-cit2-glucose
+  kind: primary_source
+  reference: PMID:27941023
+  locator: Figure 3 and legend and Results on acetyl-CoA at elevated temperatures.
+  summary: HPLC-MS/MS of whole-cell extracts showed less acetyl-CoA in crd1 cells
+    at elevated temperatures on glucose. At 39 °C the mutant bar is close to one tenth
+    of wild type. The text reports an 80% decrease. The direction is clear despite
+    the numerical difference.
+  snapshot_sha256: b6124a1a69d1e92afe3600887d82bb5eff7e240440c0a439716ed1dc6fe5f7ee
+  support: supports
+  accessed_at: '2026-12-28T21:30:44.238989Z'
+- evidence_id: shuttle-cit2-acetate
+  kind: primary_source
+  reference: PMID:27941023
+  locator: Figure 6A and B, acetate at 30 °C.
+  summary: On acetate, crd1 cells had less acetyl-CoA and lower acetyl-CoA synthetase
+    activity than wild type. The measurements concern separate readouts and do not
+    identify a mitochondrial pool.
+  snapshot_sha256: b6124a1a69d1e92afe3600887d82bb5eff7e240440c0a439716ed1dc6fe5f7ee
+  support: supports
+  accessed_at: '2026-12-28T21:30:44.238989Z'
+- evidence_id: shuttle-cit2-pdh
+  kind: primary_source
+  reference: PMID:27941023
+  locator: Figure 7C and D, pyruvate dehydrogenase activity.
+  summary: The comparison of mitochondrial pyruvate dehydrogenase activity did not
+    show a corresponding deficit in crd1. Cardiolipin addition in a separate assay
+    does not resolve the source of the acetyl-CoA used in vivo.
+  snapshot_sha256: b6124a1a69d1e92afe3600887d82bb5eff7e240440c0a439716ed1dc6fe5f7ee
+  support: context_only
+  accessed_at: '2026-12-28T21:30:44.238989Z'
+- evidence_id: shuttle-cit2-plate
+  kind: primary_source
+  reference: PMID:22876324
+  locator: Strain table and Results on CIT2 disruption, Figure 1.
+  summary: SCIYC06, a cit2 derivative of CEN.PK113-5D, grew on plates with glycerol,
+    ethanol or acetate without added carnitine. The authors report a small growth
+    reduction. This experiment did not test a YAT deletion.
+  snapshot_sha256: 0ab7ad71dc55a2faece7eb37fa5e00c9242981ed0847d489549c4357680df258
+  support: context_only
+  accessed_at: '2026-12-28T21:30:44.238989Z'
+- evidence_id: shuttle-cit2-liquid
+  kind: primary_source
+  reference: PMID:22876324
+  locator: Figure 2A and C and Results on glucose depletion.
+  summary: In liquid culture SCIYC06 showed little further biomass increase after
+    glucose depletion despite ethanol consumption and acetate accumulation. The plate
+    and batch observations cannot identify the route used on plates.
+  snapshot_sha256: 0ab7ad71dc55a2faece7eb37fa5e00c9242981ed0847d489549c4357680df258
+  support: context_only
+  accessed_at: '2026-12-28T21:30:44.238989Z'
+- evidence_id: shuttle-cit2-genetic
+  kind: primary_source
+  reference: PMID:3023912
+  locator: Abstract, identification of CIT2 and comparison of gene disruptions.
+  summary: The investigators isolated a second yeast citrate synthase gene. Loss of
+    both CIT1 and CIT2 was required for glutamate dependence and poor growth on rich
+    lactate medium in that study.
+  snapshot_sha256: dd60ccdde70454418facf2a8394f4c885a34c2503615a68486c4c45aa4438607
+  support: supports
+  accessed_at: '2026-12-28T21:30:44.238989Z'
+- evidence_id: shuttle-cit2-peak
+  kind: primary_source
+  reference: PMID:2181273
+  locator: Abstract, wild-type density gradient and CIT1 disruption.
+  summary: Oleate-grown wild type had a major mitochondrial citrate synthase peak
+    and a smaller peroxisomal peak. The latter was sensitive to alkaline incubation.
+    With CIT1 disrupted the major peak tracked peroxisomes and the activity was alkali
+    sensitive.
+  snapshot_sha256: 9765bc2102edab139094b54e05626c20d0a3a68af0196dd4328f471c60028e2b
+  support: supports
+  accessed_at: '2026-12-28T21:30:44.238989Z'
+- evidence_id: shuttle-cit2-pleiotropy
+  kind: primary_source
+  reference: PMID:2181273
+  locator: Abstract, CIT2 disruption in oleate.
+  summary: The authors also report impaired lipid mobilization and unstable peroxisomes
+    in their cit2 strain. A defect on oleate need not reflect only the removal of
+    a reaction.
+  snapshot_sha256: 9765bc2102edab139094b54e05626c20d0a3a68af0196dd4328f471c60028e2b
+  support: context_only
+  accessed_at: '2026-12-28T21:30:44.238989Z'
+- evidence_id: shuttle-cit2-locations
+  kind: database
+  reference: UniProtKB:P08679
+  locator: '#/comments/5/subcellularLocations/0 and /1.'
+  summary: The reviewed Cit2 entry lists cytoplasm and peroxisome. The peroxisomal
+    assignment cites the fractionation study. It does not establish an exclusive location.
+  snapshot_sha256: e80bf218e9ec0175dc1e7a8d348819144b09c369efe45e0368b4acc673a80cd8
+  support: supports
+  accessed_at: '2026-12-28T21:30:44.238989Z'
+- evidence_id: shuttle-cit2-synthase
+  kind: database
+  reference: UniProtKB:P08679
+  locator: '#/comments/1/reaction, name, ecNumber, reactionCrossReferences and evidences.'
+  summary: The reviewed Cit2 entry assigns EC 2.3.3.16 and RHEA:16845 with six ChEBI
+    participants. It cites PMID 3023912 and a sequence rule. The reaction annotation
+    is separate from evidence for a particular cellular route.
+  snapshot_sha256: e80bf218e9ec0175dc1e7a8d348819144b09c369efe45e0368b4acc673a80cd8
+  support: supports
+  accessed_at: '2026-12-28T21:30:44.238989Z'
+- evidence_id: shuttle-cit2-crdmem
+  kind: database
+  reference: UniProtKB:Q07560
+  locator: '#/comments/0/texts and #/comments/5/subcellularLocations/0.'
+  summary: The reviewed entry assigns cardiolipin synthesis to Crd1 and places it
+    at the mitochondrial inner membrane. The location annotation cites PMID 9442089.
+    Shared location does not demonstrate interaction with Crc1.
+  snapshot_sha256: 5aad96b41858b90d0ac843362e8163c20967b12530fd09ccb86b04e7d48146dd
+  support: supports
+  accessed_at: '2026-12-28T21:30:44.238989Z'
+- evidence_id: shuttle-cit2-direction
+  kind: database
+  reference: RHEA:16845
+  locator: RDF resources 16845 and 16846, equation, substrates, products and isTransport.
+  summary: The forward reaction 16846 uses oxaloacetate, acetyl-CoA and water to form
+    citrate, CoA and a hydron. Rhea classifies it as balanced and not a transport
+    reaction.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  accessed_at: '2026-12-28T21:30:44.238989Z'
+- evidence_id: shuttle-cit2-chem16452
+  kind: database
+  reference: RHEA:16845
+  locator: RDF 16846 substrates, 16845_L contains1, Participant_16845_compound_5219
+    and Compound_5219.
+  summary: Rhea places oxaloacetate (CHEBI:16452) with coefficient one on the substrate
+    side of citrate formation. The formal ionization state is part of the balanced
+    equation.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  accessed_at: '2026-12-28T21:30:44.238989Z'
+- evidence_id: shuttle-cit2-chem57288
+  kind: database
+  reference: RHEA:16845
+  locator: RDF 16846 substrates, 16845_L contains1, Participant_16845_compound_4271
+    and Compound_4271.
+  summary: Rhea places acetyl-CoA (CHEBI:57288) with coefficient one on the substrate
+    side of citrate formation. The formal ionization state is part of the balanced
+    equation.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  accessed_at: '2026-12-28T21:30:44.238989Z'
+- evidence_id: shuttle-cit2-chem15377
+  kind: database
+  reference: RHEA:16845
+  locator: RDF 16846 substrates, 16845_L contains1, Participant_16845_compound_1283
+    and Compound_1283.
+  summary: Rhea places H2O (CHEBI:15377) with coefficient one on the substrate side
+    of citrate formation. The formal ionization state is part of the balanced equation.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  accessed_at: '2026-12-28T21:30:44.238989Z'
+- evidence_id: shuttle-cit2-chem16947
+  kind: database
+  reference: RHEA:16845
+  locator: RDF 16846 products, 16845_R contains1, Participant_16845_compound_5244
+    and Compound_5244.
+  summary: Rhea places citrate (CHEBI:16947) with coefficient one on the product side
+    of citrate formation. The formal ionization state is part of the balanced equation.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  accessed_at: '2026-12-28T21:30:44.238989Z'
+- evidence_id: shuttle-cit2-chem57287
+  kind: database
+  reference: RHEA:16845
+  locator: RDF 16846 products, 16845_R contains1, Participant_16845_compound_1264
+    and Compound_1264.
+  summary: Rhea places CoA (CHEBI:57287) with coefficient one on the product side
+    of citrate formation. The formal ionization state is part of the balanced equation.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  accessed_at: '2026-12-28T21:30:44.238989Z'
+- evidence_id: shuttle-cit2-chem15378
+  kind: database
+  reference: RHEA:16845
+  locator: RDF 16846 products, 16845_R contains1, Participant_16845_compound_3249
+    and Compound_3249.
+  summary: Rhea places H(+) (CHEBI:15378) with coefficient one on the product side
+    of citrate formation. The formal ionization state is part of the balanced equation.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  accessed_at: '2026-12-28T21:30:44.238989Z'
+- evidence_id: shuttle-contact-pex
+  kind: database
+  reference: UniProtKB:P25584
+  locator: P25584, genes, SGD cross-reference and sequence
+  summary: The reviewed S288C entry identifies PEX34 as YCL056C, SGD S000000561. Its
+    144 residues match the sequence printed in Figure 1E of the localization study.
+  snapshot_sha256: 4e3038b45a05518fec30e328347f3c9c284b135bdaa1b7a56e8e7963fce779ae
+  support: supports
+  accessed_at: '2026-12-29T00:21:30.996453Z'
+- evidence_id: shuttle-contact-fzo
+  kind: database
+  reference: UniProtKB:P38297
+  locator: P38297, genes, SGD cross-reference and residue 201
+  summary: The S288C FZO1 reference maps YBR179C to SGD S000000383 and has serine
+    at position 201. The reference sequence identifies the substitution site without
+    establishing the complete sequence of each tagged protein.
+  snapshot_sha256: c0983973e145e779049877368916996ca7d50bdb3189479e2a63b68e6af6ba37
+  support: supports
+  accessed_at: '2026-12-29T00:21:30.996453Z'
+- evidence_id: shuttle-contact-tag
+  kind: primary_source
+  reference: PMID:21441307
+  locator: Results, Pex34p localization and Figure 1A–C
+  summary: The authors identify YCL056C as PEX34. The N-terminal GFP fusion overlapped
+    the Pot1 marker in puncta. In the gradient, GFP-Pex34 tracked Pot1 through both
+    peaks. The strongest Sdh2 signal was in later fractions.
+  snapshot_sha256: 1994d0372167380a0f931fc4967b36518db232546bdafa83a4bea51449820daa
+  support: supports
+  accessed_at: '2026-12-29T00:21:30.996453Z'
+- evidence_id: shuttle-contact-pellet
+  kind: primary_source
+  reference: PMID:21441307
+  locator: Figure 1D–E and Results, organelle extraction
+  summary: After lysis, GFP-Pex34 remained in the membrane fraction while Pot1 entered
+    the supernatant. After carbonate extraction, GFP-Pex34 and Pex3 remained in the
+    pellet and Pex27 was released. The three proposed membrane spans are predictions.
+  snapshot_sha256: 1994d0372167380a0f931fc4967b36518db232546bdafa83a4bea51449820daa
+  support: supports
+  accessed_at: '2026-12-29T00:21:30.996453Z'
+- evidence_id: shuttle-contact-number
+  kind: primary_source
+  reference: PMID:21441307
+  locator: Results on peroxisome abundance and Figure 2A–B
+  summary: Cells lacking PEX34 had fewer Pot1-GFP puncta per cell than wild type over
+    the oleate time course. The count measures peroxisome abundance and cannot establish
+    the fraction adjacent to mitochondria.
+  snapshot_sha256: 1994d0372167380a0f931fc4967b36518db232546bdafa83a4bea51449820daa
+  support: context_only
+  accessed_at: '2026-12-29T00:21:30.996453Z'
+- evidence_id: shuttle-contact-screen
+  kind: primary_source
+  reference: PMID:29720625
+  locator: Figure 3a–b and Results, microscopy screen
+  summary: The screen used N-terminal mCherry fusions under the TEF2 promoter. Overexpressing
+    either Pex34 or Fzo1 expanded the split reporter signal. The authors found no
+    clear loss of that signal on deletion of PEX34 alone.
+  snapshot_sha256: 5de89a141d1d73dfff8248cad35d7f77b723b2c6291276b16ef669d987f9dcb1
+  support: context_only
+  accessed_at: '2026-12-29T00:21:30.996453Z'
+- evidence_id: shuttle-contact-apposition
+  kind: primary_source
+  reference: PMID:29720625
+  locator: Figure 3c and Results on Pex34 localization
+  summary: Without the split reporter, the fraction of Pex3-GFP puncta overlapping
+    the mitochondrial marker rose from 46% in control cells to 68% with mCherry-Pex34
+    overexpression. The authors also observed more peroxisomes.
+  snapshot_sha256: 5de89a141d1d73dfff8248cad35d7f77b723b2c6291276b16ef669d987f9dcb1
+  support: supports
+  accessed_at: '2026-12-29T00:21:30.996453Z'
+- evidence_id: shuttle-contact-speed
+  kind: primary_source
+  reference: PMID:29720625
+  locator: Figure 3d–e, organelle markers and median speed labels
+  summary: Peroxisomes clustered near mitochondria with Fzo1 overexpression. The median
+    speeds in µm/s were 0.359 for control, 0.210 for the split reporter, 0.205 for
+    Fzo1 overexpression and 0.256 for Pex34 overexpression. The overexpression comparisons
+    used cells without the split reporter.
+  snapshot_sha256: 5de89a141d1d73dfff8248cad35d7f77b723b2c6291276b16ef669d987f9dcb1
+  support: supports
+  accessed_at: '2026-12-29T00:21:30.996453Z'
+- evidence_id: shuttle-contact-trunc
+  kind: primary_source
+  reference: PMID:29720625
+  locator: Figure 4a–b, control, full-length and Δ547 comparisons
+  summary: Full-length mCherry-Fzo1 concentrated in patches on mitochondria. A truncation
+    lacking the N-terminal GTPase region also increased organelle overlap on overexpression.
+    The authors report altered mitochondrial shape with full-length overexpression
+    but no such change for the truncation.
+  snapshot_sha256: 5de89a141d1d73dfff8248cad35d7f77b723b2c6291276b16ef669d987f9dcb1
+  support: supports
+  accessed_at: '2026-12-29T00:21:30.996453Z'
+- evidence_id: shuttle-contact-pool
+  kind: primary_source
+  reference: PMID:29720625
+  locator: Figure 4c–e and Results, Fzo1 distribution
+  summary: The Fzo1-13Myc pellet contained porin. The extra-mitochondrial Fzo1 signal
+    was clearer in cells lacking Mdm30. The investigators could not establish peroxisomal
+    Fzo1 at endogenous levels in this study.
+  snapshot_sha256: 5de89a141d1d73dfff8248cad35d7f77b723b2c6291276b16ef669d987f9dcb1
+  support: context_only
+  accessed_at: '2026-12-29T00:21:30.996453Z'
+- evidence_id: shuttle-contact-reporter
+  kind: primary_source
+  reference: PMID:29720625
+  locator: Figure 5a–b and Results comparing oleate and ethanol
+  summary: Oleate-grown cells showed more contact reporter puncta per cell than ethanol-grown
+    cells despite similar peroxisome counts. The authors compared Pex11-mCherry and
+    split reporter puncta across four experiments.
+  snapshot_sha256: 5de89a141d1d73dfff8248cad35d7f77b723b2c6291276b16ef669d987f9dcb1
+  support: context_only
+  accessed_at: '2026-12-29T00:21:30.996453Z'
+- evidence_id: shuttle-contact-axis
+  kind: primary_source
+  reference: PMID:29720625
+  locator: Figure 5c–d, horizontal axes and Methods, β-oxidation assays
+  summary: The panels plot the distribution of label between carbon dioxide and acid-soluble
+    products after supplying labeled octanoate. Each stacked bar totals 100%. The
+    methods give five experiments for panel c and three for panel d. The plots do
+    not give absolute rates of acetylcarnitine transfer.
+  snapshot_sha256: 5de89a141d1d73dfff8248cad35d7f77b723b2c6291276b16ef669d987f9dcb1
+  support: supports
+  accessed_at: '2026-12-29T00:21:30.996453Z'
+- evidence_id: shuttle-contact-control
+  kind: primary_source
+  reference: PMID:29720625
+  locator: Figure 5c, control and split reporter with or without Fzo1 overexpression
+  summary: The carbon dioxide share is close to 27% in all three bars. The reporter
+    and overexpression of Fzo1 increased proximity in imaging assays without increasing
+    this share in the oxidation experiment.
+  snapshot_sha256: 5de89a141d1d73dfff8248cad35d7f77b723b2c6291276b16ef669d987f9dcb1
+  support: supports
+  accessed_at: '2026-12-29T00:21:30.996453Z'
+- evidence_id: shuttle-contact-deletions
+  kind: primary_source
+  reference: PMID:29720625
+  locator: Figure 5d–e and Results, comparison of the two export routes
+  summary: With Pex34 overexpression the carbon dioxide share reached about 54%. Loss
+    of CIT2 brought it near the reporter control. Loss of CAT2 reduced it to about
+    36%. The authors favor a contribution from citrate. The mitochondrial partner
+    of Pex34 remains unspecified in the model.
+  snapshot_sha256: 5de89a141d1d73dfff8248cad35d7f77b723b2c6291276b16ef669d987f9dcb1
+  support: supports
+  accessed_at: '2026-12-29T00:21:30.996453Z'
+- evidence_id: shuttle-contact-wt
+  kind: primary_source
+  reference: DOI:10.1371/journal.pbio.3002602.s007
+  locator: S1 Table, MCY1675 and MCY1677, Figure 1
+  summary: The W303 derivatives carry FZO1-EGFP, PEX3-mCherry and mitochondrial BFP.
+    MCY1675 is the control. The MCY1677 entry lists a disrupted MDM30 locus and a
+    covering plasmid. The article distinguishes the deletion condition from the control.
+  snapshot_sha256: b4bdbca2ce23cad750780b7fc865d121778d03099db70d1a2d8d04c8d8ff8393
+  support: context_only
+  accessed_at: '2026-12-29T00:21:30.996453Z'
+- evidence_id: shuttle-contact-native
+  kind: primary_source
+  reference: PMID:38669296
+  locator: Results and Figure 1C–D, organelle capture from supernatant
+  summary: Pex3-6HA and Fzo1-13Myc were detectable in supernatant lacking detectable
+    porin. The authors report a specific Myc signal after Pex3 capture from cells
+    lacking Mdm30. A separate fluorescence experiment tested the wild-type background.
+    Isolation of an organelle does not prove a direct interaction between its proteins.
+  snapshot_sha256: 8326fa2942f0dd1b277766e5af158fb6c825e6d7a26da220262d3c913eb49152
+  support: supports
+  accessed_at: '2026-12-29T00:21:30.996453Z'
+- evidence_id: shuttle-contact-fluorescent
+  kind: primary_source
+  reference: PMID:38669296
+  locator: Figure 1A and E–H and Results on the independent capture assay
+  summary: Mitochondrial fluorescence overlapped a pool of Fzo1-GFP in cells. Capturing
+    Pex3-mCherry from the supernatant recovered Fzo1-GFP without the mitochondrial
+    BFP signal. Detergent removed the specific GFP signal. The authors detected this
+    peroxisome-associated pool even in the control.
+  snapshot_sha256: 8326fa2942f0dd1b277766e5af158fb6c825e6d7a26da220262d3c913eb49152
+  support: supports
+  accessed_at: '2026-12-29T00:21:30.996453Z'
+- evidence_id: shuttle-contact-alleles
+  kind: primary_source
+  reference: DOI:10.1371/journal.pbio.3002602.s007
+  locator: S1 Table, Figure 2C rows MCY1771, MCY1772 and MCY2112
+  summary: The strains are W303 derivatives lacking chromosomal FZO1. They express
+    plasmid GFP-Fzo1 or GFP-Fzo1 S201N with Pex3-mCherry and mitochondrial BFP. The
+    mgm1 deletion control carries the wild-type fusion. The table and panel indicate
+    GFP-Fzo1 despite reversed tag order in the legend.
+  snapshot_sha256: b4bdbca2ce23cad750780b7fc865d121778d03099db70d1a2d8d04c8d8ff8393
+  support: context_only
+  accessed_at: '2026-12-29T00:21:30.996453Z'
+- evidence_id: shuttle-contact-cell
+  kind: primary_source
+  reference: PMID:38669296
+  locator: Figure 2A–C and Results, GTPase substitution
+  summary: The S201N preparation gave stronger peroxisome-associated GFP signal but
+    a lower fraction of attached peroxisomes in cells. Removing Mgm1 did not produce
+    a comparable decrease. More peroxisome-associated Fzo1 alone did not predict greater
+    attachment.
+  snapshot_sha256: 8326fa2942f0dd1b277766e5af158fb6c825e6d7a26da220262d3c913eb49152
+  support: supports
+  accessed_at: '2026-12-29T00:21:30.996453Z'
+- evidence_id: shuttle-contact-counts
+  kind: primary_source
+  reference: DOI:10.1371/journal.pbio.3002602.s009
+  locator: S1 Data, sheet 2C, rows 4, 9 and 14, columns B–D, F–H and J–L
+  summary: Averaging the three attached fractions gives 47.40% for wild type, 35.31%
+    for S201N and 49.49% for the mgm1 deletion control. The S201N comparison is a
+    decrease of 12.09 percentage points. These denominators count peroxisomes scored
+    in whole cells.
+  snapshot_sha256: 0c3029323f770ced8a1b0235d2af1c45b3a2200f320577d9bd44e8445aebf17e
+  support: supports
+  accessed_at: '2026-12-29T00:21:30.996453Z'
+- evidence_id: shuttle-contact-mixgen
+  kind: primary_source
+  reference: DOI:10.1371/journal.pbio.3002602.s007
+  locator: S1 Table, MCY1842, MCY1847, MCY1843 and MCY1978
+  summary: The capture controls differ in Pex3-mCherry labeling. MCY1843 and its pex34
+    derivative MCY1978 carry mitochondrial GFP. In the mixing comparison the PEX34
+    deletion applies to the source of the mitochondrial fraction.
+  snapshot_sha256: b4bdbca2ce23cad750780b7fc865d121778d03099db70d1a2d8d04c8d8ff8393
+  support: context_only
+  accessed_at: '2026-12-29T00:21:30.996453Z'
+- evidence_id: shuttle-contact-mix
+  kind: primary_source
+  reference: PMID:38669296
+  locator: Figure 2D–E and Results, organelle mixing
+  summary: Peroxisomes from the mdm30 background were captured separately before addition
+    of mitochondrial fractions. With S201N on the mitochondrial side the specific
+    signal fell to background. A residual signal remained with fractions from cells
+    also lacking PEX34.
+  snapshot_sha256: 8326fa2942f0dd1b277766e5af158fb6c825e6d7a26da220262d3c913eb49152
+  support: supports
+  accessed_at: '2026-12-29T00:21:30.996453Z'
+- evidence_id: shuttle-contact-denominator
+  kind: primary_source
+  reference: DOI:10.1371/journal.pbio.3002602.s009
+  locator: S1 Data, sheet 2E, rows 4–5 and 23–24, columns A–M and Q
+  summary: For wild type the attachment counts sum to 18 of 470 beads with the Pex3
+    tag and 12 of 451 without it. The corresponding frequencies are 3.83% and 2.66%.
+    Dividing their difference by their sum and multiplying by 100 gives 18.01, the
+    normalized contrast in Q23.
+  snapshot_sha256: 0c3029323f770ced8a1b0235d2af1c45b3a2200f320577d9bd44e8445aebf17e
+  support: supports
+  accessed_at: '2026-12-29T00:21:30.996453Z'
+- evidence_id: shuttle-contact-scores
+  kind: primary_source
+  reference: DOI:10.1371/journal.pbio.3002602.s009
+  locator: S1 Data, sheet 2E, rows 8–17 and 27–36, especially Q27, Q31 and Q35
+  summary: The normalized difference for S201N is −0.58. With the pex34 mitochondrial
+    preparation the values are 42.61 for wild type and 25.76 for S201N. A negative
+    difference reflects the control subtraction. These values cannot be read as percentages
+    of peroxisomes attached in cells.
+  snapshot_sha256: 0c3029323f770ced8a1b0235d2af1c45b3a2200f320577d9bd44e8445aebf17e
+  support: supports
+  accessed_at: '2026-12-29T00:21:30.996453Z'
+- evidence_id: shuttle-contact-dose
+  kind: primary_source
+  reference: DOI:10.1371/journal.pbio.3002602.s009
+  locator: S1 Data, sheets 3E and 3F, rows 2–7, attached and total columns
+  summary: In the CYC, native and TEF promoter conditions for OLE1, the mean attached
+    fractions were 39.04%, 48.61% and 58.59% in sheet 3E and 37.94%, 45.51% and 55.62%
+    with PEX34 deleted in sheet 3F. Each mean uses three replicates.
+  snapshot_sha256: 0c3029323f770ced8a1b0235d2af1c45b3a2200f320577d9bd44e8445aebf17e
+  support: supports
+  accessed_at: '2026-12-29T00:21:30.996453Z'
+- evidence_id: shuttle-contact-markers
+  kind: primary_source
+  reference: DOI:10.1371/journal.pbio.3002602.s007
+  locator: S1 Table, MCY1861, MCY1863, MCY1865 and MCY2101
+  summary: The Figure 3E entries list mitochondrial GFP and Pex3-mCherry. The Figure
+    3F entry for MCY2101 lists Om45-GFP and RFP-SKL. The Figure 3 legend describes
+    plasmid exchange in MCY2101. The table and the mCherry description for panel E
+    cannot establish an identical peroxisome label across panels.
+  snapshot_sha256: b4bdbca2ce23cad750780b7fc865d121778d03099db70d1a2d8d04c8d8ff8393
+  support: context_only
+  accessed_at: '2026-12-29T00:21:30.996453Z'
+- evidence_id: shuttle-contact-series
+  kind: primary_source
+  reference: PMID:38669296
+  locator: Figure 3D–F and Results on fatty acid desaturation
+  summary: The response to changing OLE1 expression persisted without Pex34. The mitochondrial
+    markers differ between panels E and F. Within-series changes support a role for
+    factors besides Pex34, while the small differences between panels cannot isolate
+    a Pex34 effect.
+  snapshot_sha256: 8326fa2942f0dd1b277766e5af158fb6c825e6d7a26da220262d3c913eb49152
+  support: context_only
+  accessed_at: '2026-12-29T00:21:30.996453Z'
+- evidence_id: shuttle-contact-model
+  kind: primary_source
+  reference: PMID:38669296
+  locator: Discussion and Figure 8A–B, interpretation of citrate transfer
+  summary: The proposed explanation for altered mitochondrial fusion includes changes
+    in citrate transfer and competition from succinate. The authors present this as
+    a model. The attachment measurements do not identify the metabolite crossing either
+    membrane.
+  snapshot_sha256: 8326fa2942f0dd1b277766e5af158fb6c825e6d7a26da220262d3c913eb49152
+  support: context_only
+  accessed_at: '2026-12-29T00:21:30.996453Z'
+- evidence_id: reporter-alpha
+  kind: primary_source
+  reference: PMID:37296670 https://pmc-oa-opendata.s3.amazonaws.com/PMC10252432.1/PMC10252432.1.xml
+  locator: Results 2.1, first paragraph and Figure 1C–D.
+  summary: The authors fused the alpha fragment of beta-galactosidase to protein C
+    termini at the native loci. A blue colony on X-gal indicated complementation with
+    the omega fragment targeted to the mitochondrial matrix.
+  snapshot_sha256: 2dbbadd77aee47e6bad3f445e974578d88b630a95f15ae01d7b77f11e601504e
+  support: supports
+  accessed_at: '2026-12-29T04:20:39.783564Z'
+- evidence_id: reporter-mating
+  kind: primary_source
+  reference: PMID:37296670 https://pmc-oa-opendata.s3.amazonaws.com/PMC10252432.1/PMC10252432.1.xml
+  locator: Methods 4.5, C-SWAT Library.
+  summary: The donor strain yMS2085 carried the pMS859 alpha cassette. The authors
+    mated the resulting tagged collection with BY4742 carrying the mitochondrial omega
+    plasmid. They scored the colonies after 72 hours.
+  snapshot_sha256: 2dbbadd77aee47e6bad3f445e974578d88b630a95f15ae01d7b77f11e601504e
+  support: supports
+  accessed_at: '2026-12-29T04:20:39.783564Z'
+- evidence_id: reporter-yat2-blue
+  kind: primary_source
+  reference: DOI:10.3390/cells12111550 https://pmc-oa-opendata.s3.amazonaws.com/PMC10252432.1/cells-12-01550-s001.zip
+  locator: Table S8. S. cerevisiae Data, B3193:G3193. Legend D and key for B, W and
+    LB.
+  summary: The row for YER024W (YAT2) records B in the mitochondrial omega column
+    of the C-SWAT screen. The key defines B as a blue colony. The dual classification
+    in column E comes from earlier annotations.
+  snapshot_sha256: 37bd180671ba15e99b08e3855bcdaf74580fcd2e54266a616aff7c1d295063a7
+  support: supports
+  accessed_at: '2026-12-29T04:20:39.783564Z'
+- evidence_id: reporter-yat2-validation
+  kind: primary_source
+  reference: DOI:10.3390/cells12111550 https://pmc-oa-opendata.s3.amazonaws.com/PMC10252432.1/cells-12-01550-s001.zip
+  locator: Table S8, G3193:J3193 and N3193:Q3193. Supplementary PDF, Table S2, pp.
+    7 and 12, YER024W.
+  summary: YAT2 appears in Table S2. Its two overexpression validation cells are blank
+    in both tables. The targeting sequence and full-length follow-up columns in Table
+    S8 are also blank. The original screen is the only positive result for this strain
+    in these tables.
+  snapshot_sha256: 37bd180671ba15e99b08e3855bcdaf74580fcd2e54266a616aff7c1d295063a7
+  support: supports
+  accessed_at: '2026-12-29T04:20:39.783564Z'
+- evidence_id: reporter-validation
+  kind: primary_source
+  reference: PMID:37296670 https://pmc-oa-opendata.s3.amazonaws.com/PMC10252432.1/PMC10252432.1.xml
+  locator: Results 2.1, paragraph starting with the selection of genes for verification,
+    and Figure S1.
+  summary: The authors tested a subset of the genomic screen by overexpressing tagged
+    proteins with separate cytosolic and mitochondrial reporters. These tests did
+    not establish the distribution or abundance of endogenous Yat2.
+  snapshot_sha256: 2dbbadd77aee47e6bad3f445e974578d88b630a95f15ae01d7b77f11e601504e
+  support: context_only
+  accessed_at: '2026-12-29T04:20:39.783564Z'
+- evidence_id: reporter-gfp
+  kind: primary_source
+  reference: PMID:41400464 https://pmc-oa-opendata.s3.amazonaws.com/PMC12707816.1/PMC12707816.1.xml
+  locator: Figure 1 and Results on the haploid and diploid BiG Mito-Split collections.
+  summary: The nuclear genes carried a C-terminal triple GFP11 tag under the native
+    promoter. Mitochondrial DNA encoded GFP1–10. Fluorescence reports access of the
+    tagged end to the mitochondrial matrix.
+  snapshot_sha256: 05a93a4f1a1e85eafba0153bf2b76d93db18a2650b057bf635dd50a846bd68ca
+  support: supports
+  accessed_at: '2026-12-29T04:20:39.783564Z'
+- evidence_id: reporter-diploid
+  kind: primary_source
+  reference: PMID:41400464 https://pmc-oa-opendata.s3.amazonaws.com/PMC12707816.1/PMC12707816.1.xml
+  locator: Materials and methods, construction of RKY250 and of the diploid BiG Mito-Split
+    library.
+  summary: The authors mated the mitochondrial DNA-depleted tagged collection with
+    RKY250. The negative controls carried the mitochondrial GFP fragment without the
+    GFP11 tag.
+  snapshot_sha256: 05a93a4f1a1e85eafba0153bf2b76d93db18a2650b057bf635dd50a846bd68ca
+  support: supports
+  accessed_at: '2026-12-29T04:20:39.783564Z'
+- evidence_id: reporter-score
+  kind: primary_source
+  reference: PMID:41400464 https://pmc-oa-opendata.s3.amazonaws.com/PMC12707816.1/PMC12707816.1.xml
+  locator: Materials and methods, secondary screen of 543 selected strains, 123 controls
+    and additional strains. Figure 2, figure supplement 1.
+  summary: The authors used the red mitochondrial marker to segment the images. They
+    expressed median mitochondrial GFP intensity relative to the control mean and
+    standard deviation. Scores above five standard deviations counted as confident
+    signals.
+  snapshot_sha256: 05a93a4f1a1e85eafba0153bf2b76d93db18a2650b057bf635dd50a846bd68ca
+  support: supports
+  accessed_at: '2026-12-29T04:20:39.783564Z'
+- evidence_id: reporter-cat2-split
+  kind: primary_source
+  reference: DOI:10.7554/eLife.98889 https://cdn.elifesciences.org/articles/98889/elife-98889-supp1-v1.xlsx
+  locator: Data, A282:R282 (YML042W, plate 2, O19). Compare Newly_visualized, row
+    24 and Legend, rows 9–19.
+  summary: Cat2 scored 15.35 in glucose log phase, 37.03 in stationary phase, 7.23
+    under phosphate depletion and 14.72 with DTT. Four conditions exceeded the confidence
+    threshold. The authors classified Cat2 as observed.
+  snapshot_sha256: 79c44e69d3c172ee54ce22648c2d4309633a23c16a6911234c4f14837a4ef6e8
+  support: supports
+  accessed_at: '2026-12-29T04:20:39.783564Z'
+- evidence_id: reporter-oleate
+  kind: primary_source
+  reference: DOI:10.7554/eLife.98889 https://cdn.elifesciences.org/articles/98889/elife-98889-supp1-v1.xlsx
+  locator: Data, L282:M282. Compare columns C, E and M across rows 2–769, restricting
+    the count to plate 2.
+  summary: The nitrogen starvation score for Cat2 was 2.64. Its oleate value of about
+    −29.84 has the same underlying value in 99 plate 2 wells, including 17 controls
+    and both wells marked empty. It cannot establish a decrease in import on oleate.
+  snapshot_sha256: 79c44e69d3c172ee54ce22648c2d4309633a23c16a6911234c4f14837a4ef6e8
+  support: supports
+  accessed_at: '2026-12-29T04:20:39.783564Z'
+- evidence_id: reporter-sensitivity
+  kind: primary_source
+  reference: PMID:41400464 https://pmc-oa-opendata.s3.amazonaws.com/PMC12707816.1/PMC12707816.1.xml
+  locator: Discussion, paragraphs on assay sensitivity and inner membrane proteins.
+  summary: Incomplete tagging, tag effects and failure of the fragments to interact
+    can limit detection. The authors also consider transient matrix exposure during
+    import. The assay alone does not establish steady-state membrane attachment.
+  snapshot_sha256: 05a93a4f1a1e85eafba0153bf2b76d93db18a2650b057bf635dd50a846bd68ca
+  support: context_only
+  accessed_at: '2026-12-29T04:20:39.783564Z'
+- evidence_id: reporter-crc1
+  kind: primary_source
+  reference: DOI:10.7554/eLife.98889 https://cdn.elifesciences.org/articles/98889/elife-98889-supp1-v1.xlsx
+  locator: Data, A620:R620 (YOR100C, plate 2, I13), and Legend, rows 4 and 9–19.
+  summary: Crc1 entered the quantitative panel from the initial visual screen. None
+    of its six scores exceeded three standard deviations. The final classification
+    was not observed. This result leaves the native orientation of Crc1 unresolved.
+  snapshot_sha256: 79c44e69d3c172ee54ce22648c2d4309633a23c16a6911234c4f14837a4ef6e8
+  support: supports
+  accessed_at: '2026-12-29T04:20:39.783564Z'
+- evidence_id: reporter-counts
+  kind: primary_source
+  reference: DOI:10.3390/cells12111550 https://pmc-oa-opendata.s3.amazonaws.com/PMC10252432.1/cells-12-01550-s001.zip
+  locator: Table S8, G5:G5168 and I5:J5168. Compare the supplementary PDF, Tables
+    S1 and S2, pp. 6–15.
+  summary: The 386 blue and ten white entries in the mitochondrial screen account
+    for the 396 distinct ORFs listed in Table S2. Inclusion in Table S2 alone does
+    not establish a positive result. The Yat2 assignment uses the explicit score in
+    Table S8.
+  snapshot_sha256: 37bd180671ba15e99b08e3855bcdaf74580fcd2e54266a616aff7c1d295063a7
+  support: context_only
+  accessed_at: '2026-12-29T04:20:39.783564Z'
+- evidence_id: reporter-controls
+  kind: primary_source
+  reference: DOI:10.3390/cells12111550 https://pmc-oa-opendata.s3.amazonaws.com/PMC10252432.1/cells-12-01550-s001.zip
+  locator: Table S8, G98:J98 and the nonblank pairs in I5:J5168. Compare Figure S1
+    and Results 2.1.
+  summary: The workbook has 20 blue pairs, seven blue and white pairs, three white
+    pairs and one white and blue pair. That last row and Figure S1 identify Kgd2.
+    The Results name Kgd1 and describe 20 positives and 11 negatives. The discrepancy
+    does not change the blank Yat2 follow-up cells.
+  snapshot_sha256: 37bd180671ba15e99b08e3855bcdaf74580fcd2e54266a616aff7c1d295063a7
+  support: context_only
+  accessed_at: '2026-12-29T04:20:39.783564Z'
+- evidence_id: reporter-blank
+  kind: primary_source
+  reference: DOI:10.3390/cells12111550 https://pmc-oa-opendata.s3.amazonaws.com/PMC10252432.1/cells-12-01550-s001.zip
+  locator: Table S8, rows 2292, 3193, 4674 and 4706. Columns B–J and legend A–F.
+  summary: The mitochondrial C-SWAT cells for CAT2, CRC1 and YAT1 are blank. They
+    differ from a recorded white colony. The GFP intensity in column H comes from
+    another collection. It does not report complementation.
+  snapshot_sha256: 37bd180671ba15e99b08e3855bcdaf74580fcd2e54266a616aff7c1d295063a7
+  support: context_only
+  accessed_at: '2026-12-29T04:20:39.783564Z'
+- evidence_id: reporter-panel
+  kind: primary_source
+  reference: DOI:10.7554/eLife.98889 https://cdn.elifesciences.org/articles/98889/elife-98889-supp1-v1.xlsx
+  locator: Data, columns A–C and Q–R, rows 2–769. Compare Legend and the Results on
+    strain selection.
+  summary: The 768 rows include 543 primary selections, 123 controls, 100 additional
+    strains and two empty wells. Neither YAT1 nor YAT2 has a quantitative row under
+    its gene name or systematic identifier. The two omissions supply no negative test
+    of localization.
+  snapshot_sha256: 79c44e69d3c172ee54ce22648c2d4309633a23c16a6911234c4f14837a4ef6e8
+  support: context_only
+  accessed_at: '2026-12-29T04:20:39.783564Z'
+- evidence_id: reporter-calls
+  kind: primary_source
+  reference: DOI:10.7554/eLife.98889 https://cdn.elifesciences.org/articles/98889/elife-98889-supp1-v1.xlsx
+  locator: Legend, rows 15–19. Data, N2:R769.
+  summary: Of 395 observed entries, 15 do not meet both numerical criteria in the
+    displayed scores. Three of these 15 have the additional imaging flag. Cat2 and
+    Crc1 agree with the thresholds and lack this flag. Their results can be interpreted
+    without reconstructing the other calls.
+  snapshot_sha256: 79c44e69d3c172ee54ce22648c2d4309633a23c16a6911234c4f14837a4ef6e8
+  support: context_only
+  accessed_at: '2026-12-29T04:20:39.783564Z'
+- evidence_id: reporter-bias
+  kind: primary_source
+  reference: PMID:41400464 https://pmc-oa-opendata.s3.amazonaws.com/PMC12707816.1/PMC12707816.1.xml
+  locator: Results on the six growth conditions and Discussion of false negatives.
+  summary: The authors explain that low signal can limit recovery under individual
+    conditions. They recommend verification of each tagged strain before interpreting
+    a negative result. In particular a weak signal cannot establish that a protein
+    faces the intermembrane space.
+  snapshot_sha256: 05a93a4f1a1e85eafba0153bf2b76d93db18a2650b057bf635dd50a846bd68ca
+  support: context_only
+  accessed_at: '2026-12-29T04:20:39.783564Z'
+- evidence_id: reporter-preimport
+  kind: primary_source
+  reference: PMID:41400464 https://pmc-oa-opendata.s3.amazonaws.com/PMC12707816.1/PMC12707816.1.xml
+  locator: Bykov et al., Introduction, final paragraph on the difference between nuclear
+    and mitochondrial expression of the reporters.
+  summary: With two nuclear constructs the fragments can meet in the cytosol before
+    import. The BiG Mito-Split design restricts synthesis of GFP1–10 to mitochondria.
+    This distinction limits what the earlier Yat2 complementation signal can establish.
+  snapshot_sha256: 05a93a4f1a1e85eafba0153bf2b76d93db18a2650b057bf635dd50a846bd68ca
+  support: context_only
+  accessed_at: '2026-12-29T04:20:39.783564Z'
+- evidence_id: mito-profile-summary
+  kind: primary_source
+  reference: PMID:28658629 https://doi.org/10.1016/j.celrep.2017.06.014
+  locator: Table S1, Results, rows 224, 1918, 4825 and 6015, columns A–B, F, H, M,
+    AT–AX and BE–BJ.
+  summary: The sequences match Yat1, Yat2, Cat2 and Crc1 in S288C. The high-confidence
+    list includes Yat1, Cat2 and Crc1. Only Crc1 has an experimental compartment call
+    among these rows, shared between the intermembrane space and inner membrane.
+  snapshot_sha256: 6ba5e58d420dccfa4369e75ce1c33796197fb236ac579bf43088004443da64e7
+  support: supports
+  accessed_at: '2026-12-29T06:25:27.894405Z'
+- evidence_id: mito-profile-yat1
+  kind: primary_source
+  reference: DOI:10.1016/j.celrep.2017.06.014 https://pmc-oa-opendata.s3.amazonaws.com/PMC5494306.1/mmc3.xlsx
+  locator: Table S2A row 64, B–D, J–U and BF–BQ. S2B row 2450 and S2C row 78, H–K.
+  summary: Yat1 was quantified in all four crude fractions and none of the four gradient-purified
+    fractions in S2A. In the separate purification comparison the four log₂ ratios
+    ranged from −1.98 to −1.72. The mean was −1.842, placing Yat1 in class 3.
+  snapshot_sha256: 1792892f06a12d4e1c80644720d8f6fd9ec0c87be044224a914186946cdc60b5
+  support: supports
+  accessed_at: '2026-12-29T06:25:27.894405Z'
+- evidence_id: mito-profile-yat2
+  kind: primary_source
+  reference: DOI:10.1016/j.celrep.2017.06.014 https://pmc-oa-opendata.s3.amazonaws.com/PMC5494306.1/mmc3.xlsx
+  locator: Table S2A row 955, B–D, J–U and BF–BQ. S2B row 2670 and S2C row 955, H–K.
+  summary: The post-mitochondrial supernatant contained a Yat2 signal in all four
+    replicates. The purified fraction yielded one value in four and no mean. The separate
+    purified to crude comparison put Yat2 in class 3 with mean log₂ ratio −2.034 over
+    four replicates.
+  snapshot_sha256: 1792892f06a12d4e1c80644720d8f6fd9ec0c87be044224a914186946cdc60b5
+  support: supports
+  accessed_at: '2026-12-29T06:25:27.894405Z'
+- evidence_id: mito-profile-ycopy
+  kind: primary_source
+  reference: DOI:10.1016/j.celrep.2017.06.014 https://pmc-oa-opendata.s3.amazonaws.com/PMC5494306.1/mmc3.xlsx
+  locator: Table S2D rows 71 and 1070, K–N and Z–AX, groups 145 and 1151.
+  summary: Whole-cell estimates for growth on glucose, galactose and glycerol were
+    1,174, 1,369 and 8,293 copies per cell for Yat1 and 1,402, 1,826 and 7,857 for
+    Yat2. The summaries match geometric means of three estimates per condition. These
+    values do not measure enzyme activity.
+  snapshot_sha256: 1792892f06a12d4e1c80644720d8f6fd9ec0c87be044224a914186946cdc60b5
+  support: supports
+  accessed_at: '2026-12-29T06:25:27.894405Z'
+- evidence_id: mito-profile-cat-pure
+  kind: primary_source
+  reference: DOI:10.1016/j.celrep.2017.06.014 https://pmc-oa-opendata.s3.amazonaws.com/PMC5494306.1/mmc3.xlsx
+  locator: Table S2A row 2569, J–U. S2B row 535, G–Q, and S2C row 2470, H–K.
+  summary: All four gradient-purified fractions yielded a Cat2 signal. In the separate
+    comparison, 199 unique peptides supported group 2682. Its four log₂ ratios of
+    purified to crude mitochondria ranged from 0.257 to 0.332 with mean 0.291, in
+    class 1.
+  snapshot_sha256: 1792892f06a12d4e1c80644720d8f6fd9ec0c87be044224a914186946cdc60b5
+  support: supports
+  accessed_at: '2026-12-29T06:25:27.894405Z'
+- evidence_id: mito-profile-crc-pure
+  kind: primary_source
+  reference: DOI:10.1016/j.celrep.2017.06.014 https://pmc-oa-opendata.s3.amazonaws.com/PMC5494306.1/mmc3.xlsx
+  locator: Table S2A row 3235, J–U. S2B row 391, G–Q, and S2C row 3106, H–K.
+  summary: Crc1 was quantified in each of the four purified fractions. The independent
+    purification comparison reported 67 unique peptides for group 3324. The log₂ ratio
+    of purified to crude mitochondria averaged 0.315 across four replicates, in class
+    1.
+  snapshot_sha256: 1792892f06a12d4e1c80644720d8f6fd9ec0c87be044224a914186946cdc60b5
+  support: supports
+  accessed_at: '2026-12-29T06:25:27.894405Z'
+- evidence_id: mito-profile-copy
+  kind: primary_source
+  reference: DOI:10.1016/j.celrep.2017.06.014 https://pmc-oa-opendata.s3.amazonaws.com/PMC5494306.1/mmc3.xlsx
+  locator: Table S2D rows 2813 and 3546, K–N and Z–AX. See S2E for the three label
+    assignments.
+  summary: For glucose, galactose and glycerol, the three-replicate geometric means
+    were approximately 2,669, 4,095 and 22,420 copies of Cat2 per cell and 3,203,
+    2,914 and 9,393 of Crc1. These estimates cover whole cells. The Cat2 estimates
+    combine the organelle pools.
+  snapshot_sha256: 1792892f06a12d4e1c80644720d8f6fd9ec0c87be044224a914186946cdc60b5
+  support: supports
+  accessed_at: '2026-12-29T06:25:27.894405Z'
+- evidence_id: mito-profile-access
+  kind: primary_source
+  reference: DOI:10.1016/j.celrep.2017.06.014 https://pmc-oa-opendata.s3.amazonaws.com/PMC5494306.1/mmc3.xlsx
+  locator: Table S2G, columns N–W and Z–AQ, and S2H, P, D and T series. Compare Figure
+    5A–C of the article.
+  summary: The study compared protease treatment of intact mitochondria, mitochondria
+    with the outer membrane opened and lysed mitochondria. S1/M, S2/M and S3/M express
+    recovery relative to untreated mitochondria in that order. The order of isotope
+    labels reverses in replicate 2.
+  snapshot_sha256: 1792892f06a12d4e1c80644720d8f6fd9ec0c87be044224a914186946cdc60b5
+  support: supports
+  accessed_at: '2026-12-29T06:25:27.894405Z'
+- evidence_id: mito-profile-cat-access
+  kind: primary_source
+  reference: DOI:10.1016/j.celrep.2017.06.014 https://pmc-oa-opendata.s3.amazonaws.com/PMC5494306.1/mmc3.xlsx
+  locator: Table S2G row 912, N–W and Z–AQ. S2H row 915, group 1029.
+  summary: Cat2 gave mean ratios of 0.752, 0.792 and 1.061 in the three protease conditions.
+    Its signal persisted even after lysis and the cluster field is blank. This series
+    cannot establish matrix protection or membrane attachment.
+  snapshot_sha256: 1792892f06a12d4e1c80644720d8f6fd9ec0c87be044224a914186946cdc60b5
+  support: supports
+  accessed_at: '2026-12-29T06:25:27.894405Z'
+- evidence_id: mito-profile-crc-access
+  kind: primary_source
+  reference: DOI:10.1016/j.celrep.2017.06.014 https://pmc-oa-opendata.s3.amazonaws.com/PMC5494306.1/mmc3.xlsx
+  locator: Table S2G row 1147, N–W and Z–AQ. S2H row 1150, group 1269.
+  summary: The Crc1 protein ratios averaged 0.747, 0.093 and 0.017 across three replicates.
+    The largest decrease followed opening of the outer membrane. The study assigned
+    cluster 2. The protein ratios use selected gel slices and differ from the individual
+    peptide measurements.
+  snapshot_sha256: 1792892f06a12d4e1c80644720d8f6fd9ec0c87be044224a914186946cdc60b5
+  support: supports
+  accessed_at: '2026-12-29T06:25:27.894405Z'
+- evidence_id: mito-profile-nterm
+  kind: primary_source
+  reference: DOI:10.1016/j.celrep.2017.06.014 https://pmc-oa-opendata.s3.amazonaws.com/PMC5494306.1/mmc3.xlsx
+  locator: Table S2I row 3655, A–U, peptide 21629, group 1269. PXD007618, combined/txt/peptides.txt,
+    ID 21629.
+  summary: For Crc1 residues 2–22 the mean ratios were 0.793, 0.029 and 0.015. The
+    three S2/M ratios calculated from deposited intensities were 0.024, 0.016 and
+    0.047. All six corresponding treated and control intensities were positive. The
+    pattern supports exposure of this region to the intermembrane space.
+  snapshot_sha256: 1792892f06a12d4e1c80644720d8f6fd9ec0c87be044224a914186946cdc60b5
+  support: supports
+  accessed_at: '2026-12-29T06:25:27.894405Z'
+- evidence_id: mito-profile-loop
+  kind: primary_source
+  reference: DOI:10.1016/j.celrep.2017.06.014 https://pmc-oa-opendata.s3.amazonaws.com/PMC5494306.1/mmc3.xlsx
+  locator: Table S2I rows 4231 and 1325, peptide IDs 24831 and 7962. PXD007618, combined/txt/peptides.txt,
+    corresponding IDs.
+  summary: Residues 165–174 and 175–182 gave mean S2/M ratios of 0.565 and 0.641.
+    After lysis the corresponding means were 0.030 and 0.025. Both peptides retained
+    more signal than residues 2–22 in each S2 replicate. This contrast does not prove
+    the orientation of the entire loop.
+  snapshot_sha256: 1792892f06a12d4e1c80644720d8f6fd9ec0c87be044224a914186946cdc60b5
+  support: supports
+  accessed_at: '2026-12-29T06:25:27.894405Z'
+- evidence_id: mito-profile-cterm
+  kind: primary_source
+  reference: DOI:10.1016/j.celrep.2017.06.014 https://pmc-oa-opendata.s3.amazonaws.com/PMC5494306.1/mmc3.xlsx
+  locator: Table S2I rows 3407–3409, F–G and P–U. PXD007618 peptide IDs 20272–20274.
+  summary: The 304–327 peptide has no reported mean ratio. For 304–323, S2/M was about
+    1.007 with a reported error of 0.462. For 304–324 the table gives the upper plotting
+    value of 1.3. These overlapping peptides do not locate the C terminus.
+  snapshot_sha256: 1792892f06a12d4e1c80644720d8f6fd9ec0c87be044224a914186946cdc60b5
+  support: supports
+  accessed_at: '2026-12-29T06:25:27.894405Z'
+- evidence_id: mito-profile-helices
+  kind: database
+  reference: UniProtKB:Q12289 https://rest.uniprot.org/uniprotkb/Q12289.json
+  locator: '#/features, six Transmembrane entries, locations and ECO:0000255. #/sequence/value.'
+  summary: The reference sequence of Crc1 has 327 residues. The first predicted helix
+    starts at 33. The third ends at 162 and the fourth starts at 196. Lys174 and Lys186
+    both lie in this intervening segment. These boundaries are sequence predictions.
+  snapshot_sha256: d45624dd4fbcdbc9dde401f3d52d2f082c989ae028a27c5140a8179b166c540f
+  support: supports
+  accessed_at: '2026-12-29T06:25:27.894405Z'
+- evidence_id: mito-profile-study
+  kind: primary_source
+  reference: PMID:32332106 https://pmc-oa-opendata.s3.amazonaws.com/PMC7338081.1/PMC7338081.1.xml
+  locator: Experimental Procedures, yeast strains and data analysis. Results on carbon
+    sources and Discussion of coverage.
+  summary: The authors studied isolated mitochondria from YPH499 derivatives. They
+    searched replicate-specific sets of 400 abundant proteins. The 1% false discovery
+    rate applies at spectrum level. More than one spectrum can describe the same residue
+    pair.
+  snapshot_sha256: 3c9c0e067ca54e151648d69d2804883cf0dacf0d983a67b3ed45558afb46a84d
+  support: supports
+  accessed_at: '2026-12-29T06:25:27.894405Z'
+- evidence_id: mito-profile-search
+  kind: primary_source
+  reference: DOI:10.1074/mcp.RA120.002028 https://pmc-oa-opendata.s3.amazonaws.com/PMC7338081.1/159397_1_supp_517733_q93g1m.zip
+  locator: Table S2, sheets A–D, Entry and Gene names. YML042W rows 143, 169, 380
+    and 376. YOR100C rows 175 and 319 in A and B.
+  summary: Both glycerol search lists contain Cat2 and Crc1. Both glucose lists contain
+    Cat2 and omit Crc1. The qualitative comparison therefore cannot test for loss
+    of the Crc1 cross-link on glucose.
+  snapshot_sha256: c908dcdd5d57a775cc8e3818f74f15e7aef32eb3f8f3f7ccc7355dcbaf641ada
+  support: context_only
+  accessed_at: '2026-12-29T06:25:27.894405Z'
+- evidence_id: mito-profile-limits
+  kind: primary_source
+  reference: DOI:10.1074/mcp.RA120.002028 https://pmc-oa-opendata.s3.amazonaws.com/PMC7338081.1/159397_1_supp_517733_q93g1m.zip
+  locator: Table S2, sheets A–O, accession, protein name and locus columns.
+  summary: The 15 protein lists omit P80235 and P40017 as well as their YAR035W and
+    YER024W loci. This experiment cannot place Yat1 or Yat2 from a failure to report
+    cross-links.
+  snapshot_sha256: c908dcdd5d57a775cc8e3818f74f15e7aef32eb3f8f3f7ccc7355dcbaf641ada
+  support: context_only
+  accessed_at: '2026-12-29T06:25:27.894405Z'
+- evidence_id: mito-profile-crc-pair
+  kind: primary_source
+  reference: DOI:10.1074/mcp.RA120.002028 https://pmc-oa-opendata.s3.amazonaws.com/PMC7338081.1/159397_1_supp_517733_q93g1m.zip
+  locator: Table S3, glycerol sheet B and pivot B2 row 571. Positions 174 and 186
+    on Q12289.
+  summary: The filtered glycerol data assign 16 spectra to a Crc1 Lys174–Lys186 pair.
+    The two peptides span positions 167–182 and 183–195. The workbook classifies the
+    link as internal to Crc1. This measurement alone cannot distinguish the two sides
+    of the inner membrane.
+  snapshot_sha256: c908dcdd5d57a775cc8e3818f74f15e7aef32eb3f8f3f7ccc7355dcbaf641ada
+  support: supports
+  accessed_at: '2026-12-29T06:25:27.894405Z'
+- evidence_id: mito-profile-cat-pair
+  kind: primary_source
+  reference: DOI:10.1074/mcp.RA120.002028 https://pmc-oa-opendata.s3.amazonaws.com/PMC7338081.1/159397_1_supp_517733_q93g1m.zip
+  locator: Table S3, sheets B and D, filtered spectra. B2 row 465 and D2 row 272.
+  summary: Nine glycerol spectra and three glucose spectra support the same Cat2 Lys288–Lys433
+    pair. The workbook classifies this as an intraprotein link. The counts describe
+    spectra and do not give a ratio of protein concentrations.
+  snapshot_sha256: c908dcdd5d57a775cc8e3818f74f15e7aef32eb3f8f3f7ccc7355dcbaf641ada
+  support: supports
+  accessed_at: '2026-12-29T06:25:27.894405Z'
+- evidence_id: mito-profile-cat-quant
+  kind: primary_source
+  reference: DOI:10.1074/mcp.RA120.002028 https://pmc-oa-opendata.s3.amazonaws.com/PMC7338081.1/159397_1_supp_517733_q93g1m.zip
+  locator: Table S1, F_Analysis_quant, rows 345–347, columns A–S.
+  summary: The four normalized log₂ glucose to glycerol ratios for the Cat2 Lys288–Lys433
+    pair averaged −2.297. Only this pair among the three Cat2 rows met both thresholds.
+    A two-sided one-sample test gives nominal P = 0.0080. The signal was higher on
+    glycerol.
+  snapshot_sha256: c908dcdd5d57a775cc8e3818f74f15e7aef32eb3f8f3f7ccc7355dcbaf641ada
+  support: supports
+  accessed_at: '2026-12-29T06:25:27.894405Z'
+- evidence_id: mito-profile-carbon
+  kind: primary_source
+  reference: PMID:32332106 https://pmc-oa-opendata.s3.amazonaws.com/PMC7338081.1/PMC7338081.1.xml
+  locator: Results, quantitative comparison. Discussion of glucose repression and
+    intraprotein links.
+  summary: The study reversed the isotope labels between preparations. A change in
+    the amount of a protein can change recovery of its internal cross-links. This
+    comparison cannot isolate a change in conformation from a change in abundance.
+  snapshot_sha256: 3c9c0e067ca54e151648d69d2804883cf0dacf0d983a67b3ed45558afb46a84d
+  support: context_only
+  accessed_at: '2026-12-29T06:25:27.894405Z'
+- evidence_id: mito-profile-sdh-pair
+  kind: primary_source
+  reference: DOI:10.1074/mcp.RA120.002028 https://pmc-oa-opendata.s3.amazonaws.com/PMC7338081.1/159397_1_supp_517733_q93g1m.zip
+  locator: Table S3, filtered glycerol sheet B rows 14427 and 14451 and B2 row 464.
+  summary: Two spectra from the same file pair Cat2 Lys70 with Sdh2 position 17. Both
+    use the same peptide pair. The localization labels M and IM are annotations. The
+    two spectra provide no independent replication of stable membrane attachment.
+  snapshot_sha256: c908dcdd5d57a775cc8e3818f74f15e7aef32eb3f8f3f7ccc7355dcbaf641ada
+  support: supports
+  accessed_at: '2026-12-29T06:25:27.894405Z'
+- evidence_id: mito-profile-sdh-site
+  kind: database
+  reference: UniProtKB:P21801 https://rest.uniprot.org/uniprotkb/P21801.json
+  locator: '#/sequence/value, #/genes/0 and #/features, Transit peptide and Chain.'
+  summary: Residues 17–32 of S288C Sdh2 match the reported partner peptide. Lys17
+    precedes the tentative start of the mature chain at 21. The entry marks the processing
+    boundary as uncertain. The match does not establish the maturation state of the
+    protein.
+  snapshot_sha256: e94d7018bb127fdb6b3ab70b1ed7f39c5a0551bbbc18ec41b668037d18bc419d
+  support: supports
+  accessed_at: '2026-12-29T06:25:27.894405Z'
+- evidence_id: mito-profile-cat-id
+  kind: database
+  reference: UniProtKB:P32796 https://rest.uniprot.org/uniprotkb/P32796.json
+  locator: '#/sequence/value and #/genes/0, YML042W.'
+  summary: Cat2 residues 61–83 match the peptide assigned to Lys70. The peptides carrying
+    Lys288 and Lys433 also match the 670-residue reference. These shared regions do
+    not distinguish targeting to mitochondria from targeting to peroxisomes.
+  snapshot_sha256: 717133392614b96c97f4865e363465aeec8ca1c60da21a65ef63b7222135a7e6
+  support: supports
+  accessed_at: '2026-12-29T06:25:27.894405Z'
+- evidence_id: mito-profile-article
+  kind: primary_source
+  reference: PMID:28658629 https://pmc-oa-opendata.s3.amazonaws.com/PMC5494306.1/PMC5494306.1.xml
+  locator: Results, submitochondrial profiling, Figure 5A–F and Data and Software
+    Availability.
+  summary: The authors compared protease recovery for individual peptides to assess
+    membrane topology. Their examples concern other proteins. The text lists PXD006128
+    for both subcellular and submitochondrial profiles.
+  snapshot_sha256: ab2f9743a73c577a37e97da77ae21c372cd5b53414c489ea59706cc807c493f2
+  support: context_only
+  accessed_at: '2026-12-29T06:25:27.894405Z'
+- evidence_id: mito-profile-methods
+  kind: primary_source
+  reference: PMID:28658629 https://pmc-oa-opendata.s3.amazonaws.com/PMC5494306.1/mmc1.pdf
+  locator: Supplemental Experimental Procedures, PDF pp. 21, 25–26 and 33–36.
+  summary: YPH499 Δarg4 supplied the carbon source comparison. Copy numbers use the
+    proteomic ruler. Protein recovery uses selected gel slices. Peptide recovery sums
+    intensities across all slices and requires at least two replicates. The authors
+    describe setting a missing treated signal to a ratio of 0.01 and limiting plotted
+    values to 1.3.
+  snapshot_sha256: df6965a750e713388342d3af9b948647ad22b6f56b9e39c4fd3b8746dd1ad7e3
+  support: context_only
+  accessed_at: '2026-12-29T06:25:27.894405Z'
+- evidence_id: mito-profile-high
+  kind: primary_source
+  reference: PMID:28658629 https://pmc-oa-opendata.s3.amazonaws.com/PMC5494306.1/mmc4.xlsx
+  locator: Table S3, High-confidence mito. proteome, rows 31, 627 and 785.
+  summary: The list covers Yat1, Cat2 and Crc1. The text for Yat1 calls it an outer
+    mitochondrial enzyme, but the experimental location column is blank. The Crc1
+    entry reads IMS/IM. These rows summarize the same study as Tables S1 and S2.
+  snapshot_sha256: c2dc382128a4338e01153f530b0544b9d0e0e16b20bc02039f114a97a44e6f1a
+  support: context_only
+  accessed_at: '2026-12-29T06:25:27.894405Z'
+- evidence_id: mito-profile-project
+  kind: database
+  reference: PRIDE:PXD006128 https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD006128
+  locator: Project title and sample processing protocol.
+  summary: This accession identifies subcellular profiling. The protocol distinguishes
+    lysate, post-mitochondrial supernatant and mitochondrial fractions.
+  snapshot_sha256: 4d8cc06318581a677cfcb681844444ff7a8614ec7d4d7eecbe22738e1210ecf7
+  support: context_only
+  accessed_at: '2026-12-29T06:25:27.894405Z'
+- evidence_id: mito-profile-submito
+  kind: database
+  reference: PRIDE:PXD007618 https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD007618
+  locator: Project title, citation and sample processing protocol.
+  summary: The project cites PMID 28658629 and describes the three protease conditions.
+    The treated sample carried heavy label in replicates 1 and 3 and light label in
+    replicate 2.
+  snapshot_sha256: 51abb174235afa3aa920e931bb770fc13135847493a6f66fbbdb21e27f9c38a7
+  support: context_only
+  accessed_at: '2026-12-29T06:25:27.894405Z'
+- evidence_id: mito-profile-runs
+  kind: database
+  reference: PRIDE:PXD007618 https://ftp.pride.ebi.ac.uk/pride/data/archive/2017/12/PXD007618/combined.zip
+  locator: combined/txt/summary.txt, Raw file and Experiment.
+  summary: The 216 raw file names match 24 fractions for each of three treatments
+    and three replicates. They match the public files listed for PXD007618.
+  snapshot_sha256: 06c855df4a8d8ac0514db5f8f167218a561b51367f6ad993edf5e2025f2ca8e4
+  support: context_only
+  accessed_at: '2026-12-29T06:25:27.894405Z'
+- evidence_id: mito-profile-peptides
+  kind: database
+  reference: PRIDE:PXD007618 https://ftp.pride.ebi.ac.uk/pride/data/archive/2017/12/PXD007618/combined.zip
+  locator: combined/txt/peptides.txt, YOR100C, protein group 1269. Compare S2I rows
+    3655, 4231, 1325, 1373 and 3407–3409.
+  summary: All 32 peptides match the reference sequence. Of 96 cells, 34 lack a mean,
+    49 reproduce directly and 12 reproduce at the plotting ceiling. At row 1373 the
+    reported S3/M of 0.01175 matches a zero for the second treated signal. The stated
+    0.01 substitution yields 0.01508. Neither convention affects residues 2–22, 165–174
+    or 175–182.
+  snapshot_sha256: d8a49068b1b43d9e9062515189d66b93b7432e952fd2a85512d0f79fba1dfe13
+  support: context_only
+  accessed_at: '2026-12-29T06:25:27.894405Z'
+- evidence_id: mito-profile-other
+  kind: primary_source
+  reference: PMID:32051233 https://pmc-oa-opendata.s3.amazonaws.com/PMC7124466.1/156666_1_supp_459898_q48453.xlsx
+  locator: Makepeace et al., Supplemental Material 3, Sheet1, all 304 data rows.
+  summary: The two protein columns contain 205 distinct accessions. The workbook gives
+    no matching row for the four yeast shuttle proteins. Its scope is narrower than
+    the counts in the article.
+  snapshot_sha256: bc5dfff4a8e46999bb838095ba90072523a0d963f5fc4c2b237d8caf1a7b6ea6
+  support: context_only
+  accessed_at: '2026-12-29T06:25:27.894405Z'
+- evidence_id: mito-profile-other-paper
+  kind: primary_source
+  reference: PMID:32051233 https://pmc-oa-opendata.s3.amazonaws.com/PMC7124466.1/PMC7124466.1.xml
+  locator: Results, analysis of purified yeast mitochondria.
+  summary: The authors report 338 distinct interactions involving 264 mitochondrial
+    proteins. A negative search of the 304 workbook pairs cannot exclude additional
+    interactions.
+  snapshot_sha256: 90bf8cda6b4eb7bac10cb3261bb3cbf818f2829a7f8d3b5dd348f608dd57aebd
+  support: context_only
+  accessed_at: '2026-12-29T06:25:27.894405Z'
+- evidence_id: crn-transfer-out
+  kind: database
+  reference: BiGG:ACRNtp https://bigg.ucsd.edu/api/v2/universal/reactions/ACRNtp
+  locator: ACRNtp, bigg_id, reaction_string, metabolites and models_containing_reaction.
+  summary: BiGG lists iND750 and iMM904 for yeast S288C. The reversible equation reads
+    from acrn_x to acrn_c with unit coefficients. The universal entry leaves the net
+    direction open.
+  snapshot_sha256: 37139582d02f31bbd163f8a9f253dfa3a6f1d86b56cf860c9b0f0181c53ede22
+  support: supports
+  accessed_at: '2026-12-29T11:30:19.033217Z'
+- evidence_id: crn-transfer-outnd
+  kind: database
+  reference: BiGG:iND750 https://bigg.ucsd.edu/static/models/iND750.json
+  locator: iND750 JSON, reactions[97] (ACRNtp), metabolites, bounds and gene_reaction_rule,
+    compartments.x and c.
+  summary: ACRNtp moves acrn_x to acrn_c. The bounds are 0 to 999999. The gene rule
+    is empty. Compartment x denotes peroxisome or glyoxysome and c denotes cytosol.
+  snapshot_sha256: 878997a0a205e9a559642142c5085dcbd1d1e05b116c60032783e539b6ea39dd
+  support: supports
+  accessed_at: '2026-12-29T11:30:19.033217Z'
+- evidence_id: crn-transfer-outmm
+  kind: database
+  reference: BiGG:iMM904 https://bigg.ucsd.edu/static/models/iMM904.json
+  locator: iMM904 JSON, reactions[101] (ACRNtp), metabolites, bounds and gene_reaction_rule,
+    compartments.x and c.
+  summary: ACRNtp moves acrn_x to acrn_c. The bounds are 0 to 999999. The gene rule
+    is empty. Compartment x denotes peroxisome or glyoxysome and c denotes cytosol.
+  snapshot_sha256: 1f7c573c2cf3da104fe48c49d6ae8e5a4a3472e7dc03c173c660e8bd9bb2557f
+  support: supports
+  accessed_at: '2026-12-29T11:30:19.033217Z'
+- evidence_id: crn-transfer-outy
+  kind: database
+  reference: DOI:10.5281/zenodo.14210050 https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.0.2/model/yeast-GEM.xml
+  locator: Yeast 9.0.2, r_1638, species references, flux bounds, notes and BiGG annotation
+    ACRNtp.
+  summary: The yeast model connects s_1237 in p to s_1235 in c with unit coefficients.
+    Flux bounds are 0 to 1000. The entry has confidence level 0 and no gene association.
+  snapshot_sha256: 9fd2c572cace73c2ea835205617313554d1bf89f4ef077f49defbdfa219a4ad7
+  support: supports
+  accessed_at: '2026-12-29T11:30:19.033217Z'
+- evidence_id: crn-transfer-in
+  kind: database
+  reference: BiGG:CRNtp https://bigg.ucsd.edu/api/v2/universal/reactions/CRNtp
+  locator: CRNtp, bigg_id, reaction_string, metabolites and models_containing_reaction.
+  summary: BiGG lists iND750 and iMM904 for yeast S288C. The reversible equation reads
+    from crn_c to crn_x with unit coefficients. The universal entry leaves the net
+    direction open.
+  snapshot_sha256: b713ae2e405b2465b66e59938d06abb25d91d8c8790df6f02c054c035d94b023
+  support: supports
+  accessed_at: '2026-12-29T11:30:19.033217Z'
+- evidence_id: crn-transfer-innd
+  kind: database
+  reference: BiGG:iND750 https://bigg.ucsd.edu/static/models/iND750.json
+  locator: iND750 JSON, reactions[585] (CRNtp), metabolites, bounds and gene_reaction_rule,
+    compartments.x and c.
+  summary: CRNtp moves crn_c to crn_x. The bounds are 0 to 999999. The gene rule is
+    empty. Compartment x denotes peroxisome or glyoxysome and c denotes cytosol.
+  snapshot_sha256: 878997a0a205e9a559642142c5085dcbd1d1e05b116c60032783e539b6ea39dd
+  support: supports
+  accessed_at: '2026-12-29T11:30:19.033217Z'
+- evidence_id: crn-transfer-inmm
+  kind: database
+  reference: BiGG:iMM904 https://bigg.ucsd.edu/static/models/iMM904.json
+  locator: iMM904 JSON, reactions[325] (CRNtp), metabolites, bounds and gene_reaction_rule,
+    compartments.x and c.
+  summary: CRNtp moves crn_c to crn_x. The bounds are 0 to 999999. The gene rule is
+    empty. Compartment x denotes peroxisome or glyoxysome and c denotes cytosol.
+  snapshot_sha256: 1f7c573c2cf3da104fe48c49d6ae8e5a4a3472e7dc03c173c660e8bd9bb2557f
+  support: supports
+  accessed_at: '2026-12-29T11:30:19.033217Z'
+- evidence_id: crn-transfer-iny
+  kind: database
+  reference: DOI:10.5281/zenodo.14210050 https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.0.2/model/yeast-GEM.xml
+  locator: Yeast 9.0.2, r_1673, species references, flux bounds, notes and BiGG annotation
+    CRNtp.
+  summary: The yeast model connects s_0021 in c to s_0024 in p with unit coefficients.
+    Flux bounds are 0 to 1000. The entry has confidence level 0 and no gene association.
+  snapshot_sha256: 9fd2c572cace73c2ea835205617313554d1bf89f4ef077f49defbdfa219a4ad7
+  support: supports
+  accessed_at: '2026-12-29T11:30:19.033217Z'
+- evidence_id: crn-transfer-both
+  kind: database
+  reference: BiGG:CRNCARtp https://bigg.ucsd.edu/api/v2/universal/reactions/CRNCARtp
+  locator: CRNCARtp, bigg_id, reaction_string, metabolites and models_containing_reaction.
+  summary: BiGG lists iND750 and iMM904 for yeast S288C. The reversible equation reads
+    from acrn_x and crn_c to acrn_c and crn_x with unit coefficients. The universal
+    entry leaves the net direction open.
+  snapshot_sha256: 09217a2e035eb1556ad25ade49ee8bce6395bd245f5557e95d629be306a6e56f
+  support: supports
+  accessed_at: '2026-12-29T11:30:19.033217Z'
+- evidence_id: crn-transfer-bothnd
+  kind: database
+  reference: BiGG:iND750 https://bigg.ucsd.edu/static/models/iND750.json
+  locator: iND750 JSON, reactions[582] (CRNCARtp), metabolites, bounds and gene_reaction_rule,
+    compartments.x and c.
+  summary: CRNCARtp moves acrn_x and crn_c to acrn_c and crn_x. The bounds are 0 to
+    999999. The gene rule is empty. Compartment x denotes peroxisome or glyoxysome
+    and c denotes cytosol.
+  snapshot_sha256: 878997a0a205e9a559642142c5085dcbd1d1e05b116c60032783e539b6ea39dd
+  support: supports
+  accessed_at: '2026-12-29T11:30:19.033217Z'
+- evidence_id: crn-transfer-bothmm
+  kind: database
+  reference: BiGG:iMM904 https://bigg.ucsd.edu/static/models/iMM904.json
+  locator: iMM904 JSON, reactions[318] (CRNCARtp), metabolites, bounds and gene_reaction_rule,
+    compartments.x and c.
+  summary: CRNCARtp moves acrn_x and crn_c to acrn_c and crn_x. The bounds are 0 to
+    999999. The gene rule is empty. Compartment x denotes peroxisome or glyoxysome
+    and c denotes cytosol.
+  snapshot_sha256: 1f7c573c2cf3da104fe48c49d6ae8e5a4a3472e7dc03c173c660e8bd9bb2557f
+  support: supports
+  accessed_at: '2026-12-29T11:30:19.033217Z'
+- evidence_id: crn-transfer-bothy
+  kind: database
+  reference: DOI:10.5281/zenodo.14210050 https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.0.2/model/yeast-GEM.xml
+  locator: Yeast 9.0.2, r_1674, species references, flux bounds, notes and BiGG annotation
+    CRNCARtp.
+  summary: The yeast model connects s_1237 in p and s_0021 in c to s_1235 in c and
+    s_0024 in p with unit coefficients. Flux bounds are 0 to 1000. The entry has confidence
+    level 0 and no gene association.
+  snapshot_sha256: 9fd2c572cace73c2ea835205617313554d1bf89f4ef077f49defbdfa219a4ad7
+  support: supports
+  accessed_at: '2026-12-29T11:30:19.033217Z'
+- evidence_id: crn-transfer-identity
+  kind: database
+  reference: DOI:10.5281/zenodo.14210050 https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.0.2/model/yeast-GEM.xml
+  locator: Yeast 9.0.2, species s_0021 to s_0024 and s_1235 to s_1237, compartment,
+    chemicalFormula, charge and ChEBI annotation.
+  summary: The four free carnitine pools map to CHEBI:16347 with formula C7H15NO3.
+    The three acetylcarnitine pools map to CHEBI:57589 with formula C9H17NO4. Each
+    has net charge zero. Suffixes 0024 and 1237 designate the peroxisomal pools.
+  snapshot_sha256: 9fd2c572cace73c2ea835205617313554d1bf89f4ef077f49defbdfa219a4ad7
+  support: supports
+  accessed_at: '2026-12-29T11:30:19.033217Z'
+- evidence_id: crn-transfer-source
+  kind: database
+  reference: DOI:10.5281/zenodo.14210050 https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.0.2/model/yeast-GEM.xml
+  locator: Yeast 9.0.2, r_0253 and r_0254, species, compartment and gene associations.
+  summary: In r_0253, peroxisomal carnitine and acetyl-CoA yield acetylcarnitine and
+    CoA. In r_0254 the mitochondrial ester and CoA yield carnitine and acetyl-CoA.
+    Both reactions list YML042W (CAT2).
+  snapshot_sha256: 9fd2c572cace73c2ea835205617313554d1bf89f4ef077f49defbdfa219a4ad7
+  support: supports
+  accessed_at: '2026-12-29T11:30:19.033217Z'
+- evidence_id: crn-transfer-equiv
+  kind: database
+  reference: DOI:10.5281/zenodo.14210050 https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.0.2/model/yeast-GEM.xml
+  locator: Yeast 9.0.2, signed species references of r_1638, r_1673 and r_1674.
+  summary: One unit each of r_1638 and r_1673 gives exactly the signed species counts
+    of one unit of r_1674. The sum accounts for both solutes without requiring them
+    to cross together.
+  snapshot_sha256: 9fd2c572cace73c2ea835205617313554d1bf89f4ef077f49defbdfa219a4ad7
+  support: supports
+  accessed_at: '2026-12-29T11:30:19.033217Z'
+- evidence_id: crn-transfer-balance
+  kind: database
+  reference: DOI:10.5281/zenodo.14210050 https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.0.2/model/yeast-GEM.xml
+  locator: Yeast 9.0.2, sum of r_0253, r_1674, r_1120 and r_0254 at unit coefficients.
+  summary: All carnitine and acetylcarnitine terms cancel. The net equation consumes
+    peroxisomal acetyl-CoA and mitochondrial CoA and produces peroxisomal CoA and
+    mitochondrial acetyl-CoA. This local sum does not establish cellular flux.
+  snapshot_sha256: 9fd2c572cace73c2ea835205617313554d1bf89f4ef077f49defbdfa219a4ad7
+  support: supports
+  accessed_at: '2026-12-29T11:30:19.033217Z'
+- evidence_id: crn-transfer-modes
+  kind: database
+  reference: DOI:10.5281/zenodo.14210050 https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.0.2/model/yeast-GEM.xml
+  locator: Yeast 9.0.2, r_1120, r_1882 and r_1976, notes, geneProductAssociation,
+    reactants and products.
+  summary: The model links YOR100C to exchange, free carnitine exit and ester entry.
+    All three have confidence level 2. The latter two together equal the exchange.
+    The model uses a single mitochondrial compartment and cannot resolve the outer
+    membrane step.
+  snapshot_sha256: 9fd2c572cace73c2ea835205617313554d1bf89f4ef077f49defbdfa219a4ad7
+  support: supports
+  accessed_at: '2026-12-29T11:30:19.033217Z'
+- evidence_id: crn-transfer-mitond
+  kind: database
+  reference: BiGG:iND750 https://bigg.ucsd.edu/static/models/iND750.json
+  locator: iND750 JSON, reactions[96] ACRNtm, [584] CRNtim and [581] CRNCARtm, metabolites,
+    bounds and gene rules.
+  summary: Only the exchange carries YOR100C. Separate acetylcarnitine entry and carnitine
+    exit have empty gene rules. Together their equations reproduce the exchange between
+    cytosol and mitochondria.
+  snapshot_sha256: 878997a0a205e9a559642142c5085dcbd1d1e05b116c60032783e539b6ea39dd
+  support: supports
+  accessed_at: '2026-12-29T11:30:19.033217Z'
+- evidence_id: crn-transfer-poolsnd
+  kind: database
+  reference: BiGG:iND750 https://bigg.ucsd.edu/static/models/iND750.json
+  locator: iND750 JSON, reactions[583] CRNt and [589] CSNATp, gene rules, bounds and
+    metabolite signs.
+  summary: CRNt links YBR132C to reversible transfer of carnitine between medium and
+    cytosol. In the forward direction, CSNATp uses carnitine in x to produce acetylcarnitine
+    in x and lists YML042W. The two carnitine pools are distinct.
+  snapshot_sha256: 878997a0a205e9a559642142c5085dcbd1d1e05b116c60032783e539b6ea39dd
+  support: supports
+  accessed_at: '2026-12-29T11:30:19.033217Z'
+- evidence_id: crn-transfer-mitomm
+  kind: database
+  reference: BiGG:iMM904 https://bigg.ucsd.edu/static/models/iMM904.json
+  locator: iMM904 JSON, reactions[100] ACRNtm, [323] CRNtim and [317] CRNCARtm, metabolites,
+    bounds and gene rules.
+  summary: Only the exchange carries YOR100C. Separate acetylcarnitine entry and carnitine
+    exit have empty gene rules. Together their equations reproduce the exchange between
+    cytosol and mitochondria.
+  snapshot_sha256: 1f7c573c2cf3da104fe48c49d6ae8e5a4a3472e7dc03c173c660e8bd9bb2557f
+  support: supports
+  accessed_at: '2026-12-29T11:30:19.033217Z'
+- evidence_id: crn-transfer-poolsmm
+  kind: database
+  reference: BiGG:iMM904 https://bigg.ucsd.edu/static/models/iMM904.json
+  locator: iMM904 JSON, reactions[321] CRNt and [333] CSNATp, gene rules, bounds and
+    metabolite signs.
+  summary: CRNt links YBR132C to reversible transfer of carnitine between medium and
+    cytosol. In the forward direction, CSNATp uses carnitine in x to produce acetylcarnitine
+    in x and lists YML042W. The two carnitine pools are distinct.
+  snapshot_sha256: 1f7c573c2cf3da104fe48c49d6ae8e5a4a3472e7dc03c173c660e8bd9bb2557f
+  support: supports
+  accessed_at: '2026-12-29T11:30:19.033217Z'
+- evidence_id: crn-transfer-uptake
+  kind: database
+  reference: DOI:10.5281/zenodo.14210050 https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.0.2/model/yeast-GEM.xml
+  locator: Yeast 9.0.2, r_1191 and r_1545, species s_0021 and s_0022, bounds and gene
+    associations.
+  summary: The reversible exchange between medium and cytoplasm lists YBR132C (AGP2).
+    The extracellular boundary reaction allows secretion only with the archived bounds.
+    Net uptake from an external supply requires a change in medium constraints.
+  snapshot_sha256: 9fd2c572cace73c2ea835205617313554d1bf89f4ef077f49defbdfa219a4ad7
+  support: supports
+  accessed_at: '2026-12-29T11:30:19.033217Z'
+- evidence_id: crn-transfer-yat
+  kind: database
+  reference: BiGG:iMM904 https://bigg.ucsd.edu/static/models/iMM904.json
+  locator: iMM904 JSON, reactions[334] CSNATr and [327] CSNATm, gene_reaction_rule
+    and metabolites.
+  summary: The cytosolic acetyltransferase rule lists YAR035W or YER024W. The mitochondrial
+    reaction instead lists YML042W. A disjunction cannot establish that each gene
+    product catalyzes the reaction.
+  snapshot_sha256: 1f7c573c2cf3da104fe48c49d6ae8e5a4a3472e7dc03c173c660e8bd9bb2557f
+  support: context_only
+  accessed_at: '2026-12-29T11:30:19.033217Z'
+- evidence_id: crn-transfer-older
+  kind: database
+  reference: BiGG:iND750 https://bigg.ucsd.edu/static/models/iND750.json
+  locator: iND750 JSON, reactions[586] CSNATr, [587] CSNATm and [588] CSNATirm.
+  summary: The cytosolic reaction lacks a gene rule. The mitochondrial acetyl-CoA
+    forming reaction lists YAR035W and the separate ester forming reaction lists YML042W.
+    These are gene assignments in a reconstruction.
+  snapshot_sha256: 878997a0a205e9a559642142c5085dcbd1d1e05b116c60032783e539b6ea39dd
+  support: context_only
+  accessed_at: '2026-12-29T11:30:19.033217Z'
+- evidence_id: crn-transfer-policy
+  kind: primary_source
+  reference: PMID:39134886 https://pmc.ncbi.nlm.nih.gov/articles/PMC11450192/
+  locator: Zhang et al., Curation of transporter annotations and Discussion, paragraph
+    beginning From a mathematical perspective.
+  summary: The authors drew transporter annotations from databases including TCDB,
+    SGD, UniProt and KEGG. They explain that many flux distributions are mathematically
+    possible and some do not reflect physiology.
+  snapshot_sha256: 2569d7fecc88d906692b175ec754899a25b643667c02efd9350f73cba4b72369
+  support: context_only
+  accessed_at: '2026-12-29T11:30:19.033217Z'
+- evidence_id: crn-transfer-route
+  kind: primary_source
+  reference: PMID:43182557 https://pubmed.ncbi.nlm.nih.gov/43182557/
+  locator: Figure 1C and p. 7, opening of the Results subsection on the glyoxylate
+    cycle, before Figure 6.
+  summary: The authors propose that Cat2 forms acetylcarnitine in peroxisomes. The
+    ester reaches the cytosol before Crc1 mediates mitochondrial uptake. The diagram
+    also shows a competing route through citrate.
+  snapshot_sha256: 3c5963baefc626870bbd19979948cb45eb43f7488b3f7d80db0b892b2db3e017
+  support: supports
+  accessed_at: '2026-12-29T11:30:19.033217Z'
+- evidence_id: crn-transfer-pore
+  kind: primary_source
+  reference: PMID:26597702 https://pubmed.ncbi.nlm.nih.gov/26597702/
+  locator: Europe PMC MED 26597702, resultList.result[0].abstractText, channel properties.
+  summary: The study reports 4.1 nS in 1 M KCl, a potassium to chloride permeability
+    ratio of 1.85 and an estimated pore radius of about 0.6 nm for yeast Pex11. These
+    values do not identify a carnitine substrate.
+  snapshot_sha256: 204eedaf38361fd3a8f55b59d58164324c46f9c1206ca08f22c1f6fa8e281073
+  support: context_only
+  accessed_at: '2026-12-29T11:30:19.033217Z'
+- evidence_id: crn-transfer-pex11
+  kind: database
+  reference: UniProtKB:Q12462 https://www.uniprot.org/uniprotkb/Q12462/entry
+  locator: Reviewed Q12462, genes[0], organism, sequence and uniProtKBCrossReferences[24].
+  summary: The 236-residue S288C protein PMP27 is encoded by PEX11 (YOL147C). The
+    entry also lists PMP24 and maps the protein to SGD S000005507.
+  snapshot_sha256: 54b87d9c2719a72698163ce15fb1ccaa4c6d816b857d052f91227709ed78a0ac
+  support: supports
+  accessed_at: '2026-12-29T11:30:19.033217Z'
+- evidence_id: crn-transfer-pex25
+  kind: database
+  reference: UniProtKB:Q02969 https://www.uniprot.org/uniprotkb/Q02969/entry
+  locator: Reviewed Q02969, genes[0], organism, sequence and uniProtKBCrossReferences[20].
+  summary: The reviewed S288C entry assigns the 394-residue Pex25 protein to YPL112C
+    and SGD S000006033. This distinguishes Pex25 from the related Pex27.
+  snapshot_sha256: 958eb31e1b4d106557b0825ba976ea2410bfcd856fbe449b330f536198d17d0d
+  support: supports
+  accessed_at: '2026-12-29T11:30:19.033217Z'
+- evidence_id: crn-transfer-membrane
+  kind: primary_source
+  reference: PMID:14517338 https://pubmed.ncbi.nlm.nih.gov/14517338/
+  locator: Europe PMC MED 14517338, resultList.result[0].abstractText, opening localization
+    and deletion comparisons.
+  summary: The authors localized Pex11, Pex25 and Pex27 to the peroxisomal membrane.
+    Loss of any one enlarged peroxisomes. An effect on organelle structure could contribute
+    to a metabolic phenotype.
+  snapshot_sha256: e467b62d644ee983d2c23cf3cc86129ce3247e41c7e8b44a8dd107704f78d705
+  support: supports
+  accessed_at: '2026-12-29T11:30:19.033217Z'
+- evidence_id: crn-transfer-reporter
+  kind: primary_source
+  reference: PMID:12135984 https://pubmed.ncbi.nlm.nih.gov/12135984/
+  locator: Smith et al., p. 265, Figure 5B, Pex11-pA and Pex25-pA rows and legend.
+  summary: In oleate-induced haploid yeast, the punctate patterns of the Pex11 and
+    Pex25 protein A fusions overlapped the peroxisomal marker DsRed-PTS1. The authors
+    detected the protein A tags by immunofluorescence.
+  snapshot_sha256: 1675a5e187bd855cd4f7b40f07f66ff4c94f2925406a0159b020272905800c33
+  support: supports
+  accessed_at: '2026-12-29T11:30:19.033217Z'
+- evidence_id: crn-transfer-carbonate
+  kind: primary_source
+  reference: PMID:12135984 https://pubmed.ncbi.nlm.nih.gov/12135984/
+  locator: Smith et al., p. 265, Figure 6A, lanes 20kgP, Ti8S, Ti8P, CO₃S and CO₃P.
+  summary: Both Pex11-pA and Pex25-pA sedimented with membranes after lysis and were
+    released by carbonate. The integral membrane control Pex13-pA remained in the
+    pellet. The extraction supports peripheral association under these conditions.
+  snapshot_sha256: 1675a5e187bd855cd4f7b40f07f66ff4c94f2925406a0159b020272905800c33
+  support: supports
+  accessed_at: '2026-12-29T11:30:19.033217Z'
+- evidence_id: crn-transfer-gradient
+  kind: primary_source
+  reference: PMID:12135984 https://pubmed.ncbi.nlm.nih.gov/12135984/
+  locator: Smith et al., p. 265, Figure 6B, fractions 1–11, Fox2p and Sdh2 controls.
+  summary: Pex25-pA peaked in fraction 3 with the peroxisomal marker Fox2p. The mitochondrial
+    marker Sdh2 peaked later in the gradient. Only Pex25 of the two candidate transport
+    proteins was shown in this panel.
+  snapshot_sha256: 1675a5e187bd855cd4f7b40f07f66ff4c94f2925406a0159b020272905800c33
+  support: supports
+  accessed_at: '2026-12-29T11:30:19.033217Z'
+- evidence_id: crn-transfer-mito-ester
+  kind: database
+  reference: BiGG:ACRNtm https://bigg.ucsd.edu/api/v2/universal/reactions/ACRNtm
+  locator: BiGG universal reaction ACRNtm, reaction_string, metabolites and models_containing_reaction.
+  summary: The universal equation pairs acetylcarnitine in c with the same ester in
+    m. No free carnitine occurs in this row.
+  snapshot_sha256: a1bb889313ba86b9e5702ccda4819f10ff32b3b187620e96227f45575d6bd508
+  support: context_only
+  accessed_at: '2026-12-29T11:30:19.033217Z'
+- evidence_id: crn-transfer-mito-free
+  kind: database
+  reference: BiGG:CRNtim https://bigg.ucsd.edu/api/v2/universal/reactions/CRNtim
+  locator: BiGG universal reaction CRNtim, reaction_string, metabolites and models_containing_reaction.
+  summary: The universal equation pairs free carnitine in m with the same molecule
+    in c. It does not specify a coupling substrate.
+  snapshot_sha256: 865de940d6cd1ea84e3f19db6f7ce1e8fbd496d4a6d9141dea040ac02fad9d8f
+  support: context_only
+  accessed_at: '2026-12-29T11:30:19.033217Z'
+- evidence_id: crn-transfer-mito-pair
+  kind: database
+  reference: BiGG:CRNCARtm https://bigg.ucsd.edu/api/v2/universal/reactions/CRNCARtm
+  locator: BiGG universal reaction CRNCARtm, reaction_string, metabolites and models_containing_reaction.
+  summary: The universal equation couples acetylcarnitine in c and free carnitine
+    in m to the reverse compartment pair. These two compartments omit the intermembrane
+    space.
+  snapshot_sha256: 30e1ecf0d76d31d74a84747cac81e9e2b483a59a7fe7d2a53d7e48d132b4d058
+  support: context_only
+  accessed_at: '2026-12-29T11:30:19.033217Z'
+- evidence_id: crn-transfer-release
+  kind: database
+  reference: Yeast-GEM v9.1.2 https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.1.2/model/yeast-GEM.xml
+  locator: SBML R_r_1638, R_r_1673, R_r_1674, R_r_0252 and R_r_1120, R_r_1882, R_r_1976,
+    bounds, notes and gene associations.
+  summary: The three peroxisomal transport rows still have confidence zero and no
+    gene. All three mitochondrial rows list YOR100C. The cytoplasmic YAR035W or YER024W
+    reaction has both bounds set to zero, with a note conditioning activity on carnitine
+    in the medium.
+  snapshot_sha256: 1d107f1d5508324ff82b05bb4c974b41711cdf1599733aabe92ace150ea4808f
+  support: context_only
+  accessed_at: '2026-12-29T11:30:19.033217Z'
+- evidence_id: crn-direction-pda
+  kind: database
+  reference: UniProtKB:P16387 https://rest.uniprot.org/uniprotkb/P16387.json
+  locator: '#/genes/0, #/organism/taxonId, #/uniProtKBCrossReferences/23 and #/comments/4'
+  summary: S288C PDA1 (YER178W, SGD S000000980) encodes the mitochondrial E1 alpha
+    subunit. E1 contains two alpha and two beta subunits within a larger pyruvate
+    dehydrogenase complex.
+  snapshot_sha256: ea52df9d302b1e51404957e923a88acad73d0c60b4937464a7115e29661f100c
+  support: supports
+  accessed_at: '2026-12-29T13:28:28.182863Z'
+- evidence_id: crn-direction-mct
+  kind: database
+  reference: UniProtKB:Q12283 https://rest.uniprot.org/uniprotkb/Q12283.json
+  locator: '#/genes/0, #/organism/taxonId, #/uniProtKBCrossReferences/19 and #/sequence/value,
+    residues 98 and 214'
+  summary: S288C MCT1 (YOR221C, SGD S000005747) encodes the mitochondrial transacylase.
+    Its reference sequence has Gln98 and Leu214.
+  snapshot_sha256: 21a91a981ada7cd67c78e50f2888d81762d7bd91cb08b9fab07683f3dee36913
+  support: supports
+  accessed_at: '2026-12-29T13:28:28.182863Z'
+- evidence_id: crn-direction-rtg
+  kind: database
+  reference: UniProtKB:P32608 https://rest.uniprot.org/uniprotkb/P32608.json
+  locator: '#/genes/0, #/organism/taxonId, #/uniProtKBCrossReferences/22 and #/sequence/value,
+    residue 168'
+  summary: S288C RTG2 (YGL252C, SGD S000003221) encodes retrograde regulation protein
+    2. Its reference sequence has Trp168.
+  snapshot_sha256: 31224363be211603441dc7dd1d2199ec6ad97cd8bf197b8e9e674af4ed4ee10a
+  support: supports
+  accessed_at: '2026-12-29T13:28:28.182863Z'
+- evidence_id: crn-direction-aerobic
+  kind: database
+  reference: GO:0009060 https://www.ebi.ac.uk/QuickGO/services/ontology/go/terms/GO:0009060
+  locator: '#/results/0/id and #/results/0/definition/text'
+  summary: Aerobic respiration uses oxygen as the terminal electron acceptor in energy
+    release.
+  snapshot_sha256: 67f350018bb0ce1d0fe6a0d951900dd8baa9c8221b915c858322a32fb4a09a28
+  support: supports
+  accessed_at: '2026-12-29T13:28:28.182863Z'
+- evidence_id: crn-direction-population
+  kind: database
+  reference: GO:0008283 https://www.ebi.ac.uk/QuickGO/services/ontology/go/terms/GO:0008283
+  locator: '#/results/0/id and #/results/0/definition/text'
+  summary: The term denotes an increase in the population through cell multiplication.
+  snapshot_sha256: 8431a2d6bf2b684a3f17a135c13b9fd4aed51b6dfa1c9937be7fa80c20778f76
+  support: supports
+  accessed_at: '2026-12-29T13:28:28.182863Z'
+- evidence_id: crn-direction-inward
+  kind: primary_source
+  reference: PMID:26895788 https://pmc.ncbi.nlm.nih.gov/articles/PMC5815053/
+  locator: FEMS Yeast Research fow017, Figure 1 legend and Results on constitutive
+    shuttle expression
+  summary: The authors propose that the shuttle delivers cytosolic acetyl groups to
+    mitochondria when carnitine is available. The model distinguishes this route from
+    pyruvate oxidation and acetate activation in the mitochondrion.
+  snapshot_sha256: ec225dd4e6574042b55865ca8138b5c9085482538edfd72fa403bf09748d1f58
+  support: context_only
+  accessed_at: '2026-12-29T13:28:28.182863Z'
+- evidence_id: crn-direction-respiration
+  kind: primary_source
+  reference: PMID:26895788 https://pmc.ncbi.nlm.nih.gov/articles/PMC5815053/
+  locator: Table 4, IMK640 with and without L-carnitine, respiratory quotient, oxygen,
+    ethanol and biomass yield rows
+  summary: In aerobic glucose-limited IMK640 lacking PDA1 and ACH1, carnitine shifted
+    the respiratory quotient from 1.64 to 0.97 and ethanol production from 1.26 to
+    0.03 mmol per gram per hour. Oxygen uptake persisted. Biomass yield rose from
+    0.15 to 0.37 g/g versus 0.49 in the reference without carnitine.
+  snapshot_sha256: ec225dd4e6574042b55865ca8138b5c9085482538edfd72fa403bf09748d1f58
+  support: supports
+  accessed_at: '2026-12-29T13:28:28.182863Z'
+- evidence_id: crn-direction-cassette
+  kind: primary_source
+  reference: PMID:26895788 https://pmc.ncbi.nlm.nih.gov/articles/PMC5815053/
+  locator: Table 1, IMX710, IMX744 and footnote a, and Results on constitutive shuttle
+    expression
+  summary: IMX744 derives from the pda1Δ ach1Δ strain IMX710 and carries six constitutive
+    expression cassettes at SGA1 for AGP2, HNM1, YAT2, YAT1, CRC1 and CAT2. Extract
+    transferase activity was 3.56 units per mg in IMX744 and below 0.01 in IMX710.
+  snapshot_sha256: ec225dd4e6574042b55865ca8138b5c9085482538edfd72fa403bf09748d1f58
+  support: supports
+  accessed_at: '2026-12-29T13:28:28.182863Z'
+- evidence_id: crn-direction-batch
+  kind: primary_source
+  reference: PMID:26895788 https://pmc.ncbi.nlm.nih.gov/articles/PMC5815053/
+  locator: Table 5, urea and glutamate columns, and Methods on growth measurements
+  summary: Glucose batch cultures of IMX744 had optical density based growth rates
+    of 0.08 and 0.09 per hour without carnitine and 0.27 and 0.25 with it. IMX710
+    rose from 0.10 to 0.13 on each nitrogen source. IMX585 remained between 0.34 and
+    0.37.
+  snapshot_sha256: ec225dd4e6574042b55865ca8138b5c9085482538edfd72fa403bf09748d1f58
+  support: supports
+  accessed_at: '2026-12-29T13:28:28.182863Z'
+- evidence_id: crn-direction-intact
+  kind: primary_source
+  reference: PMID:26895788 https://pmc.ncbi.nlm.nih.gov/articles/PMC5815053/
+  locator: Table 1, IMX868, and Results on respirofermentative metabolism with intact
+    PDA1 and ACH1, paragraph accompanying Figure 2
+  summary: The authors report similar biomass and ethanol yields with and without
+    carnitine in glucose batch cultures of IMX868, which carries the six cassettes
+    and retains PDA1 and ACH1.
+  snapshot_sha256: ec225dd4e6574042b55865ca8138b5c9085482538edfd72fa403bf09748d1f58
+  support: context_only
+  accessed_at: '2026-12-29T13:28:28.182863Z'
+- evidence_id: crn-direction-outward
+  kind: primary_source
+  reference: PMID:27143389 https://doi.org/10.1128/mbio.00520-16
+  locator: mBio e00520-16, Figure 1C legend and Results on mitochondrial PDH
+  summary: The proposed route in IMS0482 and IMS0483 takes acetyl groups from mitochondrial
+    pyruvate oxidation through acetylcarnitine to cytosolic CoA. The legend describes
+    a model of acetyl-CoA regeneration in the cytosol.
+  snapshot_sha256: a92c79588c269d7df1b0766ee19c53b2a059ea593e25cfc461ee44b5d7bdb5c9
+  support: context_only
+  accessed_at: '2026-12-29T13:28:28.182863Z'
+- evidence_id: crn-direction-lineage
+  kind: primary_source
+  reference: PMID:27143389 https://doi.org/10.1128/mbio.00520-16
+  locator: Table 1, IMX745, IMS0482 and IMS0483, and Figure 1B
+  summary: The two lines descend independently from IMX745, which lacks ACS1 and ACS2
+    and carries both the constitutive shuttle set and a bacterial cytosolic pyruvate
+    dehydrogenase system that requires lipoate.
+  snapshot_sha256: a92c79588c269d7df1b0766ee19c53b2a059ea593e25cfc461ee44b5d7bdb5c9
+  support: supports
+  accessed_at: '2026-12-29T13:28:28.182863Z'
+- evidence_id: crn-direction-parent
+  kind: primary_source
+  reference: PMID:27143389 https://doi.org/10.1128/mbio.00520-16
+  locator: Figure 3, all four rows, and Table 2, IMX745, IMS0482 and IMS0483 and footnotes
+    a–d
+  summary: Both evolved lines grew on carnitine without lipoate. Table 2 reports rates
+    of 0.14 and 0.10 per hour, respectively. IMX745 grew with lipoate but failed the
+    carnitine comparison. Neither evolved line showed comparable plate growth without
+    either supplement.
+  snapshot_sha256: a92c79588c269d7df1b0766ee19c53b2a059ea593e25cfc461ee44b5d7bdb5c9
+  support: supports
+  accessed_at: '2026-12-29T13:28:28.182863Z'
+- evidence_id: crn-direction-remove
+  kind: primary_source
+  reference: PMID:27143389 https://doi.org/10.1128/mbio.00520-16
+  locator: Table 1, IMW074–IMW077, Figure 4 and accompanying Results
+  summary: Removing the constitutive shuttle cassettes left lipoate-supported growth
+    in IMW074 and IMW076. Removing bacterial pyruvate dehydrogenase instead left carnitine-supported
+    growth in IMW075 and IMW077. The pattern held in both lineages.
+  snapshot_sha256: a92c79588c269d7df1b0766ee19c53b2a059ea593e25cfc461ee44b5d7bdb5c9
+  support: supports
+  accessed_at: '2026-12-29T13:28:28.182863Z'
+- evidence_id: crn-direction-sources
+  kind: primary_source
+  reference: PMID:27143389 https://doi.org/10.1128/mbio.00520-16
+  locator: Table 1, IMW078, IMW079, IMW081 and IMW082, Figure 5 and accompanying Results
+  summary: Disrupting ACH1 retained carnitine-supported growth in IMW078 and IMW081.
+    Removing PDA1 abolished it in IMW079 and IMW082. All four strains grew with lipoate.
+    The authors assign the main acetyl supply in this comparison to mitochondrial
+    pyruvate dehydrogenase.
+  snapshot_sha256: a92c79588c269d7df1b0766ee19c53b2a059ea593e25cfc461ee44b5d7bdb5c9
+  support: supports
+  accessed_at: '2026-12-29T13:28:28.182863Z'
+- evidence_id: crn-direction-alleles
+  kind: primary_source
+  reference: PMID:27143389 https://doi.org/10.1128/mbio.00520-16
+  locator: Table 3, IMS0482 and IMS0483, and Table 1, IMX909 and IMX913
+  summary: IMS0482 carries Mct1 L214W, Rtg2 W168L and Yat2 P58R. The independent IMS0483
+    line carries an early MCT1 stop at Gln98 with other changes. The IMX909 and IMX913
+    reconstructions differ in RTG2.
+  snapshot_sha256: a92c79588c269d7df1b0766ee19c53b2a059ea593e25cfc461ee44b5d7bdb5c9
+  support: supports
+  accessed_at: '2026-12-29T13:28:28.182863Z'
+- evidence_id: crn-direction-mctpair
+  kind: primary_source
+  reference: PMID:27143389 https://doi.org/10.1128/mbio.00520-16
+  locator: Table 1 and Figure 6, IMX907, IMX909, IMX911, IMX913 and IMX934
+  summary: With Yat2 P58R, IMX909 and IMX913 carrying Mct1 L214W grew on carnitine.
+    IMX907 and IMX911 with native MCT1 and IMX934 with mct1Δ failed that comparison.
+    All five grew with lipoate.
+  snapshot_sha256: a92c79588c269d7df1b0766ee19c53b2a059ea593e25cfc461ee44b5d7bdb5c9
+  support: supports
+  accessed_at: '2026-12-29T13:28:28.182863Z'
+- evidence_id: crn-direction-rtgpair
+  kind: primary_source
+  reference: PMID:27143389 https://doi.org/10.1128/mbio.00520-16
+  locator: Figure 6, IMX909, IMX913 and IMX933, Table 2, Figure 7A–B and Methods on
+    growth studies
+  summary: The RTG2, W168L and deletion backgrounds all supported plate growth with
+    Mct1 L214W and Yat2 P58R. With carnitine the optical density based growth rate
+    of IMX909 fell from 0.10 to 0.06 per hour. IMX913 sustained 0.14 per hour. The
+    curves without carnitine stayed near baseline.
+  snapshot_sha256: a92c79588c269d7df1b0766ee19c53b2a059ea593e25cfc461ee44b5d7bdb5c9
+  support: supports
+  accessed_at: '2026-12-29T13:28:28.182863Z'
+- evidence_id: crn-direction-yatpair
+  kind: primary_source
+  reference: PMID:27143389 https://doi.org/10.1128/mbio.00520-16
+  locator: Figure 6 and Table 4, IMX852, IMX913 and IMX932
+  summary: With Mct1 L214W and Rtg2 W168L, only the Yat2 P58R comparison grew on carnitine.
+    Total extract transferase activities for the parental Yat2 cassette, the variant
+    and the cassette lacking YAT2 were 2.92, 3.11 and 2.82 micromoles per mg per minute,
+    respectively.
+  snapshot_sha256: a92c79588c269d7df1b0766ee19c53b2a059ea593e25cfc461ee44b5d7bdb5c9
+  support: supports
+  accessed_at: '2026-12-29T13:28:28.182863Z'
+- evidence_id: crn-direction-figure3
+  kind: primary_source
+  reference: PMID:27143389 https://pmc-oa-opendata.s3.amazonaws.com/PMC4959659.1/mbo0021627990003.jpg
+  locator: Figure 3, IMX585, IMX745, IMS0482 and IMS0483, three medium panels
+  summary: The evolved lines give clear spots with either supplement. The parental
+    IMX745 row gives a series only with lipoate. The reference grows in all three
+    panels.
+  snapshot_sha256: 8427e09fd37730191bc2a9983087fe887070ba97fe1415823ab8fd680beb93df
+  support: supports
+  accessed_at: '2026-12-29T13:28:28.182863Z'
+- evidence_id: crn-direction-figure4
+  kind: primary_source
+  reference: PMID:27143389 https://pmc-oa-opendata.s3.amazonaws.com/PMC4959659.1/mbo0021627990004.jpg
+  locator: Figure 4, IMW074 through IMW077, reciprocal cassette removals
+  summary: The strong lipoate series alternate with the strong carnitine series across
+    the four rows. A few isolated marks in other positions are insufficient to establish
+    a comparable response.
+  snapshot_sha256: 75c875c4946310c88949b2241e4a26a76f2697301ff5fde4e0183bfd66a90c38
+  support: supports
+  accessed_at: '2026-12-29T13:28:28.182863Z'
+- evidence_id: crn-direction-figure5
+  kind: primary_source
+  reference: PMID:27143389 https://pmc-oa-opendata.s3.amazonaws.com/PMC4959659.1/mbo0021627990005.jpg
+  locator: Figure 5, IMW078, IMW079, IMW081 and IMW082
+  summary: All four lipoate rows show growth. Only the two ACH1 disruption rows show
+    a dilution series on the carnitine side.
+  snapshot_sha256: cbeb00e651d172253bef9ce6ae6d1775fdd1c0986688b75d5930a97e2a9f0191
+  support: supports
+  accessed_at: '2026-12-29T13:28:28.182863Z'
+- evidence_id: crn-direction-figure6
+  kind: primary_source
+  reference: PMID:27143389 https://pmc-oa-opendata.s3.amazonaws.com/PMC4959659.1/mbo0021627990006.jpg
+  locator: Figure 6, IMX907 through IMX934, allele and deletion comparisons
+  summary: The carnitine panel distinguishes IMX909 and IMX913 from IMX907, IMX911,
+    IMX932 and IMX934. IMX933 has a weaker signal. The panel alone cannot quantify
+    the Rtg2 effect.
+  snapshot_sha256: 5f1a80ff6b69b7cdacaab8d45f55ea25ca0c27ef21a6444b2599562af961feb0
+  support: supports
+  accessed_at: '2026-12-29T13:28:28.182863Z'
+- evidence_id: crn-direction-figure7
+  kind: primary_source
+  reference: PMID:27143389 https://pmc-oa-opendata.s3.amazonaws.com/PMC4959659.1/mbo0021627990007.jpg
+  locator: Figure 7, Panels A and B, growth curves of IMX909 and IMX913
+  summary: The red IMX913 curve overtakes the orange IMX909 curve in panel A. Without
+    carnitine both remain close to the baseline in panel B. The plotted ordinate is
+    optical density.
+  snapshot_sha256: f3cfcbfbce9aae2ef646e34d2f7966d7a2a74ce3dca0945a669a079feed4ac44
+  support: supports
+  accessed_at: '2026-12-29T13:28:28.182863Z'
+- evidence_id: crn-direction-identity
+  kind: primary_source
+  reference: PMID:27143389 https://pmc.ncbi.nlm.nih.gov/articles/PMC4959659/
+  locator: Results heading on the three mutations, accompanying text, Tables 1 and
+    3, Figures 6 and 7, and strain background in Methods
+  summary: A Results heading names RTG1. The allele call, genotype rows, figures and
+    Results text identify RTG2. All strains in this study are in the CEN.PK background.
+    The S288C identifiers provide reference positions.
+  snapshot_sha256: a92c79588c269d7df1b0766ee19c53b2a059ea593e25cfc461ee44b5d7bdb5c9
+  support: context_only
+  accessed_at: '2026-12-29T13:28:28.182863Z'
+- evidence_id: crn-direction-acetate
+  kind: primary_source
+  reference: PMID:25852051 https://pubmed.ncbi.nlm.nih.gov/25852051/
+  locator: Europe PMC MED abstract, model in yeast lacking pyruvate decarboxylase
+  summary: Chen and colleagues proposed transfer through acetate and cytosolic reactivation
+    in a different strain. That abstract does not establish an Ach1 requirement in
+    the evolved strains lacking both acetyl-CoA synthetases.
+  snapshot_sha256: bfd10b410461b974e2192c19daf3d6c2b424377389dad082ef5a5df98f3b30e2
+  support: context_only
+  accessed_at: '2026-12-29T13:28:28.182863Z'
+assessments:
+- assessment_id: current-scope
+  area: graph
+  topic: Microbial pathway identity and current graph
+  outcome: supported
+  summary: The complete S. cerevisiae record has 48 participants, ten reactions, 134
+    edges, 36 predictions and 117 references. Six new edges describe changes in respiration
+    or population growth. The seventh predicts acetyl-CoA regeneration in the receiving
+    compartment. All reaction identifiers and directions are preserved. The four SGD
+    mappings still resolve to the same yeast proteins.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-4
+  evidence_ids:
+  - native
+  - shuttle-fractions-cat2-ratios
+  - shuttle-fractions-cat2-matrix
+  - shuttle-fractions-classes
+  - shuttle-fractions-cat2-annotation
+  - shuttle-fractions-yat1-outer
+  - shuttle-fractions-selection
+  - shuttle-fractions-yat1-topology-rule
+  - shuttle-fractions-integration
+  - shuttle-fractions-mdm10-identity
+  - shuttle-fractions-mdm10-outer
+  - shuttle-fractions-separation
+  - shuttle-fractions-cat2-identity
+  - shuttle-fractions-crc1-identity
+  - shuttle-fractions-crc1-inner
+  - shuttle-fractions-crc1-combined
+  - shuttle-fractions-yat1-identity
+  - shuttle-fractions-pex5-identity
+  - shuttle-fractions-pex5-pellet
+  - shuttle-fractions-pex5-release
+  - shuttle-fractions-pex5-estimate
+  - shuttle-fractions-pex5-survey
+  - shuttle-fractions-pool-method
+  - shuttle-fractions-pex5-annotation
+  - shuttle-fractions-pex5-gradient
+  - shuttle-fractions-pex5-classifier
+  - shuttle-fractions-markers
+  - shuttle-fractions-raw-ratios
+  - shuttle-fractions-outer-fraction
+  - shuttle-fractions-pool-reference
+  - shuttle-fractions-bait
+  - shuttle-fractions-network
+  - shuttle-fractions-scores
+  - shuttle-fractions-cutoffs
+  - shuttle-fractions-subset
+  - shuttle-fractions-prior-rule
+  - shuttle-fractions-subsets
+  - shuttle-fractions-network-abstract
+  - shuttle-fractions-pex5-abstract
+  - oleate-genetics
+  - oleate-readout
+  - oleate-strains
+  - oleate-plot
+  - oleate-redox
+  - oleate-text
+  - apex-compartments
+  - apex-yat1
+  - apex-yat2
+  - apex-controls
+  - apex-run-key
+  - apex-yat1-search
+  - apex-yat2-search
+  - apex-mock-peptide
+  - shuttle-salt-locus
+  - shuttle-salt-product
+  - shuttle-salt-protein
+  - shuttle-salt-pbs
+  - shuttle-salt-activity
+  - shuttle-salt-salt
+  - shuttle-salt-potassium
+  - shuttle-salt-polyol
+  - shuttle-salt-deletion
+  - shuttle-salt-retention
+  - shuttle-salt-time
+  - shuttle-salt-dosage
+  - shuttle-salt-double
+  - shuttle-salt-joint
+  - shuttle-salt-symbols
+  - shuttle-salt-fusion
+  - shuttle-salt-reporter
+  - shuttle-salt-blot
+  - shuttle-salt-sodium-rna
+  - shuttle-salt-kcl-rna
+  - shuttle-salt-sorb-rna
+  - shuttle-salt-nacl-uptake
+  - shuttle-salt-construct
+  - shuttle-salt-induction
+  - shuttle-salt-bars
+  - shuttle-salt-rna-limit
+  - shuttle-rna-background
+  - shuttle-rna-atlas
+  - shuttle-rna-coding
+  - shuttle-rna-key
+  - shuttle-rna-counts
+  - shuttle-rna-first
+  - shuttle-rna-second
+  - shuttle-rna-interaction
+  - shuttle-rna-hnm
+  - shuttle-rna-classification
+  - shuttle-rna-diploid
+  - shuttle-rna-strains
+  - shuttle-rna-later
+  - shuttle-rna-later-hnm
+  - shuttle-rna-crosscheck
+  - shuttle-rna-macro-methods
+  - shuttle-rna-probe
+  - shuttle-rna-early-wt
+  - shuttle-rna-early-mutant
+  - shuttle-hog1-identity
+  - shuttle-hog1-sites
+  - shuttle-hog1-kinase
+  - shuttle-hog1-background
+  - shuttle-hog1-recipient
+  - shuttle-hog1-restoration
+  - shuttle-hog1-time
+  - shuttle-hog1-variant
+  - shuttle-hog1-signal
+  - shuttle-hog1-boundary
+  - shuttle-hog1-gene
+  - shuttle-hog1-strains
+  - shuttle-hog1-model
+  - shuttle-hog1-induction
+  - shuttle-hog1-interaction
+  - shuttle-hog1-separate
+  - shuttle-hog1-ploidy
+  - shuttle-hog1-pair
+  - shuttle-hog1-response
+  - shuttle-hog1-control
+  - shuttle-cit2-cit2
+  - shuttle-cit2-crd1
+  - shuttle-cit2-ycat
+  - shuttle-cit2-growth
+  - shuttle-cit2-background
+  - shuttle-cit2-intact
+  - shuttle-cit2-lysed
+  - shuttle-cit2-parallel
+  - shuttle-cit2-pair
+  - shuttle-cit2-marker
+  - shuttle-cit2-transcript
+  - shuttle-cit2-rescue
+  - shuttle-cit2-assay
+  - shuttle-cit2-cat
+  - shuttle-cit2-oxidation
+  - shuttle-cit2-crc
+  - shuttle-cit2-supply
+  - shuttle-cit2-oleate
+  - shuttle-cit2-glucose
+  - shuttle-cit2-acetate
+  - shuttle-cit2-pdh
+  - shuttle-cit2-plate
+  - shuttle-cit2-liquid
+  - shuttle-cit2-genetic
+  - shuttle-cit2-peak
+  - shuttle-cit2-pleiotropy
+  - shuttle-cit2-locations
+  - shuttle-cit2-synthase
+  - shuttle-cit2-crdmem
+  - shuttle-cit2-direction
+  - shuttle-cit2-chem16452
+  - shuttle-cit2-chem57288
+  - shuttle-cit2-chem15377
+  - shuttle-cit2-chem16947
+  - shuttle-cit2-chem57287
+  - shuttle-cit2-chem15378
+  - shuttle-contact-pex
+  - shuttle-contact-fzo
+  - shuttle-contact-tag
+  - shuttle-contact-pellet
+  - shuttle-contact-number
+  - shuttle-contact-screen
+  - shuttle-contact-apposition
+  - shuttle-contact-speed
+  - shuttle-contact-trunc
+  - shuttle-contact-pool
+  - shuttle-contact-reporter
+  - shuttle-contact-axis
+  - shuttle-contact-control
+  - shuttle-contact-deletions
+  - shuttle-contact-wt
+  - shuttle-contact-native
+  - shuttle-contact-fluorescent
+  - shuttle-contact-alleles
+  - shuttle-contact-cell
+  - shuttle-contact-counts
+  - shuttle-contact-mixgen
+  - shuttle-contact-mix
+  - shuttle-contact-denominator
+  - shuttle-contact-scores
+  - shuttle-contact-dose
+  - shuttle-contact-markers
+  - shuttle-contact-series
+  - shuttle-contact-model
+  - reporter-alpha
+  - reporter-mating
+  - reporter-yat2-blue
+  - reporter-yat2-validation
+  - reporter-validation
+  - reporter-gfp
+  - reporter-diploid
+  - reporter-score
+  - reporter-cat2-split
+  - reporter-oleate
+  - reporter-sensitivity
+  - reporter-crc1
+  - reporter-counts
+  - reporter-controls
+  - reporter-blank
+  - reporter-panel
+  - reporter-calls
+  - reporter-bias
+  - reporter-preimport
+  - mito-profile-summary
+  - mito-profile-yat1
+  - mito-profile-yat2
+  - mito-profile-ycopy
+  - mito-profile-cat-pure
+  - mito-profile-crc-pure
+  - mito-profile-copy
+  - mito-profile-access
+  - mito-profile-cat-access
+  - mito-profile-crc-access
+  - mito-profile-nterm
+  - mito-profile-loop
+  - mito-profile-cterm
+  - mito-profile-helices
+  - mito-profile-study
+  - mito-profile-search
+  - mito-profile-limits
+  - mito-profile-crc-pair
+  - mito-profile-cat-pair
+  - mito-profile-cat-quant
+  - mito-profile-carbon
+  - mito-profile-sdh-pair
+  - mito-profile-sdh-site
+  - mito-profile-cat-id
+  - mito-profile-article
+  - mito-profile-methods
+  - mito-profile-high
+  - mito-profile-project
+  - mito-profile-submito
+  - mito-profile-runs
+  - mito-profile-peptides
+  - mito-profile-other
+  - mito-profile-other-paper
+  - crn-transfer-out
+  - crn-transfer-outnd
+  - crn-transfer-outmm
+  - crn-transfer-outy
+  - crn-transfer-in
+  - crn-transfer-innd
+  - crn-transfer-inmm
+  - crn-transfer-iny
+  - crn-transfer-both
+  - crn-transfer-bothnd
+  - crn-transfer-bothmm
+  - crn-transfer-bothy
+  - crn-transfer-identity
+  - crn-transfer-source
+  - crn-transfer-equiv
+  - crn-transfer-balance
+  - crn-transfer-modes
+  - crn-transfer-mitond
+  - crn-transfer-poolsnd
+  - crn-transfer-mitomm
+  - crn-transfer-poolsmm
+  - crn-transfer-uptake
+  - crn-transfer-yat
+  - crn-transfer-older
+  - crn-transfer-policy
+  - crn-transfer-route
+  - crn-transfer-pore
+  - crn-transfer-pex11
+  - crn-transfer-pex25
+  - crn-transfer-membrane
+  - crn-transfer-reporter
+  - crn-transfer-carbonate
+  - crn-transfer-gradient
+  - crn-transfer-mito-ester
+  - crn-transfer-mito-free
+  - crn-transfer-mito-pair
+  - crn-transfer-release
+  - crn-direction-pda
+  - crn-direction-mct
+  - crn-direction-rtg
+  - crn-direction-aerobic
+  - crn-direction-population
+  - crn-direction-inward
+  - crn-direction-respiration
+  - crn-direction-cassette
+  - crn-direction-batch
+  - crn-direction-intact
+  - crn-direction-outward
+  - crn-direction-lineage
+  - crn-direction-parent
+  - crn-direction-remove
+  - crn-direction-sources
+  - crn-direction-alleles
+  - crn-direction-mctpair
+  - crn-direction-rtgpair
+  - crn-direction-yatpair
+  - crn-direction-figure3
+  - crn-direction-figure4
+  - crn-direction-figure5
+  - crn-direction-figure6
+  - crn-direction-figure7
+  - crn-direction-identity
+  - crn-direction-acetate
+- assessment_id: source-specific-support
+  area: evidence
+  topic: Claim-specific source support and causal interpretation
+  outcome: supported
+  summary: The respiratory quotient and ethanol measurements concern IMK640. The optical
+    density comparisons concern separate batch cultures. The reciprocal loss of the
+    shuttle cassettes or bacterial pyruvate dehydrogenase distinguishes two sources
+    of cytosolic acetyl units in evolved yeast. Both lineages showed the same dependence
+    on PDA1. Mct1 and Rtg2 effects refer to the specified variants and backgrounds.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-4
+  evidence_ids:
+  - native
+  - shuttle-fractions-cat2-ratios
+  - shuttle-fractions-cat2-matrix
+  - shuttle-fractions-classes
+  - shuttle-fractions-cat2-annotation
+  - shuttle-fractions-yat1-outer
+  - shuttle-fractions-selection
+  - shuttle-fractions-yat1-topology-rule
+  - shuttle-fractions-integration
+  - shuttle-fractions-mdm10-identity
+  - shuttle-fractions-mdm10-outer
+  - shuttle-fractions-separation
+  - shuttle-fractions-cat2-identity
+  - shuttle-fractions-crc1-identity
+  - shuttle-fractions-crc1-inner
+  - shuttle-fractions-crc1-combined
+  - shuttle-fractions-yat1-identity
+  - shuttle-fractions-pex5-identity
+  - shuttle-fractions-pex5-pellet
+  - shuttle-fractions-pex5-release
+  - shuttle-fractions-pex5-estimate
+  - shuttle-fractions-pex5-survey
+  - shuttle-fractions-pool-method
+  - shuttle-fractions-pex5-annotation
+  - shuttle-fractions-pex5-gradient
+  - shuttle-fractions-pex5-classifier
+  - shuttle-fractions-markers
+  - shuttle-fractions-raw-ratios
+  - shuttle-fractions-outer-fraction
+  - shuttle-fractions-pool-reference
+  - shuttle-fractions-bait
+  - shuttle-fractions-network
+  - shuttle-fractions-scores
+  - shuttle-fractions-cutoffs
+  - shuttle-fractions-subset
+  - shuttle-fractions-prior-rule
+  - shuttle-fractions-subsets
+  - shuttle-fractions-network-abstract
+  - shuttle-fractions-pex5-abstract
+  - oleate-genetics
+  - oleate-readout
+  - oleate-strains
+  - oleate-plot
+  - oleate-redox
+  - oleate-text
+  - apex-compartments
+  - apex-yat1
+  - apex-yat2
+  - apex-controls
+  - apex-run-key
+  - apex-yat1-search
+  - apex-yat2-search
+  - apex-mock-peptide
+  - shuttle-salt-locus
+  - shuttle-salt-product
+  - shuttle-salt-protein
+  - shuttle-salt-pbs
+  - shuttle-salt-activity
+  - shuttle-salt-salt
+  - shuttle-salt-potassium
+  - shuttle-salt-polyol
+  - shuttle-salt-deletion
+  - shuttle-salt-retention
+  - shuttle-salt-time
+  - shuttle-salt-dosage
+  - shuttle-salt-double
+  - shuttle-salt-joint
+  - shuttle-salt-symbols
+  - shuttle-salt-fusion
+  - shuttle-salt-reporter
+  - shuttle-salt-blot
+  - shuttle-salt-sodium-rna
+  - shuttle-salt-kcl-rna
+  - shuttle-salt-sorb-rna
+  - shuttle-salt-nacl-uptake
+  - shuttle-salt-construct
+  - shuttle-salt-induction
+  - shuttle-salt-bars
+  - shuttle-salt-rna-limit
+  - shuttle-rna-background
+  - shuttle-rna-atlas
+  - shuttle-rna-coding
+  - shuttle-rna-key
+  - shuttle-rna-counts
+  - shuttle-rna-first
+  - shuttle-rna-second
+  - shuttle-rna-interaction
+  - shuttle-rna-hnm
+  - shuttle-rna-classification
+  - shuttle-rna-diploid
+  - shuttle-rna-strains
+  - shuttle-rna-later
+  - shuttle-rna-later-hnm
+  - shuttle-rna-crosscheck
+  - shuttle-rna-macro-methods
+  - shuttle-rna-probe
+  - shuttle-rna-early-wt
+  - shuttle-rna-early-mutant
+  - shuttle-hog1-identity
+  - shuttle-hog1-sites
+  - shuttle-hog1-kinase
+  - shuttle-hog1-background
+  - shuttle-hog1-recipient
+  - shuttle-hog1-restoration
+  - shuttle-hog1-time
+  - shuttle-hog1-variant
+  - shuttle-hog1-signal
+  - shuttle-hog1-boundary
+  - shuttle-hog1-gene
+  - shuttle-hog1-strains
+  - shuttle-hog1-model
+  - shuttle-hog1-induction
+  - shuttle-hog1-interaction
+  - shuttle-hog1-separate
+  - shuttle-hog1-ploidy
+  - shuttle-hog1-pair
+  - shuttle-hog1-response
+  - shuttle-hog1-control
+  - shuttle-cit2-cit2
+  - shuttle-cit2-crd1
+  - shuttle-cit2-ycat
+  - shuttle-cit2-growth
+  - shuttle-cit2-background
+  - shuttle-cit2-intact
+  - shuttle-cit2-lysed
+  - shuttle-cit2-parallel
+  - shuttle-cit2-pair
+  - shuttle-cit2-marker
+  - shuttle-cit2-transcript
+  - shuttle-cit2-rescue
+  - shuttle-cit2-assay
+  - shuttle-cit2-cat
+  - shuttle-cit2-oxidation
+  - shuttle-cit2-crc
+  - shuttle-cit2-supply
+  - shuttle-cit2-oleate
+  - shuttle-cit2-glucose
+  - shuttle-cit2-acetate
+  - shuttle-cit2-pdh
+  - shuttle-cit2-plate
+  - shuttle-cit2-liquid
+  - shuttle-cit2-genetic
+  - shuttle-cit2-peak
+  - shuttle-cit2-pleiotropy
+  - shuttle-cit2-locations
+  - shuttle-cit2-synthase
+  - shuttle-cit2-crdmem
+  - shuttle-cit2-direction
+  - shuttle-cit2-chem16452
+  - shuttle-cit2-chem57288
+  - shuttle-cit2-chem15377
+  - shuttle-cit2-chem16947
+  - shuttle-cit2-chem57287
+  - shuttle-cit2-chem15378
+  - shuttle-contact-pex
+  - shuttle-contact-fzo
+  - shuttle-contact-tag
+  - shuttle-contact-pellet
+  - shuttle-contact-number
+  - shuttle-contact-screen
+  - shuttle-contact-apposition
+  - shuttle-contact-speed
+  - shuttle-contact-trunc
+  - shuttle-contact-pool
+  - shuttle-contact-reporter
+  - shuttle-contact-axis
+  - shuttle-contact-control
+  - shuttle-contact-deletions
+  - shuttle-contact-wt
+  - shuttle-contact-native
+  - shuttle-contact-fluorescent
+  - shuttle-contact-alleles
+  - shuttle-contact-cell
+  - shuttle-contact-counts
+  - shuttle-contact-mixgen
+  - shuttle-contact-mix
+  - shuttle-contact-denominator
+  - shuttle-contact-scores
+  - shuttle-contact-dose
+  - shuttle-contact-markers
+  - shuttle-contact-series
+  - shuttle-contact-model
+  - reporter-alpha
+  - reporter-mating
+  - reporter-yat2-blue
+  - reporter-yat2-validation
+  - reporter-validation
+  - reporter-gfp
+  - reporter-diploid
+  - reporter-score
+  - reporter-cat2-split
+  - reporter-oleate
+  - reporter-sensitivity
+  - reporter-crc1
+  - reporter-counts
+  - reporter-controls
+  - reporter-blank
+  - reporter-panel
+  - reporter-calls
+  - reporter-bias
+  - reporter-preimport
+  - mito-profile-summary
+  - mito-profile-yat1
+  - mito-profile-yat2
+  - mito-profile-ycopy
+  - mito-profile-cat-pure
+  - mito-profile-crc-pure
+  - mito-profile-copy
+  - mito-profile-access
+  - mito-profile-cat-access
+  - mito-profile-crc-access
+  - mito-profile-nterm
+  - mito-profile-loop
+  - mito-profile-cterm
+  - mito-profile-helices
+  - mito-profile-study
+  - mito-profile-search
+  - mito-profile-limits
+  - mito-profile-crc-pair
+  - mito-profile-cat-pair
+  - mito-profile-cat-quant
+  - mito-profile-carbon
+  - mito-profile-sdh-pair
+  - mito-profile-sdh-site
+  - mito-profile-cat-id
+  - mito-profile-article
+  - mito-profile-methods
+  - mito-profile-high
+  - mito-profile-project
+  - mito-profile-submito
+  - mito-profile-runs
+  - mito-profile-peptides
+  - mito-profile-other
+  - mito-profile-other-paper
+  - crn-transfer-out
+  - crn-transfer-outnd
+  - crn-transfer-outmm
+  - crn-transfer-outy
+  - crn-transfer-in
+  - crn-transfer-innd
+  - crn-transfer-inmm
+  - crn-transfer-iny
+  - crn-transfer-both
+  - crn-transfer-bothnd
+  - crn-transfer-bothmm
+  - crn-transfer-bothy
+  - crn-transfer-identity
+  - crn-transfer-source
+  - crn-transfer-equiv
+  - crn-transfer-balance
+  - crn-transfer-modes
+  - crn-transfer-mitond
+  - crn-transfer-poolsnd
+  - crn-transfer-mitomm
+  - crn-transfer-poolsmm
+  - crn-transfer-uptake
+  - crn-transfer-yat
+  - crn-transfer-older
+  - crn-transfer-policy
+  - crn-transfer-route
+  - crn-transfer-pore
+  - crn-transfer-pex11
+  - crn-transfer-pex25
+  - crn-transfer-membrane
+  - crn-transfer-reporter
+  - crn-transfer-carbonate
+  - crn-transfer-gradient
+  - crn-transfer-mito-ester
+  - crn-transfer-mito-free
+  - crn-transfer-mito-pair
+  - crn-transfer-release
+  - crn-direction-pda
+  - crn-direction-mct
+  - crn-direction-rtg
+  - crn-direction-aerobic
+  - crn-direction-population
+  - crn-direction-inward
+  - crn-direction-respiration
+  - crn-direction-cassette
+  - crn-direction-batch
+  - crn-direction-intact
+  - crn-direction-outward
+  - crn-direction-lineage
+  - crn-direction-parent
+  - crn-direction-remove
+  - crn-direction-sources
+  - crn-direction-alleles
+  - crn-direction-mctpair
+  - crn-direction-rtgpair
+  - crn-direction-yatpair
+  - crn-direction-figure3
+  - crn-direction-figure4
+  - crn-direction-figure5
+  - crn-direction-figure6
+  - crn-direction-figure7
+  - crn-direction-identity
+  - crn-direction-acetate
+- assessment_id: remaining-gaps
+  area: completeness
+  topic: Reassessment of previous findings and remaining evidence gaps
+  outcome: concern
+  summary: The experiments narrow the likely direction for the reported strains. Net
+    flux in unmodified S288C, residual uptake, peroxisomal exit and mitochondrial
+    outer membrane passage remain open. Plate growth and total extract activity cannot
+    establish turnover by Yat2. Neither the six-gene cassette nor the growth comparisons
+    locate the active face of Yat1.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-4
+  evidence_ids:
+  - native
+  - shuttle-fractions-cat2-ratios
+  - shuttle-fractions-cat2-matrix
+  - shuttle-fractions-classes
+  - shuttle-fractions-cat2-annotation
+  - shuttle-fractions-yat1-outer
+  - shuttle-fractions-selection
+  - shuttle-fractions-yat1-topology-rule
+  - shuttle-fractions-integration
+  - shuttle-fractions-mdm10-identity
+  - shuttle-fractions-mdm10-outer
+  - shuttle-fractions-separation
+  - shuttle-fractions-cat2-identity
+  - shuttle-fractions-crc1-identity
+  - shuttle-fractions-crc1-inner
+  - shuttle-fractions-crc1-combined
+  - shuttle-fractions-yat1-identity
+  - shuttle-fractions-pex5-identity
+  - shuttle-fractions-pex5-pellet
+  - shuttle-fractions-pex5-release
+  - shuttle-fractions-pex5-estimate
+  - shuttle-fractions-pex5-survey
+  - shuttle-fractions-pool-method
+  - shuttle-fractions-pex5-annotation
+  - shuttle-fractions-pex5-gradient
+  - shuttle-fractions-pex5-classifier
+  - shuttle-fractions-markers
+  - shuttle-fractions-raw-ratios
+  - shuttle-fractions-outer-fraction
+  - shuttle-fractions-pool-reference
+  - shuttle-fractions-bait
+  - shuttle-fractions-network
+  - shuttle-fractions-scores
+  - shuttle-fractions-cutoffs
+  - shuttle-fractions-subset
+  - shuttle-fractions-prior-rule
+  - shuttle-fractions-subsets
+  - shuttle-fractions-network-abstract
+  - shuttle-fractions-pex5-abstract
+  - predecessor
+  - oleate-genetics
+  - oleate-readout
+  - oleate-strains
+  - oleate-plot
+  - oleate-redox
+  - oleate-text
+  - apex-compartments
+  - apex-yat1
+  - apex-yat2
+  - apex-controls
+  - apex-run-key
+  - apex-yat1-search
+  - apex-yat2-search
+  - apex-mock-peptide
+  - shuttle-salt-locus
+  - shuttle-salt-product
+  - shuttle-salt-protein
+  - shuttle-salt-pbs
+  - shuttle-salt-activity
+  - shuttle-salt-salt
+  - shuttle-salt-potassium
+  - shuttle-salt-polyol
+  - shuttle-salt-deletion
+  - shuttle-salt-retention
+  - shuttle-salt-time
+  - shuttle-salt-dosage
+  - shuttle-salt-double
+  - shuttle-salt-joint
+  - shuttle-salt-symbols
+  - shuttle-salt-fusion
+  - shuttle-salt-reporter
+  - shuttle-salt-blot
+  - shuttle-salt-sodium-rna
+  - shuttle-salt-kcl-rna
+  - shuttle-salt-sorb-rna
+  - shuttle-salt-nacl-uptake
+  - shuttle-salt-construct
+  - shuttle-salt-induction
+  - shuttle-salt-bars
+  - shuttle-salt-rna-limit
+  - shuttle-rna-background
+  - shuttle-rna-atlas
+  - shuttle-rna-coding
+  - shuttle-rna-key
+  - shuttle-rna-counts
+  - shuttle-rna-first
+  - shuttle-rna-second
+  - shuttle-rna-interaction
+  - shuttle-rna-hnm
+  - shuttle-rna-classification
+  - shuttle-rna-diploid
+  - shuttle-rna-strains
+  - shuttle-rna-later
+  - shuttle-rna-later-hnm
+  - shuttle-rna-crosscheck
+  - shuttle-rna-macro-methods
+  - shuttle-rna-probe
+  - shuttle-rna-early-wt
+  - shuttle-rna-early-mutant
+  - shuttle-hog1-identity
+  - shuttle-hog1-sites
+  - shuttle-hog1-kinase
+  - shuttle-hog1-background
+  - shuttle-hog1-recipient
+  - shuttle-hog1-restoration
+  - shuttle-hog1-time
+  - shuttle-hog1-variant
+  - shuttle-hog1-signal
+  - shuttle-hog1-boundary
+  - shuttle-hog1-gene
+  - shuttle-hog1-strains
+  - shuttle-hog1-model
+  - shuttle-hog1-induction
+  - shuttle-hog1-interaction
+  - shuttle-hog1-separate
+  - shuttle-hog1-ploidy
+  - shuttle-hog1-pair
+  - shuttle-hog1-response
+  - shuttle-hog1-control
+  - shuttle-cit2-cit2
+  - shuttle-cit2-crd1
+  - shuttle-cit2-ycat
+  - shuttle-cit2-growth
+  - shuttle-cit2-background
+  - shuttle-cit2-intact
+  - shuttle-cit2-lysed
+  - shuttle-cit2-parallel
+  - shuttle-cit2-pair
+  - shuttle-cit2-marker
+  - shuttle-cit2-transcript
+  - shuttle-cit2-rescue
+  - shuttle-cit2-assay
+  - shuttle-cit2-cat
+  - shuttle-cit2-oxidation
+  - shuttle-cit2-crc
+  - shuttle-cit2-supply
+  - shuttle-cit2-oleate
+  - shuttle-cit2-glucose
+  - shuttle-cit2-acetate
+  - shuttle-cit2-pdh
+  - shuttle-cit2-plate
+  - shuttle-cit2-liquid
+  - shuttle-cit2-genetic
+  - shuttle-cit2-peak
+  - shuttle-cit2-pleiotropy
+  - shuttle-cit2-locations
+  - shuttle-cit2-synthase
+  - shuttle-cit2-crdmem
+  - shuttle-cit2-direction
+  - shuttle-cit2-chem16452
+  - shuttle-cit2-chem57288
+  - shuttle-cit2-chem15377
+  - shuttle-cit2-chem16947
+  - shuttle-cit2-chem57287
+  - shuttle-cit2-chem15378
+  - shuttle-contact-pex
+  - shuttle-contact-fzo
+  - shuttle-contact-tag
+  - shuttle-contact-pellet
+  - shuttle-contact-number
+  - shuttle-contact-screen
+  - shuttle-contact-apposition
+  - shuttle-contact-speed
+  - shuttle-contact-trunc
+  - shuttle-contact-pool
+  - shuttle-contact-reporter
+  - shuttle-contact-axis
+  - shuttle-contact-control
+  - shuttle-contact-deletions
+  - shuttle-contact-wt
+  - shuttle-contact-native
+  - shuttle-contact-fluorescent
+  - shuttle-contact-alleles
+  - shuttle-contact-cell
+  - shuttle-contact-counts
+  - shuttle-contact-mixgen
+  - shuttle-contact-mix
+  - shuttle-contact-denominator
+  - shuttle-contact-scores
+  - shuttle-contact-dose
+  - shuttle-contact-markers
+  - shuttle-contact-series
+  - shuttle-contact-model
+  - reporter-alpha
+  - reporter-mating
+  - reporter-yat2-blue
+  - reporter-yat2-validation
+  - reporter-validation
+  - reporter-gfp
+  - reporter-diploid
+  - reporter-score
+  - reporter-cat2-split
+  - reporter-oleate
+  - reporter-sensitivity
+  - reporter-crc1
+  - reporter-counts
+  - reporter-controls
+  - reporter-blank
+  - reporter-panel
+  - reporter-calls
+  - reporter-bias
+  - reporter-preimport
+  - mito-profile-summary
+  - mito-profile-yat1
+  - mito-profile-yat2
+  - mito-profile-ycopy
+  - mito-profile-cat-pure
+  - mito-profile-crc-pure
+  - mito-profile-copy
+  - mito-profile-access
+  - mito-profile-cat-access
+  - mito-profile-crc-access
+  - mito-profile-nterm
+  - mito-profile-loop
+  - mito-profile-cterm
+  - mito-profile-helices
+  - mito-profile-study
+  - mito-profile-search
+  - mito-profile-limits
+  - mito-profile-crc-pair
+  - mito-profile-cat-pair
+  - mito-profile-cat-quant
+  - mito-profile-carbon
+  - mito-profile-sdh-pair
+  - mito-profile-sdh-site
+  - mito-profile-cat-id
+  - mito-profile-article
+  - mito-profile-methods
+  - mito-profile-high
+  - mito-profile-project
+  - mito-profile-submito
+  - mito-profile-runs
+  - mito-profile-peptides
+  - mito-profile-other
+  - mito-profile-other-paper
+  - crn-transfer-out
+  - crn-transfer-outnd
+  - crn-transfer-outmm
+  - crn-transfer-outy
+  - crn-transfer-in
+  - crn-transfer-innd
+  - crn-transfer-inmm
+  - crn-transfer-iny
+  - crn-transfer-both
+  - crn-transfer-bothnd
+  - crn-transfer-bothmm
+  - crn-transfer-bothy
+  - crn-transfer-identity
+  - crn-transfer-source
+  - crn-transfer-equiv
+  - crn-transfer-balance
+  - crn-transfer-modes
+  - crn-transfer-mitond
+  - crn-transfer-poolsnd
+  - crn-transfer-mitomm
+  - crn-transfer-poolsmm
+  - crn-transfer-uptake
+  - crn-transfer-yat
+  - crn-transfer-older
+  - crn-transfer-policy
+  - crn-transfer-route
+  - crn-transfer-pore
+  - crn-transfer-pex11
+  - crn-transfer-pex25
+  - crn-transfer-membrane
+  - crn-transfer-reporter
+  - crn-transfer-carbonate
+  - crn-transfer-gradient
+  - crn-transfer-mito-ester
+  - crn-transfer-mito-free
+  - crn-transfer-mito-pair
+  - crn-transfer-release
+  - crn-direction-pda
+  - crn-direction-mct
+  - crn-direction-rtg
+  - crn-direction-aerobic
+  - crn-direction-population
+  - crn-direction-inward
+  - crn-direction-respiration
+  - crn-direction-cassette
+  - crn-direction-batch
+  - crn-direction-intact
+  - crn-direction-outward
+  - crn-direction-lineage
+  - crn-direction-parent
+  - crn-direction-remove
+  - crn-direction-sources
+  - crn-direction-alleles
+  - crn-direction-mctpair
+  - crn-direction-rtgpair
+  - crn-direction-yatpair
+  - crn-direction-figure3
+  - crn-direction-figure4
+  - crn-direction-figure5
+  - crn-direction-figure6
+  - crn-direction-figure7
+  - crn-direction-identity
+  - crn-direction-acetate
+- assessment_id: projection-agreement
+  area: representation
+  topic: Native and generated graph agreement
+  outcome: supported
+  summary: All 134 exported edges agree with the native data, including endpoint qualifiers.
+    The remaining 18,704 edge rows were unchanged. Five new nodes represent three
+    proteins and two measured processes. The three protein labels appear in the pathway
+    index.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-4
+  evidence_ids:
+  - projection
+findings:
+- finding_id: yat2-catalysis
+  issue_key: carnitine-shuttle-20261212-yat2-catalysis
+  category: evidence
+  severity: major
+  status: open
+  certainty: confirmed
+  title: Cytosolic Yat2 and its conditional shuttle role are established, while direct
+    catalysis remains unresolved
+  description: Yat2 with an alpha tag gave a blue colony with the matrix reporter.
+    Other GFP fusions gave a cytosolic signal. Growth and total extract activity do
+    not identify a specific catalyst. Earlier experiments reported activity below
+    detection for two expression constructs and for the strain retaining only YAT2
+    among the three candidates.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-4
+  field_paths:
+  - reactions[gomodel:YeastPathways_PWY3O-4/6a46ef0600000742]
+  - description
+  - mechanistic_edges[id=edge-009]
+  - mechanistic_edges[id=yat-imaging-yat2]
+  - mechanistic_edges[id=yat-shuttle-growth-yat2]
+  - mechanistic_edges[id=yat2-variant-shuttle-phenotype]
+  - mechanistic_edges[id=edge-001]
+  - mechanistic_edges[id=location-d83c0d11c76d]
+  - mechanistic_edges[id=yat2-matrix-complementation]
+  - references[id=PMID:37296670]
+  - references[id=DOI:10.3390/cells12111550]
+  - references[id=PMID:41400464]
+  - references[id=DOI:10.7554/eLife.98889]
+  - references[id=DOI:10.1016/j.celrep.2017.06.014]
+  - references[id=PMID:32332106]
+  - references[id=DOI:10.1074/mcp.RA120.002028]
+  - references[id=BiGG:iMM904]
+  - references[id=BiGG:iND750]
+  - mechanistic_edges[id=mct1-shuttle-dependent-growth]
+  - mechanistic_edges[id=rtg2-shuttle-dependent-growth]
+  - references[id=PMID:27143389]
+  - references[id=UniProtKB:P32608]
+  - references[id=UniProtKB:Q12283]
+  evidence_ids:
+  - native
+  - predecessor
+  - source-bindings
+  - yat2-swiegers-original
+  - yat2-same-laboratory-assays
+  - yat2-cenpk-extracts
+  - yat2-construct-supplement
+  - yat2-cytosolic-atlas
+  - yat2-library-accession
+  - fy23-deletion-rescue
+  - fy23-cat2-background
+  - fy23-cat2-background-controls
+  - yat2-reference-comparison
+  - yat2-study-translations
+  - cat-disruption-ester-pools
+  - cat-target-model
+  - cat-target-acetate
+  - cat-target-yat2
+  - shuttle-fractions-pool-reference
+  - shuttle-fractions-scores
+  - shuttle-fractions-network
+  - shuttle-fractions-cutoffs
+  - shuttle-fractions-subset
+  - shuttle-fractions-subsets
+  - shuttle-fractions-network-abstract
+  - apex-compartments
+  - apex-yat2
+  - apex-run-key
+  - apex-yat2-search
+  - apex-mock-peptide
+  - shuttle-cit2-assay
+  - shuttle-cit2-cat
+  - shuttle-cit2-plate
+  - shuttle-cit2-liquid
+  - reporter-alpha
+  - reporter-mating
+  - reporter-yat2-blue
+  - reporter-yat2-validation
+  - reporter-validation
+  - reporter-counts
+  - reporter-controls
+  - reporter-blank
+  - reporter-panel
+  - reporter-bias
+  - reporter-preimport
+  - mito-profile-summary
+  - mito-profile-yat2
+  - mito-profile-ycopy
+  - mito-profile-study
+  - mito-profile-search
+  - mito-profile-limits
+  - mito-profile-methods
+  - mito-profile-other
+  - mito-profile-other-paper
+  - crn-transfer-older
+  - crn-transfer-yat
+  - crn-transfer-release
+  - crn-transfer-policy
+  - crn-direction-mct
+  - crn-direction-rtg
+  - crn-direction-alleles
+  - crn-direction-mctpair
+  - crn-direction-rtgpair
+  - crn-direction-yatpair
+  - crn-direction-figure6
+  - crn-direction-figure7
+  - crn-direction-identity
+  normalization_reason: The new growth controls test CAT2 and YOR100C complementation.
+    Neither these results nor the acetate-grown metabolite measurements establish
+    direct Yat2 catalysis.
+  owner_paths:
+  - repository: CultureBotAI/PathwayMech
+    path: data/pathways/carnitine-shuttle.yaml
+    role: maintained pathway record
+  previous_occurrences:
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261214T001105Z-carnitine-shuttle-yeast-causal-graph
+    finding_id: yat2-catalysis
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261215T021209Z-carnitine-assay-correction
+    finding_id: yat2-catalysis
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261215T184330Z-yeast-carnitine-shuttle-localization
+    finding_id: yat2-catalysis
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261215T214147Z-yeast-carnitine-shuttle-native-fractions
+    finding_id: yat2-catalysis
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261218T012138Z-yeast-carnitine-tracer-and-rescue
+    finding_id: yat2-catalysis
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261219T152806Z-yeast-carnitine-uptake-and-ester-exchange
+    finding_id: yat2-catalysis
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261220T103054Z-yeast-carnitine-targeting-and-membranes
+    finding_id: yat2-catalysis
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261228T082346Z-yeast-carnitine-matrix-and-receptor-distribution
+    finding_id: yat2-catalysis
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261228T094530Z-yeast-carnitine-oleate-oxidation
+    finding_id: yat2-catalysis
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261228T164625Z-yeast-carnitine-uptake-and-salt
+    finding_id: yat2-catalysis
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261228T170823Z-yeast-hog1-and-agp2-salt-response
+    finding_id: yat2-catalysis
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261228T213044Z-yeast-carnitine-shuttle-and-citrate-alternative
+    finding_id: yat2-catalysis
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261229T002130Z-yeast-pex34-fzo1-contacts
+    finding_id: yat2-catalysis
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261229T042039Z-yeast-carnitine-split-gfp
+    finding_id: yat2-catalysis
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261229T062527Z-yeast-carnitine-crosslinks
+    finding_id: yat2-catalysis
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261229T113019Z-yeast-carnitine-exchange
+    finding_id: yat2-catalysis
+  disposition_reason: The Yat2 P58R growth comparison depends on the other alleles.
+    The independent lineage carries a different MCT1 allele. The phenotype and total
+    extract activities still do not identify an isolated Yat2 reaction.
+- finding_id: yat1-topology
+  issue_key: carnitine-shuttle-20261212-yat1-topology
+  category: evidence
+  severity: minor
+  status: open
+  certainty: confirmed
+  title: The DL-1 sequence is resolved while Yat1 membrane location and sidedness
+    remain open
+  description: The DL1 fraction and FY23 reporter establish mitochondrial association.
+    The newer outer membrane consensus cites the reporter and agrees with DeepMito.
+    The reviewed entry favors the inner membrane. The high-confidence proteome row
+    carries an annotation flag but no experimental compartment call. Protease accessibility
+    after external delivery does not locate endogenous Yat1 or establish its exposed
+    face.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-4
+  field_paths:
+  - mechanistic_edges[location-302dac6a15dc]
+  - mechanistic_edges[id=edge-003]
+  - mechanistic_edges[id=edge-016]
+  - mechanistic_edges[id=edge-018]
+  - mechanistic_edges[id=yat-imaging-yat1]
+  - mechanistic_edges[id=yat-shuttle-growth-yat1]
+  - mechanistic_edges[id=yat1-inner-membrane-proposal]
+  - mechanistic_edges[id=yat1-outer-membrane-proposal]
+  - mechanistic_edges[id=location-302dac6a15dc]
+  - references[id=PMID:37296670]
+  - references[id=DOI:10.3390/cells12111550]
+  - references[id=PMID:41400464]
+  - references[id=DOI:10.7554/eLife.98889]
+  - mechanistic_edges[id=location-059db5a07874]
+  - references[id=DOI:10.1016/j.celrep.2017.06.014]
+  - references[id=PMID:32332106]
+  - references[id=DOI:10.1074/mcp.RA120.002028]
+  - references[id=BiGG:iMM904]
+  - references[id=BiGG:iND750]
+  - mechanistic_edges[id=carnitine-dependent-population-growth]
+  - mechanistic_edges[id=shuttle-dependent-population-growth]
+  - references[id=PMID:26895788]
+  - references[id=PMID:27143389]
+  evidence_ids:
+  - native
+  - predecessor
+  - source-bindings
+  - yat1-deposit
+  - yat1-primary-cds
+  - s288c-yat1-comparison
+  - fy23-gfp-imaging
+  - fy23-deletion-rescue
+  - yat1-submitochondrial-table
+  - yat1-isotonic-percent
+  - yat1-annotation-grade
+  - cat-target-acetate
+  - cat-target-yat1
+  - cat-target-outer
+  - cat-target-morphology
+  - shuttle-fractions-yat1-identity
+  - shuttle-fractions-yat1-outer
+  - shuttle-fractions-selection
+  - shuttle-fractions-yat1-topology-rule
+  - shuttle-fractions-prior-rule
+  - shuttle-fractions-bait
+  - shuttle-fractions-network
+  - shuttle-fractions-subset
+  - shuttle-fractions-subsets
+  - apex-compartments
+  - apex-yat1
+  - apex-controls
+  - apex-run-key
+  - apex-yat1-search
+  - apex-mock-peptide
+  - reporter-blank
+  - reporter-panel
+  - reporter-bias
+  - mito-profile-summary
+  - mito-profile-yat1
+  - mito-profile-ycopy
+  - mito-profile-study
+  - mito-profile-search
+  - mito-profile-limits
+  - mito-profile-high
+  - mito-profile-methods
+  - mito-profile-other
+  - mito-profile-other-paper
+  - crn-transfer-older
+  - crn-transfer-yat
+  - crn-transfer-release
+  - crn-transfer-policy
+  - crn-direction-cassette
+  - crn-direction-batch
+  - crn-direction-remove
+  - crn-direction-figure4
+  normalization_reason: The new cristae localization concerns NH-tagged Yor100cp.
+    The earlier Yat1 imaging and fractionation results establish mitochondrial association
+    but leave membrane sidedness unresolved.
+  owner_paths:
+  - repository: CultureBotAI/PathwayMech
+    path: data/pathways/carnitine-shuttle.yaml
+    role: maintained pathway record
+  previous_occurrences:
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261214T001105Z-carnitine-shuttle-yeast-causal-graph
+    finding_id: yat1-topology
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261215T021209Z-carnitine-assay-correction
+    finding_id: yat1-topology
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261215T184330Z-yeast-carnitine-shuttle-localization
+    finding_id: yat1-topology
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261215T214147Z-yeast-carnitine-shuttle-native-fractions
+    finding_id: yat1-topology
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261218T012138Z-yeast-carnitine-tracer-and-rescue
+    finding_id: yat1-topology
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261219T152806Z-yeast-carnitine-uptake-and-ester-exchange
+    finding_id: yat1-topology
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261220T103054Z-yeast-carnitine-targeting-and-membranes
+    finding_id: yat1-topology
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261228T082346Z-yeast-carnitine-matrix-and-receptor-distribution
+    finding_id: yat1-topology
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261228T094530Z-yeast-carnitine-oleate-oxidation
+    finding_id: yat1-topology
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261228T164625Z-yeast-carnitine-uptake-and-salt
+    finding_id: yat1-topology
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261228T170823Z-yeast-hog1-and-agp2-salt-response
+    finding_id: yat1-topology
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261228T213044Z-yeast-carnitine-shuttle-and-citrate-alternative
+    finding_id: yat1-topology
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261229T002130Z-yeast-pex34-fzo1-contacts
+    finding_id: yat1-topology
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261229T042039Z-yeast-carnitine-split-gfp
+    finding_id: yat1-topology
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261229T062527Z-yeast-carnitine-crosslinks
+    finding_id: yat1-topology
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261229T113019Z-yeast-carnitine-exchange
+    finding_id: yat1-topology
+  disposition_reason: The constitutive cassette includes YAT1 alongside five other
+    genes. Neither respiratory rescue nor reciprocal cassette removal distinguishes
+    the membrane or the exposed face of Yat1.
+- finding_id: shuttle-membrane-transfer
+  issue_key: carnitine-shuttle-20261212-shuttle-membrane-transfer
+  category: evidence
+  severity: minor
+  status: open
+  certainty: confirmed
+  title: Peroxisomal exit and outer-mitochondrial transfer remain unidentified
+  description: The inner membrane carrier and peroxisomal Cat2 activity are supported.
+    Loss of both CRC1 and CIT2 leaves very little oleate oxidation. The pex11Δ cit2Δ
+    bar lies close to pex11Δ, below cit2Δ, although the Results report no further
+    decline relative to cit2Δ. The endpoint combines several routes and can change
+    with peroxisomal redox balance. Residual surface uptake, peroxisomal exit, mitochondrial
+    outer membrane passage and the net direction in cells remain open. In W303-1a,
+    disruption of AGP2 leaves a small cell-associated signal. NaCl reduces cellular
+    uptake, but independent RNA studies show that the sign of the AGP2 expression
+    response cannot be generalized across conditions. Loss of HOG1 attenuates the
+    early AGP2 RNA increase in BY4741. The HNM1 comparisons do not establish a corresponding
+    change. Neither experiment measures membrane transfer. Octanoate oxidation integrates
+    several reactions. The labeled acetylcarnitine assay starts with supplied ester
+    and measures carbon dioxide. The Pex34 and Fzo1 perturbations distinguish organelle
+    positioning from the partition of labeled octanoate products. Neither the images
+    nor the mixing experiment measured ester passage.
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-4
+  field_paths:
+  - mechanistic_edges[edge-018]
+  - mechanistic_edges[edge-029]
+  - mechanistic_edges[id=crc1-enables]
+  - mechanistic_edges[id=crc1-location]
+  - mechanistic_edges[id=crc1-activity-location]
+  - mechanistic_edges[id=crc1-to-cat2]
+  - mechanistic_edges[id=cat2-carnitine-return]
+  - mechanistic_edges[id=crc1-shuttle-oxidation]
+  - mechanistic_edges[id=cat2-shuttle-growth]
+  - mechanistic_edges[id=hnm1-cell-entry]
+  - mechanistic_edges[id=agp2-uptake-control]
+  - mechanistic_edges[id=cell-entry-to-peroxisomal-cat2]
+  - mechanistic_edges[id=cat2-reporter-organelle-position]
+  - mechanistic_edges[id=peroxisomal-ester-to-crc1]
+  - mechanistic_edges[id=cat2-matrix-activity]
+  - mechanistic_edges[id=yeast-pex5-cat2-targeting]
+  - mechanistic_edges[id=yeast-mdm10-cat2-distribution]
+  - mechanistic_edges[id=yeast-pex5-organelle-position]
+  - mechanistic_edges[id=yeast-pex13-organelle-position]
+  - mechanistic_edges[id=yeast-agp2-hnm1-expression]
+  - mechanistic_edges[id=yeast-pex3-peroxisomal-membrane]
+  - mechanistic_edges[id=yeast-pex3-pex5-abundance]
+  - mechanistic_edges[id=yeast-pex13-peroxisomal-membrane]
+  - mechanistic_edges[id=yeast-mdm10-mitochondrial-outer-membrane]
+  - mechanistic_edges[id=cat2-soluble-matrix-pool]
+  - mechanistic_edges[id=location-059db5a07874]
+  - mechanistic_edges[id=crc1-native-membrane-fractions]
+  - mechanistic_edges[id=pex5-cytosolic-pool]
+  - mechanistic_edges[id=pex5-peroxisome-associated-pool]
+  - mechanistic_edges[id=edge-029]
+  - mechanistic_edges[id=yeast-agp2-gene-product]
+  - mechanistic_edges[id=yeast-nacl-agp2-expression]
+  - mechanistic_edges[id=yeast-kcl-agp2-expression]
+  - mechanistic_edges[id=yeast-sorbitol-agp2-expression]
+  - mechanistic_edges[id=yeast-nacl-carnitine-uptake]
+  - mechanistic_edges[id=yeast-pbs2dd-carnitine-uptake]
+  - mechanistic_edges[id=yeast-pbs2-hog1-activation]
+  - mechanistic_edges[id=yeast-hog1-agp2-salt-response]
+  - mechanistic_edges[id=cit2-peroxisomal-pool]
+  - mechanistic_edges[id=cit2-citrate-formation]
+  - mechanistic_edges[id=cit2-peroxisomal-activity]
+  - mechanistic_edges[id=cit2-input-16452]
+  - mechanistic_edges[id=cit2-input-57288]
+  - mechanistic_edges[id=cit2-input-15377]
+  - mechanistic_edges[id=cit2-output-16947]
+  - mechanistic_edges[id=cit2-output-57287]
+  - mechanistic_edges[id=cit2-output-15378]
+  - mechanistic_edges[id=crd1-inner-membrane]
+  - mechanistic_edges[id=crd1-cellular-acetyl-coa]
+  - mechanistic_edges[id=edge-001]
+  - mechanistic_edges[id=edge-019]
+  - mechanistic_edges[id=edge-021]
+  - mechanistic_edges[id=edge-023]
+  - mechanistic_edges[id=edge-007]
+  - mechanistic_edges[id=edge-024]
+  - mechanistic_edges[id=edge-009]
+  - mechanistic_edges[id=crc1-substrates-57589]
+  - mechanistic_edges[id=yat-shuttle-growth-yat1]
+  - mechanistic_edges[id=yat-shuttle-growth-yat2]
+  - mechanistic_edges[id=pex34-membrane]
+  - mechanistic_edges[id=fzo1-mitochondrial-pool]
+  - mechanistic_edges[id=fzo1-peroxisomal-pool]
+  - mechanistic_edges[id=pex34-organelle-position]
+  - mechanistic_edges[id=fzo1-organelle-position]
+  - mechanistic_edges[id=edge-027]
+  - mechanistic_edges[id=cat2-matrix-split-gfp]
+  - references[id=PMID:41400464]
+  - references[id=DOI:10.7554/eLife.98889]
+  - mechanistic_edges[id=cat2-native-mitochondrial-fraction]
+  - references[id=DOI:10.1016/j.celrep.2017.06.014]
+  - references[id=PMID:32332106]
+  - references[id=DOI:10.1074/mcp.RA120.002028]
+  - references[id=UniProtKB:P21801]
+  - mechanistic_edges[id=pex11-peroxisomal-membrane]
+  - mechanistic_edges[id=pex25-peroxisomal-membrane]
+  - mechanistic_edges[id=ester-export-membrane]
+  - mechanistic_edges[id=ester-export-ester-input]
+  - mechanistic_edges[id=ester-export-ester-output]
+  - mechanistic_edges[id=ester-export-from-cat2]
+  - mechanistic_edges[id=ester-export-to-crc1]
+  - mechanistic_edges[id=carnitine-import-membrane]
+  - mechanistic_edges[id=carnitine-import-free-input]
+  - mechanistic_edges[id=carnitine-import-free-output]
+  - mechanistic_edges[id=carnitine-import-from-crc1]
+  - mechanistic_edges[id=carnitine-import-from-uptake]
+  - mechanistic_edges[id=carnitine-import-to-cat2]
+  - mechanistic_edges[id=peroxisomal-exchange-membrane]
+  - mechanistic_edges[id=peroxisomal-exchange-ester-input]
+  - mechanistic_edges[id=peroxisomal-exchange-ester-output]
+  - mechanistic_edges[id=peroxisomal-exchange-from-cat2]
+  - mechanistic_edges[id=peroxisomal-exchange-to-crc1]
+  - mechanistic_edges[id=peroxisomal-exchange-free-input]
+  - mechanistic_edges[id=peroxisomal-exchange-free-output]
+  - mechanistic_edges[id=peroxisomal-exchange-from-crc1]
+  - mechanistic_edges[id=peroxisomal-exchange-from-uptake]
+  - mechanistic_edges[id=peroxisomal-exchange-to-cat2]
+  - mechanistic_edges[id=crc1-products-16347]
+  - references[id=BiGG:iND750]
+  - references[id=BiGG:iMM904]
+  - references[id=DOI:10.5281/zenodo.14210050]
+  - references[id=PMID:39134886]
+  - references[id=BiGG:ACRNtp]
+  - references[id=BiGG:CRNtp]
+  - references[id=BiGG:CRNCARtp]
+  - references[id=PMID:26597702]
+  - references[id=PMID:12135984]
+  - references[id=PMID:14517338]
+  - references[id=UniProtKB:Q12462]
+  - references[id=UniProtKB:Q02969]
+  - mechanistic_edges[id=carnitine-respiratory-recovery]
+  - mechanistic_edges[id=carnitine-dependent-population-growth]
+  - mechanistic_edges[id=shuttle-dependent-population-growth]
+  - mechanistic_edges[id=pda1-shuttle-dependent-growth]
+  - mechanistic_edges[id=mct1-shuttle-dependent-growth]
+  - mechanistic_edges[id=rtg2-shuttle-dependent-growth]
+  - mechanistic_edges[id=shuttle-receiver-acetyl-coa]
+  - mechanistic_edges[id=edge-015]
+  - mechanistic_edges[id=yat2-variant-shuttle-phenotype]
+  - references[id=UniProtKB:P16387]
+  - references[id=UniProtKB:P32608]
+  - references[id=UniProtKB:Q12283]
+  - references[id=GO:0009060]
+  - references[id=GO:0008283]
+  - references[id=PMID:26895788]
+  - references[id=PMID:27143389]
+  evidence_ids:
+  - native
+  - predecessor
+  - source-bindings
+  - crc1-nh-localization
+  - crc1-oleate-oxidation
+  - crc1-acetylcarnitine-oxidation
+  - cat2-oleate-product
+  - cat2-carbon-source-start
+  - crc1-original-efflux
+  - crc1-deposited-translation
+  - crc1-inward-exchange
+  - crc1-exchange-class
+  - peroxisome-exit-screen
+  - hnm1-agp2-deletion-comparison
+  - uptake-tracer-panel
+  - cat2-proximity-scoring
+  - cat2-proximity-comparison
+  - contact-site-scope
+  - tether-requirement
+  - octanoate-products
+  - pex34-product-figure
+  - acetylcarnitine-pool-scope
+  - cat2-reverse-equation
+  - shuttle-directions
+  - cat-target-gene
+  - cat-target-hnm1
+  - cat-target-bands
+  - cat-target-transcripts
+  - cat-target-uptake
+  - cat-target-agp2
+  - cat-target-exchange
+  - cat-target-termini
+  - cat-target-import
+  - cat-target-pas10
+  - cat-target-hybrid
+  - cat-target-competition
+  - cat-target-affinity
+  - cat-target-cat2-image
+  - cat-target-cat2-curve
+  - cat-target-probe
+  - cat-target-loss
+  - cat-target-counts
+  - cat-target-tag
+  - cat-target-proximity
+  - cat-target-shift
+  - cat-target-images
+  - cat-target-scoring
+  - cat-target-site
+  - cat-target-tether
+  - cat-target-fusions
+  - cat-target-pellet
+  - cat-target-markers
+  - cat-target-outer
+  - cat-target-response
+  - cat-target-group
+  - cat-target-crc1
+  - shuttle-fractions-cat2-identity
+  - shuttle-fractions-cat2-ratios
+  - shuttle-fractions-cat2-matrix
+  - shuttle-fractions-classes
+  - shuttle-fractions-cat2-annotation
+  - shuttle-fractions-raw-ratios
+  - shuttle-fractions-integration
+  - shuttle-fractions-mdm10-identity
+  - shuttle-fractions-mdm10-outer
+  - shuttle-fractions-separation
+  - shuttle-fractions-outer-fraction
+  - shuttle-fractions-crc1-identity
+  - shuttle-fractions-crc1-inner
+  - shuttle-fractions-crc1-combined
+  - shuttle-fractions-pex5-identity
+  - shuttle-fractions-pex5-pellet
+  - shuttle-fractions-pex5-release
+  - shuttle-fractions-pex5-estimate
+  - shuttle-fractions-pex5-survey
+  - shuttle-fractions-pool-method
+  - shuttle-fractions-pex5-annotation
+  - shuttle-fractions-pex5-gradient
+  - shuttle-fractions-pex5-classifier
+  - shuttle-fractions-markers
+  - shuttle-fractions-pool-reference
+  - shuttle-fractions-pex5-abstract
+  - oleate-genetics
+  - oleate-readout
+  - oleate-strains
+  - oleate-plot
+  - oleate-redox
+  - oleate-text
+  - shuttle-salt-locus
+  - shuttle-salt-product
+  - shuttle-salt-protein
+  - shuttle-salt-pbs
+  - shuttle-salt-activity
+  - shuttle-salt-salt
+  - shuttle-salt-potassium
+  - shuttle-salt-polyol
+  - shuttle-salt-deletion
+  - shuttle-salt-retention
+  - shuttle-salt-time
+  - shuttle-salt-dosage
+  - shuttle-salt-double
+  - shuttle-salt-joint
+  - shuttle-salt-symbols
+  - shuttle-salt-fusion
+  - shuttle-salt-reporter
+  - shuttle-salt-blot
+  - shuttle-salt-sodium-rna
+  - shuttle-salt-kcl-rna
+  - shuttle-salt-sorb-rna
+  - shuttle-salt-nacl-uptake
+  - shuttle-salt-construct
+  - shuttle-salt-induction
+  - shuttle-salt-bars
+  - shuttle-salt-rna-limit
+  - shuttle-rna-background
+  - shuttle-rna-atlas
+  - shuttle-rna-coding
+  - shuttle-rna-key
+  - shuttle-rna-counts
+  - shuttle-rna-first
+  - shuttle-rna-second
+  - shuttle-rna-interaction
+  - shuttle-rna-hnm
+  - shuttle-rna-classification
+  - shuttle-rna-diploid
+  - shuttle-rna-strains
+  - shuttle-rna-later
+  - shuttle-rna-later-hnm
+  - shuttle-rna-crosscheck
+  - shuttle-rna-macro-methods
+  - shuttle-rna-probe
+  - shuttle-rna-early-wt
+  - shuttle-rna-early-mutant
+  - shuttle-hog1-identity
+  - shuttle-hog1-sites
+  - shuttle-hog1-kinase
+  - shuttle-hog1-background
+  - shuttle-hog1-recipient
+  - shuttle-hog1-restoration
+  - shuttle-hog1-time
+  - shuttle-hog1-variant
+  - shuttle-hog1-signal
+  - shuttle-hog1-boundary
+  - shuttle-hog1-gene
+  - shuttle-hog1-strains
+  - shuttle-hog1-model
+  - shuttle-hog1-induction
+  - shuttle-hog1-interaction
+  - shuttle-hog1-separate
+  - shuttle-hog1-ploidy
+  - shuttle-hog1-pair
+  - shuttle-hog1-response
+  - shuttle-hog1-control
+  - shuttle-cit2-cit2
+  - shuttle-cit2-crd1
+  - shuttle-cit2-ycat
+  - shuttle-cit2-growth
+  - shuttle-cit2-background
+  - shuttle-cit2-intact
+  - shuttle-cit2-lysed
+  - shuttle-cit2-parallel
+  - shuttle-cit2-pair
+  - shuttle-cit2-marker
+  - shuttle-cit2-transcript
+  - shuttle-cit2-rescue
+  - shuttle-cit2-assay
+  - shuttle-cit2-cat
+  - shuttle-cit2-oxidation
+  - shuttle-cit2-crc
+  - shuttle-cit2-supply
+  - shuttle-cit2-oleate
+  - shuttle-cit2-glucose
+  - shuttle-cit2-acetate
+  - shuttle-cit2-pdh
+  - shuttle-cit2-plate
+  - shuttle-cit2-liquid
+  - shuttle-cit2-genetic
+  - shuttle-cit2-peak
+  - shuttle-cit2-pleiotropy
+  - shuttle-cit2-locations
+  - shuttle-cit2-synthase
+  - shuttle-cit2-crdmem
+  - shuttle-cit2-direction
+  - shuttle-cit2-chem16452
+  - shuttle-cit2-chem57288
+  - shuttle-cit2-chem15377
+  - shuttle-cit2-chem16947
+  - shuttle-cit2-chem57287
+  - shuttle-cit2-chem15378
+  - shuttle-contact-pex
+  - shuttle-contact-fzo
+  - shuttle-contact-tag
+  - shuttle-contact-pellet
+  - shuttle-contact-number
+  - shuttle-contact-screen
+  - shuttle-contact-apposition
+  - shuttle-contact-speed
+  - shuttle-contact-trunc
+  - shuttle-contact-pool
+  - shuttle-contact-reporter
+  - shuttle-contact-axis
+  - shuttle-contact-control
+  - shuttle-contact-deletions
+  - shuttle-contact-wt
+  - shuttle-contact-native
+  - shuttle-contact-fluorescent
+  - shuttle-contact-alleles
+  - shuttle-contact-cell
+  - shuttle-contact-counts
+  - shuttle-contact-mixgen
+  - shuttle-contact-mix
+  - shuttle-contact-denominator
+  - shuttle-contact-scores
+  - shuttle-contact-dose
+  - shuttle-contact-markers
+  - shuttle-contact-series
+  - shuttle-contact-model
+  - reporter-gfp
+  - reporter-diploid
+  - reporter-score
+  - reporter-cat2-split
+  - reporter-oleate
+  - reporter-sensitivity
+  - reporter-crc1
+  - reporter-panel
+  - reporter-calls
+  - reporter-bias
+  - mito-profile-summary
+  - mito-profile-cat-pure
+  - mito-profile-crc-pure
+  - mito-profile-copy
+  - mito-profile-access
+  - mito-profile-cat-access
+  - mito-profile-crc-access
+  - mito-profile-nterm
+  - mito-profile-loop
+  - mito-profile-cterm
+  - mito-profile-helices
+  - mito-profile-study
+  - mito-profile-search
+  - mito-profile-crc-pair
+  - mito-profile-cat-pair
+  - mito-profile-cat-quant
+  - mito-profile-carbon
+  - mito-profile-sdh-pair
+  - mito-profile-sdh-site
+  - mito-profile-cat-id
+  - mito-profile-article
+  - mito-profile-methods
+  - mito-profile-high
+  - mito-profile-project
+  - mito-profile-submito
+  - mito-profile-runs
+  - mito-profile-peptides
+  - mito-profile-other
+  - mito-profile-other-paper
+  - crn-transfer-out
+  - crn-transfer-outnd
+  - crn-transfer-outmm
+  - crn-transfer-outy
+  - crn-transfer-in
+  - crn-transfer-innd
+  - crn-transfer-inmm
+  - crn-transfer-iny
+  - crn-transfer-both
+  - crn-transfer-bothnd
+  - crn-transfer-bothmm
+  - crn-transfer-bothy
+  - crn-transfer-identity
+  - crn-transfer-source
+  - crn-transfer-equiv
+  - crn-transfer-balance
+  - crn-transfer-modes
+  - crn-transfer-mitond
+  - crn-transfer-poolsnd
+  - crn-transfer-mitomm
+  - crn-transfer-poolsmm
+  - crn-transfer-uptake
+  - crn-transfer-policy
+  - crn-transfer-route
+  - crn-transfer-pore
+  - crn-transfer-pex11
+  - crn-transfer-pex25
+  - crn-transfer-membrane
+  - crn-transfer-reporter
+  - crn-transfer-carbonate
+  - crn-transfer-gradient
+  - crn-transfer-mito-ester
+  - crn-transfer-mito-free
+  - crn-transfer-mito-pair
+  - crn-transfer-release
+  - crn-direction-pda
+  - crn-direction-mct
+  - crn-direction-rtg
+  - crn-direction-aerobic
+  - crn-direction-population
+  - crn-direction-inward
+  - crn-direction-respiration
+  - crn-direction-cassette
+  - crn-direction-batch
+  - crn-direction-intact
+  - crn-direction-outward
+  - crn-direction-lineage
+  - crn-direction-parent
+  - crn-direction-remove
+  - crn-direction-sources
+  - crn-direction-alleles
+  - crn-direction-mctpair
+  - crn-direction-rtgpair
+  - crn-direction-yatpair
+  - crn-direction-figure3
+  - crn-direction-figure4
+  - crn-direction-figure5
+  - crn-direction-figure6
+  - crn-direction-figure7
+  - crn-direction-identity
+  - crn-direction-acetate
+  normalization_reason: The tracer and complementation results support distinct carrier
+    and pathway roles. The two missing membrane passages still require direct evidence.
+  owner_paths:
+  - repository: CultureBotAI/PathwayMech
+    path: data/pathways/carnitine-shuttle.yaml
+    role: maintained pathway record
+  previous_occurrences:
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261214T001105Z-carnitine-shuttle-yeast-causal-graph
+    finding_id: shuttle-membrane-transfer
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261215T021209Z-carnitine-assay-correction
+    finding_id: shuttle-membrane-transfer
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261215T184330Z-yeast-carnitine-shuttle-localization
+    finding_id: shuttle-membrane-transfer
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261215T214147Z-yeast-carnitine-shuttle-native-fractions
+    finding_id: shuttle-membrane-transfer
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261218T012138Z-yeast-carnitine-tracer-and-rescue
+    finding_id: shuttle-membrane-transfer
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261219T152806Z-yeast-carnitine-uptake-and-ester-exchange
+    finding_id: shuttle-membrane-transfer
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261220T103054Z-yeast-carnitine-targeting-and-membranes
+    finding_id: shuttle-membrane-transfer
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261228T082346Z-yeast-carnitine-matrix-and-receptor-distribution
+    finding_id: shuttle-membrane-transfer
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261228T094530Z-yeast-carnitine-oleate-oxidation
+    finding_id: shuttle-membrane-transfer
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261228T164625Z-yeast-carnitine-uptake-and-salt
+    finding_id: shuttle-membrane-transfer
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261228T170823Z-yeast-hog1-and-agp2-salt-response
+    finding_id: shuttle-membrane-transfer
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261228T213044Z-yeast-carnitine-shuttle-and-citrate-alternative
+    finding_id: shuttle-membrane-transfer
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261229T002130Z-yeast-pex34-fzo1-contacts
+    finding_id: shuttle-membrane-transfer
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261229T042039Z-yeast-carnitine-split-gfp
+    finding_id: shuttle-membrane-transfer
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261229T062527Z-yeast-carnitine-crosslinks
+    finding_id: shuttle-membrane-transfer
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261229T113019Z-yeast-carnitine-exchange
+    finding_id: shuttle-membrane-transfer
+  disposition_reason: The likely receiving pool differs between the double mutant
+    with impaired mitochondrial supply and the evolved strains with impaired cytosolic
+    supply. The data support this conditional inference without measuring net ester
+    flux, the outer membrane crossing or peroxisomal exit.
+actions:
+- action_id: resolve-yat2-catalysis
+  description: Look for direct product measurements from sequence-identified Yat2
+    with assay limits and controls. Match the tested protein to its strain. Keep whole-cell
+    abundance, growth and total extract activity separate from intrinsic turnover.
+  finding_ids:
+  - yat2-catalysis
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-4
+  owner_paths:
+  - repository: CultureBotAI/PathwayMech
+    path: data/pathways/carnitine-shuttle.yaml
+    role: maintained pathway record
+  acceptance_checks:
+  - Resolve the exact enzyme/substrate or compartment question with inspected primary
+    evidence.
+  - Identify donor, expression host, tag, mutation/truncation and assay conditions.
+  - Separate negative assays, genetic requirement, extract activity, purified turnover
+    and structural models.
+- action_id: resolve-yat1-topology
+  description: Seek localization of endogenous Yat1 with controls that distinguish
+    membrane identity and exposed face in the same yeast preparation. Track the assayed
+    allele and separate post-translational binding from import in cells.
+  finding_ids:
+  - yat1-topology
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-4
+  owner_paths:
+  - repository: CultureBotAI/PathwayMech
+    path: data/pathways/carnitine-shuttle.yaml
+    role: maintained pathway record
+  acceptance_checks:
+  - Resolve the exact enzyme/substrate or compartment question with inspected primary
+    evidence.
+  - Identify donor, expression host, tag, mutation/truncation and assay conditions.
+  - Separate negative assays, genetic requirement, extract activity, purified turnover
+    and structural models.
+- action_id: resolve-shuttle-membrane-transfer
+  description: Distinguish residual uptake, peroxisomal exit and mitochondrial outer
+    membrane passage using direct transport evidence. Keep the carbon source, strain,
+    measured product and citrate alternative explicit.
+  finding_ids:
+  - shuttle-membrane-transfer
+  target_ids:
+  - gomodel:YeastPathways_PWY3O-4
+  owner_paths:
+  - repository: CultureBotAI/PathwayMech
+    path: data/pathways/carnitine-shuttle.yaml
+    role: maintained pathway record
+  acceptance_checks:
+  - Resolve the exact enzyme/substrate or compartment question with inspected primary
+    evidence.
+  - Identify donor, expression host, tag, mutation/truncation and assay conditions.
+  - Separate negative assays, genetic requirement, extract activity, purified turnover
+    and structural models.
+limitations:
+- The 2008 Fig. 3 caption reverses the Yat1 and Cat2 panel letters. The Results, panel
+  markings, and weak Yat1 signal support organelle association only.
+- Both deposited YAT2 coding regions translate to 923 residues. The study wild-type
+  allele differs from S288C, and no sequence comparison here establishes the exact
+  FY23 allele or the historical YPH1 insert.
+- The 2001 FY23 figure measures total extract activity. The 2009 same-laboratory report
+  provides neither underlying data, a detection limit nor strain assignments for those
+  assays. The 2016 CEN.PK detection limit applies to its specified extract preparations.
+- The 2000 Swiegers thesis addresses the earlier YAT1 screen and supplies no Yat2
+  turnover result. The LoQAtE row describes tagged-protein localization, and the 2016
+  supplement’s plate images report growth.
+- The full-length and truncated YCAT constructs, carbon-source-dependent transcripts
+  and current P32796 annotation support a downstream start. The protein N terminus
+  of native peroxisomal Cat2 was not directly sequenced in these experiments. Elgersma’s
+  Discussion says residue 24, while current P32796 places its second methionine at
+  23.
+- Kispál’s PSY 142 and Elgersma’s BJ1991 experiments differ in carbon source, preparation
+  and readout. Residual activities do not identify Yat1 or Yat2. The FY23 negative
+  result has no reported numerical detection limit and its two author sources describe
+  the same experiment.
+- The 1993 DL1 ratios are explicit in the publication Results represented in the retained
+  source extract. The original table and figure pixels remain unverified.
+- The original Palmieri PDF supersedes the earlier indexed text for the new assessment.
+  Two peptides and the deposited SEY6210 sequence support identity. Neither establishes
+  the complete sequence of the tagged preparation, native orientation or a measured
+  exchange ratio.
+- The transport experiments distinguish loss of HNM1 from loss of AGP2. The surface
+  Hnm1 reporter responds to choline. Neither the reporter nor transcript abundance
+  establishes the identity of every route for carnitine. Figure 8D and the accompanying
+  text in the 1999 yeast study have inconsistent rate units.
+- The Cat2 contact comparison depends on the reporter. The RFP images and the Myc
+  comparison gave different statistical outcomes. The Pex13 comparison uses the treated
+  rows because untreated four-hour labels are inconsistent. Microscopic proximity
+  cannot establish membrane binding or transfer.
+- The whole-cell Cat2 abundance estimates cannot be partitioned between organelles.
+  The 2018 stacked bars show product proportions. The older isolation, oleate fractionation
+  and osmotic response reports were available here as abstracts.
+- The 2026 study compared whole-cell metabolite pools with three biological replicates.
+  Its reported acetylcarnitine log2 ratio of 0.18 falls below the stated magnitude
+  threshold of 0.2 despite the schematic highlighting it. The comparison provides
+  context only.
+- The Pex13 Results reverse the GAL4 fusion assignments in the Figure 8 legend. The
+  separate pull-down supports binding of a fragment to Pex5. Neither comparison establishes
+  the order of docking events or shows transfer of a metabolite.
+- The Cat2 peptide probes have nine native residues and an added tyrosine. The GFP
+  competition reporter carries ten native residues. The independent fitted affinities
+  do not measure binding of intact Cat2.
+- The Mdm10 sequence figure skips a row number interval. The accession links the reference
+  protein without resolving alleles in the experimental strains. Figure 6G of the
+  later targeting study quantifies Pxp2, so the Cat2 distribution comparison is qualitative.
+- Acetate whole-cell measurements do not separate Cat2 isoforms. The two indexed abstracts
+  identify the same studies as the JCB scans. The figures, supplements and database
+  annotations are not independent replications.
+- The matrix assignment integrates solubility and compartment references. Neither
+  the proteomic class score nor matrix activity in an older preparation measures the
+  fraction attached to the inner membrane. The two studies of Pex5 used different
+  recovery methods. Their estimates cannot be pooled.
+- The 2026 study used prior compartment information to select and annotate proteins.
+  Its pair lists cannot resolve Yat1 topology. The Yat1–Yat2 row is below both cutoffs.
+  The difference of 0.01 between the displayed sum and the combined score does not
+  change either comparison.
+- The Figure 6 activities for pex11Δ cit2Δ, pex11Δ and cit2Δ are estimates from the
+  bar positions. The legend names wild type for statistical comparisons. The Methods
+  list both backgrounds for pex11Δ and give no separate cit2Δ single-mutant entry.
+  No underlying replicate file or direct test between those bars was used.
+- The PRIDE comparison uses the submitted MaxQuant tables, without reprocessing raw
+  spectra. MS/MS identification, nonzero LFQ intensity and reporter enrichment are
+  different measurements. An NA entry supplies no quantitative upper bound.
+- CBORG tools were unavailable in this session. The primary article, its figure, the
+  retained mitochondrial supplement and the public PRIDE deposit were inspected directly.
+  No external review or author contact occurred.
+- In Figures 3B and 4B of Lee et al. the plot keys and captions disagree. The Results
+  and plot keys agree on direction. No numeric effect is assigned from either disputed
+  curve. The methyl and carbon-1 tracer descriptions also differ.
+- The TM260 cells carry different PBS2 plasmids. The paper does not show the corresponding
+  RNA blot or matched protein concentrations. Direct inhibition of Agp2 or Hnm1 cannot
+  be inferred.
+- The one-hour W303-1a blots, the 15-minute BY4741 RNA experiment and the 45-minute
+  diploid RNA experiment differ in multiple respects. They do not isolate time as
+  the explanation for opposite signs. The diploid data come from a preprint.
+- RNA abundance does not measure transport. The raw count checks verify labels and
+  direction. Adjusted statistics come from the authors’ deposited analyses. No new
+  significance tests were performed.
+- The kinase study used engineered strains. Its phospho signal does not quantify occupancy
+  at individual sites. The named substitutions in the KT234 Pbs2 construct cannot
+  be transferred to the TM260 plasmid by the shared DD label.
+- The genotype-by-salt interaction comes from the authors’ joint model. The early
+  RNA effect does not establish direct promoter binding. Neither HNM1 contrast establishes
+  transport or excludes a smaller response.
+- The reprint names BJ1991 generally and PSY142 for the cit2 recipient in the disruption
+  paragraph. The lysate and intact-cell axes have different units. Figure 7 shows
+  the alternative branches. CoA release follows from the balanced reactions and is
+  implicit in the discussion of free CoA on page 33. The double-mutant lysate bar
+  approaches ycat but remains below wild type.
+- The deposited cardiolipin manuscript uses different CRD1 markers in the crosses
+  and the double-mutant rows. PMID 31060928 indexes a corrigendum. Its complete text
+  was unavailable. The assessment uses the named comparisons without inferring mating
+  types or resolving the markers.
+- The glucose acetyl-CoA figure, its Results text and the subsequent paper differ
+  on the magnitude of the reduction. All support a decrease. No matrix-specific concentration
+  follows from these extracts.
+- The original abstract reports unstable peroxisomes in a cit2 background. Neither
+  growth of SCIYC06 on plates nor the double-mutant oxidation comparison makes the
+  citrate branch the only alternative in all strains.
+- The 2018 oxidation methods refer to activity relative to control. Figure 5c and
+  d display product distributions with each stack totaling 100%. The graph uses approximate
+  shares. Absolute transport rates cannot be reconstructed from these bars.
+- The whole-cell comparison in Figure 2C uses plasmid GFP-Fzo1 in W303 derivatives.
+  The panel and S1 Table indicate an N-terminal tag despite the reverse order in the
+  legend. The genomic fusion in Figure 1 is a separate construct.
+- For Figure 2E, dividing each attachment frequency by the sum of the tagged and untagged
+  frequencies and taking their difference reproduces the reported values. The wild-type
+  score of 18.01 is derived from frequencies of 3.83% and 2.66%. It cannot describe
+  a fraction of peroxisomes in intact cells.
+- The marker combinations differ between the OLE1 promoter series. S1 Table lists
+  RFP-SKL for MCY2101, whereas the Figure 3 legend refers back to the mCherry comparison.
+  The within-series trend persists in both cases. The small offset between series
+  cannot establish an isolated deletion effect.
+- A blue colony reports complementation in a particular tagged strain. The mitochondrial
+  omega partner is synthesized outside mitochondria, so complementation before import
+  remains possible. The separate full-length GFP experiments and the alpha screen
+  do not quantify the relative mitochondrial and cytosolic pools of native Yat2. The
+  earlier dual annotation in Table S8 could not be independently verified from the
+  2014 supplement.
+- The study reports 20 positives and 11 negatives in the validation selection. Table
+  S8 lists 21 initial blue and ten initial white entries with paired validation scores.
+  One row corresponds to Kgd2, which Figure S1 also labels. The Results name Kgd1.
+  Yat2 has no score in either validation column.
+- The Cat2 GFP11 tag follows the native C terminus and changes the context of the
+  AKL peroxisomal signal. The assay does not identify a translation start site, a
+  fraction of protein at each organelle or a membrane attachment.
+- The value near −29.84 in the Cat2 oleate cell is repeated across 99 wells, including
+  both empty wells. The other 45 control wells on plate 2 have a mean near zero and
+  sample standard deviation near one. The origin of the repeated value is uncertain.
+- The S-BIAD2409 image file lists match CAT2 to plate 2 well O19 and CRC1 to plate
+  2 well I13 in all six conditions. I checked the metadata and quantified workbook.
+  I did not remeasure the images or obtain a separate quantitative series for Yat1
+  or Yat2.
+- The article describes 102 added strains. The Data sheet labels 100 as additional
+  strains and two as empty. Fifteen observed calls depart from the numerical rule
+  in the legend. The Cat2 and Crc1 calls agree with the displayed scores.
+- The study lists PXD006128 twice. The submitochondrial protocol and 216 run names
+  match PXD007618. I checked the processed peptide data without repeating raw spectrum
+  searches.
+- The published ratio for residues 101–124 at row 1373 is consistent with zero for
+  a missing signal. The method states 0.01. Neither convention affects residues 2–22
+  or 165–182. The peptide ending at residue 327 has no mean ratio.
+- Whole-cell estimates combine organelle pools. Recovery in purified fractions cannot
+  distinguish all forms of association. The persistence of Cat2 after lysis limits
+  interpretation of protease protection.
+- The two Cat2–Sdh2 spectra use one peptide pair in one file. Sdh2 Lys17 precedes
+  the uncertain mature chain boundary. The data leave protein processing and stable
+  attachment unresolved.
+- The search lists omitted Yat1 and Yat2. The second study supplied 304 pairs in its
+  workbook and reported 338 interactions in the article. Neither search can establish
+  absence.
+- BiGG displays reversible universal equations. The selected directions follow the
+  yeast model bounds. The spelling peroxsiome in CRNtp and spacing in CRNCARtp reproduce
+  the authority labels.
+- BiGG pools have multiple chemical cross-references. Yeast9 maps the carnitine and
+  ester species to individual ChEBI terms. The carnitine balance is a local equation
+  sum. It cannot establish feasibility of a whole-cell flux distribution.
+- Related yeast models share curation history. The four files provide no independent
+  experimental replication. Their peroxisomal equations have no assigned proteins.
+- Protein A fusions support localization in oleate-induced cells. Pex11 channel properties
+  and the deletion effects on organelle size come from abstracts. Neither demonstrates
+  carnitine transport. The fraction gradient for Pex25 cannot be extended to Pex11.
+- Yeast9 v9.0.2 assigns either YAR035W or YER024W to cytoplasmic ester formation.
+  Its bounds permit forward flux. The same reaction is fixed at zero in v9.1.2. The
+  discrepancy concerns model settings and cannot establish enzyme activity.
+- Table 4 for IMK640 gives a small nonzero mean for ethanol production with carnitine,
+  with uncertainty overlapping zero. The text describes its absence. Biomass yield
+  remained below the reference.
+- The six-gene cassette includes uptake and intracellular shuttle components. The
+  extract value is combined activity. The intact PDA1 ACH1 batch comparison does not
+  support a universal change in fermentation.
+- The plate and liquid comparisons use different carnitine concentrations. The kinetics
+  come from optical density in Table 2 and Figure 7. The images show outgrowth and
+  do not measure individual division times or acetyl flux.
+- The sequence table and genotypes identify RTG2 despite a heading that names RTG1.
+  The MCT1 requirement is specific to one reconstruction. A second evolved line carries
+  an early stop. The acetate alternative comes from an abstract about a separate pyruvate
+  decarboxylase deficient background.
+related_reviews:
+- repository: CultureBotAI/PathwayMech
+  review_id: 20261229T113019Z-yeast-carnitine-exchange
+  relationship: Reassesses the three open questions using the two directions of acetyl
+    provision, reciprocal genetic controls and growth physiology.
+notes:
+- The same curator reviewed the complete record and retained 381 earlier source observations.
+  The new observations distinguish physiological responses, molecular identities and
+  the authors’ proposed route. The interpretation of Figure 1C is restricted to the
+  drawn acetyl transfer. The Figure 1A caption misnames the first enzyme of the bypass.
+- The three open findings retain their issue keys. The page and graph checks address
+  the current revision. Earlier article observations retain their original access
+  dates.
+```
