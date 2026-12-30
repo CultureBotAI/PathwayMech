@@ -1,6 +1,6 @@
 # Microbial causal graph review
 
-All 285 microbial pathway records have a native causal graph and a completed scientific self-review at commit `4593a2fa7c66ec644b1e93b0f9172c959a360c9b`. The curation changed 285 pathway records. The [starting inventory](inventory.json.gz) contained 14,871 directed edges. The reviewed records contain 19,034 top-level mechanistic edges with 62,998 evidence entries attached directly to them. Of these edges, 912 are explicitly labeled as predictions. The [record-by-record index](checkpoint.json) links each pathway file to its scientific review.
+All 285 microbial pathway records have a native causal graph and a completed scientific self-review at commit `5f086999e002a8cc9418e64256d222a451405779`. The curation changed 285 pathway records. The [starting inventory](inventory.json.gz) contained 14,871 directed edges. The reviewed records contain 19,047 top-level mechanistic edges with 63,099 evidence entries attached directly to them. Of these edges, 913 are explicitly labeled as predictions. The [record-by-record index](checkpoint.json) links each pathway file to its scientific review.
 
 In yeast, mitochondrial proteomics identifies lipoylated Lys102 on Gcv3. In *Escherichia coli* B, a crystal structure identifies two magnesium sites on ligand-bound glutathione synthetase. The graph distinguishes those structural observations from activity measured in a separate enzyme preparation. [Yeast folate interconversions](../../../data/pathways/folate-interconversions.yaml) · [Bacterial glutathione biosynthesis](../../../data/pathways/glutathione-biosynthesis.yaml)
 
@@ -8,7 +8,7 @@ In yeast, mitochondrial proteomics identifies lipoylated Lys102 on Gcv3. In *Esc
 
 Of the 37 records marked as needing further curation, 17 still lack direct support for a required pathway connection. In 19, the evidence supports the principal route at its stated resolution, while narrower questions about individual assignments remain open. One record has an unresolved discrepancy between versions of a source reaction.
 
-Each of these 37 graphs includes evidence for a material input or product and for a catalyst or other enabling participant. Together they contain 5,683 edges, including 838 predictions.
+Each of these 37 graphs includes evidence for a material input or product and for a catalyst or other enabling participant. Together they contain 5,696 edges, including 839 predictions.
 
 ## A required pathway connection remains open
 
@@ -30,7 +30,7 @@ Each of these 37 graphs includes evidence for a material input or product and fo
 | [petrobactin biosynthesis](../../../data/pathways/petrobactin-biosynthesis.yaml) | The saved graph contains a source-defined carrier-maturation prerequisite. Its physiological catalytic connection in the scoped organism remains unresolved; other source-supported assembly assertions stand. | [Review](../../../reviews/structured/20261213T161720Z-petrobactin-bacteria-causal-graph/review.md) |
 | [salvage pathways of pyrimidine ribonucleotides](../../../data/pathways/salvage-pathways-of-pyrimidine-ribonucleotides.yaml) | In nitrogen-starved yeast, Rny1-dependent RNA breakdown supplies 3′-UMP for Pho8 hydrolysis to uridine. The study could not quantify 3′-CMP. The 5′-CMP pool does not establish GTP-dependent cytidine phosphorylation by Urk1 or ATP-dependent CMP phosphorylation by Ura6. | [Review](../../../reviews/structured/20261230T110049Z-yeast-pho8-pyrimidines/review.md) |
 | [thiamine biosynthesis](../../../data/pathways/thiamine-biosynthesis.yaml) | Tpc1 transports intact thiamine diphosphate across the mitochondrial inner membrane. On galactose without thiamine, deleting TPC1 reduced the mitochondrial pool about eightfold. The experiment leaves TMP export and its physiological phosphatase unresolved. Thi13 chemistry and processing of the Thi4 product also remain open. | [Review](../../../reviews/structured/20261230T125907Z-yeast-thiamine-tpc1/review.md) |
-| [Ubiquinol-6 biosynthesis from 4-hydroxybenzoate](../../../data/pathways/ubiquinol-6-biosynthesis-from-4-hydroxybenzoate.yaml) | In yeast, clioquinol increased labeled HHB and decreased labeled DMQ6 and Q6. Untreated cells lacking Coq4 also accumulated labeled HHB. The ring tracer leaves the timing of carboxyl loss, oxygenation and release of a free methoxyphenol unresolved. | [Review](../../../reviews/structured/20261230T095711Z-yeast-coq4-tracer/review.md) |
+| [Ubiquinol-6 biosynthesis from 4-hydroxybenzoate](../../../data/pathways/ubiquinol-6-biosynthesis-from-4-hydroxybenzoate.yaml) | Yeast mutants with impaired C5 modification formed 4-HP with oxygen at C1. Extra Fad1 restored Q6 after loss of Flx1 but failed to restore it during Yah1 depletion. The immediate C1 substrate, catalyst and order of ring modification in wild-type yeast remain unresolved. | [Review](../../../reviews/structured/20261230T143731Z-yeast-coq6-hydroquinone/review.md) |
 
 ## The principal route is supported and a narrower finding remains
 
