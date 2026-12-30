@@ -13,7 +13,7 @@ import base64
 import hashlib
 import json
 from pathlib import Path
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 from xml.etree import ElementTree as ET
 
 from pathwaymech.biocyc_carrier import (
@@ -169,14 +169,15 @@ def validate_aceto_activity_assertions(sources: dict, claims: list[tuple[str, st
             continue
         query = parse_qs(url.query)
         tokens = [v for key in ("id", "object") for v in query.get(key, [])]
-        if url.path == "/getxml" and url.query.startswith("ECOLI:"):
-            tokens.append(url.query)
+        if url.path == "/getxml":
+            tokens.extend(unquote(part) for part in url.query.split("&") if "=" not in part)
+        public_gene = url.hostname in {"ecocyc.org", "www.ecocyc.org"} and url.path == "/gene"
         for token in tokens:
             if token.startswith("ECOLI:"):
                 ident = "EcoCyc:" + token[6:]
             elif token.startswith("EcoCyc:"):
                 ident = token
-            elif "/ECOLI/" in url.path.upper() or query.get("orgid") == ["ECOLI"]:
+            elif public_gene or "/ECOLI/" in url.path.upper() or query.get("orgid") == ["ECOLI"]:
                 ident = "EcoCyc:" + token
             else:
                 continue

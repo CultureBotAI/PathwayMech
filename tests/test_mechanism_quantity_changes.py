@@ -45,10 +45,20 @@ def checker():
 
 def test_quantity_change_preserves_native_identity_and_closed_round_trip(checker):
     raw = record()
+    evidence_item = raw["reaction_mechanisms"][0]["source_quantity_changes"][0]["evidence"][0]
+    evidence_item.update(assay_taxon="NCBITaxon:511145", eco_code="ECO:0000269")
     parsed = validate_record(raw)
     assert asdict(parsed)["reaction_mechanisms"] == raw["reaction_mechanisms"]
     assert parsed.reactions == raw["reactions"]
     assert not checker.validate(raw, TARGET_CLASS).results
+
+
+@pytest.mark.parametrize("key", ["assay_taxon", "eco_code", "other"])
+def test_nested_evidence_still_rejects_invalid_qualifiers(key):
+    raw = record()
+    raw["reaction_mechanisms"][0]["source_quantity_changes"][0]["evidence"][0][key] = "bad"
+    with pytest.raises(ValidationError, match=key):
+        validate_record(raw)
 
 
 @pytest.mark.parametrize("side", ["inputs", "outputs"])

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import shutil
 from pathlib import Path
 from types import SimpleNamespace
@@ -8,13 +9,66 @@ import pytest
 import yaml
 
 from pathwaymech.cli import (
+    SiteError,
+    _browse_content,
+    _browse_controls,
+    _content_vector,
     _home_page,
+    _load_or_fallback_corpus_map,
+    _load_or_fallback_sequence_map,
     _page,
+    _record_facets,
     _record_page,
     _slug,
     check_pages_main,
     render_pages_main,
 )
+
+
+@pytest.mark.parametrize(("reference", "participant", "expected"), [
+    ("PMID:123", {"id": "UniProtKB:example"}, ["publications", "protein-grounded"]),
+    ("DOI:10.1234/example", {"id": "Other:1"}, ["publications"]),
+    ("DOI:10.1234/", {"id": "Other:1"}, []),
+    ("DOI:10.1/a b", {"id": "Other:1"}, []),
+    ("DOI:10./suffix", {"id": "Other:1"}, []),
+    ("DOI:10./", {"id": "Other:1"}, []),
+    ("PMID:²", {"id": "Other:1"}, []),
+    ("PMID:unknown", {"id": "Other:2", "category": "gene_product"}, ["protein-grounded"]),
+    ("DOI:10.invalid", {"id": "Other:3", "category": "protein"}, ["protein-grounded"]),
+    ("RHEA:123", {"id": "Other:4"}, []),
+])
+def test_record_content_checks_publication_ids_and_proteins(reference, participant, expected):
+    record = SimpleNamespace(pathway_type="example", participants=[participant],
+                             references=[{"id": reference}],
+                             reaction_mechanisms=[], gene_clusters=[], mechanistic_edges=[{}])
+    _, _, grounding = _record_facets(record)
+    states = _browse_content(record, grounding)
+    assert [key for key, state in states.items() if state == "present"] == expected
+    assert all(state == "missing" for key, state in states.items() if key not in expected)
+    record.reaction_mechanisms.append({})
+    record.gene_clusters.append({})
+    _, _, grounding = _record_facets(record)
+    states = _browse_content(record, grounding)
+    assert [key for key, state in states.items() if state == "present"] == [
+        *expected, "reaction-mechanisms", "gene-clusters",
+    ]
+
+
+def test_partial_content_assessments_have_a_distinct_rendered_state():
+    partial = SimpleNamespace(pathway_type="example", participants=[], reaction_mechanisms=None,
+                              mechanistic_edges=[])
+    _, _, grounding = _record_facets(partial)
+    states = _browse_content(partial, grounding)
+    assert states == {"publications": "unassessed", "protein-grounded": "missing",
+                      "reaction-mechanisms": "unassessed", "gene-clusters": "unassessed"}
+    strip = _content_vector(states)
+    assert "Publication IDs: not assessed" in strip and ">?Pub</span>" in strip
+    assert "Protein participants: not recorded" in strip and ">−Prot</span>" in strip
+    counts = {key: {state: int(actual == state) for state in ("present", "missing", "unassessed")}
+              for key, actual in states.items()}
+    controls = _browse_controls([], [], counts)
+    assert 'value="missing">Not recorded (0)' in controls
+    assert 'value="unassessed">Not assessed (1)' in controls
 
 
 def test_home_statistics_count_records_and_deduplicate_taxa_and_references() -> None:
@@ -24,7 +78,7 @@ def test_home_statistics_count_records_and_deduplicate_taxa_and_references() -> 
         SimpleNamespace(taxa=[{"id": "NCBITaxon:1"}], mechanistic_edges=[{}],
                         references=[{"id": "PMID:2"}]),
     ]
-    page = _home_page(records)
+    page = _home_page(records, "Sample coverage")
 
     assert '<dt>Pathway records</dt><dd>2</dd>' in page
     assert '<dt>Taxa represented</dt><dd>1</dd>' in page
@@ -33,7 +87,7 @@ def test_home_statistics_count_records_and_deduplicate_taxa_and_references() -> 
 
 
 def test_empty_home_collection_has_zero_statistics_and_working_navigation() -> None:
-    page = _home_page([])
+    page = _home_page([], "Sample coverage")
 
     assert page.count('<dd>0</dd>') == 4
     assert page.count('<h1') == 1
@@ -86,6 +140,54 @@ def site(tmp_path: Path) -> Path:
     (tmp_path / "pages" / ".nojekyll").write_text("\n")
     assert render_pages_main([], root=tmp_path) == 0
     return tmp_path
+
+
+def test_text_map_coverage_matches_distinct_current_pathways(site: Path) -> None:
+    records = sorted((site / "data/pathways").glob("*.yaml"))
+    identifier, missing = [yaml.safe_load(record.read_text())["id"] for record in records]
+    embedding_dir = site / "data/embeddings"
+    embedding_dir.mkdir()
+    projection_path = embedding_dir / "corpus_map.json"
+    projection_path.write_text(json.dumps({
+        "model": "Example & model", "method": "pca", "dim": 4, "count": 999,
+        "points": [[0, 0, 0, identifier, "Example", "example", ""],
+                   {"id": identifier, "x": 0, "y": 0}, {"id": "X:retired", "x": 1, "y": 1},
+                   {"id": missing, "x": None, "y": 0}],
+    }))
+    original = projection_path.read_bytes()
+    assert render_pages_main([], root=site) == 0
+    for filename in ("index.html", "map.html"):
+        page = (site / "pages" / filename).read_text()
+        assert "1 of 2 pathways" in page
+        assert "Example &amp; model" in page
+        assert "4 dimensions" in page
+    assert projection_path.read_bytes() == original
+
+
+@pytest.mark.parametrize("metadata", [
+    {}, {"dim": None, "model": None, "method": None},
+    {"dim": "unknown", "model": [], "method": "  "}, {"dim": True}, {"dim": 0},
+])
+def test_text_map_renders_without_usable_embedding_metadata(site: Path, metadata: dict) -> None:
+    record = yaml.safe_load(next((site / "data/pathways").glob("*.yaml")).read_text())
+    projection_dir = site / "data/embeddings"
+    projection_dir.mkdir()
+    (projection_dir / "corpus_map.json").write_text(json.dumps({
+        **metadata, "points": [{"id": record["id"], "x": 0, "y": 0}],
+    }))
+    assert render_pages_main([], root=site) == 0
+    for filename in ("index.html", "map.html"):
+        page = (site / "pages" / filename).read_text()
+        assert "1 of 2 pathways. It shows a 2D projection of text embeddings." in page
+
+
+def test_text_map_without_saved_coordinates_labels_the_grid(site: Path) -> None:
+    for filename in ("index.html", "map.html"):
+        page = (site / "pages" / filename).read_text()
+        assert "catalogue grid" in page
+        assert "Saved text coordinates are unavailable" in page
+    payload = (site / "pages/map.html").read_text()
+    assert '"method":"catalogue-grid"' in payload
 
 
 def test_a_fresh_render_checks_clean(site: Path) -> None:
@@ -213,3 +315,52 @@ def test_the_check_entry_point_fails_a_stale_site_and_writes_nothing(site: Path)
     assert page.read_text() == "stale"
     assert render_pages_main([], root=site) == 0
     assert check_pages_main(root=site) == 0
+
+
+def test_map_links_follow_published_identifiers_for_both_input_shapes(tmp_path):
+    records = [
+        SimpleNamespace(id=identifier, label=name, mechanistic_edges=[])
+        for identifier, name in (("X:1", "Current first"), ("X:2", "Current second"))
+    ]
+    projection = tmp_path / "data/embeddings"
+    projection.mkdir(parents=True)
+    old, first, second = "records/a-source-name.html", "records/X_1.html", "records/X_2.html"
+    (projection / "corpus_map.json").write_text(json.dumps({
+        "classes": ["example"], "hrefs": {"X:1": old},
+        "points": [[0, 0, 0, "X:1", "First", "example", ""],
+                   {"id": "X:2", "url": old, "x": 1, "y": 0}, {"id": "X:retired", "url": old}],
+    }))
+    corpus = _load_or_fallback_corpus_map(records, tmp_path)
+    assert [point["url"] for point in corpus["points"]] == [first, second]
+    assert corpus["count"] == 2
+
+    path = projection / "sequence_map.json"
+    path.write_text(json.dumps({"points": [{
+        "protein_id": "protein", "primary_href": old, "records": [
+            {"id": "X:2", "href": old, "label": "Older name"},
+            {"id": "X:1", "href": "obsolete.html"},
+            {"id": "X:retired", "href": "removed.html"}],
+    }]}))
+    compact = _load_or_fallback_sequence_map(records, tmp_path)
+    assert compact["proteins"][0]["url"] == second
+    assert compact["proteins"][0]["pathway_urls"] == [second, first]
+    assert compact["proteins"][0]["pathway_labels"] == ["Current second", "Current first"]
+    assert [p["url"] for p in compact["pathways"]] == [first, second]
+
+    expanded = {
+        "proteins": [{"id": "protein", "url": old, "pathway_urls": [old, "retired.html", second],
+                      "pathway_labels": ["Older name", "Retired", "Second"]}],
+        "pathways": [{"id": "X:1", "url": old}, {"id": "X:2", "url": second},
+                     {"id": "X:retired", "url": "retired.html"}],
+    }
+    path.write_text(json.dumps(expanded))
+    normalized = _load_or_fallback_sequence_map(records, tmp_path)
+    assert normalized["proteins"][0]["url"] == first
+    assert normalized["proteins"][0]["pathway_urls"] == [first, second]
+    assert normalized["proteins"][0]["pathway_labels"] == ["Current first", "Current second"]
+    assert [p["label"] for p in normalized["pathways"]] == ["Current first", "Current second"]
+    assert [p["url"] for p in normalized["pathways"]] == [first, second]
+    expanded["proteins"][0]["url"] = "records/unidentified.html"
+    path.write_text(json.dumps(expanded))
+    with pytest.raises(SiteError, match="unidentified"):
+        _load_or_fallback_sequence_map(records, tmp_path)

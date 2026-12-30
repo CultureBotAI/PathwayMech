@@ -126,7 +126,8 @@ def test_vip1_domain_phosphatase_is_qualified_and_has_exact_hydrolysis_chemistry
     assert "domain" in original["source_assertion"]
     assert "in vitro" in original["source_assertion"]
     assert "not an assertion of physiological flux" in original["source_assertion"]
-    assert original["source_locator"]
+    assert "ScVip1 kinase product and phosphatase activity" in original["source_locator"]
+    assert "Figure 3" in original["source_locator"]
     assert "PMID:39966396" in evidence
     construct = next(
         q

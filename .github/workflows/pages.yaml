@@ -79,15 +79,24 @@ jobs:
           enable-cache: true
 
       # Never publish a site that is not what the records render to.
-      - name: Refuse a stale site
-        run: uv run --locked pathwaymech-check-pages
-
-      - name: Stage the site
+      - name: Check the native Pages source and read the pinned viewer revision
+        id: viewer
         run: |
-          site="$RUNNER_TEMP/pathwaymech-site"
-          mkdir -p "$site"
-          cp index.html "$site/"
-          cp -R pages "$site/pages"
+          uv run --locked pathwaymech-check-pages
+          uv run --locked python -c 'from pathwaymech.staged_map_routes import VIEWPORT_REVISION; print(f"revision={VIEWPORT_REVISION}")' >> "$GITHUB_OUTPUT"
+
+      - name: Check out the pinned CLAW viewer
+        uses: actions/checkout@v4
+        with:
+          repository: CultureBotAI/culturebotai-claw
+          ref: ${{ steps.viewer.outputs.revision }}
+          path: .temp/claw
+          persist-credentials: false
+
+      - name: Stage the site with both shared map routes
+        run: |
+          uv run --locked pathwaymech-package-pages --out "$RUNNER_TEMP/pathwaymech-site" \
+            --shared-with-claw .temp/claw
 
       - uses: actions/configure-pages@v5
 
@@ -97,3 +106,8 @@ jobs:
 
       - uses: actions/deploy-pages@v4
         id: deployment
+
+      - name: Record the published PathwayMech revision
+        env:
+          PUBLISHED_SHA: ${{ needs.guard.outputs.sha }}
+        run: printf 'Published PathwayMech source commit `%s`\n' "$PUBLISHED_SHA" >> "$GITHUB_STEP_SUMMARY"

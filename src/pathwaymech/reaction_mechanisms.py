@@ -101,7 +101,8 @@ def validate_reaction_mechanisms(
             for i, e in enumerate(v):
                 closed(
                     e,
-                    {"reference_id", "quote", "source_assertion", "source_locator"},
+                    {"reference_id", "quote", "source_assertion", "source_locator",
+                     "assay_taxon", "eco_code"},
                     f"{path}.evidence[{i}]",
                 )
 
