@@ -1,0 +1,161 @@
+"""Regression tests for the changed-file home path check (issue 1025)."""
+
+import gzip
+import io
+import subprocess
+import sys
+import zipfile
+from pathlib import Path
+
+import pytest
+
+CHECK = Path(__file__).resolve().parents[1] / "scripts/check_private_paths.py"
+ACCOUNT = b"fixture-1025"
+MAC = b"/Users/" + ACCOUNT
+LINUX = b"/home/" + ACCOUNT
+
+
+def git(repo, *args):
+    subprocess.run(["git", "-c", "user.name=fixture", "-c", "user.email=", *args],
+                   cwd=repo, check=True, capture_output=True)
+
+
+def commit(repo):
+    git(repo, "add", "-A")
+    git(repo, "commit", "-qm", "fixture")
+
+
+@pytest.fixture
+def repo(tmp_path):
+    git(tmp_path, "init", "-q")
+    (tmp_path / "receipt").write_bytes(MAC + b"/old")
+    commit(tmp_path)
+    return tmp_path
+
+
+def check(repo, status, base="HEAD", *args):
+    result = subprocess.run(
+        [sys.executable, str(CHECK), "--base", base, *args], cwd=repo, capture_output=True
+    )
+    output = result.stdout + result.stderr
+    assert ACCOUNT not in output and str(repo).encode() not in output
+    assert result.returncode == status, output
+    return output
+
+
+def archive(**files):
+    stream = io.BytesIO()
+    with zipfile.ZipFile(stream, "w", zipfile.ZIP_DEFLATED) as z:
+        for name, data in files.items():
+            z.writestr(name, data)
+    return stream.getvalue()
+
+
+def test_existing_changed_deleted_and_untracked(repo):
+    assert not check(repo, 0)
+    path = repo / "receipt"
+    path.write_bytes(b"new note\n" + MAC + b"/old")
+    assert not check(repo, 0)
+    path.write_bytes(MAC + b"/new")
+    assert b"macOS=1" in check(repo, 1)
+    path.unlink()
+    (repo / "checks with spaces").write_bytes(LINUX + b"/db")
+    assert b"checks with spaces" in check(repo, 1)
+    git(repo, "add", "-A")
+    assert b"Linux=1" in check(repo, 1)
+
+
+def test_explicit_commits_and_per_path_counts(repo):
+    receipt = repo / "receipt"
+    receipt.write_bytes(b"\n".join([MAC + b"/old"] * 2 + [LINUX + b"/x"]))
+    commit(repo)
+    receipt.write_bytes(b"clean")
+    output = check(repo, 1, "HEAD^", "--head", "HEAD")
+    assert b"receipt" in output and b"macOS=1" in output and b"Linux=1" in output
+    assert not check(repo, 0)
+    check(repo, 2, "missing-base")
+
+
+def test_review_fields_and_encodings(repo):
+    # Shapes from saved commands, proposal locators and file URIs, using a synthetic login.
+    data = b"\n".join([
+        b"check --root=" + MAC + b"/repo",
+        b'{"locator":"' + MAC.replace(b"/", rb"\/") + rb'\/inputs"}',
+        LINUX.replace(b"/", rb"\u002f") + b"/file",
+        b"file://" + MAC.replace(b"/", b"%2F") + b"%2fwork",
+        LINUX.replace(b"/", b"%252f") + b"/cache",
+    ])
+    (repo / "review.yaml").write_bytes(data)
+    out = check(repo, 1)
+    assert b"macOS=3" in out and b"Linux=2" in out
+
+
+def test_public_links_ci_and_examples(repo):
+    # The CI transcripts and web links use these shapes.
+    (repo / "notes").write_bytes(
+        b"file:///home/runner/work/project\n/Users/runner/work/project\n"
+        b"/home/<account>/doc /Users/username/repo <home>/work\n"
+        b"https://example.invalid" + LINUX + b"/page\n"
+        b"https%3A%2F%2Fexample.invalid%2FUsers%2F" + ACCOUNT + b"/repo"
+    )
+    assert not check(repo, 0)
+
+
+def test_compressed_deltas_and_zip_names(repo):
+    path = repo / "evidence.zip"
+    path.write_bytes(archive(log=MAC + b"/old"))
+    commit(repo)
+    path.write_bytes(archive(log=MAC + b"/old", extra=b"clean"))
+    assert not check(repo, 0)
+    path.write_bytes(archive(log=MAC + b"/old", **{LINUX.decode() + "/file": MAC}))
+    (repo / "trace.gz").write_bytes(gzip.compress(LINUX))
+    out = check(repo, 1)
+    assert b"evidence.zip" in out and b"trace.gz" in out
+    assert out.count(b"Linux=1") == 2 and out.count(b"macOS=1") == 1
+
+
+def test_unreadable_inputs_warn_and_other_members_still_count(repo):
+    (repo / "partial.zip.part-001").write_bytes(b"PK")
+    (repo / "other.xz").write_bytes(b"invalid")
+    (repo / "broken.gz").write_bytes(b"invalid")
+    (repo / "large.gz").write_bytes(gzip.compress(b"x" * (8 * 1024 * 1024 + 1)))
+    (repo / "nested.zip").write_bytes(archive(log=gzip.compress(MAC)))
+    assert check(repo, 0).count(b"not inspected") == 5
+    (repo / "nested.zip").write_bytes(archive(log=gzip.compress(MAC), plain=LINUX))
+    out = check(repo, 1)
+    assert out.count(b"not inspected") == 5 and b"Linux=1" in out
+
+
+def test_unchanged_move_and_unknown_baseline(repo):
+    git(repo, "mv", "receipt", "renamed")
+    assert not check(repo, 0)
+    path = repo / "legacy.gz"
+    path.write_bytes(gzip.compress(MAC + b"/old\n" + b"x" * (8 * 1024 * 1024)))
+    commit(repo)
+    path.write_bytes(gzip.compress(MAC + b"/old"))
+    assert b"not inspected" in check(repo, 0)
+
+
+def test_large_text_and_oversize_input(repo):
+    # Actual exported tables can exceed the archive expansion budget.
+    table = repo / "edges.tsv"
+    table.write_bytes(b"x\n" * (4 * 1024 * 1024) + MAC)
+    assert b"macOS=1" in check(repo, 1)
+    with table.open("wb") as stream:
+        stream.truncate(64 * 1024 * 1024 + 1)
+    assert b"not inspected" in check(repo, 0)
+
+
+def test_move_with_unrelated_edit_and_new_zip_comment(repo):
+    path = repo / "receipt"
+    path.write_bytes(MAC + b"/old\n" + b"evidence line\n" * 10)
+    commit(repo)
+    git(repo, "mv", "receipt", "summary")
+    with (repo / "summary").open("ab") as stream:
+        stream.write(b"new note\n")
+    assert not check(repo, 0)
+    with zipfile.ZipFile(repo / "bundle.zip", "w") as z:
+        member = zipfile.ZipInfo("note")
+        member.comment = LINUX + b"/cache"
+        z.writestr(member, b"clean")
+    assert b"Linux=1" in check(repo, 1)

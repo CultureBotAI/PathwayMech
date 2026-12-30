@@ -1,0 +1,175 @@
+"""Check added home paths relative to a trusted Git commit (issue 1025).
+
+Run from the repository root. With no --head, include nonignored untracked files.
+Exit 1 for additions, 2 for Git errors. Uninspectable files produce warnings.
+"""
+
+import argparse
+import gzip
+import io
+import json
+import os
+import re
+import subprocess
+import sys
+import urllib.parse
+import zipfile
+import zlib
+from collections import Counter
+from pathlib import Path
+
+STORED = 64 * 1024 * 1024  # accommodate large plain exports
+EXPANDED = 8 * 1024 * 1024  # cumulative per compressed file
+HOME = re.compile(rb"""(?<![\w-])/(Users|home)/([\w.-]+)(?:/[^\s"'<>\\,;:()\[\]{}]*)?""")
+EXAMPLES = {b"user", b"username", b"example", b"your_user", b"shared", b"public"}
+UNSUPPORTED = re.compile(r"\.(part(-?\d+)?|z\d\d|zip\.\d+|tar|tgz|bz2|xz|zst|7z|rar|pdf)$", re.I)
+
+
+def paths(data):
+    for _ in range(3):
+        if b"%" not in data and b"\\/" not in data and b"\\u00" not in data:
+            break
+        data = urllib.parse.unquote_to_bytes(data)
+        data = data.replace(b"\\/", b"/")
+        data = re.sub(rb"\\u00([\da-fA-F]{2})", lambda m: bytes([int(m[1], 16)]), data)
+    if b"/Users/" not in data and b"/home/" not in data:
+        return
+    data = re.sub(rb"""(?i)\b(?:https?|ftp|s3)://[^\s<>"']+""", b"", data)
+    for match in HOME.finditer(data):
+        if match[2].strip(b".") and match[2] != b"runner" and match[2].lower() not in EXAMPLES:
+            yield match[1], match[0]
+
+
+def kind(name, data):
+    if UNSUPPORTED.search(name) or data[257:262] == b"ustar":
+        return "unknown"
+    if data.startswith(b"\x1f\x8b") or name.lower().endswith(".gz"):
+        return "gzip"
+    if data.startswith((b"PK\x03\x04", b"PK\x05\x06")) or name.lower().endswith(".zip"):
+        return "zip"
+    return "unknown" if b"\0" in data else "text"
+
+
+def inspect(name, data):
+    found = Counter()
+    if data is None or len(data) > STORED:
+        return found, True
+    format_ = kind(name, data)
+    try:
+        if format_ == "text":
+            found.update(paths(data))
+            return found, False
+        if format_ == "gzip":
+            with gzip.GzipFile(fileobj=io.BytesIO(data)) as stream:
+                body = stream.read(EXPANDED + 1)
+            if len(body) <= EXPANDED and kind("", body) == "text":
+                return Counter(paths(body)), False
+        if format_ == "zip":
+            remaining, skipped = EXPANDED, False
+            with zipfile.ZipFile(io.BytesIO(data)) as archive:
+                found.update(paths(archive.comment))
+                for member in archive.infolist():
+                    found.update(paths(member.filename.encode()))
+                    found.update(paths(member.comment))
+                    if member.file_size > remaining or member.flag_bits & 1:
+                        skipped = True
+                        continue
+                    remaining -= member.file_size
+                    body = archive.read(member)
+                    if kind(member.filename, body) != "text":
+                        skipped = True
+                    else:
+                        found.update(paths(body))
+            return found, skipped
+    except (OSError, EOFError, ValueError, RuntimeError, zipfile.BadZipFile, zlib.error):
+        pass
+    return found, True
+
+
+def git(*args):
+    return subprocess.check_output(["git", *args], stderr=subprocess.DEVNULL)
+
+
+def revision(ref):
+    return git("rev-parse", "--verify", "--end-of-options", ref + "^{commit}").strip()
+
+
+def changes(base, head):
+    refs = [revision(base)] + ([revision(head)] if head is not None else [])
+    raw = git("diff", "--raw", "-z", "--no-abbrev", "--find-renames",
+              "--diff-filter=AMTR", *refs, "--")
+    entries = iter(raw.split(b"\0")[:-1])
+    for line in entries:
+        _, _, old, new, status = line.split()
+        source = os.fsdecode(next(entries))
+        name = os.fsdecode(next(entries)) if status.startswith(b"R") else source
+        if status != b"R100":
+            yield name, source, None if status == b"A" else old, new if head is not None else None
+    if head is None:
+        for name in git("ls-files", "-z", "--others", "--exclude-standard").split(b"\0")[:-1]:
+            yield os.fsdecode(name), "", None, None
+
+
+def blob(process, oid):
+    # Ask for size before requesting contents, using one Git process for large diffs.
+    for command in (b"info ", b"contents "):
+        process.stdin.write(command + oid + b"\n")
+        process.stdin.flush()
+        header = process.stdout.readline().split()
+        if len(header) != 3:
+            raise ValueError
+        if header[1] != b"blob" or int(header[2]) > STORED:
+            return None
+    body = process.stdout.read(int(header[2]))
+    if process.stdout.read(1) != b"\n":
+        raise OSError
+    return body
+
+
+def working_file(name):
+    path = Path(name)
+    try:
+        if path.is_symlink():
+            return os.fsencode(os.readlink(path))
+        if path.is_file() and path.stat().st_size <= STORED:
+            with path.open("rb") as f:
+                return f.read(STORED + 1)
+    except OSError:
+        pass
+    return None
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--base", required=True)
+    parser.add_argument("--head")
+    args = parser.parse_args()
+    failed = False
+    if git("rev-parse", "--show-prefix").strip():
+        raise ValueError
+    with subprocess.Popen(["git", "cat-file", "--batch-command"], stdin=subprocess.PIPE,
+                          stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as process:
+        for name, source, old, new in changes(args.base, args.head):
+            data = working_file(name) if new is None else blob(process, new)
+            after, skipped = inspect(name, data)
+            before, incomplete = inspect(source, blob(process, old)) if old else (Counter(), False)
+            label = json.dumps(name)
+            if skipped or incomplete:
+                print(label, "not inspected")
+            if incomplete:  # Cannot tell which current paths were already present.
+                continue
+            counts = Counter()
+            for (platform, _), count in (after - before).items():
+                counts["macOS" if platform == b"Users" else "Linux"] += count
+            if counts:
+                print(label, *(f"{key}={value}" for key, value in sorted(counts.items())))
+                failed = True
+    return int(failed)
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (OSError, ValueError, subprocess.CalledProcessError):
+        print("Check the base, head, Git version and repository root.", file=sys.stderr)
+        sys.exit(2)
