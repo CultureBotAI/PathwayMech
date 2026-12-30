@@ -11,6 +11,13 @@ description: 'In Saccharomyces cerevisiae, Pox1 oxidizes a fatty acyl-CoA. Fox2 
   both enzymes. The proposed cofactor links to Fox2 describe recycling through a peroxisomal pool.
 
 
+  Npy1 cleaves NADH to AMP and reduced nicotinamide mononucleotide. Yeast lacking Npy1 retained
+  near-wild-type octanoate oxidation. In cells lacking Mdh3, loss of Npy1 weakened the response to
+  an introduced plant NAD carrier. A carrier from Debaryomyces hansenii still supported oxidation in
+  the double mutant. These experiments leave the native source of the cleaved NADH and the route of
+  NAD entry open.
+
+
   Idp3 regenerates NADPH in yeast peroxisomes. Cells lacking Idp3 grew on oleate but oxidized much
   less docosahexaenoate. The defect largely disappeared when disrupted organelles received
   cofactors. A labeled C22:7 acid accumulated in the mutant. This supports a block at the reductase
@@ -402,6 +409,15 @@ participants:
 - id: CHEBI:84791
   label: (3E,7Z,10Z,13Z,16Z,19Z)-docosahexaenoyl-CoA(4-)
   category: lipid
+- id: SGD:S000003035
+  label: NPY1 Scer
+  category: protein
+- id: CHEBI:90832
+  label: NMNH(2-)
+  category: small_molecule
+- id: CHEBI:29035
+  label: manganese(2+)
+  category: cofactor
 reactions:
 - id: gomodel:ACYLCOASYN-RXN
   label: a 2,3,4-saturated fatty acid + ATP + coenzyme A -> a 2,3,4-saturated fatty acyl CoA
@@ -528,6 +544,10 @@ reactions:
 - id: RHEA:44921
   label: (2E,4Z,7Z,10Z,13Z,16Z,19Z)-docosaheptaenoyl-CoA + NADPH + H(+) => (3E,7Z,10Z,13Z,16Z,19Z)-docosahexaenoyl-CoA
     + NADP(+)
+  category: molecular_activity
+  direction: left_to_right
+- id: RHEA:48869
+  label: NADH + H2O => reduced beta-nicotinamide D-ribonucleotide + AMP + 2 H(+)
   category: molecular_activity
   direction: left_to_right
 mechanistic_edges:
@@ -4341,9 +4361,20 @@ mechanistic_edges:
     source_assertion: Full-length Fox2 produced NADH from trans-2-decenoyl-CoA with NAD⁺. The shortened
       preparation failed in this coupled assay despite retaining D-specific dehydrogenase activity. The
       proposed sequence is hydration to the D intermediate followed by oxidation to the keto ester.
+  - reference_id: PMID:27208243
+    source_locator: PMC4936582, Results immediately following Figure 5 and Discussion on the proposed
+      AMP counter-substrate.
+    source_assertion: The authors propose that Npy1 consumes peroxisomal NADH and supplies AMP for exchange
+      with NAD⁺ through introduced PXN. They infer the difference in internal AMP between mutants. The
+      oxidation assay did not quantify that pool.
+  - reference_id: PMID:11361135
+    source_locator: Europe PMC MED 11361135, abstract, first two sentences on substrate and product specificity.
+    source_assertion: The cloned yeast NPY1 gene encodes a diphosphatase that prefers NADH and produces
+      reduced nicotinamide mononucleotide (NMNH) and AMP. Oxidized NAD is another substrate.
   coefficient: 1
-  description: The right side of Rhea master 32711 lists NADH(2-) as a product with coefficient one in this
-    direction. The equation alone does not establish the chain lengths used in yeast.
+  description: Fox2 releases one NADH in this direction. Reduction of oxaloacetate and cleavage of NADH
+    are distinct possible fates of this pool. The product coefficient does not establish which enzyme
+    acts on the released cofactor.
 - id: edge-084
   subject: RHEA:32712
   predicate: has_input
@@ -12346,9 +12377,10 @@ mechanistic_edges:
   subject: UniProtKB:P32419
   predicate: regulates
   object: GO:0019395
-  description: Loss of Mdh3 sharply reduced fatty acid oxidation in intact cells. Activity persisted in
-    lysates. The response to an alternative NAD carrier supports a redox limitation. This effect on the
-    pathway does not establish direct regulation of Fox2 protein.
+  description: Deleting MDH3 reduced oxidation in intact yeast. Activity persisted in lysates. Reintroducing
+    MDH3 restored octanoate oxidation to 94% of wild type. Responses to the two foreign carriers differed
+    in their dependence on Npy1. These results support a redox limitation and leave direct regulation
+    of Fox2 unproven.
   evidence:
   - *id010
   - *id011
@@ -12389,13 +12421,43 @@ mechanistic_edges:
     source_assertion: After palmitate exposure, cells expressing peroxisome-targeted CPT2 gave a hydroxy
       to keto C16 carnitine ratio near 38 in mdh3Δ and 3 in wild type. The ratio fell to about 10 with
       Pmp47 in mdh3Δ. The plot reports carnitine derivatives.
+  - reference_id: PMID:27208243
+    source_locator: PMC4936582, Materials and Methods, BJ1991 derivatives and assay of fatty acid oxidation
+      in intact yeast.
+    source_assertion: The study used BJ1991 derivatives and replaced NPY1 in the mdh3 deletion background.
+      The assay measured trapped radiolabeled carbon dioxide from [1-¹⁴C]octanoate in oleate-grown yeast
+      relative to wild type. It did not measure NAD transport.
+  - reference_id: PMID:27208243
+    source_locator: PMC4936582, Results on complementation and Figure 4B–C, octanoate activity and the
+      separate oleate growth curves.
+    source_assertion: The mdh3 deletion retained 31% of wild-type octanoate oxidation. Reintroducing yeast
+      MDH3 gave 94% and expressing Arabidopsis PXN gave 73%. The authors report blocked oxidation in the
+      fox1 control.
+  - reference_id: PMID:27208243
+    source_locator: PMC4936582, Figure 5B, PXN bars joined by the bracket and vector controls. Read against
+      the 0–125% axis.
+    source_assertion: With PXN, mdh3Δ gave about 74% of wild-type oxidation and mdh3Δ npy1Δ about 44%.
+      The authors mark this contrast P < 0.001 in technical triplicates. The corresponding vector bars
+      are near 31% and 27%. The bracket compares the two PXN strains.
+  - reference_id: PMID:37759694
+    source_locator: PMC10526880.1, Methods on S. cerevisiae strains, Figure 4B and Table S2, page 7 of
+      the supplementary PDF.
+    source_assertion: The octanoate series used BJ1991 derivatives. Table S2 lists the mdh3 and npy1 double
+      deletion with and without the D. hansenii PMP47 plasmid. The BY4741 growth test used another strain
+      series.
+  - reference_id: PMID:37759694
+    source_locator: PMC10526880.1, section 3.4 and Figure 4B, top two mdh3Δ npy1Δ bars below fox1Δ on
+      the 0–400 scale.
+    source_assertion: With [1-¹⁴C]octanoate, oxidation in the double deletion rose from about 46 to 295
+      pmol per hour per million cells with DhPmp47. The wild-type bar without the carrier is near 320.
+      These are estimates from the plot, which reports means and standard deviations for n = 4.
 - id: gpd1-conditional-oxidation
   subject: UniProtKB:Q00055
   predicate: regulates
   object: GO:0019395
-  description: Loss of Gpd1 had little effect on its own. Without Mdh3, the double deletion showed less
-    oxidation than the mdh3 single deletion in the C8 and C18 comparisons. This conditional contribution
-    is smaller than the effect of losing Mdh3.
+  description: Loss of Gpd1 had little effect on its own. Removing it together with Mdh3 lowered oxidation
+    beyond the mdh3 single deletion in the C8 and C18 tests. A foreign carrier improved octanoate oxidation
+    in cells lacking Mdh3 and Gpd1. The Npy1 comparison used a separate double deletion.
   evidence:
   - *id013
   - *id014
@@ -12403,6 +12465,28 @@ mechanistic_edges:
   - *id016
   - *id012
   - *id017
+  - reference_id: PMID:37759694
+    source_locator: PMC10526880.1, Methods on S. cerevisiae strains, Figure 4B and Table S2, page 7 of
+      the supplementary PDF.
+    source_assertion: The octanoate series used BJ1991 derivatives. Table S2 lists the mdh3 and npy1 double
+      deletion with and without the D. hansenii PMP47 plasmid. The BY4741 growth test used another strain
+      series.
+  - reference_id: PMID:37759694
+    source_locator: PMC10526880.1, section 3.4 and Figure 4B, top two mdh3Δ npy1Δ bars below fox1Δ on
+      the 0–400 scale.
+    source_assertion: With [1-¹⁴C]octanoate, oxidation in the double deletion rose from about 46 to 295
+      pmol per hour per million cells with DhPmp47. The wild-type bar without the carrier is near 320.
+      These are estimates from the plot, which reports means and standard deviations for n = 4.
+  - reference_id: PMID:37759694
+    source_locator: PMC10526880.1, Figure 4B, mdh3Δ gpd1Δ pair immediately below the mdh3Δ npy1Δ pair.
+      Table S2, BJ1991 derivatives on p. 7.
+    source_assertion: In the mdh3 gpd1 double deletion, the octanoate oxidation bars lie near 40 without
+      and 300 pmol per hour per million cells with DhPmp47. The table identifies this separate double
+      deletion by the gpd1::KanMX marker.
+  - reference_id: PMID:37759694
+    source_locator: PMC10526880.1, Discussion comparing DhPmp47 with AtPXN.
+    source_assertion: The authors infer that DhPmp47 can support oxidation without Npy1 and suggest exchange
+      of NAD⁺ for NADH. The counter-substrate was not identified directly in the yeast oxidation assay.
 - id: gpd1-targeted-rescue
   subject: UniProtKB:Q00055
   predicate: regulates
@@ -12484,8 +12568,9 @@ mechanistic_edges:
   subject: RHEA:32712
   predicate: provides_input_for
   object: RHEA:21434
-  description: Fox2 produces NADH that could supply Mdh3 in the peroxisome. Oleate oxidation depends strongly
-    on Mdh3 in intact cells. The experiments do not trace individual cofactor molecules between the enzymes.
+  description: Mdh3 could consume NADH from Fox2. NADH hydrolysis by Npy1 is a possible alternative fate.
+    Deleting NPY1 alone had little effect on octanoate oxidation. The experiments do not quantify partition
+    of NADH between these reactions.
   evidence:
   - &id030
     reference_id: RHEA:32712
@@ -12531,14 +12616,36 @@ mechanistic_edges:
   - *id012
   - *id024
   - *id025
+  - reference_id: PMID:27208243
+    source_locator: PMC4936582, Materials and Methods, BJ1991 derivatives and assay of fatty acid oxidation
+      in intact yeast.
+    source_assertion: The study used BJ1991 derivatives and replaced NPY1 in the mdh3 deletion background.
+      The assay measured trapped radiolabeled carbon dioxide from [1-¹⁴C]octanoate in oleate-grown yeast
+      relative to wild type. It did not measure NAD transport.
+  - reference_id: PMID:27208243
+    source_locator: PMC4936582, Figure 5B and accompanying Results on the npy1 single deletion.
+    source_assertion: The authors give relative octanoate oxidation of 96% for npy1Δ and 97% for npy1Δ
+      expressing PXN. The reference is wild type. Loss of Npy1 alone had little effect under these conditions.
+  - reference_id: PMID:27208243
+    source_locator: PMC4936582, Figure 5B, PXN bars joined by the bracket and vector controls. Read against
+      the 0–125% axis.
+    source_assertion: With PXN, mdh3Δ gave about 74% of wild-type oxidation and mdh3Δ npy1Δ about 44%.
+      The authors mark this contrast P < 0.001 in technical triplicates. The corresponding vector bars
+      are near 31% and 27%. The bracket compares the two PXN strains.
+  - reference_id: PMID:27208243
+    source_locator: PMC4936582, Results immediately following Figure 5 and Discussion on the proposed
+      AMP counter-substrate.
+    source_assertion: The authors propose that Npy1 consumes peroxisomal NADH and supplies AMP for exchange
+      with NAD⁺ through introduced PXN. They infer the difference in internal AMP between mutants. The
+      oxidation assay did not quantify that pool.
   knowledge_level: prediction
 - id: mdh3-nad-for-fox2
   subject: RHEA:21434
   predicate: provides_input_for
   object: RHEA:32712
-  description: Mdh3 could regenerate the NAD⁺ needed by Fox2 in another round of oxidation. Oleate oxidation
-    depends strongly on Mdh3 in intact cells. The experiments do not trace individual cofactor molecules
-    between the enzymes.
+  description: Mdh3 could regenerate NAD⁺ for Fox2. Reintroducing Mdh3 or expressing either foreign carrier
+    improved oxidation in mdh3Δ cells. The rescue experiments support a need for oxidized cofactor but
+    do not trace NAD⁺ from Mdh3 to Fox2.
   evidence:
   - &id033
     reference_id: RHEA:32712
@@ -12584,6 +12691,34 @@ mechanistic_edges:
   - *id012
   - *id024
   - *id025
+  - reference_id: PMID:27208243
+    source_locator: PMC4936582, Materials and Methods, BJ1991 derivatives and assay of fatty acid oxidation
+      in intact yeast.
+    source_assertion: The study used BJ1991 derivatives and replaced NPY1 in the mdh3 deletion background.
+      The assay measured trapped radiolabeled carbon dioxide from [1-¹⁴C]octanoate in oleate-grown yeast
+      relative to wild type. It did not measure NAD transport.
+  - reference_id: PMID:27208243
+    source_locator: PMC4936582, Results on complementation and Figure 4B–C, octanoate activity and the
+      separate oleate growth curves.
+    source_assertion: The mdh3 deletion retained 31% of wild-type octanoate oxidation. Reintroducing yeast
+      MDH3 gave 94% and expressing Arabidopsis PXN gave 73%. The authors report blocked oxidation in the
+      fox1 control.
+  - reference_id: PMID:27208243
+    source_locator: PMC4936582, Results immediately following Figure 5 and Discussion on the proposed
+      AMP counter-substrate.
+    source_assertion: The authors propose that Npy1 consumes peroxisomal NADH and supplies AMP for exchange
+      with NAD⁺ through introduced PXN. They infer the difference in internal AMP between mutants. The
+      oxidation assay did not quantify that pool.
+  - reference_id: PMID:37759694
+    source_locator: PMC10526880.1, Discussion comparing DhPmp47 with AtPXN.
+    source_assertion: The authors infer that DhPmp47 can support oxidation without Npy1 and suggest exchange
+      of NAD⁺ for NADH. The counter-substrate was not identified directly in the yeast oxidation assay.
+  - reference_id: PMID:37759694
+    source_locator: PMC10526880.1, Figure 4B, mdh3Δ gpd1Δ pair immediately below the mdh3Δ npy1Δ pair.
+      Table S2, BJ1991 derivatives on p. 7.
+    source_assertion: In the mdh3 gpd1 double deletion, the octanoate oxidation bars lie near 40 without
+      and 300 pmol per hour per million cells with DhPmp47. The table identifies this separate double
+      deletion by the gpd1::KanMX marker.
   knowledge_level: prediction
 - id: fox2-nadh-for-gpd1
   subject: RHEA:32712
@@ -16700,6 +16835,464 @@ mechanistic_edges:
       acid. The 340 nm trace monitors oxidation of the reductant. The assay did not compare the two
       4-position geometries.
   knowledge_level: prediction
+- id: npy1-hydrolyzes-nadh
+  subject: SGD:S000003035
+  predicate: catalyzes
+  object: RHEA:48869
+  description: Yeast Npy1 hydrolyzes free NADH to NMNH and AMP. This reaction consumes the reduced dinucleotide
+    without regenerating NAD⁺. The enzyme also accepts oxidized NAD, which yields a different nicotinamide
+    product.
+  evidence:
+  - reference_id: UniProtKB:P53164
+    source_locator: P53164.json, /primaryAccession, /organism/taxonId, /genes/0, /uniProtKBCrossReferences/17
+      and /references/3–4.
+    source_assertion: The reviewed S288C entry links NPY1 and YGL067W to SGD:S000003035. It cites both
+      yeast pyrophosphatase studies. The RNA hydrolase name describes a separate substrate.
+  - reference_id: UniProtKB:P53164
+    source_locator: P53164.json, /comments/1–3/reaction and /comments/3/reaction/reactionCrossReferences/0.
+    source_assertion: The free NADH reaction maps to RHEA:48868. Separate entries cover NAD⁺ hydrolysis
+      and RNA decapping. Only the reduced free dinucleotide yields reduced nicotinamide mononucleotide
+      in this comparison.
+  - reference_id: PMID:11361135
+    source_locator: Europe PMC MED 11361135, abstract, first two sentences on substrate and product
+      specificity.
+    source_assertion: The cloned yeast NPY1 gene encodes a diphosphatase that prefers NADH and produces
+      reduced nicotinamide mononucleotide (NMNH) and AMP. Oxidized NAD is another substrate.
+  - reference_id: PMID:11361135
+    source_locator: Europe PMC MED 11361135, abstract, ordered list of kinetic parameters.
+    source_assertion: For NADH and NAD⁺, respectively, the authors give apparent Michaelis constants
+      of 0.17 and 0.5 mM and turnover numbers of 1.5 and 0.6 per second. These parameters describe an
+      enzyme assay.
+  - reference_id: RHEA:48869
+    source_locator: Rhea 142 RDF, rh:48868 rh:directionalReaction rh:48869, rh:substrates rh:48868_L
+      and rh:products rh:48868_R.
+    source_assertion: The approved hydrolysis uses NADH and water to form reduced β-nicotinamide D-ribonucleotide,
+      AMP and two hydrons. Rhea specifies the chemical reaction independently of the enzyme and compartment.
+- id: npy1-peroxisomal-reporter
+  subject: SGD:S000003035
+  predicate: located_in
+  object: GO:0005777
+  description: The N-terminal GFP fusion localized to peroxisomes and colocalized with thiolase. Its
+    C-terminal SHL remained exposed. This experiment does not measure the location of each hydrolysis
+    event.
+  evidence:
+  - reference_id: UniProtKB:P53164
+    source_locator: P53164.json, /primaryAccession, /organism/taxonId, /genes/0, /uniProtKBCrossReferences/17
+      and /references/3–4.
+    source_assertion: The reviewed S288C entry links NPY1 and YGL067W to SGD:S000003035. It cites both
+      yeast pyrophosphatase studies. The RNA hydrolase name describes a separate substrate.
+  - reference_id: PMID:11361135
+    source_locator: Europe PMC MED 11361135, abstract, SHL sequence and localization experiments.
+    source_assertion: Npy1 fused to the C terminus of yeast-enhanced GFP localized to peroxisomes. Indirect
+      immunofluorescence showed colocalization with thiolase. The authors describe the terminal SHL
+      as a candidate targeting signal.
+  - reference_id: UniProtKB:P53164
+    source_locator: P53164.json, /comments/8/subcellularLocations/0 and /sequence/value.
+    source_assertion: The sequence ends in SHL. The peroxisome annotation cites PMID:11361135 and therefore
+      does not constitute a second localization experiment.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: Yeast-enhanced GFP at the N terminus of Npy1, retaining the native C terminus.
+    evidence:
+    - reference_id: PMID:11361135
+      source_locator: Europe PMC MED 11361135, abstract, SHL sequence and localization experiments.
+      source_assertion: Npy1 fused to the C terminus of yeast-enhanced GFP localized to peroxisomes.
+        Indirect immunofluorescence showed colocalization with thiolase. The authors describe the terminal
+        SHL as a candidate targeting signal.
+    - reference_id: UniProtKB:P53164
+      source_locator: P53164.json, /comments/8/subcellularLocations/0 and /sequence/value.
+      source_assertion: The sequence ends in SHL. The peroxisome annotation cites PMID:11361135 and
+        therefore does not constitute a second localization experiment.
+- id: npy1-magnesium
+  subject: SGD:S000003035
+  predicate: has_cofactor
+  object: CHEBI:18420
+  description: The purified recombinant yeast enzyme was activated by magnesium. The three-ion proposal
+    comes from homology. The experiment does not establish a physiological metal stoichiometry.
+  evidence:
+  - reference_id: UniProtKB:P53164
+    source_locator: P53164.json, /primaryAccession, /organism/taxonId, /genes/0, /uniProtKBCrossReferences/17
+      and /references/3–4.
+    source_assertion: The reviewed S288C entry links NPY1 and YGL067W to SGD:S000003035. It cites both
+      yeast pyrophosphatase studies. The RNA hydrolase name describes a separate substrate.
+  - reference_id: PMID:10873676
+    source_locator: Europe PMC MED 10873676, abstract, organism order, expression host and purified
+      enzymes.
+    source_assertion: The authors expressed yeast and nematode enzymes in E. coli. Magnesium and manganese
+      activated the purified proteins. The reported 30- to 50-fold activity preference for NADH over
+      NAD⁺ covers both enzymes and does not assign either endpoint to yeast.
+  - reference_id: UniProtKB:P53164
+    source_locator: P53164.json, /comments/4/cofactors/0 and /comments/4/note.
+    source_assertion: The magnesium annotation and the proposed count of three ions per subunit come
+      from similarity to Q9DCN1. They do not measure occupancy in yeast.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: Purified yeast enzyme expressed in E. coli. The paper also tested the nematode enzyme.
+      The reported activity range spans the two preparations.
+    evidence:
+    - reference_id: PMID:10873676
+      source_locator: Europe PMC MED 10873676, abstract, organism order, expression host and purified
+        enzymes.
+      source_assertion: The authors expressed yeast and nematode enzymes in E. coli. Magnesium and manganese
+        activated the purified proteins. The reported 30- to 50-fold activity preference for NADH over
+        NAD⁺ covers both enzymes and does not assign either endpoint to yeast.
+    - reference_id: UniProtKB:P53164
+      source_locator: P53164.json, /primaryAccession, /organism/taxonId, /genes/0, /uniProtKBCrossReferences/17
+        and /references/3–4.
+      source_assertion: The reviewed S288C entry links NPY1 and YGL067W to SGD:S000003035. It cites
+        both yeast pyrophosphatase studies. The RNA hydrolase name describes a separate substrate.
+- id: npy1-manganese
+  subject: SGD:S000003035
+  predicate: has_cofactor
+  object: CHEBI:29035
+  description: The purified recombinant yeast enzyme was activated by manganese. The abstract reports
+    activation with both divalent ions. It gives no basis for selecting a preferred metal in peroxisomes.
+  evidence:
+  - reference_id: UniProtKB:P53164
+    source_locator: P53164.json, /primaryAccession, /organism/taxonId, /genes/0, /uniProtKBCrossReferences/17
+      and /references/3–4.
+    source_assertion: The reviewed S288C entry links NPY1 and YGL067W to SGD:S000003035. It cites both
+      yeast pyrophosphatase studies. The RNA hydrolase name describes a separate substrate.
+  - reference_id: PMID:10873676
+    source_locator: Europe PMC MED 10873676, abstract, organism order, expression host and purified
+      enzymes.
+    source_assertion: The authors expressed yeast and nematode enzymes in E. coli. Magnesium and manganese
+      activated the purified proteins. The reported 30- to 50-fold activity preference for NADH over
+      NAD⁺ covers both enzymes and does not assign either endpoint to yeast.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: Purified yeast enzyme expressed in E. coli. The paper also tested the nematode enzyme.
+      The reported activity range spans the two preparations.
+    evidence:
+    - reference_id: PMID:10873676
+      source_locator: Europe PMC MED 10873676, abstract, organism order, expression host and purified
+        enzymes.
+      source_assertion: The authors expressed yeast and nematode enzymes in E. coli. Magnesium and manganese
+        activated the purified proteins. The reported 30- to 50-fold activity preference for NADH over
+        NAD⁺ covers both enzymes and does not assign either endpoint to yeast.
+    - reference_id: UniProtKB:P53164
+      source_locator: P53164.json, /primaryAccession, /organism/taxonId, /genes/0, /uniProtKBCrossReferences/17
+        and /references/3–4.
+      source_assertion: The reviewed S288C entry links NPY1 and YGL067W to SGD:S000003035. It cites
+        both yeast pyrophosphatase studies. The RNA hydrolase name describes a separate substrate.
+- id: npy1-has-input-57945
+  subject: RHEA:48869
+  predicate: has_input
+  object: CHEBI:57945
+  description: One NADH is cleaved. The kinetic comparison distinguishes free NADH from oxidized NAD.
+  evidence:
+  - reference_id: RHEA:48869
+    source_locator: Rhea 142 RDF, rh:48868 rh:directionalReaction rh:48869, rh:substrates rh:48868_L
+      and rh:products rh:48868_R.
+    source_assertion: The approved hydrolysis uses NADH and water to form reduced β-nicotinamide D-ribonucleotide,
+      AMP and two hydrons. Rhea specifies the chemical reaction independently of the enzyme and compartment.
+  - reference_id: RHEA:48869
+    source_locator: Rhea 142 RDF, rh:48868_L / rh:contains1 / rh:Participant_48868_compound_1650 / rh:compound
+      / rh:accession.
+    source_assertion: The substrates side of RHEA:48869 lists CHEBI:57945 with coefficient 1. Its formula
+      is C21H27N7O14P2 and its charge is -2.
+  - reference_id: UniProtKB:P53164
+    source_locator: P53164.json, /comments/1–3/reaction and /comments/3/reaction/reactionCrossReferences/0.
+    source_assertion: The free NADH reaction maps to RHEA:48868. Separate entries cover NAD⁺ hydrolysis
+      and RNA decapping. Only the reduced free dinucleotide yields reduced nicotinamide mononucleotide
+      in this comparison.
+  - reference_id: PMID:11361135
+    source_locator: Europe PMC MED 11361135, abstract, first two sentences on substrate and product
+      specificity.
+    source_assertion: The cloned yeast NPY1 gene encodes a diphosphatase that prefers NADH and produces
+      reduced nicotinamide mononucleotide (NMNH) and AMP. Oxidized NAD is another substrate.
+  - reference_id: PMID:11361135
+    source_locator: Europe PMC MED 11361135, abstract, ordered list of kinetic parameters.
+    source_assertion: For NADH and NAD⁺, respectively, the authors give apparent Michaelis constants
+      of 0.17 and 0.5 mM and turnover numbers of 1.5 and 0.6 per second. These parameters describe an
+      enzyme assay.
+  coefficient: 1
+- id: npy1-has-input-15377
+  subject: RHEA:48869
+  predicate: has_input
+  object: CHEBI:15377
+  description: One water molecule enters the hydrolysis equation. The coefficient comes from the balanced
+    reaction.
+  evidence:
+  - reference_id: RHEA:48869
+    source_locator: Rhea 142 RDF, rh:48868 rh:directionalReaction rh:48869, rh:substrates rh:48868_L
+      and rh:products rh:48868_R.
+    source_assertion: The approved hydrolysis uses NADH and water to form reduced β-nicotinamide D-ribonucleotide,
+      AMP and two hydrons. Rhea specifies the chemical reaction independently of the enzyme and compartment.
+  - reference_id: RHEA:48869
+    source_locator: Rhea 142 RDF, rh:48868_L / rh:contains1 / rh:Participant_48868_compound_1283 / rh:compound
+      / rh:accession.
+    source_assertion: The substrates side of RHEA:48869 lists CHEBI:15377 with coefficient 1. Its formula
+      is H2O and its charge is 0.
+  - reference_id: UniProtKB:P53164
+    source_locator: P53164.json, /comments/1–3/reaction and /comments/3/reaction/reactionCrossReferences/0.
+    source_assertion: The free NADH reaction maps to RHEA:48868. Separate entries cover NAD⁺ hydrolysis
+      and RNA decapping. Only the reduced free dinucleotide yields reduced nicotinamide mononucleotide
+      in this comparison.
+  - reference_id: PMID:11361135
+    source_locator: Europe PMC MED 11361135, abstract, first two sentences on substrate and product
+      specificity.
+    source_assertion: The cloned yeast NPY1 gene encodes a diphosphatase that prefers NADH and produces
+      reduced nicotinamide mononucleotide (NMNH) and AMP. Oxidized NAD is another substrate.
+  coefficient: 1
+- id: npy1-has-output-90832
+  subject: RHEA:48869
+  predicate: has_output
+  object: CHEBI:90832
+  description: The reduced nicotinamide product is NMNH. Hydrolysis of NAD⁺ instead produces oxidized
+    NMN.
+  evidence:
+  - reference_id: RHEA:48869
+    source_locator: Rhea 142 RDF, rh:48868 rh:directionalReaction rh:48869, rh:substrates rh:48868_L
+      and rh:products rh:48868_R.
+    source_assertion: The approved hydrolysis uses NADH and water to form reduced β-nicotinamide D-ribonucleotide,
+      AMP and two hydrons. Rhea specifies the chemical reaction independently of the enzyme and compartment.
+  - reference_id: RHEA:48869
+    source_locator: Rhea 142 RDF, rh:48868_R / rh:contains1 / rh:Participant_48868_compound_12247 /
+      rh:compound / rh:accession.
+    source_assertion: The products side of RHEA:48869 lists CHEBI:90832 with coefficient 1. Its formula
+      is C11H15N2O8P and its charge is -2.
+  - reference_id: UniProtKB:P53164
+    source_locator: P53164.json, /comments/1–3/reaction and /comments/3/reaction/reactionCrossReferences/0.
+    source_assertion: The free NADH reaction maps to RHEA:48868. Separate entries cover NAD⁺ hydrolysis
+      and RNA decapping. Only the reduced free dinucleotide yields reduced nicotinamide mononucleotide
+      in this comparison.
+  - reference_id: PMID:11361135
+    source_locator: Europe PMC MED 11361135, abstract, first two sentences on substrate and product
+      specificity.
+    source_assertion: The cloned yeast NPY1 gene encodes a diphosphatase that prefers NADH and produces
+      reduced nicotinamide mononucleotide (NMNH) and AMP. Oxidized NAD is another substrate.
+  coefficient: 1
+- id: npy1-has-output-456215
+  subject: RHEA:48869
+  predicate: has_output
+  object: CHEBI:456215
+  description: One AMP is released. Its proposed subsequent exchange for NAD⁺ involves the introduced
+    plant carrier.
+  evidence:
+  - reference_id: RHEA:48869
+    source_locator: Rhea 142 RDF, rh:48868 rh:directionalReaction rh:48869, rh:substrates rh:48868_L
+      and rh:products rh:48868_R.
+    source_assertion: The approved hydrolysis uses NADH and water to form reduced β-nicotinamide D-ribonucleotide,
+      AMP and two hydrons. Rhea specifies the chemical reaction independently of the enzyme and compartment.
+  - reference_id: RHEA:48869
+    source_locator: Rhea 142 RDF, rh:48868_R / rh:contains1 / rh:Participant_48868_compound_2590 / rh:compound
+      / rh:accession.
+    source_assertion: The products side of RHEA:48869 lists CHEBI:456215 with coefficient 1. Its formula
+      is C10H12N5O7P and its charge is -2.
+  - reference_id: UniProtKB:P53164
+    source_locator: P53164.json, /comments/1–3/reaction and /comments/3/reaction/reactionCrossReferences/0.
+    source_assertion: The free NADH reaction maps to RHEA:48868. Separate entries cover NAD⁺ hydrolysis
+      and RNA decapping. Only the reduced free dinucleotide yields reduced nicotinamide mononucleotide
+      in this comparison.
+  - reference_id: PMID:11361135
+    source_locator: Europe PMC MED 11361135, abstract, first two sentences on substrate and product
+      specificity.
+    source_assertion: The cloned yeast NPY1 gene encodes a diphosphatase that prefers NADH and produces
+      reduced nicotinamide mononucleotide (NMNH) and AMP. Oxidized NAD is another substrate.
+  - reference_id: PMID:27208243
+    source_locator: PMC4936582, Figure 3, middle group of bars and legend, initial uptake of labeled
+      AMP.
+    source_assertion: In liposomes containing yeast membranes with recombinant PXN-His, labeled AMP
+      entered against internal NAD at all three concentrations shown. This tests the reciprocal orientation
+      to the proposed NAD import. The experiment used a plant protein.
+  - reference_id: PMID:27208243
+    source_locator: PMC4936582, Results immediately following Figure 5 and Discussion on the proposed
+      AMP counter-substrate.
+    source_assertion: The authors propose that Npy1 consumes peroxisomal NADH and supplies AMP for exchange
+      with NAD⁺ through introduced PXN. They infer the difference in internal AMP between mutants. The
+      oxidation assay did not quantify that pool.
+  coefficient: 1
+- id: npy1-has-output-15378
+  subject: RHEA:48869
+  predicate: has_output
+  object: CHEBI:15378
+  description: Two hydrons balance the equation in the selected charge states. The coefficient describes
+    chemical balance and implies no proton movement across a membrane.
+  evidence:
+  - reference_id: RHEA:48869
+    source_locator: Rhea 142 RDF, rh:48868 rh:directionalReaction rh:48869, rh:substrates rh:48868_L
+      and rh:products rh:48868_R.
+    source_assertion: The approved hydrolysis uses NADH and water to form reduced β-nicotinamide D-ribonucleotide,
+      AMP and two hydrons. Rhea specifies the chemical reaction independently of the enzyme and compartment.
+  - reference_id: RHEA:48869
+    source_locator: Rhea 142 RDF, rh:48868_R / rh:contains2 / rh:Participant_48868_compound_3249 / rh:compound
+      / rh:accession.
+    source_assertion: The products side of RHEA:48869 lists CHEBI:15378 with coefficient 2. Its formula
+      is H and its charge is 1.
+  - reference_id: UniProtKB:P53164
+    source_locator: P53164.json, /comments/1–3/reaction and /comments/3/reaction/reactionCrossReferences/0.
+    source_assertion: The free NADH reaction maps to RHEA:48868. Separate entries cover NAD⁺ hydrolysis
+      and RNA decapping. Only the reduced free dinucleotide yields reduced nicotinamide mononucleotide
+      in this comparison.
+  - reference_id: PMID:11361135
+    source_locator: Europe PMC MED 11361135, abstract, first two sentences on substrate and product
+      specificity.
+    source_assertion: The cloned yeast NPY1 gene encodes a diphosphatase that prefers NADH and produces
+      reduced nicotinamide mononucleotide (NMNH) and AMP. Oxidized NAD is another substrate.
+  coefficient: 2
+- id: npy1-peroxisomal-hydrolysis
+  subject: RHEA:48869
+  predicate: occurs_in
+  object: GO:0005777
+  description: The reporter and the carrier comparison support peroxisomal NADH hydrolysis as a model.
+    The product assay did not resolve the reaction by compartment.
+  evidence:
+  - reference_id: PMID:11361135
+    source_locator: Europe PMC MED 11361135, abstract, SHL sequence and localization experiments.
+    source_assertion: Npy1 fused to the C terminus of yeast-enhanced GFP localized to peroxisomes. Indirect
+      immunofluorescence showed colocalization with thiolase. The authors describe the terminal SHL
+      as a candidate targeting signal.
+  - reference_id: UniProtKB:P53164
+    source_locator: P53164.json, /comments/8/subcellularLocations/0 and /sequence/value.
+    source_assertion: The sequence ends in SHL. The peroxisome annotation cites PMID:11361135 and therefore
+      does not constitute a second localization experiment.
+  - reference_id: PMID:11361135
+    source_locator: Europe PMC MED 11361135, abstract, first two sentences on substrate and product
+      specificity.
+    source_assertion: The cloned yeast NPY1 gene encodes a diphosphatase that prefers NADH and produces
+      reduced nicotinamide mononucleotide (NMNH) and AMP. Oxidized NAD is another substrate.
+  - reference_id: PMID:27208243
+    source_locator: PMC4936582, Materials and Methods, BJ1991 derivatives and assay of fatty acid oxidation
+      in intact yeast.
+    source_assertion: The study used BJ1991 derivatives and replaced NPY1 in the mdh3 deletion background.
+      The assay measured trapped radiolabeled carbon dioxide from [1-¹⁴C]octanoate in oleate-grown yeast
+      relative to wild type. It did not measure NAD transport.
+  - reference_id: PMID:27208243
+    source_locator: PMC4936582, Figure 5B, PXN bars joined by the bracket and vector controls. Read
+      against the 0–125% axis.
+    source_assertion: With PXN, mdh3Δ gave about 74% of wild-type oxidation and mdh3Δ npy1Δ about 44%.
+      The authors mark this contrast P < 0.001 in technical triplicates. The corresponding vector bars
+      are near 31% and 27%. The bracket compares the two PXN strains.
+  - reference_id: PMID:27208243
+    source_locator: PMC4936582, Results immediately following Figure 5 and Discussion on the proposed
+      AMP counter-substrate.
+    source_assertion: The authors propose that Npy1 consumes peroxisomal NADH and supplies AMP for exchange
+      with NAD⁺ through introduced PXN. They infer the difference in internal AMP between mutants. The
+      oxidation assay did not quantify that pool.
+  knowledge_level: prediction
+- id: fox2-nadh-for-npy1
+  subject: RHEA:32712
+  predicate: provides_input_for
+  object: RHEA:48869
+  description: Fox2 could supply NADH to Npy1 during fatty acid oxidation. The octanoate tracer followed
+    substrate carbon. It did not trace the cofactor or distinguish Fox2-derived NADH from other sources.
+  evidence:
+  - reference_id: RHEA:48869
+    source_locator: Rhea 142 RDF, rh:48868 rh:directionalReaction rh:48869, rh:substrates rh:48868_L
+      and rh:products rh:48868_R.
+    source_assertion: The approved hydrolysis uses NADH and water to form reduced β-nicotinamide D-ribonucleotide,
+      AMP and two hydrons. Rhea specifies the chemical reaction independently of the enzyme and compartment.
+  - reference_id: RHEA:48869
+    source_locator: Rhea 142 RDF, rh:48868_L / rh:contains1 / rh:Participant_48868_compound_1650 / rh:compound
+      / rh:accession.
+    source_assertion: The substrates side of RHEA:48869 lists CHEBI:57945 with coefficient 1. Its formula
+      is C21H27N7O14P2 and its charge is -2.
+  - reference_id: PMID:11361135
+    source_locator: Europe PMC MED 11361135, abstract, first two sentences on substrate and product
+      specificity.
+    source_assertion: The cloned yeast NPY1 gene encodes a diphosphatase that prefers NADH and produces
+      reduced nicotinamide mononucleotide (NMNH) and AMP. Oxidized NAD is another substrate.
+  - reference_id: PMID:11361135
+    source_locator: Europe PMC MED 11361135, abstract, SHL sequence and localization experiments.
+    source_assertion: Npy1 fused to the C terminus of yeast-enhanced GFP localized to peroxisomes. Indirect
+      immunofluorescence showed colocalization with thiolase. The authors describe the terminal SHL
+      as a candidate targeting signal.
+  - reference_id: PMID:27208243
+    source_locator: PMC4936582, Materials and Methods, BJ1991 derivatives and assay of fatty acid oxidation
+      in intact yeast.
+    source_assertion: The study used BJ1991 derivatives and replaced NPY1 in the mdh3 deletion background.
+      The assay measured trapped radiolabeled carbon dioxide from [1-¹⁴C]octanoate in oleate-grown yeast
+      relative to wild type. It did not measure NAD transport.
+  - reference_id: PMID:27208243
+    source_locator: PMC4936582, Results immediately following Figure 5 and Discussion on the proposed
+      AMP counter-substrate.
+    source_assertion: The authors propose that Npy1 consumes peroxisomal NADH and supplies AMP for exchange
+      with NAD⁺ through introduced PXN. They infer the difference in internal AMP between mutants. The
+      oxidation assay did not quantify that pool.
+  - reference_id: PMID:27208243
+    source_locator: PMC4936582, Figure 5B, PXN bars joined by the bracket and vector controls. Read
+      against the 0–125% axis.
+    source_assertion: With PXN, mdh3Δ gave about 74% of wild-type oxidation and mdh3Δ npy1Δ about 44%.
+      The authors mark this contrast P < 0.001 in technical triplicates. The corresponding vector bars
+      are near 31% and 27%. The bracket compares the two PXN strains.
+  - reference_id: RHEA:32712
+    source_assertion: The selected oriented equation assigns coefficient 1 to CHEBI:57945 on the products
+      side.
+    source_locator: http://rdf.rhea-db.org/32711_R / rh:contains1 / http://rdf.rhea-db.org/Participant_32711_compound_1650
+      / rh:compound
+  - reference_id: RHEA:32712
+    source_locator: Rhea 142 RDF, rh:32712 rh:substrates rh:32711_L and rh:products rh:32711_R. Master
+      rh:32711 rh:directionalReaction rh:32712.
+    source_assertion: The approved reaction uses master 32711 from side L to side R. Its equation is
+      a (3R)-3-hydroxyacyl-CoA + NAD(+) => a 3-oxoacyl-CoA + NADH + H(+).
+  - reference_id: PMID:1551874
+    source_locator: Figure 8 and legend, p. 6650, thick arrows I and II. Figure 2 and text on pp. 6647–6648.
+    source_assertion: The revised yeast peroxisomal scheme identifies hydratase 2 and D-specific dehydrogenase
+      as consecutive Fox2 activities. Full-length Fox2 terminates in SKL. The activity assays used purified
+      preparations.
+  knowledge_level: prediction
+- id: npy1-conditional-octanoate-response
+  subject: SGD:S000003035
+  predicate: regulates
+  object: GO:0019395
+  description: In yeast lacking Mdh3 and expressing Arabidopsis PXN, loss of Npy1 reduced relative octanoate
+    oxidation from about 74% to 44% of wild type. The single npy1 deletion retained about 96%. The response
+    to D. hansenii Pmp47 persisted without Npy1. The observed dependence is specific to the carrier
+    comparison.
+  evidence:
+  - reference_id: UniProtKB:P53164
+    source_locator: P53164.json, /primaryAccession, /organism/taxonId, /genes/0, /uniProtKBCrossReferences/17
+      and /references/3–4.
+    source_assertion: The reviewed S288C entry links NPY1 and YGL067W to SGD:S000003035. It cites both
+      yeast pyrophosphatase studies. The RNA hydrolase name describes a separate substrate.
+  - reference_id: PMID:27208243
+    source_locator: PMC4936582, Materials and Methods, BJ1991 derivatives and assay of fatty acid oxidation
+      in intact yeast.
+    source_assertion: The study used BJ1991 derivatives and replaced NPY1 in the mdh3 deletion background.
+      The assay measured trapped radiolabeled carbon dioxide from [1-¹⁴C]octanoate in oleate-grown yeast
+      relative to wild type. It did not measure NAD transport.
+  - reference_id: PMID:27208243
+    source_locator: PMC4936582, Figure 5B and accompanying Results on the npy1 single deletion.
+    source_assertion: The authors give relative octanoate oxidation of 96% for npy1Δ and 97% for npy1Δ
+      expressing PXN. The reference is wild type. Loss of Npy1 alone had little effect under these conditions.
+  - reference_id: PMID:27208243
+    source_locator: PMC4936582, Figure 5B, PXN bars joined by the bracket and vector controls. Read
+      against the 0–125% axis.
+    source_assertion: With PXN, mdh3Δ gave about 74% of wild-type oxidation and mdh3Δ npy1Δ about 44%.
+      The authors mark this contrast P < 0.001 in technical triplicates. The corresponding vector bars
+      are near 31% and 27%. The bracket compares the two PXN strains.
+  - reference_id: PMID:27208243
+    source_locator: PMC4936582, Figure 5A legend compared with Figure 5B and the plasmid description
+      in Methods.
+    source_assertion: The immunoblot legend labels both lanes 3 and 7 as npy1Δ expressing PXN. The activity
+      panel labels the double deletion separately. Lane 7 alone cannot verify expression in that strain.
+  - reference_id: PMID:27208243
+    source_locator: PMC4936582, Results immediately following Figure 5 and Discussion on the proposed
+      AMP counter-substrate.
+    source_assertion: The authors propose that Npy1 consumes peroxisomal NADH and supplies AMP for exchange
+      with NAD⁺ through introduced PXN. They infer the difference in internal AMP between mutants. The
+      oxidation assay did not quantify that pool.
+  - reference_id: PMID:37759694
+    source_locator: PMC10526880.1, Methods on S. cerevisiae strains, Figure 4B and Table S2, page 7
+      of the supplementary PDF.
+    source_assertion: The octanoate series used BJ1991 derivatives. Table S2 lists the mdh3 and npy1
+      double deletion with and without the D. hansenii PMP47 plasmid. The BY4741 growth test used another
+      strain series.
+  - reference_id: PMID:37759694
+    source_locator: PMC10526880.1, section 3.4 and Figure 4B, top two mdh3Δ npy1Δ bars below fox1Δ on
+      the 0–400 scale.
+    source_assertion: With [1-¹⁴C]octanoate, oxidation in the double deletion rose from about 46 to
+      295 pmol per hour per million cells with DhPmp47. The wild-type bar without the carrier is near
+      320. These are estimates from the plot, which reports means and standard deviations for n = 4.
+  - reference_id: PMID:37759694
+    source_locator: PMC10526880.1, Discussion comparing DhPmp47 with AtPXN.
+    source_assertion: The authors infer that DhPmp47 can support oxidation without Npy1 and suggest
+      exchange of NAD⁺ for NADH. The counter-substrate was not identified directly in the yeast oxidation
+      assay.
 reaction_mechanisms:
 - version: 1
   key: eci1-trans-3-proton-transfer
@@ -17154,6 +17747,15 @@ source_mappings:
   confidence: '1.0'
   source_pathway_id: gomodel:YeastPathways_YEAST-FAO-PWY
   source_element_id: '#/results/1826/uniProtKBCrossReferences/0'
+- subject_id: SGD:S000003035
+  subject_label: NPY1 Scer
+  predicate_id: skos:exactMatch
+  object_id: UniProtKB:P53164
+  object_label: NAD-capped RNA hydrolase NPY1
+  mapping_justification: semapv:UnspecifiedMatching
+  confidence: '1.0'
+  source_pathway_id: gomodel:YeastPathways_YEAST-FAO-PWY
+  source_element_id: P53164.json#/uniProtKBCrossReferences/17
 references:
 - id: gomodel:YeastPathways_YEAST-FAO-PWY
   title: 'SGD GO-CAM fatty acid oxidation pathway - imported from: Saccharomyces Genome Database'
@@ -18328,6 +18930,44 @@ references:
     footnote 1 and Synthesis of Substrates in the indexed publisher PDF. Used for C8 substrate nomenclature
     and preparation only.
   source_sha256: d687b4d56ab0a437383e8cc6be7bd049af64a2b9bebb4486bd45382022c552da
+- id: UniProtKB:P53164
+  title: Reviewed yeast Npy1, P53164
+  url: https://rest.uniprot.org/uniprotkb/P53164.json
+  source_version: UniProtKB entry 182, sequence 1. The JSON links NPY1 to YGL067W and the SGD identifier.
+  source_sha256: a7f261efd8cc6639106dfdb66d548a4519aa8719a5966dfb650ec41505b03353
+- id: PMID:11361135
+  title: The NADH diphosphatase encoded by the Saccharomyces cerevisiae NPY1 nudix hydrolase gene is
+    located in peroxisomes.
+  url: https://pubmed.ncbi.nlm.nih.gov/11361135/
+  source_version: Europe PMC MED record 11361135. The checksum covers the original JSON including the
+    indexed primary abstract. Only abstract-level claims were used.
+  source_sha256: 45e0c67da6475fc9fe8483408eb471e9e7e78c42db46f7a52e947fd26e709ccd
+- id: PMID:10873676
+  title: Cloning and characterization of the NADH pyrophosphatases from Caenorhabditis elegans and Saccharomyces
+    cerevisiae, members of a Nudix hydrolase subfamily.
+  url: https://pubmed.ncbi.nlm.nih.gov/10873676/
+  source_version: Europe PMC MED record 10873676. The checksum covers the original JSON including the
+    indexed primary abstract. Only abstract-level claims were used.
+  source_sha256: 3289d6f346d1dbae243147d7751788e187ccc685a1e264601e0d6590fcfecd32
+- id: PMID:27208243
+  title: The Peroxisomal NAD Carrier from Arabidopsis Imports NAD in Exchange with AMP
+  url: https://pubmed.ncbi.nlm.nih.gov/27208243/
+  source_version: PMC4936582, Plant Physiology 171 (2016). The digest covers the article HTML. Figures
+    3–5 were inspected as linked JPEGs, with individual checksums in the scientific review.
+  source_sha256: adca23ec0338967cb4bc5da0e63420a87d498bf473994a06967db568dc84a511
+- id: PMID:37759694
+  title: Peroxisomal NAD(H) Homeostasis in the Yeast Debaryomyces hansenii Depends on Two Redox Shuttles
+    and the NAD+ Carrier, Pmp47
+  url: https://pubmed.ncbi.nlm.nih.gov/37759694/
+  source_version: PMC10526880.1, article XML. Figure 4 and the supplement containing Table S2 were checked
+    separately. The graph uses the S. cerevisiae comparisons.
+  source_sha256: 46abb534ad0116b43f5c7edde94584b27326680b6e2c3abf914011604012f0ed
+- id: RHEA:48869
+  title: Rhea oriented reaction RHEA:48869
+  url: https://www.rhea-db.org/rhea/48869
+  source_version: Rhea release 142, 2026-09-02, compressed RDF. The hydrolytic direction runs from 48868_L
+    to 48868_R. Two hydrons balance the ChEBI species.
+  source_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
 curation_history:
 - timestamp: '2026-10-05T06:05:08Z'
   curator: Codex
