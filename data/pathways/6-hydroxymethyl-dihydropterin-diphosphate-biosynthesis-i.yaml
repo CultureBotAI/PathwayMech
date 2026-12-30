@@ -7,13 +7,13 @@ description: 'In Saccharomyces cerevisiae, loss of FOL2 eliminated detectable GT
   the yeast enzymes unresolved.
 
 
-  The S288C GO-CAM model proposes two hydrolyses through a monophosphate. Both iND750 and iMM904
-  include this route. They leave the first step without a gene and assign the second to GET3. The
-  yeast Get3 experiment measured ATP hydrolysis. The two proteins that GO-CAM assigns to phosphate
-  removal remain unnamed.
+  The S288C GO-CAM model proposes two hydrolyses through a monophosphate and leaves both proteins
+  unnamed. The iND750, iMM904 and Yeast9 models assign GET3 to the second step only. Yeast cells
+  contain a cytosolic pool of Get3. The enzyme assays measured ATP hydrolysis and leave its
+  proposed activity on the pterin phosphate ester unverified.
 
 
-  Both reconstructions also assign PHO8 to a single reaction, AKP1, that releases three
+  The iND750 and iMM904 models also assign PHO8 to a single reaction, AKP1, that releases three
   orthophosphates. The two-step route releases one diphosphate and one orthophosphate. Hydrolysis of
   that diphosphate accounts for the difference.
 
@@ -196,6 +196,12 @@ participants:
 - id: GO:0005759
   label: mitochondrial matrix
   category: cellular_component
+- id: Entrez:851458
+  label: GET3
+  category: gene
+- id: UniProtKB:Q12154
+  label: ATPase GET3
+  category: protein
 reactions:
 - id: gomodel:DIHYDRONEOPTERIN-MONO-P-DEPHOS-RXN
   label: 7,8-dihydroneopterin 3'-phosphate phosphomonoester hydrolysis
@@ -1589,10 +1595,21 @@ mechanistic_edges:
     source_assertion: The model releases diphosphate from the triphosphate in r_1744. This reaction has
       confidence 0 and no gene rule. The monophosphate s_0345 supplies r_0348, which assigns YDL100C to
       release of phosphate and free s_0343 in c.
-  description: GO-CAM leaves this protein unnamed. Yeast9, iND750 and iMM904 assign YDL100C (GET3, also
-    called ARR4) to the monophosphate step. Get3 hydrolyzed ATP alone and in a complex with Sbh1. Neither
-    the ATP assay nor recovery of a monophosphate standard demonstrates pterin turnover by Get3. One enzyme
-    could still perform both hydrolyses.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: Yeast9 v9.0.2 SBML, r_0348 and r_1744, notes, reactants, products and fbc gene product
+      associations.
+    source_assertion: The model assigns YDL100C to r_0348 with confidence level 2. Its reactants are s_0345
+      and water. The preceding r_1744 produces s_0345, has confidence level 0 and lacks a gene rule. These
+      levels describe model annotations.
+  - reference_id: RHEA:25306
+    source_locator: Rhea 142 RDF, master 25306, directional reaction 25308, status and equation. Compare
+      the participant with compound 5512.
+    source_assertion: Direction 25308 consumes water and 7,8-dihydroneopterin 3′-phosphate and releases
+      dihydroneopterin and phosphate. Cleavage of this ester differs from removal of the terminal phosphate
+      of ATP.
+  description: GO-CAM identifies this controller only as a protein. The separate GET3 prediction comes
+    from metabolic models. It does not resolve the identity of this instance or establish whether one
+    enzyme performs both hydrolyses.
   knowledge_level: prediction
 - id: edge-022
   subject: gomodel:DIHYDRONEOPTERIN-MONO-P-DEPHOS-RXN
@@ -2409,9 +2426,26 @@ mechanistic_edges:
     source_assertion: DNMPPA produces one dhnpt_c. The forward direction of DHNPTtm converts that pool
       to dhnpt_m, which DHNPAm consumes. The phosphatase and aldolase have zero lower bounds. Only the
       transport reaction in this sequence is reversible.
-  description: GO-CAM, iND750 and iMM904 place monophosphate hydrolysis in the cytosol. Yeast9 assigns
-    it to the cytoplasmic pool feeding the proposed transport step. Neither the Get3 gene rule nor the
-    locations proposed for different forms of Pho8 establish the reaction site.
+  - reference_id: DOI:10.1038/s41467-025-66946-8
+    source_locator: Supplementary Data 1, sheet A row 3641, A–C and sheet B row 4047, A–G and M.
+    source_assertion: Q12154 is GET3, YDL100C. The mean cytosolic fraction was 0.6683 with a standard
+      deviation of 0.0157 across six maps. The mean noncytosolic fraction was 0.3317. The reference annotation
+      was ambiguous.
+  - reference_id: PMID:41330938
+    source_locator: Results on steady-state maps and Figure 1. Methods on yeast strains, cytosolic pool
+      analysis and compartment classification.
+    source_assertion: The six unperturbed maps came from three pairs of measurements in W303-derived yeast.
+      The pool estimate includes the final supernatant. The classifier compares six organelle fractions
+      and excludes that supernatant. A high ER score can therefore coexist with substantial cytosolic
+      recovery.
+  - reference_id: PMID:25242142
+    source_locator: Figure 6A, page 124, upper row of the get3 deletion panel and corresponding Results.
+    source_assertion: Wild-type GFP-tagged Get3 showed diffuse cytosolic fluorescence in the 30 °C control.
+      Foci appeared after four hours at 37 °C with 1 mM copper sulfate. Temperature and copper exposure
+      changed together.
+  description: GO-CAM and the metabolic models place monophosphate hydrolysis in the cytosol. Fractionation
+    and microscopy support a cytosolic pool of Get3. Neither experiment followed dihydroneopterin 3′-phosphate
+    or located its hydrolysis.
   knowledge_level: prediction
 - id: edge-033
   subject: gomodel:GTP-CYCLOHYDRO-I-RXN
@@ -6994,6 +7028,133 @@ mechanistic_edges:
         AUG and a second AUG at Met20. Initiation profiles varied by condition. The Fol1-GFP blot did
         not separate the three products by size.
       assay_taxon: NCBITaxon:4932
+- id: get3-reference-product
+  subject: Entrez:851458
+  predicate: encodes
+  object: UniProtKB:Q12154
+  description: The S288C GET3 locus encodes the reviewed protein Q12154. The paired RefSeq identifiers
+    distinguish this product from other protein links in the gene record.
+  evidence:
+  - reference_id: Entrez:851458
+    source_locator: Entrezgene_track-info, Entrezgene_source, Gene-ref_locus, Gene-ref_locus-tag, Gene-ref_syn,
+      SGD Dbtag and the nested RefSeq Gene-commentary accessions and versions.
+    source_assertion: Gene 851458 in S288C (taxon 559292) is GET3, alias ARR4, locus YDL100C and SGD
+      S000002258. The transcript NM_001180159.1 links to NP_010183.1. Several Swiss-Prot identifiers
+      appear in the record.
+  - reference_id: UniProtKB:Q12154
+    source_locator: 'Reviewed entry 212, #/genes/0, #/organism/taxonId, #/sequence/length and #/uniProtKBCrossReferences
+      at indices 5, 42 and 45.'
+    source_assertion: The 354-residue S288C entry Q12154 names GET3, ARR4 and YDL100C. It links GeneID
+      851458 and SGD S000002258 to the same RefSeq pair, NP_010183.1 and NM_001180159.1.
+  - reference_id: BiGG:iND750
+    source_locator: '#/genes/239, #/reactions/664 and 665, #/metabolites/658 and #/reactions/487.'
+    source_assertion: YDL100C maps to GET3 and GeneID 851458. The model assigns it to DNMPPA, which
+      consumes dhpmp_c and water and releases dhnpt_c and phosphate. The substrate links to CHEBI:58762.
+      DNTPPA lacks a gene rule. AKP1 has a different rule, YDR481C.
+- id: get3-cytosolic-pool
+  subject: UniProtKB:Q12154
+  predicate: located_in
+  object: GO:0005829
+  description: Yeast fractionation recovered about two thirds of Get3 in the cytosolic fraction. The
+    ER assignment concerns the distribution among organelle fractions. A separate GFP experiment also
+    detected a diffuse pool in control cells.
+  evidence:
+  - reference_id: UniProtKB:Q12154
+    source_locator: 'Reviewed entry 212, #/genes/0, #/organism/taxonId, #/sequence/length and #/uniProtKBCrossReferences
+      at indices 5, 42 and 45.'
+    source_assertion: The 354-residue S288C entry Q12154 names GET3, ARR4 and YDL100C. It links GeneID
+      851458 and SGD S000002258 to the same RefSeq pair, NP_010183.1 and NM_001180159.1.
+  - reference_id: DOI:10.1038/s41467-025-66946-8
+    source_locator: Supplementary Data 1, sheet A row 3641, A–C and sheet B row 4047, A–G and M.
+    source_assertion: Q12154 is GET3, YDL100C. The mean cytosolic fraction was 0.6683 with a standard
+      deviation of 0.0157 across six maps. The mean noncytosolic fraction was 0.3317. The reference
+      annotation was ambiguous.
+  - reference_id: DOI:10.1038/s41467-025-66946-8
+    source_locator: Supplementary Data 1, sheet C row 595 and sheet F row 54, A–F.
+    source_assertion: Both tables list Q12154 with an ER assignment in the very high confidence category.
+      Sheet F repeats the prediction. The two entries describe one analysis.
+  - reference_id: PMID:41330938
+    source_locator: Results on steady-state maps and Figure 1. Methods on yeast strains, cytosolic pool
+      analysis and compartment classification.
+    source_assertion: The six unperturbed maps came from three pairs of measurements in W303-derived
+      yeast. The pool estimate includes the final supernatant. The classifier compares six organelle
+      fractions and excludes that supernatant. A high ER score can therefore coexist with substantial
+      cytosolic recovery.
+  - reference_id: PMID:25242142
+    source_locator: Figure 6A, page 124, upper row of the get3 deletion panel and corresponding Results.
+    source_assertion: Wild-type GFP-tagged Get3 showed diffuse cytosolic fluorescence in the 30 °C control.
+      Foci appeared after four hours at 37 °C with 1 mM copper sulfate. Temperature and copper exposure
+      changed together.
+  - reference_id: PMID:25242142
+    source_locator: Figure 6B, page 124, upper row of the get1 get2 get3 deletion panel. Compare Figure
+      6A and the surrounding Results.
+    source_assertion: In the strain also lacking Get1 and Get2, the wild-type reporter showed foci even
+      in the control. The paper uses both GFP-Get3 and Get3-GFP in the text. The images do not establish
+      an exact fusion junction or catalytic activity.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: The microscopy comparison used GFP-tagged wild-type Get3 in a get3 deletion strain
+      and in a strain also lacking Get1 and Get2. The tag position is uncertain. The separate fractionation
+      study measured Q12154 in W303-derived cells.
+    evidence:
+    - reference_id: PMID:25242142
+      source_locator: Figure 6A, page 124, upper row of the get3 deletion panel and corresponding Results.
+      source_assertion: Wild-type GFP-tagged Get3 showed diffuse cytosolic fluorescence in the 30 °C
+        control. Foci appeared after four hours at 37 °C with 1 mM copper sulfate. Temperature and copper
+        exposure changed together.
+    - reference_id: PMID:25242142
+      source_locator: Figure 6B, page 124, upper row of the get1 get2 get3 deletion panel. Compare Figure
+        6A and the surrounding Results.
+      source_assertion: In the strain also lacking Get1 and Get2, the wild-type reporter showed foci
+        even in the control. The paper uses both GFP-Get3 and Get3-GFP in the text. The images do not
+        establish an exact fusion junction or catalytic activity.
+- id: get3-predicted-monophosphate-hydrolysis
+  subject: UniProtKB:Q12154
+  predicate: enables
+  object: gomodel:DIHYDRONEOPTERIN-MONO-P-DEPHOS-RXN
+  description: Three metabolic models assign GET3 to removal of the remaining phosphate ester from 7,8-dihydroneopterin
+    3′-phosphate. The shared gene rule is a prediction. The Get3 assays measured ATP hydrolysis. They
+    leave pterin turnover unresolved.
+  evidence:
+  - reference_id: BiGG:iND750
+    source_locator: '#/genes/239, #/reactions/664 and 665, #/metabolites/658 and #/reactions/487.'
+    source_assertion: YDL100C maps to GET3 and GeneID 851458. The model assigns it to DNMPPA, which
+      consumes dhpmp_c and water and releases dhnpt_c and phosphate. The substrate links to CHEBI:58762.
+      DNTPPA lacks a gene rule. AKP1 has a different rule, YDR481C.
+  - reference_id: BiGG:iMM904
+    source_locator: '#/genes/126, #/reactions/396 and 397, #/metabolites/412 and #/reactions/73.'
+    source_assertion: DNMPPA assigns YDL100C to the same forward reaction with the same four cytosolic
+      metabolites. The substrate has charge −2. The reaction links to Rhea 25306 through 25309. The
+      gene rule concerns only the monophosphate step.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: Yeast9 v9.0.2 SBML, r_0348 and r_1744, notes, reactants, products and fbc gene product
+      associations.
+    source_assertion: The model assigns YDL100C to r_0348 with confidence level 2. Its reactants are
+      s_0345 and water. The preceding r_1744 produces s_0345, has confidence level 0 and lacks a gene
+      rule. These levels describe model annotations.
+  - reference_id: UniProtKB:Q12154
+    source_locator: 'Reviewed entry 212, #/genes/0, #/organism/taxonId, #/sequence/length and #/uniProtKBCrossReferences
+      at indices 5, 42 and 45.'
+    source_assertion: The 354-residue S288C entry Q12154 names GET3, ARR4 and YDL100C. It links GeneID
+      851458 and SGD S000002258 to the same RefSeq pair, NP_010183.1 and NM_001180159.1.
+  - reference_id: RHEA:25306
+    source_locator: Rhea 142 RDF, master 25306, directional reaction 25308, status and equation. Compare
+      the participant with compound 5512.
+    source_assertion: Direction 25308 consumes water and 7,8-dihydroneopterin 3′-phosphate and releases
+      dihydroneopterin and phosphate. Cleavage of this ester differs from removal of the terminal phosphate
+      of ATP.
+  - reference_id: PMID:23610396
+    source_locator: PMC3651441, ATPase Assays, Figures 2 and 5 and the Get3/Sbh1 kinetic comparisons.
+    source_assertion: The ATPase assay used ATP labeled on the terminal phosphate. The investigators
+      separated products by thin-layer chromatography and quantified the radiolabel by autoradiography.
+      The comparisons of yeast Get3 with and without Sbh1 did not test the pterin ester.
+  - reference_id: PMID:25242142
+    source_locator: Figure 2A and 2C, page 119, and Experimental Procedures, ATPase activity.
+    source_assertion: The coupled assay measured ATPase activity. Relative to reduced Get3, the oxidized
+      preparation retained less than 10% activity. After treatment with DTT, zinc and MgATP the bar
+      reached about 60%. These are estimates from the figure and concern ATP alone.
+  knowledge_level: prediction
 source_mappings:
 - subject_id: SGD:S000003499
   subject_label: FOL2 Scer
@@ -7631,6 +7792,20 @@ references:
   source_version: SGD S000276938, 32710835.zip. The checksum covers the original archive. Figures S1–S9
     are in mmc1.pdf. Tables S2–S5 are in mmc3.xlsx through mmc6.xlsx.
   source_sha256: 74260429c5e7ed60da9610eef765dab4afade4884c6c645ebcc47c0150365de9
+- id: Entrez:851458
+  title: NCBI Gene 851458, GET3 in Saccharomyces cerevisiae S288C
+  url: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=gene&id=851458&rettype=xml
+  source_version: NCBI Gene XML retrieved on 2026-12-30. The record gives 2026-12-12 as the update date.
+    The locus is YDL100C. The status field is absent.
+  source_sha256: 4b00117b1cef4c313604539c64f0e525ee60171f7a50629411adada193f6ffbd
+- id: PMID:25242142
+  title: The Protein Targeting Factor Get3 Functions as ATP-Independent Chaperone under Oxidative Stress
+    Conditions
+  url: https://pubmed.ncbi.nlm.nih.gov/25242142/
+  source_version: Voth et al. (2014), Molecular Cell 56, 116–127. The checksum covers the journal PDF
+    from the Max Planck repository, item 2076348_5, file 2076350. Figures 2 and 6 on pages 119 and 124.
+    The author manuscript PMC4204210.1 reports the same study.
+  source_sha256: 2a0e99dcdf5a54a3dadf2e570de426d23f49cdf80d99cf1192db7122f41d7f05
 curation_history:
 - timestamp: '2026-10-05T06:05:08Z'
   curator: Codex
