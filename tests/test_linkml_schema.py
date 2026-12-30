@@ -52,6 +52,19 @@ def _edge(r: dict) -> dict:
     return r["mechanistic_edges"][0]
 
 
+def test_python_edge_knowledge_level(record):
+    raw = copy.deepcopy(record)
+    _edge(raw).pop("knowledge_level", None)
+    validate_record(raw)
+    for level in ("knowledge_assertion", "prediction"):
+        _edge(raw)["knowledge_level"] = level
+        validate_record(raw)
+    for invalid in (None, "uncertain"):
+        _edge(raw)["knowledge_level"] = invalid
+        with pytest.raises(ValidationError, match="knowledge_level"):
+            validate_record(raw)
+
+
 def _evidence(r: dict) -> dict:
     return _edge(r)["evidence"][0]
 

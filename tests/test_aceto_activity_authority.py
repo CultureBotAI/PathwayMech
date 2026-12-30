@@ -17,6 +17,7 @@ from pathwaymech.biocyc_aceto_activity import (
     FIELD,
     aceto_activity_metadata,
     aceto_activity_term,
+    validate_aceto_activity_assertions,
     validate_aceto_activity_metadata,
 )
 from pathwaymech.identifiers import _load_authority, identifier_errors
@@ -24,6 +25,17 @@ from scripts.build_source_identifier_snapshot import build_snapshot
 
 FIXTURES = Path(__file__).parent / "fixtures/ecocyc_activity_authority"
 ENTRIES = json.loads((FIXTURES / "manifest.json").read_text())
+
+
+@pytest.mark.parametrize("prefix", [
+    "https://ecocyc.org/gene?id=",
+    "https://www.ecocyc.org/gene?id=",
+    "https://bf2i-artsymbiocyc.insa-lyon.fr/getxml?ECOLI%3A",
+])
+def test_untyped_activity_request_without_selected_term(prefix):
+    source = {"url": prefix + "ACETOACETYL-COA-TRANSFER-ENZRXN"}
+    with pytest.raises(ValueError, match="typed owner"):
+        validate_aceto_activity_assertions({"unselected": source}, [])
 
 
 def stage(tmp_path, index):

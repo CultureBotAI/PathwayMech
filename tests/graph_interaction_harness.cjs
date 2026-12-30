@@ -74,6 +74,7 @@ function fixture({missingSection = false, missingSvg = false, width = 1000, qual
     return Object.values(buttons);
   };
   const picker = new Element(), status = new Element();
+  status.textContent = '4 nodes · 5 directed edges · 2 predictions';
   Object.defineProperty(status, 'innerHTML', {
     set() { throw new Error('Status must display labels as plain text, never HTML'); },
   });
@@ -113,7 +114,7 @@ function select(f, id) { f.picker.value = id; f.picker.emit('change'); }
 function selected(f) { return f.nodes.filter(n => n.classList.contains('graph-selected')); }
 function countSummary(f) {
   assert.match(f.status.textContent, /4 nodes/);
-  assert.match(f.status.textContent, /5 relationships/);
+  assert.match(f.status.textContent, /5 directed edges · 2 predictions/);
 }
 function noSelection(f) {
   assert.equal(selected(f).length, 0);

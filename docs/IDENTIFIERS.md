@@ -279,7 +279,8 @@ directly instead of using that legacy free-text scope.
 
 `ncbi-entrezgene-xml` supplies `Entrez` gene symbols from a single original NCBI
 EFetch XML response. Its official HTTPS URL must request one positive numeric
-ID with `db=gene` and `rettype=xml`; the direct Gene-track ID must agree. A single
+ID with `db=gene` and exactly one of `rettype=xml` or `retmode=xml`. The direct
+Gene-track ID must agree. A single
 direct Gene-ref supplies the canonical locus symbol, explicit native synonyms
 and locus tag. Nested homologs, protein products and external database links do
 not become gene aliases or independent authorities. A formal nomenclature symbol,

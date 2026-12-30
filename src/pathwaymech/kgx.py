@@ -29,10 +29,10 @@ EDGE_COLUMNS = (
     "agent_type",
     "source_records",
     "description",
-    "coefficient",
     "evidence",
     "reference_metadata",
     "endpoint_qualifiers",
+    "coefficient",
 )
 
 LOCAL_PREDICATE_CURIES = {
@@ -129,10 +129,10 @@ class KgxEdge:
     agent_type: str = "manual_validation_of_automated_agent"
     source_records: str = ""
     description: str = ""
-    coefficient: int | None = None
     evidence: str = ""
     reference_metadata: str = ""
     endpoint_qualifiers: str = ""
+    coefficient: int | None = None
 
 
 def kgx_nodes(records: list[PathwayRecord]) -> list[KgxNode]:

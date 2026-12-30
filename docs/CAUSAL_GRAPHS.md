@@ -259,7 +259,8 @@ assertions must not render as block quotations.
 KGX edges include the native positive integer `coefficient` when declared.
 An empty cell means the record does not specify a coefficient; it does not
 imply one. Both CLI exports and page downloads preserve this field without
-changing edge identities.
+changing edge identities. The new column follows `endpoint_qualifiers` to preserve
+existing column positions. It changes the header, TSV bytes and download checksum.
 
 KGX edges preserve the complete evidence array and cited reference metadata as
 JSON, alongside the edge description. This retains alternative-cofactor notes,

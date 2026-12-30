@@ -1467,9 +1467,9 @@ def _ncbi_gene_record(path: Path, url: str) -> tuple[tuple[str, str, list[str]],
         or request.fragment
         or any(char.isspace() for char in url)
         or len(fields) != 3
-        or set(query) != {"db", "id", "rettype"}
+        or set(query) not in ({"db", "id", "rettype"}, {"db", "id", "retmode"})
         or query.get("db") != "gene"
-        or query.get("rettype") != "xml"
+        or query.get("rettype", query.get("retmode")) != "xml"
         or not re.fullmatch(r"[1-9][0-9]*", query.get("id", ""))
     ):
         raise ValueError("NCBI Gene source requires one exact official gene EFetch XML request")
@@ -2061,6 +2061,9 @@ def build_snapshot(manifest: Path, records: Path, cache_dir: Path) -> dict[str, 
                 ],
             )
         elif entry["kind"] in ACETO_ACTIVITY_KINDS:
+            ecocyc_versions.add(entry["version"])
+            if len(ecocyc_versions) != 1:
+                raise ValueError("conflicting EcoCyc native PGDB versions")
             metadata = aceto_activity_sources[entry_index]
             identifier, typed_term = aceto_activity_term(metadata, key)
             parsed_terms = [(identifier, typed_term["label"], typed_term["synonyms"])]

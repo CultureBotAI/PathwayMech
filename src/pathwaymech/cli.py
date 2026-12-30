@@ -2420,9 +2420,11 @@ def _record_page(record: object, source_path: str | None = None,
     rows = []
     for edge_number, edge in enumerate(record.mechanistic_edges, 1):
         description = html.escape(edge.get("description", ""))
-        if "knowledge_level" in edge:
-            level = html.escape(edge["knowledge_level"].replace("_", " ").capitalize())
-            description = f'<strong class="mechanism-status">{level}</strong> {description}'
+        predicate = html.escape(edge["predicate"])
+        if "coefficient" in edge:
+            predicate += " × " + html.escape(str(edge["coefficient"]))
+        if edge.get("knowledge_level") == "prediction":
+            description = f'<strong class="mechanism-status">Prediction</strong> {description}'
         for mechanism in getattr(record, "reaction_mechanisms", []):
             if (mechanism["relation_to_source"] == "alternative_interpretation"
                     and mechanism["source_reaction_id"] in {edge["subject"], edge["object"]}):
@@ -2432,7 +2434,7 @@ def _record_page(record: object, source_path: str | None = None,
                                 'and its unresolved or revised differences.</a>')
         rows.append(f'<tr id="mechanism-edge-{edge_number}">'
                     f"<td>{endpoint(edge['subject'], edge, edge_number, 'subject')}</td>"
-                    f"<td>{html.escape(edge['predicate'])}<p>{description}</p></td>"
+                    f"<td>{predicate}<p>{description}</p></td>"
                     f"<td>{endpoint(edge['object'], edge, edge_number, 'object')}</td>"
                     f"<td><ul>{citations_html(edge.get('evidence', []))}</ul></td></tr>")
     edges = ('<div class="table-scroll" role="region" tabindex="0" '
