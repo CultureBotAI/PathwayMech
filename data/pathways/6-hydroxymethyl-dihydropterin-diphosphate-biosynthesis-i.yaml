@@ -18,6 +18,18 @@ description: 'In Saccharomyces cerevisiae, loss of FOL2 eliminated detectable GT
   that diphosphate accounts for the difference.
 
 
+  If the first cleavage releases free diphosphate, cytosolic Ipp1 could hydrolyze it. The yeast
+  enzyme converts one diphosphate and one water to two orthophosphates. In a single turnover with
+  oxygen-18 water, only one product phosphate acquired the label. The assay used free diphosphate.
+  It did not test cleavage of a pterin phosphate.
+
+
+  In all three models, adding Ipp1 hydrolysis to the two proposed pterin reactions reproduces the
+  net reaction assigned to Pho8. The monophosphate and diphosphate cancel. Measuring only the final
+  phosphate yield cannot distinguish these routes. Many other reactions also supply or consume free
+  diphosphate.
+
+
   External folates can bypass the requirement for Fol2. On medium containing folinic acid, W303
   cells lacking both FOL2 and OPT1 grew poorly compared with cells lacking only FOL2. This
   comparison tests access to supplied folate and leaves the endogenous phosphate-removal steps
@@ -202,6 +214,9 @@ participants:
 - id: UniProtKB:Q12154
   label: ATPase GET3
   category: protein
+- id: UniProtKB:P00817
+  label: Inorganic pyrophosphatase
+  category: protein
 reactions:
 - id: gomodel:DIHYDRONEOPTERIN-MONO-P-DEPHOS-RXN
   label: 7,8-dihydroneopterin 3'-phosphate phosphomonoester hydrolysis
@@ -229,6 +244,10 @@ reactions:
   label: Dhnpt mitochondrial transport
   category: molecular_activity
   direction: reversible
+- id: RHEA:24577
+  label: diphosphate + H2O => 2 phosphate + H(+)
+  category: molecular_activity
+  direction: left_to_right
 mechanistic_edges:
 - id: edge-001
   subject: gomodel:H2PTERIDINEPYROPHOSPHOKIN-RXN
@@ -415,10 +434,31 @@ mechanistic_edges:
       The two Rhea hydrolyses together release one diphosphate, one phosphate and one proton with two waters
       consumed. The difference balances as diphosphate hydrolysis. Neither representation measures a yeast
       product spectrum.
+  - reference_id: BiGG:iND750
+    source_locator: Zero-based reactions 487, 664, 665, 1089 and 1090 and gene 558.
+    source_assertion: DNTPPA releases ppi_c and dhpmp_c. DNMPPA consumes dhpmp_c. PPA, assigned to YBR011C
+      (IPP1), consumes ppi_c and water and releases two pi_c and one h_c. Adding these three reactions
+      reproduces AKP1 exactly. PPAm uses mitochondrial metabolites.
+  - reference_id: BiGG:iMM904
+    source_locator: Zero-based reactions 73, 396, 397, 1319 and 1320 and gene 648.
+    source_assertion: DNTPPA releases ppi_c and dhpmp_c. DNMPPA consumes dhpmp_c. PPA, assigned to YBR011C
+      (IPP1), consumes ppi_c and water and releases two pi_c and one h_c. Adding these three reactions
+      reproduces AKP1 exactly. PPAm uses mitochondrial metabolites.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: Yeast-GEM v9.0.2 SBML, r_0188, r_0348, r_0568 and r_1744, species references and gene
+      associations.
+    source_assertion: The sum of r_1744, r_0348 and r_0568 equals r_0188. The first row lacks a gene.
+      The next two name YDL100C and YBR011C. Only the net row names YDR481C. All four use the cytoplasmic
+      compartment.
+  - reference_id: RHEA:24577
+    source_locator: Rhea 142, 24576 directionalReaction 24577, substrates 24576_L, contains1, compounds
+      2106 and 1283.
+    source_assertion: The substrate side contains one diphosphate(3−), CHEBI:33019, and one water, CHEBI:15377.
+      The hydrolysis consumes free diphosphate without a pterin moiety.
   coefficient: 1
   description: The first modeled cleavage releases one diphosphate. Its trianion balances the equation
-    in place of the imported neutral acid. The yeast extract study did not measure diphosphate
-    release.
+    in place of the imported neutral acid. Ipp1 could consume this product. The extract study did not
+    measure its release or identify its fate.
 - id: edge-004
   subject: gomodel:H2NEOPTERINP3PYROPHOSPHOHYDRO-RXN
   predicate: provides_input_for
@@ -544,9 +584,25 @@ mechanistic_edges:
     source_assertion: The coefficient of dhpmp_c is +1 in DNTPPA and −1 in DNMPPA. The other phosphorus
       product of DNTPPA is ppi_c. DNMPPA releases pi_c. No coefficient here distinguishes one bifunctional
       phosphatase from two enzymes.
-  description: In iND750 and iMM904, DNTPPA produces the same linear 3′-monophosphate that DNMPPA consumes.
-    The yeast extract experiment cannot establish this intermediate. The cyclic monophosphate formed during
-    alkaline treatment has different connectivity.
+  - reference_id: BiGG:iND750
+    source_locator: All reactions containing ppi_c or dhpmp_c, including ORPT at zero-based index 323.
+    source_assertion: Only DNTPPA and DNMPPA contain dhpmp_c. In contrast, 71 reactions contain ppi_c.
+      Both PPA and the displayed orientation of reversible ORPT consume this diphosphate. An entry in
+      this pool does not establish a unique source or sink.
+  - reference_id: BiGG:iMM904
+    source_locator: All reactions containing ppi_c or dhpmp_c, including ORPT at zero-based index 1243.
+    source_assertion: Only DNTPPA and DNMPPA contain dhpmp_c. In contrast, 73 reactions contain ppi_c.
+      Both PPA and the displayed orientation of reversible ORPT consume this diphosphate. An entry in
+      this pool does not establish a unique source or sink.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: Yeast-GEM v9.0.2 SBML, r_0188, r_0348, r_0568 and r_1744, species references and gene
+      associations.
+    source_assertion: The sum of r_1744, r_0348 and r_0568 equals r_0188. The first row lacks a gene.
+      The next two name YDL100C and YBR011C. Only the net row names YDR481C. All four use the cytoplasmic
+      compartment.
+  description: In both BiGG models only DNTPPA produces the linear 3′-monophosphate and only DNMPPA consumes
+    it. Their fluxes must therefore match at steady state. The yeast extract assay leaves this intermediate
+    unverified. The cyclic product of alkaline treatment has different connectivity.
   knowledge_level: prediction
 - id: edge-005
   subject: gomodel:GTP-CYCLOHYDRO-I-RXN
@@ -1650,9 +1706,24 @@ mechanistic_edges:
       The two Rhea hydrolyses together release one diphosphate, one phosphate and one proton with two waters
       consumed. The difference balances as diphosphate hydrolysis. Neither representation measures a yeast
       product spectrum.
+  - reference_id: BiGG:iND750
+    source_locator: Zero-based reactions 487, 664, 665, 1089 and 1090 and gene 558.
+    source_assertion: DNTPPA releases ppi_c and dhpmp_c. DNMPPA consumes dhpmp_c. PPA, assigned to YBR011C
+      (IPP1), consumes ppi_c and water and releases two pi_c and one h_c. Adding these three reactions
+      reproduces AKP1 exactly. PPAm uses mitochondrial metabolites.
+  - reference_id: BiGG:iMM904
+    source_locator: Zero-based reactions 73, 396, 397, 1319 and 1320 and gene 648.
+    source_assertion: DNTPPA releases ppi_c and dhpmp_c. DNMPPA consumes dhpmp_c. PPA, assigned to YBR011C
+      (IPP1), consumes ppi_c and water and releases two pi_c and one h_c. Adding these three reactions
+      reproduces AKP1 exactly. PPAm uses mitochondrial metabolites.
+  - reference_id: RHEA:24577
+    source_locator: Rhea 142, 24577 products, side 24576_R, contains2 and contains1, compounds 5518 and
+      3249.
+    source_assertion: The directed hydrolysis produces two hydrogenphosphates (CHEBI:43474) and one hydron
+      (CHEBI:15378). These coefficients refer to the specified ionic forms.
   coefficient: 1
-  description: This model releases one orthophosphate in the second step. The balanced equation uses hydrogenphosphate.
-    The separate net reaction has three phosphate products.
+  description: The second step releases one hydrogenphosphate. Hydrolyzing the free diphosphate from the
+    first step would yield two more, accounting for the three phosphate products in the net model.
 - id: edge-023
   subject: SGD:S000003499
   predicate: enables
@@ -2067,8 +2138,24 @@ mechanistic_edges:
       The two Rhea hydrolyses together release one diphosphate, one phosphate and one proton with two waters
       consumed. The difference balances as diphosphate hydrolysis. Neither representation measures a yeast
       product spectrum.
+  - reference_id: BiGG:iND750
+    source_locator: Zero-based reactions 487, 664, 665, 1089 and 1090 and gene 558.
+    source_assertion: DNTPPA releases ppi_c and dhpmp_c. DNMPPA consumes dhpmp_c. PPA, assigned to YBR011C
+      (IPP1), consumes ppi_c and water and releases two pi_c and one h_c. Adding these three reactions
+      reproduces AKP1 exactly. PPAm uses mitochondrial metabolites.
+  - reference_id: BiGG:iMM904
+    source_locator: Zero-based reactions 73, 396, 397, 1319 and 1320 and gene 648.
+    source_assertion: DNTPPA releases ppi_c and dhpmp_c. DNMPPA consumes dhpmp_c. PPA, assigned to YBR011C
+      (IPP1), consumes ppi_c and water and releases two pi_c and one h_c. Adding these three reactions
+      reproduces AKP1 exactly. PPAm uses mitochondrial metabolites.
+  - reference_id: RHEA:24577
+    source_locator: Rhea 142, 24577 products, side 24576_R, contains2 and contains1, compounds 5518 and
+      3249.
+    source_assertion: The directed hydrolysis produces two hydrogenphosphates (CHEBI:43474) and one hydron
+      (CHEBI:15378). These coefficients refer to the specified ionic forms.
   coefficient: 1
-  description: The proton balances the ionic equation for diphosphate release. Its coefficient is formal.
+  description: The equation for the first cleavage releases one hydron. Hydrolysis of its diphosphate
+    product would release a second hydron with the chosen ionic forms. These are formal coefficients.
 - id: edge-030
   subject: gomodel:GTP-CYCLOHYDRO-I-RXN
   predicate: part_of
@@ -3980,8 +4067,8 @@ mechanistic_edges:
   subject: BiGG:AKP1
   predicate: has_input
   object: CHEBI:15377
-  description: The net model consumes three waters per triphosphate. The two separate hydrolyses consume
-    two waters before any breakdown of the diphosphate.
+  description: The net reaction uses three waters. Two enter the proposed pterin hydrolyses. The third
+    would hydrolyze free diphosphate. The isotope study tested this last reaction separately.
   evidence:
   - reference_id: BiGG:AKP1
     source_locator: '#/results/0/reaction_string, /lower_bound and /upper_bound, #/model_bigg_id and #/metabolites.'
@@ -4017,6 +4104,22 @@ mechanistic_edges:
     source_assertion: The approved direction 25308 reads 7,8-dihydroneopterin 3'-phosphate + H2O => 7,8-dihydroneopterin
       + phosphate. The hydrolysis runs right to left relative to the master. The substrate has one phosphate
       ester. The directional record supplies no yeast enzyme assignment.
+  - reference_id: RHEA:24577
+    source_locator: Rhea 142, 24576 directionalReaction 24577, substrates 24576_L, contains1, compounds
+      2106 and 1283.
+    source_assertion: The substrate side contains one diphosphate(3−), CHEBI:33019, and one water, CHEBI:15377.
+      The hydrolysis consumes free diphosphate without a pterin moiety.
+  - reference_id: PMID:6143570
+    source_locator: Indexed abstract, single turnover of inorganic pyrophosphate in oxygen-18 water.
+    source_assertion: Each mole of diphosphate hydrolyzed gave one mole of phosphate containing one oxygen-18
+      and one mole containing only oxygen-16. This places one oxygen from water in one of the two phosphate
+      products.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: Yeast-GEM v9.0.2 SBML, r_0188, r_0348, r_0568 and r_1744, species references and gene
+      associations.
+    source_assertion: The sum of r_1744, r_0348 and r_0568 equals r_0188. The first row lacks a gene.
+      The next two name YDL100C and YBR011C. Only the net row names YDR481C. All four use the cytoplasmic
+      compartment.
   coefficient: 3
   knowledge_level: prediction
 - id: akp1-free-dihydroneopterin
@@ -4063,8 +4166,9 @@ mechanistic_edges:
   subject: BiGG:AKP1
   predicate: has_output
   object: CHEBI:15378
-  description: The net ionic equation releases two protons. The two proposed hydrolyses together release
-    one. The difference follows from balancing the phosphate products.
+  description: Both reconstructions release two hydrons in the net reaction. The diphosphate-releasing
+    cleavage and the hydrolysis of free diphosphate each contribute one to the equivalent sum. The model
+    does not identify the proton donors in yeast.
   evidence:
   - reference_id: BiGG:AKP1
     source_locator: '#/results/0/reaction_string, /lower_bound and /upper_bound, #/model_bigg_id and #/metabolites.'
@@ -4099,14 +4203,30 @@ mechanistic_edges:
     source_assertion: The approved direction 25308 reads 7,8-dihydroneopterin 3'-phosphate + H2O => 7,8-dihydroneopterin
       + phosphate. The hydrolysis runs right to left relative to the master. The substrate has one phosphate
       ester. The directional record supplies no yeast enzyme assignment.
+  - reference_id: RHEA:24577
+    source_locator: Rhea 142, 24577 products, side 24576_R, contains2 and contains1, compounds 5518 and
+      3249.
+    source_assertion: The directed hydrolysis produces two hydrogenphosphates (CHEBI:43474) and one hydron
+      (CHEBI:15378). These coefficients refer to the specified ionic forms.
+  - reference_id: BiGG:iND750
+    source_locator: Zero-based reactions 487, 664, 665, 1089 and 1090 and gene 558.
+    source_assertion: DNTPPA releases ppi_c and dhpmp_c. DNMPPA consumes dhpmp_c. PPA, assigned to YBR011C
+      (IPP1), consumes ppi_c and water and releases two pi_c and one h_c. Adding these three reactions
+      reproduces AKP1 exactly. PPAm uses mitochondrial metabolites.
+  - reference_id: BiGG:iMM904
+    source_locator: Zero-based reactions 73, 396, 397, 1319 and 1320 and gene 648.
+    source_assertion: DNTPPA releases ppi_c and dhpmp_c. DNMPPA consumes dhpmp_c. PPA, assigned to YBR011C
+      (IPP1), consumes ppi_c and water and releases two pi_c and one h_c. Adding these three reactions
+      reproduces AKP1 exactly. PPAm uses mitochondrial metabolites.
   coefficient: 2
   knowledge_level: prediction
 - id: akp1-orthophosphate
   subject: BiGG:AKP1
   predicate: has_output
   object: CHEBI:43474
-  description: The net model releases three orthophosphates. Hydrolysis of the diphosphate in the
-    two-step scheme gives the same balance. The extract experiment did not count phosphate products.
+  description: The net model releases three orthophosphates. The same yield follows from monophosphate
+    hydrolysis plus cleavage of free diphosphate. The yeast extract assay did not count products. Even
+    a yield of three alone would leave the route unresolved.
   evidence:
   - reference_id: PMID:12221287
     source_locator: Materials and Methods, GCHI Assays, bracketed control after the oxidation
@@ -4156,6 +4276,27 @@ mechanistic_edges:
     source_assertion: The approved direction 25308 reads 7,8-dihydroneopterin 3'-phosphate + H2O => 7,8-dihydroneopterin
       + phosphate. The hydrolysis runs right to left relative to the master. The substrate has one phosphate
       ester. The directional record supplies no yeast enzyme assignment.
+  - reference_id: BiGG:iND750
+    source_locator: Zero-based reactions 487, 664, 665, 1089 and 1090 and gene 558.
+    source_assertion: DNTPPA releases ppi_c and dhpmp_c. DNMPPA consumes dhpmp_c. PPA, assigned to YBR011C
+      (IPP1), consumes ppi_c and water and releases two pi_c and one h_c. Adding these three reactions
+      reproduces AKP1 exactly. PPAm uses mitochondrial metabolites.
+  - reference_id: BiGG:iMM904
+    source_locator: Zero-based reactions 73, 396, 397, 1319 and 1320 and gene 648.
+    source_assertion: DNTPPA releases ppi_c and dhpmp_c. DNMPPA consumes dhpmp_c. PPA, assigned to YBR011C
+      (IPP1), consumes ppi_c and water and releases two pi_c and one h_c. Adding these three reactions
+      reproduces AKP1 exactly. PPAm uses mitochondrial metabolites.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: Yeast-GEM v9.0.2 SBML, r_0188, r_0348, r_0568 and r_1744, species references and gene
+      associations.
+    source_assertion: The sum of r_1744, r_0348 and r_0568 equals r_0188. The first row lacks a gene.
+      The next two name YDL100C and YBR011C. Only the net row names YDR481C. All four use the cytoplasmic
+      compartment.
+  - reference_id: PMID:6143570
+    source_locator: Indexed abstract, single turnover of inorganic pyrophosphate in oxygen-18 water.
+    source_assertion: Each mole of diphosphate hydrolyzed gave one mole of phosphate containing one oxygen-18
+      and one mole containing only oxygen-16. This places one oxygen from water in one of the two phosphate
+      products.
   coefficient: 3
   knowledge_level: prediction
 - id: fol2-to-akp1
@@ -4424,9 +4565,9 @@ mechanistic_edges:
   subject: BiGG:AKP1
   predicate: part_of
   object: GO:0046656
-  description: Each reconstruction includes AKP1 alongside DNTPPA and DNMPPA. The net reaction spans the
-    same conversion of the triphosphate to free dihydroneopterin. Its phosphate balance includes the equivalent
-    of one additional diphosphate hydrolysis. The two routes are alternatives.
+  description: Replacing one unit of AKP1 by one unit each of DNTPPA, DNMPPA and cytosolic PPA preserves
+    every metabolite balance when the bounds permit. The gene assignments differ. The equality does not
+    make Ipp1 a catalyst of the Pho8 reaction.
   evidence:
   - reference_id: BiGG:AKP1
     source_locator: '#/results/0/reaction_string, /lower_bound and /upper_bound, #/model_bigg_id and #/metabolites.'
@@ -4473,6 +4614,27 @@ mechanistic_edges:
     source_assertion: The reconstruction includes a two-step route alongside AKP1. DNTPPA produces the
       monophosphate and diphosphate. DNMPPA consumes the monophosphate and yields free dihydroneopterin
       and orthophosphate. Both balances match the corresponding GO-CAM hydrolyses.
+  - reference_id: BiGG:iND750
+    source_locator: Zero-based reactions 487, 664, 665, 1089 and 1090 and gene 558.
+    source_assertion: DNTPPA releases ppi_c and dhpmp_c. DNMPPA consumes dhpmp_c. PPA, assigned to YBR011C
+      (IPP1), consumes ppi_c and water and releases two pi_c and one h_c. Adding these three reactions
+      reproduces AKP1 exactly. PPAm uses mitochondrial metabolites.
+  - reference_id: BiGG:iMM904
+    source_locator: Zero-based reactions 73, 396, 397, 1319 and 1320 and gene 648.
+    source_assertion: DNTPPA releases ppi_c and dhpmp_c. DNMPPA consumes dhpmp_c. PPA, assigned to YBR011C
+      (IPP1), consumes ppi_c and water and releases two pi_c and one h_c. Adding these three reactions
+      reproduces AKP1 exactly. PPAm uses mitochondrial metabolites.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: Yeast-GEM v9.0.2 SBML, r_0188, r_0348, r_0568 and r_1744, species references and gene
+      associations.
+    source_assertion: The sum of r_1744, r_0348 and r_0568 equals r_0188. The first row lacks a gene.
+      The next two name YDL100C and YBR011C. Only the net row names YDR481C. All four use the cytoplasmic
+      compartment.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: Yeast-GEM v9.0.2 SBML, r_0568, r_0569 and r_2032, bounds, notes and gene associations.
+    source_assertion: The model distinguishes YBR011C acting on s_0633 from YMR267W acting on mitochondrial
+      s_0636. Both hydrolyses have confidence 3. Reversible diphosphate transport between those pools
+      has confidence 0 and lacks a gene assignment.
   knowledge_level: prediction
 - id: pho8-reference-product
   subject: Entrez:852092
@@ -7155,6 +7317,383 @@ mechanistic_edges:
       preparation retained less than 10% activity. After treatment with DTT, zinc and MgATP the bar
       reached about 60%. These are estimates from the figure and concern ATP alone.
   knowledge_level: prediction
+- id: ipp1-catalysis
+  subject: UniProtKB:P00817
+  predicate: catalyzes
+  object: RHEA:24577
+  description: Ipp1 hydrolyzes free inorganic diphosphate. Repressing IPP1 reduced hydrolysis and increased
+    the cellular diphosphate pool. The depletion experiment used a W303 derivative. P00817 identifies
+    the S288C protein. The assays do not establish cleavage of dihydroneopterin triphosphate.
+  evidence:
+  - reference_id: UniProtKB:P00817
+    source_locator: Entry 237, genes[0], organism, sequence and uniProtKBCrossReferences indices 5,
+      38 and 41.
+    source_assertion: The 287-residue S288C protein P00817 corresponds to IPP1, YBR011C, SGD S000000215
+      and GeneID 852296. The entry links RefSeq NP_009565.1. PPA1 is an alias of IPP1.
+  - reference_id: UniProtKB:P00817
+    source_locator: Entry 237, comments[0], reaction and reactionCrossReferences.
+    source_assertion: The reviewed entry assigns EC 3.6.1.1 and Rhea 24576 to Ipp1. One diphosphate
+      and water give two phosphates and one hydron in the displayed orientation.
+  - reference_id: PMID:23479727
+    source_locator: Experimental Procedures, p. 13083, strains and Cell Extracts and Enzymatic Assays.
+    source_assertion: YPC3 derives from W303-1a and has a galactose-regulated IPP1 promoter. The authors
+      measured phosphate release from inorganic diphosphate and subtracted the activity remaining with
+      fluoride. The subtracted fraction was below 5% in controls.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:23479727
+    source_locator: Results on Ipp1 depletion, p. 13084 and Figure 1A–B on p. 13085.
+    source_assertion: After transfer from galactose to glucose, Ipp1 immunoreactivity and diphosphate
+      hydrolysis fell. Both glucose series in panel B still show activity above zero at six hours despite
+      the text describing loss of detectable activity by then.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:23479727
+    source_locator: Quantitation of Metabolites and Results, p. 13084, 24 hour measurements.
+    source_assertion: The reported diphosphate contents in YPC3 were 0.31, 0.31, 0.21 and 0.02 nmol
+      per million cells in standard glucose, restricted glucose, glycerol and galactose respectively.
+      The measurements combine diphosphate from multiple sources.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:14898026
+    source_locator: The Enzymatic Properties of Crystalline Pyrophosphatase, p. 435, section 1.
+    source_assertion: With magnesium the crystalline baker’s yeast preparation hydrolyzed sodium or
+      potassium pyrophosphate to orthophosphate. The authors reported no hydrolysis of ADP, ATP or thiamine
+      diphosphate under the conditions examined.
+  - reference_id: PMID:14898026
+    source_locator: Page 435, specificity, last paragraph.
+    source_assertion: After one or two crystallizations, the specific activity on the inorganic polyphosphates
+      tested was below 1% of that on pyrophosphate. It declined with recrystallization. Kunitz attributed
+      this activity to contamination.
+  - reference_id: PMID:12169093
+    source_locator: Indexed abstract, comparison of ATP and tripolyphosphate hydrolysis and yeast ATP
+      binding.
+    source_assertion: The study compared magnesium, manganese, zinc and cobalt. The S. cerevisiae enzyme
+      had low affinity for ATP with magnesium. The authors relate activity on bulkier substrates to
+      binding of the terminal phosphate at subsite P2.
+    assay_taxon: NCBITaxon:4932
+- id: ipp1-magnesium
+  subject: UniProtKB:P00817
+  predicate: has_cofactor
+  object: CHEBI:18420
+  description: Magnesium supports hydrolysis by purified yeast pyrophosphatase. The rate depends on
+    free magnesium. The kinetic model permits different metal occupancies. The historical preparations
+    lack a strain-specific sequence assignment.
+  evidence:
+  - reference_id: UniProtKB:P00817
+    source_locator: Entry 237, genes[0], organism, sequence and uniProtKBCrossReferences indices 5,
+      38 and 41.
+    source_assertion: The 287-residue S288C protein P00817 corresponds to IPP1, YBR011C, SGD S000000215
+      and GeneID 852296. The entry links RefSeq NP_009565.1. PPA1 is an alias of IPP1.
+  - reference_id: UniProtKB:P00817
+    source_locator: Entry 237, comments[1].cofactors[0] and comments[4].subcellularLocations.
+    source_assertion: The entry lists magnesium, CHEBI:18420, with the similarity code ECO:0000250.
+      It places Ipp1 in the cytoplasm. The cofactor annotation does not determine the number of bound
+      ions.
+  - reference_id: PMID:1317797
+    source_locator: Experimental Procedures on p. 463 and Initial rates of pyrophosphate hydrolysis
+      on p. 465.
+    source_assertion: Baykov and Shestakov purified the enzyme from baker’s yeast and monitored hydrolysis
+      of magnesium pyrophosphate photometrically. This preparation followed Michaelis–Menten kinetics.
+      They distinguish a second form with different kinetics.
+  - reference_id: PMID:1317797
+    source_locator: Figure 3 and Table 1, p. 465, free magnesium and apparent catalytic constant columns.
+    source_assertion: At 0.05, 0.5 and 50 mM free magnesium the reported apparent catalytic constants
+      were 354 ± 32, 349 ± 14 and 205 ± 5 per second. The table places predictions from the kinetic
+      scheme in parentheses.
+  - reference_id: PMID:1317797
+    source_locator: Figures 1 and 2 on p. 464 and Figure 7 on p. 466.
+    source_assertion: The authors also measured formation of diphosphate from phosphate. They fitted
+      parallel routes involving three or four magnesium ions. The model does not specify an invariant
+      magnesium count for the cellular enzyme.
+  - reference_id: PMID:14898026
+    source_locator: The Enzymatic Properties of Crystalline Pyrophosphatase, p. 435, section 1.
+    source_assertion: With magnesium the crystalline baker’s yeast preparation hydrolyzed sodium or
+      potassium pyrophosphate to orthophosphate. The authors reported no hydrolysis of ADP, ATP or thiamine
+      diphosphate under the conditions examined.
+  - reference_id: PMID:12169093
+    source_locator: Indexed abstract, comparison of ATP and tripolyphosphate hydrolysis and yeast ATP
+      binding.
+    source_assertion: The study compared magnesium, manganese, zinc and cobalt. The S. cerevisiae enzyme
+      had low affinity for ATP with magnesium. The authors relate activity on bulkier substrates to
+      binding of the terminal phosphate at subsite P2.
+    assay_taxon: NCBITaxon:4932
+- id: ipp1-cytosol
+  subject: UniProtKB:P00817
+  predicate: located_in
+  object: GO:0005829
+  description: In six steady-state maps, the cytosolic fraction contained about 94% of Ipp1. The mitochondrial
+    enzyme Ppa2 had a different profile. This distribution does not establish where the pterin releases
+    phosphate.
+  evidence:
+  - reference_id: UniProtKB:P00817
+    source_locator: Entry 237, genes[0], organism, sequence and uniProtKBCrossReferences indices 5,
+      38 and 41.
+    source_assertion: The 287-residue S288C protein P00817 corresponds to IPP1, YBR011C, SGD S000000215
+      and GeneID 852296. The entry links RefSeq NP_009565.1. PPA1 is an alias of IPP1.
+  - reference_id: UniProtKB:P00817
+    source_locator: Entry 237, comments[1].cofactors[0] and comments[4].subcellularLocations.
+    source_assertion: The entry lists magnesium, CHEBI:18420, with the similarity code ECO:0000250.
+      It places Ipp1 in the cytoplasm. The cofactor annotation does not determine the number of bound
+      ions.
+  - reference_id: DOI:10.1038/s41467-025-66946-8
+    source_locator: Supplementary Data 1, sheet A row 47, sheet B rows 48 and 869, columns A–G and M,
+      and sheet C row 191.
+    source_assertion: P00817 is IPP1, YBR011C. Across six maps the mean cytosolic fractions of Ipp1
+      and Ppa2 were 0.9376 and 0 respectively. The standard deviation for Ipp1 was 0.0025. The classifier
+      assigned Ipp1 to the cytosol.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:41330938
+    source_locator: Steady-state maps, Figure 1a and Methods on strain and cytosolic pools.
+    source_assertion: In the W303-derived SSY122 strain the authors separated six sedimenting fractions
+      and a supernatant. The six steady-state maps comprise three biological pairs. Recovery of protein
+      in a fraction does not locate the hydrolysis of a particular substrate molecule.
+    assay_taxon: NCBITaxon:4932
+- id: ipp1-hydrolysis-site
+  subject: RHEA:24577
+  predicate: occurs_in
+  object: GO:0005829
+  description: The models assign this reaction to cytosolic Ipp1. Fractionation supports a cytosolic
+    pool. The depletion study measured activity in extracts and did not follow a pterin-derived substrate
+    in intact cells.
+  evidence:
+  - reference_id: BiGG:iND750
+    source_locator: Zero-based reactions 487, 664, 665, 1089 and 1090 and gene 558.
+    source_assertion: DNTPPA releases ppi_c and dhpmp_c. DNMPPA consumes dhpmp_c. PPA, assigned to YBR011C
+      (IPP1), consumes ppi_c and water and releases two pi_c and one h_c. Adding these three reactions
+      reproduces AKP1 exactly. PPAm uses mitochondrial metabolites.
+  - reference_id: BiGG:iMM904
+    source_locator: Zero-based reactions 73, 396, 397, 1319 and 1320 and gene 648.
+    source_assertion: DNTPPA releases ppi_c and dhpmp_c. DNMPPA consumes dhpmp_c. PPA, assigned to YBR011C
+      (IPP1), consumes ppi_c and water and releases two pi_c and one h_c. Adding these three reactions
+      reproduces AKP1 exactly. PPAm uses mitochondrial metabolites.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: Yeast-GEM v9.0.2 SBML, r_0188, r_0348, r_0568 and r_1744, species references and
+      gene associations.
+    source_assertion: The sum of r_1744, r_0348 and r_0568 equals r_0188. The first row lacks a gene.
+      The next two name YDL100C and YBR011C. Only the net row names YDR481C. All four use the cytoplasmic
+      compartment.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: Yeast-GEM v9.0.2 SBML, r_0568, r_0569 and r_2032, bounds, notes and gene associations.
+    source_assertion: The model distinguishes YBR011C acting on s_0633 from YMR267W acting on mitochondrial
+      s_0636. Both hydrolyses have confidence 3. Reversible diphosphate transport between those pools
+      has confidence 0 and lacks a gene assignment.
+  - reference_id: DOI:10.1038/s41467-025-66946-8
+    source_locator: Supplementary Data 1, sheet A row 47, sheet B rows 48 and 869, columns A–G and M,
+      and sheet C row 191.
+    source_assertion: P00817 is IPP1, YBR011C. Across six maps the mean cytosolic fractions of Ipp1
+      and Ppa2 were 0.9376 and 0 respectively. The standard deviation for Ipp1 was 0.0025. The classifier
+      assigned Ipp1 to the cytosol.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:41330938
+    source_locator: Steady-state maps, Figure 1a and Methods on strain and cytosolic pools.
+    source_assertion: In the W303-derived SSY122 strain the authors separated six sedimenting fractions
+      and a supernatant. The six steady-state maps comprise three biological pairs. Recovery of protein
+      in a fraction does not locate the hydrolysis of a particular substrate molecule.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:23479727
+    source_locator: Experimental Procedures, p. 13083, strains and Cell Extracts and Enzymatic Assays.
+    source_assertion: YPC3 derives from W303-1a and has a galactose-regulated IPP1 promoter. The authors
+      measured phosphate release from inorganic diphosphate and subtracted the activity remaining with
+      fluoride. The subtracted fraction was below 5% in controls.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:23479727
+    source_locator: Results on Ipp1 depletion, p. 13084 and Figure 1A–B on p. 13085.
+    source_assertion: After transfer from galactose to glucose, Ipp1 immunoreactivity and diphosphate
+      hydrolysis fell. Both glucose series in panel B still show activity above zero at six hours despite
+      the text describing loss of detectable activity by then.
+    assay_taxon: NCBITaxon:4932
+  knowledge_level: prediction
+- id: ipp1-diphosphate
+  subject: RHEA:24577
+  predicate: has_input
+  object: CHEBI:33019
+  description: This reaction consumes one free diphosphate. The enzyme assays distinguish the inorganic
+    substrate from organic esters. Activity on longer phosphate chains depends on the preparation and
+    metal.
+  evidence:
+  - reference_id: RHEA:24577
+    source_locator: Rhea 142, 24576 directionalReaction 24577, substrates 24576_L, contains1, compounds
+      2106 and 1283.
+    source_assertion: The substrate side contains one diphosphate(3−), CHEBI:33019, and one water, CHEBI:15377.
+      The hydrolysis consumes free diphosphate without a pterin moiety.
+  - reference_id: UniProtKB:P00817
+    source_locator: Entry 237, comments[0], reaction and reactionCrossReferences.
+    source_assertion: The reviewed entry assigns EC 3.6.1.1 and Rhea 24576 to Ipp1. One diphosphate
+      and water give two phosphates and one hydron in the displayed orientation.
+  - reference_id: PMID:14898026
+    source_locator: The Enzymatic Properties of Crystalline Pyrophosphatase, p. 435, section 1.
+    source_assertion: With magnesium the crystalline baker’s yeast preparation hydrolyzed sodium or
+      potassium pyrophosphate to orthophosphate. The authors reported no hydrolysis of ADP, ATP or thiamine
+      diphosphate under the conditions examined.
+  - reference_id: PMID:14898026
+    source_locator: Page 435, specificity, last paragraph.
+    source_assertion: After one or two crystallizations, the specific activity on the inorganic polyphosphates
+      tested was below 1% of that on pyrophosphate. It declined with recrystallization. Kunitz attributed
+      this activity to contamination.
+  - reference_id: PMID:12169093
+    source_locator: Indexed abstract, comparison of ATP and tripolyphosphate hydrolysis and yeast ATP
+      binding.
+    source_assertion: The study compared magnesium, manganese, zinc and cobalt. The S. cerevisiae enzyme
+      had low affinity for ATP with magnesium. The authors relate activity on bulkier substrates to
+      binding of the terminal phosphate at subsite P2.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:1317797
+    source_locator: Experimental Procedures on p. 463 and Initial rates of pyrophosphate hydrolysis
+      on p. 465.
+    source_assertion: Baykov and Shestakov purified the enzyme from baker’s yeast and monitored hydrolysis
+      of magnesium pyrophosphate photometrically. This preparation followed Michaelis–Menten kinetics.
+      They distinguish a second form with different kinetics.
+- id: ipp1-water
+  subject: RHEA:24577
+  predicate: has_input
+  object: CHEBI:15377
+  description: Water supplies one oxygen to one of the two product phosphates. The authors infer direct
+    attack on diphosphate from oxygen labeling and a separate stereochemical experiment.
+  evidence:
+  - reference_id: RHEA:24577
+    source_locator: Rhea 142, 24576 directionalReaction 24577, substrates 24576_L, contains1, compounds
+      2106 and 1283.
+    source_assertion: The substrate side contains one diphosphate(3−), CHEBI:33019, and one water, CHEBI:15377.
+      The hydrolysis consumes free diphosphate without a pterin moiety.
+  - reference_id: UniProtKB:P00817
+    source_locator: Entry 237, comments[0], reaction and reactionCrossReferences.
+    source_assertion: The reviewed entry assigns EC 3.6.1.1 and Rhea 24576 to Ipp1. One diphosphate
+      and water give two phosphates and one hydron in the displayed orientation.
+  - reference_id: PMID:6143570
+    source_locator: Indexed abstract, single turnover of inorganic pyrophosphate in oxygen-18 water.
+    source_assertion: Each mole of diphosphate hydrolyzed gave one mole of phosphate containing one
+      oxygen-18 and one mole containing only oxygen-16. This places one oxygen from water in one of
+      the two phosphate products.
+  - reference_id: PMID:6143570
+    source_locator: Indexed abstract, stereochemical experiment and interpretation.
+    source_assertion: Inversion was observed with labeled ATPγS. The authors combined this result with
+      the separate diphosphate experiment to argue for direct transfer to water. Only the latter experiment
+      used inorganic diphosphate.
+  - reference_id: PMID:11279052
+    source_locator: Indexed abstract, phosphate and water oxygen exchange and interpretation.
+    source_assertion: The authors followed five isotope forms of phosphate during oxygen exchange. They
+      infer that water attacks the phosphorus at subsite P2 and that the phosphate containing the incoming
+      oxygen leaves second.
+- id: ipp1-phosphates
+  subject: RHEA:24577
+  predicate: has_output
+  object: CHEBI:43474
+  description: Two orthophosphates form per diphosphate. One carried the oxygen from labeled water.
+    Exchange kinetics suggest that this product leaves second. The assay does not trace the original
+    source of the diphosphate.
+  evidence:
+  - reference_id: RHEA:24577
+    source_locator: Rhea 142, 24577 products, side 24576_R, contains2 and contains1, compounds 5518
+      and 3249.
+    source_assertion: The directed hydrolysis produces two hydrogenphosphates (CHEBI:43474) and one
+      hydron (CHEBI:15378). These coefficients refer to the specified ionic forms.
+  - reference_id: UniProtKB:P00817
+    source_locator: Entry 237, comments[0], reaction and reactionCrossReferences.
+    source_assertion: The reviewed entry assigns EC 3.6.1.1 and Rhea 24576 to Ipp1. One diphosphate
+      and water give two phosphates and one hydron in the displayed orientation.
+  - reference_id: PMID:6143570
+    source_locator: Indexed abstract, single turnover of inorganic pyrophosphate in oxygen-18 water.
+    source_assertion: Each mole of diphosphate hydrolyzed gave one mole of phosphate containing one
+      oxygen-18 and one mole containing only oxygen-16. This places one oxygen from water in one of
+      the two phosphate products.
+  - reference_id: PMID:11279052
+    source_locator: Indexed abstract, phosphate and water oxygen exchange and interpretation.
+    source_assertion: The authors followed five isotope forms of phosphate during oxygen exchange. They
+      infer that water attacks the phosphorus at subsite P2 and that the phosphate containing the incoming
+      oxygen leaves second.
+  - reference_id: PMID:23479727
+    source_locator: Experimental Procedures, p. 13083, strains and Cell Extracts and Enzymatic Assays.
+    source_assertion: YPC3 derives from W303-1a and has a galactose-regulated IPP1 promoter. The authors
+      measured phosphate release from inorganic diphosphate and subtracted the activity remaining with
+      fluoride. The subtracted fraction was below 5% in controls.
+    assay_taxon: NCBITaxon:4932
+- id: ipp1-hydron
+  subject: RHEA:24577
+  predicate: has_output
+  object: CHEBI:15378
+  description: One hydron balances conversion of diphosphate(3−) and water to two hydrogenphosphates.
+    This coefficient describes the chosen ionic forms.
+  evidence:
+  - reference_id: RHEA:24577
+    source_locator: Rhea 142, 24577 products, side 24576_R, contains2 and contains1, compounds 5518
+      and 3249.
+    source_assertion: The directed hydrolysis produces two hydrogenphosphates (CHEBI:43474) and one
+      hydron (CHEBI:15378). These coefficients refer to the specified ionic forms.
+  - reference_id: RHEA:24577
+    source_locator: Rhea 142, 24576 directionalReaction 24577, substrates 24576_L, contains1, compounds
+      2106 and 1283.
+    source_assertion: The substrate side contains one diphosphate(3−), CHEBI:33019, and one water, CHEBI:15377.
+      The hydrolysis consumes free diphosphate without a pterin moiety.
+  - reference_id: UniProtKB:P00817
+    source_locator: Entry 237, comments[0], reaction and reactionCrossReferences.
+    source_assertion: The reviewed entry assigns EC 3.6.1.1 and Rhea 24576 to Ipp1. One diphosphate
+      and water give two phosphates and one hydron in the displayed orientation.
+  - reference_id: BiGG:iND750
+    source_locator: Zero-based reactions 487, 664, 665, 1089 and 1090 and gene 558.
+    source_assertion: DNTPPA releases ppi_c and dhpmp_c. DNMPPA consumes dhpmp_c. PPA, assigned to YBR011C
+      (IPP1), consumes ppi_c and water and releases two pi_c and one h_c. Adding these three reactions
+      reproduces AKP1 exactly. PPAm uses mitochondrial metabolites.
+  - reference_id: BiGG:iMM904
+    source_locator: Zero-based reactions 73, 396, 397, 1319 and 1320 and gene 648.
+    source_assertion: DNTPPA releases ppi_c and dhpmp_c. DNMPPA consumes dhpmp_c. PPA, assigned to YBR011C
+      (IPP1), consumes ppi_c and water and releases two pi_c and one h_c. Adding these three reactions
+      reproduces AKP1 exactly. PPAm uses mitochondrial metabolites.
+- id: pterin-diphosphate-to-ipp1
+  subject: gomodel:H2NEOPTERINP3PYROPHOSPHOHYDRO-RXN
+  predicate: provides_input_for
+  object: RHEA:24577
+  description: The proposed first cleavage could supply free diphosphate to Ipp1 in the cytosol. The
+    models share a pool with many other reactions. The yeast measurements do not trace a pterin-derived
+    molecule to Ipp1.
+  evidence:
+  - reference_id: BiGG:iND750
+    source_locator: Zero-based reactions 487, 664, 665, 1089 and 1090 and gene 558.
+    source_assertion: DNTPPA releases ppi_c and dhpmp_c. DNMPPA consumes dhpmp_c. PPA, assigned to YBR011C
+      (IPP1), consumes ppi_c and water and releases two pi_c and one h_c. Adding these three reactions
+      reproduces AKP1 exactly. PPAm uses mitochondrial metabolites.
+  - reference_id: BiGG:iMM904
+    source_locator: Zero-based reactions 73, 396, 397, 1319 and 1320 and gene 648.
+    source_assertion: DNTPPA releases ppi_c and dhpmp_c. DNMPPA consumes dhpmp_c. PPA, assigned to YBR011C
+      (IPP1), consumes ppi_c and water and releases two pi_c and one h_c. Adding these three reactions
+      reproduces AKP1 exactly. PPAm uses mitochondrial metabolites.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: Yeast-GEM v9.0.2 SBML, r_0188, r_0348, r_0568 and r_1744, species references and
+      gene associations.
+    source_assertion: The sum of r_1744, r_0348 and r_0568 equals r_0188. The first row lacks a gene.
+      The next two name YDL100C and YBR011C. Only the net row names YDR481C. All four use the cytoplasmic
+      compartment.
+  - reference_id: BiGG:iND750
+    source_locator: All reactions containing ppi_c or dhpmp_c, including ORPT at zero-based index 323.
+    source_assertion: Only DNTPPA and DNMPPA contain dhpmp_c. In contrast, 71 reactions contain ppi_c.
+      Both PPA and the displayed orientation of reversible ORPT consume this diphosphate. An entry in
+      this pool does not establish a unique source or sink.
+  - reference_id: BiGG:iMM904
+    source_locator: All reactions containing ppi_c or dhpmp_c, including ORPT at zero-based index 1243.
+    source_assertion: Only DNTPPA and DNMPPA contain dhpmp_c. In contrast, 73 reactions contain ppi_c.
+      Both PPA and the displayed orientation of reversible ORPT consume this diphosphate. An entry in
+      this pool does not establish a unique source or sink.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: Yeast-GEM v9.0.2 SBML, r_0568, r_0569 and r_2032, bounds, notes and gene associations.
+    source_assertion: The model distinguishes YBR011C acting on s_0633 from YMR267W acting on mitochondrial
+      s_0636. Both hydrolyses have confidence 3. Reversible diphosphate transport between those pools
+      has confidence 0 and lacks a gene assignment.
+  - reference_id: DOI:10.1038/s41467-025-66946-8
+    source_locator: Supplementary Data 1, sheet A row 47, sheet B rows 48 and 869, columns A–G and M,
+      and sheet C row 191.
+    source_assertion: P00817 is IPP1, YBR011C. Across six maps the mean cytosolic fractions of Ipp1
+      and Ppa2 were 0.9376 and 0 respectively. The standard deviation for Ipp1 was 0.0025. The classifier
+      assigned Ipp1 to the cytosol.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:23479727
+    source_locator: Quantitation of Metabolites and Results, p. 13084, 24 hour measurements.
+    source_assertion: The reported diphosphate contents in YPC3 were 0.31, 0.31, 0.21 and 0.02 nmol
+      per million cells in standard glucose, restricted glucose, glycerol and galactose respectively.
+      The measurements combine diphosphate from multiple sources.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: RHEA:24577
+    source_locator: Rhea 142, 24576 directionalReaction 24577, substrates 24576_L, contains1, compounds
+      2106 and 1283.
+    source_assertion: The substrate side contains one diphosphate(3−), CHEBI:33019, and one water, CHEBI:15377.
+      The hydrolysis consumes free diphosphate without a pterin moiety.
+  knowledge_level: prediction
 source_mappings:
 - subject_id: SGD:S000003499
   subject_label: FOL2 Scer
@@ -7806,6 +8345,56 @@ references:
     from the Max Planck repository, item 2076348_5, file 2076350. Figures 2 and 6 on pages 119 and 124.
     The author manuscript PMC4204210.1 reports the same study.
   source_sha256: 2a0e99dcdf5a54a3dadf2e570de426d23f49cdf80d99cf1192db7122f41d7f05
+- id: UniProtKB:P00817
+  title: UniProtKB P00817, Saccharomyces cerevisiae inorganic pyrophosphatase
+  url: https://rest.uniprot.org/uniprotkb/P00817.json
+  source_version: Reviewed S288C entry 237, sequence version 4, release 2026_04. The digest covers the
+    original JSON. The magnesium annotation is by similarity.
+  source_sha256: 895fdde13ab3a29ce26204f9252466a1b7402340363595c478befbedbb890833
+- id: RHEA:24577
+  title: Rhea 24577, inorganic diphosphate hydrolysis
+  url: https://ftp.expasy.org/databases/rhea/rdf/rhea.rdf.gz
+  source_version: Rhea 142, complete compressed RDF. Approved forward direction of 24576. The participant
+    coefficients and charged forms are distinct from protonation in an assay.
+  source_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+- id: PMID:23479727
+  title: Inorganic pyrophosphatase defects lead to cell cycle arrest and autophagic cell death through
+    NAD+ depletion in fermenting yeast
+  url: https://pubmed.ncbi.nlm.nih.gov/23479727/
+  source_version: 2013, Journal of Biological Chemistry 288. The digest covers the institutional copy
+    of the article. YPC3 experiments on pp. 13083–13085 and Figure 1.
+  source_sha256: 0485453a314f78c93277f64b51312d3417d1f654e46cdd15a3398c00da424fe6
+- id: PMID:1317797
+  title: Two pathways of pyrophosphate hydrolysis and synthesis by yeast inorganic pyrophosphatase.
+  url: https://pubmed.ncbi.nlm.nih.gov/1317797/
+  source_version: Baykov and Shestakov (1992), pp. 463–470. The digest covers the Wiley article PDF.
+    Table 1 gives fitted rates and separate predictions.
+  source_sha256: 59c425261df51495345ce6e0e646e078c7cc867d57e25a7db8d095b44fe24019
+- id: PMID:14898026
+  title: Crystalline inorganic pyrophosphatase isolated from baker's yeast.
+  url: https://pubmed.ncbi.nlm.nih.gov/14898026/
+  source_version: Kunitz (1952), pp. 423–450. The digest covers the original PMC2147340.1 PDF. Page
+    435 describes the substrate panel.
+  source_sha256: dc5b28153b678f767f524cebf45e6d22a8dab1528a34684240c127074e632948
+- id: PMID:6143570
+  title: Evidence that catalysis by yeast inorganic pyrophosphatase proceeds by direct phosphoryl transfer
+    to water and not via a phosphoryl enzyme intermediate.
+  url: https://pubmed.ncbi.nlm.nih.gov/6143570/
+  source_version: Gonzalez et al. (1984). Europe PMC core record. The evidence is limited to the indexed
+    author abstract.
+  source_sha256: 296235a8972b0ff5852b793c394e1f8c491709b5128eab311b396901240c79c8
+- id: PMID:11279052
+  title: The electrophilic and leaving group phosphates in the catalytic mechanism of yeast pyrophosphatase.
+  url: https://pubmed.ncbi.nlm.nih.gov/11279052/
+  source_version: Zyryanov et al. (2001). Europe PMC core record. The evidence is limited to the indexed
+    author abstract.
+  source_sha256: 0a24ff4d0072224460795116286fe4205f2dcd4fc173bf050759889f2ee912c0
+- id: PMID:12169093
+  title: Mechanism by which metal cofactors control substrate specificity in pyrophosphatase.
+  url: https://pubmed.ncbi.nlm.nih.gov/12169093/
+  source_version: Zyryanov et al. (2002). Europe PMC core record. The evidence is limited to the indexed
+    author abstract.
+  source_sha256: b218743da10aaca6c0b6d594928dc27d8aca144fc5f01e05b613d1691897c8da
 curation_history:
 - timestamp: '2026-10-05T06:05:08Z'
   curator: Codex
