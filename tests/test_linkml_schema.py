@@ -52,6 +52,19 @@ def _edge(r: dict) -> dict:
     return r["mechanistic_edges"][0]
 
 
+def test_python_edge_knowledge_level(record):
+    raw = copy.deepcopy(record)
+    _edge(raw).pop("knowledge_level", None)
+    validate_record(raw)
+    for level in ("knowledge_assertion", "prediction"):
+        _edge(raw)["knowledge_level"] = level
+        validate_record(raw)
+    for invalid in (None, "uncertain"):
+        _edge(raw)["knowledge_level"] = invalid
+        with pytest.raises(ValidationError, match="knowledge_level"):
+            validate_record(raw)
+
+
 def _evidence(r: dict) -> dict:
     return _edge(r)["evidence"][0]
 
@@ -66,6 +79,9 @@ CASES = {
         "role", "x"
     ),
     "an undeclared edge key": lambda r: _edge(r).__setitem__("weight", 1),
+    "an invalid edge knowledge level": lambda r: _edge(r).__setitem__(
+        "knowledge_level", "uncertain"
+    ),
     "an undeclared evidence key": lambda r: _evidence(r).__setitem__("page", 3),
     "a predicate outside the enum": lambda r: _edge(r).__setitem__("predicate", "causes"),
     "a node CURIE with an unknown prefix": lambda r: r["participants"][0].__setitem__(
@@ -227,6 +243,13 @@ def _reaction_mechanism(r: dict) -> dict:
         "side": "inputs", "coefficient": 1, "kind": "stereo", "status": "unresolved",
         "rationale": "Unresolved synthetic isomer conflict", "evidence": evidence,
     }]
+    m["source_equation"]["outputs"][0]["coefficient"] = 2
+    m["source_quantity_changes"] = [{
+        "participant_id": "CHEBI:2", "side": "outputs",
+        "source_coefficient": 2, "interpreted_coefficient": 1,
+        "status": "supported_revision", "rationale": "Synthetic quantity correction",
+        "evidence": evidence,
+    }]
     return m
 
 
@@ -250,6 +273,7 @@ _WHERE = {
     "MechanismEndpoint": lambda r: _reaction_mechanism(r)["edges"][0]["subject"],
     "MechanismEdge": lambda r: _reaction_mechanism(r)["edges"][0],
     "MechanismSourceConflict": lambda r: _reaction_mechanism(r)["source_conflicts"][0],
+    "MechanismSourceQuantityChange": lambda r: _reaction_mechanism(r)["source_quantity_changes"][0],
 }
 _VIEW = SchemaView(str(SCHEMA_PATH))
 _REQUIRED = [
@@ -314,6 +338,9 @@ EXPECTED_REQUIRED = (
     | {("MechanismSourceConflict", s) for s in (
         "source_participant_id", "interpreted_participant_id", "side", "coefficient",
         "kind", "status", "rationale", "evidence")}
+    | {("MechanismSourceQuantityChange", s) for s in (
+        "participant_id", "side", "source_coefficient", "interpreted_coefficient",
+        "status", "rationale", "evidence")}
 )
 EXPECTED_NON_BLANK = (
     {("PathwayRecord", slot) for slot in ("id", "label", "description", "pathway_type")}
@@ -327,6 +354,7 @@ EXPECTED_NON_BLANK = (
     | {("MechanismEdge", s) for s in ("key", "description")}
     | {("MechanismSourceConflict", s) for s in (
         "source_participant_id", "interpreted_participant_id", "rationale")}
+    | {("MechanismSourceQuantityChange", s) for s in ("participant_id", "rationale")}
     | {("NamedNode", "id"), ("NamedNode", "label"), ("MechanisticEdge", "id"),
        ("EvidenceItem", "quote"), ("Reference", "id"), ("Reference", "title"),
        ("EvidenceItem", "source_assertion"), ("EvidenceItem", "source_locator"),

@@ -101,6 +101,13 @@ missing qualification, a plausible but wrong role, or changed construct wording.
 
 ## Evidence and provenance
 
+An edge can set `knowledge_level: prediction` when a source proposes a specific
+mechanistic assignment from indirect evidence, such as an enzyme-family comparison.
+Record the supporting observation and the inference in the edge evidence and description.
+The page labels the prediction and the KGX edge carries it in `knowledge_level`.
+`knowledge_assertion` is the existing export default for an omitted level.
+See the [Biolink knowledge levels](https://biolink.github.io/biolink-model/KnowledgeLevelEnum/).
+
 Each evidence item cites a declared reference and contains exactly one of:
 
 - `quote`: a short, verbatim source excerpt, at most 400 characters;
@@ -132,9 +139,13 @@ reaction accession as an isolated enzymatic step.
 A step has a key, label, description, evidence and `assertion_status` of
 `supported`, `inferred` or `proposed`. Nested edges have their own status and
 evidence. Their typed endpoints contain exactly one `node_id` or `step_key`.
-Material edges use `consumes` (chemical to step) or `produces` (step to chemical)
-with a positive integer coefficient. `catalyzes`/`enables` connect a declared
-protein or complex to a step; `provides_input_for`/`precedes` connect distinct
+Material edges use `consumes` (molecular participant to step) or `produces`
+(step to molecular participant) with a positive integer coefficient. Permitted
+material categories are chemical entity, small molecule, lipid, polymer, cofactor
+and protein. Whole-protein substrate or product states keep their exact identifiers;
+a reactive cluster alone is not an alias for its protein. A protein material role
+does not imply an enzyme role. Genes, processes and compartments are not material
+terms. `catalyzes`/`enables` connect a declared protein or complex to a step; `provides_input_for`/`precedes` connect distinct
 steps; `occurs_in` connects a step to a cellular component. A local key cannot
 escape into a top-level biological edge or an identifier mapping. Construct
 qualifiers retain the existing protein/complex-only, endpoint-specific rules.
@@ -156,16 +167,34 @@ Source-specific scientific review must still reject unrepresented transport
 and verify every source term, coefficient, material identity and assay scope.
 
 An `alternative_interpretation` preserves a distinct mechanistic equation and
-requires `source_conflicts`. Each conflict identifies a whole unmatched
+requires complete evidence-bearing differences from the original. Each
+`source_conflicts` entry identifies a whole unmatched
 `source_participant_id` and `interpreted_participant_id`, the same `side`
 (`inputs` or `outputs`), their equal positive integer `coefficient`, `kind`
 (`stereo`, `constitution` or `microstate`), `status` (`unresolved`,
 `proposed_revision` or `supported_revision`), rationale and evidence. Compare
 input and output boundaries separately. Every difference must be covered
-exactly once. Shared-ID coefficient changes, additions, deletions, partial
-coverage and invented counterparts are rejected. This is a statement of
+exactly once. Identity substitutions cannot cover shared-ID coefficient changes
+or invent counterpart chemicals. This is a statement of
 disagreement, not chemical equivalence or an exact mapping. A supported
 revision still needs independent primary/issuer evidence, not just a valid enum.
+
+An optional `source_quantity_changes` list records quantity changes, additions
+or removals for an identified molecular participant on one selected equation side.
+Each entry requires `participant_id`, `side`, `source_coefficient`,
+`interpreted_coefficient`, `status`, `rationale` and `evidence`. Coefficients are
+exact nonnegative integers; zero means absent on that side. They must differ and
+match the original source and calculated detailed net equation exactly.
+Use the same status values as identity conflicts, and distinguish experimentally
+measured stoichiometry from a formal equation inferred using specified ionic
+states. Evidence and chemical balance remain separate requirements.
+
+Identity conflicts and quantity changes together must cover every difference
+exactly once without overlap, duplicate terms, or unreported changes. Neither
+kind rewrites the issued reaction, creates biological IDs or declares chemical
+equivalence. A decomposition cannot contain either kind of source difference.
+Both kinds appear with their evidence in static pages and remain in exported
+mechanism context.
 
 Unobserved states without verified identities belong in optional step
 `hypotheses`: description, `status: proposed` and evidence. These are visibly
@@ -226,6 +255,12 @@ After the final records and authority snapshots are ready, run `just render-page
 export as well as generated pages: molecular activities, cellular components,
 and biological processes must retain their distinct categories, and structured
 assertions must not render as block quotations.
+
+KGX edges include the native positive integer `coefficient` when declared.
+An empty cell means the record does not specify a coefficient; it does not
+imply one. Both CLI exports and page downloads preserve this field without
+changing edge identities. The new column follows `endpoint_qualifiers` to preserve
+existing column positions. It changes the header, TSV bytes and download checksum.
 
 KGX edges preserve the complete evidence array and cited reference metadata as
 JSON, alongside the edge description. This retains alternative-cofactor notes,

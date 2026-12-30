@@ -32,6 +32,7 @@
     const edges = Array.from(svg.querySelectorAll('.graph-edge'));
     const picker = section.querySelector('.graph-node-picker');
     const status = section.querySelector('.graph-status');
+    const summary = status.textContent;
     let scale = 1;
     let fitted = true;
     let selected = '';
@@ -50,7 +51,7 @@
       const node = nodes.find(item => item.dataset.nodeId === selected);
       const incident = edges.filter(edge =>
         edge.dataset.subject === selected || edge.dataset.object === selected);
-      status.textContent = nodes.length + ' nodes · ' + edges.length + ' relationships · ' +
+      status.textContent = summary + ' · ' +
         Math.round(scale * 100) + '% size' + (node ?
           '. Highlighting ' + node.dataset.nodeLabel + ': ' + incident.length +
           ' connected relationships. All relationships remain in the diagram.' : '.');

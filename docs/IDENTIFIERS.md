@@ -279,7 +279,8 @@ directly instead of using that legacy free-text scope.
 
 `ncbi-entrezgene-xml` supplies `Entrez` gene symbols from a single original NCBI
 EFetch XML response. Its official HTTPS URL must request one positive numeric
-ID with `db=gene` and `rettype=xml`; the direct Gene-track ID must agree. A single
+ID with `db=gene` and exactly one of `rettype=xml` or `retmode=xml`. The direct
+Gene-track ID must agree. A single
 direct Gene-ref supplies the canonical locus symbol, explicit native synonyms
 and locus tag. Nested homologs, protein products and external database links do
 not become gene aliases or independent authorities. A formal nomenclature symbol,
@@ -917,9 +918,25 @@ Four bounded 27.0 native profiles use the same complete-original check:
   participants/category gene. Native identity does not replace a strain-specific
   sequence or establish promoter regulation.
 
+The same gene profile also accepts four archived Pim pairs from release 27.0.
+Genes G-58823 through G-58826 encode the products MONOMER-20676 through
+MONOMER-20679, respectively. The builder verifies the original XML, reads
+the locus and gene name, and checks the reciprocal product, species and
+UniProt link. For these eight documents the snapshot stores only identity
+fields and provenance. The consumer checks a per-frame SHA-256 over the
+original digest and the complete identity document, serialized together as
+a JSON array with sorted keys. The gene and product must also point to each
+other. The paired digests apply only to these exact source versions.
+
+To reproduce the projections, `tests/test_pim_gene_authority.py` uses the
+next-267 evidence retention content map to find the eight gzip originals in
+the next-266 archive. It checks the compressed and decompressed hashes and
+rebuilds the pairs. CGA009 translation matches and the experimental evidence
+for individual enzyme activities are evaluated separately in the record.
+
 The three non-gene profiles use `native_p321`. Each new kind has closed manifest
-and metadata fields. Both builder and consumer compare the entire reconstructed
-projection with the saved projection, check the exact selected term, and reject
+and metadata fields. The builder and consumer verify the full
+projection, check the exact selected term, and reject
 conflicting releases, alternate scopes and request-only downgrade owners before
 selection, including owners whose identifiers are not wanted. Protected prior
 benzoyl identities keep their existing checks. Canonical pathway, gene, complex
@@ -1003,14 +1020,22 @@ were newly downloaded or regenerated.
 
 ## Complete glutaryl-CoA native authority originals
 
-The bounded `metacyc-glutaryl-xml` kind covers 49 additional graph identities
+The original `metacyc-glutaryl-xml` profiles cover 49 graph identities
 from PWY-5177: nine Compound instances, 30 Protein instances (including nine
 complexes), four Enzymatic-Reaction instances, five Reaction instances and one
 Pathway instance. Eleven existing graph identities retain their prior owners.
 The separate P321 and phenylacetate profiles are unchanged.
 
-Producer and consumer replay the complete original bytes and all 891 direct
-slots, checking the request, envelope, META database, release 27.0, object type
+The same source kind also covers four archived Gene frames with 25 direct
+slots in total. G-44560, G-44561, G-80394 and G1G01-166 use their direct
+common names and the `participants/category: gene` role. Each digest must
+match its release 27.0 [acquisition receipt](../research/pathway_additions/2026-10-15-next-269/authority-source-originals/acquisition/pathwaymech-next-269-glutaryl-source-completion/receipts/first-acquisition.json).
+The projection retains the referenced Protein identifier separately from
+the gene label. The protein frame and its experimental evidence determine
+which catalytic assignments are predictions.
+
+Producer and consumer replay the complete original bytes and direct
+slots (891 in the original profiles and 25 in the gene profiles), checking the request, envelope, META database, release 27.0, object type
 and full native identity. Requests retain the actual acquired
 `https://bf2i-artsymbiocyc.insa-lyon.fr/getxml?META:FRAME` syntax; an unacquired
 `id=` URL is not substituted. Embedded native objects require coherent
@@ -1178,3 +1203,26 @@ reaction direction/material/coefficient, complex composition, pathway ordering,
 source kind and projection payload. Additive snapshot reproduction must preserve
 every older owner object and insertion order; it does not imply a fresh rebuild
 of all historical source caches.
+
+## Exact EcoCyc acetoacetate activity originals
+
+The `ecocyc-aceto-activity-xml` profile covers only the inspected EcoCyc 27.0
+`ACETOACETYL-COA-TRANSFER-ENZRXN` and `ACETYL-COA-ACETYLTRANSFER-ENZRXN`
+objects. These activities are separate from their enzymes and generic reactions.
+The exact acquired HTTPS request, ECOLI database identity and MG1655 context
+remain part of the authority metadata.
+
+The profile independently pins the SHA-256 digests of both reviewed complete
+original responses. Producer and consumer derive the label, synonyms and native
+enzyme/reaction links from those originals, retain every direct slot and replay
+the complete bytes before accepting a term. Changing upstream bytes requires
+review and an explicit profile update; a recomputed manifest hash does not admit
+an unreviewed object. The pins verify the reviewed snapshot, not cryptographic
+issuer authentication or live upstream availability.
+
+The resulting terms require `participants` with category `molecular_activity`.
+Broad contextual label rules cannot rename them or treat them as proteins or
+reaction nodes. Both boundaries reject other owners, altered projections and
+untyped downgrade attempts, including source requests that contribute no
+selected term. Source-level kinetic and regulatory annotations remain retained
+context; their experimental support is assessed separately in each graph edge.

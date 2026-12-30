@@ -34,6 +34,14 @@ from pathwaymech.biocyc_aceto import (
     validate_aceto_assertions,
     validate_aceto_metadata,
 )
+from pathwaymech.biocyc_aceto_activity import (
+    ACETO_ACTIVITY_KINDS,
+    aceto_activity_term,
+    validate_aceto_activity_assertions,
+    validate_aceto_activity_metadata,
+)
+from pathwaymech.biocyc_aceto_activity import FIELD as ACETO_ACTIVITY_FIELD
+from pathwaymech.biocyc_aceto_activity import NODE_ROLES as ACETO_ACTIVITY_NODE_ROLES
 from pathwaymech.biocyc_benzoyl import (
     BENZOYL_KINDS,
     benzoyl_term,
@@ -238,6 +246,7 @@ def _native_assertion_kinds(
     }
     fields.update(P321_FIELDS)
     fields.update({kind: PHENYLACETATE_FIELD for kind in PHENYLACETATE_KINDS})
+    fields.update({kind: ACETO_ACTIVITY_FIELD for kind in ACETO_ACTIVITY_KINDS})
     fields.update({kind: GLUTARYL_FIELD for kind in GLUTARYL_KINDS})
     fields.update({kind: METHANOGENESIS_FIELD for kind in METHANOGENESIS_KINDS})
     fields.update({kind: ACETATE_METHANOGENESIS_FIELD
@@ -307,6 +316,7 @@ def _load_authority(path: Path) -> dict[str, Any]:
                 "native_p321",
                 PHENYLACETATE_FIELD,
                 GLUTARYL_FIELD,
+                ACETO_ACTIVITY_FIELD,
                 METHANOGENESIS_FIELD,
                 ACETATE_METHANOGENESIS_FIELD,
                 ETHANOLAMINE_FIELD,
@@ -338,6 +348,7 @@ def _load_authority(path: Path) -> dict[str, Any]:
                 "native_p321",
                 PHENYLACETATE_FIELD,
                 GLUTARYL_FIELD,
+                ACETO_ACTIVITY_FIELD,
                 METHANOGENESIS_FIELD,
                 ACETATE_METHANOGENESIS_FIELD,
                 ETHANOLAMINE_FIELD,
@@ -359,7 +370,8 @@ def _load_authority(path: Path) -> dict[str, Any]:
             raise ValueError(f"source {source}: invalid SHA-256")
         if "kind" in metadata and metadata["kind"] not in (
             ACETO_KINDS | BENZOYL_KINDS | P321_KINDS | PHENYLACETATE_KINDS
-            | GLUTARYL_KINDS | METHANOGENESIS_KINDS | ACETATE_METHANOGENESIS_KINDS
+            | ACETO_ACTIVITY_KINDS | GLUTARYL_KINDS | METHANOGENESIS_KINDS
+            | ACETATE_METHANOGENESIS_KINDS
             | ETHANOLAMINE_KINDS | {
             "metacyc-reaction-xml",
             PATHBANK_ARCHIVE_KIND,
@@ -412,6 +424,10 @@ def _load_authority(path: Path) -> dict[str, Any]:
             validate_phenylacetate_metadata(metadata)
         elif PHENYLACETATE_FIELD in metadata:
             raise ValueError("phenylacetate metadata requires its matching source kind")
+        if metadata.get("kind") in ACETO_ACTIVITY_KINDS:
+            validate_aceto_activity_metadata(metadata)
+        elif ACETO_ACTIVITY_FIELD in metadata:
+            raise ValueError("activity metadata requires its matching source kind")
         if metadata.get("kind") in GLUTARYL_KINDS:
             validate_glutaryl_metadata(metadata)
         elif GLUTARYL_FIELD in metadata:
@@ -493,6 +509,7 @@ def _load_authority(path: Path) -> dict[str, Any]:
             native_reaction_requests[source] = "MetaCyc:" + request.group(1)
     validate_p321_assertions(data["sources"], [], allow_legacy_products=True)
     validate_phenylacetate_assertions(data["sources"], [])
+    validate_aceto_activity_assertions(data["sources"], [])
     validate_glutaryl_assertions(data["sources"], [])
     validate_methanogenesis_assertions(data["sources"], [])
     validate_acetate_methanogenesis_assertions(data["sources"], [])
@@ -583,7 +600,13 @@ def _load_authority(path: Path) -> dict[str, Any]:
                 or "entity_type" in term
             ):
                 raise ValueError(f"{identifier}: invalid typed PathBank archive term scope")
-        if source_kind in GLUTARYL_KINDS:
+        if source_kind in ACETO_ACTIVITY_KINDS:
+            expected_id, expected_term = aceto_activity_term(
+                data["sources"][term["source"]], term["source"]
+            )
+            if identifier != expected_id or term != expected_term:
+                raise ValueError(f"{identifier}: invalid complete activity projection")
+        elif source_kind in GLUTARYL_KINDS:
             expected_id, expected_term = glutaryl_term(
                 data["sources"][term["source"]], term["source"]
             )
@@ -694,6 +717,9 @@ def _load_authority(path: Path) -> dict[str, Any]:
     validate_phenylacetate_assertions(
         data["sources"], [(ident, term["source"]) for ident, term in data["terms"].items()]
     )
+    validate_aceto_activity_assertions(
+        data["sources"], [(ident, term["source"]) for ident, term in data["terms"].items()]
+    )
     validate_glutaryl_assertions(
         data["sources"], [(ident, term["source"]) for ident, term in data["terms"].items()]
     )
@@ -781,7 +807,8 @@ def identifier_errors(root: Path, config_path: Path | None = None) -> list[str]:
                 )
                 continue
             native_roles = (
-                PHENYLACETATE_NODE_ROLES | GLUTARYL_NODE_ROLES | METHANOGENESIS_NODE_ROLES
+                ACETO_ACTIVITY_NODE_ROLES | PHENYLACETATE_NODE_ROLES | GLUTARYL_NODE_ROLES
+                | METHANOGENESIS_NODE_ROLES
                 | ACETATE_METHANOGENESIS_NODE_ROLES | ETHANOLAMINE_NODE_ROLES
             )
             if term.get("entity_type") in native_roles:
