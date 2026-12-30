@@ -43,10 +43,21 @@ description: 'In Saccharomyces cerevisiae, loss of FOL2 eliminated detectable GT
   domains.
 
 
+  Three yeast models also allow the unactivated aldolase product to enter dihydropteroate synthesis
+  directly. In this alternative equation the synthase releases water. The route through the kinase
+  consumes ATP and releases AMP and diphosphate. Both routes have the same gene assignment. The
+  yeast synthase assay used the activated substrate and did not test the proposed bypass.
+
+
   The yeast models place both routes to free dihydroneopterin outside mitochondria and the Fol1
   aldolase inside. They connect these pools by a reversible transport reaction, DHNPTtm. In the
   models, aldolase activity at steady state requires net import of free dihydroneopterin. No carrier
   is assigned. A cytosolic aldolase could use the product locally.
+
+
+  In cells expressing Fol2-mCherry, the nuclear signal was stronger than the cytoplasmic signal. A
+  separate histone proximity experiment also detected Fol2. Neither experiment shows where the
+  enzyme makes the triphosphate or how the product reaches a phosphatase.
 
 
   In a steady-state survey, the cytosol fraction contained about 84% of Fol2, 68% of Fol1 and 6% of Pho8.
@@ -823,9 +834,31 @@ mechanistic_edges:
     source_assertion: The study combined four biological replicates of yeast spatial proteomics, two with
       nuclear preparations and two without. A support vector machine classified the profiles of 2,846 common
       protein groups. A classification does not measure the fraction of a protein in that compartment.
-  description: GO-CAM places GTP cyclohydrolase I activity in the cytosol. Most Fol2 was recovered in this
-    fraction. GFP screens and organelle profiles also suggest other locations. These measurements do not
-    localize GTP turnover.
+  - reference_id: PMID:31323700
+    source_locator: Results on p. 333, Figure 5D on p. 334 and discussion on p. 337.
+    source_assertion: Fluorescence from Fol2-mCherry was enriched in the nucleus. The authors also detected
+      a weaker cytoplasmic signal. GFP-Sec63 outlines the nuclear envelope and labels the continuous endoplasmic
+      reticulum.
+  - reference_id: PMID:31323700
+    source_locator: Figures 3 and 4, Table 2 strains RJY5156, RJY5157 and RJY5158, and discussion of the
+      matrix cutoff.
+    source_assertion: Separate experiments used a matrix reporter or an APEX2 fusion to histone Htb1.
+      Cytosolic labeling served as a comparison. The matrix filter missed seven positive controls. Proximity
+      to the histone reporter does not demonstrate chromatin binding.
+  - reference_id: DOI:10.1111/febs.15007
+    source_locator: Table S2, proteinGroups_R18_APEX_chrom, row 2, columns A–J and Z.
+    source_assertion: The FOL2 group P51601 passed the chromatin filter with log₂ heavy to light and heavy
+      to medium ratios of 5.802 and 2.321. The table classifies it as a positive control. This is a proximity
+      measurement with a different reporter from Fol2-mCherry.
+  - reference_id: DOI:10.1111/febs.15007
+    source_locator: Table S1, proteins_R11R12R13R14, row 1580, columns A–I. Table S2, proteinGroups_R16_APEX_mito,
+      row 254, columns A–F and AC.
+    source_assertion: The Fol2 group P51601 has six Htb1 and seven cytosolic peptides in R11 and R12.
+      R13 and R14 list zero. The separate R16 group has six peptides and fails the matrix cutoff. These
+      counts do not measure the relative sizes of the pools.
+  description: GO-CAM places GTP cyclohydrolase I activity in the cytosol. Most Fol2 was recovered in
+    this fraction. Both GFP and mCherry fusions also showed a nuclear signal, and Fol2 passed a histone
+    proximity screen. These results leave the site of GTP turnover open.
   knowledge_level: prediction
 - id: edge-008
   subject: gomodel:H2NEOPTERINALDOL-RXN
@@ -1914,10 +1947,27 @@ mechanistic_edges:
     source_assertion: The model places the kinase in mitochondria with the aldolase. It takes s_0148 and
       ATP and produces the activated pterin, AMP and a proton. The model uses the 4-ol form of the intermediate
       (CHEBI:17083).
+  - reference_id: BiGG:iND750
+    source_locator: BiGG JSON, reactions[645], [653], [785] and [942] (zero-based). Inspect all occurrences
+      of 2ahhmp_m and 2ahhmd_m.
+    source_assertion: DHNPAm supplies 2ahhmp_m to either HPPKm or DHPSm. HPPKm uses ATP to make 2ahhmd_m.
+      Only FOLD3m consumes that diphosphate. DHPSm combines the unactivated intermediate with 4abz_m and
+      releases water. All four reactions have the YNL256W gene rule.
+  - reference_id: BiGG:iMM904
+    source_locator: BiGG JSON, reactions[366], [377], [930] and [978] (zero-based), bounds and coefficients.
+    source_assertion: The four YNL256W reactions run forward in the model. DHPSm and FOLD3m both consume
+      4abz_m and produce dhpt_m. DHPSm takes the free product of DHNPAm, whereas FOLD3m takes the diphosphate
+      from HPPKm and releases ppi_m.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: Yeast9 SBML, all reactant and product lists containing s_0148 or s_0006. See r_0347,
+      r_0017, r_0350 and r_0351.
+    source_assertion: At steady state the sole source and sink of s_0006 require equal flux through r_0017
+      and r_0351. Product s_0148 from r_0347 can instead feed r_0350. This equation omits activation.
+      All four reactions have the same YNL256W gene association.
   description: The aldolase product matches the kinase substrate. The assays measured separate derivatives
-    after oxidation. The models place both activities in mitochondria. Yeast9 represents the intermediate
-    as a 4-ol, while Rhea uses the 4-one. The extra proton in the BiGG aldolase equation is absent from
-    Rhea. Direct transfer between domains remains untested.
+    after oxidation. The models also allow a second use of this product. Yeast9 represents the intermediate
+    as a 4-ol and Rhea as the 4-one. The BiGG aldolase equation adds a proton relative to Rhea. The data
+    do not establish direct transfer between domains.
 - id: edge-028
   subject: gomodel:GTP-CYCLOHYDRO-I-RXN
   predicate: has_input
@@ -3304,10 +3354,10 @@ mechanistic_edges:
   subject: gomodel:H2PTERIDINEPYROPHOSPHOKIN-RXN
   predicate: provides_input_for
   object: GO:0046654
-  description: Separate extract assays support use of the activated kinase product by the Fol1 synthase.
-    Yeast9 includes that sequence and a second equation using the unactivated intermediate. The synthase
-    assay supplied the diphosphate. It cannot establish a kinase bypass, direct channeling or the site
-    of catalysis.
+  description: The yeast synthase assay used preformed diphosphate. In all three models the kinase is
+    the only source of this mitochondrial pool and one synthase reaction is its only sink. The alternative
+    synthase equation bypasses the pool. The assays do not establish that alternative or direct transfer
+    between domains.
   evidence:
   - reference_id: RHEA:11412
     source_locator: Rhea 142 RDF, rh:11413 rh:products rh:11412_R, rh:contains1 rh:Participant_11412_compound_7891,
@@ -3365,13 +3415,36 @@ mechanistic_edges:
     source_assertion: The activated product s_0006 (CHEBI:57602) enters r_0351 with aminobenzoate, releasing
       diphosphate. The separate entry r_0350 uses unactivated s_0148 with aminobenzoate and releases water.
       All three reactions carry YNL256W.
+  - reference_id: BiGG:iND750
+    source_locator: BiGG JSON, reactions[645], [653], [785] and [942] (zero-based). Inspect all occurrences
+      of 2ahhmp_m and 2ahhmd_m.
+    source_assertion: DHNPAm supplies 2ahhmp_m to either HPPKm or DHPSm. HPPKm uses ATP to make 2ahhmd_m.
+      Only FOLD3m consumes that diphosphate. DHPSm combines the unactivated intermediate with 4abz_m and
+      releases water. All four reactions have the YNL256W gene rule.
+  - reference_id: BiGG:iMM904
+    source_locator: BiGG JSON, reactions[366], [377], [930] and [978] (zero-based), bounds and coefficients.
+    source_assertion: The four YNL256W reactions run forward in the model. DHPSm and FOLD3m both consume
+      4abz_m and produce dhpt_m. DHPSm takes the free product of DHNPAm, whereas FOLD3m takes the diphosphate
+      from HPPKm and releases ppi_m.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: Yeast9 SBML, all reactant and product lists containing s_0148 or s_0006. See r_0347,
+      r_0017, r_0350 and r_0351.
+    source_assertion: At steady state the sole source and sink of s_0006 require equal flux through r_0017
+      and r_0351. Product s_0148 from r_0347 can instead feed r_0350. This equation omits activation.
+      All four reactions have the same YNL256W gene association.
+  - reference_id: BiGG:iMM904
+    source_locator: Sum HPPKm and FOLD3m, then subtract DHPSm. Compare coefficients, formulas and charges
+      in the mitochondrial compartment.
+    source_assertion: Cancellation leaves ATP plus water on the input side and AMP, diphosphate and a
+      proton on the output side. The difference conserves atoms and charge. This comparison describes
+      the extra ATP cost of the activated route in the model.
 - id: fol1-diphosphate-use
   subject: CHEBI:72950
   predicate: consumes
   object: GO:0046654
-  description: The first synthase step of the downstream pathway consumes the reduced diphosphate. The
-    assay used preformed substrate. Its residual activity in the deletion extract differs from the two
-    below-threshold results for the preceding activities.
+  description: The synthase uses the diphosphate supplied in the extract assay. The two BiGG models distinguish
+    release of diphosphate in this reaction from release of water in a proposed alternative. Residual
+    synthase activity in the deletion extract does not identify the route in intact cells.
   evidence:
   - reference_id: gomodel:YeastPathways_PWY-6614
     source_locator: '#/annotations/4 and /9, #/facts/17, #/individuals/16/type and /44/type, /individuals/50/annotations.'
@@ -3414,13 +3487,31 @@ mechanistic_edges:
     source_assertion: The paper places the aldolase, kinase and synthase in sequence and assigns all three
       to Fol1. The detection-limit notation applies to the first two activities in the deletion extract.
       The synthase column reports a residual value.
+  - reference_id: BiGG:iND750
+    source_locator: BiGG JSON, reactions[645], [653], [785] and [942] (zero-based). Inspect all occurrences
+      of 2ahhmp_m and 2ahhmd_m.
+    source_assertion: DHNPAm supplies 2ahhmp_m to either HPPKm or DHPSm. HPPKm uses ATP to make 2ahhmd_m.
+      Only FOLD3m consumes that diphosphate. DHPSm combines the unactivated intermediate with 4abz_m and
+      releases water. All four reactions have the YNL256W gene rule.
+  - reference_id: BiGG:iMM904
+    source_locator: BiGG JSON, reactions[366], [377], [930] and [978] (zero-based), bounds and coefficients.
+    source_assertion: The four YNL256W reactions run forward in the model. DHPSm and FOLD3m both consume
+      4abz_m and produce dhpt_m. DHPSm takes the free product of DHNPAm, whereas FOLD3m takes the diphosphate
+      from HPPKm and releases ppi_m.
+  - reference_id: BiGG:iMM904
+    source_locator: Sum HPPKm and FOLD3m, then subtract DHPSm. Compare coefficients, formulas and charges
+      in the mitochondrial compartment.
+    source_assertion: Cancellation leaves ATP plus water on the input side and AMP, diphosphate and a
+      proton on the output side. The difference conserves atoms and charge. This comparison describes
+      the extra ATP cost of the activated route in the model.
 - id: fol1-inner-membrane
   subject: SGD:S000005200
   predicate: located_in
   object: GO:0031314
-  description: Protein fractionation supports peripheral association. The integrated map assigns Fol1 to
-    the inner membrane, and proximity measurements favor matrix exposure. A later consensus leaves the membrane
-    unresolved. The exact position of each active site remains open.
+  description: Two mitochondrial surveys detected Fol1. The predicted masses differ, and the predicted
+    membrane spans do not establish insertion. Fractionation supports peripheral association. The integrated
+    map favors the inner membrane and proximity measurements favor matrix exposure. The later consensus
+    leaves the membrane unresolved.
   evidence:
   - reference_id: UniProtKB:P53848
     source_locator: '#/organism/taxonId, #/genes/0, #/uniProtKBCrossReferences/22'
@@ -3518,6 +3609,38 @@ mechanistic_edges:
     source_assertion: The study combined four biological replicates of yeast spatial proteomics, two with
       nuclear preparations and two without. A support vector machine classified the profiles of 2,846 common
       protein groups. A classification does not measure the fraction of a protein in that compartment.
+  - reference_id: PMID:14576278
+    source_locator: PMC263752, Results on Figure 1C and the combined list in Table 1.
+    source_assertion: The authors combined several separation methods, including analyses of material
+      released with salt or trypsin. Their list of 750 proteins does not specify the contributing fractions
+      for each identification.
+  - reference_id: DOI:10.1073/pnas.2135385100
+    source_locator: Supplementary Table 1, row 167 counting the header. Compare row 647.
+    source_assertion: YNL256w (FOL1) has 17.6% sequence coverage and a predicted mass of 97,675 Da. The
+      mention of FOL2 in the description at row 647 concerns the region next to YGR266w. It is not an
+      identification of Fol2.
+  - reference_id: PMID:16823961
+    source_locator: Tables 2, 5 and 6, PDF pp. 28, 44, 47 and 64. The column headers on p. 44 apply to
+      the continuation on p. 47.
+    source_assertion: YNL256w appears in the last column of Table 5, for proteins identified only by two-dimensional
+      liquid chromatography. The tables list 93,119 Da and two predicted transmembrane domains. They do
+      not establish membrane insertion or the position of active sites.
+  - reference_id: PMID:16407407
+    source_locator: Table3.pdf, headings on p. 1 and YNL256w on p. 13.
+    source_assertion: The YNL256w row marks the earlier Sickmann survey. The outer membrane column is
+      blank. This comparison supplies no additional detection of Fol1 in the outer membrane.
+  - reference_id: UniProtKB:P53848
+    source_locator: Reviewed Fol1 entry, sequence.length, sequence.molWeight and sequence.value. Compare
+      the X96722.1 translation CAA65488.1.
+    source_assertion: The present 824-residue sequence has a calculated mass of 93,120 Da. The last 824
+      residues of the historical 864-residue translation match it exactly. The mass columns in the two
+      proteomic lists cannot determine which amino terminus was present.
+  - reference_id: NCBIProtein:CAA65488.1
+    source_locator: X96722.1, lines 43–47 and 165–192. CDS 9626..12220, ORF N0848, protein_id and translation.
+      Compare P53848 sequence version 2.
+    source_assertion: The chromosome XIV record names S288C, substrain FY1679, and cosmid 14-4. CAA65488.1
+      contains 864 residues. Positions 41–864 are identical to all 824 residues of current Fol1. This
+      accounts for a 40-residue numbering offset.
   knowledge_level: prediction
 - id: fol1-cytosol-under-stress
   subject: SGD:S000005200
@@ -3864,9 +3987,9 @@ mechanistic_edges:
   subject: gomodel:GTP-CYCLOHYDRO-I-RXN
   predicate: provides_input_for
   object: BiGG:AKP1
-  description: The model starts with the same triphosphate that phosphatases hydrolyzed in yeast
-    extracts. The extract assay does not locate that activity in the cell. The assay cannot establish
-    delivery to Pho8 or the complete conversion specified by AKP1.
+  description: The model connects Fol2 to AKP1 through the triphosphate hydrolyzed in yeast extracts.
+    The proximity survey detected both Fol2 and Pho8, but the histone comparison lacks ratios for Pho8.
+    Neither the survey nor the extract assay shows how the triphosphate could reach Pho8.
   evidence:
   - reference_id: PMID:12221287
     source_locator: Materials and Methods, GCHI Assays, bracketed control after the oxidation
@@ -3972,6 +4095,23 @@ mechanistic_edges:
     source_assertion: The authors place the short N-terminal segment on the cytosolic side and the catalytic
       domain in the vacuole lumen. Their topology concerns membrane-bound Pho8. They discuss soluble forms
       separately.
+  - reference_id: DOI:10.1111/febs.15007
+    source_locator: Table S1, proteins_R11R12R13R14, row 242, columns A–I. Table S2, proteinGroups_R18_APEX_chrom,
+      row 1407, columns A–J and Z.
+    source_assertion: Pho8 (P11491) has one peptide in R11 and three in R12. Its R18 group lacks numeric
+      ratios. The presence of Pho8 and Fol2 in the same labeling lists does not show that Fol2 product
+      reaches the active site of Pho8.
+  - reference_id: DOI:10.1111/febs.15007
+    source_locator: Table S2, proteinGroups_R18_APEX_chrom, row 2, columns A–J and Z.
+    source_assertion: The FOL2 group P51601 passed the chromatin filter with log₂ heavy to light and heavy
+      to medium ratios of 5.802 and 2.321. The table classifies it as a positive control. This is a proximity
+      measurement with a different reporter from Fol2-mCherry.
+  - reference_id: PMID:31323700
+    source_locator: Figures 3 and 4, Table 2 strains RJY5156, RJY5157 and RJY5158, and discussion of the
+      matrix cutoff.
+    source_assertion: Separate experiments used a matrix reporter or an APEX2 fusion to histone Htb1.
+      Cytosolic labeling served as a comparison. The matrix filter missed seven positive controls. Proximity
+      to the histone reporter does not demonstrate chromatin binding.
   knowledge_level: prediction
 - id: akp1-to-fol1
   subject: BiGG:AKP1
@@ -5097,9 +5237,9 @@ mechanistic_edges:
   subject: SGD:S000003499
   predicate: located_in
   object: GO:0005829
-  description: Most endogenous Fol2 was recovered in the cytosol fraction in the steady-state maps. The
-    result agrees with the cytosolic reporter signal. It does not exclude a nuclear pool or identify where
-    Fol2 turns over GTP.
+  description: Most Fol2 was recovered in the cytosol fraction. One of two cytosolic labeling runs detected
+    Fol2 peptides. Its mCherry fusion gave a weaker cytoplasmic than nuclear signal. The fractionation
+    and fluorescence assays measure different preparations and do not give comparable compartment proportions.
   evidence:
   - reference_id: UniProtKB:P51601
     source_locator: '#/organism/taxonId, #/genes/0, #/uniProtKBCrossReferences/24'
@@ -5149,6 +5289,17 @@ mechanistic_edges:
     source_assertion: FOL2/YGR267C, P51601, is in class 3. The mean log2 purified to crude mitochondrial
       ratio is −0.903238 over four replicates. The study gives neither a high-confidence mitochondrial
       assignment nor a submitochondrial classification for Fol2.
+  - reference_id: DOI:10.1111/febs.15007
+    source_locator: Table S1, proteins_R11R12R13R14, row 1580, columns A–I. Table S2, proteinGroups_R16_APEX_mito,
+      row 254, columns A–F and AC.
+    source_assertion: The Fol2 group P51601 has six Htb1 and seven cytosolic peptides in R11 and R12.
+      R13 and R14 list zero. The separate R16 group has six peptides and fails the matrix cutoff. These
+      counts do not measure the relative sizes of the pools.
+  - reference_id: PMID:31323700
+    source_locator: Results on p. 333, Figure 5D on p. 334 and discussion on p. 337.
+    source_assertion: Fluorescence from Fol2-mCherry was enriched in the nucleus. The authors also detected
+      a weaker cytoplasmic signal. GFP-Sec63 outlines the nuclear envelope and labels the continuous endoplasmic
+      reticulum.
 - id: fol2-vacuole-profile
   subject: SGD:S000003499
   predicate: located_in
@@ -5241,9 +5392,9 @@ mechanistic_edges:
   subject: SGD:S000005200
   predicate: located_in
   object: GO:0005829
-  description: The survey recovered more than two thirds of Fol1 in the cytosol fraction of unperturbed
-    yeast. Release during disruption could contribute. A cytosolic pool is plausible alongside the mitochondrial
-    pool. The tagged protein was below detection in a separate control.
+  description: The cytosol fraction contained more than two thirds of Fol1. One of two cytosolic labeling
+    runs detected two peptides. Recovery after disruption can include released protein. The tagged protein
+    was below detection in a separate control. The size of any active cytosolic pool remains uncertain.
   evidence:
   - reference_id: UniProtKB:P53848
     source_locator: '#/organism/taxonId, #/genes/0, #/uniProtKBCrossReferences/22'
@@ -5298,14 +5449,26 @@ mechanistic_edges:
     source_assertion: The study integrated prior evidence and predictions when assigning mitochondrial
       compartments. Reuse of a previous location in the core list does not establish a new measurement
       of orientation.
+  - reference_id: DOI:10.1111/febs.15007
+    source_locator: Table S1, proteins_R11R12R13R14, row 1730, columns A–I and L–O. Table S2, proteinGroups_R16_APEX_mito,
+      1,444 data rows.
+    source_assertion: The FOL1 group P53848 has two peptides with 2.9% coverage in the cytosolic R12 sample
+      and zero in R11, R13 and R14. No R16 group lists P53848. These differences limit the comparison
+      between the cytosol and matrix.
+  - reference_id: PMID:31323700
+    source_locator: Figures 3 and 4, Table 2 strains RJY5156, RJY5157 and RJY5158, and discussion of the
+      matrix cutoff.
+    source_assertion: Separate experiments used a matrix reporter or an APEX2 fusion to histone Htb1.
+      Cytosolic labeling served as a comparison. The matrix filter missed seven positive controls. Proximity
+      to the histone reporter does not demonstrate chromatin binding.
   knowledge_level: prediction
 - id: fol1-nuclear-profile
   subject: SGD:S000005200
   predicate: located_in
   object: GO:0005634
   description: The earlier classifier assigned Fol1 to the nucleus and flagged disagreement with earlier
-    evidence. The later classifier favored mitochondria with low confidence. Neither assay resolves a
-    nuclear pool directly.
+    evidence. The later classifier favored mitochondria with low confidence. Fol1 fell below the histone
+    proximity cutoff that Fol2 passed. These results leave the proposed nuclear pool of Fol1 unresolved.
   evidence:
   - reference_id: UniProtKB:P53848
     source_locator: '#/organism/taxonId, #/genes/0, #/uniProtKBCrossReferences/22'
@@ -5363,6 +5526,21 @@ mechanistic_edges:
     source_assertion: The study integrated prior evidence and predictions when assigning mitochondrial
       compartments. Reuse of a previous location in the core list does not establish a new measurement
       of orientation.
+  - reference_id: PMID:31323700
+    source_locator: Figures 3 and 4, Table 2 strains RJY5156, RJY5157 and RJY5158, and discussion of the
+      matrix cutoff.
+    source_assertion: Separate experiments used a matrix reporter or an APEX2 fusion to histone Htb1.
+      Cytosolic labeling served as a comparison. The matrix filter missed seven positive controls. Proximity
+      to the histone reporter does not demonstrate chromatin binding.
+  - reference_id: DOI:10.1111/febs.15007
+    source_locator: Table S2, proteinGroups_R18_APEX_chrom, row 366, columns A–D and Z. Compare row 2.
+    source_assertion: The Fol1 group repeats P53848 three times and falls below the histone proximity
+      cutoff. The Fol2 group passes. The Fol1 result does not exclude a nuclear pool.
+  - reference_id: DOI:10.1111/febs.15007
+    source_locator: Table S2, proteinGroups_R18_APEX_chrom, row 2, columns A–J and Z.
+    source_assertion: The FOL2 group P51601 passed the chromatin filter with log₂ heavy to light and heavy
+      to medium ratios of 5.802 and 2.321. The table classifies it as a positive control. This is a proximity
+      measurement with a different reporter from Fol2-mCherry.
   knowledge_level: prediction
 - id: pho8-vacuole-associated-pool
   subject: UniProtKB:P11491
@@ -6163,9 +6341,10 @@ mechanistic_edges:
   subject: BiGG:DHNPTtm
   predicate: provides_input_for
   object: gomodel:H2NEOPTERINALDOL-RXN
-  description: In the models, net import of free dihydroneopterin supplies the mitochondrial aldolase
-    at steady state. If a cytosolic pool of Fol1 acts on this substrate, that fraction could receive
-    it without mitochondrial transport.
+  description: The mitochondrial models require net import to feed the aldolase. Detection of Fol1 in
+    mitochondrial preparations supports that location for the protein. A cytosolic pool could receive
+    free dihydroneopterin locally. The labeling measurements do not establish the fraction active in either
+    compartment.
   evidence:
   - reference_id: DOI:10.5281/zenodo.14210050
     source_locator: SBML r_0347, YNL256W, reactant s_0344 and products s_0148 and s_0777. Compare r_1738.
@@ -6212,6 +6391,23 @@ mechanistic_edges:
     source_assertion: Fol1 (P53848, YNL256W) had mean cytosolic recovery 0.6832 with standard deviation
       0.0307. The remaining fraction was 0.3168. The estimate covers six maps and is assigned to the
       protein group.
+  - reference_id: DOI:10.1111/febs.15007
+    source_locator: Table S1, proteins_R11R12R13R14, row 1730, columns A–I and L–O. Table S2, proteinGroups_R16_APEX_mito,
+      1,444 data rows.
+    source_assertion: The FOL1 group P53848 has two peptides with 2.9% coverage in the cytosolic R12 sample
+      and zero in R11, R13 and R14. No R16 group lists P53848. These differences limit the comparison
+      between the cytosol and matrix.
+  - reference_id: PMID:16823961
+    source_locator: Tables 2, 5 and 6, PDF pp. 28, 44, 47 and 64. The column headers on p. 44 apply to
+      the continuation on p. 47.
+    source_assertion: YNL256w appears in the last column of Table 5, for proteins identified only by two-dimensional
+      liquid chromatography. The tables list 93,119 Da and two predicted transmembrane domains. They do
+      not establish membrane insertion or the position of active sites.
+  - reference_id: DOI:10.1073/pnas.2135385100
+    source_locator: Supplementary Table 1, row 167 counting the header. Compare row 647.
+    source_assertion: YNL256w (FOL1) has 17.6% sequence coverage and a predicted mass of 97,675 Da. The
+      mention of FOL2 in the description at row 647 concerns the region next to YGR266w. It is not an
+      identification of Fol2.
   knowledge_level: prediction
 - id: fol1-aldolase-mitochondrion
   subject: gomodel:H2NEOPTERINALDOL-RXN
@@ -6294,6 +6490,154 @@ mechanistic_edges:
     source_assertion: Fol1 (P53848, YNL256W) had mean cytosolic recovery 0.6832 with standard deviation
       0.0307. The remaining fraction was 0.3168. The estimate covers six maps and is assigned to the
       protein group.
+  knowledge_level: prediction
+- id: fol2-mcherry-nucleus
+  subject: SGD:S000003499
+  predicate: located_in
+  object: GO:0005634
+  description: The red signal was enriched inside the region outlined by the nuclear envelope marker.
+    This observation concerns the Fol2-mCherry fusion.
+  evidence:
+  - reference_id: PMID:31323700
+    source_locator: Table 2 on p. 339, RJY5323. Figure 5A and B, p. 334, lane 3. Methods on chromosomal
+      tagging.
+    source_assertion: RJY5323 carries FOL2 tagged at the C terminus with mCherry and the GFP-Sec63 plasmid
+      pJK59. The immunoblot shows an anti-mCherry band in the Fol2 lane. The images concern this fusion.
+  - reference_id: PMID:31323700
+    source_locator: Results on p. 333, Figure 5D on p. 334 and discussion on p. 337.
+    source_assertion: Fluorescence from Fol2-mCherry was enriched in the nucleus. The authors also detected
+      a weaker cytoplasmic signal. GFP-Sec63 outlines the nuclear envelope and labels the continuous
+      endoplasmic reticulum.
+  - reference_id: UniProtKB:P51601
+    source_locator: '#/organism/taxonId, #/genes/0, #/uniProtKBCrossReferences/24'
+    source_assertion: FOL2 at YGR267C is the S288C gene for P51601. The reviewed protein record links
+      it to SGD:S000003499. This reference identity leaves strain and construct differences open.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: The genomic FOL2 locus in RJY5323 encodes a C-terminal mCherry fusion. GFP-Sec63 marks
+      the nuclear envelope.
+    evidence:
+    - reference_id: PMID:31323700
+      source_locator: Table 2 on p. 339, RJY5323. Figure 5A and B, p. 334, lane 3. Methods on chromosomal
+        tagging.
+      source_assertion: RJY5323 carries FOL2 tagged at the C terminus with mCherry and the GFP-Sec63
+        plasmid pJK59. The immunoblot shows an anti-mCherry band in the Fol2 lane. The images concern
+        this fusion.
+    - reference_id: PMID:31323700
+      source_locator: Results on p. 333, Figure 5D on p. 334 and discussion on p. 337.
+      source_assertion: Fluorescence from Fol2-mCherry was enriched in the nucleus. The authors also
+        detected a weaker cytoplasmic signal. GFP-Sec63 outlines the nuclear envelope and labels the
+        continuous endoplasmic reticulum.
+- id: fol2-mcherry-cytoplasm
+  subject: SGD:S000003499
+  predicate: located_in
+  object: GO:0005737
+  description: The Fol2-mCherry fusion also showed weaker fluorescence outside the nucleus. This observation
+    supports a cytoplasmic component in the same cells and does not establish where the enzyme acts.
+  evidence:
+  - reference_id: PMID:31323700
+    source_locator: Table 2 on p. 339, RJY5323. Figure 5A and B, p. 334, lane 3. Methods on chromosomal
+      tagging.
+    source_assertion: RJY5323 carries FOL2 tagged at the C terminus with mCherry and the GFP-Sec63 plasmid
+      pJK59. The immunoblot shows an anti-mCherry band in the Fol2 lane. The images concern this fusion.
+  - reference_id: PMID:31323700
+    source_locator: Results on p. 333, Figure 5D on p. 334 and discussion on p. 337.
+    source_assertion: Fluorescence from Fol2-mCherry was enriched in the nucleus. The authors also detected
+      a weaker cytoplasmic signal. GFP-Sec63 outlines the nuclear envelope and labels the continuous
+      endoplasmic reticulum.
+  - reference_id: UniProtKB:P51601
+    source_locator: '#/organism/taxonId, #/genes/0, #/uniProtKBCrossReferences/24'
+    source_assertion: FOL2 at YGR267C is the S288C gene for P51601. The reviewed protein record links
+      it to SGD:S000003499. This reference identity leaves strain and construct differences open.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: The genomic FOL2 locus in RJY5323 encodes a C-terminal mCherry fusion. GFP-Sec63 marks
+      the nuclear envelope.
+    evidence:
+    - reference_id: PMID:31323700
+      source_locator: Table 2 on p. 339, RJY5323. Figure 5A and B, p. 334, lane 3. Methods on chromosomal
+        tagging.
+      source_assertion: RJY5323 carries FOL2 tagged at the C terminus with mCherry and the GFP-Sec63
+        plasmid pJK59. The immunoblot shows an anti-mCherry band in the Fol2 lane. The images concern
+        this fusion.
+    - reference_id: PMID:31323700
+      source_locator: Results on p. 333, Figure 5D on p. 334 and discussion on p. 337.
+      source_assertion: Fluorescence from Fol2-mCherry was enriched in the nucleus. The authors also
+        detected a weaker cytoplasmic signal. GFP-Sec63 outlines the nuclear envelope and labels the
+        continuous endoplasmic reticulum.
+- id: fol1-modeled-kinase-bypass
+  subject: gomodel:H2NEOPTERINALDOL-RXN
+  predicate: provides_input_for
+  object: GO:0046654
+  description: In iND750, iMM904 and Yeast9, a second synthase equation uses the free aldolase product
+    and aminobenzoate directly. This predicted route bypasses ATP-dependent activation. The yeast assay
+    supplied the diphosphate and cannot establish direct use of the free intermediate.
+  evidence:
+  - reference_id: BiGG:iND750
+    source_locator: BiGG JSON, reactions[645], [653], [785] and [942] (zero-based). Inspect all occurrences
+      of 2ahhmp_m and 2ahhmd_m.
+    source_assertion: DHNPAm supplies 2ahhmp_m to either HPPKm or DHPSm. HPPKm uses ATP to make 2ahhmd_m.
+      Only FOLD3m consumes that diphosphate. DHPSm combines the unactivated intermediate with 4abz_m
+      and releases water. All four reactions have the YNL256W gene rule.
+  - reference_id: BiGG:iMM904
+    source_locator: BiGG JSON, reactions[366], [377], [930] and [978] (zero-based), bounds and coefficients.
+    source_assertion: The four YNL256W reactions run forward in the model. DHPSm and FOLD3m both consume
+      4abz_m and produce dhpt_m. DHPSm takes the free product of DHNPAm, whereas FOLD3m takes the diphosphate
+      from HPPKm and releases ppi_m.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: Yeast9 SBML, all reactant and product lists containing s_0148 or s_0006. See r_0347,
+      r_0017, r_0350 and r_0351.
+    source_assertion: At steady state the sole source and sink of s_0006 require equal flux through
+      r_0017 and r_0351. Product s_0148 from r_0347 can instead feed r_0350. This equation omits activation.
+      All four reactions have the same YNL256W gene association.
+  - reference_id: BiGG:iMM904
+    source_locator: Sum HPPKm and FOLD3m, then subtract DHPSm. Compare coefficients, formulas and charges
+      in the mitochondrial compartment.
+    source_assertion: Cancellation leaves ATP plus water on the input side and AMP, diphosphate and
+      a proton on the output side. The difference conserves atoms and charge. This comparison describes
+      the extra ATP cost of the activated route in the model.
+  - reference_id: RHEA:10540
+    source_locator: Rhea 142 RDF, rh:10541 rh:products rh:10540_R, rh:contains1 rh:Participant_10540_compound_11149,
+      rh:compound rh:Compound_11149, rh:accession.
+    source_assertion: RHEA:10541 assigns 6-hydroxymethyl-7,8-dihydropterin (CHEBI:44841) as a product.
+      The unit coefficient is explicit in rh:contains1 on rh:10540_R.
+  - reference_id: PMID:15169867
+    source_assertion: The authors supplied free 7,8-dihydro-D-neopterin to the aldolase assay and detected
+      a fluorescent hydroxymethylpterin derivative by HPLC after oxidation. The kinase assay used the
+      corresponding reduced compound as its substrate.
+    source_locator: Güldener et al. (2004), Materials and Methods, Enzymatic Assays, DHNA and HPPK assays.
+  - reference_id: CHEBI:44841
+    source_locator: /rows/CHEBI:44841, rdfs:label, chemrof:generalized_empirical_formula and chemrof:charge.
+      See /authority_snapshot.
+    source_assertion: CHEBI:44841 is 2-amino-6-(hydroxymethyl)-7,8-dihydropteridin-4-one with formula
+      C7H9N5O2 and charge 0.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: SBML r_0017 and r_0347, gene product YNL256W and metabolites s_0148, s_0437, s_0006
+      and s_0424.
+    source_assertion: The model places the kinase in mitochondria with the aldolase. It takes s_0148
+      and ATP and produces the activated pterin, AMP and a proton. The model uses the 4-ol form of the
+      intermediate (CHEBI:17083).
+  - reference_id: gomodel:YeastPathways_PWY-6614
+    source_locator: '#/annotations/4 and /9, #/facts/17, #/individuals/16/type and /44/type, /individuals/50/annotations.'
+    source_assertion: In the S288C import, dihydropteroate synthase belongs to the tetrahydrofolate
+      biosynthetic process GO:0046654. The pathway reference is SGD_PWY:PWY-6614.
+  - reference_id: RHEA:19949
+    source_locator: Rhea 142 RDF, rh:19950 rh:substrates rh:19949_L, rh:contains1 rh:Participant_19949_compound_7891,
+      rh:compound rh:Compound_7891 and rh:accession. See rh:19950 rh:equation.
+    source_assertion: The synthase direction uses one CHEBI:72950 with 4-aminobenzoate to give dihydropteroate
+      and diphosphate. The kinase product and synthase substrate both use Compound_7891.
+  - reference_id: PMID:15169867
+    source_assertion: The synthase assay used preformed hydroxymethyldihydropterin pyrophosphate and
+      labeled aminobenzoate. It did not require the kinase to generate that substrate in the assay.
+    source_locator: Güldener et al. (2004), Enzymatic Assays, Assay of Dihydropteroate Synthase.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: SBML r_0017, r_0351 and r_0350, lists of reactants and products and annotations
+      on s_0006 and s_0148.
+    source_assertion: The activated product s_0006 (CHEBI:57602) enters r_0351 with aminobenzoate, releasing
+      diphosphate. The separate entry r_0350 uses unactivated s_0148 with aminobenzoate and releases
+      water. All three reactions carry YNL256W.
   knowledge_level: prediction
 source_mappings:
 - subject_id: SGD:S000003499
@@ -6872,6 +7216,41 @@ references:
     distinguish modeled flux from measured physiology. Individual reaction assignments come from the
     archived model.
   source_sha256: 2569d7fecc88d906692b175ec754899a25b643667c02efd9350f73cba4b72369
+- id: PMID:14576278
+  title: The proteome of Saccharomyces cerevisiae mitochondria
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC263752/
+  source_version: PMC263752, article HTML. The separation methods contribute to a combined list.
+  source_sha256: 24adfb6301d721444abda53dc601d23d0edec13dd7300d7fb54524f7885ad127
+- id: DOI:10.1073/pnas.2135385100
+  title: Sickmann et al. (2003), mitochondrial proteome, supporting tables
+  url: https://sgd-prod-upload.s3.amazonaws.com:443/S000251698/14576278.zip
+  source_version: SGD file S000251698, 14576278.zip. Table 1 in Supplementary_Table1_14576278.docx.
+    The checksum covers the archive.
+  source_sha256: d1339dd1935e2e21f54ee46c8d5871b04440b0002e4c67680259311b35423f6b
+- id: PMID:16823961
+  title: Reinders et al. (2006), Toward the complete yeast mitochondrial proteome, supplementary tables
+  url: https://sgd-prod-upload.s3.amazonaws.com:443/S000253824/16823961.zip
+  source_version: SGD file S000253824, 16823961.zip. Tables 2, 5 and 6 in pr050477fsi20060515_124331.pdf.
+    The checksum covers the archive.
+  source_sha256: fdcfea79f2a6343a14e5c021810cf182bbc5c857470eb446f2e243cfa01e01f3
+- id: PMID:16407407
+  title: Zahedi et al. (2006), Proteomic analysis of the yeast mitochondrial outer membrane, supplemental
+    data
+  url: https://sgd-prod-upload.s3.amazonaws.com:443/S000253292/16407407.zip
+  source_version: SGD file S000253292, 16407407.zip. Table3.pdf compares surveys. The checksum covers
+    the archive.
+  source_sha256: ee17d1ed525d821f31089b88b6ad6329cf5f0ec8c2b4cb7fe4bbcc70a25853f1
+- id: PMID:31323700
+  title: APEX2-mediated proximity labeling resolves protein networks in Saccharomyces cerevisiae cells
+  url: https://doi.org/10.1111/febs.15007
+  source_version: The FEBS Journal 287 (2020), 325–344. Article PDF, Figures 3 to 5 and Table 2.
+  source_sha256: df859b4f6405ebcfe6a2a72472129cd116f7ef4d44f334465e201f78bd0187a6
+- id: DOI:10.1111/febs.15007
+  title: Singer-Krüger et al. (2020), yeast APEX2 proteomics, Tables S1 and S2
+  url: https://sgd-prod-upload.s3.amazonaws.com:443/S000276061/31323700.zip
+  source_version: SGD file S000276061, 31323700.zip. The enclosed downloadSupplement.zip contains the
+    two spreadsheets. The checksum covers the outer archive.
+  source_sha256: 4bd7bbfdc2826c0e0fae3c34f54afce420ae6516a8e59792e1668de14baae132
 curation_history:
 - timestamp: '2026-10-05T06:05:08Z'
   curator: Codex
