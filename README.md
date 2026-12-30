@@ -97,6 +97,13 @@ request to protected `main`.
 ## Published site
 
 The browser is published at <https://culturebotai.github.io/PathwayMech/>.
+The text map uses the saved coordinates in `data/embeddings/corpus_map.json`.
+The landing page and map count distinct current pathways with plotted
+coordinates. Newly added records appear in the catalogue immediately after
+the next Pages build. They join the text projection on its next manual
+refresh. To refresh it, run `scripts/embed_records.py` on the full corpus,
+then `scripts/embed_map.py`, and rebuild the pages with `just render-pages`.
+
 Pathway record pages include a directed network diagram with typed components,
 zoom controls and a node finder. Each arrow links to its exact evidence-table
 row. Diagrams preserve the recorded relationship directions; they are not a

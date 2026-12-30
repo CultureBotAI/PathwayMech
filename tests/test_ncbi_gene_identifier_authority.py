@@ -66,6 +66,10 @@ def test_no_doctype_and_explicit_live_status_are_supported(tmp_path):
     assert parse(tmp_path, body) == EXPECTED
 
 
+def test_manifest_gene_xml_retmode_preserves_exact_identity(tmp_path):
+    assert parse(tmp_path, url=URL.replace("rettype", "retmode")) == EXPECTED
+
+
 def test_top_level_locus_is_not_overridden_by_nested_gene_or_protein_names(tmp_path):
     body = BODY.replace(
         "</Entrezgene_prot>",
@@ -92,6 +96,9 @@ def test_top_level_locus_is_not_overridden_by_nested_gene_or_protein_names(tmp_p
         URL.replace("id=948224", "id=948224,945851"),
         URL.replace("id=948224", "id="),
         URL.replace("rettype=xml", "rettype=json"),
+        URL.replace("rettype=xml", "retmode=json"),
+        URL.replace("rettype=xml", "retmode=xml&id=948225"),
+        URL + "&retmode=xml",
         URL + "&id=948224",
         URL + "&extra=1",
         URL + "#fragment",

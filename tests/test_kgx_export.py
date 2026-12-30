@@ -13,6 +13,7 @@ from pathwaymech.kgx import (
     EDGE_COLUMNS,
     LOCAL_PREDICATE_CURIES,
     NODE_COLUMNS,
+    KgxEdge,
     _tsv,
     kgx_edges,
     kgx_nodes,
@@ -76,6 +77,22 @@ def test_edge_knowledge_level_survives_export_and_display() -> None:
     page = _record_page(item, "data/pathways/example.yaml")
     assert '<strong class="mechanism-status">Prediction</strong>' in page
     assert '>prediction</text>' in page
+    assert "; prediction;" not in page
+    item.mechanistic_edges[1]["knowledge_level"] = "knowledge_assertion"
+    explicit = _record_page(item, "data/pathways/example.yaml")
+    # Internal SVG IDs hash the input, including the explicit field.
+    for rendered in (page, explicit):
+        assert "knowledge assertion" not in rendered.lower()
+        assert "2 directed edges · 1 prediction" in rendered
+
+
+def test_coefficient_follows_existing_positional_fields():
+    assert EDGE_COLUMNS[-4:] == ("evidence", "reference_metadata", "endpoint_qualifiers",
+                                 "coefficient")
+    edge = KgxEdge(*EDGE_COLUMNS[:-1])
+    assert edge.evidence == "evidence"
+    assert edge.endpoint_qualifiers == "endpoint_qualifiers"
+    assert edge.coefficient is None
 
 
 def test_every_local_predicate_has_a_kgx_curie() -> None:
@@ -231,6 +248,11 @@ def test_explicit_coefficient_and_unspecified_value_survive_both_exports(
 ) -> None:
     source = record()
     source.mechanistic_edges[0]["coefficient"] = coefficient
+    from pathwaymech.cli import _record_page
+
+    page = _record_page(source, "data/pathways/example.yaml")
+    assert f"<td>consumes × {coefficient}<p>" in page
+    assert "<td>produces<p>" in page
     exported = kgx_edges([source])
     assert exported[0].coefficient == coefficient
     assert exported[1].coefficient is None

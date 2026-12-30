@@ -44,6 +44,7 @@ from typing import Any
 import yaml
 
 from pathwaymech.rhea_directions import master_ids
+from pathwaymech.site_display import plain_label
 
 PATHWAYMECH_RECORD_URL = "https://culturebotai.github.io/PathwayMech/pages/records/{slug}.html"
 # Matches a link to a PathwayMech record page wherever a sibling writes one.
@@ -87,9 +88,11 @@ def pathway_index_json(records: Iterable[Any]) -> str:
     rows = []
     for record in sorted(records, key=lambda item: item.id):
         participants = getattr(record, "participants", None) or []
+        display_label = plain_label(record.label)
         rows.append({
             "id": record.id,
             "label": record.label,
+            **({"display_label": display_label} if display_label != record.label else {}),
             "pathway_type": getattr(record, "pathway_type", ""),
             "page": f"records/{record_slug(record.id)}.html",
             "url": record_url(record.id),
