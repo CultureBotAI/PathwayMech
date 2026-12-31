@@ -11,6 +11,7 @@ import io
 import json
 import lzma
 import os
+import posixpath
 import re
 import subprocess
 import sys
@@ -24,56 +25,110 @@ STORED = 64 * 1024 * 1024  # accommodate large plain exports
 EXPANDED = 8 * 1024 * 1024  # cumulative per compressed file
 READ_ERRORS = (OSError, EOFError, ValueError, RuntimeError, zipfile.BadZipFile,
                zlib.error, lzma.LZMAError)
-HOME = re.compile(
-    r"(?:(?<![\w-])|(?<=(?i:file://localhost)))"
-    r"""(?:(?P<drive>[A-Za-z]:)[\\/]+(?i:Users)[\\/]+|/(?P<root>Users|home)/)"""
-    r"""(?P<account>[\w.-](?:[\w.-]|[^\x00-\x7f\s])*)"""
-    r"""(?(drive)(?:[\\/][^\s"'<>,;:()\[\]{}]*)?|(?:/[^\s"'<>\\?,;:()\[\]{}]*)?)"""
+# Find absolute profile roots first. Only the root spelling is folded. Never
+# case-fold an account or filename, even on a case-insensitive volume.
+USERS = r"(?ai:users)"
+DRIVE_PROFILE = rf"(?P<drive>[A-Za-z]:)[\\/]+{USERS}"
+ROOT = re.compile(rf"{DRIVE_PROFILE}[\\/]+|/(?P<mac>{USERS})/|/home/")
+# A single native separator after the Windows root makes that locator
+# literal, including a u-prefixed component. In serialized text a doubled
+# backslash quotes itself and adjacent Unicode escapes can be a surrogate pair.
+ESCAPE = re.compile(
+    rf"""(?P<quote>["'])?{DRIVE_PROFILE}\\(?!\\)"""
+    r"""(?(quote)[^\r\n]*?(?P=quote)|[^\s"'<>,;|]*)"""
+    r"|\\\\|(?:\\u[0-9a-fA-F]{4})+"
 )
-EXAMPLES = {"user", "username", "example", "your_user", "shared", "public"}
+# Drop local file URI prefixes and remote routes. Keep query parameters
+# and neighbouring table fields available for independent matching.
+URI = re.compile(
+    r"""(?i)\b(?:file:(?://(?:localhost)?)?(?=/)|(?:https?|ftp|s3)://[^\s<>"'?,;|#()]+)"""
+)
+OPTION = re.compile(r"(?<![\w-])(?:-[ILFB]|-isystem|-iquote|-idirafter|-include|-imacros|/I)$")
+TOKEN = re.compile(r"""[^\s"'<>?,;:|()\[\]{}\x00]+""")
 UNSUPPORTED = re.compile(r"\.(part(-?\d+)?|z\d\d|zip\.\d+|tar|tgz|bz2|xz|zst|7z|rar|pdf)$", re.I)
 
 
 def decode_escape(match):
-    # Leave doubled backslashes intact. Decode adjacent escapes together for surrogate pairs.
-    if match[0] == rb"\\":
+    if match["drive"] or match[0] == r"\\":
         return match[0]
-    return json.loads(b'"' + match[0] + b'"').encode("utf-8", "surrogatepass")
+    return json.loads('"' + match[0] + '"')
+
+
+def locator_start(text, start):
+    """Return the start of an absolute argument or None for a relative reference."""
+    if not start:
+        return start
+    before = text[max(0, start - 32):start]
+    option = OPTION.search(before)
+    if option:
+        return start - len(option[0])
+    previous = text[start - 1]
+    if previous == ".":
+        # A parent step inside an absolute locator can lead back to the root.
+        # A dot-relative documentation reference has no absolute origin.
+        pos = start
+        while pos and text[pos - 1] not in " \t\r\n\"'<>=(,;":
+            pos -= 1
+        prefix = text[pos:start]
+        if posixpath.normpath(prefix) == "/":
+            return pos
+        return None
+    if previous.isalnum() or previous in "_-":
+        return None
+    return start
 
 
 def paths(data):
-    # A Windows separator can also start a JSON escape. Count each path at most
-    # as often as it appears in either reading, including repeated occurrences.
-    plain = matches(data, False)
-    if b"\\u" not in data and b"%" not in data:
-        return plain
-    return (Counter(plain) | Counter(matches(data, True))).elements()
+    """Yield one (platform, canonical locator) per personal path occurrence.
 
+    A local locator needs an absolute profile root and an account. Linux
+    uses lowercase home. macOS and drive-qualified Windows use Users in any
+    case. Preserve the spelling of the account and every following component.
+    Only the runner work tree and the username/repo example are exempt.
 
-def matches(data, decode):
+    Count file URIs, absolute link destinations, attached compiler arguments
+    and query values. Ignore remote routes and relative references. Quotes
+    delimit paths with spaces. A serialization change alone adds nothing.
+    """
     for _ in range(3):
-        if b"%" not in data and b"\\/" not in data and b"\\u" not in data:
+        if b"%" not in data and b"\\/" not in data:
             break
         data = urllib.parse.unquote_to_bytes(data).replace(b"\\/", b"/")
-        if decode and b"\\u" in data:
-            data = re.sub(rb"\\\\|(?:\\u[\da-fA-F]{4})+", decode_escape, data)
-    if b"/home/" not in data and b"users" not in data.lower():
+    if b"\\u" not in data and b"/home/" not in data and b"users" not in data.lower():
         return
-    # Omit the remote route only. Query values and neighbouring table
-    # fields can carry independent local locators, even without spaces.
-    data = re.sub(rb"""(?i)\b(?:https?|ftp|s3)://[^\s<>"'?,;|#()]+""", b" ", data)
-    # Decode after unescaping. Surrogate escapes keep malformed bytes distinct
-    # without dropping valid profiles elsewhere in the same file.
     text = data.decode("utf-8", errors="surrogateescape")
-    for match in HOME.finditer(text):
-        account = match["account"]
-        if not account.strip(".") or account == "runner" or account.lower() in EXAMPLES:
+    if r"\u" in text:
+        text = ESCAPE.sub(decode_escape, text)
+    if ":/" in text:
+        text = URI.sub("", text)
+    for root in ROOT.finditer(text):
+        start = locator_start(text, root.start())
+        if start is None:
             continue
-        if match["drive"]:
-            # A JSON-escaped backslash and either native separator identify the same path.
-            yield "Windows", re.sub(r"[\\/]+", "/", match[0])
+        token = TOKEN.match(text, root.end())
+        if not token:
+            continue
+        tail = token[0]
+        quote = text[start - 1] if start else ""
+        if quote in ('"', "'"):
+            end = text.find(quote, root.end())
+            if end >= 0 and "\n" not in text[root.end():end]:
+                tail = text[root.end():end].partition("?")[0]
+        if root["drive"]:
+            platform = "Windows"
+            base = root["drive"] + "/Users/"
+            tail = re.sub(r"[\\/]+", "/", tail)
+        elif root["mac"]:
+            platform, base = "macOS", "/Users/"
         else:
-            yield "macOS" if match["root"] == "Users" else "Linux", match[0]
+            platform, base = "Linux", "/home/"
+        account, _, rest = tail.partition("/")
+        if not account.strip(".") or not (account[0].isalnum() or account[0] in "_.-"):
+            continue
+        first = rest.partition("/")[0]
+        if (account, first) in {("runner", "work"), ("username", "repo")}:
+            continue
+        yield platform, base + tail
 
 
 def kind(name, data):
@@ -87,43 +142,45 @@ def kind(name, data):
 
 
 def inspect(name, data):
-    found = Counter()
+    """Return counters per readable part. None marks an unknown file or member."""
     if data is None or len(data) > STORED:
-        return found, True
+        return None, True
     format_ = kind(name, data)
     try:
         if format_ == "text":
-            found.update(paths(data))
-            return found, False
+            return {None: Counter(paths(data))}, False
         if format_ == "gzip":
             with gzip.GzipFile(fileobj=io.BytesIO(data)) as stream:
                 body = stream.read(EXPANDED + 1)
             if len(body) <= EXPANDED and kind("", body) == "text":
-                return Counter(paths(body)), False
+                return {None: Counter(paths(body))}, False
         if format_ == "zip":
-            remaining, skipped = EXPANDED, False
+            remaining = EXPANDED
             with zipfile.ZipFile(io.BytesIO(data)) as archive:
-                found.update(paths(archive.comment))
+                metadata = Counter(paths(archive.comment))
+                parts = {None: metadata}
+                occurrences = Counter()
                 for member in archive.infolist():
-                    found.update(paths(member.filename.encode()))
-                    found.update(paths(member.comment))
+                    metadata.update(paths(member.filename.encode()))
+                    metadata.update(paths(member.comment))
+                    # Names can repeat. A damaged or nested member makes only
+                    # its own earlier contents unknown, not those of its peers.
+                    key = (member.filename, occurrences[member.filename])
+                    occurrences[member.filename] += 1
+                    parts[key] = None
                     if member.file_size > remaining or member.flag_bits & 1:
-                        skipped = True
                         continue
                     remaining -= member.file_size
                     try:
                         body = archive.read(member)
                     except READ_ERRORS:
-                        skipped = True
                         continue
-                    if kind(member.filename, body) != "text":
-                        skipped = True
-                    else:
-                        found.update(paths(body))
-            return found, skipped
+                    if kind(member.filename, body) == "text":
+                        parts[key] = Counter(paths(body))
+            return parts, None in parts.values()
     except READ_ERRORS:
         pass
-    return found, True
+    return None, True
 
 
 def git(*args):
@@ -192,15 +249,19 @@ def main():
         for name, source, old, new in changes(args.base, args.head):
             data = working_file(name) if new is None else blob(process, new)
             after, skipped = inspect(name, data)
-            before, incomplete = inspect(source, blob(process, old)) if old else (Counter(), False)
+            before, incomplete = inspect(source, blob(process, old)) if old else ({}, False)
             label = json.dumps(name)
             if skipped or incomplete:
                 print(label, "not inspected")
-            if incomplete:  # Cannot tell which current paths were already present.
+            if before is None or after is None:
                 continue
             counts = Counter()
-            for (platform, _), count in (after - before).items():
-                counts[platform] += count
+            for part, current in after.items():
+                previous = before.get(part, Counter())
+                if current is None or previous is None:
+                    continue
+                for (platform, _), count in (current - previous).items():
+                    counts[platform] += count
             if counts:
                 print(label, *(f"{key}={value}" for key, value in sorted(counts.items())))
                 failed = True

@@ -10,6 +10,8 @@ from pathlib import Path
 
 import pytest
 
+from scripts.check_private_paths import paths
+
 CHECK = Path(__file__).resolve().parents[1] / "scripts/check_private_paths.py"
 ACCOUNT = b"fixture-1025"
 MAC = b"/Users/" + ACCOUNT
@@ -260,7 +262,8 @@ def test_local_links_are_independent_of_site_files(repo, root, platform):
         b"[local](file:///var/.." + route + b"file)",
         b'<a href="file:///var/%2e%2e' + route + b'file">file</a>',
     ]))
-    expected = b'"report.md" ' + platform + b"=7\n"
+    # Four absolute locators remain. The three dot-relative paths are documentation.
+    expected = b'"report.md" ' + platform + b"=4\n"
     git(repo, "add", root)
     assert check(repo, 1) == expected
     commit(repo)
@@ -333,3 +336,134 @@ def test_bad_zip_member_warns_and_later_member_is_checked(repo, compression):
     data[start + (4 if compression == zipfile.ZIP_LZMA else 0)] = 0xFF
     (repo / "partial.zip").write_bytes(data)
     assert check(repo, 1) == b'"partial.zip" not inspected\n"partial.zip" Linux=1\n'
+
+
+WIN = b"Q:\\Users\\" + ACCOUNT
+MIXED = MAC.replace(b"Users", b"uSeRS")
+
+
+@pytest.mark.parametrize(("value", "platform"), [
+    (MAC.lower(), "macOS"),
+    (MAC.upper(), "macOS"),
+    (MIXED + b"/Documents/report", "macOS"),
+    (b'{"location":"' + MIXED + b'/file"}', "macOS"),
+    (b"file://" + MIXED, "macOS"),
+    (b"file://localhost" + MIXED, "macOS"),
+    (b"https://example.invalid" + MIXED + b"/route", None),
+    (b"https://example.invalid/page?location=" + MIXED, "macOS"),
+    (LINUX.upper(), None),
+    (b"./docs" + LINUX + b"/readme", None),
+    (b"." + LINUX + b"/readme", None),
+    (b".." + MAC + b"/readme", None),
+    (b"[link](../.." + LINUX + b"/help)", None),
+    (b"file:///var/.." + LINUX + b"/info", "Linux"),
+    (b"file:///var/%2e%2e" + MAC + b"/info", "macOS"),
+    (b"-I" + LINUX + b"/include", "Linux"),
+    (b"cc -isystem" + MAC + b"/include", "macOS"),
+    (b"-L" + WIN + b"\\lib", "Windows"),
+    (b"relative-I" + MAC, None),
+    (b"file://" + LINUX.replace(ACCOUNT, b"runner") + b"/work/project", None),
+    (LINUX.replace(ACCOUNT, b"runner") + b"/notes", "Linux"),
+    (MAC.replace(ACCOUNT, b"username") + b"/Documents", "macOS"),
+    (MAC.replace(ACCOUNT, b"example") + b"/private", "macOS"),
+    (WIN.replace(ACCOUNT, b"u123456") + b"\\u0001\\notes", "Windows"),
+])
+def test_personal_locator_policy(value, platform):
+    assert [kind for kind, _ in paths(value)] == ([] if platform is None else [platform])
+
+
+def test_root_case_only_is_immaterial_but_profile_and_filename_case_survive(repo):
+    log = repo / "log"
+    log.write_bytes(MIXED + b"/Data\n" + MAC.lower() + b"/Data")
+    expected = b'"log" macOS=2\n'
+    assert check(repo, 1) == expected
+    commit(repo)
+    assert check(repo, 1, "HEAD^", "--head", "HEAD") == expected
+    log.write_bytes((MAC + b"/Data\n") * 2)
+    assert not check(repo, 0)
+    log.write_bytes(MAC.upper() + b"/Data\n" + MAC + b"/data")
+    assert check(repo, 1) == expected
+
+
+@pytest.mark.parametrize(("root", "platform"), [(LINUX, "Linux"), (MAC, "macOS"), (WIN, "Windows")])
+def test_one_key_per_serialized_occurrence(repo, root, platform):
+    log = repo / "log"
+    prefix = root.decode() + (r"\report-" if root == WIN else "/report-")
+    value = {"where": prefix + "測.txt"}
+    literal = json.dumps(value, ensure_ascii=False)
+    escaped = json.dumps(value)
+    one = f'"log" {platform}=1\n'.encode()
+    two = f'"log" {platform}=2\n'.encode()
+    log.write_text(escaped + "\n" + escaped, encoding="utf-8")
+    assert check(repo, 1) == two
+    log.write_text(literal, encoding="utf-8")
+    commit(repo)
+    log.write_text(escaped, encoding="utf-8")
+    commit(repo)
+    assert not check(repo, 0, "HEAD^", "--head", "HEAD")
+    log.write_text(literal, encoding="utf-8")
+    assert not check(repo, 0)
+    log.write_text(literal + "\n" + escaped, encoding="utf-8")
+    assert check(repo, 1) == one
+    log.write_text(json.dumps({"where": prefix}), encoding="utf-8")
+    assert check(repo, 1) == one
+
+
+@pytest.mark.parametrize("root", [LINUX, MAC, WIN])
+def test_literal_and_escaped_unicode_share_a_key_in_mixed_text(root):
+    prefix = root.decode() + "/report-"
+    leaf = prefix + "𐐀.txt"
+    serialized = json.dumps(leaf).encode()
+    literal = leaf.encode()
+    assert list(paths(serialized)) == list(paths(literal))
+    native = b"Q:\\Users\\" + b"u123456" + b"\\u0001\\notes"
+    assert list(paths(native)) == list(paths(json.dumps(native.decode()).encode()))
+    assert list(paths(native + b"\n" + serialized)) == list(paths(native)) + list(paths(literal))
+
+
+@pytest.mark.parametrize("quote,root", [(b'"', LINUX), (b"'", MAC), (b'"', WIN)])
+def test_quoted_locator_only_changes_after_space(repo, quote, root):
+    log = repo / "log"
+    directory = root + b"/Project Files/"
+    log.write_bytes(quote + directory + b"old.txt" + quote)
+    commit(repo)
+    log.write_bytes(quote + directory + b"new.txt" + quote)
+    assert check(repo, 1).count(b"=1") == 1
+
+
+def test_partial_zip_compares_new_and_readable_members_independently(repo):
+    path = repo / "partial.zip"
+    nested = gzip.compress(MAC)
+    path.write_bytes(archive(nested=nested, log=MAC + b"/old"))
+    commit(repo)
+    warning = b'"partial.zip" not inspected\n'
+    path.write_bytes(archive(nested=nested, log=MAC + b"/old", extra=b"clean"))
+    assert check(repo, 0) == warning
+    path.write_bytes(archive(nested=nested, log=MAC + b"/new", extra=LINUX))
+    assert check(repo, 1) == warning + b'"partial.zip" Linux=1 macOS=1\n'
+    commit(repo)
+    assert check(repo, 1, "HEAD^", "--head", "HEAD") == warning + b'"partial.zip" Linux=1 macOS=1\n'
+
+
+@pytest.mark.parametrize("authority", [b"file:", b"file://", b"file://localhost"])
+def test_local_uri_and_absolute_path_use_one_identity(authority):
+    for root in (MIXED, LINUX):
+        direct = list(paths(root))
+        assert len(direct) == 1
+        assert list(paths(authority + root)) == direct
+        assert list(paths(authority + b"/var/%2e%2e" + root)) == direct
+        assert not list(paths(authority + b"/var/sub/.." + root))
+
+
+def test_native_windows_separator_after_a_quoted_space_is_literal():
+    native = WIN + rb"\Project Files\u123456\log"
+    quoted = b'"' + native + b'"'
+    assert list(paths(quoted)) == list(paths(json.dumps(native.decode()).encode()))
+
+
+def test_incomplete_member_does_not_create_a_false_addition_when_readable(repo):
+    path = repo / "partial.zip"
+    path.write_bytes(archive(old=gzip.compress(MAC), good=LINUX))
+    commit(repo)
+    path.write_bytes(archive(old=MAC, good=LINUX, new=MAC))
+    assert check(repo, 1) == b'"partial.zip" not inspected\n"partial.zip" macOS=1\n'
