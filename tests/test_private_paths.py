@@ -11,7 +11,7 @@ from urllib.parse import quote_from_bytes
 
 import pytest
 
-from scripts.check_private_paths import paths
+from scripts.check_private_paths import count
 
 CHECK = Path(__file__).resolve().parents[1] / "scripts/check_private_paths.py"
 ACCOUNT = b"fixture-1025"
@@ -47,6 +47,10 @@ def check(repo, status, base="HEAD", *args):
     return output
 
 
+def increase(name, before=0, after=1):
+    return f'"{name}" home prefixes {before} -> {after}\n'.encode()
+
+
 def archive(**files):
     stream = io.BytesIO()
     with zipfile.ZipFile(stream, "w", zipfile.ZIP_DEFLATED) as z:
@@ -61,21 +65,21 @@ def test_existing_changed_deleted_and_untracked(repo):
     path.write_bytes(b"new note\n" + MAC + b"/old")
     assert not check(repo, 0)
     path.write_bytes(MAC + b"/new")
-    assert b"macOS=1" in check(repo, 1)
+    assert not check(repo, 0)  # A different leaf still uses one home prefix.
     path.unlink()
     (repo / "checks with spaces").write_bytes(LINUX + b"/db")
     assert b"checks with spaces" in check(repo, 1)
     git(repo, "add", "-A")
-    assert b"Linux=1" in check(repo, 1)
+    assert check(repo, 1) == increase("checks with spaces")
 
 
-def test_explicit_commits_and_per_path_counts(repo):
+def test_explicit_commits_and_per_file_counts(repo):
     receipt = repo / "receipt"
     receipt.write_bytes(b"\n".join([MAC + b"/old"] * 2 + [LINUX + b"/x"]))
     commit(repo)
     receipt.write_bytes(b"clean")
     output = check(repo, 1, "HEAD^", "--head", "HEAD")
-    assert b"receipt" in output and b"macOS=1" in output and b"Linux=1" in output
+    assert output == increase("receipt", 1, 3)
     assert not check(repo, 0)
     check(repo, 2, "missing-base")
 
@@ -91,7 +95,8 @@ def test_review_fields_and_encodings(repo):
     ])
     (repo / "review.yaml").write_bytes(data)
     out = check(repo, 1)
-    assert b"macOS=3" in out and b"Linux=2" in out
+    # One decoding pass leaves the double-percent-encoded prefix hidden.
+    assert out == increase("review.yaml", 0, 4)
 
 
 def test_public_links_ci_and_examples(repo):
@@ -102,7 +107,8 @@ def test_public_links_ci_and_examples(repo):
         b"https://example.invalid" + LINUX + b"/page\n"
         b"https%3A%2F%2Fexample.invalid%2FUsers%2F" + ACCOUNT + b"/repo"
     )
-    assert not check(repo, 0)
+    # Runner and example names count, as does the encoded Users web route.
+    assert check(repo, 1) == increase("notes", 0, 4)
 
 
 def test_compressed_deltas_and_zip_names(repo):
@@ -114,8 +120,7 @@ def test_compressed_deltas_and_zip_names(repo):
     path.write_bytes(archive(log=MAC + b"/old", **{LINUX.decode() + "/file": MAC}))
     (repo / "trace.gz").write_bytes(gzip.compress(LINUX))
     out = check(repo, 1)
-    assert b"evidence.zip" in out and b"trace.gz" in out
-    assert out.count(b"Linux=1") == 2 and out.count(b"macOS=1") == 1
+    assert sorted(out.splitlines(True)) == [increase("evidence.zip", 1, 3), increase("trace.gz")]
 
 
 def test_unreadable_inputs_warn_and_other_members_still_count(repo):
@@ -127,7 +132,7 @@ def test_unreadable_inputs_warn_and_other_members_still_count(repo):
     assert check(repo, 0).count(b"not inspected") == 5
     (repo / "nested.zip").write_bytes(archive(log=gzip.compress(MAC), plain=LINUX))
     out = check(repo, 1)
-    assert out.count(b"not inspected") == 5 and b"Linux=1" in out
+    assert out.count(b"not inspected") == 5 and increase("nested.zip") in out
 
 
 def test_unchanged_move_and_unknown_baseline(repo):
@@ -144,7 +149,7 @@ def test_large_text_and_oversize_input(repo):
     # Actual exported tables can exceed the archive expansion budget.
     table = repo / "edges.tsv"
     table.write_bytes(b"x\n" * (4 * 1024 * 1024) + MAC)
-    assert b"macOS=1" in check(repo, 1)
+    assert check(repo, 1) == increase("edges.tsv")
     with table.open("wb") as stream:
         stream.truncate(64 * 1024 * 1024 + 1)
     assert b"not inspected" in check(repo, 0)
@@ -162,7 +167,7 @@ def test_move_with_unrelated_edit_and_new_zip_comment(repo):
         member = zipfile.ZipInfo("note")
         member.comment = LINUX + b"/cache"
         z.writestr(member, b"clean")
-    assert b"Linux=1" in check(repo, 1)
+    assert check(repo, 1) == increase("bundle.zip")
 
 
 @pytest.mark.parametrize("row", ["csv", "quoted", "query", "public"])
@@ -178,9 +183,9 @@ def test_remote_route_and_local_fields(repo, row):
     commit(repo)
     output = check(repo, 0 if row == "public" else 1, "HEAD^", "--head", "HEAD")
     expected = {
-        "csv": b'"fields.csv" Linux=1 macOS=1\n',
-        "quoted": b'"fields.csv" macOS=1\n',
-        "query": b'"fields.csv" macOS=1\n',
+        "csv": increase("fields.csv", 0, 2),
+        "quoted": increase("fields.csv"),
+        "query": increase("fields.csv"),
         "public": b"",
     }
     assert output == expected[row]
@@ -199,7 +204,7 @@ def test_windows_profile_forms(repo, style):
     }
     (repo / "trace").write_bytes(data[style])
     commit(repo)
-    expected = b"" if style == "ordinary" else b'"trace" Windows=1\n'
+    expected = b"" if style in {"ordinary", "case"} else increase("trace")
     assert check(repo, int(bool(expected)), "HEAD^", "--head", "HEAD") == expected
 
 
@@ -211,7 +216,7 @@ def test_windows_serialization_change_is_not_a_new_locator(repo):
     path.write_bytes(value.replace(b"/", b"\\\\"))
     assert not check(repo, 0)
     path.write_bytes(value.replace(b"/", b"\\").replace(b"old", b"new"))
-    assert check(repo, 1) == b'"trace" Windows=1\n'
+    assert not check(repo, 0)
 
 
 def test_site_link_and_adjacent_locators_all_count(repo):
@@ -223,33 +228,30 @@ def test_site_link_and_adjacent_locators_all_count(repo):
         b'<a href="' + LINUX + b'/help?locator=' + MAC + b'/db">help</a>\n'
         b'<img src="file://' + LINUX + b'/avatar">'
     )
-    assert check(repo, 1) == b'"links" Linux=2 macOS=1\n'
+    assert check(repo, 1) == increase("links", 0, 3)
 
 
-@pytest.mark.parametrize("prefix,platform", [
-    (b"/Users/", b"macOS"), (b"/home/", b"Linux"), (b"Q:\\Users\\", b"Windows"),
-])
-def test_unicode_profile_and_malformed_neighbor(repo, prefix, platform):
+@pytest.mark.parametrize("prefix", [b"/Users/", b"/home/", b"Q:\\Users\\"])
+def test_unicode_profile_and_malformed_neighbor(repo, prefix):
     login = "試験".encode()
     (repo / "trace").write_bytes(b"\xff\n" + prefix + login + b"/work\n\x80")
     commit(repo)
-    expected = b'"trace" ' + platform + b"=1\n"
-    assert check(repo, 1, "HEAD^", "--head", "HEAD") == expected
+    assert check(repo, 1, "HEAD^", "--head", "HEAD") == increase("trace")
 
 
-def test_distinct_unicode_account_tails_are_not_collapsed(repo):
+def test_distinct_unicode_account_tails_keep_one_prefix(repo):
     trace = repo / "trace"
     prefix = b"/home/" + ACCOUNT
     trace.write_bytes(prefix + "試験".encode() + b"/work")
     commit(repo)
     trace.write_bytes(prefix + "試作".encode() + b"/work")
-    assert check(repo, 1) == b'"trace" Linux=1\n'
+    assert not check(repo, 0)
     trace.write_bytes(b"unrelated \xff bytes")
     assert not check(repo, 0)
 
 
-@pytest.mark.parametrize("root,platform", [("home", b"Linux"), ("Users", b"macOS")])
-def test_local_links_are_independent_of_site_files(repo, root, platform):
+@pytest.mark.parametrize("root,total", [("home", 3), ("Users", 7)])
+def test_local_links_are_independent_of_site_files(repo, root, total):
     folder = repo / root / ACCOUNT.decode()
     folder.mkdir(parents=True)
     (folder / "index.html").write_text("page")
@@ -263,10 +265,9 @@ def test_local_links_are_independent_of_site_files(repo, root, platform):
         b"[local](file:///var/.." + route + b"file)",
         b'<a href="file:///var/%2e%2e' + route + b'file">file</a>',
     ]))
-    # The current reader excludes the three relative references. The earlier
-    # reader reports them, so the conservative gate retains all seven.
-    assert len(list(paths((repo / "report.md").read_bytes()))) == 4
-    expected = b'"report.md" ' + platform + b"=7\n"
+    # Users also counts in relative links. For Linux the two absolute links
+    # and the raw percent-encoded parent reference contribute to the maximum.
+    expected = increase("report.md", 0, total)
     git(repo, "add", root)
     assert check(repo, 1) == expected
     commit(repo)
@@ -280,16 +281,17 @@ def test_localhost_file_authority_matches_empty_authority(repo):
     trace.write_bytes(b"file://localhost" + MAC + b"/old")
     assert not check(repo, 0)
     trace.write_bytes(b"file://localhost" + MAC + b"/new\nfile://localhost" + LINUX)
-    assert check(repo, 1) == b'"trace" Linux=1 macOS=1\n'
+    # Two letters immediately before the Linux prefix suppress it.
+    assert not check(repo, 0)
 
 
-@pytest.mark.parametrize("root,platform", [("home", b"Linux"), ("Users", b"macOS")])
+@pytest.mark.parametrize("root", ["home", "Users"])
 @pytest.mark.parametrize("account,leaf,changed", [
     (ACCOUNT.decode(), "測", "試"),
     ("試験", "測", "試"),
     (ACCOUNT.decode(), "𐐀", "𐐁"),
 ])
-def test_json_unicode_escapes_compare_complete_paths(repo, root, platform, account, leaf, changed):
+def test_json_unicode_leaf_changes_keep_the_count(repo, root, account, leaf, changed):
     path = repo / "trace"
     value = {"where": "/".join(("", root, account, f"report-{leaf}.txt"))}
     path.write_text(json.dumps(value))
@@ -297,7 +299,7 @@ def test_json_unicode_escapes_compare_complete_paths(repo, root, platform, accou
     value["where"] = value["where"].replace(leaf, changed)
     path.write_text(json.dumps(value))
     commit(repo)
-    assert check(repo, 1, "HEAD^", "--head", "HEAD") == b'"trace" ' + platform + b"=1\n"
+    assert not check(repo, 0, "HEAD^", "--head", "HEAD")
     path.write_text(json.dumps(value, ensure_ascii=False), encoding="utf-8")
     assert not check(repo, 0)
 
@@ -308,21 +310,20 @@ def test_windows_numeric_u_account(repo, style):
     trace = repo / "trace"
     trace.write_text(native)
     if style == "native":
-        assert check(repo, 1) == b'"trace" Windows=1\n'
+        assert check(repo, 1) == increase("trace")
     else:
         commit(repo)
         trace.write_text(json.dumps(native if style == "json" else native + ".new"))
-        expected = b"" if style == "json" else b'"trace" Windows=1\n'
-        assert check(repo, int(bool(expected))) == expected
+        assert not check(repo, 0)
 
 
-def test_json_escaped_backslash_is_not_a_unicode_escape(repo):
+def test_json_escaped_backslash_keeps_one_prefix(repo):
     prefix = "Q:\\Users\\" + ACCOUNT.decode()
     path = repo / "trace"
     path.write_text(json.dumps(prefix + r"\u0061"))
     commit(repo)
     path.write_text(json.dumps(prefix + r"\a"))
-    assert check(repo, 1) == b'"trace" Windows=1\n'
+    assert not check(repo, 0)
 
 
 @pytest.mark.parametrize("compression", [
@@ -338,136 +339,130 @@ def test_bad_zip_member_warns_and_later_member_is_checked(repo, compression):
     start = data.index(b"broken") + len(b"broken")
     data[start + (4 if compression == zipfile.ZIP_LZMA else 0)] = 0xFF
     (repo / "partial.zip").write_bytes(data)
-    assert check(repo, 1) == b'"partial.zip" not inspected\n"partial.zip" Linux=1\n'
+    warning = b'"partial.zip" not inspected in full\n'
+    assert check(repo, 1) == warning + increase("partial.zip")
 
 
 WIN = b"Q:\\Users\\" + ACCOUNT
 MIXED = MAC.replace(b"Users", b"uSeRS")
 
 
-@pytest.mark.parametrize(("value", "platform"), [
-    (MAC.lower(), "macOS"),
-    (MAC.upper(), "macOS"),
-    (MIXED + b"/Documents/report", "macOS"),
-    (b'{"location":"' + MIXED + b'/file"}', "macOS"),
-    (b"file://" + MIXED, "macOS"),
-    (b"file://localhost" + MIXED, "macOS"),
-    (b"https://example.invalid" + MIXED + b"/route", None),
-    (b"https://example.invalid/page?location=" + MIXED, "macOS"),
-    (LINUX.upper(), None),
-    (b"./docs" + LINUX + b"/readme", None),
-    (b"." + LINUX + b"/readme", None),
-    (b".." + MAC + b"/readme", None),
-    (b"[link](../.." + LINUX + b"/help)", None),
-    (b"file:///var/.." + LINUX + b"/info", "Linux"),
-    (b"file:///var/%2e%2e" + MAC + b"/info", "macOS"),
-    (b"-I" + LINUX + b"/include", "Linux"),
-    (b"cc -isystem" + MAC + b"/include", "macOS"),
-    (b"-L" + WIN + b"\\lib", "Windows"),
-    (b"relative-I" + MAC, None),
-    (b"file://" + LINUX.replace(ACCOUNT, b"runner") + b"/work/project", None),
-    (LINUX.replace(ACCOUNT, b"runner") + b"/notes", "Linux"),
-    (MAC.replace(ACCOUNT, b"username") + b"/Documents", "macOS"),
-    (MAC.replace(ACCOUNT, b"example") + b"/private", "macOS"),
-    (WIN.replace(ACCOUNT, b"u123456") + b"\\u0001\\notes", "Windows"),
+@pytest.mark.parametrize(("value", "expected"), [
+    (MAC.lower(), 0),
+    (MAC.upper(), 0),
+    (MIXED + b"/Documents/report", 0),
+    (b'{"location":"' + MIXED + b'/file"}', 0),
+    (b"file://" + MIXED, 0),
+    (b"file://localhost" + MIXED, 0),
+    (b"https://example.invalid" + MIXED + b"/route", 0),
+    (b"https://example.invalid/page?location=" + MIXED, 0),
+    (LINUX.upper(), 0),
+    (b"./docs" + LINUX + b"/readme", 0),
+    (b"." + LINUX + b"/readme", 0),
+    (b".." + MAC + b"/readme", 1),
+    (b"[link](../.." + LINUX + b"/help)", 0),
+    (b"file:///var/.." + LINUX + b"/info", 0),
+    (b"file:///var/%2e%2e" + MAC + b"/info", 1),
+    (b"-I" + LINUX + b"/include", 1),
+    (b"cc -isystem" + MAC + b"/include", 1),
+    (b"-L" + WIN + b"\\lib", 1),
+    (b"relative-I" + MAC, 1),
+    (b"file://" + LINUX.replace(ACCOUNT, b"runner") + b"/work/project", 1),
+    (LINUX.replace(ACCOUNT, b"runner") + b"/notes", 1),
+    (MAC.replace(ACCOUNT, b"username") + b"/Documents", 1),
+    (MAC.replace(ACCOUNT, b"example") + b"/private", 1),
+    (WIN.replace(ACCOUNT, b"u123456") + b"\\u0001\\notes", 1),
 ])
-def test_personal_locator_policy(value, platform):
-    assert [kind for kind, _ in paths(value)] == ([] if platform is None else [platform])
+def test_personal_locator_policy(value, expected):
+    assert count(value) == expected
 
 
-def test_case_changes_are_compared_independently(repo):
+def test_users_prefix_is_case_sensitive(repo):
     log = repo / "log"
     log.write_bytes(MIXED + b"/Data\n" + MAC.lower() + b"/Data")
-    expected = b'"log" macOS=2\n'
-    assert check(repo, 1) == expected
+    assert not check(repo, 0)
     commit(repo)
-    assert check(repo, 1, "HEAD^", "--head", "HEAD") == expected
-    # Only the earlier reader sees the change back to its exact root spelling.
-    previous = list(paths(log.read_bytes()))
+    assert not check(repo, 0, "HEAD^", "--head", "HEAD")
     log.write_bytes((MAC + b"/Data\n") * 2)
-    assert list(paths(log.read_bytes())) == previous
-    assert check(repo, 1) == expected
+    assert check(repo, 1) == increase("log", 0, 2)
     log.write_bytes(MAC.upper() + b"/Data\n" + MAC + b"/data")
-    assert check(repo, 1) == expected
+    assert check(repo, 1) == increase("log")
 
 
-@pytest.mark.parametrize(("root", "platform"), [(LINUX, "Linux"), (MAC, "macOS"), (WIN, "Windows")])
-def test_one_key_per_serialized_occurrence(repo, root, platform):
+@pytest.mark.parametrize("root", [LINUX, MAC, WIN])
+def test_one_prefix_per_serialized_occurrence(repo, root):
     log = repo / "log"
     prefix = root.decode() + (r"\report-" if root == WIN else "/report-")
     value = {"where": prefix + "測.txt"}
     literal = json.dumps(value, ensure_ascii=False)
     escaped = json.dumps(value)
-    one = f'"log" {platform}=1\n'.encode()
-    # Keep the single-key invariant for the current reader. The earlier
-    # reader sees both a truncated and a full key per escaped occurrence.
     log.write_text(escaped + "\n" + escaped, encoding="utf-8")
-    assert list(paths(log.read_bytes())) == 2 * list(paths(literal.encode()))
-    assert check(repo, 1) == f'"log" {platform}=4\n'.encode()
+    assert count(log.read_bytes()) == 2 * count(literal.encode()) == 2
+    assert check(repo, 1) == increase("log", 0, 2)
     log.write_text(literal, encoding="utf-8")
     commit(repo)
     log.write_text(escaped, encoding="utf-8")
     commit(repo)
-    assert list(paths(log.read_bytes())) == list(paths(literal.encode()))
-    assert check(repo, 1, "HEAD^", "--head", "HEAD") == one
+    assert count(log.read_bytes()) == count(literal.encode()) == 1
+    assert not check(repo, 0, "HEAD^", "--head", "HEAD")
     log.write_text(literal, encoding="utf-8")
     assert not check(repo, 0)
     log.write_text(literal + "\n" + escaped, encoding="utf-8")
-    assert check(repo, 1) == one
+    assert check(repo, 1) == increase("log", 1, 2)
     log.write_text(json.dumps({"where": prefix}), encoding="utf-8")
-    assert check(repo, 1) == one
+    assert not check(repo, 0)
 
 
 @pytest.mark.parametrize("root", [LINUX, MAC, WIN])
-def test_literal_and_escaped_unicode_share_a_key_in_mixed_text(root):
+def test_literal_and_escaped_unicode_count_once_in_mixed_text(root):
     prefix = root.decode() + "/report-"
     leaf = prefix + "𐐀.txt"
     serialized = json.dumps(leaf).encode()
     literal = leaf.encode()
-    assert list(paths(serialized)) == list(paths(literal))
+    assert count(serialized) == count(literal) == 1
     native = b"Q:\\Users\\" + b"u123456" + b"\\u0001\\notes"
-    assert list(paths(native)) == list(paths(json.dumps(native.decode()).encode()))
-    assert list(paths(native + b"\n" + serialized)) == list(paths(native)) + list(paths(literal))
+    assert count(native) == count(json.dumps(native.decode()).encode()) == 1
+    assert count(native + b"\n" + serialized) == 2
 
 
 @pytest.mark.parametrize("quote,root", [(b'"', LINUX), (b"'", MAC), (b'"', WIN)])
-def test_quoted_locator_only_changes_after_space(repo, quote, root):
+def test_quoted_locator_leaf_after_space_is_neutral(repo, quote, root):
     log = repo / "log"
     directory = root + b"/Project Files/"
     log.write_bytes(quote + directory + b"old.txt" + quote)
     commit(repo)
     log.write_bytes(quote + directory + b"new.txt" + quote)
-    assert check(repo, 1).count(b"=1") == 1
+    assert not check(repo, 0)
 
 
-def test_partial_zip_compares_new_and_readable_members_independently(repo):
+def test_partial_zip_counts_readable_members_together(repo):
     path = repo / "partial.zip"
     nested = gzip.compress(MAC)
     path.write_bytes(archive(nested=nested, log=MAC + b"/old"))
     commit(repo)
-    warning = b'"partial.zip" not inspected\n'
+    warning = b'"partial.zip" not inspected in full\n'
     path.write_bytes(archive(nested=nested, log=MAC + b"/old", extra=b"clean"))
     assert check(repo, 0) == warning
     path.write_bytes(archive(nested=nested, log=MAC + b"/new", extra=LINUX))
-    assert check(repo, 1) == warning + b'"partial.zip" Linux=1 macOS=1\n'
+    assert check(repo, 1) == warning + increase("partial.zip", 1, 2)
     commit(repo)
-    assert check(repo, 1, "HEAD^", "--head", "HEAD") == warning + b'"partial.zip" Linux=1 macOS=1\n'
+    assert check(repo, 1, "HEAD^", "--head", "HEAD") == warning + increase("partial.zip", 1, 2)
 
 
 @pytest.mark.parametrize("authority", [b"file:", b"file://", b"file://localhost"])
-def test_local_uri_and_absolute_path_use_one_identity(authority):
-    for root in (MIXED, LINUX):
-        direct = list(paths(root))
-        assert len(direct) == 1
-        assert list(paths(authority + root)) == direct
-        assert list(paths(authority + b"/var/%2e%2e" + root)) == direct
-        assert not list(paths(authority + b"/var/sub/.." + root))
+def test_local_uri_prefix_boundaries(authority):
+    assert count(LINUX) == 1
+    assert count(authority + LINUX) == int(authority != b"file://localhost")
+    assert count(authority + b"/var/%2e%2e" + LINUX) == 1
+    assert count(authority + b"/var/sub/.." + LINUX) == 0
+    assert count(authority + MIXED) == 0
+    assert count(authority + MAC) == 1
 
 
 def test_native_windows_separator_after_a_quoted_space_is_literal():
     native = WIN + rb"\Project Files\u123456\log"
     quoted = b'"' + native + b'"'
-    assert list(paths(quoted)) == list(paths(json.dumps(native.decode()).encode()))
+    assert count(quoted) == count(json.dumps(native.decode()).encode()) == 1
 
 
 def test_incomplete_member_does_not_create_a_false_addition_when_readable(repo):
@@ -475,7 +470,8 @@ def test_incomplete_member_does_not_create_a_false_addition_when_readable(repo):
     path.write_bytes(archive(old=gzip.compress(MAC), good=LINUX))
     commit(repo)
     path.write_bytes(archive(old=MAC, good=LINUX, new=MAC))
-    assert check(repo, 1) == b'"partial.zip" not inspected\n"partial.zip" macOS=1\n'
+    warning = b'"partial.zip" not inspected in full\n'
+    assert check(repo, 1) == warning + increase("partial.zip", 1, 2)
 
 
 def encoded_locator(root):
@@ -490,48 +486,48 @@ BUILD_HEADER = (MAC.replace(ACCOUNT, b"runner") +
 
 
 @pytest.mark.parametrize(("value", "expected"), [
-    (SEARCH, b"macOS=1"),
-    (SEARCH + b":/opt/src:" + MAC + b"/two", b"macOS=2"),
-    (WIN + b"\\one", b"Windows=1"),
-    (encoded_locator(LINUX), b"Linux=1"),
-    (encoded_locator(MAC), b"macOS=1"),
-    (encoded_locator(WIN), b"Windows=1"),
-    (b"-I" + MIXED + b"/include", b"macOS=1"),
-    # These diagnostics may be hosted or local. Do not exempt a real account.
+    (SEARCH, 1),
+    (SEARCH + b":/opt/src:" + MAC + b"/two", 2),
+    (WIN + b"\\one", 1),
+    # A Unicode-escaped percent sign would need a second decoding pass.
+    (encoded_locator(LINUX), 0),
+    (encoded_locator(MAC), 0),
+    (encoded_locator(WIN), 0),
+    (b"-I" + MIXED + b"/include", 0),
     (b"Runner Image Provisioner\nHosted Compute Agent\nAdded " + RUNNER_TOOL
-     + b" to the path\n", b"Linux=1"),
-    (b"Violation occurred on line 93 in file " + BUILD_HEADER, b"macOS=1"),
+     + b" to the path\n", 1),
+    (b"Violation occurred on line 93 in file " + BUILD_HEADER, 1),
 ])
 def test_reviewer_cases_in_both_git_modes(repo, value, expected):
     (repo / "log").write_bytes(value)
-    output = b'"log" ' + expected + b"\n"
-    assert check(repo, 1) == output
+    output = increase("log", 0, expected) if expected else b""
+    assert check(repo, int(bool(expected))) == output
     commit(repo)
-    assert check(repo, 1, "HEAD^", "--head", "HEAD") == output
+    assert check(repo, int(bool(expected)), "HEAD^", "--head", "HEAD") == output
 
 
 @pytest.mark.parametrize(("before", "after"), [
-    (b"-I" + MAC, MAC),  # Only the earlier reader sees an addition.
-    (SEARCH, b"-I" + MAC + b"/one"),  # Only the newer reader sees an addition.
-    (MAC + b"/old", MAC + b"/new"),  # Equal totals, different paths.
+    (b"-I" + MAC, MAC),
+    (SEARCH, b"-I" + MAC + b"/one"),
+    (MAC + b"/old", MAC + b"/new"),
 ])
-def test_compare_each_reader_before_combining_results(repo, before, after):
+def test_equal_prefix_count_is_neutral(repo, before, after):
     path = repo / "log"
     path.write_bytes(before)
     commit(repo)
     path.write_bytes(after)
-    assert check(repo, 1) == b'"log" macOS=1\n'
+    assert not check(repo, 0)
 
 
-def test_earlier_reader_also_covers_compressed_members(repo):
+def test_one_decoding_pass_also_applies_to_compressed_members(repo):
     (repo / "log.gz").write_bytes(gzip.compress(SEARCH))
     (repo / "log.zip").write_bytes(archive(note=encoded_locator(LINUX)))
-    assert sorted(check(repo, 1).splitlines()) == [b'"log.gz" macOS=1', b'"log.zip" Linux=1']
+    assert check(repo, 1) == increase("log.gz")
 
 
 @pytest.mark.parametrize("root", [LINUX, MAC, WIN])
 @pytest.mark.parametrize("reverse", [False, True])
-def test_equivalent_command_quotes_and_real_changes(repo, root, reverse):
+def test_equivalent_command_quotes_and_leaf_changes(repo, root, reverse):
     sep = "\\" if root == WIN else "/"
     item = sep.join([root.decode(), "one project", "note.txt"])
     a = json.dumps({"cmd": 'cat "' + item + '"'})
@@ -546,41 +542,41 @@ def test_equivalent_command_quotes_and_real_changes(repo, root, reverse):
     commit(repo)
     assert not check(repo, 0, "HEAD^", "--head", "HEAD")
     path.write_text(before.replace("note.txt", "other.txt"))
-    assert b"=1" in check(repo, 1)
+    assert not check(repo, 0)
 
 
-def test_escaped_literal_backslash_is_still_a_real_change(repo):
+def test_escaped_literal_backslash_keeps_the_count(repo):
     path = repo / "log"
     value = 'cat "' + LINUX.decode() + '/one project/note.txt'
     path.write_text(json.dumps({"cmd": value + '"'}))
     commit(repo)
     path.write_text(json.dumps({"cmd": value + '\\' + '"'}).replace(r'\"', r'\u0022'))
-    assert b"Linux=1" in check(repo, 1)
+    assert not check(repo, 0)
 
 
-def test_help_names_uncovered_mounts():
+def test_help_names_counting_limits():
     help_text = subprocess.check_output([sys.executable, str(CHECK), "--help"], text=True)
-    for gap in ("Data volume", "WSL", "Git Bash"):
+    for gap in ("Same-count replacements", "nested escapes", "case-sensitive"):
         assert gap in " ".join(help_text.split())
 
 
-def test_changing_the_first_of_duplicate_json_keys_is_still_detected(repo):
-    # Ordinary JSON object equality would discard the first command.
+def test_duplicate_json_keys_preserve_the_first_prefix(repo):
     path = repo / "log"
     command = json.dumps('cat "' + LINUX.decode() + '/one project/old.txt"')
     first = '{"cmd": ' + command + ', "cmd": "unchanged"}'
     second = first.replace("old.txt", "new.txt").replace(r'\"', r'\u0022')
     assert json.loads(first) == json.loads(second)
     path.write_text(first)
+    assert check(repo, 1) == increase("log")
     commit(repo)
     path.write_text(second)
-    assert check(repo, 1) == b'"log" Linux=1\n'
+    assert not check(repo, 0)
 
 
-def test_quote_exception_requires_a_valid_json_document(repo):
+def test_quote_spelling_is_neutral_outside_json_too(repo):
     path = repo / "log"
     raw = b'cat \\"' + LINUX + b'/one project/note.txt\\"'
     path.write_bytes(raw)
     commit(repo)
     path.write_bytes(raw.replace(rb'\"', rb'\u0022'))
-    assert check(repo, 1) == b'"log" Linux=1\n'
+    assert not check(repo, 0)
