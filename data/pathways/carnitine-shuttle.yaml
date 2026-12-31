@@ -111,6 +111,20 @@ description: 'Saccharomyces cerevisiae takes up extracellular carnitine and uses
   experiments did not trace acetyl groups from one enzyme to the other.
 
 
+  Ach1 provides an alternative source of mitochondrial acetyl-CoA. It transfers CoA from
+  succinyl-CoA to acetate and shows much weaker acetyl-CoA hydrolysis. When yeast received glucose
+  and labeled ethanol, deleting ACH1 eliminated the form of N-acetylglutamate with four labeled
+  carbon atoms. The authors used this result together with glutamate labeling to infer loss of the
+  ethanol contribution to mitochondrial acetyl-CoA. Whole-cell acetyl-CoA still carried label.
+
+
+  In a strain lacking pyruvate decarboxylase, the authors proposed the reverse transfer. Ach1 could
+  release acetate in mitochondria for activation in the cytosol by Acs1 or Acs2. Full-length Ach1
+  restored growth on glucose where an N-terminal truncation failed. This comparison leaves the path
+  of acetate across the membranes unresolved. The two evolved strains that grow with carnitine
+  despite loss of both synthetases also grew after ACH1 deletion.
+
+
   The likely direction of acetyl transfer depends on the strain and carbon supply. In
   glucose-limited yeast lacking PDA1 and ACH1, carnitine restored a respiratory profile. In glucose
   batch cultures of a related double mutant, constitutive expression of six shuttle genes increased
@@ -360,6 +374,15 @@ participants:
 - id: CHEBI:73024
   label: O-acetylcarnitine
   category: lipid
+- id: UniProtKB:P32316
+  label: Acetyl-CoA hydrolase
+  category: protein
+- id: CHEBI:57292
+  label: succinyl-CoA(5-)
+  category: small_molecule
+- id: CHEBI:30031
+  label: succinate(2-)
+  category: small_molecule
 reactions:
 - id: gomodel:CARNITINE-O-ACETYLTRANSFERASE-RXN
   label: (R)-carnitine + acetyl-CoA -> O-acetyl-L-carnitine + coenzyme A
@@ -408,6 +431,18 @@ reactions:
 - id: GO:0015137
   label: citrate transmembrane transporter activity
   category: molecular_activity
+- id: RHEA:35712
+  label: succinyl-CoA + acetate => succinate + acetyl-CoA
+  category: molecular_activity
+  direction: left_to_right
+- id: RHEA:35713
+  label: succinate + acetyl-CoA => succinyl-CoA + acetate
+  category: molecular_activity
+  direction: left_to_right
+- id: RHEA:20290
+  label: acetyl-CoA + H2O => acetate + CoA + H(+)
+  category: molecular_activity
+  direction: left_to_right
 mechanistic_edges:
 - id: edge-001
   subject: SGD:S000004506
@@ -11260,10 +11295,10 @@ mechanistic_edges:
   subject: CHEBI:16347
   predicate: regulates
   object: GO:0009060
-  description: Carnitine shifted glucose-limited IMK640 toward respiratory metabolism. Ethanol production
-    fell close to zero and biomass yield recovered only partly. IMK640 lacks both PDA1 and ACH1. In
-    a separate batch experiment with both genes intact, the authors found little change in the balance
-    of respiration and fermentation.
+  description: Glucose-limited IMK640 lacks PDA1 and ACH1. Carnitine brought ethanol production close
+    to zero and partly restored biomass yield. In a separate assay most cells of this double mutant lost
+    the ability to grow on ethanol. With both genes intact the authors found little change in respiration
+    versus fermentation in glucose batch cultures.
   evidence:
   - reference_id: GO:0009060
     source_locator: '#/results/0/id and #/results/0/definition/text'
@@ -11280,14 +11315,20 @@ mechanistic_edges:
       and ACH1, paragraph accompanying Figure 2
     source_assertion: The authors report similar biomass and ethanol yields with and without carnitine
       in glucose batch cultures of IMX868, which carries the six cassettes and retains PDA1 and ACH1.
+  - reference_id: PMID:26895788
+    source_locator: Table 3, replica plating after 12 generations on glucose with glutamate.
+    source_assertion: Cells unable to grow on ethanol comprised 93.88% of IMK640 (pda1Δ ach1Δ) against
+      0.12% in the pda1Δ single mutant and 0.16% in the ach1Δ single mutant. The authors used ethanol
+      growth to score respiratory competence.
+    assay_taxon: NCBITaxon:4932
 - id: carnitine-dependent-population-growth
   subject: CHEBI:16347
   predicate: regulates
   object: GO:0008283
-  description: On oleate, high carnitine largely rescued growth of the cit2 agp2 double mutant. In glucose
-    batch cultures carnitine increased growth more in IMX744 than in IMX710, which lacks the six-gene
-    cassette. In another study two evolved strains lacking both acetyl-CoA synthetases grew with carnitine
-    alone as supplement. Their parent still required lipoate.
+  description: High carnitine largely rescued cit2 agp2 growth on oleate. In glucose batch cultures the
+    increase was larger in IMX744 than in IMX710 without the six-gene cassette. In IMK640 lacking PDA1
+    and ACH1, carnitine partly restored growth on glucose with glutamate. Two evolved lines lacking both
+    synthetases grew with carnitine alone as supplement. Their parent still required lipoate.
   evidence:
   - reference_id: GO:0008283
     source_locator: '#/results/0/id and #/results/0/definition/text'
@@ -11336,6 +11377,12 @@ mechanistic_edges:
       20 and 500 µM L-carnitine. At 500 µM, wild type and cit2 each reached about 120. The assay summed
       labeled carbon dioxide and water-soluble products from oleate.
     assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:26895788
+    source_locator: Table 2, glucose shake flasks with glutamate as nitrogen source.
+    source_assertion: Without carnitine, growth rates per hour were 0.37 in CEN.PK113-7D, 0.36 in IMK627
+      (ach1Δ), 0.34 in CEN.PK541-1A (pda1Δ) and 0.09 in IMK640 (pda1Δ ach1Δ). With 400 mg/L L-carnitine
+      the double mutant reached 0.16 per hour.
+    assay_taxon: NCBITaxon:4932
 - id: shuttle-dependent-population-growth
   subject: gomodel:YeastPathways_PWY3O-4
   predicate: regulates
@@ -11367,9 +11414,10 @@ mechanistic_edges:
   subject: UniProtKB:P16387
   predicate: regulates
   object: GO:0008283
-  description: In both evolved lines the carnitine-dependent growth response required Pda1. Removing
-    Ach1 spared that response. The lipoate control supports a conditional requirement for mitochondrial
-    pyruvate dehydrogenase as the source of acetyl groups. Pda1 is one subunit of that complex.
+  description: In both evolved lines, removing Pda1, a subunit of mitochondrial pyruvate dehydrogenase,
+    abolished carnitine-supported growth. Removing Ach1 spared it. The lipoate control supports a conditional
+    requirement for this complex. In other backgrounds Ach1 supported growth without Pda1 or helped sustain
+    a strain lacking pyruvate decarboxylase.
   evidence:
   - reference_id: UniProtKB:P16387
     source_locator: '#/genes/0, #/organism/taxonId, #/uniProtKBCrossReferences/23 and #/comments/4'
@@ -11404,6 +11452,18 @@ mechanistic_edges:
     source_assertion: The proposed route in IMS0482 and IMS0483 takes acetyl groups from mitochondrial
       pyruvate oxidation through acetylcarnitine to cytosolic CoA. The legend describes a model of acetyl-CoA
       regeneration in the cytosol.
+  - reference_id: PMID:26895788
+    source_locator: Table 2, glucose shake flasks with glutamate as nitrogen source.
+    source_assertion: Without carnitine, growth rates per hour were 0.37 in CEN.PK113-7D, 0.36 in IMK627
+      (ach1Δ), 0.34 in CEN.PK541-1A (pda1Δ) and 0.09 in IMK640 (pda1Δ ach1Δ). With 400 mg/L L-carnitine
+      the double mutant reached 0.16 per hour.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:25852051
+    source_locator: Methods, Table 1 and Figure 4, full-length and truncated ACH1 in YACH01.
+    source_assertion: Full-length ACH1 restored growth in defined glucose medium in YACH02. YACH03 expressing
+      the N-terminal truncation failed to recover. The constructs used the TEF1 promoter. The panel and
+      strain table identify YACH02, rendered YACH002 in the rate sentence of the caption.
+    assay_taxon: NCBITaxon:4932
 - id: mct1-shuttle-dependent-growth
   subject: UniProtKB:Q12283
   predicate: regulates
@@ -11845,8 +11905,9 @@ mechanistic_edges:
   predicate: occurs_in
   object: GO:0005829
   description: A cytosolic Acs1 pool could activate acetate during growth on two-carbon compounds. The
-    growth study also proposes peroxisomal Acs1. The model includes a distinct mitochondrial reaction.
-    The extract assay does not resolve these pools.
+    growth study also proposes peroxisomal Acs1. The yeast model includes a separate mitochondrial reaction.
+    The extract assay cannot resolve these pools. A separate model allows Acs1 or Acs2 to reactivate acetate
+    from mitochondrial Ach1. Both synthetases are absent from the evolved lines that grow with carnitine.
   evidence:
   - reference_id: PMID:22876324
     source_locator: PMC3411639.1, Figure 6A and caption, reference strain growing on two-carbon compounds.
@@ -11873,6 +11934,18 @@ mechanistic_edges:
     source_assertion: For aerobic ethanol-limited cultures, the apparent acetate Km was 0.32 mM in GG625
       and 8.8 mM in GG621. The respective ATP values were 1.4 and 1.3 mM. These measurements used extracts
       of separate strains.
+  - reference_id: PMID:25852051
+    source_locator: Figure 6 and Discussion, proposed mitochondrial source of cytosolic acetyl units.
+    source_assertion: The model transfers CoA from mitochondrial acetyl-CoA to succinate, releasing acetate.
+      The authors propose that acetate reaches the cytosol for activation by Acs1 or Acs2. The growth
+      experiments do not trace this transfer or distinguish the two synthetases.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:27143389
+    source_locator: Table 1 and Figure 5, derivatives of IMS0482 and IMS0483 on glucose.
+    source_assertion: The evolved strains lack ACS1 and ACS2. Both ach1Δ derivatives (IMW078 and IMW081)
+      grew with carnitine, unlike the pda1Δ derivatives (IMW079 and IMW082). All four grew with lipoate
+      to support the introduced bacterial pyruvate dehydrogenase.
+    assay_taxon: NCBITaxon:4932
   knowledge_level: prediction
 - id: acs1-acetyl-coa-for-yat1
   subject: RHEA:23177
@@ -12605,6 +12678,917 @@ mechanistic_edges:
       and the strain carrying AGP2 about 20. At 20 µM carnitine, the AGP2 transformant reached about
       100 while the double mutant was near 30.
     assay_taxon: NCBITaxon:4932
+- id: ach1-mitochondrial-pool
+  subject: UniProtKB:P32316
+  predicate: located_in
+  object: GO:0005739
+  description: Most Ach1 fractionated with mitochondria. The N-terminal deletion lost the mitochondrial
+    staining seen for wild type and the binding-site variants. Mitochondrial staining alone did not
+    predict rescue of acetate use. The microscopy does not resolve a submitochondrial site.
+  evidence:
+  - reference_id: UniProtKB:P32316
+    source_locator: 'P32316, #/genes/0, #/sequence/length, #/organism/taxonId and #/uniProtKBCrossReferences/23.'
+    source_assertion: The reviewed S288C entry links ACH1 at YBL015W to SGD S000000111 and a 526-residue
+      protein. This identifies the reference protein. The deletion and complementation experiments used
+      several yeast backgrounds.
+  - reference_id: UniProtKB:P32316
+    source_locator: 'P32316, #/comments/3 and #/uniProtKBCrossReferences/36–37.'
+    source_assertion: The location comment lists cytoplasm. The GO links include both cytosol and mitochondrion.
+      Neither annotation specifies the amount in each pool.
+  - reference_id: PMID:12606555
+    source_locator: Abstract, subcellular fractionation and immunofluorescence.
+    source_assertion: Most Ach1 fractionated with yeast mitochondria and a small amount with the cytoplasm.
+      Immunofluorescence placed wild-type Ach1 and binding-site variants in mitochondria. The N-terminal
+      deletion lacked that localization.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:12606555
+    source_locator: Abstract, mutagenesis and acetate utilization in ach1-1.
+    source_assertion: Overexpressing Ach1 restored acetate utilization in ach1-1. Variants with mutations
+      in the proposed acetyl-CoA binding sites failed to complement despite mitochondrial staining.
+      The authors also report loss of enzyme activity with binding-site mutations.
+    assay_taxon: NCBITaxon:4932
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: The microscopy comparison includes wild-type Ach1, variants at proposed acetyl-CoA
+      binding sites and an N-terminal deletion. The last construct is a negative localization control.
+    evidence:
+    - reference_id: PMID:12606555
+      source_locator: Abstract, subcellular fractionation and immunofluorescence.
+      source_assertion: Most Ach1 fractionated with yeast mitochondria and a small amount with the cytoplasm.
+        Immunofluorescence placed wild-type Ach1 and binding-site variants in mitochondria. The N-terminal
+        deletion lacked that localization.
+      assay_taxon: NCBITaxon:4932
+    - reference_id: PMID:12606555
+      source_locator: Abstract, mutagenesis and acetate utilization in ach1-1.
+      source_assertion: Overexpressing Ach1 restored acetate utilization in ach1-1. Variants with mutations
+        in the proposed acetyl-CoA binding sites failed to complement despite mitochondrial staining.
+        The authors also report loss of enzyme activity with binding-site mutations.
+      assay_taxon: NCBITaxon:4932
+- id: ach1-cytoplasmic-pool
+  subject: UniProtKB:P32316
+  predicate: located_in
+  object: GO:0005737
+  description: Fractionation also recovered a small cytoplasmic pool. This supports the broader cytoplasm
+    annotation without specifying a soluble cytosolic concentration or assigning the acetate reaction
+    to that pool.
+  evidence:
+  - reference_id: UniProtKB:P32316
+    source_locator: 'P32316, #/genes/0, #/sequence/length, #/organism/taxonId and #/uniProtKBCrossReferences/23.'
+    source_assertion: The reviewed S288C entry links ACH1 at YBL015W to SGD S000000111 and a 526-residue
+      protein. This identifies the reference protein. The deletion and complementation experiments used
+      several yeast backgrounds.
+  - reference_id: UniProtKB:P32316
+    source_locator: 'P32316, #/comments/3 and #/uniProtKBCrossReferences/36–37.'
+    source_assertion: The location comment lists cytoplasm. The GO links include both cytosol and mitochondrion.
+      Neither annotation specifies the amount in each pool.
+  - reference_id: PMID:12606555
+    source_locator: Abstract, subcellular fractionation and immunofluorescence.
+    source_assertion: Most Ach1 fractionated with yeast mitochondria and a small amount with the cytoplasm.
+      Immunofluorescence placed wild-type Ach1 and binding-site variants in mitochondria. The N-terminal
+      deletion lacked that localization.
+    assay_taxon: NCBITaxon:4932
+- id: ach1-acetate-transfer
+  subject: UniProtKB:P32316
+  predicate: catalyzes
+  object: RHEA:35712
+  description: Ach1 transfers CoA from succinyl-CoA to acetate. This was its strongest reported activity.
+    A transferase from another fungus rescued the yeast acetate phenotype. Label from ethanol also reached
+    a mitochondrial reporter in an Ach1-dependent manner.
+  evidence:
+  - reference_id: UniProtKB:P32316
+    source_locator: 'P32316, #/genes/0, #/sequence/length, #/organism/taxonId and #/uniProtKBCrossReferences/23.'
+    source_assertion: The reviewed S288C entry links ACH1 at YBL015W to SGD S000000111 and a 526-residue
+      protein. This identifies the reference protein. The deletion and complementation experiments used
+      several yeast backgrounds.
+  - reference_id: UniProtKB:P32316
+    source_locator: 'P32316, #/proteinDescription/recommendedName, #/comments/1 and #/uniProtKBCrossReferences/38–39.'
+    source_assertion: The recommended name describes hydrolysis. The catalytic entry links that chemistry
+      to RHEA:20289. GO cross-references include acetate CoA-transferase activity as well as acetyl-CoA
+      hydrolase activity.
+  - reference_id: PMID:19298859
+    source_locator: Abstract, comparison of activities of the yeast enzyme.
+    source_assertion: Yeast Ach1 showed its highest specific activity when succinyl-CoA donated CoA
+      to acetate. The authors also detected much weaker acetyl-CoA hydrolysis. The comparison concerns
+      the yeast enzyme, distinct from the fungal homologs discussed alongside it.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:19298859
+    source_locator: Abstract, growth on acetate and complementation with coaT.
+    source_assertion: The growth defect on acetate was most pronounced at acidic pH. Expression of the
+      Aspergillus nidulans transferase gene coaT rescued acetate growth of an ach1 mutant. This tests
+      functional replacement by another protein.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: RHEA:35712
+    source_locator: RHEA:35712, rh:substrates and rh:contains1 links through RHEA:35711 participants
+      to ChEBI.
+    source_assertion: The directed equation consumes one each of succinyl-CoA(5-) (CHEBI:57292) and
+      acetate (CHEBI:30089). The species and coefficients describe the balanced equation.
+  - reference_id: RHEA:35712
+    source_locator: RHEA:35712, rh:products and rh:contains1 links through RHEA:35711 participants to
+      ChEBI.
+    source_assertion: The directed equation produces one each of succinate(2-) (CHEBI:30031) and acetyl-CoA(4-)
+      (CHEBI:57288). The species and coefficients describe the balanced equation.
+  - reference_id: PMID:35970997
+    source_locator: Results on mitochondrial acetyl-CoA and Figure 2d–f, three biological replicates.
+    source_assertion: With glucose and uniformly ¹³C-labeled ethanol, both wild-type and ach1Δ yeast
+      contained M+2 glutamate. Wild type also contained M+4 N-acetylglutamate, which disappeared in
+      ach1Δ. The authors fitted the mitochondrial acetyl-CoA M+2 fraction from those two metabolites
+      and obtained zero in the deletion strain.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:35970997
+    source_locator: Extended Data Figure 4c and Results on mitochondrial assimilation of ethanol.
+    source_assertion: The authors propose that acetate derived from ethanol receives CoA from succinyl-CoA
+      through mitochondrial Ach1. The isotope readout follows carbon from ethanol. It does not identify
+      the CoA donor or resolve a membrane transport step.
+    assay_taxon: NCBITaxon:4932
+- id: ach1-acetyl-coa-hydrolysis
+  subject: UniProtKB:P32316
+  predicate: catalyzes
+  object: RHEA:20290
+  description: Ach1 also hydrolyzes acetyl-CoA. This weaker activity releases free CoA. Its detection
+    does not establish the route of acetate production in the glucose complementation experiment.
+  evidence:
+  - reference_id: UniProtKB:P32316
+    source_locator: 'P32316, #/genes/0, #/sequence/length, #/organism/taxonId and #/uniProtKBCrossReferences/23.'
+    source_assertion: The reviewed S288C entry links ACH1 at YBL015W to SGD S000000111 and a 526-residue
+      protein. This identifies the reference protein. The deletion and complementation experiments used
+      several yeast backgrounds.
+  - reference_id: UniProtKB:P32316
+    source_locator: 'P32316, #/proteinDescription/recommendedName, #/comments/1 and #/uniProtKBCrossReferences/38–39.'
+    source_assertion: The recommended name describes hydrolysis. The catalytic entry links that chemistry
+      to RHEA:20289. GO cross-references include acetate CoA-transferase activity as well as acetyl-CoA
+      hydrolase activity.
+  - reference_id: PMID:19298859
+    source_locator: Abstract, comparison of activities of the yeast enzyme.
+    source_assertion: Yeast Ach1 showed its highest specific activity when succinyl-CoA donated CoA
+      to acetate. The authors also detected much weaker acetyl-CoA hydrolysis. The comparison concerns
+      the yeast enzyme, distinct from the fungal homologs discussed alongside it.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: RHEA:20290
+    source_locator: RHEA:20290, rh:substrates and rh:contains1 links through RHEA:20289 participants
+      to ChEBI.
+    source_assertion: The directed equation consumes one each of acetyl-CoA(4-) (CHEBI:57288) and water
+      (CHEBI:15377). The species and coefficients describe the balanced equation.
+  - reference_id: RHEA:20290
+    source_locator: RHEA:20290, rh:products and rh:contains1 links through RHEA:20289 participants to
+      ChEBI.
+    source_assertion: The directed equation produces one each of acetate (CHEBI:30089), coenzyme A(4-)
+      (CHEBI:57287) and hydron (CHEBI:15378). The species and coefficients describe the balanced equation.
+  - reference_id: PMID:25852051
+    source_locator: Figure 6 and Discussion, proposed mitochondrial source of cytosolic acetyl units.
+    source_assertion: The model transfers CoA from mitochondrial acetyl-CoA to succinate, releasing
+      acetate. The authors propose that acetate reaches the cytosol for activation by Acs1 or Acs2.
+      The growth experiments do not trace this transfer or distinguish the two synthetases.
+    assay_taxon: NCBITaxon:4932
+- id: ach1-acetate-release
+  subject: UniProtKB:P32316
+  predicate: catalyzes
+  object: RHEA:35713
+  description: In IMI076 the authors propose that Ach1 transfers CoA from acetyl-CoA to succinate. Succinate
+    supplementation and the complementation results support the model indirectly. They do not measure
+    reverse flux. Hydrolysis would release free CoA instead of succinyl-CoA.
+  evidence:
+  - reference_id: UniProtKB:P32316
+    source_locator: 'P32316, #/genes/0, #/sequence/length, #/organism/taxonId and #/uniProtKBCrossReferences/23.'
+    source_assertion: The reviewed S288C entry links ACH1 at YBL015W to SGD S000000111 and a 526-residue
+      protein. This identifies the reference protein. The deletion and complementation experiments used
+      several yeast backgrounds.
+  - reference_id: PMID:19298859
+    source_locator: Abstract, comparison of activities of the yeast enzyme.
+    source_assertion: Yeast Ach1 showed its highest specific activity when succinyl-CoA donated CoA
+      to acetate. The authors also detected much weaker acetyl-CoA hydrolysis. The comparison concerns
+      the yeast enzyme, distinct from the fungal homologs discussed alongside it.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:25852051
+    source_locator: Figure 2 and accompanying Results, IMI076 and CEN.PK113-5D.
+    source_assertion: Succinate shortened the lag and increased growth of the pyruvate decarboxylase
+      deficient MTH1-ΔT strain IMI076 on glucose. The reference strain showed little change. A response
+      to added succinate leaves its metabolic fate open.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:25852051
+    source_locator: Table 1, Figure 3A,B and Results on the dependence of IMI076 on Ach1.
+    source_assertion: YACH01 carries ach1::URA3 in IMI076. The glucose plates show residual growth and
+      ethanol supplementation supports growth. After washing, the mutant failed to grow in defined liquid
+      glucose medium while IMI076 grew. The authors raise possible carryover of two-carbon compounds.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:25852051
+    source_locator: Methods, Table 1 and Figure 4, full-length and truncated ACH1 in YACH01.
+    source_assertion: Full-length ACH1 restored growth in defined glucose medium in YACH02. YACH03 expressing
+      the N-terminal truncation failed to recover. The constructs used the TEF1 promoter. The panel
+      and strain table identify YACH02, rendered YACH002 in the rate sentence of the caption.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:25852051
+    source_locator: Figure 6 and Discussion, proposed mitochondrial source of cytosolic acetyl units.
+    source_assertion: The model transfers CoA from mitochondrial acetyl-CoA to succinate, releasing
+      acetate. The authors propose that acetate reaches the cytosol for activation by Acs1 or Acs2.
+      The growth experiments do not trace this transfer or distinguish the two synthetases.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: RHEA:35713
+    source_locator: RHEA:35713, rh:substrates and rh:contains1 links through RHEA:35711 participants
+      to ChEBI.
+    source_assertion: The directed equation consumes one each of succinate(2-) (CHEBI:30031) and acetyl-CoA(4-)
+      (CHEBI:57288). The species and coefficients describe the balanced equation.
+  - reference_id: RHEA:35713
+    source_locator: RHEA:35713, rh:products and rh:contains1 links through RHEA:35711 participants to
+      ChEBI.
+    source_assertion: The directed equation produces one each of succinyl-CoA(5-) (CHEBI:57292) and
+      acetate (CHEBI:30089). The species and coefficients describe the balanced equation.
+  - reference_id: RHEA:20290
+    source_locator: RHEA:20290, rh:substrates and rh:contains1 links through RHEA:20289 participants
+      to ChEBI.
+    source_assertion: The directed equation consumes one each of acetyl-CoA(4-) (CHEBI:57288) and water
+      (CHEBI:15377). The species and coefficients describe the balanced equation.
+  - reference_id: RHEA:20290
+    source_locator: RHEA:20290, rh:products and rh:contains1 links through RHEA:20289 participants to
+      ChEBI.
+    source_assertion: The directed equation produces one each of acetate (CHEBI:30089), coenzyme A(4-)
+      (CHEBI:57287) and hydron (CHEBI:15378). The species and coefficients describe the balanced equation.
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: YACH02 expresses full-length Ach1 in the IMI076 ach1 deletion background. YACH03 expresses
+      a shortened protein. The comparison tests growth, without assaying the catalytic direction of
+      either construct.
+    evidence:
+    - reference_id: PMID:25852051
+      source_locator: Table 1, Figure 3A,B and Results on the dependence of IMI076 on Ach1.
+      source_assertion: YACH01 carries ach1::URA3 in IMI076. The glucose plates show residual growth
+        and ethanol supplementation supports growth. After washing, the mutant failed to grow in defined
+        liquid glucose medium while IMI076 grew. The authors raise possible carryover of two-carbon
+        compounds.
+      assay_taxon: NCBITaxon:4932
+    - reference_id: PMID:25852051
+      source_locator: Methods, Table 1 and Figure 4, full-length and truncated ACH1 in YACH01.
+      source_assertion: Full-length ACH1 restored growth in defined glucose medium in YACH02. YACH03
+        expressing the N-terminal truncation failed to recover. The constructs used the TEF1 promoter.
+        The panel and strain table identify YACH02, rendered YACH002 in the rate sentence of the caption.
+      assay_taxon: NCBITaxon:4932
+  knowledge_level: prediction
+- id: ach1-mitochondrial-assimilation
+  subject: RHEA:35712
+  predicate: occurs_in
+  object: GO:0005739
+  description: Mitochondrial localization and loss of the ethanol-derived label in a mitochondrial reporter
+    support acetate assimilation here. The mitochondrial acetyl-CoA fraction was fitted from glutamate
+    and N-acetylglutamate labeling. The direct whole-cell measurement still showed labeled acetyl-CoA.
+  evidence:
+  - reference_id: PMID:12606555
+    source_locator: Abstract, subcellular fractionation and immunofluorescence.
+    source_assertion: Most Ach1 fractionated with yeast mitochondria and a small amount with the cytoplasm.
+      Immunofluorescence placed wild-type Ach1 and binding-site variants in mitochondria. The N-terminal
+      deletion lacked that localization.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:19298859
+    source_locator: Abstract, comparison of activities of the yeast enzyme.
+    source_assertion: Yeast Ach1 showed its highest specific activity when succinyl-CoA donated CoA
+      to acetate. The authors also detected much weaker acetyl-CoA hydrolysis. The comparison concerns
+      the yeast enzyme, distinct from the fungal homologs discussed alongside it.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:35970997
+    source_locator: Results on mitochondrial acetyl-CoA and Figure 2d–f, three biological replicates.
+    source_assertion: With glucose and uniformly ¹³C-labeled ethanol, both wild-type and ach1Δ yeast
+      contained M+2 glutamate. Wild type also contained M+4 N-acetylglutamate, which disappeared in
+      ach1Δ. The authors fitted the mitochondrial acetyl-CoA M+2 fraction from those two metabolites
+      and obtained zero in the deletion strain.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:35970997
+    source_locator: Extended Data Figure 4a,b,d and caption, equicarbon and equimolar comparisons.
+    source_assertion: With equal carbon input the deletion again lost M+4 N-acetylglutamate. Whole-cell
+      M+2 acetyl-CoA remained detectable. For each feed ratio the three-strain comparison was nonsignificant.
+      The legend distinguishes FY4, CEN.PK and the S288C-derived deletion strain.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:35970997
+    source_locator: Extended Data Figure 4c and Results on mitochondrial assimilation of ethanol.
+    source_assertion: The authors propose that acetate derived from ethanol receives CoA from succinyl-CoA
+      through mitochondrial Ach1. The isotope readout follows carbon from ethanol. It does not identify
+      the CoA donor or resolve a membrane transport step.
+    assay_taxon: NCBITaxon:4932
+- id: ach1-mitochondrial-release
+  subject: RHEA:35713
+  predicate: occurs_in
+  object: GO:0005739
+  description: The proposed reverse transfer would produce acetate in mitochondria. Full-length Ach1
+    restored growth in YACH02. The localization of the N-terminal deletion comes from a separate study.
+    The rescue assay did not localize the reaction.
+  evidence:
+  - reference_id: PMID:12606555
+    source_locator: Abstract, subcellular fractionation and immunofluorescence.
+    source_assertion: Most Ach1 fractionated with yeast mitochondria and a small amount with the cytoplasm.
+      Immunofluorescence placed wild-type Ach1 and binding-site variants in mitochondria. The N-terminal
+      deletion lacked that localization.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:25852051
+    source_locator: Figure 2 and accompanying Results, IMI076 and CEN.PK113-5D.
+    source_assertion: Succinate shortened the lag and increased growth of the pyruvate decarboxylase
+      deficient MTH1-ΔT strain IMI076 on glucose. The reference strain showed little change. A response
+      to added succinate leaves its metabolic fate open.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:25852051
+    source_locator: Table 1, Figure 3A,B and Results on the dependence of IMI076 on Ach1.
+    source_assertion: YACH01 carries ach1::URA3 in IMI076. The glucose plates show residual growth and
+      ethanol supplementation supports growth. After washing, the mutant failed to grow in defined liquid
+      glucose medium while IMI076 grew. The authors raise possible carryover of two-carbon compounds.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:25852051
+    source_locator: Methods, Table 1 and Figure 4, full-length and truncated ACH1 in YACH01.
+    source_assertion: Full-length ACH1 restored growth in defined glucose medium in YACH02. YACH03 expressing
+      the N-terminal truncation failed to recover. The constructs used the TEF1 promoter. The panel
+      and strain table identify YACH02, rendered YACH002 in the rate sentence of the caption.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:25852051
+    source_locator: Figure 6 and Discussion, proposed mitochondrial source of cytosolic acetyl units.
+    source_assertion: The model transfers CoA from mitochondrial acetyl-CoA to succinate, releasing
+      acetate. The authors propose that acetate reaches the cytosol for activation by Acs1 or Acs2.
+      The growth experiments do not trace this transfer or distinguish the two synthetases.
+    assay_taxon: NCBITaxon:4932
+  knowledge_level: prediction
+- id: ach1-acetate-for-synthetase
+  subject: RHEA:35713
+  predicate: provides_input_for
+  object: RHEA:23177
+  description: Acetate released in mitochondria could reach cytosolic acetyl-CoA synthetase in IMI076.
+    The proposed route allows Acs1 or Acs2. It leaves the membrane crossing unresolved and cannot explain
+    carnitine-supported growth in evolved strains lacking both synthetases.
+  evidence:
+  - reference_id: RHEA:35713
+    source_locator: RHEA:35713, rh:products and rh:contains1 links through RHEA:35711 participants to
+      ChEBI.
+    source_assertion: The directed equation produces one each of succinyl-CoA(5-) (CHEBI:57292) and
+      acetate (CHEBI:30089). The species and coefficients describe the balanced equation.
+  - reference_id: PMID:25852051
+    source_locator: Figure 6 and Discussion, proposed mitochondrial source of cytosolic acetyl units.
+    source_assertion: The model transfers CoA from mitochondrial acetyl-CoA to succinate, releasing
+      acetate. The authors propose that acetate reaches the cytosol for activation by Acs1 or Acs2.
+      The growth experiments do not trace this transfer or distinguish the two synthetases.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:25852051
+    source_locator: Table 1, Figure 3A,B and Results on the dependence of IMI076 on Ach1.
+    source_assertion: YACH01 carries ach1::URA3 in IMI076. The glucose plates show residual growth and
+      ethanol supplementation supports growth. After washing, the mutant failed to grow in defined liquid
+      glucose medium while IMI076 grew. The authors raise possible carryover of two-carbon compounds.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:25852051
+    source_locator: Methods, Table 1 and Figure 4, full-length and truncated ACH1 in YACH01.
+    source_assertion: Full-length ACH1 restored growth in defined glucose medium in YACH02. YACH03 expressing
+      the N-terminal truncation failed to recover. The constructs used the TEF1 promoter. The panel
+      and strain table identify YACH02, rendered YACH002 in the rate sentence of the caption.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:27143389
+    source_locator: Table 1 and Figure 5, derivatives of IMS0482 and IMS0483 on glucose.
+    source_assertion: The evolved strains lack ACS1 and ACS2. Both ach1Δ derivatives (IMW078 and IMW081)
+      grew with carnitine, unlike the pda1Δ derivatives (IMW079 and IMW082). All four grew with lipoate
+      to support the introduced bacterial pyruvate dehydrogenase.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: RHEA:23177
+    source_locator: Rhea release 142, approved reaction 23177, sides 23176_L and 23176_R, contains1
+      and compound links.
+    source_assertion: One acetate, one ATP and one CoA yield one acetyl-CoA, one AMP and one diphosphate.
+      The mapped ChEBI species balance in atoms and charge without a separate proton.
+  - reference_id: UniProtKB:Q01574
+    source_locator: Q01574, catalytic activity for EC 6.2.1.1, reaction and physiologicalReactions.
+    source_assertion: UniProt links Acs1 to RHEA:23176 and the acetyl-CoA forming direction RHEA:23177.
+      The activity cites PMID 8910545. The physiological direction carries an inference code.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: Yeast-GEM 9.0.2, r_0112, species, compartment c and geneProductAssociation.
+    source_assertion: The model allows YAL054C or YLR153C to use cytoplasmic acetate, ATP and CoA to
+      form acetyl-CoA, AMP and diphosphate. The alternative gene rule leaves the relative contributions
+      of Acs1 and Acs2 unspecified.
+  - reference_id: PMID:8910545
+    source_locator: Page 28954, Enzyme Assays, and page 28955, Table I, strain and genotype columns.
+    source_assertion: The authors supplied acetate, ATP and CoA to cell-free extracts. They followed
+      NADH formation with citrate synthase and malate dehydrogenase. GG625 retained ACS1 with ACS2 inactivated.
+      GG621 retained ACS2 with ACS1 inactivated.
+  - reference_id: PMID:8910545
+    source_locator: Table I, GG625 and GG621 rows, acetate and ATP kinetic constants.
+    source_assertion: For aerobic ethanol-limited cultures, the apparent acetate Km was 0.32 mM in GG625
+      and 8.8 mM in GG621. The respective ATP values were 1.4 and 1.3 mM. These measurements used extracts
+      of separate strains.
+  knowledge_level: prediction
+- id: ach1-conditional-growth
+  subject: UniProtKB:P32316
+  predicate: regulates
+  object: GO:0008283
+  description: Ach1 supported glucose growth when Pda1 was absent in glutamate medium. Full-length Ach1
+    also rescued the glucose defect in the IMI076 deletion strain. Both evolved lines lacking ACS1 and
+    ACS2 retained growth with carnitine after ACH1 deletion. The dependence varies with strain and medium.
+  evidence:
+  - reference_id: UniProtKB:P32316
+    source_locator: 'P32316, #/genes/0, #/sequence/length, #/organism/taxonId and #/uniProtKBCrossReferences/23.'
+    source_assertion: The reviewed S288C entry links ACH1 at YBL015W to SGD S000000111 and a 526-residue
+      protein. This identifies the reference protein. The deletion and complementation experiments used
+      several yeast backgrounds.
+  - reference_id: PMID:26895788
+    source_locator: Table 2, glucose shake flasks with glutamate as nitrogen source.
+    source_assertion: Without carnitine, growth rates per hour were 0.37 in CEN.PK113-7D, 0.36 in IMK627
+      (ach1Δ), 0.34 in CEN.PK541-1A (pda1Δ) and 0.09 in IMK640 (pda1Δ ach1Δ). With 400 mg/L L-carnitine
+      the double mutant reached 0.16 per hour.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:25852051
+    source_locator: Table 1, Figure 3A,B and Results on the dependence of IMI076 on Ach1.
+    source_assertion: YACH01 carries ach1::URA3 in IMI076. The glucose plates show residual growth and
+      ethanol supplementation supports growth. After washing, the mutant failed to grow in defined liquid
+      glucose medium while IMI076 grew. The authors raise possible carryover of two-carbon compounds.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:25852051
+    source_locator: Methods, Table 1 and Figure 4, full-length and truncated ACH1 in YACH01.
+    source_assertion: Full-length ACH1 restored growth in defined glucose medium in YACH02. YACH03 expressing
+      the N-terminal truncation failed to recover. The constructs used the TEF1 promoter. The panel
+      and strain table identify YACH02, rendered YACH002 in the rate sentence of the caption.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:27143389
+    source_locator: Table 1 and Figure 5, derivatives of IMS0482 and IMS0483 on glucose.
+    source_assertion: The evolved strains lack ACS1 and ACS2. Both ach1Δ derivatives (IMW078 and IMW081)
+      grew with carnitine, unlike the pda1Δ derivatives (IMW079 and IMW082). All four grew with lipoate
+      to support the introduced bacterial pyruvate dehydrogenase.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:19298859
+    source_locator: Abstract, growth on acetate and complementation with coaT.
+    source_assertion: The growth defect on acetate was most pronounced at acidic pH. Expression of the
+      Aspergillus nidulans transferase gene coaT rescued acetate growth of an ach1 mutant. This tests
+      functional replacement by another protein.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:12606555
+    source_locator: Abstract, mutagenesis and acetate utilization in ach1-1.
+    source_assertion: Overexpressing Ach1 restored acetate utilization in ach1-1. Variants with mutations
+      in the proposed acetyl-CoA binding sites failed to complement despite mitochondrial staining.
+      The authors also report loss of enzyme activity with binding-site mutations.
+    assay_taxon: NCBITaxon:4932
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: The IMI076 comparison tests full-length and N-terminally truncated Ach1 in YACH01.
+      The acetate assay in ach1-1 used overexpression and mutations in proposed binding sites. Neither
+      set of constructs represents the evolved carnitine lines.
+    evidence:
+    - reference_id: PMID:25852051
+      source_locator: Table 1, Figure 3A,B and Results on the dependence of IMI076 on Ach1.
+      source_assertion: YACH01 carries ach1::URA3 in IMI076. The glucose plates show residual growth
+        and ethanol supplementation supports growth. After washing, the mutant failed to grow in defined
+        liquid glucose medium while IMI076 grew. The authors raise possible carryover of two-carbon
+        compounds.
+      assay_taxon: NCBITaxon:4932
+    - reference_id: PMID:25852051
+      source_locator: Methods, Table 1 and Figure 4, full-length and truncated ACH1 in YACH01.
+      source_assertion: Full-length ACH1 restored growth in defined glucose medium in YACH02. YACH03
+        expressing the N-terminal truncation failed to recover. The constructs used the TEF1 promoter.
+        The panel and strain table identify YACH02, rendered YACH002 in the rate sentence of the caption.
+      assay_taxon: NCBITaxon:4932
+    - reference_id: PMID:12606555
+      source_locator: Abstract, mutagenesis and acetate utilization in ach1-1.
+      source_assertion: Overexpressing Ach1 restored acetate utilization in ach1-1. Variants with mutations
+        in the proposed acetyl-CoA binding sites failed to complement despite mitochondrial staining.
+        The authors also report loss of enzyme activity with binding-site mutations.
+      assay_taxon: NCBITaxon:4932
+    - reference_id: PMID:27143389
+      source_locator: Table 1 and Figure 5, derivatives of IMS0482 and IMS0483 on glucose.
+      source_assertion: The evolved strains lack ACS1 and ACS2. Both ach1Δ derivatives (IMW078 and IMW081)
+        grew with carnitine, unlike the pda1Δ derivatives (IMW079 and IMW082). All four grew with lipoate
+        to support the introduced bacterial pyruvate dehydrogenase.
+      assay_taxon: NCBITaxon:4932
+- id: ach1-respiratory-competence
+  subject: UniProtKB:P32316
+  predicate: regulates
+  object: GO:0009060
+  description: After glucose growth, loss of ACH1 strongly impaired subsequent growth on ethanol in
+    the pda1Δ background. The single deletions had little effect. A separate chemostat comparison showed
+    a respiratory response to carnitine even without both proteins. The plating assay scores competence
+    indirectly.
+  evidence:
+  - reference_id: UniProtKB:P32316
+    source_locator: 'P32316, #/genes/0, #/sequence/length, #/organism/taxonId and #/uniProtKBCrossReferences/23.'
+    source_assertion: The reviewed S288C entry links ACH1 at YBL015W to SGD S000000111 and a 526-residue
+      protein. This identifies the reference protein. The deletion and complementation experiments used
+      several yeast backgrounds.
+  - reference_id: PMID:26895788
+    source_locator: Table 3, replica plating after 12 generations on glucose with glutamate.
+    source_assertion: Cells unable to grow on ethanol comprised 93.88% of IMK640 (pda1Δ ach1Δ) against
+      0.12% in the pda1Δ single mutant and 0.16% in the ach1Δ single mutant. The authors used ethanol
+      growth to score respiratory competence.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:26895788
+    source_locator: Table 4, aerobic glucose-limited chemostats, dilution rate 0.05 per hour.
+    source_assertion: In IMK640, 40 mg/L L-carnitine shifted the respiratory quotient from 1.64 to 0.97.
+      Biomass yield rose from 0.15 to 0.37 g per g glucose compared with 0.49 for the reference without
+      added carnitine.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:26895788
+    source_locator: Table 2, glucose shake flasks with glutamate as nitrogen source.
+    source_assertion: Without carnitine, growth rates per hour were 0.37 in CEN.PK113-7D, 0.36 in IMK627
+      (ach1Δ), 0.34 in CEN.PK541-1A (pda1Δ) and 0.09 in IMK640 (pda1Δ ach1Δ). With 400 mg/L L-carnitine
+      the double mutant reached 0.16 per hour.
+    assay_taxon: NCBITaxon:4932
+- id: ach1-assimilation-has-input-57292
+  subject: RHEA:35712
+  predicate: has_input
+  object: CHEBI:57292
+  description: Succinyl-CoA donates CoA to acetate. The ethanol tracer follows the acetyl carbons and
+    leaves the donor assignment to the enzyme assay.
+  evidence:
+  - reference_id: RHEA:35712
+    source_locator: RHEA:35712, rh:substrates and rh:contains1 links through RHEA:35711 participants
+      to ChEBI.
+    source_assertion: The directed equation consumes one each of succinyl-CoA(5-) (CHEBI:57292) and
+      acetate (CHEBI:30089). The species and coefficients describe the balanced equation.
+  - reference_id: PMID:19298859
+    source_locator: Abstract, comparison of activities of the yeast enzyme.
+    source_assertion: Yeast Ach1 showed its highest specific activity when succinyl-CoA donated CoA
+      to acetate. The authors also detected much weaker acetyl-CoA hydrolysis. The comparison concerns
+      the yeast enzyme, distinct from the fungal homologs discussed alongside it.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:35970997
+    source_locator: Extended Data Figure 4c and Results on mitochondrial assimilation of ethanol.
+    source_assertion: The authors propose that acetate derived from ethanol receives CoA from succinyl-CoA
+      through mitochondrial Ach1. The isotope readout follows carbon from ethanol. It does not identify
+      the CoA donor or resolve a membrane transport step.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:35970997
+    source_locator: Results on mitochondrial acetyl-CoA and Figure 2d–f, three biological replicates.
+    source_assertion: With glucose and uniformly ¹³C-labeled ethanol, both wild-type and ach1Δ yeast
+      contained M+2 glutamate. Wild type also contained M+4 N-acetylglutamate, which disappeared in
+      ach1Δ. The authors fitted the mitochondrial acetyl-CoA M+2 fraction from those two metabolites
+      and obtained zero in the deletion strain.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:35970997
+    source_locator: Extended Data Figure 4a,b,d and caption, equicarbon and equimolar comparisons.
+    source_assertion: With equal carbon input the deletion again lost M+4 N-acetylglutamate. Whole-cell
+      M+2 acetyl-CoA remained detectable. For each feed ratio the three-strain comparison was nonsignificant.
+      The legend distinguishes FY4, CEN.PK and the S288C-derived deletion strain.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: CHEBI:57292
+    source_locator: ChEBI 255, CHEBI:57292, definition, empirical formula and charge.
+    source_assertion: The succinyl-CoA pentaanion has formula C25H35N7O19P3S and charge −5. It is the
+      thioester partner of succinate in the transfer reaction.
+  coefficient: 1
+- id: ach1-assimilation-has-input-30089
+  subject: RHEA:35712
+  predicate: has_input
+  object: CHEBI:30089
+  description: Acetate accepts CoA. Ethanol is the upstream carbon source in the tracing experiment.
+  evidence:
+  - reference_id: RHEA:35712
+    source_locator: RHEA:35712, rh:substrates and rh:contains1 links through RHEA:35711 participants
+      to ChEBI.
+    source_assertion: The directed equation consumes one each of succinyl-CoA(5-) (CHEBI:57292) and
+      acetate (CHEBI:30089). The species and coefficients describe the balanced equation.
+  - reference_id: PMID:19298859
+    source_locator: Abstract, comparison of activities of the yeast enzyme.
+    source_assertion: Yeast Ach1 showed its highest specific activity when succinyl-CoA donated CoA
+      to acetate. The authors also detected much weaker acetyl-CoA hydrolysis. The comparison concerns
+      the yeast enzyme, distinct from the fungal homologs discussed alongside it.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:35970997
+    source_locator: Extended Data Figure 4c and Results on mitochondrial assimilation of ethanol.
+    source_assertion: The authors propose that acetate derived from ethanol receives CoA from succinyl-CoA
+      through mitochondrial Ach1. The isotope readout follows carbon from ethanol. It does not identify
+      the CoA donor or resolve a membrane transport step.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:35970997
+    source_locator: Results on mitochondrial acetyl-CoA and Figure 2d–f, three biological replicates.
+    source_assertion: With glucose and uniformly ¹³C-labeled ethanol, both wild-type and ach1Δ yeast
+      contained M+2 glutamate. Wild type also contained M+4 N-acetylglutamate, which disappeared in
+      ach1Δ. The authors fitted the mitochondrial acetyl-CoA M+2 fraction from those two metabolites
+      and obtained zero in the deletion strain.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:35970997
+    source_locator: Extended Data Figure 4a,b,d and caption, equicarbon and equimolar comparisons.
+    source_assertion: With equal carbon input the deletion again lost M+4 N-acetylglutamate. Whole-cell
+      M+2 acetyl-CoA remained detectable. For each feed ratio the three-strain comparison was nonsignificant.
+      The legend distinguishes FY4, CEN.PK and the S288C-derived deletion strain.
+    assay_taxon: NCBITaxon:4932
+  coefficient: 1
+- id: ach1-assimilation-has-output-30031
+  subject: RHEA:35712
+  predicate: has_output
+  object: CHEBI:30031
+  description: The transfer leaves one succinate. The reporter assay did not measure its release.
+  evidence:
+  - reference_id: RHEA:35712
+    source_locator: RHEA:35712, rh:products and rh:contains1 links through RHEA:35711 participants to
+      ChEBI.
+    source_assertion: The directed equation produces one each of succinate(2-) (CHEBI:30031) and acetyl-CoA(4-)
+      (CHEBI:57288). The species and coefficients describe the balanced equation.
+  - reference_id: PMID:19298859
+    source_locator: Abstract, comparison of activities of the yeast enzyme.
+    source_assertion: Yeast Ach1 showed its highest specific activity when succinyl-CoA donated CoA
+      to acetate. The authors also detected much weaker acetyl-CoA hydrolysis. The comparison concerns
+      the yeast enzyme, distinct from the fungal homologs discussed alongside it.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:35970997
+    source_locator: Extended Data Figure 4c and Results on mitochondrial assimilation of ethanol.
+    source_assertion: The authors propose that acetate derived from ethanol receives CoA from succinyl-CoA
+      through mitochondrial Ach1. The isotope readout follows carbon from ethanol. It does not identify
+      the CoA donor or resolve a membrane transport step.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:35970997
+    source_locator: Results on mitochondrial acetyl-CoA and Figure 2d–f, three biological replicates.
+    source_assertion: With glucose and uniformly ¹³C-labeled ethanol, both wild-type and ach1Δ yeast
+      contained M+2 glutamate. Wild type also contained M+4 N-acetylglutamate, which disappeared in
+      ach1Δ. The authors fitted the mitochondrial acetyl-CoA M+2 fraction from those two metabolites
+      and obtained zero in the deletion strain.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:35970997
+    source_locator: Extended Data Figure 4a,b,d and caption, equicarbon and equimolar comparisons.
+    source_assertion: With equal carbon input the deletion again lost M+4 N-acetylglutamate. Whole-cell
+      M+2 acetyl-CoA remained detectable. For each feed ratio the three-strain comparison was nonsignificant.
+      The legend distinguishes FY4, CEN.PK and the S288C-derived deletion strain.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: CHEBI:30031
+    source_locator: ChEBI 255, CHEBI:30031, definition, empirical formula and charge.
+    source_assertion: The succinate dianion has formula C4H4O4 and charge −2. Both carboxyl groups are
+      deprotonated.
+  coefficient: 1
+- id: ach1-assimilation-has-output-57288
+  subject: RHEA:35712
+  predicate: has_output
+  object: CHEBI:57288
+  description: One acetyl-CoA forms from acetate. Loss of the mitochondrial labeling signal in ach1Δ
+    coexists with persistent labeling of whole-cell acetyl-CoA.
+  evidence:
+  - reference_id: RHEA:35712
+    source_locator: RHEA:35712, rh:products and rh:contains1 links through RHEA:35711 participants to
+      ChEBI.
+    source_assertion: The directed equation produces one each of succinate(2-) (CHEBI:30031) and acetyl-CoA(4-)
+      (CHEBI:57288). The species and coefficients describe the balanced equation.
+  - reference_id: PMID:19298859
+    source_locator: Abstract, comparison of activities of the yeast enzyme.
+    source_assertion: Yeast Ach1 showed its highest specific activity when succinyl-CoA donated CoA
+      to acetate. The authors also detected much weaker acetyl-CoA hydrolysis. The comparison concerns
+      the yeast enzyme, distinct from the fungal homologs discussed alongside it.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:35970997
+    source_locator: Extended Data Figure 4c and Results on mitochondrial assimilation of ethanol.
+    source_assertion: The authors propose that acetate derived from ethanol receives CoA from succinyl-CoA
+      through mitochondrial Ach1. The isotope readout follows carbon from ethanol. It does not identify
+      the CoA donor or resolve a membrane transport step.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:35970997
+    source_locator: Results on mitochondrial acetyl-CoA and Figure 2d–f, three biological replicates.
+    source_assertion: With glucose and uniformly ¹³C-labeled ethanol, both wild-type and ach1Δ yeast
+      contained M+2 glutamate. Wild type also contained M+4 N-acetylglutamate, which disappeared in
+      ach1Δ. The authors fitted the mitochondrial acetyl-CoA M+2 fraction from those two metabolites
+      and obtained zero in the deletion strain.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:35970997
+    source_locator: Extended Data Figure 4a,b,d and caption, equicarbon and equimolar comparisons.
+    source_assertion: With equal carbon input the deletion again lost M+4 N-acetylglutamate. Whole-cell
+      M+2 acetyl-CoA remained detectable. For each feed ratio the three-strain comparison was nonsignificant.
+      The legend distinguishes FY4, CEN.PK and the S288C-derived deletion strain.
+    assay_taxon: NCBITaxon:4932
+  coefficient: 1
+- id: ach1-release-has-input-30031
+  subject: RHEA:35713
+  predicate: has_input
+  object: CHEBI:30031
+  description: Succinate would accept CoA. Added succinate improved growth of IMI076 without establishing
+    that it entered this reaction.
+  evidence:
+  - reference_id: RHEA:35713
+    source_locator: RHEA:35713, rh:substrates and rh:contains1 links through RHEA:35711 participants
+      to ChEBI.
+    source_assertion: The directed equation consumes one each of succinate(2-) (CHEBI:30031) and acetyl-CoA(4-)
+      (CHEBI:57288). The species and coefficients describe the balanced equation.
+  - reference_id: PMID:25852051
+    source_locator: Figure 6 and Discussion, proposed mitochondrial source of cytosolic acetyl units.
+    source_assertion: The model transfers CoA from mitochondrial acetyl-CoA to succinate, releasing
+      acetate. The authors propose that acetate reaches the cytosol for activation by Acs1 or Acs2.
+      The growth experiments do not trace this transfer or distinguish the two synthetases.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:25852051
+    source_locator: Figure 2 and accompanying Results, IMI076 and CEN.PK113-5D.
+    source_assertion: Succinate shortened the lag and increased growth of the pyruvate decarboxylase
+      deficient MTH1-ΔT strain IMI076 on glucose. The reference strain showed little change. A response
+      to added succinate leaves its metabolic fate open.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:25852051
+    source_locator: Methods, Table 1 and Figure 4, full-length and truncated ACH1 in YACH01.
+    source_assertion: Full-length ACH1 restored growth in defined glucose medium in YACH02. YACH03 expressing
+      the N-terminal truncation failed to recover. The constructs used the TEF1 promoter. The panel
+      and strain table identify YACH02, rendered YACH002 in the rate sentence of the caption.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: CHEBI:30031
+    source_locator: ChEBI 255, CHEBI:30031, definition, empirical formula and charge.
+    source_assertion: The succinate dianion has formula C4H4O4 and charge −2. Both carboxyl groups are
+      deprotonated.
+  coefficient: 1
+- id: ach1-release-has-input-57288
+  subject: RHEA:35713
+  predicate: has_input
+  object: CHEBI:57288
+  description: Acetyl-CoA would donate CoA. The complementation assay did not trace its fate.
+  evidence:
+  - reference_id: RHEA:35713
+    source_locator: RHEA:35713, rh:substrates and rh:contains1 links through RHEA:35711 participants
+      to ChEBI.
+    source_assertion: The directed equation consumes one each of succinate(2-) (CHEBI:30031) and acetyl-CoA(4-)
+      (CHEBI:57288). The species and coefficients describe the balanced equation.
+  - reference_id: PMID:25852051
+    source_locator: Figure 6 and Discussion, proposed mitochondrial source of cytosolic acetyl units.
+    source_assertion: The model transfers CoA from mitochondrial acetyl-CoA to succinate, releasing
+      acetate. The authors propose that acetate reaches the cytosol for activation by Acs1 or Acs2.
+      The growth experiments do not trace this transfer or distinguish the two synthetases.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:25852051
+    source_locator: Figure 2 and accompanying Results, IMI076 and CEN.PK113-5D.
+    source_assertion: Succinate shortened the lag and increased growth of the pyruvate decarboxylase
+      deficient MTH1-ΔT strain IMI076 on glucose. The reference strain showed little change. A response
+      to added succinate leaves its metabolic fate open.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:25852051
+    source_locator: Methods, Table 1 and Figure 4, full-length and truncated ACH1 in YACH01.
+    source_assertion: Full-length ACH1 restored growth in defined glucose medium in YACH02. YACH03 expressing
+      the N-terminal truncation failed to recover. The constructs used the TEF1 promoter. The panel
+      and strain table identify YACH02, rendered YACH002 in the rate sentence of the caption.
+    assay_taxon: NCBITaxon:4932
+  coefficient: 1
+- id: ach1-release-has-output-57292
+  subject: RHEA:35713
+  predicate: has_output
+  object: CHEBI:57292
+  description: The proposed transfer yields succinyl-CoA, retaining CoA in a thioester.
+  evidence:
+  - reference_id: RHEA:35713
+    source_locator: RHEA:35713, rh:products and rh:contains1 links through RHEA:35711 participants to
+      ChEBI.
+    source_assertion: The directed equation produces one each of succinyl-CoA(5-) (CHEBI:57292) and
+      acetate (CHEBI:30089). The species and coefficients describe the balanced equation.
+  - reference_id: PMID:25852051
+    source_locator: Figure 6 and Discussion, proposed mitochondrial source of cytosolic acetyl units.
+    source_assertion: The model transfers CoA from mitochondrial acetyl-CoA to succinate, releasing
+      acetate. The authors propose that acetate reaches the cytosol for activation by Acs1 or Acs2.
+      The growth experiments do not trace this transfer or distinguish the two synthetases.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:25852051
+    source_locator: Figure 2 and accompanying Results, IMI076 and CEN.PK113-5D.
+    source_assertion: Succinate shortened the lag and increased growth of the pyruvate decarboxylase
+      deficient MTH1-ΔT strain IMI076 on glucose. The reference strain showed little change. A response
+      to added succinate leaves its metabolic fate open.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:25852051
+    source_locator: Methods, Table 1 and Figure 4, full-length and truncated ACH1 in YACH01.
+    source_assertion: Full-length ACH1 restored growth in defined glucose medium in YACH02. YACH03 expressing
+      the N-terminal truncation failed to recover. The constructs used the TEF1 promoter. The panel
+      and strain table identify YACH02, rendered YACH002 in the rate sentence of the caption.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: CHEBI:57292
+    source_locator: ChEBI 255, CHEBI:57292, definition, empirical formula and charge.
+    source_assertion: The succinyl-CoA pentaanion has formula C25H35N7O19P3S and charge −5. It is the
+      thioester partner of succinate in the transfer reaction.
+  coefficient: 1
+- id: ach1-release-has-output-30089
+  subject: RHEA:35713
+  predicate: has_output
+  object: CHEBI:30089
+  description: The proposed transfer releases one acetate for possible export. The model does not require
+    export of intact acetyl-CoA.
+  evidence:
+  - reference_id: RHEA:35713
+    source_locator: RHEA:35713, rh:products and rh:contains1 links through RHEA:35711 participants to
+      ChEBI.
+    source_assertion: The directed equation produces one each of succinyl-CoA(5-) (CHEBI:57292) and
+      acetate (CHEBI:30089). The species and coefficients describe the balanced equation.
+  - reference_id: PMID:25852051
+    source_locator: Figure 6 and Discussion, proposed mitochondrial source of cytosolic acetyl units.
+    source_assertion: The model transfers CoA from mitochondrial acetyl-CoA to succinate, releasing
+      acetate. The authors propose that acetate reaches the cytosol for activation by Acs1 or Acs2.
+      The growth experiments do not trace this transfer or distinguish the two synthetases.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:25852051
+    source_locator: Figure 2 and accompanying Results, IMI076 and CEN.PK113-5D.
+    source_assertion: Succinate shortened the lag and increased growth of the pyruvate decarboxylase
+      deficient MTH1-ΔT strain IMI076 on glucose. The reference strain showed little change. A response
+      to added succinate leaves its metabolic fate open.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:25852051
+    source_locator: Methods, Table 1 and Figure 4, full-length and truncated ACH1 in YACH01.
+    source_assertion: Full-length ACH1 restored growth in defined glucose medium in YACH02. YACH03 expressing
+      the N-terminal truncation failed to recover. The constructs used the TEF1 promoter. The panel
+      and strain table identify YACH02, rendered YACH002 in the rate sentence of the caption.
+    assay_taxon: NCBITaxon:4932
+  coefficient: 1
+- id: ach1-hydrolysis-has-input-57288
+  subject: RHEA:20290
+  predicate: has_input
+  object: CHEBI:57288
+  description: One acetyl-CoA undergoes hydrolysis in the weaker reaction.
+  evidence:
+  - reference_id: RHEA:20290
+    source_locator: RHEA:20290, rh:substrates and rh:contains1 links through RHEA:20289 participants
+      to ChEBI.
+    source_assertion: The directed equation consumes one each of acetyl-CoA(4-) (CHEBI:57288) and water
+      (CHEBI:15377). The species and coefficients describe the balanced equation.
+  - reference_id: UniProtKB:P32316
+    source_locator: 'P32316, #/proteinDescription/recommendedName, #/comments/1 and #/uniProtKBCrossReferences/38–39.'
+    source_assertion: The recommended name describes hydrolysis. The catalytic entry links that chemistry
+      to RHEA:20289. GO cross-references include acetate CoA-transferase activity as well as acetyl-CoA
+      hydrolase activity.
+  - reference_id: PMID:19298859
+    source_locator: Abstract, comparison of activities of the yeast enzyme.
+    source_assertion: Yeast Ach1 showed its highest specific activity when succinyl-CoA donated CoA
+      to acetate. The authors also detected much weaker acetyl-CoA hydrolysis. The comparison concerns
+      the yeast enzyme, distinct from the fungal homologs discussed alongside it.
+    assay_taxon: NCBITaxon:4932
+  coefficient: 1
+- id: ach1-hydrolysis-has-input-15377
+  subject: RHEA:20290
+  predicate: has_input
+  object: CHEBI:15377
+  description: One water participates in cleavage of the thioester. The activity comparison did not
+    trace water.
+  evidence:
+  - reference_id: RHEA:20290
+    source_locator: RHEA:20290, rh:substrates and rh:contains1 links through RHEA:20289 participants
+      to ChEBI.
+    source_assertion: The directed equation consumes one each of acetyl-CoA(4-) (CHEBI:57288) and water
+      (CHEBI:15377). The species and coefficients describe the balanced equation.
+  - reference_id: UniProtKB:P32316
+    source_locator: 'P32316, #/proteinDescription/recommendedName, #/comments/1 and #/uniProtKBCrossReferences/38–39.'
+    source_assertion: The recommended name describes hydrolysis. The catalytic entry links that chemistry
+      to RHEA:20289. GO cross-references include acetate CoA-transferase activity as well as acetyl-CoA
+      hydrolase activity.
+  - reference_id: PMID:19298859
+    source_locator: Abstract, comparison of activities of the yeast enzyme.
+    source_assertion: Yeast Ach1 showed its highest specific activity when succinyl-CoA donated CoA
+      to acetate. The authors also detected much weaker acetyl-CoA hydrolysis. The comparison concerns
+      the yeast enzyme, distinct from the fungal homologs discussed alongside it.
+    assay_taxon: NCBITaxon:4932
+  coefficient: 1
+- id: ach1-hydrolysis-has-output-30089
+  subject: RHEA:20290
+  predicate: has_output
+  object: CHEBI:30089
+  description: Hydrolysis releases acetate. Detection of this activity does not determine the source
+    of acetate in IMI076.
+  evidence:
+  - reference_id: RHEA:20290
+    source_locator: RHEA:20290, rh:products and rh:contains1 links through RHEA:20289 participants to
+      ChEBI.
+    source_assertion: The directed equation produces one each of acetate (CHEBI:30089), coenzyme A(4-)
+      (CHEBI:57287) and hydron (CHEBI:15378). The species and coefficients describe the balanced equation.
+  - reference_id: UniProtKB:P32316
+    source_locator: 'P32316, #/proteinDescription/recommendedName, #/comments/1 and #/uniProtKBCrossReferences/38–39.'
+    source_assertion: The recommended name describes hydrolysis. The catalytic entry links that chemistry
+      to RHEA:20289. GO cross-references include acetate CoA-transferase activity as well as acetyl-CoA
+      hydrolase activity.
+  - reference_id: PMID:19298859
+    source_locator: Abstract, comparison of activities of the yeast enzyme.
+    source_assertion: Yeast Ach1 showed its highest specific activity when succinyl-CoA donated CoA
+      to acetate. The authors also detected much weaker acetyl-CoA hydrolysis. The comparison concerns
+      the yeast enzyme, distinct from the fungal homologs discussed alongside it.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:25852051
+    source_locator: Figure 6 and Discussion, proposed mitochondrial source of cytosolic acetyl units.
+    source_assertion: The model transfers CoA from mitochondrial acetyl-CoA to succinate, releasing
+      acetate. The authors propose that acetate reaches the cytosol for activation by Acs1 or Acs2.
+      The growth experiments do not trace this transfer or distinguish the two synthetases.
+    assay_taxon: NCBITaxon:4932
+  coefficient: 1
+- id: ach1-hydrolysis-has-output-57287
+  subject: RHEA:20290
+  predicate: has_output
+  object: CHEBI:57287
+  description: Hydrolysis liberates free CoA, whereas transfer to succinate would conserve the thioester.
+  evidence:
+  - reference_id: RHEA:20290
+    source_locator: RHEA:20290, rh:products and rh:contains1 links through RHEA:20289 participants to
+      ChEBI.
+    source_assertion: The directed equation produces one each of acetate (CHEBI:30089), coenzyme A(4-)
+      (CHEBI:57287) and hydron (CHEBI:15378). The species and coefficients describe the balanced equation.
+  - reference_id: UniProtKB:P32316
+    source_locator: 'P32316, #/proteinDescription/recommendedName, #/comments/1 and #/uniProtKBCrossReferences/38–39.'
+    source_assertion: The recommended name describes hydrolysis. The catalytic entry links that chemistry
+      to RHEA:20289. GO cross-references include acetate CoA-transferase activity as well as acetyl-CoA
+      hydrolase activity.
+  - reference_id: PMID:19298859
+    source_locator: Abstract, comparison of activities of the yeast enzyme.
+    source_assertion: Yeast Ach1 showed its highest specific activity when succinyl-CoA donated CoA
+      to acetate. The authors also detected much weaker acetyl-CoA hydrolysis. The comparison concerns
+      the yeast enzyme, distinct from the fungal homologs discussed alongside it.
+    assay_taxon: NCBITaxon:4932
+  coefficient: 1
+- id: ach1-hydrolysis-has-output-15378
+  subject: RHEA:20290
+  predicate: has_output
+  object: CHEBI:15378
+  description: One hydron balances the reaction at the specified ionization states. The comparison of
+    activities gives no proton measurement.
+  evidence:
+  - reference_id: RHEA:20290
+    source_locator: RHEA:20290, rh:products and rh:contains1 links through RHEA:20289 participants to
+      ChEBI.
+    source_assertion: The directed equation produces one each of acetate (CHEBI:30089), coenzyme A(4-)
+      (CHEBI:57287) and hydron (CHEBI:15378). The species and coefficients describe the balanced equation.
+  - reference_id: UniProtKB:P32316
+    source_locator: 'P32316, #/proteinDescription/recommendedName, #/comments/1 and #/uniProtKBCrossReferences/38–39.'
+    source_assertion: The recommended name describes hydrolysis. The catalytic entry links that chemistry
+      to RHEA:20289. GO cross-references include acetate CoA-transferase activity as well as acetyl-CoA
+      hydrolase activity.
+  - reference_id: PMID:19298859
+    source_locator: Abstract, comparison of activities of the yeast enzyme.
+    source_assertion: Yeast Ach1 showed its highest specific activity when succinyl-CoA donated CoA
+      to acetate. The authors also detected much weaker acetyl-CoA hydrolysis. The comparison concerns
+      the yeast enzyme, distinct from the fungal homologs discussed alongside it.
+    assay_taxon: NCBITaxon:4932
+  coefficient: 1
 source_mappings:
 - subject_id: SGD:S000004506
   subject_label: CAT2 Scer
@@ -13657,6 +14641,69 @@ references:
     255. The structure leaves stereochemistry open. The uptake experiment does not specify which form
     the authors used.
   source_sha256: 5f71e9a5b1afe67b4fe34f04873c6b08701491391e34ac476941826d2efb8ed6
+- id: UniProtKB:P32316
+  title: Acetyl-CoA hydrolase
+  url: https://rest.uniprot.org/uniprotkb/P32316.json
+  source_version: Reviewed UniProtKB 2026_04, P32316, entry version 189, sequence version 2. The digest
+    covers the S288C entry in JSON.
+  source_sha256: 196e06c4bbe4e751a040eb1dd24a1d1e384046de5b2c8a0e1631b22fea871f43
+- id: PMID:12606555
+  title: Functional characterization and localization of acetyl-CoA hydrolase, Ach1p, in Saccharomyces
+    cerevisiae.
+  url: https://pubmed.ncbi.nlm.nih.gov/12606555/
+  source_version: Europe PMC MED record 12606555, DOI 10.1074/jbc.m213268200. The digest covers the
+    indexed JSON response. Evidence here comes from the abstract.
+  source_sha256: 80d259f180af257971b942535001edf7c7750f13872587abd5b52148eec57270
+- id: PMID:19298859
+  title: 'Re-characterisation of Saccharomyces cerevisiae Ach1p: fungal CoA-transferases are involved
+    in acetic acid detoxification.'
+  url: https://pubmed.ncbi.nlm.nih.gov/19298859/
+  source_version: Europe PMC MED record 19298859, DOI 10.1016/j.fgb.2009.03.004. The digest covers the
+    indexed JSON response. Evidence here comes from the abstract.
+  source_sha256: 78567d69379f78de82dbdf6029fa16a51cec304465edaf0e5848b20628536c30
+- id: PMID:25852051
+  title: Ach1 is involved in shuttling mitochondrial acetyl units for cytosolic C2 provision in Saccharomyces
+    cerevisiae lacking pyruvate decarboxylase.
+  url: https://backend.orbit.dtu.dk/ws/portalfiles/portal/110963595/Ach1_is_involved_in_shuttling_mitochondrial.pdf
+  source_version: DOI 10.1093/femsyr/fov015. Version of record from DTU. The PDF includes a repository
+    cover. Figure references use the printed article pages.
+  source_sha256: ef46c991bb22fde84f24ea4fb874535e679791568f77aa34cf2cc3706e377b4e
+- id: PMID:35970997
+  title: Glucose feeds the tricarboxylic acid cycle via excreted ethanol in fermenting yeast.
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12054635/
+  source_version: DOI 10.1038/s41589-022-01091-7. Digest of the PMC12054635.1 manuscript XML. Figure
+    2 and Extended Data Figure 4 checked against the publisher panels.
+  source_sha256: 535c4f7c48fc3e046ffee6317dbd11a923247e4a829378d9032f0791d53fa0e3
+- id: CHEBI:57292
+  title: succinyl-CoA(5-)
+  url: https://www.ebi.ac.uk/chebi/CHEBI:57292
+  source_version: ChEBI release 255. Digest of the local extraction of terms, chemical properties and
+    reaction sides used to check stoichiometry.
+  source_sha256: 0fcd1214ac060f9544634f1abe8f2c3c4d07e310fd6a2b9a00851cd0a3d87f76
+- id: CHEBI:30031
+  title: succinate(2-)
+  url: https://www.ebi.ac.uk/chebi/CHEBI:30031
+  source_version: ChEBI release 255. Digest of the local extraction of terms, chemical properties and
+    reaction sides used to check stoichiometry.
+  source_sha256: 0fcd1214ac060f9544634f1abe8f2c3c4d07e310fd6a2b9a00851cd0a3d87f76
+- id: RHEA:35712
+  title: Rhea 35712, transfer from succinyl-CoA to acetate
+  url: https://ftp.expasy.org/databases/rhea/rdf/rhea.rdf.gz
+  source_version: Rhea RDF release 142, 2026-09-02. Digest of the compressed release. The directed entry
+    specifies the orientation of RHEA:35711.
+  source_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+- id: RHEA:35713
+  title: Rhea 35713, transfer from acetyl-CoA to succinate
+  url: https://ftp.expasy.org/databases/rhea/rdf/rhea.rdf.gz
+  source_version: Rhea RDF release 142, 2026-09-02. Digest of the compressed release. The directed entry
+    specifies the orientation of RHEA:35711.
+  source_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+- id: RHEA:20290
+  title: Rhea 20290, acetyl-CoA hydrolysis
+  url: https://ftp.expasy.org/databases/rhea/rdf/rhea.rdf.gz
+  source_version: Rhea RDF release 142, 2026-09-02. Digest of the compressed release. The directed entry
+    specifies the orientation of RHEA:20289.
+  source_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
 curation_history:
 - timestamp: '2026-10-05T06:05:08Z'
   curator: Codex
