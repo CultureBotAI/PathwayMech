@@ -28,6 +28,7 @@ import json
 import re
 import sys
 from collections import Counter
+from collections.abc import Iterator
 from pathlib import Path
 from xml.etree import ElementTree
 
@@ -123,6 +124,14 @@ def _unique_rhea_rows(data: dict, field: str, kind: str) -> dict:
     return indexed
 
 
+def _indexed_edges(data: dict) -> Iterator[tuple[int, dict]]:
+    edges = data.get("mechanistic_edges", [])
+    _require(isinstance(edges, list), "mechanistic_edges must be a list")
+    for index, edge in enumerate(edges):
+        _require(isinstance(edge, dict), f"mechanistic_edges[{index}] must be a mapping")
+        yield index, edge
+
+
 def rhea_checks(projection: dict, data: dict) -> list[dict]:
     """Reconcile the record's Rhea material edges with the hash-pinned native RDF.
 
@@ -184,10 +193,7 @@ def rhea_checks(projection: dict, data: dict) -> list[dict]:
     results = []
     # Check each entry's shape before any method lookup or set membership, so a malformed
     # entry fails in one line instead of escaping main() as a traceback (#863).
-    edges = data.get("mechanistic_edges", [])
-    _require(isinstance(edges, list), "mechanistic_edges must be a list")
-    for index, edge in enumerate(edges):
-        _require(isinstance(edge, dict), f"mechanistic_edges[{index}] must be a mapping")
+    for index, edge in _indexed_edges(data):
         predicate = edge.get("predicate")
         _require(isinstance(predicate, str),
                  f"mechanistic_edges[{index}]: predicate must be a string")
@@ -260,19 +266,28 @@ def rhea_checks(projection: dict, data: dict) -> list[dict]:
 def quote_checks(downloads: Path, record: Path) -> list[dict]:
     data = yaml.safe_load(record.read_text(encoding="utf-8"))
     results = []
-    for edge in data.get("mechanistic_edges", []):
-        for evidence in edge.get("evidence", []):
-            ref = evidence.get("reference_id", "")
-            if not evidence.get("quote") or not ref.startswith("PMID:"):
+    for index, edge in _indexed_edges(data):
+        where = f"mechanistic_edges[{index}]"
+        items = edge.get("evidence", [])
+        _require(isinstance(items, list), f"{where}.evidence must be a list")
+        for item_index, evidence in enumerate(items):
+            item_where = f"{where}.evidence[{item_index}]"
+            _require(isinstance(evidence, dict), f"{item_where} must be a mapping")
+            quote = evidence.get("quote")
+            if quote is None or quote == "":
                 continue
+            _require(isinstance(quote, str), f"{item_where}: quote must be a string")
+            ref = _text(evidence, "reference_id", item_where)
+            if not ref.startswith("PMID:"):
+                continue
+            edge_id = _text(edge, "id", where)
             pmid = ref.split(":", 1)[1]
             core_path = downloads / f"epmc-{pmid}" / "core.json"
             core = json.loads(core_path.read_text(encoding="utf-8"))
             abstract = core["resultList"]["result"][0].get("abstractText", "")
             results.append({
-                "edge": edge["id"], "pmid": pmid, "quote": evidence["quote"],
-                "exact_substring": evidence["quote"] in abstract,
-                "length": len(evidence["quote"]),
+                "edge": edge_id, "pmid": pmid, "quote": quote,
+                "exact_substring": quote in abstract, "length": len(quote),
             })
     return results
 
@@ -307,7 +322,10 @@ def main() -> None:
             print("Quote checks skipped: --downloads was not given.", file=sys.stderr)
         else:
             report["quote_mode"] = "checked"
-            report["quotes"] = quote_checks(args.downloads, args.record)
+            try:
+                report["quotes"] = quote_checks(args.downloads, args.record)
+            except ValueError as error:
+                raise SystemExit(f"Quote check failed: {error}") from None
     print(json.dumps(report, indent=1))
     if any(not q["exact_substring"] or q["length"] > 400 for q in report.get("quotes", [])):
         sys.exit(1)
