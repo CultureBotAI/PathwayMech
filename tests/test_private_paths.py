@@ -296,6 +296,20 @@ def test_json_unicode_escapes_compare_complete_paths(repo, root, platform, accou
     assert not check(repo, 0)
 
 
+@pytest.mark.parametrize("style", ["native", "json", "changed"])
+def test_windows_numeric_u_account(repo, style):
+    native = "Q:\\Users\\" + "u123456" + r"\Documents\notes.txt"
+    trace = repo / "trace"
+    trace.write_text(native)
+    if style == "native":
+        assert check(repo, 1) == b'"trace" Windows=1\n'
+    else:
+        commit(repo)
+        trace.write_text(json.dumps(native if style == "json" else native + ".new"))
+        expected = b"" if style == "json" else b'"trace" Windows=1\n'
+        assert check(repo, int(bool(expected))) == expected
+
+
 def test_json_escaped_backslash_is_not_a_unicode_escape(repo):
     prefix = "Q:\\Users\\" + ACCOUNT.decode()
     path = repo / "trace"

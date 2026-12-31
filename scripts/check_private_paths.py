@@ -42,11 +42,20 @@ def decode_escape(match):
 
 
 def paths(data):
+    # A Windows separator can also start a JSON escape. Count each path at most
+    # as often as it appears in either reading, including repeated occurrences.
+    plain = matches(data, False)
+    if b"\\u" not in data and b"%" not in data:
+        return plain
+    return (Counter(plain) | Counter(matches(data, True))).elements()
+
+
+def matches(data, decode):
     for _ in range(3):
         if b"%" not in data and b"\\/" not in data and b"\\u" not in data:
             break
         data = urllib.parse.unquote_to_bytes(data).replace(b"\\/", b"/")
-        if b"\\u" in data:
+        if decode and b"\\u" in data:
             data = re.sub(rb"\\\\|(?:\\u[\da-fA-F]{4})+", decode_escape, data)
     if b"/home/" not in data and b"users" not in data.lower():
         return
