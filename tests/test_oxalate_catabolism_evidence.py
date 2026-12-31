@@ -509,6 +509,16 @@ def test_cli_rejects_padded_identifier_before_valid_rhea_item(tmp_path):
         "blank or padded with whitespace")
 
 
+@pytest.mark.parametrize("reference_id", ["RH EA:16546", "PMID:236 1939", "PMID:236\t1939"])
+def test_rejects_internal_whitespace_before_classifying_evidence(reference_id):
+    projection, record = inputs()
+    fixture_edge(record)["evidence"].insert(0, {"reference_id": reference_id})
+    with pytest.raises(ValueError) as caught:
+        check(projection, record)
+    assert str(caught.value) == (
+        f"Material edge {FIXTURE_EDGE} evidence[0]: reference_id must not contain whitespace")
+
+
 LIST_PREDICATE_EDGE = {"id": "list-predicate", "subject": "CHEBI:57376",
                        "predicate": ["consumes"], "object": FIXTURE_REACTION}
 
@@ -604,6 +614,25 @@ def test_quote_cli_reports_malformed_nested_field(tmp_path, edges, problem):
     assert result.returncode == 1
     assert result.stdout == ""
     assert result.stderr.splitlines() == [f"Quote check failed: {problem}"]
+
+
+@pytest.mark.parametrize("reference_id, problem", [
+    ("", "must be a non-empty string"),
+    ("   ", "must not be blank or padded with whitespace"),
+    (" PMID:1", "must not be blank or padded with whitespace"),
+    ("PMID:1 ", "must not be blank or padded with whitespace"),
+    ("PM ID:1", "must not contain whitespace"),
+    ("PMID:1 2", "must not contain whitespace"),
+])
+def test_quote_cli_validates_raw_identifier_before_prefix_and_lookup(
+        tmp_path, reference_id, problem):
+    items = [{"reference_id": reference_id, "quote": "text"}, {"reference_id": "PMID:1"}]
+    record = {"mechanistic_edges": [{}, {"id": "e", "evidence": items}]}
+    result = run_quote_check(tmp_path, record)
+    assert result.returncode == 1
+    assert result.stdout == ""
+    assert result.stderr.splitlines() == [
+        f"Quote check failed: mechanistic_edges[1].evidence[0]: reference_id {problem}"]
 
 
 @pytest.mark.parametrize("quote, matches", [("some words", True), ("absent", False)])

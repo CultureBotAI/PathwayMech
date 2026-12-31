@@ -109,6 +109,15 @@ def _text(mapping: dict, key: str, where: str) -> str:
     return value
 
 
+def _reference_id(item: dict, where: str) -> str:
+    reference_id = _text(item, "reference_id", where)
+    _require(reference_id == reference_id.strip(),
+             f"{where}: reference_id must not be blank or padded with whitespace")
+    _require(not any(char.isspace() for char in reference_id),
+             f"{where}: reference_id must not contain whitespace")
+    return reference_id
+
+
 def _unique_rhea_rows(data: dict, field: str, kind: str) -> dict:
     """Index a record's RHEA: declarations by id; a repeated id fails instead of shadowing."""
     rows = data.get(field, [])
@@ -221,16 +230,11 @@ def rhea_checks(projection: dict, data: dict) -> list[dict]:
         items = edge.get("evidence") or []
         _require(isinstance(items, list) and all(isinstance(e, dict) for e in items),
                  f"{where}: evidence must be a list of mappings")
-        # Classify by prefix only once every identifier is a string; converting a null,
-        # number or list would drop that item silently beside a valid Rhea item (#862).
+        evidence = []
         for index, item in enumerate(items):
-            reference_id = _text(item, "reference_id", f"{where} evidence[{index}]")
-            # A blank or padded identifier is non-empty but can miss the prefix test, so it
-            # would be skipped beside a valid Rhea item (#870).
-            _require(reference_id == reference_id.strip(),
-                     f"{where} evidence[{index}]: reference_id must not be blank or padded "
-                     "with whitespace")
-        evidence = [e for e in items if e["reference_id"].startswith("RHEA:")]
+            reference_id = _reference_id(item, f"{where} evidence[{index}]")
+            if reference_id.startswith("RHEA:"):
+                evidence.append(item)
         _require(len(evidence) == 1 and evidence[0]["reference_id"] == reaction_id,
                  "Expected one matching Rhea material evidence item")
         match = MATERIAL_LOCATOR.fullmatch(_text(evidence[0], "source_locator", where))
@@ -276,7 +280,7 @@ def quote_checks(downloads: Path, data: dict) -> list[dict]:
             if quote is None or quote == "":
                 continue
             _require(isinstance(quote, str), f"{item_where}: quote must be a string")
-            ref = _text(evidence, "reference_id", item_where)
+            ref = _reference_id(evidence, item_where)
             if not ref.startswith("PMID:"):
                 continue
             edge_id = _text(edge, "id", where)
