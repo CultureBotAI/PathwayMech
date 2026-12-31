@@ -499,6 +499,16 @@ def test_cli_rejects_blank_or_padded_evidence_identifier_beside_valid_rhea_item(
         "blank or padded with whitespace")
 
 
+def test_cli_rejects_padded_identifier_before_valid_rhea_item(tmp_path):
+    _, record = inputs()
+    item = {**fixture_evidence(record), "reference_id": " " + FIXTURE_REACTION}
+    fixture_edge(record)["evidence"].insert(0, item)
+    result = run_on_record(tmp_path, record, "padded-first-identifier")
+    assert_fails_in_one_line(
+        result, f"Material edge {FIXTURE_EDGE} evidence[0]: reference_id must not be "
+        "blank or padded with whitespace")
+
+
 LIST_PREDICATE_EDGE = {"id": "list-predicate", "subject": "CHEBI:57376",
                        "predicate": ["consumes"], "object": FIXTURE_REACTION}
 
