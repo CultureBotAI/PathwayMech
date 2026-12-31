@@ -479,7 +479,31 @@ ESM-2 sequence embedding coordinates (JSON)</a>.</p>
     <footer class="home-footer">Part of the CultureBotAI Mech knowledge bases.
       <a href="https://culturebotai.github.io/mechs/">Explore all Mech projects</a>
     </footer>{_theme_script()}"""
-    return _page("PathwayMech", body, homepage=True)
+    url = "https://culturebotai.github.io/PathwayMech/pages/index.html"
+    title = "PathwayMech — microbial pathways and proteins"
+    summary = (
+        "Browse microbial pathways, their biological processes and associated proteins "
+        "by pathway type and identifier."
+    )
+    data = {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": title,
+        "url": url,
+        "description": summary,
+        "isPartOf": {"@type": "WebSite", "name": "PathwayMech", "url": url},
+    }
+    structured = json.dumps(data, indent=2, ensure_ascii=False).replace("<", r"\u003c")
+    discovery = f"""<link rel="canonical" href="{url}">
+<meta name="description" content="{html.escape(summary)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{url}">
+<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:description" content="{html.escape(summary)}">
+<script type="application/ld+json">
+{structured}
+</script>"""
+    return _page(title, body, homepage=True, extra_head=discovery)
 
 
 def _theme_script() -> str:

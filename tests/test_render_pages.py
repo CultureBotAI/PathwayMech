@@ -86,6 +86,20 @@ def test_home_statistics_count_records_and_deduplicate_taxa_and_references() -> 
     assert '<dt>Distinct references</dt><dd>2</dd>' in page
 
 
+def test_landing_metadata_stays_on_the_homepage() -> None:
+    page = _home_page([], "Sample coverage")
+    url = "https://culturebotai.github.io/PathwayMech/pages/index.html"
+    assert page.count('rel="canonical"') == 1
+    assert f'<link rel="canonical" href="{url}">' in page
+    assert f'<meta property="og:url" content="{url}">' in page
+    payload = page.split('<script type="application/ld+json">', 1)[1].split("</script>", 1)[0]
+    data = json.loads(payload)
+    assert data["url"] == url and data["@type"] == "CollectionPage"
+    assert f'<title>{data["name"]}</title>' in page
+    assert f'<meta name="description" content="{data["description"]}">' in page
+    assert f'rel="canonical" href="{url}"' not in _page("Other", "<p>Other</p>")
+
+
 def test_empty_home_collection_has_zero_statistics_and_working_navigation() -> None:
     page = _home_page([], "Sample coverage")
 
