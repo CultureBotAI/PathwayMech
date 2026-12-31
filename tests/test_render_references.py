@@ -76,3 +76,25 @@ def test_source_words_are_spaced_without_editing_verbatim_evidence_or_ids():
     assert "MG1655 taxon511145" in page
     assert reference["source_version"] == raw
     assert evidence[0]["source_assertion"] == "MG1655 taxon511145"
+
+
+def test_uniprot_audit_prose_retains_all_fields_and_surrounding_text():
+    raw = ('Original UniProt JSON; entryAudit {"entryVersion": 84, '
+           '"firstPublicDate": "2011-11-16", "lastAnnotationUpdateDate": "2026-09-02", '
+           '"lastSequenceUpdateDate": "2019-09-04", "sequenceVersion": 1}; reviewed <later>')
+    reference = {"id": "UniProtKB:G3XCX1", "source_version": raw}
+    page = reference_page(reference)
+    assert ("Original UniProt JSON; entry version 84, sequence version 1, "
+            "first public 2011-11-16, last annotation update 2026-09-02, "
+            "last sequence update 2019-09-04; reviewed &lt;later&gt;") in page
+    assert "entryAudit" not in page
+    assert reference["source_version"] == raw
+
+
+@pytest.mark.parametrize("raw", [
+    'entryAudit {"extra": [1, 2], "entryVersion": 84}',
+    'entryAudit {"entryVersion": 84',
+])
+def test_unrecognized_uniprot_audit_text_is_preserved(raw):
+    page = reference_page({"id": "UniProtKB:G3XCX1", "source_version": raw})
+    assert html.escape(raw) in page

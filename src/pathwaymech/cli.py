@@ -2350,6 +2350,35 @@ aria-label="2D ESM-2 sequence embedding scatter plot"></canvas>
     return _page("PathwayMech sequence embedding map (ESM-2 pLM)", body)
 
 
+_UNIPROT_AUDIT_LABELS = {
+    "entryVersion": "entry version",
+    "sequenceVersion": "sequence version",
+    "firstPublicDate": "first public",
+    "lastAnnotationUpdateDate": "last annotation update",
+    "lastSequenceUpdateDate": "last sequence update",
+}
+
+
+def _source_version_text(ref: dict) -> str:
+    text = ref["source_version"]
+    prefix, marker, encoded = text.partition("entryAudit ")
+    if ref["id"].startswith("UniProtKB:") and marker:
+        encoded = encoded.lstrip()
+        try:
+            audit, end = json.JSONDecoder().raw_decode(encoded)
+        except ValueError:
+            return text
+        # Preserve unfamiliar audit shapes verbatim so new fields cannot silently disappear.
+        if (isinstance(audit, dict) and audit and audit.keys() <= _UNIPROT_AUDIT_LABELS.keys()
+                and all(isinstance(value, (str, int)) for value in audit.values())):
+            fields = [f"{label} {audit[key]}" for key, label in _UNIPROT_AUDIT_LABELS.items()
+                      if key in audit]
+            return (_space_source_words(prefix) + ", ".join(fields)
+                    + _space_source_words(encoded[end:]))
+        return text
+    return _space_source_words(text)
+
+
 def _reference_url(identifier: str, url: str | None = None) -> str | None:
     """Resolve citation links while preserving valid explicit source routes."""
     prefix, _, local_id = identifier.partition(":")
@@ -2494,7 +2523,7 @@ def _record_page(record: object, source_path: str | None = None,
         identifier = html.escape(ref["id"])
         source_url = _reference_url(ref["id"], ref.get("url"))
         if ref.get("source_version"):
-            details += f" (source version: {html.escape(_space_source_words(ref['source_version']))})"
+            details += f" (source version: {html.escape(_source_version_text(ref))})"
         reference = (f'<a href="{html.escape(source_url)}">{identifier}</a>'
                      if source_url else identifier)
         cited.append(f'<li id="{ref_anchors[ref["id"]]}"><code>{reference}</code> {details}</li>')
