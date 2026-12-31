@@ -59,6 +59,9 @@ from pathwaymech.site_display import (
     record_kind,
     record_metadata,
 )
+from pathwaymech.site_display import (
+    space_source_words as _space_source_words,
+)
 from pathwaymech.sources import (
     SourceInventoryError,
     load_source_inventory,
@@ -2446,7 +2449,7 @@ def _record_page(record: object, source_path: str | None = None,
                 support = evidence_html(evidence["reference_id"], evidence["quote"])
             else:
                 support = ("<p><strong>Source assertion:</strong> "
-                           f"{html.escape(evidence['source_assertion'])}</p>")
+                           f"{html.escape(_space_source_words(evidence['source_assertion']))}</p>")
             if evidence.get("source_locator"):
                 support += ("<details><summary>Source location</summary><code>"
                             f"{html.escape(evidence['source_locator'])}</code></details>")
@@ -2485,12 +2488,13 @@ def _record_page(record: object, source_path: str | None = None,
                  else '<p>No mechanistic edges recorded.</p>')
     cited = []
     for ref in references:
-        details = " — ".join(label_html(ref[field])
-                             for field in ("title", "citation") if ref.get(field))
+        details = " — ".join(label_html(value) for value in (
+            _space_source_words(ref.get("title") or ""), ref.get("citation"),
+        ) if value)
         identifier = html.escape(ref["id"])
         source_url = _reference_url(ref["id"], ref.get("url"))
         if ref.get("source_version"):
-            details += f" (source version: {html.escape(ref['source_version'])})"
+            details += f" (source version: {html.escape(_space_source_words(ref['source_version']))})"
         reference = (f'<a href="{html.escape(source_url)}">{identifier}</a>'
                      if source_url else identifier)
         cited.append(f'<li id="{ref_anchors[ref["id"]]}"><code>{reference}</code> {details}</li>')

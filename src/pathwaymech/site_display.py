@@ -13,6 +13,20 @@ _FORMAT = re.compile(r"(</?(?:sup|sub|i|em)>)", re.IGNORECASE)
 _JSON_STRING_FIELD = re.compile(r'"([^"\\]+)"\s*:\s*("(?:[^"\\]|\\.)*")')
 
 
+# Short Rhea and ChEBI release numbers occur in prose alongside longer accession numbers.
+_SOURCE_TEXT_TOKEN = re.compile(
+    r"\b(?:https?://|[a-z][\w.-]*:[a-z0-9_]|10\.\d{4,9}/)\S*"
+    r"|(?<![\w:.-])(?P<label>retrieved|released?|inspected|(?:Last-)?Modified|"
+    r"PGDB|UniProt|MetaCyc|Tools|taxon|HTTP|DOI|(?:Rhea|ChEBI)(?=[0-9]{1,3}\b))(?=[0-9])",
+    re.IGNORECASE,
+)
+
+
+def space_source_words(text: str) -> str:
+    """Separate release labels from numbers outside URLs, DOIs and CURIEs."""
+    return _SOURCE_TEXT_TOKEN.sub(lambda m: m[0] + " " if m["label"] else m[0], text)
+
+
 def plain_label(value: str) -> str:
     return _FORMAT.sub("", html.unescape(value))
 

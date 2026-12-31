@@ -14,6 +14,7 @@ import yaml
 from pathwaymech.cli import _record_page, render_pages_main, render_site
 from pathwaymech.mechanism_view import mechanism_anchor
 from pathwaymech.schema import validate_record
+from pathwaymech.site_display import space_source_words
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ("assets/pathway-network.js", "assets/pathway-network.css")
@@ -96,6 +97,14 @@ def test_every_published_graph_preserves_directed_edges_and_evidence_targets(rec
                 edge.get("data-predicate"),
                 edge.get("data-object-id", edge.get("data-object")))
 
+    def assert_evidence_in_row(evidence, row, name, row_id):
+        assert evidence["reference_id"] in row, (name, row_id)
+        if "source_assertion" in evidence:
+            assert space_source_words(evidence["source_assertion"]) in row, (name, row_id)
+        for field in ("source_locator", "quote"):
+            if field in evidence:
+                assert evidence[field] in row, (name, row_id, field)
+
     for name, record in records.items():
         page = _record_page(record)
         parsed = Page(page)
@@ -134,11 +143,7 @@ def test_every_published_graph_preserves_directed_edges_and_evidence_targets(rec
                     assert display_key == edge[role], (name, row_id, role)
             row = " ".join(parsed.rows[row_id])
             for evidence in edge["evidence"]:
-                assert evidence["reference_id"] in row, (name, row_id)
-                if "source_assertion" in evidence:
-                    assert evidence["source_assertion"] in row, (name, row_id)
-                if "source_locator" in evidence:
-                    assert evidence["source_locator"] in row, (name, row_id)
+                assert_evidence_in_row(evidence, row, name, row_id)
         ids = [attrs["id"] for _, attrs in parsed.elements if attrs.get("id")]
         assert len(ids) == len(set(ids)), name
         graphs = [attrs for tag, attrs in parsed.elements
@@ -160,10 +165,7 @@ def test_every_published_graph_preserves_directed_edges_and_evidence_targets(rec
                 ), (name, row_id)
                 row = " ".join(parsed.rows[row_id])
                 for evidence in edge["evidence"]:
-                    assert evidence["reference_id"] in row, (name, row_id)
-                    for field in ("source_assertion", "source_locator", "quote"):
-                        if field in evidence:
-                            assert evidence[field] in row, (name, row_id, field)
+                    assert_evidence_in_row(evidence, row, name, row_id)
 
 
 @pytest.mark.parametrize("name", [

@@ -9,7 +9,8 @@ from pathwaymech.cli import _record_page
 
 
 def reference_page(reference, edges=()):
-    record = SimpleNamespace(label="Example", description="Example pathway",
+    record = SimpleNamespace(id="GO:0000001", label="Example", description="Example pathway",
+                             participants=[{"id": "A"}, {"id": "B"}],
                              mechanistic_edges=edges, references=[reference])
     return _record_page(record)
 
@@ -41,3 +42,37 @@ def test_reference_link_resolves_the_cited_identity(identifier, url, expected):
     assert f'<a href="{html.escape(expected)}">{identifier}</a>' in page
     assert "(source version: original version)" in page
     assert reference == original
+
+
+def test_source_words_in_urls_and_identifiers_keep_their_spelling():
+    version = ("source https://example.org/MetaCyc22.5; Archive:x/PGDB27.0; "
+               "Rhea25152; RHEA17739; ChEBI58671")
+    reference = {"id": "PMID:123", "source_version": version}
+    assert version in reference_page(reference)
+
+
+def test_source_words_are_spaced_without_editing_verbatim_evidence_or_ids():
+    raw = ("PGDB27.0; retrieved2026-10-12; UniProt2026_03; released2026-09-02; "
+           "Rhea142, Rhea139; Pathway Tools/MetaCyc22.5; ChEBI255; release142; "
+           "Last-Modified2019-08-16; Tools27.0 inspected2026-10-12; HTTP403; "
+           "DOI10.1128/example; MG1655")
+    expected = ("PGDB 27.0; retrieved 2026-10-12; UniProt 2026_03; released 2026-09-02; "
+                "Rhea 142, Rhea 139; Pathway Tools/MetaCyc 22.5; ChEBI 255; release 142; "
+                "Last-Modified 2019-08-16; Tools 27.0 inspected 2026-10-12; "
+                "HTTP 403; DOI 10.1128/example; MG1655")
+    reference = {"id": "RHEA:27378", "title": "Rhea142 reaction RHEA:27378",
+                 "source_version": raw}
+    evidence = [{"reference_id": "RHEA:27378", "source_assertion": "MG1655 taxon511145"},
+                {"reference_id": "RHEA:27378", "quote": "MG1655 taxon511145"}]
+    qualifier = {"endpoint": "subject", "kind": "example", "description": "Scoped example",
+                 "evidence": [{"reference_id": "RHEA:27378", "source_assertion": "has taxon99287"}]}
+    edges = [{"subject": "A", "predicate": "precedes", "object": "B", "evidence": evidence,
+              "endpoint_qualifiers": [qualifier]}]
+    page = reference_page(reference, edges)
+    assert expected in page
+    assert "Rhea 142 reaction RHEA:27378" in page
+    assert "MG1655 taxon 511145</p>" in page
+    assert "has taxon99287" not in page
+    assert "MG1655 taxon511145" in page
+    assert reference["source_version"] == raw
+    assert evidence[0]["source_assertion"] == "MG1655 taxon511145"
