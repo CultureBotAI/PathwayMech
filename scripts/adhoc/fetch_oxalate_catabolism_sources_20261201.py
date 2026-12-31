@@ -26,13 +26,7 @@ import tempfile
 import urllib.request
 from pathlib import Path
 
-TEMP_ROOTS = (Path("/tmp").resolve(), Path("/private/tmp"), Path(tempfile.gettempdir()).resolve())
-
-
-def is_temporary(path: Path) -> bool:
-    resolved = path.resolve()
-    return any(resolved.is_relative_to(root) for root in TEMP_ROOTS)
-
+SYSTEM_TEMP_ROOTS = (Path("/tmp"), Path("/private/tmp"))
 USER_AGENT = "pathwaymech-curation-fetch/1.0"
 EPMC = (
     "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:{pmid}%20AND%20SRC:MED"
@@ -43,6 +37,13 @@ PMIDS = ["2361939", "9150242", "15213226", "16216870", "17637344", "2708315", "3
 UNIPROT = ["O06644", "P40149"]
 GO_TERM = "GO:0033611"
 HEADERS = ("content-type", "x-uniprot-release", "x-uniprot-release-date", "last-modified", "date")
+
+
+def is_temporary(path: Path) -> bool:
+    """Return whether the resolved path is a temporary root or one of its descendants."""
+    resolved = path.resolve()
+    roots = (*SYSTEM_TEMP_ROOTS, Path(tempfile.gettempdir()))
+    return any(resolved.is_relative_to(root.resolve()) for root in roots)
 
 
 def fetch(url: str, target: Path) -> dict:

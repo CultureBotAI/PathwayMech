@@ -5,6 +5,7 @@ import json
 import tempfile
 from pathlib import Path
 
+from scripts.adhoc.fetch_oxalate_catabolism_sources_20261201 import is_temporary
 from scripts.build_source_identifier_snapshot import build_snapshot
 
 
@@ -16,7 +17,7 @@ def main():
     root = Path(__file__).resolve().parents[2]
     if not args.scratch_dir.is_dir():
         parser.error("scratch-dir must be an existing durable directory")
-    if str(args.scratch_dir.resolve()).startswith(("/tmp/", "/private/tmp/")):
+    if is_temporary(args.scratch_dir):
         parser.error("scratch-dir must not be a system temporary directory")
     with tempfile.TemporaryDirectory(dir=args.scratch_dir) as directory:
         stage = Path(directory)
