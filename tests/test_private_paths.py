@@ -159,3 +159,24 @@ def test_move_with_unrelated_edit_and_new_zip_comment(repo):
         member.comment = LINUX + b"/cache"
         z.writestr(member, b"clean")
     assert b"Linux=1" in check(repo, 1)
+
+
+@pytest.mark.parametrize("row", ["csv", "quoted", "query", "public"])
+def test_remote_route_and_local_fields(repo, row):
+    public = b"https://example.invalid" + LINUX + b"/guide"
+    data = {
+        "csv": public + b"," + LINUX + b"/log," + MAC + b"/db",
+        "quoted": b'"' + public + b'","' + MAC + b'/log"',
+        "query": public + b"?locator=" + MAC.replace(b"/", b"%2F") + b"%2Fdb",
+        "public": public + b"?lang=en",
+    }
+    (repo / "fields.csv").write_bytes(data[row])
+    commit(repo)
+    output = check(repo, 0 if row == "public" else 1, "HEAD^", "--head", "HEAD")
+    expected = {
+        "csv": b'"fields.csv" Linux=1 macOS=1\n',
+        "quoted": b'"fields.csv" macOS=1\n',
+        "query": b'"fields.csv" macOS=1\n',
+        "public": b"",
+    }
+    assert output == expected[row]

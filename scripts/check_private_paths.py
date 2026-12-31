@@ -34,7 +34,9 @@ def paths(data):
         data = re.sub(rb"\\u00([\da-fA-F]{2})", lambda m: bytes([int(m[1], 16)]), data)
     if b"/Users/" not in data and b"/home/" not in data:
         return
-    data = re.sub(rb"""(?i)\b(?:https?|ftp|s3)://[^\s<>"']+""", b"", data)
+    # Omit the remote route only. Query values and neighbouring table
+    # fields can carry independent local locators, even without spaces.
+    data = re.sub(rb"""(?i)\b(?:https?|ftp|s3)://[^\s<>"'?,;|#()]+""", b" ", data)
     for match in HOME.finditer(data):
         if match[2].strip(b".") and match[2] != b"runner" and match[2].lower() not in EXAMPLES:
             yield match[1], match[0]
