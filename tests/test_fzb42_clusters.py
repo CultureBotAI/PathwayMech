@@ -102,3 +102,20 @@ def test_combined_export_keeps_seven_component_edges_and_one_taxon():
     assert len({edge.id for edge in edges}) == 7
     nodes = list(kgx_nodes(records))
     assert sum(node.id == "NCBITaxon:326423" for node in nodes) == 1
+
+
+@pytest.mark.parametrize("name,date,cluster,accessions", CASES)
+def test_cluster_authorities_cover_registered_source_inputs(name, date, cluster, accessions):
+    snapshot = json.loads((ROOT / "data/identifier_authorities/sources.json").read_text())
+    expected = {f"NCBIProtein:{accession}" for accession in accessions} | {cluster}
+    missing = expected - snapshot["terms"].keys()
+    assert not missing, f"source rebuild is incomplete: {sorted(missing)}"
+    manifest = {e["key"]: e for e in json.loads(
+        (ROOT / "conf/identifier_sources.json").read_text()
+    )}
+    for identifier in expected:
+        source_key = "mibig-4.0" if identifier == cluster else f"{name}-genbank-{date}"
+        assert snapshot["terms"][identifier]["source"] == source_key
+        authority = snapshot["sources"][source_key]
+        for field in ("sha256", "url", "version", "license"):
+            assert authority[field] == manifest[source_key][field]
