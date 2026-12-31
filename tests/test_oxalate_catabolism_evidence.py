@@ -519,6 +519,24 @@ def test_rejects_internal_whitespace_before_classifying_evidence(reference_id):
         f"Material edge {FIXTURE_EDGE} evidence[0]: reference_id must not contain whitespace")
 
 
+@pytest.mark.parametrize("predicate", ["", "   ", " consumes", "produces\t"])
+def test_rejects_blank_or_padded_predicates_before_dispatch(predicate):
+    projection, record = inputs()
+    record["mechanistic_edges"].insert(0, {**fixture_edge(record), "id": "extra",
+                                            "predicate": predicate})
+    with pytest.raises(ValueError) as caught:
+        check(projection, record)
+    assert str(caught.value) == (
+        "mechanistic_edges[0]: predicate must not be blank or padded with whitespace")
+
+
+def test_accepts_unrelated_unpadded_predicate():
+    projection, record = inputs()
+    expected = check(projection, record)
+    record["mechanistic_edges"].insert(0, {"id": "extra", "predicate": "catalyzes"})
+    assert check(projection, record) == expected
+
+
 LIST_PREDICATE_EDGE = {"id": "list-predicate", "subject": "CHEBI:57376",
                        "predicate": ["consumes"], "object": FIXTURE_REACTION}
 

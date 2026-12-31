@@ -206,6 +206,9 @@ def rhea_checks(projection: dict, data: dict) -> list[dict]:
         predicate = edge.get("predicate")
         _require(isinstance(predicate, str),
                  f"mechanistic_edges[{index}]: predicate must be a string")
+        _require(predicate and predicate == predicate.strip(),
+                 f"mechanistic_edges[{index}]: predicate must not be blank or padded "
+                 "with whitespace")
         if predicate not in {"consumes", "produces"}:
             continue
         where = "Material edge " + _text(edge, "id", "A material edge")
