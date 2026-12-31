@@ -205,11 +205,13 @@ workflow and must be rechecked against current source before changing a binding:
 Verified local inspection: e24ce8d79e27a9f1590c82b3b2facfcd43753810. This records an inspected
 local revision, not a claim about the current published default branch.
 
-Run profile validation from the verified CLAW checkout, with its interpreter
-and current source on PYTHONPATH (do not assume a global console command exists):
+From the PathwayMech repository root, set `CLAW_CHECKOUT` to the verified
+CLAW checkout. Use that checkout's interpreter and source for profile validation:
 
 ```bash
-PYTHONPATH="/Users/marcin/Documents/VIMSS/ontology/KG-Hub/KG-Microbe/culturebotai-claw/src" "/Users/marcin/Documents/VIMSS/ontology/KG-Hub/KG-Microbe/culturebotai-claw/.venv/bin/python" -m kg_microbe_workflows validate --profile "/Users/marcin/Documents/VIMSS/ontology/Mechs/PathwayMech/workflow/mech-workflow.yaml" --parent "/Users/marcin/Documents/VIMSS/ontology/Mechs/PathwayMech/workflow/parent/mech-cycle.yaml" --schema "/Users/marcin/Documents/VIMSS/ontology/Mechs/PathwayMech/workflow/parent/workflow.yaml"
+PYTHONPATH="${CLAW_CHECKOUT:?}/src" "$CLAW_CHECKOUT/.venv/bin/python" \
+  -m kg_microbe_workflows validate --profile workflow/mech-workflow.yaml \
+  --parent workflow/parent/mech-cycle.yaml --schema workflow/parent/workflow.yaml
 ```
 
 After deployment, use the installed reviewed CLAW source path recorded in the
