@@ -20,7 +20,11 @@ from pathlib import Path
 
 STORED = 64 * 1024 * 1024  # accommodate large plain exports
 EXPANDED = 8 * 1024 * 1024  # cumulative per compressed file
-HOME = re.compile(rb"""(?<![\w-])/(Users|home)/([\w.-]+)(?:/[^\s"'<>\\,;:()\[\]{}]*)?""")
+HOME = re.compile(
+    rb"""(?<![\w-])(?:(?P<drive>[A-Za-z]:)[\\/]+(?i:Users)[\\/]+|/(?P<root>Users|home)/)"""
+    rb"""(?P<account>[\w.-]+)"""
+    rb"""(?(drive)(?:[\\/][^\s"'<>,;:()\[\]{}]*)?|(?:/[^\s"'<>\\,;:()\[\]{}]*)?)"""
+)
 EXAMPLES = {b"user", b"username", b"example", b"your_user", b"shared", b"public"}
 UNSUPPORTED = re.compile(r"\.(part(-?\d+)?|z\d\d|zip\.\d+|tar|tgz|bz2|xz|zst|7z|rar|pdf)$", re.I)
 
@@ -32,14 +36,20 @@ def paths(data):
         data = urllib.parse.unquote_to_bytes(data)
         data = data.replace(b"\\/", b"/")
         data = re.sub(rb"\\u00([\da-fA-F]{2})", lambda m: bytes([int(m[1], 16)]), data)
-    if b"/Users/" not in data and b"/home/" not in data:
+    if b"/home/" not in data and b"users" not in data.lower():
         return
     # Omit the remote route only. Query values and neighbouring table
     # fields can carry independent local locators, even without spaces.
     data = re.sub(rb"""(?i)\b(?:https?|ftp|s3)://[^\s<>"'?,;|#()]+""", b" ", data)
     for match in HOME.finditer(data):
-        if match[2].strip(b".") and match[2] != b"runner" and match[2].lower() not in EXAMPLES:
-            yield match[1], match[0]
+        account = match["account"]
+        if not account.strip(b".") or account == b"runner" or account.lower() in EXAMPLES:
+            continue
+        if match["drive"]:
+            # A JSON-escaped backslash and either native separator identify the same path.
+            yield "Windows", re.sub(rb"[\\/]+", b"/", match[0])
+        else:
+            yield "macOS" if match["root"] == b"Users" else "Linux", match[0]
 
 
 def kind(name, data):
@@ -162,7 +172,7 @@ def main():
                 continue
             counts = Counter()
             for (platform, _), count in (after - before).items():
-                counts["macOS" if platform == b"Users" else "Linux"] += count
+                counts[platform] += count
             if counts:
                 print(label, *(f"{key}={value}" for key, value in sorted(counts.items())))
                 failed = True

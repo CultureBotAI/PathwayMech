@@ -180,3 +180,31 @@ def test_remote_route_and_local_fields(repo, row):
         "public": b"",
     }
     assert output == expected[row]
+
+
+@pytest.mark.parametrize("style", ["native", "escaped", "encoded", "forward", "case", "ordinary"])
+def test_windows_profile_forms(repo, style):
+    native = b"Q:\\Users\\" + ACCOUNT + b"\\work\\check"
+    data = {
+        "native": native,
+        "escaped": b'{"path":"' + native.replace(b"\\", b"\\\\") + b'"}',
+        "encoded": native.replace(b"\\", b"%5C").replace(b":", b"%3A"),
+        "forward": native.replace(b"\\", b"/"),
+        "case": native.replace(b"Users", b"uSeRs"),
+        "ordinary": native.replace(b"Users", b"Programs"),
+    }
+    (repo / "trace").write_bytes(data[style])
+    commit(repo)
+    expected = b"" if style == "ordinary" else b'"trace" Windows=1\n'
+    assert check(repo, int(bool(expected)), "HEAD^", "--head", "HEAD") == expected
+
+
+def test_windows_serialization_change_is_not_a_new_locator(repo):
+    value = b"Q:/Users/" + ACCOUNT + b"/old"
+    path = repo / "trace"
+    path.write_bytes(value)
+    commit(repo)
+    path.write_bytes(value.replace(b"/", b"\\\\"))
+    assert not check(repo, 0)
+    path.write_bytes(value.replace(b"/", b"\\").replace(b"old", b"new"))
+    assert check(repo, 1) == b'"trace" Windows=1\n'
