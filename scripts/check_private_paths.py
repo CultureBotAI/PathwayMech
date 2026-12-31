@@ -21,7 +21,7 @@ from pathlib import Path
 STORED = 64 * 1024 * 1024  # accommodate large plain exports
 EXPANDED = 8 * 1024 * 1024  # cumulative per compressed file
 HOME = re.compile(
-    rb"""(?<![\w-])(?:(?P<drive>[A-Za-z]:)[\\/]+(?i:Users)[\\/]+|/(?P<root>Users|home)/)"""
+    rb"""(?<![\w.-])(?:(?P<drive>[A-Za-z]:)[\\/]+(?i:Users)[\\/]+|/(?P<root>Users|home)/)"""
     rb"""(?P<account>[\w.-]+)"""
     rb"""(?(drive)(?:[\\/][^\s"'<>,;:()\[\]{}]*)?|(?:/[^\s"'<>\\,;:()\[\]{}]*)?)"""
 )
@@ -41,6 +41,14 @@ def paths(data):
     # Omit the remote route only. Query values and neighbouring table
     # fields can carry independent local locators, even without spaces.
     data = re.sub(rb"""(?i)\b(?:https?|ftp|s3)://[^\s<>"'?,;|#()]+""", b" ", data)
+    # Only a root-relative web destination is a public route. Preserve file:
+    # URIs, locator parameters and other attributes in the same element.
+    data = re.sub(
+        rb"""(?i)(\]\(\s*<?|<[a-z][^<>]*?\s(?:href|src)\s*=\s*["']?)"""
+        rb"""/(?:Users|home)/[^\s<>"'?,;|#()]+""",
+        rb"\1 ",
+        data,
+    )
     for match in HOME.finditer(data):
         account = match["account"]
         if not account.strip(b".") or account == b"runner" or account.lower() in EXAMPLES:

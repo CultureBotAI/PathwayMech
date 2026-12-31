@@ -208,3 +208,29 @@ def test_windows_serialization_change_is_not_a_new_locator(repo):
     assert not check(repo, 0)
     path.write_bytes(value.replace(b"/", b"\\").replace(b"old", b"new"))
     assert check(repo, 1) == b'"trace" Windows=1\n'
+
+
+@pytest.mark.parametrize("context", ["current", "parent", "markdown", "html", "absolute", "file"])
+def test_relative_and_web_context(repo, context):
+    route = LINUX + b"/readme.md"
+    data = {
+        "current": b"." + route,
+        "parent": b"../.." + route,
+        "markdown": b"[guide](" + route + b")",
+        "html": b'<a href = "' + route + b'">guide</a>',
+        "absolute": b"locator=" + route,
+        "file": b"[local](file://" + route + b")",
+    }
+    (repo / "links").write_bytes(data[context])
+    commit(repo)
+    expected = b'"links" Linux=1\n' if context in {"absolute", "file"} else b""
+    assert check(repo, int(bool(expected)), "HEAD^", "--head", "HEAD") == expected
+
+
+def test_web_route_does_not_hide_other_locators(repo):
+    (repo / "links").write_bytes(
+        b'<a href="' + LINUX + b'/help?locator=' + MAC + b'/db">help</a>\n'
+        b'<img src="file://' + LINUX + b'/avatar">\n'
+        b'assets' + LINUX + b'/readme.md'
+    )
+    assert check(repo, 1) == b'"links" Linux=1 macOS=1\n'
