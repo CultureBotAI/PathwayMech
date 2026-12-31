@@ -263,8 +263,7 @@ def rhea_checks(projection: dict, data: dict) -> list[dict]:
     return results
 
 
-def quote_checks(downloads: Path, record: Path) -> list[dict]:
-    data = yaml.safe_load(record.read_text(encoding="utf-8"))
+def quote_checks(downloads: Path, data: dict) -> list[dict]:
     results = []
     for index, edge in _indexed_edges(data):
         where = f"mechanistic_edges[{index}]"
@@ -306,24 +305,28 @@ def main() -> None:
         parser.error("nothing to check: give --rhea, --record or both")
     if args.record is not None and not args.rhea and args.downloads is None:
         parser.error("--record without --rhea checks only quotes, so it needs --downloads")
+    data = None
+    if args.record is not None:
+        data = yaml.safe_load(args.record.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            raise SystemExit("Record root must be a mapping")
     report: dict = {}
     if args.rhea:
         report["rhea"] = rhea_projection(args.repo / RHEA_RDF)
         report["rhea_mode"] = "projection_only" if args.record is None else "record_reconciliation"
-        if args.record is not None:
-            data = yaml.safe_load(args.record.read_text(encoding="utf-8"))
+        if data is not None:
             try:
                 report["rhea_checks"] = rhea_checks(report["rhea"], data)
             except ValueError as error:
                 raise SystemExit(f"Rhea material check failed: {error}") from None
-    if args.record is not None:
+    if data is not None:
         if args.downloads is None:
             report["quote_mode"] = "skipped_no_downloads"
             print("Quote checks skipped: --downloads was not given.", file=sys.stderr)
         else:
             report["quote_mode"] = "checked"
             try:
-                report["quotes"] = quote_checks(args.downloads, args.record)
+                report["quotes"] = quote_checks(args.downloads, data)
             except ValueError as error:
                 raise SystemExit(f"Quote check failed: {error}") from None
     print(json.dumps(report, indent=1))

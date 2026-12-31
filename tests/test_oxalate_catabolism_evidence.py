@@ -625,6 +625,18 @@ def test_quote_cli_reports_exact_substring(tmp_path, quote, matches):
     }
 
 
+@pytest.mark.parametrize("record", [None, [], "scalar"], ids=["null", "list", "scalar"])
+@pytest.mark.parametrize("mode", ["rhea", "quotes"])
+def test_cli_rejects_non_mapping_record_root(tmp_path, record, mode):
+    if mode == "rhea":
+        result = run_on_record(tmp_path, record, "non-mapping")
+    else:
+        result = run_quote_check(tmp_path, record)
+    assert result.returncode == 1
+    assert result.stdout == ""
+    assert result.stderr.splitlines() == ["Record root must be a mapping"]
+
+
 def test_cli_quote_only_mode_requires_downloads():
     result = run_checker("--record", str(RECORD))
     assert result.returncode == 2
