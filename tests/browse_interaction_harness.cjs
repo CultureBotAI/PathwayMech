@@ -17,6 +17,15 @@ const contentFilters = ['publications', 'protein-grounded', 'reaction-mechanisms
 });
 const group = {querySelectorAll() { return rows; }, hidden: false};
 const elements = Object.fromEntries(['pathway-query','pathway-status','pathway-empty','pathway-search','legacy-grounding'].map(id => [id, element()]));
+// A native select clears its selection when restored to an unknown value.
+const type = elements['pathway-type'] = element();
+const choices = ['', 'biosynthesis', 'degradation'];
+Object.defineProperty(type, 'value', {
+  get() { return choices[this.selectedIndex] || ''; },
+  set(value) { this.selectedIndex = choices.indexOf(value); }
+});
+rows[0].dataset.type = choices[1];
+rows[1].dataset.type = choices[2];
 const ready = [], lifecycle = {};
 global.window = {location: new URL('https://pathway.test/browse.html'),
   addEventListener(name, fn) { lifecycle[name] = fn; }};
@@ -71,4 +80,9 @@ assert.equal(window.location.searchParams.get('grounding'), null);
 lifecycle.pageshow();
 assert(rows.every(row => !row.hidden));
 assert.equal(elements['legacy-grounding'].hidden, true);
+window.location.search = '?type=biosynthesis'; lifecycle.pageshow();
+assert.deepEqual(rows.map(row => row.hidden), [false, true]);
+window.location.search = '?type=100+mechanistic+edges'; lifecycle.pageshow();
+assert.equal(type.selectedIndex, 0, 'An obsolete count must select All pathway classes');
+assert(rows.every(row => !row.hidden));
 console.log('Literal locale-independent search and reset passed');
