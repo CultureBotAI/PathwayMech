@@ -3,6 +3,7 @@
 Run at the repository root with --base and optionally --head. Without --head,
 include nonignored new files. Inspect text, gzip and ZIP. Unreadable parts warn.
 Exit 1 for increased counts and 2 for Git or argument errors.
+Ignore only the runner/work and username/repo checkouts under home prefixes.
 Same-count replacements, nested escapes and unreadable content can hide paths.
 A dot or two letters before /home also hide it, including multi-letter options.
 Users is case-sensitive and can count inside relative paths or web addresses.
@@ -33,6 +34,15 @@ ACCOUNT = rb"(?=[.-]*[\w\x80-\xff])"
 USERS = re.compile(rb"[\\/]Users[\\/]+" + ACCOUNT)
 HOME = re.compile(rb"(?<![A-Za-z]{2})(?<!\.)/home/" + ACCOUNT)
 WEB = re.compile(rb"""(?i:https?://)[^\s"'<>?,;|#()]+""")
+# A partly escaped separator must also exempt the raw prefix. A Unicode escape
+# for a suffix (for example, a dot) does not start a new directory.
+SEP = rb"(?:/|\\(?!u[\da-fA-F]{4})|(?:%|\\u00)(?:2[fF]|5[cC]))"
+CHECKOUT = re.compile(
+    rb"""(?P<opening>["'](?:[A-Za-z]:\\?|file://)?)?"""
+    rb"(?:/home/|[\\/]Users[\\/]+)"
+    rb"(?:runner" + SEP + rb"+work|username" + SEP + rb"+repo)"
+    rb"""(?=$|["'?\x00]|""" + SEP + rb"""|(?P<delimiter>[\s<>,;:|()\[\]{}]))"""
+)
 # Preserve a native separator before an account starting with a JSON escape letter.
 ESCAPE = re.compile(rb'(?:%[\da-fA-F]{2})+|\\["\\/]|(?<![\\/]Users)\\(?:[bfnrt]|u[\da-fA-F]{4})')
 
@@ -43,6 +53,19 @@ def decode(match):
     return json.loads(b'"' + match[0] + b'"').encode("utf-8", "surrogatepass")
 
 
+def without_checkouts(data):
+    if b"runner" not in data and b"username" not in data:
+        return data
+
+    def mask(match):
+        # In a quoted path, a space or comma can belong to the directory name.
+        if match["opening"] and match["delimiter"]:
+            return match[0]
+        return (match["opening"] or b"") + b"checkout"
+
+    return CHECKOUT.sub(mask, data)
+
+
 def count(data):
     def prefixes(text):
         total = sum(1 for _ in USERS.finditer(text)) if b"Users" in text else 0
@@ -50,11 +73,13 @@ def count(data):
             total += sum(1 for _ in HOME.finditer(WEB.sub(b" ", text)))
         return total
 
+    # Mask native paths before JSON decoding can turn the Windows \repo into a CR.
+    data = without_checkouts(data)
     raw = prefixes(data)
     if b"%" not in data and b"\\" not in data:
         return raw
     # A single pass never reinterprets its own output. Avoid counting plain text twice.
-    return max(raw, prefixes(ESCAPE.sub(decode, data)))
+    return max(raw, prefixes(without_checkouts(ESCAPE.sub(decode, data))))
 
 
 def kind(name, data):

@@ -105,10 +105,15 @@ def test_public_links_ci_and_examples(repo):
         b"file:///home/runner/work/project\n/Users/runner/work/project\n"
         b"/home/<account>/doc /Users/username/repo <home>/work\n"
         b"https://example.invalid" + LINUX + b"/page\n"
+    )
+    assert not check(repo, 0)
+
+
+def test_encoded_users_web_route_counts(repo):
+    (repo / "notes").write_bytes(
         b"https%3A%2F%2Fexample.invalid%2FUsers%2F" + ACCOUNT + b"/repo"
     )
-    # Runner and example names count, as does the encoded Users web route.
-    assert check(repo, 1) == increase("notes", 0, 4)
+    assert check(repo, 1) == increase("notes")
 
 
 def test_compressed_deltas_and_zip_names(repo):
@@ -367,7 +372,7 @@ MIXED = MAC.replace(b"Users", b"uSeRS")
     (b"cc -isystem" + MAC + b"/include", 1),
     (b"-L" + WIN + b"\\lib", 1),
     (b"relative-I" + MAC, 1),
-    (b"file://" + LINUX.replace(ACCOUNT, b"runner") + b"/work/project", 1),
+    (b"file://" + LINUX.replace(ACCOUNT, b"runner") + b"/work/project", 0),
     (LINUX.replace(ACCOUNT, b"runner") + b"/notes", 1),
     (MAC.replace(ACCOUNT, b"username") + b"/Documents", 1),
     (MAC.replace(ACCOUNT, b"example") + b"/private", 1),
