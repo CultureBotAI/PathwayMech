@@ -2347,9 +2347,21 @@ aria-label="2D ESM-2 sequence embedding scatter plot"></canvas>
     return _page("PathwayMech sequence embedding map (ESM-2 pLM)", body)
 
 
-def _reference_url(identifier: str) -> str | None:
-    """Resolve only citation namespaces with a known public source route."""
+def _reference_url(identifier: str, url: str | None = None) -> str | None:
+    """Resolve citation links while preserving valid explicit source routes."""
     prefix, _, local_id = identifier.partition(":")
+    if url:
+        if (prefix == "PathBank" and re.fullmatch(r"SMP[0-9]+", local_id)
+                and url == f"https://pathbank.org/pathways/{local_id}"):
+            return f"https://pathbank.org/view/{local_id}"
+        # The cited GO snapshot has no public archive at that date. Link the term.
+        if (re.fullmatch(r"GO:[0-9]{7}", identifier) and url ==
+                "http://purl.obolibrary.org/obo/go/releases/2026-07-26/extensions/go-plus.ofn"):
+            return f"https://www.ebi.ac.uk/QuickGO/term/{identifier}"
+        ecocyc_query = "https://bf2i-artsymbiocyc.insa-lyon.fr/getxml?id=ECOLI:"
+        if prefix == "EcoCyc" and "+" in local_id and url == ecocyc_query + local_id:
+            return ecocyc_query + quote(local_id, safe="")
+        return url
     if prefix == "PMID" and re.fullmatch(r"[0-9]+", local_id):
         return f"https://pubmed.ncbi.nlm.nih.gov/{local_id}/"
     if prefix == "DOI" and re.fullmatch(r"10\.[^/\s]+/.*\S.*", local_id):
@@ -2476,7 +2488,7 @@ def _record_page(record: object, source_path: str | None = None,
         details = " — ".join(label_html(ref[field])
                              for field in ("title", "citation") if ref.get(field))
         identifier = html.escape(ref["id"])
-        source_url = ref.get("url") or _reference_url(ref["id"])
+        source_url = _reference_url(ref["id"], ref.get("url"))
         if ref.get("source_version"):
             details += f" (source version: {html.escape(ref['source_version'])})"
         reference = (f'<a href="{html.escape(source_url)}">{identifier}</a>'
