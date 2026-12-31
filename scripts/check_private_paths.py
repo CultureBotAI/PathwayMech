@@ -21,11 +21,11 @@ from pathlib import Path
 STORED = 64 * 1024 * 1024  # accommodate large plain exports
 EXPANDED = 8 * 1024 * 1024  # cumulative per compressed file
 HOME = re.compile(
-    rb"""(?<![\w.-])(?:(?P<drive>[A-Za-z]:)[\\/]+(?i:Users)[\\/]+|/(?P<root>Users|home)/)"""
-    rb"""(?P<account>[\w.-]+)"""
-    rb"""(?(drive)(?:[\\/][^\s"'<>,;:()\[\]{}]*)?|(?:/[^\s"'<>\\,;:()\[\]{}]*)?)"""
+    r"""(?<![\w.-])(?:(?P<drive>[A-Za-z]:)[\\/]+(?i:Users)[\\/]+|/(?P<root>Users|home)/)"""
+    r"""(?P<account>[\w.-](?:[\w.-]|[^\x00-\x7f\s])*)"""
+    r"""(?(drive)(?:[\\/][^\s"'<>,;:()\[\]{}]*)?|(?:/[^\s"'<>\\,;:()\[\]{}]*)?)"""
 )
-EXAMPLES = {b"user", b"username", b"example", b"your_user", b"shared", b"public"}
+EXAMPLES = {"user", "username", "example", "your_user", "shared", "public"}
 UNSUPPORTED = re.compile(r"\.(part(-?\d+)?|z\d\d|zip\.\d+|tar|tgz|bz2|xz|zst|7z|rar|pdf)$", re.I)
 
 
@@ -49,15 +49,17 @@ def paths(data):
         rb"\1 ",
         data,
     )
-    for match in HOME.finditer(data):
+    # Decode after unescaping. Surrogate escapes keep malformed bytes distinct
+    # without dropping valid profiles elsewhere in the same file.
+    for match in HOME.finditer(data.decode("utf-8", errors="surrogateescape")):
         account = match["account"]
-        if not account.strip(b".") or account == b"runner" or account.lower() in EXAMPLES:
+        if not account.strip(".") or account == "runner" or account.lower() in EXAMPLES:
             continue
         if match["drive"]:
             # A JSON-escaped backslash and either native separator identify the same path.
-            yield "Windows", re.sub(rb"[\\/]+", b"/", match[0])
+            yield "Windows", re.sub(r"[\\/]+", "/", match[0])
         else:
-            yield "macOS" if match["root"] == b"Users" else "Linux", match[0]
+            yield "macOS" if match["root"] == "Users" else "Linux", match[0]
 
 
 def kind(name, data):

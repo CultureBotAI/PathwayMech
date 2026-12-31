@@ -234,3 +234,25 @@ def test_web_route_does_not_hide_other_locators(repo):
         b'assets' + LINUX + b'/readme.md'
     )
     assert check(repo, 1) == b'"links" Linux=1 macOS=1\n'
+
+
+@pytest.mark.parametrize("prefix,platform", [
+    (b"/Users/", b"macOS"), (b"/home/", b"Linux"), (b"Q:\\Users\\", b"Windows"),
+])
+def test_unicode_profile_and_malformed_neighbor(repo, prefix, platform):
+    login = "試験".encode()
+    (repo / "trace").write_bytes(b"\xff\n" + prefix + login + b"/work\n\x80")
+    commit(repo)
+    expected = b'"trace" ' + platform + b"=1\n"
+    assert check(repo, 1, "HEAD^", "--head", "HEAD") == expected
+
+
+def test_distinct_unicode_account_tails_are_not_collapsed(repo):
+    trace = repo / "trace"
+    prefix = b"/home/" + ACCOUNT
+    trace.write_bytes(prefix + "試験".encode() + b"/work")
+    commit(repo)
+    trace.write_bytes(prefix + "試作".encode() + b"/work")
+    assert check(repo, 1) == b'"trace" Linux=1\n'
+    trace.write_bytes(b"unrelated \xff bytes")
+    assert not check(repo, 0)
