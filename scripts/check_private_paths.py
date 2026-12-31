@@ -2,12 +2,14 @@
 
 Run from the repository root. With no --head, include nonignored untracked files.
 Exit 1 for additions, 2 for Git errors. Uninspectable files produce warnings.
+A future site page under home/ would need its own explicit exception.
 """
 
 import argparse
 import gzip
 import io
 import json
+import lzma
 import os
 import re
 import subprocess
@@ -20,46 +22,41 @@ from pathlib import Path
 
 STORED = 64 * 1024 * 1024  # accommodate large plain exports
 EXPANDED = 8 * 1024 * 1024  # cumulative per compressed file
+READ_ERRORS = (OSError, EOFError, ValueError, RuntimeError, zipfile.BadZipFile,
+               zlib.error, lzma.LZMAError)
 HOME = re.compile(
-    r"""(?<![\w-])(?:(?P<drive>[A-Za-z]:)[\\/]+(?i:Users)[\\/]+|/(?P<root>Users|home)/)"""
+    r"(?:(?<![\w-])|(?<=(?i:file://localhost)))"
+    r"""(?:(?P<drive>[A-Za-z]:)[\\/]+(?i:Users)[\\/]+|/(?P<root>Users|home)/)"""
     r"""(?P<account>[\w.-](?:[\w.-]|[^\x00-\x7f\s])*)"""
-    r"""(?(drive)(?:[\\/][^\s"'<>,;:()\[\]{}]*)?|(?:/[^\s"'<>\\,;:()\[\]{}]*)?)"""
+    r"""(?(drive)(?:[\\/][^\s"'<>,;:()\[\]{}]*)?|(?:/[^\s"'<>\\?,;:()\[\]{}]*)?)"""
 )
 EXAMPLES = {"user", "username", "example", "your_user", "shared", "public"}
 UNSUPPORTED = re.compile(r"\.(part(-?\d+)?|z\d\d|zip\.\d+|tar|tgz|bz2|xz|zst|7z|rar|pdf)$", re.I)
 
 
-def paths(data, routes=()):
+def decode_escape(match):
+    # Leave doubled backslashes intact. Decode adjacent escapes together for surrogate pairs.
+    if match[0] == rb"\\":
+        return match[0]
+    return json.loads(b'"' + match[0] + b'"').encode("utf-8", "surrogatepass")
+
+
+def paths(data):
     for _ in range(3):
-        if b"%" not in data and b"\\/" not in data and b"\\u00" not in data:
+        if b"%" not in data and b"\\/" not in data and b"\\u" not in data:
             break
-        data = urllib.parse.unquote_to_bytes(data)
-        data = data.replace(b"\\/", b"/")
-        data = re.sub(rb"\\u00([\da-fA-F]{2})", lambda m: bytes([int(m[1], 16)]), data)
+        data = urllib.parse.unquote_to_bytes(data).replace(b"\\/", b"/")
+        if b"\\u" in data:
+            data = re.sub(rb"\\\\|(?:\\u[\da-fA-F]{4})+", decode_escape, data)
     if b"/home/" not in data and b"users" not in data.lower():
         return
     # Omit the remote route only. Query values and neighbouring table
     # fields can carry independent local locators, even without spaces.
     data = re.sub(rb"""(?i)\b(?:https?|ftp|s3)://[^\s<>"'?,;|#()]+""", b" ", data)
-    # Only exempt an exact link to a page in this revision. A report can
-    # itself link to a private file. Keep query strings and file URIs visible.
-    if routes and b"/home/" in data:
-        data = re.sub(
-            rb"""(?i)(\]\(\s*<?|<[a-z][^<>]*?\s(?:href|src)\s*=\s*["']?)"""
-            rb"""(/home/[^\s<>"'?#)]+)(?=[\s<>"'?#)])""",
-            lambda m: m[1] + b" " if m[2] in routes else m[0],
-            data,
-        )
     # Decode after unescaping. Surrogate escapes keep malformed bytes distinct
     # without dropping valid profiles elsewhere in the same file.
     text = data.decode("utf-8", errors="surrogateescape")
     for match in HOME.finditer(text):
-        # A dot component can introduce a relative home/ documentation path.
-        # A Users/ profile after dots still discloses the account.
-        if match["root"] == "home":
-            prefix = text[max(0, match.start() - 3):match.start()]
-            if re.search(r"(?<![\w.-])\.{1,2}\Z", prefix):
-                continue
         account = match["account"]
         if not account.strip(".") or account == "runner" or account.lower() in EXAMPLES:
             continue
@@ -80,38 +77,42 @@ def kind(name, data):
     return "unknown" if b"\0" in data else "text"
 
 
-def inspect(name, data, routes=()):
+def inspect(name, data):
     found = Counter()
     if data is None or len(data) > STORED:
         return found, True
     format_ = kind(name, data)
     try:
         if format_ == "text":
-            found.update(paths(data, routes))
+            found.update(paths(data))
             return found, False
         if format_ == "gzip":
             with gzip.GzipFile(fileobj=io.BytesIO(data)) as stream:
                 body = stream.read(EXPANDED + 1)
             if len(body) <= EXPANDED and kind("", body) == "text":
-                return Counter(paths(body, routes)), False
+                return Counter(paths(body)), False
         if format_ == "zip":
             remaining, skipped = EXPANDED, False
             with zipfile.ZipFile(io.BytesIO(data)) as archive:
-                found.update(paths(archive.comment, routes))
+                found.update(paths(archive.comment))
                 for member in archive.infolist():
-                    found.update(paths(member.filename.encode(), routes))
-                    found.update(paths(member.comment, routes))
+                    found.update(paths(member.filename.encode()))
+                    found.update(paths(member.comment))
                     if member.file_size > remaining or member.flag_bits & 1:
                         skipped = True
                         continue
                     remaining -= member.file_size
-                    body = archive.read(member)
+                    try:
+                        body = archive.read(member)
+                    except READ_ERRORS:
+                        skipped = True
+                        continue
                     if kind(member.filename, body) != "text":
                         skipped = True
                     else:
-                        found.update(paths(body, routes))
+                        found.update(paths(body))
             return found, skipped
-    except (OSError, EOFError, ValueError, RuntimeError, zipfile.BadZipFile, zlib.error):
+    except READ_ERRORS:
         pass
     return found, True
 
@@ -122,28 +123,6 @@ def git(*args):
 
 def revision(ref):
     return git("rev-parse", "--verify", "--end-of-options", ref + "^{commit}").strip()
-
-
-def site_routes(ref):
-    """Only exact regular Git paths under home/ can explain a root-relative site link."""
-    entries = (git("ls-tree", "-rz", revision(ref), "--", "home") if ref is not None
-               else git("ls-files", "--stage", "-z", "--", "home"))
-    routes = set()
-    for entry in entries.split(b"\0")[:-1]:
-        header, name = entry.split(b"\t", 1)
-        if header.split()[0] not in {b"100644", b"100755"} or not name.startswith(b"home/"):
-            continue
-        if ref is None:
-            path = Path(os.fsdecode(name))
-            if (not header.endswith(b" 0") or not path.is_file()
-                    or any(p.is_symlink() for p in (path, *path.parents))):
-                continue
-        route = b"/" + name
-        routes.add(route)
-        if route.endswith(b"/index.html"):
-            directory = route.removesuffix(b"index.html")
-            routes.update((directory, directory[:-1]))
-    return routes
 
 
 def changes(base, head):
@@ -199,15 +178,12 @@ def main():
     failed = False
     if git("rev-parse", "--show-prefix").strip():
         raise ValueError
-    before_routes = site_routes(args.base)
-    after_routes = site_routes(args.head)
     with subprocess.Popen(["git", "cat-file", "--batch-command"], stdin=subprocess.PIPE,
                           stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as process:
         for name, source, old, new in changes(args.base, args.head):
             data = working_file(name) if new is None else blob(process, new)
-            after, skipped = inspect(name, data, after_routes)
-            before, incomplete = (inspect(source, blob(process, old), before_routes)
-                                  if old else (Counter(), False))
+            after, skipped = inspect(name, data)
+            before, incomplete = inspect(source, blob(process, old)) if old else (Counter(), False)
             label = json.dumps(name)
             if skipped or incomplete:
                 print(label, "not inspected")

@@ -2,6 +2,7 @@
 
 import gzip
 import io
+import json
 import subprocess
 import sys
 import zipfile
@@ -210,37 +211,16 @@ def test_windows_serialization_change_is_not_a_new_locator(repo):
     assert check(repo, 1) == b'"trace" Windows=1\n'
 
 
-@pytest.mark.parametrize("context", ["current", "parent", "markdown", "html", "absolute", "file"])
-def test_relative_and_web_context(repo, context):
-    route = LINUX + b"/readme.md"
-    folder = repo / "home" / ACCOUNT.decode()
-    folder.mkdir(parents=True)
-    (folder / "readme.md").write_text("page")
-    data = {
-        "current": b"." + route,
-        "parent": b"../.." + route,
-        "markdown": b"[guide](" + route + b")",
-        "html": b'<a href = "' + route + b'">guide</a>',
-        "absolute": b"locator=" + route,
-        "file": b"[local](file://" + route + b")",
-    }
-    (repo / "links").write_bytes(data[context])
-    commit(repo)
-    expected = b'"links" Linux=1\n' if context in {"absolute", "file"} else b""
-    assert check(repo, int(bool(expected)), "HEAD^", "--head", "HEAD") == expected
-
-
-def test_web_route_does_not_hide_other_locators(repo):
+def test_site_link_and_adjacent_locators_all_count(repo):
     folder = repo / "home" / ACCOUNT.decode()
     folder.mkdir(parents=True)
     (folder / "help").write_text("page")
     commit(repo)
     (repo / "links").write_bytes(
         b'<a href="' + LINUX + b'/help?locator=' + MAC + b'/db">help</a>\n'
-        b'<img src="file://' + LINUX + b'/avatar">\n'
-        b'assets' + LINUX + b'/readme.md'
+        b'<img src="file://' + LINUX + b'/avatar">'
     )
-    assert check(repo, 1) == b'"links" Linux=1 macOS=1\n'
+    assert check(repo, 1) == b'"links" Linux=2 macOS=1\n'
 
 
 @pytest.mark.parametrize("prefix,platform", [
@@ -265,63 +245,77 @@ def test_distinct_unicode_account_tails_are_not_collapsed(repo):
     assert not check(repo, 0)
 
 
-@pytest.mark.parametrize("context,platform", [
-    ("mac_markdown", b"macOS"), ("linux_markdown", b"Linux"),
-    ("mac_html", b"macOS"), ("linux_html", b"Linux"),
-    ("mac_dots", b"macOS"), ("mac_current", b"macOS"),
-    ("linux_current", b""), ("linux_parent", b""),
-])
-def test_local_link_or_relative_locator(repo, context, platform):
-    # Even a matching spelling in the repository cannot excuse a Mac home.
-    folder = repo / "Users" / ACCOUNT.decode()
+@pytest.mark.parametrize("root,platform", [("home", b"Linux"), ("Users", b"macOS")])
+def test_local_links_are_independent_of_site_files(repo, root, platform):
+    folder = repo / root / ACCOUNT.decode()
     folder.mkdir(parents=True)
-    (folder / "x").write_text("fixture")
-    line = {
-        "mac_markdown": b"[evidence](" + MAC + b"/x)",
-        "linux_markdown": b"[evidence](" + LINUX + b"/x)",
-        "mac_html": b'<a href="' + MAC + b'/x">file</a>',
-        "linux_html": b'<a href="' + LINUX + b'/x">file</a>',
-        "mac_dots": b"../../.." + MAC + b"/x",
-        "mac_current": b"." + MAC + b"/x",
-        "linux_current": b"." + LINUX + b"/x",
-        "linux_parent": b".." + LINUX + b"/x",
-    }
-    (repo / "report.md").write_bytes(line[context])
+    (folder / "index.html").write_text("page")
+    route = b"/" + root.encode() + b"/" + ACCOUNT + b"/"
+    (repo / "report.md").write_bytes(b"\n".join([
+        b"[page](" + route + b")",
+        b'<a href="' + route + b'index.html">file</a>',
+        b"." + route,
+        b".." + route,
+        b"../../.." + route,
+        b"[local](file:///var/.." + route + b"file)",
+        b'<a href="file:///var/%2e%2e' + route + b'file">file</a>',
+    ]))
+    expected = b'"report.md" ' + platform + b"=7\n"
+    git(repo, "add", root)
+    assert check(repo, 1) == expected
     commit(repo)
-    expected = b'"report.md" ' + platform + b"=1\n" if platform else b""
-    assert check(repo, int(bool(platform)), "HEAD^", "--head", "HEAD") == expected
+    assert check(repo, 1, "HEAD^", "--head", "HEAD") == expected
 
 
-def test_only_exact_home_routes_in_the_compared_tree_are_exempt(repo):
-    folder = repo / "home" / ACCOUNT.decode()
-    folder.mkdir(parents=True)
-    page = folder / "index.html"
-    page.write_text("site")
+def test_localhost_file_authority_matches_empty_authority(repo):
+    trace = repo / "trace"
+    trace.write_bytes(b"file://" + MAC + b"/old")
     commit(repo)
-    good = b"[site](" + LINUX + b"/#start)"
-    missing = b'<a href="' + LINUX + b'/absent.html">missing</a>'
-    (repo / "links").write_bytes(good + b"\n" + good + b"\n" + missing)
-    commit(repo)
-    # A later commit or local checkout cannot supply the missing target.
-    (folder / "absent.html").write_text("later")
-    page.unlink()
-    commit(repo)
-    assert check(repo, 1, "HEAD~2", "--head", "HEAD^") == b'"links" Linux=1\n'
-    assert check(repo, 1, "HEAD~2", "--head", "HEAD") == b'"links" Linux=2\n'
-
-
-def test_worktree_link_needs_a_tracked_regular_page(repo):
-    folder = repo / "home" / ACCOUNT.decode()
-    folder.mkdir(parents=True)
-    page = folder / "guide.html"
-    page.write_text("local only")
-    (repo / "links").write_bytes(b"[guide](" + LINUX + b"/guide.html)")
-    assert check(repo, 1) == b'"links" Linux=1\n'
-    git(repo, "add", "home")
+    trace.write_bytes(b"file://localhost" + MAC + b"/old")
     assert not check(repo, 0)
-    page.unlink()
-    page.symlink_to("../../receipt")
-    assert check(repo, 1) == b'"links" Linux=1\n'
-    git(repo, "add", "home")
+    trace.write_bytes(b"file://localhost" + MAC + b"/new\nfile://localhost" + LINUX)
+    assert check(repo, 1) == b'"trace" Linux=1 macOS=1\n'
+
+
+@pytest.mark.parametrize("root,platform", [("home", b"Linux"), ("Users", b"macOS")])
+@pytest.mark.parametrize("account,leaf,changed", [
+    (ACCOUNT.decode(), "測", "試"),
+    ("試験", "測", "試"),
+    (ACCOUNT.decode(), "𐐀", "𐐁"),
+])
+def test_json_unicode_escapes_compare_complete_paths(repo, root, platform, account, leaf, changed):
+    path = repo / "trace"
+    value = {"where": "/".join(("", root, account, f"report-{leaf}.txt"))}
+    path.write_text(json.dumps(value))
     commit(repo)
-    assert check(repo, 1, "HEAD^", "--head", "HEAD") == b'"links" Linux=1\n'
+    value["where"] = value["where"].replace(leaf, changed)
+    path.write_text(json.dumps(value))
+    commit(repo)
+    assert check(repo, 1, "HEAD^", "--head", "HEAD") == b'"trace" ' + platform + b"=1\n"
+    path.write_text(json.dumps(value, ensure_ascii=False), encoding="utf-8")
+    assert not check(repo, 0)
+
+
+def test_json_escaped_backslash_is_not_a_unicode_escape(repo):
+    prefix = "Q:\\Users\\" + ACCOUNT.decode()
+    path = repo / "trace"
+    path.write_text(json.dumps(prefix + r"\u0061"))
+    commit(repo)
+    path.write_text(json.dumps(prefix + r"\a"))
+    assert check(repo, 1) == b'"trace" Windows=1\n'
+
+
+@pytest.mark.parametrize("compression", [
+    zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED, zipfile.ZIP_BZIP2, zipfile.ZIP_LZMA,
+])
+def test_bad_zip_member_warns_and_later_member_is_checked(repo, compression):
+    stream = io.BytesIO()
+    with zipfile.ZipFile(stream, "w", compression) as z:
+        z.writestr("broken", b"first member")
+        z.writestr("readable", LINUX + b"/work")
+    data = bytearray(stream.getvalue())
+    # Damage the first member's data, past the four-byte ZIP LZMA prefix if present.
+    start = data.index(b"broken") + len(b"broken")
+    data[start + (4 if compression == zipfile.ZIP_LZMA else 0)] = 0xFF
+    (repo / "partial.zip").write_bytes(data)
+    assert check(repo, 1) == b'"partial.zip" not inspected\n"partial.zip" Linux=1\n'
