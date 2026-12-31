@@ -600,6 +600,21 @@ def test_cli_reports_non_mapping_declaration_row_in_one_line(tmp_path, field, ki
     assert_fails_in_one_line(result, f"A {kind} declaration has no string id")
 
 
+@pytest.mark.parametrize("declaration_id", [
+    "", "   ", " " + FIXTURE_REACTION, FIXTURE_REACTION + "\t",
+], ids=["empty", "blank", "leading", "trailing"])
+@pytest.mark.parametrize("field", ["references", "reactions"])
+def test_rejects_blank_or_padded_declarations_before_indexing(field, declaration_id):
+    projection, record = inputs()
+    genuine = only(record[field], "id", FIXTURE_REACTION)
+    conflict = {"source_sha256": "0" * 64} if field == "references" else {
+        "direction": "right_to_left"}
+    record[field].insert(0, {**genuine, **conflict, "id": declaration_id})
+    with pytest.raises(ValueError) as caught:
+        check(projection, record)
+    assert str(caught.value) == f"{field}[0]: id must not be blank or padded with whitespace"
+
+
 def test_cli_projection_only_does_not_require_downloads():
     result = run_checker("--rhea")
     assert result.returncode == 0, result.stderr

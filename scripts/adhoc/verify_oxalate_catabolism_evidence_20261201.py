@@ -124,9 +124,11 @@ def _unique_rhea_rows(data: dict, field: str, kind: str) -> dict:
     # A null or integer value is not iterable and would escape main() as a TypeError (#864).
     _require(isinstance(rows, list), f"{field} must be a list")
     indexed: dict = {}
-    for row in rows:
+    for index, row in enumerate(rows):
         row_id = row.get("id") if isinstance(row, dict) else None
         _require(isinstance(row_id, str), f"A {kind} declaration has no string id")
+        _require(row_id and row_id == row_id.strip(),
+                 f"{field}[{index}]: id must not be blank or padded with whitespace")
         if row_id.startswith("RHEA:"):
             _require(row_id not in indexed, f"Duplicate Rhea {kind} declaration: {row_id}")
             indexed[row_id] = row
