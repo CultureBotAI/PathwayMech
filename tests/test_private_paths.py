@@ -213,6 +213,9 @@ def test_windows_serialization_change_is_not_a_new_locator(repo):
 @pytest.mark.parametrize("context", ["current", "parent", "markdown", "html", "absolute", "file"])
 def test_relative_and_web_context(repo, context):
     route = LINUX + b"/readme.md"
+    folder = repo / "home" / ACCOUNT.decode()
+    folder.mkdir(parents=True)
+    (folder / "readme.md").write_text("page")
     data = {
         "current": b"." + route,
         "parent": b"../.." + route,
@@ -228,6 +231,10 @@ def test_relative_and_web_context(repo, context):
 
 
 def test_web_route_does_not_hide_other_locators(repo):
+    folder = repo / "home" / ACCOUNT.decode()
+    folder.mkdir(parents=True)
+    (folder / "help").write_text("page")
+    commit(repo)
     (repo / "links").write_bytes(
         b'<a href="' + LINUX + b'/help?locator=' + MAC + b'/db">help</a>\n'
         b'<img src="file://' + LINUX + b'/avatar">\n'
@@ -256,3 +263,65 @@ def test_distinct_unicode_account_tails_are_not_collapsed(repo):
     assert check(repo, 1) == b'"trace" Linux=1\n'
     trace.write_bytes(b"unrelated \xff bytes")
     assert not check(repo, 0)
+
+
+@pytest.mark.parametrize("context,platform", [
+    ("mac_markdown", b"macOS"), ("linux_markdown", b"Linux"),
+    ("mac_html", b"macOS"), ("linux_html", b"Linux"),
+    ("mac_dots", b"macOS"), ("mac_current", b"macOS"),
+    ("linux_current", b""), ("linux_parent", b""),
+])
+def test_local_link_or_relative_locator(repo, context, platform):
+    # Even a matching spelling in the repository cannot excuse a Mac home.
+    folder = repo / "Users" / ACCOUNT.decode()
+    folder.mkdir(parents=True)
+    (folder / "x").write_text("fixture")
+    line = {
+        "mac_markdown": b"[evidence](" + MAC + b"/x)",
+        "linux_markdown": b"[evidence](" + LINUX + b"/x)",
+        "mac_html": b'<a href="' + MAC + b'/x">file</a>',
+        "linux_html": b'<a href="' + LINUX + b'/x">file</a>',
+        "mac_dots": b"../../.." + MAC + b"/x",
+        "mac_current": b"." + MAC + b"/x",
+        "linux_current": b"." + LINUX + b"/x",
+        "linux_parent": b".." + LINUX + b"/x",
+    }
+    (repo / "report.md").write_bytes(line[context])
+    commit(repo)
+    expected = b'"report.md" ' + platform + b"=1\n" if platform else b""
+    assert check(repo, int(bool(platform)), "HEAD^", "--head", "HEAD") == expected
+
+
+def test_only_exact_home_routes_in_the_compared_tree_are_exempt(repo):
+    folder = repo / "home" / ACCOUNT.decode()
+    folder.mkdir(parents=True)
+    page = folder / "index.html"
+    page.write_text("site")
+    commit(repo)
+    good = b"[site](" + LINUX + b"/#start)"
+    missing = b'<a href="' + LINUX + b'/absent.html">missing</a>'
+    (repo / "links").write_bytes(good + b"\n" + good + b"\n" + missing)
+    commit(repo)
+    # A later commit or local checkout cannot supply the missing target.
+    (folder / "absent.html").write_text("later")
+    page.unlink()
+    commit(repo)
+    assert check(repo, 1, "HEAD~2", "--head", "HEAD^") == b'"links" Linux=1\n'
+    assert check(repo, 1, "HEAD~2", "--head", "HEAD") == b'"links" Linux=2\n'
+
+
+def test_worktree_link_needs_a_tracked_regular_page(repo):
+    folder = repo / "home" / ACCOUNT.decode()
+    folder.mkdir(parents=True)
+    page = folder / "guide.html"
+    page.write_text("local only")
+    (repo / "links").write_bytes(b"[guide](" + LINUX + b"/guide.html)")
+    assert check(repo, 1) == b'"links" Linux=1\n'
+    git(repo, "add", "home")
+    assert not check(repo, 0)
+    page.unlink()
+    page.symlink_to("../../receipt")
+    assert check(repo, 1) == b'"links" Linux=1\n'
+    git(repo, "add", "home")
+    commit(repo)
+    assert check(repo, 1, "HEAD^", "--head", "HEAD") == b'"links" Linux=1\n'
