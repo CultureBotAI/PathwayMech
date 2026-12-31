@@ -7,6 +7,7 @@ import subprocess
 import sys
 import zipfile
 from pathlib import Path
+from urllib.parse import quote_from_bytes
 
 import pytest
 
@@ -262,8 +263,10 @@ def test_local_links_are_independent_of_site_files(repo, root, platform):
         b"[local](file:///var/.." + route + b"file)",
         b'<a href="file:///var/%2e%2e' + route + b'file">file</a>',
     ]))
-    # Four absolute locators remain. The three dot-relative paths are documentation.
-    expected = b'"report.md" ' + platform + b"=4\n"
+    # The current reader excludes the three relative references. The earlier
+    # reader reports them, so the conservative gate retains all seven.
+    assert len(list(paths((repo / "report.md").read_bytes()))) == 4
+    expected = b'"report.md" ' + platform + b"=7\n"
     git(repo, "add", root)
     assert check(repo, 1) == expected
     commit(repo)
@@ -372,15 +375,18 @@ def test_personal_locator_policy(value, platform):
     assert [kind for kind, _ in paths(value)] == ([] if platform is None else [platform])
 
 
-def test_root_case_only_is_immaterial_but_profile_and_filename_case_survive(repo):
+def test_case_changes_are_compared_independently(repo):
     log = repo / "log"
     log.write_bytes(MIXED + b"/Data\n" + MAC.lower() + b"/Data")
     expected = b'"log" macOS=2\n'
     assert check(repo, 1) == expected
     commit(repo)
     assert check(repo, 1, "HEAD^", "--head", "HEAD") == expected
+    # Only the earlier reader sees the change back to its exact root spelling.
+    previous = list(paths(log.read_bytes()))
     log.write_bytes((MAC + b"/Data\n") * 2)
-    assert not check(repo, 0)
+    assert list(paths(log.read_bytes())) == previous
+    assert check(repo, 1) == expected
     log.write_bytes(MAC.upper() + b"/Data\n" + MAC + b"/data")
     assert check(repo, 1) == expected
 
@@ -393,14 +399,17 @@ def test_one_key_per_serialized_occurrence(repo, root, platform):
     literal = json.dumps(value, ensure_ascii=False)
     escaped = json.dumps(value)
     one = f'"log" {platform}=1\n'.encode()
-    two = f'"log" {platform}=2\n'.encode()
+    # Keep the single-key invariant for the current reader. The earlier
+    # reader sees both a truncated and a full key per escaped occurrence.
     log.write_text(escaped + "\n" + escaped, encoding="utf-8")
-    assert check(repo, 1) == two
+    assert list(paths(log.read_bytes())) == 2 * list(paths(literal.encode()))
+    assert check(repo, 1) == f'"log" {platform}=4\n'.encode()
     log.write_text(literal, encoding="utf-8")
     commit(repo)
     log.write_text(escaped, encoding="utf-8")
     commit(repo)
-    assert not check(repo, 0, "HEAD^", "--head", "HEAD")
+    assert list(paths(log.read_bytes())) == list(paths(literal.encode()))
+    assert check(repo, 1, "HEAD^", "--head", "HEAD") == one
     log.write_text(literal, encoding="utf-8")
     assert not check(repo, 0)
     log.write_text(literal + "\n" + escaped, encoding="utf-8")
@@ -467,3 +476,111 @@ def test_incomplete_member_does_not_create_a_false_addition_when_readable(repo):
     commit(repo)
     path.write_bytes(archive(old=MAC, good=LINUX, new=MAC))
     assert check(repo, 1) == b'"partial.zip" not inspected\n"partial.zip" macOS=1\n'
+
+
+def encoded_locator(root):
+    item = quote_from_bytes(root + b"/one", safe="")
+    return json.dumps({"locator": item}).replace("%", r"\u0025").encode()
+
+
+SEARCH = b"PYTHONPATH=/opt/lib:" + MAC + b"/one"
+RUNNER_TOOL = LINUX.replace(ACCOUNT, b"runner") + b"/.local/bin"
+BUILD_HEADER = (MAC.replace(ACCOUNT, b"runner") +
+                b"/miniforge3/conda-bld/rdkit-meta_123/work/Code/GraphMol/PeriodicTable.h")
+
+
+@pytest.mark.parametrize(("value", "expected"), [
+    (SEARCH, b"macOS=1"),
+    (SEARCH + b":/opt/src:" + MAC + b"/two", b"macOS=2"),
+    (WIN + b"\\one", b"Windows=1"),
+    (encoded_locator(LINUX), b"Linux=1"),
+    (encoded_locator(MAC), b"macOS=1"),
+    (encoded_locator(WIN), b"Windows=1"),
+    (b"-I" + MIXED + b"/include", b"macOS=1"),
+    # These diagnostics may be hosted or local. Do not exempt a real account.
+    (b"Runner Image Provisioner\nHosted Compute Agent\nAdded " + RUNNER_TOOL
+     + b" to the path\n", b"Linux=1"),
+    (b"Violation occurred on line 93 in file " + BUILD_HEADER, b"macOS=1"),
+])
+def test_reviewer_cases_in_both_git_modes(repo, value, expected):
+    (repo / "log").write_bytes(value)
+    output = b'"log" ' + expected + b"\n"
+    assert check(repo, 1) == output
+    commit(repo)
+    assert check(repo, 1, "HEAD^", "--head", "HEAD") == output
+
+
+@pytest.mark.parametrize(("before", "after"), [
+    (b"-I" + MAC, MAC),  # Only the earlier reader sees an addition.
+    (SEARCH, b"-I" + MAC + b"/one"),  # Only the newer reader sees an addition.
+    (MAC + b"/old", MAC + b"/new"),  # Equal totals, different paths.
+])
+def test_compare_each_reader_before_combining_results(repo, before, after):
+    path = repo / "log"
+    path.write_bytes(before)
+    commit(repo)
+    path.write_bytes(after)
+    assert check(repo, 1) == b'"log" macOS=1\n'
+
+
+def test_earlier_reader_also_covers_compressed_members(repo):
+    (repo / "log.gz").write_bytes(gzip.compress(SEARCH))
+    (repo / "log.zip").write_bytes(archive(note=encoded_locator(LINUX)))
+    assert sorted(check(repo, 1).splitlines()) == [b'"log.gz" macOS=1', b'"log.zip" Linux=1']
+
+
+@pytest.mark.parametrize("root", [LINUX, MAC, WIN])
+@pytest.mark.parametrize("reverse", [False, True])
+def test_equivalent_command_quotes_and_real_changes(repo, root, reverse):
+    sep = "\\" if root == WIN else "/"
+    item = sep.join([root.decode(), "one project", "note.txt"])
+    a = json.dumps({"cmd": 'cat "' + item + '"'})
+    b = a.replace(r'\"', r'\u0022')
+    assert json.loads(a) == json.loads(b)
+    before, after = (b, a) if reverse else (a, b)
+    path = repo / "log"
+    path.write_text(before)
+    commit(repo)
+    path.write_text(after)
+    assert not check(repo, 0)
+    commit(repo)
+    assert not check(repo, 0, "HEAD^", "--head", "HEAD")
+    path.write_text(before.replace("note.txt", "other.txt"))
+    assert b"=1" in check(repo, 1)
+
+
+def test_escaped_literal_backslash_is_still_a_real_change(repo):
+    path = repo / "log"
+    value = 'cat "' + LINUX.decode() + '/one project/note.txt'
+    path.write_text(json.dumps({"cmd": value + '"'}))
+    commit(repo)
+    path.write_text(json.dumps({"cmd": value + '\\' + '"'}).replace(r'\"', r'\u0022'))
+    assert b"Linux=1" in check(repo, 1)
+
+
+def test_help_names_uncovered_mounts():
+    help_text = subprocess.check_output([sys.executable, str(CHECK), "--help"], text=True)
+    for gap in ("Data volume", "WSL", "Git Bash"):
+        assert gap in " ".join(help_text.split())
+
+
+def test_changing_the_first_of_duplicate_json_keys_is_still_detected(repo):
+    # Ordinary JSON object equality would discard the first command.
+    path = repo / "log"
+    command = json.dumps('cat "' + LINUX.decode() + '/one project/old.txt"')
+    first = '{"cmd": ' + command + ', "cmd": "unchanged"}'
+    second = first.replace("old.txt", "new.txt").replace(r'\"', r'\u0022')
+    assert json.loads(first) == json.loads(second)
+    path.write_text(first)
+    commit(repo)
+    path.write_text(second)
+    assert check(repo, 1) == b'"log" Linux=1\n'
+
+
+def test_quote_exception_requires_a_valid_json_document(repo):
+    path = repo / "log"
+    raw = b'cat \\"' + LINUX + b'/one project/note.txt\\"'
+    path.write_bytes(raw)
+    commit(repo)
+    path.write_bytes(raw.replace(rb'\"', rb'\u0022'))
+    assert check(repo, 1) == b'"log" Linux=1\n'

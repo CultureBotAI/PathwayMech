@@ -2,7 +2,9 @@
 
 Run from the repository root. With no --head, include nonignored untracked files.
 Exit 1 for additions, 2 for Git errors. Uninspectable files produce warnings.
-A future site page under home/ would need its own explicit exception.
+Each reader compares its own path counts with the base. An increase seen
+by either reader is reported, so ambiguous paths can give false alarms.
+Known gaps include the macOS Data volume, WSL and Git Bash mounts.
 """
 
 import argparse
@@ -48,6 +50,87 @@ TOKEN = re.compile(r"""[^\s"'<>?,;:|()\[\]{}\x00]+""")
 UNSUPPORTED = re.compile(r"\.(part(-?\d+)?|z\d\d|zip\.\d+|tar|tgz|bz2|xz|zst|7z|rar|pdf)$", re.I)
 
 
+# Keep the fa29962a62 interpretation independent. Its token boundaries,
+# exclusions and two readings of an escape are part of its comparison keys.
+EARLIER_HOME = re.compile(
+    r"(?:(?<![\w-])|(?<=(?i:file://localhost)))"
+    r"""(?:(?P<drive>[A-Za-z]:)[\\/]+(?i:Users)[\\/]+|/(?P<root>Users|home)/)"""
+    r"""(?P<account>[\w.-](?:[\w.-]|[^\x00-\x7f\s])*)"""
+    r"""(?(drive)(?:[\\/][^\s"'<>,;:()\[\]{}]*)?|(?:/[^\s"'<>\\?,;:()\[\]{}]*)?)"""
+)
+EARLIER_EXAMPLES = {"user", "username", "example", "your_user", "shared", "public"}
+EARLIER_REMOTE = re.compile(rb"""(?i)\b(?:https?|ftp|s3)://[^\s<>"'?,;|#()]+""")
+EARLIER_ESCAPE = re.compile(rb"\\\\|(?:\\u[\da-fA-F]{4})+")
+
+
+def earlier_escape(match):
+    if match[0] == rb"\\":
+        return match[0]
+    return json.loads(b'"' + match[0] + b'"').encode("utf-8", "surrogatepass")
+
+
+def earlier_matches(data):
+    if b"/home/" not in data and b"users" not in data.lower():
+        return
+    if b"://" in data:
+        data = EARLIER_REMOTE.sub(b" ", data)
+    text = data.decode("utf-8", errors="surrogateescape")
+    for match in root_matches(EARLIER_HOME, text):
+        account = match["account"]
+        if not account.strip(".") or account == "runner" or account.lower() in EARLIER_EXAMPLES:
+            continue
+        if match["drive"]:
+            yield "Windows", re.sub(r"[\\/]+", "/", match[0])
+        else:
+            yield "macOS" if match["root"] == "Users" else "Linux", match[0]
+
+
+# Both grammars require a separator just before the profile root. Searching
+# for these positions first avoids running two anchored grammars at every
+# character in a large export. Try the drive and the POSIX start separately.
+ROOT_SEPARATOR = re.compile(r"[\\/](?=(?i:users)[\\/]|home/)")
+
+
+def root_matches(pattern, text):
+    end = 0
+    for separator in ROOT_SEPARATOR.finditer(text):
+        pos = separator.start()
+        if pos < end:
+            continue
+        first = pos
+        while first > end and text[first - 1] in "/\\":
+            first -= 1
+        match = None
+        if first >= end + 2 and text[first - 1] == ":":
+            match = pattern.match(text, first - 2)
+        if match is None:
+            match = pattern.match(text, pos)
+        if match:
+            end = match.end()
+            yield match
+
+
+def unquote(data, *, unicode_escapes=False):
+    for _ in range(3):
+        if b"%" not in data and b"\\/" not in data and not (unicode_escapes and b"\\u" in data):
+            break
+        data = urllib.parse.unquote_to_bytes(data).replace(b"\\/", b"/")
+        if unicode_escapes and b"\\u" in data:
+            data = EARLIER_ESCAPE.sub(earlier_escape, data)
+    return data
+
+
+def readings(data):
+    """Return independent counters. Only the ordinary byte decoding is shared."""
+    plain = unquote(data)
+    earlier = Counter(earlier_matches(plain))
+    if b"\\u" in plain:
+        decoded = unquote(data, unicode_escapes=True)
+        if decoded != plain:
+            earlier |= Counter(earlier_matches(decoded))
+    return earlier, Counter(current_matches(plain))
+
+
 def decode_escape(match):
     if match["drive"] or match[0] == r"\\":
         return match[0]
@@ -90,10 +173,10 @@ def paths(data):
     and query values. Ignore remote routes and relative references. Quotes
     delimit paths with spaces. A serialization change alone adds nothing.
     """
-    for _ in range(3):
-        if b"%" not in data and b"\\/" not in data:
-            break
-        data = urllib.parse.unquote_to_bytes(data).replace(b"\\/", b"/")
+    yield from current_matches(unquote(data))
+
+
+def current_matches(data):
     if b"\\u" not in data and b"/home/" not in data and b"users" not in data.lower():
         return
     text = data.decode("utf-8", errors="surrogateescape")
@@ -101,7 +184,7 @@ def paths(data):
         text = ESCAPE.sub(decode_escape, text)
     if ":/" in text:
         text = URI.sub("", text)
-    for root in ROOT.finditer(text):
+    for root in root_matches(ROOT, text):
         start = locator_start(text, root.start())
         if start is None:
             continue
@@ -148,21 +231,22 @@ def inspect(name, data):
     format_ = kind(name, data)
     try:
         if format_ == "text":
-            return {None: Counter(paths(data))}, False
+            return {None: readings(data)}, False
         if format_ == "gzip":
             with gzip.GzipFile(fileobj=io.BytesIO(data)) as stream:
                 body = stream.read(EXPANDED + 1)
             if len(body) <= EXPANDED and kind("", body) == "text":
-                return {None: Counter(paths(body))}, False
+                return {None: readings(body)}, False
         if format_ == "zip":
             remaining = EXPANDED
             with zipfile.ZipFile(io.BytesIO(data)) as archive:
-                metadata = Counter(paths(archive.comment))
+                metadata = readings(archive.comment)
                 parts = {None: metadata}
                 occurrences = Counter()
                 for member in archive.infolist():
-                    metadata.update(paths(member.filename.encode()))
-                    metadata.update(paths(member.comment))
+                    for field in (member.filename.encode(), member.comment):
+                        for total, extra in zip(metadata, readings(field), strict=True):
+                            total.update(extra)
                     # Names can repeat. A damaged or nested member makes only
                     # its own earlier contents unknown, not those of its peers.
                     key = (member.filename, occurrences[member.filename])
@@ -176,7 +260,7 @@ def inspect(name, data):
                     except READ_ERRORS:
                         continue
                     if kind(member.filename, body) == "text":
-                        parts[key] = Counter(paths(body))
+                        parts[key] = readings(body)
             return parts, None in parts.values()
     except READ_ERRORS:
         pass
@@ -236,6 +320,47 @@ def working_file(name):
     return None
 
 
+QUOTES = re.compile(rb"\\\\|\\u0022")
+
+
+def only_quote_spelling_changed(before, after):
+    """Prove that only the spelling of JSON quote delimiters changed (#1111)."""
+    if not before or not after or (b"\\u0022" not in before and b"\\u0022" not in after):
+        return False
+
+    def canonical(data):
+        # Skip doubled backslashes. A literal backslash followed by u0022
+        # must not turn into a quote. Compare bytes to keep duplicate keys.
+        return QUOTES.sub(lambda m: m[0] if m[0] == rb"\\" else rb'\"', data)
+
+    if canonical(before) != canonical(after):
+        return False
+    try:
+        json.loads(before)
+        json.loads(after)
+    except (ValueError, RecursionError):
+        return False
+    return True
+
+
+def additions(before, after, original, updated):
+    """Subtract within each reader first. Neither reader can mask the other."""
+    earlier, current = Counter(), Counter()
+    for part, readings_after in after.items():
+        readings_before = before.get(part, (Counter(), Counter()))
+        if readings_after is None or readings_before is None:
+            continue
+        for totals, new, old in zip(
+            (earlier, current), readings_after, readings_before, strict=True
+        ):
+            for (platform, _), count in (new - old).items():
+                totals[platform] += count
+    if current and only_quote_spelling_changed(original, updated):
+        return earlier
+    # Report the larger increase per platform, not the sum of overlapping readings.
+    return earlier | current
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", required=True)
@@ -249,19 +374,14 @@ def main():
         for name, source, old, new in changes(args.base, args.head):
             data = working_file(name) if new is None else blob(process, new)
             after, skipped = inspect(name, data)
-            before, incomplete = inspect(source, blob(process, old)) if old else ({}, False)
+            original = blob(process, old) if old else None
+            before, incomplete = inspect(source, original) if old else ({}, False)
             label = json.dumps(name)
             if skipped or incomplete:
                 print(label, "not inspected")
             if before is None or after is None:
                 continue
-            counts = Counter()
-            for part, current in after.items():
-                previous = before.get(part, Counter())
-                if current is None or previous is None:
-                    continue
-                for (platform, _), count in (current - previous).items():
-                    counts[platform] += count
+            counts = additions(before, after, original, data)
             if counts:
                 print(label, *(f"{key}={value}" for key, value in sorted(counts.items())))
                 failed = True
