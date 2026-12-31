@@ -533,7 +533,9 @@ def _validate_edges(
             errors.append(f"{path}.subject does not resolve locally: {subject!r}")
         if not object_resolves:
             errors.append(f"{path}.object does not resolve locally: {obj!r}")
-        if predicate not in ALLOWED_EDGE_PREDICATES:
+        if not isinstance(predicate, str):
+            errors.append(f"{path}.predicate must be a string")
+        elif predicate not in ALLOWED_EDGE_PREDICATES:
             errors.append(f"{path}.predicate is not supported: {predicate!r}")
         if "knowledge_level" in item and item["knowledge_level"] not in (
             "knowledge_assertion", "prediction",
@@ -543,7 +545,7 @@ def _validate_edges(
             type(item["coefficient"]) is not int or item["coefficient"] < 1
         ):
             errors.append(f"{path}.coefficient must be a positive integer")
-        if subject_resolves and object_resolves:
+        if subject_resolves and object_resolves and isinstance(predicate, str):
             _validate_edge_endpoint_types(
                 path,
                 predicate,
@@ -608,7 +610,7 @@ def _validate_endpoint_qualifiers(
 
 def _validate_edge_endpoint_types(
     path: str,
-    predicate: Any,
+    predicate: str,
     subject: Any,
     obj: Any,
     participant_ids: set[str],
