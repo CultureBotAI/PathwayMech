@@ -120,6 +120,18 @@ description: 'Saccharomyces cerevisiae imports cytidine and cytosine through Fcy
   Urk1 with cytidine and ATP use by Ura6 with CMP remain unverified.
 
 
+  The yeast extract experiment followed carbon in cytidine into CMP and CDP. It could not reveal
+  which nucleotide supplied each phosphate. Using GTP to make CMP and ATP to make CDP gives the same
+  overall reaction as using ATP first and GTP second. Either order consumes one ATP and one GTP and
+  releases one ADP, one GDP and one proton per CDP.
+
+
+  Yeast-GEM also predicts that cytosolic Ynk1 uses ATP to convert GDP back to GTP. With this step,
+  the proposed GTP reaction would convert cytidine to CMP at a net cost of one ATP, just like direct
+  use of ATP. Recycling still requires access to GDP or GTP. The extract experiment did not measure
+  this turnover. The separate Ura6 assay with GTP and CMP used bacterial acetate kinase.
+
+
   A recombinant form of yeast Ynk1 used ATP to phosphorylate CDP. The researchers measured ATP and
   ADP in the kinase assay. In a separate experiment, the yeast enzyme helped supply CTP to a
   reaction that made CMP-Neu5Ac. A bacterial enzyme supplied the CDP in that experiment. How much
@@ -419,6 +431,10 @@ reactions:
   category: molecular_activity
 - id: RHEA:27891
   label: 3'-UMP + H2O => uridine + phosphate
+  category: molecular_activity
+  direction: left_to_right
+- id: RHEA:27687
+  label: GDP + ATP => GTP + ADP
   category: molecular_activity
   direction: left_to_right
 mechanistic_edges:
@@ -6333,8 +6349,9 @@ mechanistic_edges:
   subject: RHEA:24674
   predicate: provides_input_for
   object: gomodel:RXN-11832
-  description: The cytidine assay produced both CMP and CDP. The ATP-dependent CMP step could connect these
-    products. The tracer does not identify the second donor or establish that Ura6 made the CDP.
+  description: CMP formed from cytidine with ATP could accept a second phosphate from ATP. It could also
+    receive phosphate from GTP. Regenerating GTP from GDP with ATP would give the same net ATP cost. The
+    extract experiment leaves the second donor and the role of Ura6 unresolved.
   evidence:
   - reference_id: RHEA:24674
     source_locator: Rhea 142 RDF, rh:24675 rh:products rh:24674_R, rh:contains1 rh:Participant_24674_compound_3543,
@@ -6389,6 +6406,40 @@ mechanistic_edges:
     source_assertion: YeastCyc identifies SOC8 as URA6. It lists ATP with UMP in the forward direction and
       ATP with CMP in a reversible reaction. The two entries describe different acceptors. The listing does
       not resolve the conflicting CMP measurements.
+  - reference_id: PMID:10501935
+    source_locator: Kurtz et al., p. 132, assay 3, and p. 135, Figure 7, cytidine lanes for IRC103-8C
+      and IRC103-9C.
+    source_assertion: The authors added ATP to yeast extracts and followed cytidine labeled with carbon-14
+      at position 2. The label in CMP and CDP tracks the pyrimidine ring. It cannot identify the nucleotides
+      that supplied the two phosphates.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: Yeast-GEM v9.0.2, r_1703, species s_0526, s_0434, s_0467 and s_0394. Compare r_0315
+      and r_4747.
+    source_assertion: The model assigns forward CMP phosphorylation with ATP to YKL024C at confidence
+      level zero. With r_0315, this uses one GTP and one ATP per CDP. With r_4747, it uses two ATP per
+      CDP.
+  - reference_id: RHEA:79856
+    source_locator: Rhea 142 RDF, equation 79856, substrates 79855_L and products 79855_R.
+    source_assertion: One GTP and one CMP yield one GDP and one CDP. The equation places guanine nucleotide
+      turnover at the second phosphorylation if the pathway starts with cytidine and ATP.
+  - reference_id: RHEA:27687
+    source_locator: Rhea 142 RDF, 27687, substrates 27686_L and products 27686_R. Compare the GDP and
+      GTP coefficients in 79856.
+    source_assertion: Adding this GDP phosphorylation to the GTP-dependent CMP reaction cancels one GDP
+      and one GTP. CMP and ATP then give CDP and ADP overall. The sum describes a possible balance without
+      establishing coupled turnover.
+  - reference_id: PMID:42177801
+    source_locator: Methods §§2.2–2.3, activity assay and donor choice for the C series. Compare Table
+      1 and Figure S3a.
+    source_assertion: The coupled CMP assay used yeast Ura6 and bacterial acetate kinase with GTP and
+      acetyl phosphate. The bacterial enzyme provides a separate route to regenerate GTP from GDP. This
+      preparation does not test recycling by yeast Ynk1.
+  - reference_id: DOI:10.48436/75wtx-m8t21
+    source_locator: Reaction Metadata.csv, 240813_CMP_ScURA6Characterization_0.001mgmL, enzyme names,
+      substrate and nucleotide concentrations.
+    source_assertion: The deposited CMP characterization lists ScURA6 and EcAcK. The combined ATP/GTP
+      column gives a concentration without specifying the donor. The article identifies GTP for this series.
   knowledge_level: prediction
 - id: pyrimidine-curated-012
   subject: gomodel:RXN-11832
@@ -9536,9 +9587,9 @@ mechanistic_edges:
   subject: gomodel:CYTIDINEKIN-RXN
   predicate: provides_input_for
   object: gomodel:RXN-11832
-  description: The proposed GTP reaction would produce CMP, a substrate of the ATP-dependent CMP reaction.
-    Both kinase assignments are predictions. The labeled CMP and CDP spots in the ATP experiment cannot
-    establish this sequence of donors.
+  description: The proposed GTP reaction could supply CMP for phosphorylation with ATP. Reversing the
+    donor order gives the same net conversion of cytidine to CDP. Carbon labeling cannot distinguish these
+    sequences. Both yeast enzyme assignments for the GTP-first sequence remain predictions.
   evidence:
   - reference_id: SGD:S000005295
     source_locator: YeastCyc YNR012W, URK1 gene and enzyme header, Reactions, CYTIDINEKIN-RXN and Pathways,
@@ -9607,6 +9658,33 @@ mechanistic_edges:
       source hash identifies the autoradiogram.
     source_assertion: Strong diphosphate spots are visible with UMP and dUMP. The CMP and dCMP lanes lack
       a comparable spot at that position. The image supplies no numerical upper bound on activity.
+  - reference_id: PMID:10501935
+    source_locator: Kurtz et al., p. 132, assay 3, and p. 135, Figure 7, cytidine lanes for IRC103-8C
+      and IRC103-9C.
+    source_assertion: The authors added ATP to yeast extracts and followed cytidine labeled with carbon-14
+      at position 2. The label in CMP and CDP tracks the pyrimidine ring. It cannot identify the nucleotides
+      that supplied the two phosphates.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: Yeast-GEM v9.0.2, r_0315 and r_0800 compared with r_4747. Inspect s_0739, s_0785 and
+      s_0794 on both sides.
+    source_assertion: Adding the two cytosolic reactions cancels one GDP and one GTP. The remaining inputs
+      are cytidine and ATP. The products are CMP, ADP and one proton, exactly as in r_4747. The sum presupposes
+      access to a guanine nucleotide pool.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: Yeast-GEM v9.0.2, r_1703, species s_0526, s_0434, s_0467 and s_0394. Compare r_0315
+      and r_4747.
+    source_assertion: The model assigns forward CMP phosphorylation with ATP to YKL024C at confidence
+      level zero. With r_0315, this uses one GTP and one ATP per CDP. With r_4747, it uses two ATP per
+      CDP.
+  - reference_id: RHEA:24674
+    source_locator: Rhea 142 RDF, 24674, equation and sides 24674_L and 24674_R, read from left to right.
+    source_assertion: Cytidine and ATP give CMP, ADP and one proton. Using GTP next to phosphorylate that
+      CMP would leave the same products as using GTP first and ATP second.
+  - reference_id: RHEA:79856
+    source_locator: Rhea 142 RDF, equation 79856, substrates 79855_L and products 79855_R.
+    source_assertion: One GTP and one CMP yield one GDP and one CDP. The equation places guanine nucleotide
+      turnover at the second phosphorylation if the pathway starts with cytidine and ATP.
   knowledge_level: prediction
 - id: fui1-imports-uridine
   subject: UniProtKB:P38196
@@ -15377,6 +15455,125 @@ mechanistic_edges:
       source_assertion: In a separate experiment the authors induced Fui1-GFP for two hours in end3Δ
         cells with or without uridine. They compared the GFP signal with CMAC staining of vacuoles.
         The mutation impairs internalization from the surface.
+- id: gdp-phosphorylation-gdp
+  subject: CHEBI:58189
+  predicate: consumes
+  object: RHEA:27687
+  description: GDP accepts a phosphate from ATP to form GTP.
+  evidence:
+  - reference_id: RHEA:27687
+    source_locator: Rhea 142 RDF, 27687, substrates 27686_L, contains1 Participant_27686_compound_4973,
+      compound Compound_4973, accession CHEBI:58189.
+    source_assertion: Rhea assigns one molecule of GDP (CHEBI:58189) as a substrate in the forward reaction
+      that transfers a phosphate from ATP to GDP.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: Yeast-GEM v9.0.2, r_0800, reactants, products, geneProductAssociation and notes.
+      Species s_0434, s_0739, s_0394 and s_0785.
+    source_assertion: The model assigns ATP plus GDP to ADP plus GTP to YKL067W alone, with confidence
+      level 2. Each coefficient is one. All four species belong to compartment c.
+  coefficient: 1
+- id: gdp-phosphorylation-atp
+  subject: CHEBI:30616
+  predicate: consumes
+  object: RHEA:27687
+  description: ATP supplies the phosphate transferred to GDP.
+  evidence:
+  - reference_id: RHEA:27687
+    source_locator: Rhea 142 RDF, 27687, substrates 27686_L, contains1 Participant_27686_compound_6372,
+      compound Compound_6372, accession CHEBI:30616.
+    source_assertion: Rhea assigns one molecule of ATP (CHEBI:30616) as a substrate in the forward reaction
+      that transfers a phosphate from ATP to GDP.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: Yeast-GEM v9.0.2, r_0800, reactants, products, geneProductAssociation and notes.
+      Species s_0434, s_0739, s_0394 and s_0785.
+    source_assertion: The model assigns ATP plus GDP to ADP plus GTP to YKL067W alone, with confidence
+      level 2. Each coefficient is one. All four species belong to compartment c.
+  coefficient: 1
+- id: gdp-phosphorylation-gtp
+  subject: RHEA:27687
+  predicate: produces
+  object: CHEBI:37565
+  description: Phosphorylation of GDP regenerates one GTP.
+  evidence:
+  - reference_id: RHEA:27687
+    source_locator: Rhea 142 RDF, 27687, products 27686_R, contains1 Participant_27686_compound_6355,
+      compound Compound_6355, accession CHEBI:37565.
+    source_assertion: Rhea assigns one molecule of GTP (CHEBI:37565) as a product in the forward reaction
+      that transfers a phosphate from ATP to GDP.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: Yeast-GEM v9.0.2, r_0800, reactants, products, geneProductAssociation and notes.
+      Species s_0434, s_0739, s_0394 and s_0785.
+    source_assertion: The model assigns ATP plus GDP to ADP plus GTP to YKL067W alone, with confidence
+      level 2. Each coefficient is one. All four species belong to compartment c.
+  coefficient: 1
+- id: gdp-phosphorylation-adp
+  subject: RHEA:27687
+  predicate: produces
+  object: CHEBI:456216
+  description: ATP loses one phosphate and yields ADP.
+  evidence:
+  - reference_id: RHEA:27687
+    source_locator: Rhea 142 RDF, 27687, products 27686_R, contains1 Participant_27686_compound_2710,
+      compound Compound_2710, accession CHEBI:456216.
+    source_assertion: Rhea assigns one molecule of ADP (CHEBI:456216) as a product in the forward reaction
+      that transfers a phosphate from ATP to GDP.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: Yeast-GEM v9.0.2, r_0800, reactants, products, geneProductAssociation and notes.
+      Species s_0434, s_0739, s_0394 and s_0785.
+    source_assertion: The model assigns ATP plus GDP to ADP plus GTP to YKL067W alone, with confidence
+      level 2. Each coefficient is one. All four species belong to compartment c.
+  coefficient: 1
+- id: ynk1-phosphorylates-gdp
+  subject: SGD:S000001550
+  predicate: enables
+  object: RHEA:27687
+  description: Yeast-GEM assigns this reaction to Ynk1. The purified yeast kinase accepted GDP and used
+    ATP as a donor in substrate surveys. The reported rankings leave this particular pairing uncertain.
+  evidence:
+  - reference_id: UniProtKB:P36010
+    source_locator: 'Reviewed P36010, #/genes/0, #/uniProtKBCrossReferences/22 and #/comments/2/reaction.'
+    source_assertion: YNK1 at YKL067W corresponds to SGD S000001550. The entry assigns ATP as donor
+      for the class of ribonucleoside diphosphates in Rhea 18113. This assignment includes no rate for
+      GDP.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: Yeast-GEM v9.0.2, r_0800, reactants, products, geneProductAssociation and notes.
+      Species s_0434, s_0739, s_0394 and s_0785.
+    source_assertion: The model assigns ATP plus GDP to ADP plus GTP to YKL067W alone, with confidence
+      level 2. Each coefficient is one. All four species belong to compartment c.
+  - reference_id: PMID:1659321
+    source_locator: Jong and Ma, indexed abstract, separate rankings of diphosphate acceptors and triphosphate
+      donors.
+    source_assertion: Purified yeast nucleoside diphosphate kinase accepted GDP and could use ATP as
+      a donor. The abstract ranks acceptors and donors separately. It does not specify which donor the
+      researchers paired with GDP.
+    assay_taxon: NCBITaxon:4932
+  knowledge_level: prediction
+- id: gdp-phosphorylation-cytosol
+  subject: RHEA:27687
+  predicate: occurs_in
+  object: GO:0005829
+  description: The model places GDP phosphorylation in the same cytosolic pool as the proposed GTP-dependent
+    cytidine reaction. Mitochondrial GTP belongs to a separate pool. The model does not establish how
+    much GTP reaches either salvage step.
+  evidence:
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: Yeast-GEM v9.0.2, r_0800, reactants, products, geneProductAssociation and notes.
+      Species s_0434, s_0739, s_0394 and s_0785.
+    source_assertion: The model assigns ATP plus GDP to ADP plus GTP to YKL067W alone, with confidence
+      level 2. Each coefficient is one. All four species belong to compartment c.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: Yeast-GEM v9.0.2, r_0800 and r_4775. Compare the species compartments and gene product
+      rules.
+    source_assertion: The second YKL067W reaction uses mitochondrial ATP, GDP, ADP and GTP (s_0437,
+      s_0741, s_0397 and s_0786). Its GTP cannot supply a cytosolic reaction in the model without a
+      separate exchange step.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: Yeast-GEM v9.0.2, r_0315 and r_0800 compared with r_4747. Inspect s_0739, s_0785
+      and s_0794 on both sides.
+    source_assertion: Adding the two cytosolic reactions cancels one GDP and one GTP. The remaining
+      inputs are cytidine and ATP. The products are CMP, ADP and one proton, exactly as in r_4747. The
+      sum presupposes access to a guanine nucleotide pool.
+  knowledge_level: prediction
 reaction_mechanisms:
 - version: 1
   key: fcy1-zinc-deamination
@@ -17072,6 +17269,13 @@ references:
     A and B compare different timings of reporter synthesis. The DOI identifies the same study as PMID
     14657252.
   source_sha256: f32134a944863cc3a7dba23705100c47db052e8451288128426e0faf59bad708
+- id: RHEA:27687
+  title: GDP + ATP => GTP + ADP
+  url: https://www.rhea-db.org/rhea/27687
+  source_version: Rhea 142, original RDF. Approved forward reaction 27687 has substrates on side 27686_L
+    and products on side 27686_R. The equation specifies the phosphate transfer independently of the
+    yeast catalyst.
+  source_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
 curation_history:
 - timestamp: '2026-10-05T06:05:08Z'
   curator: Codex
