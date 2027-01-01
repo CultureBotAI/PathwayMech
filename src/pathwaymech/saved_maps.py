@@ -250,7 +250,8 @@ def build_assets(
     for centroid in centroids:
         group = members[centroid["id"]]
         if centroid["members"] != [p["id"] for p in group] or any(
-            centroid[a] != round(sum(p[a] for p in group) / len(group), 4) for a in ("x", "y")
+            centroid[a] != round(math.fsum(p[a] for p in group) / len(group), 4)
+            for a in ("x", "y")
         ):
             raise ValueError(f"Centroid differs from its source members: {centroid['id']}")
     text_set = _asset(

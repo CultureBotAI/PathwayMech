@@ -395,6 +395,22 @@ def test_rejects_changed_or_synthetic_native_data(release, change, message):
         build_assets(catalogue, text, sequence, json_bytes(raw_text), json_bytes(raw_seq), "a" * 40)
 
 
+@pytest.mark.parametrize("axis", ["x", "y"])
+def test_centroid_rounding_is_stable_at_four_decimals(release, axis):
+    cat, text, seq, raw_text, raw_seq = release
+    # Sequential addition on Python 3.11 rounds this mean to 0.1081.
+    for index, value in enumerate([0.1, 0.2, 0.02415]):
+        seq["proteins"][index][axis] = raw_seq["points"][index][axis] = value
+    alpha, beta = seq["pathways"]
+    alpha[axis] = 0.108
+    beta[axis] = 0.1
+    sources = json_bytes(raw_text), json_bytes(raw_seq)
+    build_assets(cat, text, seq, *sources, "f" * 40)
+    alpha[axis] = 0.1081
+    with pytest.raises(ValueError, match="Centroid differs"):
+        build_assets(cat, text, seq, *sources, "f" * 40)
+
+
 def test_extra_raw_text_point_without_catalogue_route(release):
     cat, text, seq, raw_text, raw_seq = release
     raw_text["points"].append([0.25, 0.5, 0, "X:missing"])
