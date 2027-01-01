@@ -110,6 +110,14 @@ description: 'In Saccharomyces cerevisiae, loss of FOL2 eliminated detectable GT
   is assigned. A cytosolic aldolase could use the product locally.
 
 
+  The models predict two distinct sources of free diphosphate. In the two-step hydrolysis route, the
+  three phosphorus atoms from GTP leave the pterin as one diphosphate and one orthophosphate before
+  transport. Free dihydroneopterin crosses without phosphate. The Fol1 kinase then draws two
+  phosphorus atoms from ATP to activate the aldolase product. The synthase releases this second
+  diphosphate in the mitochondrial compartment. A bulk diphosphate measurement would not distinguish
+  the two sources. The yeast assays did not trace these atoms.
+
+
   In cells expressing Fol2-mCherry, the nuclear signal was stronger than the cytoplasmic signal. A
   separate histone proximity experiment also detected Fol2. Neither experiment shows where the
   enzyme makes the triphosphate or how the product reaches a phosphatase.
@@ -289,18 +297,23 @@ reactions:
 - id: gomodel:DIHYDRONEOPTERIN-MONO-P-DEPHOS-RXN
   label: 7,8-dihydroneopterin 3'-phosphate phosphomonoester hydrolysis
   category: molecular_activity
+  direction: left_to_right
 - id: gomodel:GTP-CYCLOHYDRO-I-RXN
   label: GTP cyclohydrolase I activity
   category: molecular_activity
+  direction: left_to_right
 - id: gomodel:H2NEOPTERINALDOL-RXN
   label: dihydroneopterin aldolase activity
   category: molecular_activity
+  direction: left_to_right
 - id: gomodel:H2NEOPTERINP3PYROPHOSPHOHYDRO-RXN
   label: dihydroneopterin triphosphate pyrophosphohydrolase activity
   category: molecular_activity
+  direction: left_to_right
 - id: gomodel:H2PTERIDINEPYROPHOSPHOKIN-RXN
   label: 2-amino-4-hydroxy-6-hydroxymethyldihydropteridine diphosphokinase activity
   category: molecular_activity
+  direction: left_to_right
 - id: GO:0046654
   label: tetrahydrofolate biosynthetic process
   category: pathway
@@ -538,10 +551,17 @@ mechanistic_edges:
     source_assertion: With 107 µM triphosphate, the authors report 106 ± 1 µM monophosphate and 88 ± 6
       µM diphosphate for L. reuteri Lreu_1276. They detected no free phosphate production. This supports
       diphosphate release in the bacterial assay, with less diphosphate recovered than monophosphate.
+  - reference_id: DOI:10.5281/zenodo.14210050
+    source_locator: Yeast9 SBML, products of r_1744 and r_0351. Compare the compartment attributes of
+      s_0633 and s_0636 and the substrates of r_0350.
+    source_assertion: The proposed triphosphate cleavage releases cytosolic diphosphate (s_0633). The
+      synthase reaction with activated pterin releases mitochondrial diphosphate (s_0636). The alternative
+      synthase reaction uses the unactivated pterin and releases water instead.
   coefficient: 1
   description: The first modeled cleavage releases one diphosphate. Its trianion balances the equation
     in place of the imported neutral acid. A bacterial enzyme released diphosphate in a separate assay.
-    The yeast study did not measure this product or trace it to Ipp1.
+    The yeast study did not measure this product or trace it to Ipp1. The models place this release in
+    the cytosol and the later synthase release in mitochondria.
 - id: edge-004
   subject: gomodel:H2NEOPTERINP3PYROPHOSPHOHYDRO-RXN
   predicate: provides_input_for
@@ -1328,9 +1348,16 @@ mechanistic_edges:
       YUG1 (fol1Δ) and 61.7 ± 20 for YUG3 (plasmid FOL1 overexpression).
     source_locator: Materials and Methods, Enzymatic Assays, Assay of 7,8-Dihydroneopterin Aldolase. Table
       3, DHNA column, three S. cerevisiae rows, strain key and detection-limit footnote.
+  - reference_id: RHEA:25306
+    source_locator: Rhea 142, 25308, substrates on 25306_R and products on 25306_L. Compare the formulas
+      for CHEBI:58762, CHEBI:17001 and CHEBI:43474.
+    source_assertion: In the hydrolysis direction the monophosphate supplies one phosphorus atom. It occurs
+      in the phosphate product. Free dihydroneopterin has formula C9H13N5O4. The right-to-left direction
+      of the master record matches the forward arrow on the yeast activity.
   coefficient: 1
-  description: Free reduced dihydroneopterin is the formal product. Its use by the next enzyme was measured
-    separately, with free substrate supplied.
+  description: The yeast model reads left to right. Its hydrolysis matches the reverse direction of the
+    Rhea master equation. The final phosphate leaves as orthophosphate, yielding free reduced dihydroneopterin.
+    The aldolase assay supplied this product separately.
 - id: edge-016
   subject: gomodel:H2PTERIDINEPYROPHOSPHOKIN-RXN
   predicate: has_output
@@ -1399,10 +1426,23 @@ mechanistic_edges:
       control and FOL1 expression values were 61.4 and 310.7.
     source_locator: Güldener et al. (2004), Table 3, yeast and XL1Blue rows, strain key and detection-limit
       footnote.
+  - reference_id: RHEA:11412
+    source_locator: Rhea 142, direction 11413, contains1 on 11412_L and 11412_R. Compare the formulas
+      of CHEBI:30616, CHEBI:456215, CHEBI:44841 and CHEBI:72950.
+    source_assertion: Only ATP supplies phosphorus on the input side. AMP accounts for one of its three
+      phosphorus atoms and pterin diphosphate accounts for the other two. The equation gives no free diphosphate
+      at this step.
+  - reference_id: RHEA:19949
+    source_locator: Rhea 142, direction 19950, sides 19949_L and 19949_R. Check the phosphorus counts
+      of CHEBI:72950, CHEBI:17836, CHEBI:17839 and CHEBI:33019.
+    source_assertion: The pterin substrate supplies both phosphorus atoms in the synthase reaction. They
+      leave together in one free diphosphate. Neither 4-aminobenzoate nor the dihydropteroate product
+      contains phosphorus.
   coefficient: 1
   description: The kinase produces the trianionic diphosphate in the balanced equation. The imported model
     names its neutral acid. The assay detected a derivative after oxidation. The next reaction uses the
-    reduced diphosphate.
+    reduced diphosphate. The two phosphorus atoms supplied by ATP leave as free diphosphate in that synthase
+    equation.
 - id: edge-017
   subject: gomodel:H2PTERIDINEPYROPHOSPHOKIN-RXN
   predicate: has_output
@@ -1451,9 +1491,16 @@ mechanistic_edges:
       control and FOL1 expression values were 61.4 and 310.7.
     source_locator: Güldener et al. (2004), Table 3, yeast and XL1Blue rows, strain key and detection-limit
       footnote.
+  - reference_id: RHEA:11412
+    source_locator: Rhea 142, direction 11413, contains1 on 11412_L and 11412_R. Compare the formulas
+      of CHEBI:30616, CHEBI:456215, CHEBI:44841 and CHEBI:72950.
+    source_assertion: Only ATP supplies phosphorus on the input side. AMP accounts for one of its three
+      phosphorus atoms and pterin diphosphate accounts for the other two. The equation gives no free diphosphate
+      at this step.
   coefficient: 1
-  description: The equation gives AMP as the nucleotide product. The extract study reported the pterin signal
-    and did not quantify AMP.
+  description: In the kinase equation, one phosphorus atom remains in AMP. The other two enter the pterin
+    diphosphate. The extract assay followed a pterin derivative and did not quantify AMP or trace phosphorus
+    from ATP.
 - id: edge-018
   subject: gomodel:H2NEOPTERINP3PYROPHOSPHOHYDRO-RXN
   predicate: has_input
@@ -2840,10 +2887,17 @@ mechanistic_edges:
     source_assertion: The authors speculate about movement of dihydropteroate or folate derivatives after
       the Fol1 reactions. Their proposal concerns downstream compounds. The extract activities do not
       measure mitochondrial uptake of the free aldolase substrate.
+  - reference_id: RHEA:10540
+    source_locator: Rhea 142, reaction 10541, sides 10540_L and 10540_R, formulas for CHEBI:17001, CHEBI:44841
+      and CHEBI:17071.
+    source_assertion: The nine carbons of free dihydroneopterin partition between the seven-carbon pterin
+      and two-carbon glycolaldehyde. All three compounds lack phosphorus. The aldolase product therefore
+      enters the kinase reaction without a phosphate group.
   coefficient: 1
   description: The aldolase assay supplied free dihydroneopterin. Growth of a fol2 mutant on this compound
     under reducing conditions supports downstream use. Neither assay identifies the normal source of the
-    substrate or demonstrates the mitochondrial import proposed in Yeast9.
+    substrate or demonstrates the mitochondrial import proposed in Yeast9. The seven-carbon product still
+    lacks phosphate when it enters the kinase reaction.
 - id: edge-036
   subject: gomodel:GTP-CYCLOHYDRO-I-RXN
   predicate: has_output
@@ -2915,10 +2969,15 @@ mechanistic_edges:
       rdfs:label.
     source_assertion: The equation on the GO:0019177 individual shows water and dihydroneopterin triphosphate
       as inputs. It releases diphosphate and a proton and leaves one phosphate on the pterin.
+  - reference_id: RHEA:17473
+    source_locator: Rhea 142, direction 17474, sides 17473_L and 17473_R. Compare the compound formulas
+      for CHEBI:37565 and CHEBI:58462.
+    source_assertion: GTP and the pterin product each contain three phosphorus atoms. Water, formate and
+      the hydron contain none. All three phosphorus atoms therefore remain on the pterin in this equation.
   coefficient: 1
-  description: The Fol2 equation gives dihydroneopterin triphosphate. The yeast assay measured
-    neopterin after oxidation and dephosphorylation. The chromatogram preserving the triphosphate
-    concerns a recombinant plant enzyme.
+  description: The Fol2 equation retains all three phosphorus atoms from GTP on dihydroneopterin triphosphate.
+    The yeast assay measured neopterin after oxidation and dephosphorylation. The chromatogram preserving
+    the triphosphate concerns a recombinant plant enzyme.
 - id: edge-038
   subject: gomodel:GTP-CYCLOHYDRO-I-RXN
   predicate: has_input
@@ -7136,9 +7195,10 @@ mechanistic_edges:
   subject: BiGG:DHNPTtm
   predicate: has_input
   object: CHEBI:17001
-  description: In the direction that supplies Fol1, DHNPTtm takes one free 7,8-dihydroneopterin from
-    the cytosolic pool. The reaction bounds allow movement in either direction. The equation gives no
-    coupling mechanism.
+  coefficient: 1
+  description: In the written direction, the reversible transport reaction removes one free dihydroneopterin
+    from the cytosolic pool. Its coefficient counts molecules of pterin. The transport equation contains
+    no phosphate or energy donor and specifies no coupling mechanism.
   evidence:
   - reference_id: BiGG:DHNPTtm
     source_locator: Universal reaction DHNPTtm, bigg_id, models_containing_reaction, metabolites and
@@ -7172,13 +7232,19 @@ mechanistic_edges:
     source_locator: /rows/CHEBI:17001, rdfs:label, chemrof:generalized_empirical_formula and chemrof:charge.
       See /authority_snapshot.
     source_assertion: CHEBI:17001 is 7,8-dihydroneopterin with formula C9H13N5O4 and charge 0.
+  - reference_id: BiGG:DHNPTtm
+    source_locator: Universal reaction DHNPTtm, metabolites[0] and metabolites[1], bigg_id, compartment_bigg_id
+      and stoichiometry.
+    source_assertion: The signed coefficients for dhnpt are −1 in c and +1 in m. Thus the written direction
+      withdraws one molecule from the cytosolic pool for each molecule it adds to the mitochondrial pool.
   knowledge_level: prediction
 - id: dhnpt-transport-output
   subject: BiGG:DHNPTtm
   predicate: has_output
   object: CHEBI:17001
-  description: The same molecule enters the mitochondrial pool in the proposed import direction. The
-    compartment changes while the chemical identity stays the same. No transporter or membrane crossing
+  coefficient: 1
+  description: Each modeled import adds one unphosphorylated dihydroneopterin to the mitochondrial pool,
+    enough for one aldolase turnover. Only the compartment changes. No transporter or membrane crossing
     mechanism has been established.
   evidence:
   - reference_id: BiGG:DHNPTtm
@@ -7208,6 +7274,17 @@ mechanistic_edges:
     source_locator: /rows/CHEBI:17001, rdfs:label, chemrof:generalized_empirical_formula and chemrof:charge.
       See /authority_snapshot.
     source_assertion: CHEBI:17001 is 7,8-dihydroneopterin with formula C9H13N5O4 and charge 0.
+  - reference_id: BiGG:iND750
+    source_locator: Model JSON, reactions DHNPTtm and DHNPAm, metabolites dhnpt_c and dhnpt_m, formula
+      and compartment.
+    source_assertion: Both entries for dihydroneopterin have formula C9H13N5O4. DHNPTtm adds one dhnpt_m
+      in the import direction and DHNPAm consumes one. The exchange carries no phosphorus.
+  - reference_id: BiGG:iMM904
+    source_locator: Model JSON, dhnpt_c and dhnpt_m formulas, DHNPTtm and DHNPAm metabolite coefficients
+      and lower and upper bounds.
+    source_assertion: Reversible transport links two forms of C9H13N5O4 in different compartments. Import
+      of one molecule supplies the amount consumed by one forward aldolase reaction. Neither reaction
+      transfers a phosphate group.
   knowledge_level: prediction
 - id: monophosphate-route-to-dhnpt-transport
   subject: gomodel:DIHYDRONEOPTERIN-MONO-P-DEPHOS-RXN
