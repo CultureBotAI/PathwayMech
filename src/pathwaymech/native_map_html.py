@@ -1,9 +1,9 @@
 """Parse the native map HTML with the browser's text and element boundaries."""
 
-from html5lib import HTMLParser
-
 
 def parse_map_html(source: bytes, context: str):
+    from html5lib import HTMLParser
+
     parser = HTMLParser(namespaceHTMLElements=False)
     document = parser.parse(source.decode("utf-8"))
     for _, error, details in parser.errors:

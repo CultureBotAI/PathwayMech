@@ -6,6 +6,7 @@ import re
 import runpy
 import shutil
 import subprocess
+import sys
 from copy import deepcopy
 from pathlib import Path
 
@@ -261,6 +262,33 @@ def test_map_payload_uses_document_elements_and_unambiguous_attributes(element):
     for page in invalid:
         with pytest.raises(ValueError, match=element):
             MapPayload(page.encode(), element).read()
+
+
+def test_native_packaging_and_revision_lookup_without_html5lib(snapshot, tmp_path):
+    repo, sha = snapshot
+    output = tmp_path / "native"
+    # Start fresh so imports cached during test collection cannot mask a dependency.
+    probe = """
+import sys
+from pathlib import Path
+
+sys.modules["html5lib"] = None
+from pathwaymech.staged_map_routes import VIEWPORT_REVISION
+from pathwaymech.pages_artifact import package
+
+print(f"revision={VIEWPORT_REVISION}")
+print(package(Path(sys.argv[1]), sys.argv[2], Path(sys.argv[3])))
+"""
+    result = subprocess.check_output(
+        [sys.executable, "-c", probe, repo, sha, output],
+        cwd=Path(__file__).resolve().parents[1] / "src",
+        text=True,
+    )
+    revision, packaged = result.splitlines()
+    assert re.fullmatch(r"revision=[0-9a-f]{40}", revision)
+    assert packaged == sha
+    assert (output / "pages/map.html").is_file()
+    assert (output / "pages/sequence-map.html").is_file()
 
 
 def test_native_pages_artifact_uses_committed_publish_tree(snapshot, tmp_path):
