@@ -8,11 +8,11 @@ import json
 import math
 import subprocess
 from collections import defaultdict
-from html.parser import HTMLParser
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from pathwaymech.cross_mech import record_slug
+from pathwaymech.native_map_html import parse_map_html
 from pathwaymech.staged_map_routes import stage_routes
 
 CATALOGUE = "pages/pathway_index.json"
@@ -22,35 +22,22 @@ TEXT_SOURCE = "data/embeddings/corpus_map.json"
 SEQUENCE_SOURCE = "data/embeddings/sequence_map.json"
 
 
-class MapPayload(HTMLParser):
+class MapPayload:
     def __init__(self, source: bytes, element_id: str):
-        super().__init__()
-        self.element_id = element_id
-        self.active = False
-        self.parts: list[str] = []
-        self.found = False
-        self.feed(source.decode("utf-8"))
-        self.close()
-
-    def handle_starttag(self, tag, attrs):
-        attrs = dict(attrs)
-        if attrs.get("id") == self.element_id:
-            if self.found or tag != "script" or attrs.get("type") != "application/json":
-                raise ValueError(f"Ambiguous JSON map payload: {self.element_id}")
-            self.active = self.found = True
-
-    def handle_endtag(self, tag):
-        if tag == "script":
-            self.active = False
-
-    def handle_data(self, data):
-        if self.active:
-            self.parts.append(data)
+        document = parse_map_html(source, element_id)
+        matches = [node for node in document.iter() if node.get("id") == element_id]
+        if not matches:
+            raise ValueError(f"Missing JSON map payload: {element_id}")
+        if (
+            len(matches) != 1
+            or matches[0].tag != "script"
+            or matches[0].get("type") != "application/json"
+        ):
+            raise ValueError(f"Ambiguous JSON map payload: {element_id}")
+        self.payload = matches[0].text or ""
 
     def read(self):
-        if not self.found:
-            raise ValueError(f"Missing JSON map payload: {self.element_id}")
-        return json.loads("".join(self.parts))
+        return json.loads(self.payload)
 
 
 def json_bytes(data) -> bytes:

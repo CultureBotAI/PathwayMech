@@ -213,6 +213,25 @@ def test_map_payload_id_belongs_to_one_json_script(element):
             MapPayload(page, element).read()
 
 
+@pytest.mark.parametrize("element", ["corpus-map-data", "seq-map-data"])
+def test_map_payload_uses_document_elements_and_unambiguous_attributes(element):
+    from pathwaymech.saved_maps import MapPayload
+
+    script = f'<script id="{element}" type="application/json">[42]</script>'
+    example = f'<textarea><div id="{element}"></div></textarea>'
+    assert MapPayload((script + example).encode(), element).read() == [42]
+    invalid = [
+        f"<textarea>{script}</textarea>",
+        f'<p id="{element}" ID="other">first</p>' + script,
+        script.replace(" id=", ' id="other" id='),
+        script.replace(" type=", ' type="text/plain" TYPE='),
+        script.replace(" type=", ' type="application/json" type='),
+    ]
+    for page in invalid:
+        with pytest.raises(ValueError, match=element):
+            MapPayload(page.encode(), element).read()
+
+
 def test_native_pages_artifact_uses_committed_publish_tree(snapshot, tmp_path):
     repo, sha = snapshot
     (repo / "pages/untracked.html").write_text("unpublished")
