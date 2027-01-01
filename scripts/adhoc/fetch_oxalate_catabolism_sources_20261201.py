@@ -46,6 +46,10 @@ def is_temporary(path: Path) -> bool:
     return any(resolved.is_relative_to(root.resolve()) for root in roots)
 
 
+def uniprot_path(out: Path, accession: str) -> Path:
+    return out / f"uniprot-{accession}" / f"UniProt-{accession}.json"
+
+
 def fetch(url: str, target: Path) -> dict:
     target.parent.mkdir(parents=True, exist_ok=False)
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
@@ -78,7 +82,7 @@ def main() -> None:
     for accession in UNIPROT:
         manifest[f"UniProtKB:{accession}"] = fetch(
             f"https://rest.uniprot.org/uniprotkb/{accession}.json",
-            out / f"uniprot-{accession}" / f"UniProt-{accession}.json",
+            uniprot_path(out, accession),
         )
     manifest[GO_TERM] = fetch(
         f"https://www.ebi.ac.uk/QuickGO/services/ontology/go/terms/{GO_TERM}",
