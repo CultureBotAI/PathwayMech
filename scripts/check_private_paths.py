@@ -7,7 +7,11 @@ Ignore only the runner/work and username/repo checkouts under home prefixes.
 Same-count replacements, nested escapes and unreadable content can hide paths.
 So can an exempt checkout with an escaped slash after the account (%2F, \\u002f).
 A dot or two letters before /home also hide it, including multi-letter options.
-Users is case-sensitive and can count inside relative paths or web addresses.
+Decode escapes in one pass, including a JSON-escaped percent followed by two
+hex digits. Do not normalize dot segments, even in absolute file URIs.
+Drive-qualified Windows roots ignore case. The case-sensitive macOS rule
+counts Users or USERS even inside relative paths and web addresses. Lowercase
+users is treated as a web route. Other mixed-case macOS roots are missed.
 Adapted from CultureBotAI/PathwayMech fa29962a6 and 8ba586d69.
 See check_private_paths.LICENSE for redistribution terms.
 """
@@ -34,14 +38,23 @@ UNSUPPORTED = re.compile(r"\.(part(-?\d+)?|z\d\d|zip\.\d+|tar|tgz|bz2|xz|zst|7z|
 # These two are not people. Decoding can turn the \r of a Windows \repo into a CR.
 CHECKOUT = rb"(?!(?:runner[\\/]+work|username(?:[\\/]+r|\r)epo)(?![\w-]|\.\w))"
 ACCOUNT = CHECKOUT + rb"(?=[.-]*[\w\x80-\xff])"
-USERS = re.compile(rb"[\\/]Users[\\/]+" + ACCOUNT)
+# Match the drive first so its profile cannot also count as a macOS prefix.
+USERS = re.compile(
+    rb"(?:(?P<Windows>(?<![A-Za-z])[A-Za-z]:[\\/]+(?i:Users))|"
+    rb"(?P<macOS>[\\/](?:Users|USERS)))[\\/]+" + ACCOUNT
+)
 HOME = re.compile(rb"(?<![A-Za-z]{2})(?<!\.)/home/" + ACCOUNT)
 WEB = re.compile(rb"""(?i:https?://)[^\s"'<>?,;|#()]+""")
 # Preserve a native separator before an account starting with a JSON escape letter.
-ESCAPE = re.compile(rb'(?:%[\da-fA-F]{2})+|\\["\\/]|(?<![\\/]Users)\\(?:[bfnrt]|u[\da-fA-F]{4})')
+ESCAPE = re.compile(
+    rb"(?:%[\da-fA-F]{2})+|\\u0025([\da-fA-F]{2})|"
+    rb'\\["\\/]|\\(?<![\\/](?i:Users)\\)(?:[bfnrt]|u[\da-fA-F]{4})'
+)
 
 
 def decode(match):
+    if match[1]:
+        return bytes([int(match[1], 16)])
     if match[0].startswith(b"%"):
         return unquote_to_bytes(match[0])
     return json.loads(b'"' + match[0] + b'"').encode("utf-8", "surrogatepass")
@@ -49,7 +62,7 @@ def decode(match):
 
 def count(data):
     def prefixes(text):
-        total = sum(1 for _ in USERS.finditer(text)) if b"Users" in text else 0
+        total = sum(1 for _ in USERS.finditer(text)) if b"users" in text.lower() else 0
         if b"/home/" in text:
             total += sum(1 for _ in HOME.finditer(WEB.sub(b" ", text)))
         return total
