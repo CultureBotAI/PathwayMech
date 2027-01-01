@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 import runpy
+import shutil
 import subprocess
 from copy import deepcopy
 from pathlib import Path
@@ -439,6 +440,38 @@ def test_staging_boundary_uses_the_resolved_public_directory(tmp_path):
     with pytest.raises(ValueError, match="outside the public pages"):
         staging_destination(repo, public / "output")
     assert staging_destination(repo, tmp_path / "staged") == tmp_path / "staged"
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="Node runs the staged route script")
+def test_blank_mode_uses_first_native_view(tmp_path):
+    route = Path(__file__).resolve().parents[1] / "src/pathwaymech/assets/staged-map-route.js"
+    (tmp_path / "viewer.js").write_text("exports.mountViewer = host => host.mounted = true;")
+    # A future profile can change the first view without changing the route script.
+    setup = """
+    import assert from 'node:assert/strict';
+    const element = {
+      dataset: {nativeModes: 'groups items'}, addEventListener() {}, setAttribute() {},
+      replaceChildren() {}, removeAttribute() {}
+    };
+    globalThis.document = {
+      documentElement: element, querySelector: () => element, getElementById: () => element,
+      createElement: () => element
+    };
+    globalThis.window = element;
+    globalThis.matchMedia = () => element;
+    globalThis.location = new URL('https://example.org/sequence-map.html?mode=');
+    """
+    checks = """
+    assert.equal(element.mounted, true);
+    location.search = '?mode=&mode=groups';
+    assert.equal(unsupportedMode(), false);
+    location.search = '?mode=&mode=items';
+    assert.equal(unsupportedMode(), true);
+    """
+    subprocess.run(
+        ["node", "--input-type=module"], cwd=tmp_path, input=setup + route.read_text() + checks,
+        text=True, check=True,
+    )
 
 
 @pytest.mark.parametrize("viewport", [False, True])

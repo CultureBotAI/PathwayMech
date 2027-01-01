@@ -314,7 +314,9 @@ def stage_routes(repo, commit, bundle, sets, claw, *, viewport=False):
         with (pages / archived).open("xb") as original:
             original.write(native)
         asset = json.loads((installed / entry["path"]).read_bytes())
-        route.write_text(_host(title, index_file, archived, asset, viewport), encoding="utf-8")
+        modes = " ".join(profile) if sequence else ""
+        host = _host(title, index_file, archived, asset, viewport, modes)
+        route.write_text(host, encoding="utf-8")
         release["routes"][filename] = {
             "native": archived,
             "native_sha256": digest,
@@ -325,7 +327,7 @@ def stage_routes(repo, commit, bundle, sets, claw, *, viewport=False):
     _write_json(installed / "release.json", release)
 
 
-def _host(title, index, native, asset, viewport):
+def _host(title, index, native, asset, viewport, modes):
     sequence = asset["modality"] == "sequence"
     coverage = asset["coverage"]
     shown = coverage["shown"]
@@ -353,7 +355,6 @@ def _host(title, index, native, asset, viewport):
             f"The text map covers {shown:,} of {coverage['total']:,} pathways. "
             f"It shows a 2D {projection} projection of <code>{model}</code> text embeddings."
         )
-    modes = "pathways proteins" if sequence else ""
     viewport_attribute = ' data-map-viewport="pan-zoom"' if viewport else ""
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -372,5 +373,5 @@ def _host(title, index, native, asset, viewport):
 <noscript>The interactive map requires JavaScript.
  <a href="browse.html">Browse the catalogue</a>.</noscript>
 <div id="map-host" data-index="map-preview/{index}" data-record-root="./"
- data-native-modes="{modes}"{viewport_attribute}></div>
+ data-native-modes="{escape(modes)}"{viewport_attribute}></div>
 <script type="module" src="map-preview/route.js"></script></main></body></html>\n"""
