@@ -139,6 +139,8 @@ def _asset(
         raise ValueError(
             f"{set_id} includes a new coverage schema that requires an explicit mapping"
         )
+    if normalized.get("dim") != raw.get("dim"):
+        raise ValueError(f"{set_id} native dimension differs from its source")
     if "distance" in raw and not _text(raw["distance"]):
         raise ValueError(f"{set_id} needs a nonblank recorded projection distance")
     if "distance" in normalized and (

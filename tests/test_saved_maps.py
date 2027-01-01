@@ -755,6 +755,26 @@ def test_route_taxon_fallback_preserves_source_and_explicit_empty_array(tmp_path
     assert json.loads(result.read_bytes()) == data
 
 
+@pytest.mark.parametrize(
+    "kind, published", [("text", 37), ("sequence", 37), ("sequence", None)]
+)
+def test_native_dimension_matches_saved_projection(release, kind, published):
+    cat, text, seq, raw_text, raw_seq = release
+    raw_seq["dim"] = seq["dim"] = 1280
+    text["dim"] = None  # The text source omits this field.
+    sources = json_bytes(raw_text), json_bytes(raw_seq)
+    text_asset, seq_asset = build_assets(cat, text, seq, *sources, "f" * 40)
+    assert "dim" not in text_asset["encoder"]
+    assert seq_asset["encoder"]["dim"] == 1280
+    native = text if kind == "text" else seq
+    if published is None:
+        del native["dim"]
+    else:
+        native["dim"] = published
+    with pytest.raises(ValueError, match="dimension"):
+        build_assets(cat, text, seq, *sources, "f" * 40)
+
+
 def test_explicit_encoder_fields_and_distance(release):
     cat, text, seq, raw_text, raw_seq = release
     raw_text.update(distance="cosine", dim=None, pooling=None, max_length=None)

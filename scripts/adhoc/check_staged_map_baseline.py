@@ -188,6 +188,7 @@ def compare(bundle, baseline, repo):
             else ("pages/sequence-map.html", "seq-map-data")
         )
         native = MapPayload(inputs[page], element).read()
+        same(native.get("dim"), raw.get("dim"), name + " native dimension")
         check_rows(kind, asset["points"], native["points" if kind == "text" else "proteins"])
         if kind == "proteins":
             multi = sum(len(p["links"]) > 1 for p in asset["points"])
