@@ -500,8 +500,13 @@ BUILD_HEADER = (MAC.replace(ACCOUNT, b"runner") +
     (encoded_locator(WIN), 0),
     (b"-I" + MIXED + b"/include", 0),
     (b"Runner Image Provisioner\nHosted Compute Agent\nAdded " + RUNNER_TOOL
-     + b" to the path\n", 1),
-    (b"Violation occurred on line 93 in file " + BUILD_HEADER, 1),
+     + b" to the path\n", 0),
+    (b"Violation occurred on line 93 in file " + BUILD_HEADER, 0),
+    (RUNNER_TOOL, 1),
+    (BUILD_HEADER, 1),
+    (b"Runner Image Provisioner\\nHosted Compute Agent\\nAdded " + RUNNER_TOOL
+     + b" to the path\\n" + LINUX + b"/notes", 1),
+    (b"Violation occurred on line 93 in file " + BUILD_HEADER + b"\n" + MAC + b"/notes", 1),
 ])
 def test_reviewer_cases_in_both_git_modes(repo, value, expected):
     (repo / "log").write_bytes(value)
