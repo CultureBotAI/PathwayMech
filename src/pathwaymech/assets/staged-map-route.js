@@ -26,7 +26,7 @@ function updateLinks() {
 
 function unsupportedMode() {
   if (!modes.size) return false;
-  const [defaultMode] = modes;
+  const defaultMode = host.dataset.nativeDefaultMode;
   const values = new URL(location.href).searchParams.getAll('mode')
     .map(value => value || defaultMode);
   return values.some(value => !modes.has(value)) || new Set(values).size > 1;

@@ -13,7 +13,7 @@ from tempfile import TemporaryDirectory
 
 from pathwaymech.cross_mech import record_slug
 from pathwaymech.native_map_html import parse_map_html
-from pathwaymech.staged_map_routes import stage_routes
+from pathwaymech.staged_map_routes import sequence_default, stage_routes
 
 CATALOGUE = "pages/pathway_index.json"
 TEXT_PAGE = "pages/map.html"
@@ -24,8 +24,8 @@ SEQUENCE_SOURCE = "data/embeddings/sequence_map.json"
 
 class MapPayload:
     def __init__(self, source: bytes, element_id: str):
-        document = parse_map_html(source, element_id)
-        matches = [node for node in document.iter() if node.get("id") == element_id]
+        self.document = parse_map_html(source, element_id)
+        matches = [node for node in self.document.iter() if node.get("id") == element_id]
         if not matches:
             raise ValueError(f"Missing JSON map payload: {element_id}")
         if (
@@ -321,10 +321,12 @@ def stage(
         for path in (CATALOGUE, TEXT_PAGE, SEQUENCE_PAGE, TEXT_SOURCE, SEQUENCE_SOURCE)
     }
     catalogue = inputs[CATALOGUE]
+    sequence = MapPayload(inputs[SEQUENCE_PAGE], "seq-map-data")
+    default_mode = sequence_default(sequence.document)
     assets = build_assets(
         json.loads(catalogue)["records"],
         MapPayload(inputs[TEXT_PAGE], "corpus-map-data").read(),
-        MapPayload(inputs[SEQUENCE_PAGE], "seq-map-data").read(),
+        sequence.read(),
         inputs[TEXT_SOURCE],
         inputs[SEQUENCE_SOURCE],
         commit,
@@ -353,9 +355,9 @@ def stage(
                     "path": name,
                     "sha256": hashlib.sha256(encoded).hexdigest(),
                     "coverage": asset["coverage"],
-                    "default_view": "pathways"
-                    if asset["modality"] == "sequence"
-                    else asset["view_id"],
+                    "default_view": (
+                        default_mode if asset["modality"] == "sequence" else asset["view_id"]
+                    ),
                 }
             )
         (staged / "index.json").write_bytes(

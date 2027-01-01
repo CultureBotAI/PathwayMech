@@ -519,14 +519,15 @@ def test_staging_boundary_uses_the_resolved_public_directory(tmp_path):
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="Node runs the staged route script")
-def test_blank_mode_uses_first_native_view(tmp_path):
+def test_blank_mode_uses_selected_native_view(tmp_path):
     route = Path(__file__).resolve().parents[1] / "src/pathwaymech/assets/staged-map-route.js"
     (tmp_path / "viewer.js").write_text("exports.mountViewer = host => host.mounted = true;")
-    # A future profile can change the first view without changing the route script.
+    # Keep the menu order stable while changing the native default.
     setup = """
     import assert from 'node:assert/strict';
     const element = {
-      dataset: {nativeModes: 'groups items'}, addEventListener() {}, setAttribute() {},
+      dataset: {nativeModes: 'groups items', nativeDefaultMode: 'items'},
+      addEventListener() {}, setAttribute() {},
       replaceChildren() {}, removeAttribute() {}
     };
     globalThis.document = {
@@ -539,10 +540,14 @@ def test_blank_mode_uses_first_native_view(tmp_path):
     """
     checks = """
     assert.equal(element.mounted, true);
-    location.search = '?mode=&mode=groups';
-    assert.equal(unsupportedMode(), false);
-    location.search = '?mode=&mode=items';
-    assert.equal(unsupportedMode(), true);
+    for (const query of ['?mode=', '?mode=&mode=items', '?mode=groups', '?mode=items&mode=items']) {
+      location.search = query;
+      assert.equal(unsupportedMode(), false, query);
+    }
+    for (const query of ['?mode=&mode=groups', '?mode=items&mode=groups', '?mode=retired']) {
+      location.search = query;
+      assert.equal(unsupportedMode(), true, query);
+    }
     """
     subprocess.run(
         ["node", "--input-type=module"], cwd=tmp_path, input=setup + route.read_text() + checks,
@@ -550,9 +555,9 @@ def test_blank_mode_uses_first_native_view(tmp_path):
     )
 
 
-@pytest.mark.parametrize("viewport", [False, True])
+@pytest.mark.parametrize("viewport, selected", [(False, None), (True, None), (False, "proteins")])
 def test_opt_in_route_hosts_use_committed_menus_and_keep_native_bytes(
-    tmp_path, snapshot, monkeypatch, capsys, viewport
+    tmp_path, snapshot, monkeypatch, capsys, viewport, selected
 ):
     from pathwaymech import staged_map_routes
 
@@ -580,7 +585,11 @@ def test_opt_in_route_hosts_use_committed_menus_and_keep_native_bytes(
             if prefix == "map" and key == "color":
                 choices.append(("has_proteins", "State"))
             identifier = prefix + "-" + key
-            menu = "".join(f'<option value="{v}">{label}' for v, label in choices)
+            menu = "".join(
+                f'<option value="{v}"{" selected" if key == "mode" and v == selected else ""}>'
+                f"{label}"
+                for v, label in choices
+            )
             native += (
                 f'<label for="{identifier}">{key}<select id="{identifier}">{menu}</select></label>'
             ).encode()
@@ -688,7 +697,11 @@ def test_opt_in_route_hosts_use_committed_menus_and_keep_native_bytes(
     assert grounding["value_labels"] == {"yes": "Recorded", "no": "Missing"}
     assert [item["key"] for item in spec["colors"]] == ["pathway_type", "top_taxon", "has_proteins"]
     seq = json.loads((assets / "protein-sequence-index.json").read_bytes())["sets"][0]
-    assert seq["default_view"] == "pathways" and seq["reset_to_default_view"]
+    expected = selected or "pathways"
+    root_index = json.loads((output / "index.json").read_bytes())
+    assert root_index["sets"][1]["default_view"] == seq["default_view"] == expected
+    assert seq["reset_to_default_view"]
+    assert f'data-native-default-mode="{expected}"' in sequence_host
     assert seq["preserve_cold_url"] and "preserve_mode_param" not in seq
     assert set(seq["view_profiles"]) == {"pathways", "proteins"}
     for view in seq["view_profiles"].values():

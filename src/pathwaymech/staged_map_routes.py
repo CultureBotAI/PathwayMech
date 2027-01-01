@@ -101,6 +101,22 @@ class NativeMenus:
         return colors
 
 
+def sequence_default(document):
+    """Use the native single-select's initial value for every staged entry point."""
+    control = document.find(".//select[@id='seq-mode']")
+    if control is None:
+        # Coordinate-only snapshots predate the route controls.
+        return "pathways"
+    options = list(control.iter("option"))
+    if not options:
+        raise ValueError("Missing native sequence mode options")
+    selected = next((o for o in reversed(options) if "selected" in o.attrib), options[0])
+    value = selected.get("value")
+    if value not in {"pathways", "proteins"}:
+        raise ValueError("The native sequence map declares an unsupported default view")
+    return value
+
+
 def profiles(menus, sequence):
     prefix = "seq-" if sequence else "map-"
     controls = {"color", "type", "taxon", "mode" if sequence else "grounding"}
@@ -291,7 +307,8 @@ def stage_routes(repo, commit, bundle, sets, claw, *, viewport=False):
             original.write(native)
         asset = json.loads((installed / entry["path"]).read_bytes())
         modes = " ".join(profile) if sequence else ""
-        host = _host(title, index_file, archived, asset, viewport, modes)
+        default_mode = entry["default_view"] if sequence else ""
+        host = _host(title, index_file, archived, asset, viewport, modes, default_mode)
         route.write_text(host, encoding="utf-8")
         release["routes"][filename] = {
             "native": archived,
@@ -303,7 +320,7 @@ def stage_routes(repo, commit, bundle, sets, claw, *, viewport=False):
     _write_json(installed / "release.json", release)
 
 
-def _host(title, index, native, asset, viewport, modes):
+def _host(title, index, native, asset, viewport, modes, default_mode):
     sequence = asset["modality"] == "sequence"
     coverage = asset["coverage"]
     shown = coverage["shown"]
@@ -349,5 +366,6 @@ def _host(title, index, native, asset, viewport, modes):
 <noscript>The interactive map requires JavaScript.
  <a href="browse.html">Browse the catalogue</a>.</noscript>
 <div id="map-host" data-index="map-preview/{index}" data-record-root="./"
- data-native-modes="{escape(modes)}"{viewport_attribute}></div>
+ data-native-modes="{escape(modes)}"
+ data-native-default-mode="{escape(default_mode)}"{viewport_attribute}></div>
 <script type="module" src="map-preview/route.js"></script></main></body></html>\n"""
