@@ -34,8 +34,8 @@ class MapPayload(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
-        if tag == "script" and attrs.get("id") == self.element_id:
-            if self.found or attrs.get("type") != "application/json":
+        if attrs.get("id") == self.element_id:
+            if self.found or tag != "script" or attrs.get("type") != "application/json":
                 raise ValueError(f"Ambiguous JSON map payload: {self.element_id}")
             self.active = self.found = True
 
@@ -48,6 +48,8 @@ class MapPayload(HTMLParser):
             self.parts.append(data)
 
     def read(self):
+        if not self.found:
+            raise ValueError(f"Missing JSON map payload: {self.element_id}")
         return json.loads("".join(self.parts))
 
 

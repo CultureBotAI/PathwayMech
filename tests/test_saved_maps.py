@@ -200,6 +200,19 @@ def test_pages_export_uses_one_blob_reader(snapshot, tmp_path, monkeypatch):
     ).read_bytes()
 
 
+@pytest.mark.parametrize("element", ["corpus-map-data", "seq-map-data"])
+def test_map_payload_id_belongs_to_one_json_script(element):
+    from pathwaymech.saved_maps import MapPayload
+
+    script = f'<script id="{element}" type="application/json">[1]</script>'.encode()
+    other = f'<div id="{element}"></div>'.encode()
+    assert MapPayload(script, element).read() == [1]
+    invalid = (other + script, script + other, script * 2, other, script.replace(b"json", b"xml"))
+    for page in (*invalid, b"<main></main>"):
+        with pytest.raises(ValueError, match=element):
+            MapPayload(page, element).read()
+
+
 def test_native_pages_artifact_uses_committed_publish_tree(snapshot, tmp_path):
     repo, sha = snapshot
     (repo / "pages/untracked.html").write_text("unpublished")
