@@ -29,6 +29,11 @@ def same(actual, expected, description):
         raise ValueError(f"{description} differs: got {actual!r}, expected {expected!r}")
 
 
+def check_fingerprint(expected, description, *representations):
+    if not any(fingerprint(rows) == expected for rows in representations):
+        raise ValueError(f"{description} differs from receipt")
+
+
 def check_coverage(entry, asset, kind, count, catalogue_count):
     coverage = asset["coverage"]
     same(entry["coverage"], coverage, kind + " index coverage")
@@ -90,7 +95,8 @@ def compare(bundle, baseline, repo):
     same(fingerprint(routes), baseline["catalogue"]["record_routes_sha256"], "Catalogue routes")
 
     def check_rows(kind, rows, original):
-        geometry, metadata = [], []
+        geometry, original_geometry = [], []
+        metadata, normalized_rows = [], []
         for p, source_row in zip(rows, original, strict=True):
             if p["metadata"].keys() & {
                 "id",
@@ -103,8 +109,7 @@ def compare(bundle, baseline, repo):
                 "proteins",
             }:
                 raise ValueError("Reserved point metadata field")
-            # The receipt uses float geometry but preserves the native JSON spelling
-            # in metadata. Check numeric equality before restoring that spelling.
+            # Numeric equality is exact. JSON spelling only matters to legacy digests.
             xy = [p["x"], p["y"]]
             original_xy = [source_row["x"], source_row["y"]]
             if any(type(v) not in (float, int) or not 0 <= v <= 1 for v in xy + original_xy):
@@ -114,8 +119,6 @@ def compare(bundle, baseline, repo):
                 **p["metadata"],
                 "id": p["id"],
                 "label": p["label"],
-                "x": source_row["x"],
-                "y": source_row["y"],
                 "url": p["page"],
             }
             destinations = [p["page"]]
@@ -127,7 +130,9 @@ def compare(bundle, baseline, repo):
                 destinations = native["proteins"] = p["members"]
             coordinates = [0.0 if v == 0 else float(v) for v in xy]
             geometry.append([p["id"], coordinates, p["page"], destinations])
+            original_geometry.append([p["id"], original_xy, p["page"], destinations])
             metadata.append(native)
+            normalized_rows.append({**native, "x": coordinates[0], "y": coordinates[1]})
             components = [
                 *(source_row.get("taxa") or []),
                 *(source_row.get("proteins") or []),
@@ -138,13 +143,22 @@ def compare(bundle, baseline, repo):
                 dict.fromkeys(t for t in components if isinstance(t, str) and t.strip())
             )
             same(p["search_terms"], expected_terms, kind + " search terms")
-        same(fingerprint(metadata), fingerprint(original), kind + " Git point metadata")
+        original_metadata = [
+            {k: v for k, v in row.items() if k not in {"x", "y"}} for row in original
+        ]
+        same(fingerprint(metadata), fingerprint(original_metadata), kind + " Git point metadata")
         same(len(rows), baseline[kind]["count"], kind + " count")
-        same(fingerprint(geometry), baseline[kind]["ordered_points_sha256"], kind + " geometry")
-        same(
-            fingerprint(metadata),
+        check_fingerprint(
+            baseline[kind]["ordered_points_sha256"], kind + " geometry", geometry, original_geometry
+        )
+        # Older metadata receipts included both coordinates. Retain their native
+        # and float spellings only at this boundary, after checking every other field.
+        check_fingerprint(
             baseline[kind]["served_point_metadata_sha256"],
             kind + " metadata",
+            metadata,
+            original,
+            normalized_rows,
         )
 
     same(index["default_set"], "pathway-text", "Default set")

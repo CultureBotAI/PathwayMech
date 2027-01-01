@@ -114,8 +114,10 @@ def release():
 
 
 @pytest.fixture
-def snapshot(tmp_path, release):
+def snapshot(tmp_path, release, request):
     cat, text, seq, raw_text, raw_seq = release
+    if hasattr(request, "param"):
+        text["points"][1].update(request.param)
     repo = tmp_path / "repo"
     pages, embeds = repo / "pages", repo / "data/embeddings"
     pages.mkdir(parents=True)
@@ -873,7 +875,8 @@ def test_explicit_encoder_fields_and_distance(release):
     assert asset["projection"] == {"implementation": "pacmap", "distance": "cosine"}
 
 
-def test_baseline_verifies_committed_inputs_and_staged_contents(tmp_path, release, snapshot):
+@pytest.fixture
+def staged_baseline(tmp_path, release, snapshot):
     verifier = runpy.run_path(
         str(Path(__file__).resolve().parents[1] / "scripts/adhoc/check_staged_map_baseline.py")
     )
@@ -918,8 +921,40 @@ def test_baseline_verifies_committed_inputs_and_staged_contents(tmp_path, releas
         }
     baseline["proteins"]["points_with_multiple_destinations"] = 1
     baseline["pathway_centroids"]["coordinate_decimals"] = 4
+    return output, baseline, compare, fingerprint
+
+
+@pytest.mark.parametrize("snapshot", [{"x": 0, "y": 1}, {"x": -0.0, "y": 1.0}], indirect=True)
+@pytest.mark.parametrize("receipt", ["original", "normalized", "without_xy"])
+def test_baseline_coordinate_spellings(staged_baseline, release, snapshot, receipt):
+    output, baseline, compare, fingerprint = staged_baseline
+    repo, _ = snapshot
+    rows = deepcopy(release[1]["points"])
+    if receipt != "original":
+        rows[1].update(x=0.0, y=1.0)
+        baseline["text"]["ordered_points_sha256"] = fingerprint([
+            [p["id"], [p["x"], p["y"]], p["url"], [p["url"]]] for p in rows
+        ])
+        if receipt == "without_xy":
+            for row in rows:
+                del row["x"], row["y"]
+        baseline["text"]["served_point_metadata_sha256"] = fingerprint(rows)
     compare(output, baseline, repo)
-    for name in native_pages:
+    for field in ("ordered_points_sha256", "served_point_metadata_sha256"):
+        wrong = deepcopy(baseline)
+        wrong["text"][field] = "0" * 64
+        with pytest.raises(ValueError, match="text geometry|text metadata"):
+            compare(output, wrong, repo)
+
+
+def test_baseline_verifies_committed_inputs_and_staged_contents(
+    tmp_path, release, snapshot, staged_baseline
+):
+    output, baseline, compare, _ = staged_baseline
+    repo, _ = snapshot
+    raw_text = release[3]
+    compare(output, baseline, repo)
+    for name in baseline["source_html_sha256"]:
         different_html = deepcopy(baseline)
         different_html["source_html_sha256"][name] = "0" * 64
         with pytest.raises(ValueError, match=f"Baseline HTML {name}"):
