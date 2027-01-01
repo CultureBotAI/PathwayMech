@@ -168,6 +168,37 @@ def test_unfinished_native_menu(fragment, unfinished):
         NativeMenus(b"<!doctype html><main>" + fragment)
 
 
+def test_empty_pages_export_reports_missing_selection(snapshot, tmp_path):
+    from pathwaymech.staged_map_routes import export_pages_files
+
+    repo, sha = snapshot
+    output = tmp_path / "empty"
+    with pytest.raises(ValueError, match="No native Pages files"):
+        export_pages_files(repo, sha, output, "pages/absent")
+    assert not output.exists()
+
+
+def test_pages_export_uses_one_blob_reader(snapshot, tmp_path, monkeypatch):
+    from pathwaymech.staged_map_routes import export_pages_files
+
+    repo, sha = snapshot
+    popen = subprocess.Popen
+    readers = []
+
+    def track_reader(args, **kwargs):
+        if "cat-file" in args:
+            readers.append(args)
+        return popen(args, **kwargs)
+
+    monkeypatch.setattr(subprocess, "Popen", track_reader)
+    output = tmp_path / "site"
+    export_pages_files(repo, sha, output, "pages")
+    assert len(readers) == 1
+    assert (output / "pages/sequence-map.html").read_bytes() == (
+        repo / "pages/sequence-map.html"
+    ).read_bytes()
+
+
 def test_native_pages_artifact_uses_committed_publish_tree(snapshot, tmp_path):
     repo, sha = snapshot
     (repo / "pages/untracked.html").write_text("unpublished")

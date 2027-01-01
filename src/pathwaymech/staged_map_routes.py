@@ -192,6 +192,9 @@ def export_pages_files(repo, revision, staged, *paths):
     """Copy the published static files from Git without applying export attributes."""
     git = ["git", "-C", str(repo)]
     tree = subprocess.check_output([*git, "ls-tree", "-rz", revision, "--", *paths])
+    if not tree:
+        raise ValueError("No native Pages files matched the requested paths")
+    entries = []
     for item in tree.split(b"\0")[:-1]:
         header, raw_path = item.split(b"\t", 1)
         mode, kind, oid = header.decode("ascii").split()
@@ -200,10 +203,31 @@ def export_pages_files(repo, revision, staged, *paths):
             raise ValueError("The native Pages tree contains a non-regular file")
         if (name != Path("index.html") and name.parts[:1] != ("pages",)) or ".." in name.parts:
             raise ValueError("Invalid native Pages path")
-        target = staged / name
-        target.parent.mkdir(parents=True, exist_ok=True)
-        with target.open("xb") as output:
-            subprocess.run([*git, "cat-file", "blob", oid], stdout=output, check=True)
+        entries.append((staged / name, oid.encode("ascii")))
+
+    # Read one reply before requesting the next blob, including its trailing newline.
+    with subprocess.Popen(
+        [*git, "cat-file", "--batch"], stdin=subprocess.PIPE, stdout=subprocess.PIPE
+    ) as reader:
+        for target, oid in entries:
+            reader.stdin.write(oid + b"\n")
+            reader.stdin.flush()
+            header = reader.stdout.readline().split()
+            if len(header) != 3 or header[:2] != [oid, b"blob"] or not header[2].isdigit():
+                raise ValueError("Unexpected native Pages blob header")
+            remaining = int(header[2])
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with target.open("xb") as output:
+                while remaining:
+                    chunk = reader.stdout.read(min(remaining, 1024 * 1024))
+                    if not chunk:
+                        raise ValueError("Truncated native Pages blob")
+                    output.write(chunk)
+                    remaining -= len(chunk)
+            if reader.stdout.read(1) != b"\n":
+                raise ValueError("Missing native Pages blob terminator")
+    if reader.returncode:
+        raise subprocess.CalledProcessError(reader.returncode, reader.args)
 
 
 def _install_viewer(claw, installed, revision):
