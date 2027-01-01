@@ -103,12 +103,19 @@ def compare(bundle, baseline, repo):
                 "proteins",
             }:
                 raise ValueError("Reserved point metadata field")
+            # The receipt uses float geometry but preserves the native JSON spelling
+            # in metadata. Check numeric equality before restoring that spelling.
+            xy = [p["x"], p["y"]]
+            original_xy = [source_row["x"], source_row["y"]]
+            if any(type(v) not in (float, int) or not 0 <= v <= 1 for v in xy + original_xy):
+                raise ValueError(f"Invalid {kind} coordinate")
+            same(xy, original_xy, kind + " Git point coordinates")
             native = {
                 **p["metadata"],
                 "id": p["id"],
                 "label": p["label"],
-                "x": p["x"],
-                "y": p["y"],
+                "x": source_row["x"],
+                "y": source_row["y"],
                 "url": p["page"],
             }
             destinations = [p["page"]]
@@ -118,7 +125,8 @@ def compare(bundle, baseline, repo):
                 native["pathway_labels"] = [link["label"] for link in p["links"]]
             elif kind == "pathway_centroids":
                 destinations = native["proteins"] = p["members"]
-            geometry.append([p["id"], [p["x"], p["y"]], p["page"], destinations])
+            coordinates = [0.0 if v == 0 else float(v) for v in xy]
+            geometry.append([p["id"], coordinates, p["page"], destinations])
             metadata.append(native)
             components = [
                 *(source_row.get("taxa") or []),

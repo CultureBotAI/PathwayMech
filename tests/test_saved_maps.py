@@ -80,12 +80,12 @@ def release():
             "id": beta["id"],
             "label": "Second label",
             "url": beta["page"],
-            "x": 0.75,
-            "y": 0.25,
+            "x": 0.0,
+            "y": 1.0,
             "taxa": None,
         }
     )
-    txt_source["points"].append([0.75, 0.25, 1, beta["id"]])
+    txt_source["points"].append([0.0, 1.0, 1, beta["id"]])
     txt_source["n"] = 2
     for identifier, x, y in [("protein-3", 0.45678, 0.91234), ("protein-2", 0.23, 0.31)]:
         seq["proteins"].append(
@@ -821,6 +821,10 @@ def test_baseline_verifies_committed_inputs_and_staged_contents(tmp_path, releas
     original = json.loads(manifest_path.read_bytes())
     asset = json.loads(asset_path.read_bytes())
     for edit, message in [
+        (lambda i, a: a["points"][1].update(x=0, y=1), None),
+        (lambda i, a: a["points"][1].update(x=0.01), "Git point coordinates"),
+        (lambda i, a: a["points"][1].update(label="Changed"), "Git point metadata"),
+        (lambda i, a: a["points"][1].update(y=True), "coordinate"),
         (lambda i, a: i["sets"].append(i["sets"][0]), "Ordered map sets"),
         (lambda i, a: i["catalogue"].update(path="elsewhere"), "Catalogue path"),
         (lambda i, a: a["source"].update(path="elsewhere"), "coordinate path"),
@@ -837,6 +841,9 @@ def test_baseline_verifies_committed_inputs_and_staged_contents(tmp_path, releas
         changed["sets"][0]["sha256"] = hashlib.sha256(raw).hexdigest()
         asset_path.write_bytes(raw)
         manifest_path.write_bytes(json_bytes(changed))
+        if message is None:
+            compare(output, baseline, repo)
+            continue
         with pytest.raises(ValueError, match=message):
             compare(output, baseline, repo)
     asset_path.write_bytes(json_bytes(asset))
