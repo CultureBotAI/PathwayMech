@@ -125,6 +125,18 @@ description: 'In S. cerevisiae, Lys20 and Lys21 form homocitrate and respond to 
   from isocitrate to homocitrate.
 
 
+  Idp1 in mitochondria and Idp2 in the cytosol can also make 2-oxoglutarate from isocitrate. Both
+  reduce NADP. Removing Idp1 cut the combined NADP-dependent activity in the assay by about 97%, yet
+  the whole-cell 2-oxoglutarate pool fell by only 16%. The authors found no significant change in
+  estimated total lysine flux in this mutant.
+
+
+  Cytosolic Idp2 could supply 2-oxoglutarate to Lys20 or Lys21 without export from mitochondria. In
+  the proposed redox shuttle, that same product returns to mitochondria through Yhm2 and Idp1
+  consumes it to regenerate isocitrate. Only the oxidative reaction is drawn here. The assays do not
+  establish which route supplies homocitrate in the cell.
+
+
   Export through Yhm2 could supply 2-oxoglutarate for homocitrate synthesis outside mitochondria.
   The proposed redox shuttle runs the exchange in the opposite direction. The effects of YHM2
   deletion on cytosolic 2-oxoglutarate differed with oxidative stress. The net direction during
@@ -616,6 +628,12 @@ participants:
 - id: UniProtKB:P06782
   label: Carbon catabolite-derepressing protein kinase
   category: protein
+- id: UniProtKB:P21954
+  label: Isocitrate dehydrogenase [NADP], mitochondrial
+  category: protein
+- id: UniProtKB:P41939
+  label: Isocitrate dehydrogenase [NADP] cytoplasmic
+  category: protein
 reactions:
 - id: gomodel:1.5.1.7-RXN
   label: saccharopine dehydrogenase (NAD+, L-lysine-forming) activity
@@ -700,6 +718,10 @@ reactions:
   direction: left_to_right
 - id: RHEA:23633
   label: D-threo-isocitrate + NAD(+) => 2-oxoglutarate + CO2 + NADH
+  category: molecular_activity
+  direction: left_to_right
+- id: RHEA:19630
+  label: D-threo-isocitrate + NADP(+) => 2-oxoglutarate + CO2 + NADPH
   category: molecular_activity
   direction: left_to_right
 mechanistic_edges:
@@ -24651,8 +24673,9 @@ mechanistic_edges:
   subject: RHEA:23633
   predicate: has_output
   object: CHEBI:16810
-  description: The complex produces 2-oxoglutarate. Loss of Idh2 reduced both the whole-cell pool and
-    the estimated rate of lysine production. Slower growth contributed to the rate difference.
+  description: Idh1–Idh2 produces 2-oxoglutarate. The IDH2 deletion lowered the whole-cell pool and estimated
+    lysine flux despite increased Idp activity. Slower growth contributed to the flux difference. With
+    IDP1 deleted, the pool fell less and the flux estimate did not differ significantly from wild type.
   evidence:
   - reference_id: RHEA:23633
     source_locator: Rhea 23633, 23632_R, contains1 link to Participant_23632_compound_2975, compound
@@ -24676,6 +24699,27 @@ mechanistic_edges:
       238 ± 13 for idp1Δ in nmol per 10⁸ cells per hour. The authors multiplied free and protein pools
       by growth rate and summed the two contributions. Only idh2Δ carries a significance mark for this
       flux among those two deletions.
+  - reference_id: PMID:24034837
+    source_locator: Experimental procedures, enzyme activities, definition of Idp and assay for 2-oxoglutarate
+      formation. Table 1, idp1Δ.
+    source_assertion: The authors count Idp1, Idp2 and Idp3 together. They added 1 mM NADP and 4 mM D,L-isocitrate
+      to what they call a cytosolic fraction. The IDP1 mutant was BY4741 idp1::kanMX4 with pRS426. This
+      assay does not localize the activity.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:24034837
+    source_locator: Table 2, Idp and Idh rows, WT and idp1Δ. See also idh2Δ and statistical footnotes.
+    source_assertion: In the IDP1 deletion the mean combined Idp activity was 4 ± 2 versus 129 ± 8 in
+      wild type, in nmol per minute per mg protein (P < 0.005). NAD-dependent Idh activity was 44 ± 4
+      versus 46 ± 4. With IDH2 deleted, Idp activity was 212 ± 17.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:24034837
+    source_locator: Table 3, WT and idp1Δ, 2-OG, Lysfree, Lysprot and JLys total. Experimental procedures,
+      steady-state fluxes.
+    source_assertion: In idp1Δ, 2-oxoglutarate fell from 0.89 to 0.75 nmol per 10⁸ cells. Free lysine
+      was 25 versus 29 and protein lysine 900 versus 902 in the same units. Only the change in 2-oxoglutarate
+      has a significance mark among those pools. The total lysine estimate uses the measured pools and
+      growth rate.
+    assay_taxon: NCBITaxon:4932
   coefficient: 1
 - id: lysine-idh-carbon-dioxide
   subject: RHEA:23633
@@ -25416,6 +25460,721 @@ mechanistic_edges:
         authors report means and standard deviations for three rate measurements. Replacing Ser72 and
         Ser75 with glutamates also reduced activity.
       assay_taxon: NCBITaxon:4932
+- id: lysine-idp1-site
+  subject: UniProtKB:P21954
+  predicate: located_in
+  object: GO:0005739
+  description: Idp1 is mitochondrial. Endogenous Idp1 followed the organelle pellet in two fractionation
+    studies. The pellet alone cannot resolve the mitochondrial matrix.
+  evidence:
+  - reference_id: UniProtKB:P21954
+    source_locator: UniProtKB 2026_03, results[565], primaryAccession, organism, proteinDescription
+      and uniProtKBCrossReferences[0].
+    source_assertion: The reviewed S288C protein P21954 maps to SGD:S000002224 with gene name IDP1.
+      The recommended name identifies the mitochondrial NADP-dependent isocitrate dehydrogenase.
+  - reference_id: PMID:18275837
+    source_locator: PMC2295207, Results on Figure 4B, endogenous yeast enzymes in lanes 1–3. Controls
+      in Figure 4A.
+    source_assertion: In parental yeast expressing a mouse enzyme or its targeting variant, endogenous
+      Idp1 was predominantly in the organelle pellet and Idp2 in the cytosolic fraction. The authors
+      used Idp1 to check mitochondrial breakage. The peroxisomal marker also reports some organelle
+      breakage.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:19854152
+    source_locator: PMC2812674, Results on Figure 2A, left panels and comparison with right panels.
+      Table 1, footnote a.
+    source_assertion: In petroselinate-grown idp2Δ cells expressing authentic plasmid-borne Idp2, most
+      Idp2 was cytosolic and endogenous Idp1 was in the organelle fraction. The other construct adds
+      a peroxisomal targeting signal. Table 1 repeats the earlier yeast kinetic measurements.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:8099357
+    source_locator: MED 8099357, abstract, isozyme comparison and disruption phenotypes.
+    source_assertion: The authors distinguish mitochondrial NAD-dependent IDH from NADP-dependent Idp1.
+      Loss of IDH prevented respiration with added citrate in isolated mitochondria. Either enzyme could
+      contribute 2-oxoglutarate for glutamate synthesis. This comparison did not measure lysine synthesis.
+- id: lysine-idp1-activity
+  subject: UniProtKB:P21954
+  predicate: catalyzes
+  object: RHEA:19630
+  description: Purified Idp1 oxidized isocitrate with NADP. Removing IDP1 sharply reduced combined Idp
+    activity in the BY4741 series. The extract assay includes all three Idp enzymes.
+  evidence:
+  - reference_id: UniProtKB:P21954
+    source_locator: UniProtKB 2026_03, results[565], primaryAccession, organism, proteinDescription
+      and uniProtKBCrossReferences[0].
+    source_assertion: The reviewed S288C protein P21954 maps to SGD:S000002224 with gene name IDP1.
+      The recommended name identifies the mitochondrial NADP-dependent isocitrate dehydrogenase.
+  - reference_id: RHEA:19630
+    source_locator: Rhea 142, directional reaction 19630, substrates 19629_L, products 19629_R and contains1
+      on each side.
+    source_assertion: The approved oxidative direction consumes one D-threo-isocitrate and one NADP
+      and releases one each of 2-oxoglutarate, carbon dioxide and NADPH. The balanced equation has no
+      additional proton.
+  - reference_id: PMID:18275837
+    source_locator: PMC2295207, Materials and Methods, expression and purification. Compare the opening
+      Results paragraph and Figure 1, lanes 1 and 2.
+    source_assertion: The authors expressed His-tagged yeast Idp1 or Idp2 in yeast lacking all three
+      IDP genes and purified the proteins by affinity chromatography. Methods places the tags at the
+      3′ end of the coding regions and Results says 5′. Lanes 4 and 5 contain mouse proteins.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:18275837
+    source_locator: PMC2295207, Materials and Methods, saturation kinetics. Figure 2 and Table 2, footnote
+      a.
+    source_assertion: The oxidative assay varied D-isocitrate at 0.5 mM NADP or NADP at 2.5 mM D-isocitrate.
+      For the reported kinetic parameters the authors used pH 8.0 for yeast Idp1 and 7.5 for yeast Idp2.
+      The reverse assay used 2-oxoglutarate and NADPH.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:18275837
+    source_locator: PMC2295207, Table 2, yeast IDP1 column. Results on oxidative decarboxylation.
+    source_assertion: For yeast Idp1, the authors report a maximum rate of 65 ± 17 U per mg and apparent
+      Km values of 30 ± 0 µM for isocitrate and 30 ± 0 µM for NADP. These are values for the isolated
+      enzyme at its assay pH.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:24034837
+    source_locator: Experimental procedures, enzyme activities, definition of Idp and assay for 2-oxoglutarate
+      formation. Table 1, idp1Δ.
+    source_assertion: The authors count Idp1, Idp2 and Idp3 together. They added 1 mM NADP and 4 mM
+      D,L-isocitrate to what they call a cytosolic fraction. The IDP1 mutant was BY4741 idp1::kanMX4
+      with pRS426. This assay does not localize the activity.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:24034837
+    source_locator: Table 2, Idp and Idh rows, WT and idp1Δ. See also idh2Δ and statistical footnotes.
+    source_assertion: In the IDP1 deletion the mean combined Idp activity was 4 ± 2 versus 129 ± 8 in
+      wild type, in nmol per minute per mg protein (P < 0.005). NAD-dependent Idh activity was 44 ±
+      4 versus 46 ± 4. With IDH2 deleted, Idp activity was 212 ± 17.
+    assay_taxon: NCBITaxon:4932
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: The kinetic study used His-tagged yeast Idp1 expressed in a strain lacking the three
+      endogenous Idp enzymes. The paper gives conflicting tag positions.
+    evidence:
+    - reference_id: PMID:18275837
+      source_locator: PMC2295207, Materials and Methods, expression and purification. Compare the opening
+        Results paragraph and Figure 1, lanes 1 and 2.
+      source_assertion: The authors expressed His-tagged yeast Idp1 or Idp2 in yeast lacking all three
+        IDP genes and purified the proteins by affinity chromatography. Methods places the tags at the
+        3′ end of the coding regions and Results says 5′. Lanes 4 and 5 contain mouse proteins.
+      assay_taxon: NCBITaxon:4932
+    - reference_id: PMID:18275837
+      source_locator: PMC2295207, Table 2, yeast IDP1 column. Results on oxidative decarboxylation.
+      source_assertion: For yeast Idp1, the authors report a maximum rate of 65 ± 17 U per mg and apparent
+        Km values of 30 ± 0 µM for isocitrate and 30 ± 0 µM for NADP. These are values for the isolated
+        enzyme at its assay pH.
+      assay_taxon: NCBITaxon:4932
+- id: lysine-idp1-magnesium
+  subject: UniProtKB:P21954
+  predicate: has_cofactor
+  object: CHEBI:18420
+  description: Idp1 may bind magnesium as an alternative to manganese. The annotation is based on similarity
+    and describes one site per subunit.
+  evidence:
+  - reference_id: UniProtKB:P21954
+    source_locator: UniProtKB 2026_03, results[565], primaryAccession, organism, proteinDescription
+      and uniProtKBCrossReferences[0].
+    source_assertion: The reviewed S288C protein P21954 maps to SGD:S000002224 with gene name IDP1.
+      The recommended name identifies the mitochondrial NADP-dependent isocitrate dehydrogenase.
+  - reference_id: UniProtKB:P21954
+    source_locator: UniProtKB 2026_03, results[565], comments[0], cofactors and note, ECO:0000250.
+    source_assertion: The entry for Idp1 infers one magnesium or manganese ion per subunit by similarity.
+      The alternatives are CHEBI:18420 and CHEBI:29035. This annotation provides no measurement of occupancy
+      in yeast.
+  knowledge_level: prediction
+- id: lysine-idp1-manganese
+  subject: UniProtKB:P21954
+  predicate: has_cofactor
+  object: CHEBI:29035
+  description: Idp1 may bind manganese as an alternative to magnesium. The annotation is based on similarity
+    and describes one site per subunit.
+  evidence:
+  - reference_id: UniProtKB:P21954
+    source_locator: UniProtKB 2026_03, results[565], primaryAccession, organism, proteinDescription
+      and uniProtKBCrossReferences[0].
+    source_assertion: The reviewed S288C protein P21954 maps to SGD:S000002224 with gene name IDP1.
+      The recommended name identifies the mitochondrial NADP-dependent isocitrate dehydrogenase.
+  - reference_id: UniProtKB:P21954
+    source_locator: UniProtKB 2026_03, results[565], comments[0], cofactors and note, ECO:0000250.
+    source_assertion: The entry for Idp1 infers one magnesium or manganese ion per subunit by similarity.
+      The alternatives are CHEBI:18420 and CHEBI:29035. This annotation provides no measurement of occupancy
+      in yeast.
+  knowledge_level: prediction
+- id: lysine-idp2-site
+  subject: UniProtKB:P41939
+  predicate: located_in
+  object: GO:0005829
+  description: Endogenous Idp2 and the unmodified plasmid product both followed the cytosolic fraction.
+    Appending a peroxisomal targeting signal changes that distribution.
+  evidence:
+  - reference_id: UniProtKB:P41939
+    source_locator: UniProtKB 2026_03, results[1832], primaryAccession, organism, proteinDescription
+      and uniProtKBCrossReferences[0].
+    source_assertion: The reviewed S288C protein P41939 maps to SGD:S000004164 with gene name IDP2.
+      The recommended name identifies the cytoplasmic NADP-dependent isocitrate dehydrogenase.
+  - reference_id: PMID:18275837
+    source_locator: PMC2295207, Results on Figure 4B, endogenous yeast enzymes in lanes 1–3. Controls
+      in Figure 4A.
+    source_assertion: In parental yeast expressing a mouse enzyme or its targeting variant, endogenous
+      Idp1 was predominantly in the organelle pellet and Idp2 in the cytosolic fraction. The authors
+      used Idp1 to check mitochondrial breakage. The peroxisomal marker also reports some organelle
+      breakage.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:19854152
+    source_locator: PMC2812674, Results on Figure 2A, left panels and comparison with right panels.
+      Table 1, footnote a.
+    source_assertion: In petroselinate-grown idp2Δ cells expressing authentic plasmid-borne Idp2, most
+      Idp2 was cytosolic and endogenous Idp1 was in the organelle fraction. The other construct adds
+      a peroxisomal targeting signal. Table 1 repeats the earlier yeast kinetic measurements.
+    assay_taxon: NCBITaxon:4932
+- id: lysine-idp2-activity
+  subject: UniProtKB:P41939
+  predicate: catalyzes
+  object: RHEA:19630
+  description: Purified Idp2 catalyzed oxidative decarboxylation. It can also use 2-oxoglutarate in
+    the reverse reaction. Similar apparent substrate affinities in the two directions leave net flux
+    unresolved.
+  evidence:
+  - reference_id: UniProtKB:P41939
+    source_locator: UniProtKB 2026_03, results[1832], primaryAccession, organism, proteinDescription
+      and uniProtKBCrossReferences[0].
+    source_assertion: The reviewed S288C protein P41939 maps to SGD:S000004164 with gene name IDP2.
+      The recommended name identifies the cytoplasmic NADP-dependent isocitrate dehydrogenase.
+  - reference_id: RHEA:19630
+    source_locator: Rhea 142, directional reaction 19630, substrates 19629_L, products 19629_R and contains1
+      on each side.
+    source_assertion: The approved oxidative direction consumes one D-threo-isocitrate and one NADP
+      and releases one each of 2-oxoglutarate, carbon dioxide and NADPH. The balanced equation has no
+      additional proton.
+  - reference_id: PMID:18275837
+    source_locator: PMC2295207, Materials and Methods, expression and purification. Compare the opening
+      Results paragraph and Figure 1, lanes 1 and 2.
+    source_assertion: The authors expressed His-tagged yeast Idp1 or Idp2 in yeast lacking all three
+      IDP genes and purified the proteins by affinity chromatography. Methods places the tags at the
+      3′ end of the coding regions and Results says 5′. Lanes 4 and 5 contain mouse proteins.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:18275837
+    source_locator: PMC2295207, Materials and Methods, saturation kinetics. Figure 2 and Table 2, footnote
+      a.
+    source_assertion: The oxidative assay varied D-isocitrate at 0.5 mM NADP or NADP at 2.5 mM D-isocitrate.
+      For the reported kinetic parameters the authors used pH 8.0 for yeast Idp1 and 7.5 for yeast Idp2.
+      The reverse assay used 2-oxoglutarate and NADPH.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:18275837
+    source_locator: PMC2295207, Table 2, yeast IDP2 column. Results on oxidative decarboxylation.
+    source_assertion: For yeast Idp2, the authors report a maximum rate of 126 ± 25 U per mg and apparent
+      Km values of 220 ± 30 µM for isocitrate and 20 ± 0 µM for NADP. These are values for the isolated
+      enzyme at its assay pH.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:18275837
+    source_locator: PMC2295207, Results, paragraph discussing Table 2 and reverse carboxylation.
+    source_assertion: The authors report similar apparent Km values for isocitrate in the forward reaction
+      and 2-oxoglutarate in the reverse reaction for yeast Idp2. For Idp1 the value for isocitrate was
+      lower. They do not tabulate reverse rates here.
+    assay_taxon: NCBITaxon:4932
+  endpoint_qualifiers:
+  - endpoint: subject
+    kind: experimental_construct
+    description: The kinetic study used His-tagged yeast Idp2 expressed in a strain lacking the three
+      endogenous Idp enzymes. The paper gives conflicting tag positions.
+    evidence:
+    - reference_id: PMID:18275837
+      source_locator: PMC2295207, Materials and Methods, expression and purification. Compare the opening
+        Results paragraph and Figure 1, lanes 1 and 2.
+      source_assertion: The authors expressed His-tagged yeast Idp1 or Idp2 in yeast lacking all three
+        IDP genes and purified the proteins by affinity chromatography. Methods places the tags at the
+        3′ end of the coding regions and Results says 5′. Lanes 4 and 5 contain mouse proteins.
+      assay_taxon: NCBITaxon:4932
+    - reference_id: PMID:18275837
+      source_locator: PMC2295207, Table 2, yeast IDP2 column. Results on oxidative decarboxylation.
+      source_assertion: For yeast Idp2, the authors report a maximum rate of 126 ± 25 U per mg and apparent
+        Km values of 220 ± 30 µM for isocitrate and 20 ± 0 µM for NADP. These are values for the isolated
+        enzyme at its assay pH.
+      assay_taxon: NCBITaxon:4932
+- id: lysine-idp2-magnesium
+  subject: UniProtKB:P41939
+  predicate: has_cofactor
+  object: CHEBI:18420
+  description: Idp2 may bind magnesium as an alternative to manganese. The annotation is based on similarity
+    and describes one site per subunit.
+  evidence:
+  - reference_id: UniProtKB:P41939
+    source_locator: UniProtKB 2026_03, results[1832], primaryAccession, organism, proteinDescription
+      and uniProtKBCrossReferences[0].
+    source_assertion: The reviewed S288C protein P41939 maps to SGD:S000004164 with gene name IDP2.
+      The recommended name identifies the cytoplasmic NADP-dependent isocitrate dehydrogenase.
+  - reference_id: UniProtKB:P41939
+    source_locator: UniProtKB 2026_03, results[1832], comments[0], cofactors and note, ECO:0000250.
+    source_assertion: The entry for Idp2 infers one magnesium or manganese ion per subunit by similarity.
+      The alternatives are CHEBI:18420 and CHEBI:29035. This annotation provides no measurement of occupancy
+      in yeast.
+  knowledge_level: prediction
+- id: lysine-idp2-manganese
+  subject: UniProtKB:P41939
+  predicate: has_cofactor
+  object: CHEBI:29035
+  description: Idp2 may bind manganese as an alternative to magnesium. The annotation is based on similarity
+    and describes one site per subunit.
+  evidence:
+  - reference_id: UniProtKB:P41939
+    source_locator: UniProtKB 2026_03, results[1832], primaryAccession, organism, proteinDescription
+      and uniProtKBCrossReferences[0].
+    source_assertion: The reviewed S288C protein P41939 maps to SGD:S000004164 with gene name IDP2.
+      The recommended name identifies the cytoplasmic NADP-dependent isocitrate dehydrogenase.
+  - reference_id: UniProtKB:P41939
+    source_locator: UniProtKB 2026_03, results[1832], comments[0], cofactors and note, ECO:0000250.
+    source_assertion: The entry for Idp2 infers one magnesium or manganese ion per subunit by similarity.
+      The alternatives are CHEBI:18420 and CHEBI:29035. This annotation provides no measurement of occupancy
+      in yeast.
+  knowledge_level: prediction
+- id: lysine-idp-isocitrate
+  subject: RHEA:19630
+  predicate: has_input
+  object: CHEBI:15562
+  description: The assay used D-isocitrate. The oxidative reaction specifies D-threo-isocitrate. The
+    two yeast enzymes had different apparent affinities at their respective assay pH values.
+  evidence:
+  - reference_id: RHEA:19630
+    source_locator: Rhea 142, directional reaction 19630, substrates 19629_L, products 19629_R and contains1
+      on each side.
+    source_assertion: The approved oxidative direction consumes one D-threo-isocitrate and one NADP
+      and releases one each of 2-oxoglutarate, carbon dioxide and NADPH. The balanced equation has no
+      additional proton.
+  - reference_id: PMID:18275837
+    source_locator: PMC2295207, Materials and Methods, saturation kinetics. Figure 2 and Table 2, footnote
+      a.
+    source_assertion: The oxidative assay varied D-isocitrate at 0.5 mM NADP or NADP at 2.5 mM D-isocitrate.
+      For the reported kinetic parameters the authors used pH 8.0 for yeast Idp1 and 7.5 for yeast Idp2.
+      The reverse assay used 2-oxoglutarate and NADPH.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:18275837
+    source_locator: PMC2295207, Table 2, yeast IDP1 column. Results on oxidative decarboxylation.
+    source_assertion: For yeast Idp1, the authors report a maximum rate of 65 ± 17 U per mg and apparent
+      Km values of 30 ± 0 µM for isocitrate and 30 ± 0 µM for NADP. These are values for the isolated
+      enzyme at its assay pH.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:18275837
+    source_locator: PMC2295207, Table 2, yeast IDP2 column. Results on oxidative decarboxylation.
+    source_assertion: For yeast Idp2, the authors report a maximum rate of 126 ± 25 U per mg and apparent
+      Km values of 220 ± 30 µM for isocitrate and 20 ± 0 µM for NADP. These are values for the isolated
+      enzyme at its assay pH.
+    assay_taxon: NCBITaxon:4932
+  coefficient: 1
+- id: lysine-idp-nadp
+  subject: RHEA:19630
+  predicate: has_input
+  object: CHEBI:58349
+  description: Both yeast proteins accept NADP. The NAD-dependent Idh1–Idh2 reaction has a separate
+    coenzyme input.
+  evidence:
+  - reference_id: RHEA:19630
+    source_locator: Rhea 142, directional reaction 19630, substrates 19629_L, products 19629_R and contains1
+      on each side.
+    source_assertion: The approved oxidative direction consumes one D-threo-isocitrate and one NADP
+      and releases one each of 2-oxoglutarate, carbon dioxide and NADPH. The balanced equation has no
+      additional proton.
+  - reference_id: PMID:18275837
+    source_locator: PMC2295207, Materials and Methods, saturation kinetics. Figure 2 and Table 2, footnote
+      a.
+    source_assertion: The oxidative assay varied D-isocitrate at 0.5 mM NADP or NADP at 2.5 mM D-isocitrate.
+      For the reported kinetic parameters the authors used pH 8.0 for yeast Idp1 and 7.5 for yeast Idp2.
+      The reverse assay used 2-oxoglutarate and NADPH.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:18275837
+    source_locator: PMC2295207, Table 2, yeast IDP1 column. Results on oxidative decarboxylation.
+    source_assertion: For yeast Idp1, the authors report a maximum rate of 65 ± 17 U per mg and apparent
+      Km values of 30 ± 0 µM for isocitrate and 30 ± 0 µM for NADP. These are values for the isolated
+      enzyme at its assay pH.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:18275837
+    source_locator: PMC2295207, Table 2, yeast IDP2 column. Results on oxidative decarboxylation.
+    source_assertion: For yeast Idp2, the authors report a maximum rate of 126 ± 25 U per mg and apparent
+      Km values of 220 ± 30 µM for isocitrate and 20 ± 0 µM for NADP. These are values for the isolated
+      enzyme at its assay pH.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:24034837
+    source_locator: Experimental procedures, enzyme activities, definition of Idp and assay for 2-oxoglutarate
+      formation. Table 1, idp1Δ.
+    source_assertion: The authors count Idp1, Idp2 and Idp3 together. They added 1 mM NADP and 4 mM
+      D,L-isocitrate to what they call a cytosolic fraction. The IDP1 mutant was BY4741 idp1::kanMX4
+      with pRS426. This assay does not localize the activity.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:24034837
+    source_locator: Table 2, Idp and Idh rows, WT and idp1Δ. See also idh2Δ and statistical footnotes.
+    source_assertion: In the IDP1 deletion the mean combined Idp activity was 4 ± 2 versus 129 ± 8 in
+      wild type, in nmol per minute per mg protein (P < 0.005). NAD-dependent Idh activity was 44 ±
+      4 versus 46 ± 4. With IDH2 deleted, Idp activity was 212 ± 17.
+    assay_taxon: NCBITaxon:4932
+  coefficient: 1
+- id: lysine-idp-oxoglutarate
+  subject: RHEA:19630
+  predicate: has_output
+  object: CHEBI:16810
+  description: Each oxidative turnover forms one 2-oxoglutarate. In glucose-grown yeast, deleting IDP1
+    left about 84% of the whole-cell pool despite the large loss of measured Idp activity. The pool
+    measurement cannot distinguish the compartments.
+  evidence:
+  - reference_id: RHEA:19630
+    source_locator: Rhea 142, directional reaction 19630, substrates 19629_L, products 19629_R and contains1
+      on each side.
+    source_assertion: The approved oxidative direction consumes one D-threo-isocitrate and one NADP
+      and releases one each of 2-oxoglutarate, carbon dioxide and NADPH. The balanced equation has no
+      additional proton.
+  - reference_id: PMID:18275837
+    source_locator: PMC2295207, Materials and Methods, saturation kinetics. Figure 2 and Table 2, footnote
+      a.
+    source_assertion: The oxidative assay varied D-isocitrate at 0.5 mM NADP or NADP at 2.5 mM D-isocitrate.
+      For the reported kinetic parameters the authors used pH 8.0 for yeast Idp1 and 7.5 for yeast Idp2.
+      The reverse assay used 2-oxoglutarate and NADPH.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:18275837
+    source_locator: PMC2295207, Table 2, yeast IDP1 column. Results on oxidative decarboxylation.
+    source_assertion: For yeast Idp1, the authors report a maximum rate of 65 ± 17 U per mg and apparent
+      Km values of 30 ± 0 µM for isocitrate and 30 ± 0 µM for NADP. These are values for the isolated
+      enzyme at its assay pH.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:18275837
+    source_locator: PMC2295207, Table 2, yeast IDP2 column. Results on oxidative decarboxylation.
+    source_assertion: For yeast Idp2, the authors report a maximum rate of 126 ± 25 U per mg and apparent
+      Km values of 220 ± 30 µM for isocitrate and 20 ± 0 µM for NADP. These are values for the isolated
+      enzyme at its assay pH.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:24034837
+    source_locator: Experimental procedures, enzyme activities, definition of Idp and assay for 2-oxoglutarate
+      formation. Table 1, idp1Δ.
+    source_assertion: The authors count Idp1, Idp2 and Idp3 together. They added 1 mM NADP and 4 mM
+      D,L-isocitrate to what they call a cytosolic fraction. The IDP1 mutant was BY4741 idp1::kanMX4
+      with pRS426. This assay does not localize the activity.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:24034837
+    source_locator: Table 2, Idp and Idh rows, WT and idp1Δ. See also idh2Δ and statistical footnotes.
+    source_assertion: In the IDP1 deletion the mean combined Idp activity was 4 ± 2 versus 129 ± 8 in
+      wild type, in nmol per minute per mg protein (P < 0.005). NAD-dependent Idh activity was 44 ±
+      4 versus 46 ± 4. With IDH2 deleted, Idp activity was 212 ± 17.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:24034837
+    source_locator: Table 3, WT and idp1Δ, 2-OG, Lysfree, Lysprot and JLys total. Experimental procedures,
+      steady-state fluxes.
+    source_assertion: In idp1Δ, 2-oxoglutarate fell from 0.89 to 0.75 nmol per 10⁸ cells. Free lysine
+      was 25 versus 29 and protein lysine 900 versus 902 in the same units. Only the change in 2-oxoglutarate
+      has a significance mark among those pools. The total lysine estimate uses the measured pools and
+      growth rate.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:24034837
+    source_locator: Table 3, total lysine flux and footnotes. Results, determination of elasticity and
+      flux-control coefficients, PDF p. 7.
+    source_assertion: Total lysine flux estimates were 250 ± 14 for the parent, 126 ± 10 for idh2Δ and
+      238 ± 13 for idp1Δ in nmol per 10⁸ cells per hour. The authors multiplied free and protein pools
+      by growth rate and summed the two contributions. Only idh2Δ carries a significance mark for this
+      flux among those two deletions.
+  coefficient: 1
+- id: lysine-idp-carbon-dioxide
+  subject: RHEA:19630
+  predicate: has_output
+  object: CHEBI:16526
+  description: Decarboxylation releases one carbon dioxide. Its coefficient comes from the reaction
+    equation. The saturation curves measure enzyme activity.
+  evidence:
+  - reference_id: RHEA:19630
+    source_locator: Rhea 142, directional reaction 19630, substrates 19629_L, products 19629_R and contains1
+      on each side.
+    source_assertion: The approved oxidative direction consumes one D-threo-isocitrate and one NADP
+      and releases one each of 2-oxoglutarate, carbon dioxide and NADPH. The balanced equation has no
+      additional proton.
+  - reference_id: PMID:18275837
+    source_locator: PMC2295207, Materials and Methods, saturation kinetics. Figure 2 and Table 2, footnote
+      a.
+    source_assertion: The oxidative assay varied D-isocitrate at 0.5 mM NADP or NADP at 2.5 mM D-isocitrate.
+      For the reported kinetic parameters the authors used pH 8.0 for yeast Idp1 and 7.5 for yeast Idp2.
+      The reverse assay used 2-oxoglutarate and NADPH.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:18275837
+    source_locator: PMC2295207, Table 2, yeast IDP1 column. Results on oxidative decarboxylation.
+    source_assertion: For yeast Idp1, the authors report a maximum rate of 65 ± 17 U per mg and apparent
+      Km values of 30 ± 0 µM for isocitrate and 30 ± 0 µM for NADP. These are values for the isolated
+      enzyme at its assay pH.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:18275837
+    source_locator: PMC2295207, Table 2, yeast IDP2 column. Results on oxidative decarboxylation.
+    source_assertion: For yeast Idp2, the authors report a maximum rate of 126 ± 25 U per mg and apparent
+      Km values of 220 ± 30 µM for isocitrate and 20 ± 0 µM for NADP. These are values for the isolated
+      enzyme at its assay pH.
+    assay_taxon: NCBITaxon:4932
+  coefficient: 1
+- id: lysine-idp-nadph
+  subject: RHEA:19630
+  predicate: has_output
+  object: CHEBI:57783
+  description: Oxidation reduces NADP to NADPH. The redox shuttle model places this production in the
+    cytosol and consumes reducing equivalents in mitochondria. The two pools are distinct.
+  evidence:
+  - reference_id: RHEA:19630
+    source_locator: Rhea 142, directional reaction 19630, substrates 19629_L, products 19629_R and contains1
+      on each side.
+    source_assertion: The approved oxidative direction consumes one D-threo-isocitrate and one NADP
+      and releases one each of 2-oxoglutarate, carbon dioxide and NADPH. The balanced equation has no
+      additional proton.
+  - reference_id: PMID:18275837
+    source_locator: PMC2295207, Materials and Methods, saturation kinetics. Figure 2 and Table 2, footnote
+      a.
+    source_assertion: The oxidative assay varied D-isocitrate at 0.5 mM NADP or NADP at 2.5 mM D-isocitrate.
+      For the reported kinetic parameters the authors used pH 8.0 for yeast Idp1 and 7.5 for yeast Idp2.
+      The reverse assay used 2-oxoglutarate and NADPH.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:18275837
+    source_locator: PMC2295207, Table 2, yeast IDP1 column. Results on oxidative decarboxylation.
+    source_assertion: For yeast Idp1, the authors report a maximum rate of 65 ± 17 U per mg and apparent
+      Km values of 30 ± 0 µM for isocitrate and 30 ± 0 µM for NADP. These are values for the isolated
+      enzyme at its assay pH.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:18275837
+    source_locator: PMC2295207, Table 2, yeast IDP2 column. Results on oxidative decarboxylation.
+    source_assertion: For yeast Idp2, the authors report a maximum rate of 126 ± 25 U per mg and apparent
+      Km values of 220 ± 30 µM for isocitrate and 20 ± 0 µM for NADP. These are values for the isolated
+      enzyme at its assay pH.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:20371607
+    source_locator: PMC2878499, Discussion of Figure 12, cytosolic Idp2 and mitochondrial regeneration
+      of citrate.
+    source_assertion: In the proposed shuttle, Idp2 oxidizes cytosolic isocitrate to make NADPH and
+      2-oxoglutarate. Yhm2 returns 2-oxoglutarate to the mitochondrion in exchange for citrate. Regenerating
+      citrate there requires Idp1 in the carboxylating direction and aconitase. This is a model of redox
+      transfer.
+    assay_taxon: NCBITaxon:4932
+  coefficient: 1
+- id: lysine-idp-to-yhm2
+  subject: RHEA:19630
+  predicate: provides_input_for
+  object: GO:0180056
+  description: If mitochondrial Idp1 runs oxidatively, Yhm2 could export its 2-oxoglutarate in exchange
+    for citrate. The proposed shuttle instead imports the cytosolic product of Idp2 and uses Idp1 in
+    reverse. Neither transport direction has been traced from Idp1 to lysine.
+  evidence:
+  - reference_id: RHEA:19630
+    source_locator: Rhea 142, directional reaction 19630, substrates 19629_L, products 19629_R and contains1
+      on each side.
+    source_assertion: The approved oxidative direction consumes one D-threo-isocitrate and one NADP
+      and releases one each of 2-oxoglutarate, carbon dioxide and NADPH. The balanced equation has no
+      additional proton.
+  - reference_id: UniProtKB:P21954
+    source_locator: UniProtKB 2026_03, results[565], primaryAccession, organism, proteinDescription
+      and uniProtKBCrossReferences[0].
+    source_assertion: The reviewed S288C protein P21954 maps to SGD:S000002224 with gene name IDP1.
+      The recommended name identifies the mitochondrial NADP-dependent isocitrate dehydrogenase.
+  - reference_id: PMID:18275837
+    source_locator: PMC2295207, Results on Figure 4B, endogenous yeast enzymes in lanes 1–3. Controls
+      in Figure 4A.
+    source_assertion: In parental yeast expressing a mouse enzyme or its targeting variant, endogenous
+      Idp1 was predominantly in the organelle pellet and Idp2 in the cytosolic fraction. The authors
+      used Idp1 to check mitochondrial breakage. The peroxisomal marker also reports some organelle
+      breakage.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:8099357
+    source_locator: MED 8099357, abstract, isozyme comparison and disruption phenotypes.
+    source_assertion: The authors distinguish mitochondrial NAD-dependent IDH from NADP-dependent Idp1.
+      Loss of IDH prevented respiration with added citrate in isolated mitochondria. Either enzyme could
+      contribute 2-oxoglutarate for glutamate synthesis. This comparison did not measure lysine synthesis.
+  - reference_id: PMID:18275837
+    source_locator: PMC2295207, Materials and Methods, saturation kinetics. Figure 2 and Table 2, footnote
+      a.
+    source_assertion: The oxidative assay varied D-isocitrate at 0.5 mM NADP or NADP at 2.5 mM D-isocitrate.
+      For the reported kinetic parameters the authors used pH 8.0 for yeast Idp1 and 7.5 for yeast Idp2.
+      The reverse assay used 2-oxoglutarate and NADPH.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:18275837
+    source_locator: PMC2295207, Table 2, yeast IDP1 column. Results on oxidative decarboxylation.
+    source_assertion: For yeast Idp1, the authors report a maximum rate of 65 ± 17 U per mg and apparent
+      Km values of 30 ± 0 µM for isocitrate and 30 ± 0 µM for NADP. These are values for the isolated
+      enzyme at its assay pH.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:18275837
+    source_locator: PMC2295207, Results, paragraph discussing Table 2 and reverse carboxylation.
+    source_assertion: The authors report similar apparent Km values for isocitrate in the forward reaction
+      and 2-oxoglutarate in the reverse reaction for yeast Idp2. For Idp1 the value for isocitrate was
+      lower. They do not tabulate reverse rates here.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:20371607
+    source_locator: Results on kinetic constants, paragraph between Figures 2 and 3.
+    source_assertion: The authors measured labeled citrate uptake against internal 2-oxoglutarate and
+      labeled 2-oxoglutarate uptake against internal citrate. Apparent Km values were 0.16 ± 0.05 mM
+      for citrate and 1.2 ± 0.15 mM for 2-oxoglutarate. The reported maximal rates group both internal
+      substrates for each tracer.
+  - reference_id: PMID:20371607
+    source_locator: PMC2878499, Discussion of Figure 12, cytosolic Idp2 and mitochondrial regeneration
+      of citrate.
+    source_assertion: In the proposed shuttle, Idp2 oxidizes cytosolic isocitrate to make NADPH and
+      2-oxoglutarate. Yhm2 returns 2-oxoglutarate to the mitochondrion in exchange for citrate. Regenerating
+      citrate there requires Idp1 in the carboxylating direction and aconitase. This is a model of redox
+      transfer.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:24034837
+    source_locator: Table 3, WT and idp1Δ, 2-OG, Lysfree, Lysprot and JLys total. Experimental procedures,
+      steady-state fluxes.
+    source_assertion: In idp1Δ, 2-oxoglutarate fell from 0.89 to 0.75 nmol per 10⁸ cells. Free lysine
+      was 25 versus 29 and protein lysine 900 versus 902 in the same units. Only the change in 2-oxoglutarate
+      has a significance mark among those pools. The total lysine estimate uses the measured pools and
+      growth rate.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:24034837
+    source_locator: Table 3, total lysine flux and footnotes. Results, determination of elasticity and
+      flux-control coefficients, PDF p. 7.
+    source_assertion: Total lysine flux estimates were 250 ± 14 for the parent, 126 ± 10 for idh2Δ and
+      238 ± 13 for idp1Δ in nmol per 10⁸ cells per hour. The authors multiplied free and protein pools
+      by growth rate and summed the two contributions. Only idh2Δ carries a significance mark for this
+      flux among those two deletions.
+  knowledge_level: prediction
+- id: lysine-idp-to-lys20
+  subject: RHEA:19630
+  predicate: provides_input_for
+  object: gomodel:HOMOCITRATE-SYNTHASE-RXN
+  description: Cytosolic Idp2 could supply 2-oxoglutarate to Lys20 outside mitochondria. Return through
+    Yhm2 would draw on the same pool. The carbon assignments identify the precursor but do not establish
+    a transfer between these enzymes.
+  evidence:
+  - reference_id: RHEA:19630
+    source_locator: Rhea 142, directional reaction 19630, substrates 19629_L, products 19629_R and contains1
+      on each side.
+    source_assertion: The approved oxidative direction consumes one D-threo-isocitrate and one NADP
+      and releases one each of 2-oxoglutarate, carbon dioxide and NADPH. The balanced equation has no
+      additional proton.
+  - reference_id: UniProtKB:P41939
+    source_locator: UniProtKB 2026_03, results[1832], primaryAccession, organism, proteinDescription
+      and uniProtKBCrossReferences[0].
+    source_assertion: The reviewed S288C protein P41939 maps to SGD:S000004164 with gene name IDP2.
+      The recommended name identifies the cytoplasmic NADP-dependent isocitrate dehydrogenase.
+  - reference_id: PMID:18275837
+    source_locator: PMC2295207, Results on Figure 4B, endogenous yeast enzymes in lanes 1–3. Controls
+      in Figure 4A.
+    source_assertion: In parental yeast expressing a mouse enzyme or its targeting variant, endogenous
+      Idp1 was predominantly in the organelle pellet and Idp2 in the cytosolic fraction. The authors
+      used Idp1 to check mitochondrial breakage. The peroxisomal marker also reports some organelle
+      breakage.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:19854152
+    source_locator: PMC2812674, Results on Figure 2A, left panels and comparison with right panels.
+      Table 1, footnote a.
+    source_assertion: In petroselinate-grown idp2Δ cells expressing authentic plasmid-borne Idp2, most
+      Idp2 was cytosolic and endogenous Idp1 was in the organelle fraction. The other construct adds
+      a peroxisomal targeting signal. Table 1 repeats the earlier yeast kinetic measurements.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:18275837
+    source_locator: PMC2295207, Materials and Methods, saturation kinetics. Figure 2 and Table 2, footnote
+      a.
+    source_assertion: The oxidative assay varied D-isocitrate at 0.5 mM NADP or NADP at 2.5 mM D-isocitrate.
+      For the reported kinetic parameters the authors used pH 8.0 for yeast Idp1 and 7.5 for yeast Idp2.
+      The reverse assay used 2-oxoglutarate and NADPH.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:18275837
+    source_locator: PMC2295207, Table 2, yeast IDP2 column. Results on oxidative decarboxylation.
+    source_assertion: For yeast Idp2, the authors report a maximum rate of 126 ± 25 U per mg and apparent
+      Km values of 220 ± 30 µM for isocitrate and 20 ± 0 µM for NADP. These are values for the isolated
+      enzyme at its assay pH.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:18275837
+    source_locator: PMC2295207, Results, paragraph discussing Table 2 and reverse carboxylation.
+    source_assertion: The authors report similar apparent Km values for isocitrate in the forward reaction
+      and 2-oxoglutarate in the reverse reaction for yeast Idp2. For Idp1 the value for isocitrate was
+      lower. They do not tabulate reverse rates here.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:20371607
+    source_locator: PMC2878499, Discussion of Figure 12, cytosolic Idp2 and mitochondrial regeneration
+      of citrate.
+    source_assertion: In the proposed shuttle, Idp2 oxidizes cytosolic isocitrate to make NADPH and
+      2-oxoglutarate. Yhm2 returns 2-oxoglutarate to the mitochondrion in exchange for citrate. Regenerating
+      citrate there requires Idp1 in the carboxylating direction and aconitase. This is a model of redox
+      transfer.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:21895798
+    source_locator: Quezada et al., p. 579, Figure 1, upper left, and right column, first paragraph
+    source_assertion: Both yeast synthases condense acetyl-CoA with 2-oxoglutarate to form homocitrate
+      and release CoA. The diagram depicts feedback by lysine. It omits the separate aconitase step
+      and does not identify a homocitrate carrier.
+  - reference_id: PMID:11157958
+    source_locator: Table 3, carbon assignments for Lys156 and Pro142
+    source_assertion: The authors assign carbons 2–5 of 2-oxoglutarate to both fragments. Lys156 also
+      contains the carbon from acetyl-CoA C2. The subtraction depends on this shared precursor assignment
+      and cannot distinguish Lys20 from Lys21.
+  - reference_id: UniProtKB:P48570
+    source_locator: '#/comments/1/reaction'
+    source_assertion: P48570 is annotated to RHEA:12929. The entry gives acetyl-CoA + 2-oxoglutarate
+      + H2O = (2R)-homocitrate + CoA + H(+). This equation does not establish the direction in living
+      yeast.
+  knowledge_level: prediction
+- id: lysine-idp-to-lys21
+  subject: RHEA:19630
+  predicate: provides_input_for
+  object: gomodel:YeastPathways_LYSINE-AMINOAD-PWY-2/6a4c244800001076
+  description: Cytosolic Idp2 could supply 2-oxoglutarate to Lys21 outside mitochondria. Return through
+    Yhm2 would draw on the same pool. The carbon assignments identify the precursor but do not establish
+    a transfer between these enzymes.
+  evidence:
+  - reference_id: RHEA:19630
+    source_locator: Rhea 142, directional reaction 19630, substrates 19629_L, products 19629_R and contains1
+      on each side.
+    source_assertion: The approved oxidative direction consumes one D-threo-isocitrate and one NADP
+      and releases one each of 2-oxoglutarate, carbon dioxide and NADPH. The balanced equation has no
+      additional proton.
+  - reference_id: UniProtKB:P41939
+    source_locator: UniProtKB 2026_03, results[1832], primaryAccession, organism, proteinDescription
+      and uniProtKBCrossReferences[0].
+    source_assertion: The reviewed S288C protein P41939 maps to SGD:S000004164 with gene name IDP2.
+      The recommended name identifies the cytoplasmic NADP-dependent isocitrate dehydrogenase.
+  - reference_id: PMID:18275837
+    source_locator: PMC2295207, Results on Figure 4B, endogenous yeast enzymes in lanes 1–3. Controls
+      in Figure 4A.
+    source_assertion: In parental yeast expressing a mouse enzyme or its targeting variant, endogenous
+      Idp1 was predominantly in the organelle pellet and Idp2 in the cytosolic fraction. The authors
+      used Idp1 to check mitochondrial breakage. The peroxisomal marker also reports some organelle
+      breakage.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:19854152
+    source_locator: PMC2812674, Results on Figure 2A, left panels and comparison with right panels.
+      Table 1, footnote a.
+    source_assertion: In petroselinate-grown idp2Δ cells expressing authentic plasmid-borne Idp2, most
+      Idp2 was cytosolic and endogenous Idp1 was in the organelle fraction. The other construct adds
+      a peroxisomal targeting signal. Table 1 repeats the earlier yeast kinetic measurements.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:18275837
+    source_locator: PMC2295207, Materials and Methods, saturation kinetics. Figure 2 and Table 2, footnote
+      a.
+    source_assertion: The oxidative assay varied D-isocitrate at 0.5 mM NADP or NADP at 2.5 mM D-isocitrate.
+      For the reported kinetic parameters the authors used pH 8.0 for yeast Idp1 and 7.5 for yeast Idp2.
+      The reverse assay used 2-oxoglutarate and NADPH.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:18275837
+    source_locator: PMC2295207, Table 2, yeast IDP2 column. Results on oxidative decarboxylation.
+    source_assertion: For yeast Idp2, the authors report a maximum rate of 126 ± 25 U per mg and apparent
+      Km values of 220 ± 30 µM for isocitrate and 20 ± 0 µM for NADP. These are values for the isolated
+      enzyme at its assay pH.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:18275837
+    source_locator: PMC2295207, Results, paragraph discussing Table 2 and reverse carboxylation.
+    source_assertion: The authors report similar apparent Km values for isocitrate in the forward reaction
+      and 2-oxoglutarate in the reverse reaction for yeast Idp2. For Idp1 the value for isocitrate was
+      lower. They do not tabulate reverse rates here.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:20371607
+    source_locator: PMC2878499, Discussion of Figure 12, cytosolic Idp2 and mitochondrial regeneration
+      of citrate.
+    source_assertion: In the proposed shuttle, Idp2 oxidizes cytosolic isocitrate to make NADPH and
+      2-oxoglutarate. Yhm2 returns 2-oxoglutarate to the mitochondrion in exchange for citrate. Regenerating
+      citrate there requires Idp1 in the carboxylating direction and aconitase. This is a model of redox
+      transfer.
+    assay_taxon: NCBITaxon:4932
+  - reference_id: PMID:21895798
+    source_locator: Quezada et al., p. 579, Figure 1, upper left, and right column, first paragraph
+    source_assertion: Both yeast synthases condense acetyl-CoA with 2-oxoglutarate to form homocitrate
+      and release CoA. The diagram depicts feedback by lysine. It omits the separate aconitase step
+      and does not identify a homocitrate carrier.
+  - reference_id: PMID:11157958
+    source_locator: Table 3, carbon assignments for Lys156 and Pro142
+    source_assertion: The authors assign carbons 2–5 of 2-oxoglutarate to both fragments. Lys156 also
+      contains the carbon from acetyl-CoA C2. The subtraction depends on this shared precursor assignment
+      and cannot distinguish Lys20 from Lys21.
+  - reference_id: UniProtKB:Q12122
+    source_locator: '#/comments/1/reaction'
+    source_assertion: Q12122 is annotated to RHEA:12929. The entry gives acetyl-CoA + 2-oxoglutarate
+      + H2O = (2R)-homocitrate + CoA + H(+). This equation does not establish the direction in living
+      yeast.
+  knowledge_level: prediction
 detail_only_participant_ids:
 - CHEBI:58451
 reaction_mechanisms:
@@ -27570,6 +28329,40 @@ references:
     The digest covers selected text extracted from the journal page, including the assay method, Table
     1 and reference 2. The rates in the model incorporate a conversion between directions.
   source_sha256: c14df78069e41a01ad2df7a02a476e0d01368e1064b5db3e67d73b7c92af1906
+- id: PMID:18275837
+  title: Dual compartmental localization and function of mammalian NADP+-specific isocitrate dehydrogenase
+    in yeast.
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2295207/
+  source_version: PMC2295207, author manuscript in HTML. Yeast proteins in Methods, Results, Figures
+    1, 2 and 4B as described in text and legends, and Table 2. The Methods and Results disagree on the
+    tag position.
+  source_sha256: 630257a34a9b0d594db6b74f9ea129c5bc33b12cd0635a98a7e747e23a990161
+- id: PMID:19854152
+  title: Peroxisomal localization and function of NADP+ -specific isocitrate dehydrogenases in yeast.
+  url: https://pmc-oa-opendata.s3.amazonaws.com/PMC2812674.1/PMC2812674.1.xml
+  source_version: PMC2812674.1, full article XML. Results for authentic yeast Idp2 in Figure 2A, separate
+    from Idp2 with added CKL. Table 1 repeats prior yeast measurements.
+  source_sha256: e866dfe468e9634739196e29721dce928cbcc052a8025a82e5a4558ecdb36736
+- id: RHEA:19630
+  title: Rhea oriented reaction RHEA:19630
+  url: https://www.rhea-db.org/rhea/19630
+  source_version: Rhea release 142, 2026-09-02. The checksum covers the RDF gzip. Verified 19629_L to
+    19629_R, unit coefficients, formula and charge.
+  source_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+- id: UniProtKB:P21954
+  title: Isocitrate dehydrogenase [NADP], mitochondrial
+  url: https://www.uniprot.org/uniprotkb/P21954/entry
+  source_version: UniProtKB 2026_03, reviewed S288C protein collection. The checksum covers the complete
+    selected-field export. The SGD cross-reference identifies the gene. Metal binding is inferred by
+    similarity.
+  source_sha256: 1378282d22c5518215707964664b55946f468ba74a227a6ea1bbf27db69ddbc4
+- id: UniProtKB:P41939
+  title: Isocitrate dehydrogenase [NADP] cytoplasmic
+  url: https://www.uniprot.org/uniprotkb/P41939/entry
+  source_version: UniProtKB 2026_03, reviewed S288C protein collection. The checksum covers the complete
+    selected-field export. The SGD cross-reference identifies the gene. Metal binding is inferred by
+    similarity.
+  source_sha256: 1378282d22c5518215707964664b55946f468ba74a227a6ea1bbf27db69ddbc4
 curation_history:
 - timestamp: '2026-10-05T06:05:08Z'
   curator: Codex
