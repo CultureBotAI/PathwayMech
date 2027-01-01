@@ -668,13 +668,42 @@ def test_quote_cli_validates_raw_identifier_before_prefix_and_lookup(
         f"Quote check failed: mechanistic_edges[1].evidence[0]: reference_id {problem}"]
 
 
-@pytest.mark.parametrize("quote, matches", [("some words", True), ("absent", False)])
-def test_quote_cli_reports_exact_substring(tmp_path, quote, matches):
+def write_quote_cache(tmp_path):
     cache = tmp_path / "epmc-1"
     cache.mkdir()
     (cache / "core.json").write_text(json.dumps({
         "resultList": {"result": [{"abstractText": "The abstract has some words."}]},
     }), encoding="utf-8")
+
+
+@pytest.mark.parametrize("field, value, problem", [
+    ("quote", None, "quote must be a string"),
+    ("quote", "", "quote must not be blank"),
+    ("quote", " ", "quote must not be blank"),
+    ("quote", "\t\n", "quote must not be blank"),
+    ("quote", 12, "quote must be a string"),
+    ("reference_id", "PMID:", "reference_id must contain ASCII digits after PMID:"),
+    ("reference_id", "PMID:x", "reference_id must contain ASCII digits after PMID:"),
+    ("reference_id", "PMID:1x", "reference_id must contain ASCII digits after PMID:"),
+    ("reference_id", "PMID:１２", "reference_id must contain ASCII digits after PMID:"),
+], ids=["null", "empty", "space", "tab-newline", "number", "empty-pmid", "letter-pmid",
+        "mixed-pmid", "unicode-pmid"])
+def test_quote_cli_rejects_invalid_quote_or_pmid(tmp_path, field, value, problem):
+    write_quote_cache(tmp_path)
+    valid = {"reference_id": "PMID:1", "quote": "some words"}
+    evidence = [valid, {"reference_id": "OTHER:2"}, {**valid, field: value}]
+    record = {"mechanistic_edges": [{}, {"id": "e", "evidence": evidence}]}
+    result = run_quote_check(tmp_path, record)
+    assert result.returncode == 1
+    assert result.stdout == ""
+    assert result.stderr.splitlines() == [
+        f"Quote check failed: mechanistic_edges[1].evidence[2]: {problem}"]
+
+
+@pytest.mark.parametrize("quote, matches", [("some words", True), ("absent", False),
+                                           (" some words ", False)])
+def test_quote_cli_reports_exact_substring(tmp_path, quote, matches):
+    write_quote_cache(tmp_path)
     evidence = [{"reference_id": "OTHER:1", "quote": "elsewhere"},
                 {"reference_id": "PMID:1"}, {"reference_id": "PMID:1", "quote": quote}]
     result = run_quote_check(tmp_path, {"mechanistic_edges": [{"id": "e", "evidence": evidence}]})

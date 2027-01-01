@@ -281,15 +281,18 @@ def quote_checks(downloads: Path, data: dict) -> list[dict]:
         for item_index, evidence in enumerate(items):
             item_where = f"{where}.evidence[{item_index}]"
             _require(isinstance(evidence, dict), f"{item_where} must be a mapping")
-            quote = evidence.get("quote")
-            if quote is None or quote == "":
+            if "quote" not in evidence:
                 continue
+            quote = evidence["quote"]
             _require(isinstance(quote, str), f"{item_where}: quote must be a string")
+            _require(quote.strip(), f"{item_where}: quote must not be blank")
             ref = _reference_id(evidence, item_where)
             if not ref.startswith("PMID:"):
                 continue
+            pmid = ref.removeprefix("PMID:")
+            _require(re.fullmatch(r"[0-9]+", pmid),
+                     f"{item_where}: reference_id must contain ASCII digits after PMID:")
             edge_id = _text(edge, "id", where)
-            pmid = ref.split(":", 1)[1]
             core_path = downloads / f"epmc-{pmid}" / "core.json"
             core = json.loads(core_path.read_text(encoding="utf-8"))
             abstract = core["resultList"]["result"][0].get("abstractText", "")
