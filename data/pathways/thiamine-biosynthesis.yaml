@@ -119,6 +119,15 @@ description: Saccharomyces cerevisiae makes thiamine diphosphate from free thiam
   a different substrate, free hydroxyethylthiazole, which already lacks that group.
 
 
+  The yeast model gives two different answers for the product of Thi13. The activity name specifies
+  hydroxymethylpyrimidine phosphate (HMP-P), but the equation and output identify free
+  hydroxymethylpyrimidine (HMP). The protein annotation predicts HMP-P by similarity to Thi5. If
+  Thi13 supplies HMP-P, either Thi20 or Thi21 could convert it to the diphosphate in one
+  phosphorylation. Free HMP needs two. With free hydroxyethylthiazole as the other precursor, the
+  equations therefore require two ATP per TMP from HMP-P and three from HMP. The coupled assays
+  measured TMP formation and cannot identify the product of Thi13.
+
+
   Two growth studies distinguish the need for a pathway step from the activity measured in an
   extract. Either Thi20 or Thi21 supported growth without added thiamine. Yet removing Thi20 lowered
   the rate of TMP formation from free HMP and thiazole in extracts to about a quarter of the
@@ -407,34 +416,44 @@ reactions:
 - id: gomodel:OHMETPYRKIN-RXN
   label: hydroxymethylpyrimidine kinase activity
   category: molecular_activity
+  direction: left_to_right
 - id: gomodel:PYRIMSYN3-RXN
   label: phosphomethylpyrimidine kinase activity
   category: molecular_activity
+  direction: left_to_right
 - id: gomodel:RXN3O-401
   label: cysteine-dependent adenosine diphosphate thiazole synthase activity
   category: molecular_activity
+  direction: left_to_right
 - id: gomodel:RXN3O-9804
   label: 4-amino-5-hydroxymethyl-2-methylpyrimidine phosphate synthase activity from histidine and PLP
   category: molecular_activity
+  direction: left_to_right
 - id: gomodel:RXNQT-4191
   label: thiamine phosphate phosphatase activity
   category: molecular_activity
+  direction: left_to_right
 - id: gomodel:RXNQT-4301
   label: ADP-5-ethyl-4-methylthiazole-2-carboxylate + H2O -> AMP + 4-methyl-5-(2-phosphooxyethyl)thiazole
     + CO2 + H+
   category: molecular_activity
+  direction: left_to_right
 - id: gomodel:THI-P-SYN-RXN
   label: thiamine-phosphate diphosphorylase activity
   category: molecular_activity
+  direction: left_to_right
 - id: gomodel:THIAMIN-PYROPHOSPHOKINASE-RXN
   label: thiamine diphosphokinase activity
   category: molecular_activity
+  direction: left_to_right
 - id: gomodel:YeastPathways_PWY3O-17/6a4c244800007660
   label: hydroxymethylpyrimidine kinase activity
   category: molecular_activity
+  direction: left_to_right
 - id: gomodel:YeastPathways_PWY3O-17/6a4c244800007677
   label: phosphomethylpyrimidine kinase activity
   category: molecular_activity
+  direction: left_to_right
 - id: RHEA:24213
   label: 5-(2-hydroxyethyl)-4-methylthiazole + ATP => 4-methyl-5-(2-phosphooxyethyl)-thiazole + ADP +
     H(+)
@@ -910,8 +929,21 @@ mechanistic_edges:
     source_assertion: Partially purified myc/His-tagged Thi21 paired with similarly tagged Thi6 gave 1%
       conversion from HMP and 11% from HMP-P after two hours. The authors measured TMP after hydrolysis
       to thiamine. The coupled readout does not directly quantify HMP-P or HMP-PP.
+  - reference_id: gomodel:YeastPathways_PWY3O-17
+    source_locator: '#/facts/76, /25, /9, /3 and /51. Compare individuals 8, 26, 33 and 103.'
+    source_assertion: The model routes free HMP from pyrimidine synthesis into the Thi21 activity typed
+      GO:0008902. Its HMP input and HMP phosphate output have distinct identifiers. The source supplies
+      the roles without an equation label on this kinase instance.
+  - reference_id: PMID:15614489
+    source_locator: Kawasaki et al., pp. 160–161, Figure 5, Table 2 and Discussion, paragraph comparing
+      growth of the thi20 deletion with HMP conversion.
+    source_assertion: The authors propose that free HMP enters through salvage because loss of THI20 depressed
+      TMP production from HMP in extracts without a corresponding growth defect. They also consider that
+      the remaining kinase activity could suffice for growth.
   coefficient: 1
-  description: Thi21 phosphorylates free hydroxymethylpyrimidine (HMP) in the salvage route.
+  description: Thi21 can use free HMP in salvage. The imported model also supplies this substrate from
+    pyrimidine synthesis. Growth without Thi20 is compatible both with residual phosphorylation of free
+    HMP and with entry at HMP phosphate.
 - id: edge-011
   subject: gomodel:RXNQT-4191
   predicate: has_output
@@ -1003,9 +1035,20 @@ mechanistic_edges:
       and either full-length Thi20 or Thi21. The proteins carried C-terminal myc and His tags. The authors
       measured thiochrome fluorescence after hydrolyzing TMP with diastase. No step-specific nucleotide
       turnover was reported.
+  - reference_id: RHEA:23096
+    source_locator: Rhea 142, 23097, unit coefficients on 23096_L and 23096_R.
+    source_assertion: Conversion of free HMP to HMP phosphate consumes one ATP and releases one ADP and
+      one hydron. Starting the pyrimidine branch at HMP phosphate would remove this ATP requirement.
+  - reference_id: PMID:15614489
+    source_locator: Kawasaki et al., pp. 158–160, TMP assay method, Results and Figure 4. Compare HMP
+      with HMP phosphate.
+    source_assertion: The assays paired partially purified tagged Thi20 or Thi21 with tagged Thi6, free
+      thiazole and ATP. Both pyrimidine substrates supported TMP formation. The authors quantified TMP
+      after hydrolysis to thiamine. They did not measure ATP use by each kinase.
   coefficient: 1
-  description: The first phosphorylation of HMP uses ATP as the phosphate donor. The coupled assay also
-    requires ATP for other steps.
+  description: Starting from free HMP costs one ATP to make HMP phosphate. Supplying HMP phosphate bypasses
+    this step. ATP was present with either substrate in the coupled assay, which also required phosphorylation
+    of the free thiazole.
 - id: edge-018
   subject: gomodel:RXNQT-4191
   predicate: has_output
@@ -1773,9 +1816,20 @@ mechanistic_edges:
       and either full-length Thi20 or Thi21. The proteins carried C-terminal myc and His tags. The authors
       measured thiochrome fluorescence after hydrolyzing TMP with diastase. No step-specific nucleotide
       turnover was reported.
+  - reference_id: RHEA:23096
+    source_locator: Rhea 142, 23097, unit coefficients on 23096_L and 23096_R.
+    source_assertion: Conversion of free HMP to HMP phosphate consumes one ATP and releases one ADP and
+      one hydron. Starting the pyrimidine branch at HMP phosphate would remove this ATP requirement.
+  - reference_id: PMID:15614489
+    source_locator: Kawasaki et al., pp. 158–160, TMP assay method, Results and Figure 4. Compare HMP
+      with HMP phosphate.
+    source_assertion: The assays paired partially purified tagged Thi20 or Thi21 with tagged Thi6, free
+      thiazole and ATP. Both pyrimidine substrates supported TMP formation. The authors quantified TMP
+      after hydrolysis to thiamine. They did not measure ATP use by each kinase.
   coefficient: 1
-  description: The first phosphorylation of HMP uses ATP as the phosphate donor. The coupled assay also
-    requires ATP for other steps.
+  description: Starting from free HMP costs one ATP to make HMP phosphate. Supplying HMP phosphate bypasses
+    this step. ATP was present with either substrate in the coupled assay, which also required phosphorylation
+    of the free thiazole.
 - id: edge-040
   subject: gomodel:YeastPathways_PWY3O-17/6a4c244800007677
   predicate: has_output
@@ -2181,9 +2235,26 @@ mechanistic_edges:
     source_assertion: Partially purified myc/His-tagged Thi20 paired with similarly tagged Thi6 gave 26%
       conversion from HMP and 43% from HMP-P after two hours. The authors measured TMP after hydrolysis
       to thiamine. The coupled readout does not directly quantify HMP-P or HMP-PP.
+  - reference_id: gomodel:YeastPathways_PWY3O-17
+    source_locator: '#/individuals/31/annotations/1, #/facts/49, /22, /2, /67 and /8. Compare individual
+      26.'
+    source_assertion: The second Thi20 reaction takes HMP phosphate and ATP. It produces HMP diphosphate
+      and ADP. The substrate is the monophosphate, so a source of that compound could enter directly at
+      this step.
+  - reference_id: RHEA:19893
+    source_locator: Rhea 142, 19894, unit coefficients on 19893_L and 19893_R.
+    source_assertion: Conversion of one HMP phosphate to HMP diphosphate consumes one ATP and produces
+      one ADP. This cost remains when the starting pyrimidine is already phosphorylated once.
+  - reference_id: PMID:15614489
+    source_locator: Kawasaki et al., pp. 158–160, TMP assay method, Results and Figure 4. Compare HMP
+      with HMP phosphate.
+    source_assertion: The assays paired partially purified tagged Thi20 or Thi21 with tagged Thi6, free
+      thiazole and ATP. Both pyrimidine substrates supported TMP formation. The authors quantified TMP
+      after hydrolysis to thiamine. They did not measure ATP use by each kinase.
   coefficient: 1
-  description: Thi20 accepts HMP-P for conversion to HMP diphosphate (HMP-PP). The assay measured downstream
-    TMP formation.
+  description: Thi20 uses one ATP to phosphorylate HMP phosphate to HMP diphosphate. This step is common
+    to both starting substrates. The coupled assay measured downstream TMP and did not identify the intracellular
+    source of HMP phosphate.
 - id: edge-051
   subject: gomodel:RXNQT-4301
   predicate: occurs_in
@@ -3290,9 +3361,33 @@ mechanistic_edges:
       25 µM HMP-PP and 10 mM MgCl₂ at pH 7.5 for 45 minutes. They measured TMP by reverse-phase HPLC.
       This assay starts with both precursors already activated.
     assay_taxon: NCBITaxon:4932
+  - reference_id: RHEA:23096
+    source_locator: Rhea 142, 23097, unit coefficients on 23096_L and 23096_R.
+    source_assertion: Conversion of free HMP to HMP phosphate consumes one ATP and releases one ADP and
+      one hydron. Starting the pyrimidine branch at HMP phosphate would remove this ATP requirement.
+  - reference_id: RHEA:19893
+    source_locator: Rhea 142, 19894, unit coefficients on 19893_L and 19893_R.
+    source_assertion: Conversion of one HMP phosphate to HMP diphosphate consumes one ATP and produces
+      one ADP. This cost remains when the starting pyrimidine is already phosphorylated once.
+  - reference_id: RHEA:24212
+    source_locator: Rhea 142, 24213, unit coefficients on 24212_L and 24212_R.
+    source_assertion: Phosphorylating one free hydroxyethylthiazole consumes one ATP and yields one ADP
+      and a hydron. This is a separate ATP requirement from either pyrimidine phosphorylation.
+  - reference_id: RHEA:22328
+    source_locator: Rhea 142, 22329, substrates 22328_L and products 22328_R, contains1.
+    source_assertion: One HMP diphosphate combines with one uncarboxylated thiazole phosphate and a hydron
+      to make one TMP and one diphosphate. The ring coupling itself has no ATP term.
+  - reference_id: PMID:15614489
+    source_locator: Kawasaki et al., pp. 158–160, TMP assay method, Results and Figure 4. Compare HMP
+      with HMP phosphate.
+    source_assertion: The assays paired partially purified tagged Thi20 or Thi21 with tagged Thi6, free
+      thiazole and ATP. Both pyrimidine substrates supported TMP formation. The authors quantified TMP
+      after hydrolysis to thiamine. They did not measure ATP use by each kinase.
   coefficient: 1
   description: The purified enzyme requires the diphosphorylated pyrimidine. Supplying HMP-PP to the yeast
-    extract bypassed the kinases that can make it from HMP-P.
+    extract bypassed the kinases that can make it from HMP-P. With free hydroxyethylthiazole, the equations
+    use three ATP per TMP from HMP and two from HMP phosphate. Thi6 uses ATP for thiazole phosphorylation.
+    The subsequent coupling releases diphosphate without another ATP input.
 - id: edge-080
   subject: gomodel:YeastPathways_PWY3O-17/6a4c244800007677
   predicate: has_input
@@ -3313,9 +3408,26 @@ mechanistic_edges:
     source_assertion: Partially purified myc/His-tagged Thi21 paired with similarly tagged Thi6 gave 1%
       conversion from HMP and 11% from HMP-P after two hours. The authors measured TMP after hydrolysis
       to thiamine. The coupled readout does not directly quantify HMP-P or HMP-PP.
+  - reference_id: gomodel:YeastPathways_PWY3O-17
+    source_locator: '#/facts/79, /40, /6, /39 and /34. Compare individuals 26, 31 and 119 and their activity
+      types.'
+    source_assertion: The second Thi21 instance lacks an equation label. Its GO:0008972 type and all four
+      material roles agree with the Thi20 reaction. HMP phosphate and ATP enter and HMP diphosphate and
+      ADP leave.
+  - reference_id: RHEA:19893
+    source_locator: Rhea 142, 19894, unit coefficients on 19893_L and 19893_R.
+    source_assertion: Conversion of one HMP phosphate to HMP diphosphate consumes one ATP and produces
+      one ADP. This cost remains when the starting pyrimidine is already phosphorylated once.
+  - reference_id: PMID:15614489
+    source_locator: Kawasaki et al., pp. 158–160, TMP assay method, Results and Figure 4. Compare HMP
+      with HMP phosphate.
+    source_assertion: The assays paired partially purified tagged Thi20 or Thi21 with tagged Thi6, free
+      thiazole and ATP. Both pyrimidine substrates supported TMP formation. The authors quantified TMP
+      after hydrolysis to thiamine. They did not measure ATP use by each kinase.
   coefficient: 1
-  description: Thi21 accepts HMP-P for conversion to HMP diphosphate (HMP-PP). The assay measured downstream
-    TMP formation.
+  description: Thi21 uses one ATP to phosphorylate HMP phosphate to HMP diphosphate. This step is common
+    to both starting substrates. The coupled assay measured downstream TMP and did not identify the intracellular
+    source of HMP phosphate.
 - id: edge-081
   subject: gomodel:OHMETPYRKIN-RXN
   predicate: has_input
@@ -3356,10 +3468,23 @@ mechanistic_edges:
     source_assertion: The product assays used recombinant yeast proteins. The THI20 and THI6 constructs
       carry C-terminal His6 tags. The authors describe partial purification and distinguish these preparations
       from yeast cell extracts.
+  - reference_id: gomodel:YeastPathways_PWY3O-17
+    source_locator: '#/facts/76, /77, /80, /74 and /63. Compare individuals 8, 30 and 33 and the controller
+      of individual 30.'
+    source_assertion: The model links pyrimidine formation to the first Thi20 kinase activity. Its output
+      and the kinase input point to the same free HMP individual. The first kinase activity makes the
+      monophosphate.
+  - reference_id: PMID:15614489
+    source_locator: Kawasaki et al., pp. 160–161, Figure 5, Table 2 and Discussion, paragraph comparing
+      growth of the thi20 deletion with HMP conversion.
+    source_assertion: The authors propose that free HMP enters through salvage because loss of THI20 depressed
+      TMP production from HMP in extracts without a corresponding growth defect. They also consider that
+      the remaining kinase activity could suffice for growth.
   coefficient: 1
   description: Free HMP can enter the first Thi20 kinase reaction. Its production from aminomethylpyrimidine
-    was observed separately from phosphorylation. These experiments concern salvage and do not require free
-    HMP as an intermediate of de novo synthesis.
+    was observed separately from phosphorylation. These experiments concern salvage and do not require
+    free HMP as an intermediate of de novo synthesis. Residual HMP phosphorylation could also explain
+    growth of the thi20 mutant.
 - id: edge-082
   subject: SGD:S000003376
   predicate: enables
@@ -4134,9 +4259,10 @@ mechanistic_edges:
   predicate: has_output
   knowledge_level: prediction
   object: CHEBI:58354
-  description: Production of HMP phosphate is inferred by similarity to Thi5. The yeast studies measured
-    the pyrimidine after isolation and cleavage of thiamine. This is not direct evidence for S. cerevisiae
-    THI13. The other products, oxygen requirement and redox stoichiometry remain unresolved.
+  description: The model names a phosphate synthase but gives free HMP as its output. The HMP phosphate
+    product here is inferred by similarity to Thi5. Analysis of the pyrimidine after isolation and cleavage
+    of thiamine is not direct evidence for S. cerevisiae THI13. Its products, oxygen requirement and redox
+    balance remain unresolved.
   evidence:
   - reference_id: UniProtKB:Q07748
     source_assertion: The reviewed THI13 function is inferred by similarity to THI5 (ECO:0000250, P43534).
@@ -4171,15 +4297,26 @@ mechanistic_edges:
       thiamine phosphates to free thiamine before purification and separate analyses of the pyrimidine and
       thiazole. The procedure does not measure the activity of an endogenous phosphatase.
     assay_taxon: NCBITaxon:4932
+  - reference_id: gomodel:YeastPathways_PWY3O-17
+    source_locator: '#/individuals/33/type/0 and #/individuals/33/annotations/7, #/facts/76 and #/individuals/8/type/0.'
+    source_assertion: The name of GO:0106344 specifies a pyrimidine phosphate synthase. The equation on
+      the same activity ends in pyrimidinemethanol, and its output individual has type CHEBI:16892, free
+      HMP. The two descriptions differ by a phosphate group.
+  - reference_id: UniProtKB:Q07748
+    source_locator: Entry Q07748, genes[0], comments[0].texts[0] and comments[1].reaction, including evidences
+      and reactionCrossReferences.
+    source_assertion: The THI13 entry for YDL244W names HMP phosphate as the product and cites CHEBI:58354.
+      Both the function and the reaction rely on similarity to Thi5 (P43534, ECO:0000250). This annotation
+      does not establish the complete reaction experimentally.
 - id: function-c890fae71f8d
   subject: gomodel:RXN3O-9804
   predicate: provides_input_for
   knowledge_level: prediction
   object: gomodel:PYRIMSYN3-RXN
-  description: Modeled shared-intermediate handoff of CHEBI:58354 between the activities. This core function
-    is inferred by similarity to THI5, not direct evidence for S. cerevisiae THI13. Full byproducts, oxygen/redox
-    balance and stoichiometry remain unresolved. Alternative Thi20/Thi21 routes do not imply simultaneous
-    compulsory flux, channeling or a single physical enzyme assembly.
+  description: If Thi13 supplies HMP phosphate, Thi20 could use it directly in its second kinase reaction.
+    The model instead connects free HMP to the first. The product is inferred by similarity to Thi5. The
+    growth and extract results are not direct evidence for S. cerevisiae THI13. Flux through this route
+    and the full reaction balance remain unresolved.
   evidence:
   - reference_id: UniProtKB:Q07748
     source_assertion: THI13 has HMP-phosphate as a product; it supplies the substrate of the source model's
@@ -4209,15 +4346,39 @@ mechanistic_edges:
     source_assertion: RWY11 retains THI13 as its sole intact family member. With pyridoxine and no thiamin,
       RWY11 grew comparably to BY4705. The quadruple mutant RWY15 grew minimally. Adding hydroxymethylpyrimidine
       restored RWY15 growth.
+  - reference_id: gomodel:YeastPathways_PWY3O-17
+    source_locator: '#/facts/76, /77, /80, /74 and /63. Compare individuals 8, 30 and 33 and the controller
+      of individual 30.'
+    source_assertion: The model links pyrimidine formation to the first Thi20 kinase activity. Its output
+      and the kinase input point to the same free HMP individual. The first kinase activity makes the
+      monophosphate.
+  - reference_id: gomodel:YeastPathways_PWY3O-17
+    source_locator: '#/individuals/31/annotations/1, #/facts/49, /22, /2, /67 and /8. Compare individual
+      26.'
+    source_assertion: The second Thi20 reaction takes HMP phosphate and ATP. It produces HMP diphosphate
+      and ADP. The substrate is the monophosphate, so a source of that compound could enter directly at
+      this step.
+  - reference_id: UniProtKB:Q07748
+    source_locator: Entry Q07748, genes[0], comments[0].texts[0] and comments[1].reaction, including evidences
+      and reactionCrossReferences.
+    source_assertion: The THI13 entry for YDL244W names HMP phosphate as the product and cites CHEBI:58354.
+      Both the function and the reaction rely on similarity to Thi5 (P43534, ECO:0000250). This annotation
+      does not establish the complete reaction experimentally.
+  - reference_id: PMID:15614489
+    source_locator: Kawasaki et al., pp. 160–161, Figure 5, Table 2 and Discussion, paragraph comparing
+      growth of the thi20 deletion with HMP conversion.
+    source_assertion: The authors propose that free HMP enters through salvage because loss of THI20 depressed
+      TMP production from HMP in extracts without a corresponding growth defect. They also consider that
+      the remaining kinase activity could suffice for growth.
 - id: function-22e6814dd574
   subject: gomodel:RXN3O-9804
   predicate: provides_input_for
   knowledge_level: prediction
   object: gomodel:YeastPathways_PWY3O-17/6a4c244800007677
-  description: Modeled shared-intermediate handoff of CHEBI:58354 between the activities. This core function
-    is inferred by similarity to THI5, not direct evidence for S. cerevisiae THI13. Full byproducts, oxygen/redox
-    balance and stoichiometry remain unresolved. Alternative Thi20/Thi21 routes do not imply simultaneous
-    compulsory flux, channeling or a single physical enzyme assembly.
+  description: The model sends free HMP to the first Thi21 kinase reaction. HMP phosphate, inferred by
+    similarity to Thi5, could enter at the second. This is an alternative to Thi20. Growth with residual
+    kinase activity is not direct evidence for S. cerevisiae THI13. The products and the extent of Thi21
+    use in cells remain unresolved.
   evidence:
   - reference_id: UniProtKB:Q07748
     source_assertion: THI13 has HMP-phosphate as a product; it supplies the substrate of the source model's
@@ -4247,6 +4408,29 @@ mechanistic_edges:
     source_assertion: RWY11 retains THI13 as its sole intact family member. With pyridoxine and no thiamin,
       RWY11 grew comparably to BY4705. The quadruple mutant RWY15 grew minimally. Adding hydroxymethylpyrimidine
       restored RWY15 growth.
+  - reference_id: gomodel:YeastPathways_PWY3O-17
+    source_locator: '#/facts/76, /25, /9, /3 and /51. Compare individuals 8, 26, 33 and 103.'
+    source_assertion: The model routes free HMP from pyrimidine synthesis into the Thi21 activity typed
+      GO:0008902. Its HMP input and HMP phosphate output have distinct identifiers. The source supplies
+      the roles without an equation label on this kinase instance.
+  - reference_id: gomodel:YeastPathways_PWY3O-17
+    source_locator: '#/facts/79, /40, /6, /39 and /34. Compare individuals 26, 31 and 119 and their activity
+      types.'
+    source_assertion: The second Thi21 instance lacks an equation label. Its GO:0008972 type and all four
+      material roles agree with the Thi20 reaction. HMP phosphate and ATP enter and HMP diphosphate and
+      ADP leave.
+  - reference_id: UniProtKB:Q07748
+    source_locator: Entry Q07748, genes[0], comments[0].texts[0] and comments[1].reaction, including evidences
+      and reactionCrossReferences.
+    source_assertion: The THI13 entry for YDL244W names HMP phosphate as the product and cites CHEBI:58354.
+      Both the function and the reaction rely on similarity to Thi5 (P43534, ECO:0000250). This annotation
+      does not establish the complete reaction experimentally.
+  - reference_id: PMID:15614489
+    source_locator: Kawasaki et al., pp. 160–161, Figure 5, Table 2 and Discussion, paragraph comparing
+      growth of the thi20 deletion with HMP conversion.
+    source_assertion: The authors propose that free HMP enters through salvage because loss of THI20 depressed
+      TMP production from HMP in extracts without a corresponding growth defect. They also consider that
+      the remaining kinase activity could suffice for growth.
 - id: function-08ab80fa07b2
   subject: gomodel:RXN3O-401
   predicate: has_input
@@ -6180,7 +6364,8 @@ mechanistic_edges:
   predicate: has_input
   object: CHEBI:30616
   description: ATP supplies the phosphate in the measured reaction. Other nucleotides also supported activity
-    in the substitution panel.
+    in the substitution panel. When free hydroxyethylthiazole is supplied, this step adds one ATP to the
+    requirement for pyrimidine activation with either starting substrate.
   evidence:
   - reference_id: RHEA:24212
     source_locator: Rhea RDF, 24213/rh:substrates → 24212_L/rh:contains1 → Participant_24212_compound_6372/rh:compound
@@ -6208,6 +6393,16 @@ mechanistic_edges:
     source_locator: '#/comments/5/reaction'
     source_assertion: The S288C entry assigns ATP-dependent hydroxyethylthiazole kinase activity to Thi6
       (EC 2.7.1.50). Its Rhea 24212 cross-reference specifies the free alcohol and its phosphate.
+  - reference_id: RHEA:24212
+    source_locator: Rhea 142, 24213, unit coefficients on 24212_L and 24212_R.
+    source_assertion: Phosphorylating one free hydroxyethylthiazole consumes one ATP and yields one ADP
+      and a hydron. This is a separate ATP requirement from either pyrimidine phosphorylation.
+  - reference_id: PMID:15614489
+    source_locator: Kawasaki et al., pp. 158–160, TMP assay method, Results and Figure 4. Compare HMP
+      with HMP phosphate.
+    source_assertion: The assays paired partially purified tagged Thi20 or Thi21 with tagged Thi6, free
+      thiazole and ATP. Both pyrimidine substrates supported TMP formation. The authors quantified TMP
+      after hydrolysis to thiamine. They did not measure ATP use by each kinase.
   coefficient: 1
 - id: thiazole-kinase-out-58296
   subject: RHEA:24213
