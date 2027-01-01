@@ -101,6 +101,24 @@ def _point(row: dict, routes: dict, kind: str) -> dict:
     return result
 
 
+def native_dimension(raw: dict, native: dict, set_id: str) -> int | None:
+    """Check the published dimension against the native renderer's source rules."""
+    published = native.get("dim")
+    expected = raw.get("dim")
+    if set_id == "protein-sequence":
+        if "dim" not in raw and "dim" not in native:
+            return None  # Older snapshots omit the field on both sides.
+        # _load_or_fallback_sequence_map supplies 1280 only for an absent key.
+        expected = raw.get("dim", 1280)
+    elif expected is None and published is None:
+        return None  # Text projections may leave the dimension unspecified.
+    if any(type(value) is not int or value <= 0 for value in (expected, published)):
+        raise ValueError(f"{set_id} requires a positive integer dimension")
+    if published != expected:
+        raise ValueError(f"{set_id} native dimension differs from its source")
+    return expected
+
+
 def _asset(
     raw: dict,
     source: bytes,
@@ -128,8 +146,7 @@ def _asset(
         raise ValueError(
             f"{set_id} includes a new coverage schema that requires an explicit mapping"
         )
-    if normalized.get("dim") != raw.get("dim"):
-        raise ValueError(f"{set_id} native dimension differs from its source")
+    dimension = native_dimension(raw, normalized, set_id)
     if "distance" in raw and not _text(raw["distance"]):
         raise ValueError(f"{set_id} needs a nonblank recorded projection distance")
     if "distance" in normalized and (
@@ -150,7 +167,8 @@ def _asset(
         coverage["reasons"]["total"] = "The source counts plotted proteins only."
     encoder = {
         "model": raw["model"],
-        **{k: raw[k] for k in ("dim", "pooling", "max_length") if raw.get(k) is not None},
+        **({"dim": dimension} if dimension is not None else {}),
+        **{k: raw[k] for k in ("pooling", "max_length") if raw.get(k) is not None},
     }
     projection = {"implementation": raw["method"]}
     if raw.get("distance"):

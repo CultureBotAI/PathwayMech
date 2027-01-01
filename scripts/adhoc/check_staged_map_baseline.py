@@ -11,7 +11,7 @@ import re
 import subprocess
 from pathlib import Path
 
-from pathwaymech.saved_maps import MapPayload
+from pathwaymech.saved_maps import MapPayload, native_dimension
 
 
 def digest(data):
@@ -178,11 +178,20 @@ def compare(bundle, baseline, repo):
         same(asset["source"]["path"], source_path, name + " coordinate path")
         same(asset["source"]["sha256"], digest(inputs[source_path]), name + " Git coordinates")
         raw = json.loads(inputs[source_path])
+        page, element = (
+            ("pages/map.html", "corpus-map-data")
+            if kind == "text"
+            else ("pages/sequence-map.html", "seq-map-data")
+        )
+        native = MapPayload(inputs[page], element).read()
+        dimension = native_dimension(raw, native, name)
         encoder = {
             "model": raw["model"],
-            **{k: raw[k] for k in ("dim", "pooling", "max_length") if raw.get(k) is not None},
+            **({"dim": dimension} if dimension is not None else {}),
+            **{k: raw[k] for k in ("pooling", "max_length") if raw.get(k) is not None},
         }
-        same(asset["encoder"], encoder, name + " Git encoder")
+        # JSON types matter here. Python considers True, 1 and 1.0 equal.
+        same(fingerprint(asset["encoder"]), fingerprint(encoder), name + " Git encoder")
         projection = {"implementation": raw["method"]}
         if "distance" in raw:
             projection["distance"] = raw["distance"]
@@ -196,13 +205,6 @@ def compare(bundle, baseline, repo):
         same(asset["source"]["revision"], catalogue["revision"], name + " release")
         same(asset["encoder"]["model"], baseline[kind]["model"], name + " model")
         same(asset["projection"]["implementation"], baseline[kind]["projection"], name + " method")
-        page, element = (
-            ("pages/map.html", "corpus-map-data")
-            if kind == "text"
-            else ("pages/sequence-map.html", "seq-map-data")
-        )
-        native = MapPayload(inputs[page], element).read()
-        same(native.get("dim"), raw.get("dim"), name + " native dimension")
         check_rows(kind, asset["points"], native["points" if kind == "text" else "proteins"])
         if kind == "proteins":
             multi = sum(len(p["links"]) > 1 for p in asset["points"])

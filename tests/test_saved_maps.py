@@ -116,8 +116,9 @@ def release():
 @pytest.fixture
 def snapshot(tmp_path, release, request):
     cat, text, seq, raw_text, raw_seq = release
-    if hasattr(request, "param"):
-        text["points"][1].update(request.param)
+    overrides = getattr(request, "param", {})
+    text["points"][1].update(overrides.get("text_point", {}))
+    seq.update(overrides.get("sequence", {}))
     repo = tmp_path / "repo"
     pages, embeds = repo / "pages", repo / "data/embeddings"
     pages.mkdir(parents=True)
@@ -866,6 +867,46 @@ def test_native_dimension_matches_saved_projection(release, kind, published):
         build_assets(cat, text, seq, *sources, "f" * 40)
 
 
+@pytest.mark.parametrize("kind", ["text", "sequence"])
+@pytest.mark.parametrize(
+    "declared, published",
+    [(1, True), (True, 1), (1, 1.0), (1.0, 1), (0, 0), (-1, -1), ("1", "1"), (1.5, 1.5)],
+)
+def test_only_positive_integer_dimensions(release, kind, declared, published):
+    cat, text, seq, raw_text, raw_seq = release
+    raw, native = (raw_text, text) if kind == "text" else (raw_seq, seq)
+    raw["dim"], native["dim"] = declared, published
+    with pytest.raises(ValueError, match="dimension"):
+        build_assets(cat, text, seq, json_bytes(raw_text), json_bytes(raw_seq), "f" * 40)
+
+
+@pytest.mark.parametrize("snapshot", [{"sequence": {"dim": 1280}}], indirect=True)
+def test_renderer_sequence_default_and_strict_staged_dimension(staged_baseline, snapshot):
+    output, baseline, compare, _ = staged_baseline
+    repo, _ = snapshot
+    compare(output, baseline, repo)
+    path = output / "protein-sequence.json"
+    asset = json.loads(path.read_bytes())
+    assert asset["encoder"]["dim"] == 1280
+    # Rehash the edited asset to exercise the verifier independently of staging.
+    asset["encoder"]["dim"] = 1280.0
+    path.write_bytes(json_bytes(asset))
+    index = output / "index.json"
+    data = json.loads(index.read_bytes())
+    data["sets"][1]["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+    index.write_bytes(json_bytes(data))
+    with pytest.raises(ValueError, match="encoder|dimension"):
+        compare(output, baseline, repo)
+
+
+def test_missing_sequence_dimension_never_licenses_an_arbitrary_value(release):
+    cat, text, seq, raw_text, raw_seq = release
+    for value in (37, 1280.0, None):
+        seq["dim"] = value
+        with pytest.raises(ValueError, match="dimension"):
+            build_assets(cat, text, seq, json_bytes(raw_text), json_bytes(raw_seq), "f" * 40)
+
+
 def test_explicit_encoder_fields_and_distance(release):
     cat, text, seq, raw_text, raw_seq = release
     raw_text.update(distance="cosine", dim=None, pooling=None, max_length=None)
@@ -924,7 +965,11 @@ def staged_baseline(tmp_path, release, snapshot):
     return output, baseline, compare, fingerprint
 
 
-@pytest.mark.parametrize("snapshot", [{"x": 0, "y": 1}, {"x": -0.0, "y": 1.0}], indirect=True)
+@pytest.mark.parametrize(
+    "snapshot",
+    [{"text_point": {"x": 0, "y": 1}}, {"text_point": {"x": -0.0, "y": 1.0}}],
+    indirect=True,
+)
 @pytest.mark.parametrize("receipt", ["original", "normalized", "without_xy"])
 def test_baseline_coordinate_spellings(staged_baseline, release, snapshot, receipt):
     output, baseline, compare, fingerprint = staged_baseline
