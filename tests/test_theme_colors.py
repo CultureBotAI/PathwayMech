@@ -29,6 +29,9 @@ def browser_results(tmp_path, system, page, probe, route="sequence-map.html"):
     shutil.copyfile(cli.ROOT / "pages/style.css", tmp_path / "style.css")
     args = [chrome, "--headless", "--disable-gpu", "--no-first-run",
             "--disable-background-networking", f"--user-data-dir={tmp_path / 'profile'}"]
+    if os.environ.get("CI"):
+        # GitHub's Linux runners deny Chromium its sandbox; the page is this test's own file.
+        args.append("--no-sandbox")
     # Blink defines PreferredColorScheme as dark=0, light=1.
     args.append(f"--blink-settings=preferredColorScheme={0 if system == 'dark' else 1}")
     result = subprocess.run([*args, "--dump-dom", source.as_uri()],
