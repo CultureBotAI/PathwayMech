@@ -482,10 +482,15 @@ def git_documents(root: Path, ref: str, spec: MechSpec) -> Iterator[tuple[str, b
         if not entry:
             continue
         header, raw_name = entry.split(b"\t", 1)
-        name = raw_name.decode("utf-8")
+        # Git names are bytes. Apply the record globs before rejecting a bad name.
+        name = raw_name.decode("utf-8", errors="surrogateescape")
         if not any(pattern.match(name) for pattern in patterns):
             continue
-        _, kind, oid = header.split()
+        if re.search(r"[\udc80-\udcff]", name):
+            raise OSError(f"{root}: non-UTF-8 record path {raw_name!r} at {commit}")
+        mode, kind, oid = header.split()
+        if mode == b"120000":
+            raise OSError(f"{root}: {name} is a symbolic link at {commit}")
         if kind != b"blob":
             raise OSError(f"{root}: {name} is not a record blob at {commit}")
         entries.append((name, oid))

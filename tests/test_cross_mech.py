@@ -276,7 +276,9 @@ def test_glob_regex_matches_pathlib_semantics() -> None:
     assert not glob_regex("data/*.yaml").match("data/x/a.yaml")
 
 
-def test_ref_mode_reads_committed_records_not_the_working_tree(tmp_path: Path, spec) -> None:
+def test_ref_mode_reads_committed_records_not_the_working_tree(
+    tmp_path: Path, spec, isolated_git
+) -> None:
     import subprocess
 
     from pathwaymech.cross_mech import commit_of
