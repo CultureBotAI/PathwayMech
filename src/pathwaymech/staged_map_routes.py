@@ -7,81 +7,57 @@ import json
 import shutil
 import subprocess
 from html import escape
-from html.parser import HTMLParser
 from importlib.resources import files
 from pathlib import Path
+
+from pathwaymech.native_map_html import parse_map_html
 
 VIEWER_REVISION = "170639fd63574d85ee2256cb31e00f9592ceef59"
 VIEWPORT_REVISION = "94df088b0e488298dc2caff365e7db10b1f0c92b"
 VIEWER_DIR = "src/kg_microbe_embeddings/viewer"
 
 
-class NativeMenus(HTMLParser):
+def _label_text(node):
+    """Include inline label text and tails, excluding the enclosed menu's choices."""
+    yield node.text or ""
+    for child in node:
+        if child.tag != "select" and isinstance(child.tag, str):
+            yield from _label_text(child)
+        yield child.tail or ""
+
+
+class NativeMenus:
     """Read labels and ordered choices from the committed native HTML."""
 
     def __init__(self, html: bytes):
-        super().__init__()
         self.labels: dict[str, str] = {}
         self.options: dict[str, dict[str, str]] = {}
-        self.select = self.label = self.option = None
-        self.label_parts: list[str] = []
-        self.option_parts: list[str] = []
-        self.feed(html.decode("utf-8"))
-        self.close()
-        if self.option is not None:
-            raise ValueError(f"Unclosed native map option in {self.select}")
-        if self.select is not None:
-            raise ValueError(f"Unclosed native map select {self.select}")
-        if self.label is not None:
-            raise ValueError(f"Unclosed native map label for {self.label}")
+        document = parse_map_html(html, "native map controls")
+        for label in document.iter("label"):
+            control = label.get("for")
+            if control is None:
+                continue
+            if control in self.labels:
+                raise ValueError(f"Duplicate native map label {control}")
+            self.labels[control] = "".join(_label_text(label)).strip()
 
-    def handle_starttag(self, tag, attrs):
-        values = dict(attrs)
-        if tag == "label" and "for" in values:
-            self.label = values["for"]
-            self.label_parts = []
-        elif tag == "select":
-            self.select = values.get("id")
-            if not self.select:
+        for select in document.iter("select"):
+            control = select.get("id")
+            if not control:
                 raise ValueError("Anonymous native map select")
-            if self.select in self.options:
-                raise ValueError(f"Duplicate native map control {self.select}")
-            self.options[self.select] = {}
-        elif tag == "option" and self.select is not None:
-            self._finish_option()
-            self.option = values.get("value")
-            if self.option is None:
-                raise ValueError(f"Missing native option value in {self.select}")
-            self.option_parts = []
-
-    def handle_data(self, data):
-        if self.option is not None:
-            self.option_parts.append(data)
-        elif self.label is not None and self.select is None:
-            self.label_parts.append(data)
-
-    def _finish_option(self):
-        if self.option is None:
-            return
-        choices = self.options[self.select]
-        if self.option in choices:
-            raise ValueError(f"Duplicate choice in native map control {self.select}")
-        caption = "".join(self.option_parts).strip()
-        if not caption:
-            raise ValueError(f"Missing option caption in {self.select}")
-        choices[self.option] = caption
-        self.option = None
-
-    def handle_endtag(self, tag):
-        if tag == "label" and self.label is not None:
-            if self.label in self.labels:
-                raise ValueError(f"Duplicate native map label {self.label}")
-            self.labels[self.label] = "".join(self.label_parts).strip()
-            self.label = None
-        elif tag in ("option", "select"):
-            self._finish_option()
-            if tag == "select":
-                self.select = None
+            if control in self.options:
+                raise ValueError(f"Duplicate native map control {control}")
+            choices = self.options[control] = {}
+            for option in select.iter("option"):
+                value = option.get("value")
+                if value is None:
+                    raise ValueError(f"Missing native option value in {control}")
+                if value in choices:
+                    raise ValueError(f"Duplicate choice in native map control {control}")
+                caption = "".join(option.itertext()).strip()
+                if not caption:
+                    raise ValueError(f"Missing option caption in {control}")
+                choices[value] = caption
 
     def facet(self, key, field, kind, prefix="map-"):
         control = prefix + key

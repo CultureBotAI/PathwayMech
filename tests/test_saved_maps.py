@@ -169,6 +169,34 @@ def test_unfinished_native_menu(fragment, unfinished):
         NativeMenus(b"<!doctype html><main>" + fragment)
 
 
+@pytest.mark.parametrize(
+    ("fragment", "message"),
+    [
+        (b"<label>Unfinished", "Unclosed native map label"),
+        (b'<option value="orphan">Last', "Unclosed native map option"),
+        (b'<select id="first" ID="last"></select>', "Duplicate HTML attribute"),
+    ],
+)
+def test_native_menu_rejects_ambiguous_or_open_controls(fragment, message):
+    from pathwaymech.staged_map_routes import NativeMenus
+
+    with pytest.raises(ValueError, match=message):
+        NativeMenus(b'<label for="done">OK</label>' + fragment)
+
+
+def test_native_menu_uses_html_text_and_implicit_option_end_tags():
+    from pathwaymech.staged_map_routes import NativeMenus
+
+    menus = NativeMenus(
+        b'<textarea><select id="example"><option value="x">Fake</select></textarea>'
+        b'<label for="mode">View <strong>by</strong> '
+        b'<select id="mode"><option value="">All<option value="item">A &amp; B</select>'
+        b' group</label>'
+    )
+    assert menus.options == {"mode": {"": "All", "item": "A & B"}}
+    assert menus.labels == {"mode": "View by  group"}
+
+
 def test_empty_pages_export_reports_missing_selection(snapshot, tmp_path):
     from pathwaymech.staged_map_routes import export_pages_files
 
