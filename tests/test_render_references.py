@@ -4,6 +4,7 @@ import html
 from types import SimpleNamespace
 
 import pytest
+from lxml.html import fromstring
 
 from pathwaymech.cli import _record_page
 
@@ -51,6 +52,15 @@ def test_source_words_in_urls_and_identifiers_keep_their_spelling():
     assert version in reference_page(reference)
 
 
+def test_joined_doi_label_preserves_entire_identifier():
+    doi = "10.1234/foo/PGDB27.0/MetaCyc22.5"
+    version = f"DOI{doi}; compared to {doi}; retrieved2026-10-12"
+    reference = {"id": "PMID:123", "source_version": version}
+    expected = f"DOI {doi}; compared to {doi}; retrieved 2026-10-12"
+    assert expected in reference_page(reference)
+    assert reference["source_version"] == version
+
+
 def test_source_words_are_spaced_without_editing_verbatim_evidence_or_ids():
     raw = ("PGDB27.0; retrieved2026-10-12; UniProt2026_03; released2026-09-02; "
            "Rhea142, Rhea139; Pathway Tools/MetaCyc22.5; ChEBI255; release142; "
@@ -72,6 +82,8 @@ def test_source_words_are_spaced_without_editing_verbatim_evidence_or_ids():
     assert expected in page
     assert "Rhea 142 reaction RHEA:27378" in page
     assert "MG1655 taxon 511145</p>" in page
+    qualifier_labels = fromstring(page).xpath('//*[@data-qualified="true"]/@aria-label')
+    assert any("has taxon 99287" in label for label in qualifier_labels)
     assert "has taxon99287" not in page
     assert "MG1655 taxon511145" in page
     assert reference["source_version"] == raw

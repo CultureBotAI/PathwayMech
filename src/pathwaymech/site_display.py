@@ -15,7 +15,9 @@ _JSON_STRING_FIELD = re.compile(r'"([^"\\]+)"\s*:\s*("(?:[^"\\]|\\.)*")')
 
 # Short Rhea and ChEBI release numbers occur in prose alongside longer accession numbers.
 _SOURCE_TEXT_TOKEN = re.compile(
-    r"\b(?:https?://|[a-z][\w.-]*:[a-z0-9_]|10\.\d{4,9}/)\S*"
+    r"\b(?:https?://|[a-z][\w.-]*:[a-z0-9_])\S*"
+    # A DOI directly after its label starts between two word characters.
+    r"|(?:\b|(?<=\bDOI))10\.\d{4,9}/\S*"
     r"|(?<![\w:.-])(?P<label>retrieved|released?|inspected|(?:Last-)?Modified|"
     r"PGDB|UniProt|MetaCyc|Tools|taxon|HTTP|DOI|(?:Rhea|ChEBI)(?=[0-9]{1,3}\b))(?=[0-9])",
     re.IGNORECASE,
