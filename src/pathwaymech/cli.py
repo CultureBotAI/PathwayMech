@@ -242,7 +242,7 @@ def _content_vector(content: dict[str, str]) -> str:
 
 
 def _record_facets(record: object) -> tuple[str, list[str], list[str]]:
-    kind = record_kind(record)
+    kind = (getattr(record, "pathway_type", None) or "").strip() or "Not recorded"
     taxa = sorted({
         (taxon.get("label") or taxon["id"]).strip()
         for taxon in getattr(record, "taxa", [])
@@ -1444,7 +1444,11 @@ document.addEventListener('DOMContentLoaded', function () {{
   function restore() {{
     const params = new URLSearchParams(window.location.search);
     query.value = params.get('q') || '';
-    if (typeFilter) typeFilter.value = params.get('type') || '';
+    if (typeFilter) {{
+      typeFilter.value = params.get('type') || '';
+      // Old bookmarks stored an edge count instead of a pathway type.
+      if (typeFilter.selectedIndex < 0) typeFilter.value = '';
+    }}
     if (taxonFilter) taxonFilter.value = params.get('taxon') || '';
     const present = new Set(params.getAll('has'));
     const missing = new Set(params.getAll('missing'));
