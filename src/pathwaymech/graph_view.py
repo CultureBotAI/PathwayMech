@@ -13,7 +13,7 @@ import textwrap
 from bisect import insort
 from collections import defaultdict, deque
 
-from pathwaymech.site_display import plain_label
+from pathwaymech.site_display import plain_label, space_source_words
 
 _CONTEXT = {"part_of", "has_part", "occurs_in", "located_in", "has_cofactor"}
 _CHEMICAL = {"chemical_entity", "small_molecule", "lipid", "polymer", "cofactor"}
@@ -121,7 +121,8 @@ def _qualifier_detail(qualifier: dict) -> str:
     detail = qualifier["kind"].replace("_", " ") + ": " + qualifier["description"]
     for evidence in qualifier["evidence"]:
         detail += "; Evidence " + evidence["reference_id"] + ": "
-        detail += evidence.get("quote", evidence.get("source_assertion", ""))
+        detail += (evidence["quote"] if "quote" in evidence
+                   else space_source_words(evidence.get("source_assertion", "")))
         if evidence.get("source_locator"):
             detail += " (" + evidence["source_locator"] + ")"
     return detail

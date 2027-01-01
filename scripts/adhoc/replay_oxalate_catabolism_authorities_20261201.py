@@ -29,10 +29,9 @@ import json
 import tempfile
 from pathlib import Path
 
+from scripts.adhoc.fetch_oxalate_catabolism_sources_20261201 import is_temporary
 from scripts.build_ontology_identifier_snapshot import build_snapshot as build_ontology
 from scripts.build_source_identifier_snapshot import build_snapshot as build_sources
-
-TEMP_ROOTS = (Path("/tmp").resolve(), Path("/private/tmp"), Path(tempfile.gettempdir()).resolve())
 
 RECORD = "oxalate-catabolic-process.yaml"
 AUTHORITIES = "research/pathway_additions/2026-12-01-oxalate-catabolism/uniprot-authorities.json"
@@ -72,8 +71,7 @@ def main() -> None:
     root = Path(__file__).resolve().parents[2]
     if not args.scratch_dir.is_dir():
         parser.error("scratch-dir must be an existing durable directory")
-    scratch = args.scratch_dir.resolve()
-    if any(scratch.is_relative_to(root) for root in TEMP_ROOTS):
+    if is_temporary(args.scratch_dir):
         parser.error("scratch-dir must not be a system temporary directory")
     with tempfile.TemporaryDirectory(dir=args.scratch_dir) as directory:
         stage = Path(directory)
