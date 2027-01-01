@@ -153,6 +153,21 @@ def snapshot(tmp_path, release):
     return repo, sha
 
 
+@pytest.mark.parametrize(
+    "fragment, unfinished",
+    [
+        (b'<select id="seq-mode"><option value="a">First</option>', "select"),
+        (b'<select id="seq-mode"><option value="" selected>All', "option"),
+        (b'<label for="seq-mode">View', "label"),
+    ],
+)
+def test_unfinished_native_menu(fragment, unfinished):
+    from pathwaymech.staged_map_routes import NativeMenus
+
+    with pytest.raises(ValueError, match=f"Unclosed native map {unfinished}.*seq-mode"):
+        NativeMenus(b"<!doctype html><main>" + fragment)
+
+
 def test_native_pages_artifact_uses_committed_publish_tree(snapshot, tmp_path):
     repo, sha = snapshot
     (repo / "pages/untracked.html").write_text("unpublished")

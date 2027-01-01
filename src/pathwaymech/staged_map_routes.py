@@ -28,6 +28,12 @@ class NativeMenus(HTMLParser):
         self.option_parts: list[str] = []
         self.feed(html.decode("utf-8"))
         self.close()
+        if self.option is not None:
+            raise ValueError(f"Unclosed native map option in {self.select}")
+        if self.select is not None:
+            raise ValueError(f"Unclosed native map select {self.select}")
+        if self.label is not None:
+            raise ValueError(f"Unclosed native map label for {self.label}")
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
