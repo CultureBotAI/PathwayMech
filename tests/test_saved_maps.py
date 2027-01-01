@@ -335,6 +335,30 @@ def test_rejects_changed_or_synthetic_native_data(release, change, message):
         build_assets(catalogue, text, sequence, json_bytes(raw_text), json_bytes(raw_seq), "a" * 40)
 
 
+def test_extra_raw_text_point_without_catalogue_route(release):
+    cat, text, seq, raw_text, raw_seq = release
+    raw_text["points"].append([0.25, 0.5, 0, "X:missing"])
+
+    with pytest.raises(ValueError, match="Text records or coordinates"):
+        build_assets(cat, text, seq, json_bytes(raw_text), json_bytes(raw_seq), "f" * 40)
+
+
+def test_extra_raw_protein_point_without_catalogue_route(release):
+    cat, text, seq, raw_text, raw_seq = release
+    raw_seq["points"].append(
+        {
+            "protein_id": "protein-unmapped",
+            "x": 0.25,
+            "y": 0.5,
+            "primary_href": "old/missing",
+            "records": [{"id": "X:missing", "href": "old/missing"}],
+        }
+    )
+
+    with pytest.raises(ValueError, match="Protein coverage"):
+        build_assets(cat, text, seq, json_bytes(raw_text), json_bytes(raw_seq), "f" * 40)
+
+
 @pytest.mark.parametrize("distance", [" ", True, 1])
 def test_invalid_distance(release, distance):
     cat, text, seq, raw_text, raw_seq = release
