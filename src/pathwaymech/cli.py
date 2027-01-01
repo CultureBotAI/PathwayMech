@@ -1358,7 +1358,8 @@ document.addEventListener('DOMContentLoaded', function () {{
       }}
     }} catch (e) {{}}
     themeBtn.addEventListener('click', function () {{
-      const cur = document.documentElement.getAttribute('data-theme');
+      const cur = document.documentElement.getAttribute('data-theme') ||
+        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       const next = cur === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
       try {{ localStorage.setItem('mech-theme', next); }} catch (e) {{}}
@@ -1800,7 +1801,8 @@ aria-label="Pathways on the text map"></canvas>
           }}
         }} catch (e) {{}}
         themeBtn.addEventListener('click', function () {{
-          const cur = document.documentElement.getAttribute('data-theme');
+          const cur = document.documentElement.getAttribute('data-theme') ||
+            (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
           const next = cur === 'dark' ? 'light' : 'dark';
           document.documentElement.setAttribute('data-theme', next);
           try {{ localStorage.setItem('mech-theme', next); }} catch (e) {{}}
@@ -2115,7 +2117,8 @@ aria-label="2D ESM-2 sequence embedding scatter plot"></canvas>
           }}
         }} catch (e) {{}}
         themeBtn.addEventListener('click', function () {{
-          const cur = document.documentElement.getAttribute('data-theme');
+          const cur = document.documentElement.getAttribute('data-theme') ||
+            (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
           const next = cur === 'dark' ? 'light' : 'dark';
           document.documentElement.setAttribute('data-theme', next);
           try {{ localStorage.setItem('mech-theme', next); }} catch (e) {{}}
