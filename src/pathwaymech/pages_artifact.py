@@ -28,6 +28,9 @@ def package(repo: Path, revision: str, output: Path, claw: Path | None = None):
     commit = subprocess.check_output(
         [*git, "rev-parse", "--verify", "--end-of-options", revision + "^{commit}"], text=True
     ).strip()
+    roots = ["index.html"]
+    if subprocess.check_output([*git, "ls-tree", "--name-only", commit, "--", "404.html"]):
+        roots.append("404.html")
     output = staging_destination(repo, output)
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output.parent) as temp:
@@ -35,12 +38,12 @@ def package(repo: Path, revision: str, output: Path, claw: Path | None = None):
         if claw is None:
             site = work / "site"
             site.mkdir()
-            export_pages_files(repo, commit, site, "index.html", "pages")
+            export_pages_files(repo, commit, site, *roots, "pages")
         else:
             bundle = work / "bundle"
             stage(repo, commit, bundle, route_viewer=claw, viewport=True)
             site = bundle / "PathwayMech"
-            export_pages_files(repo, commit, site, "index.html")
+            export_pages_files(repo, commit, site, *roots)
         for name in ("index.html", "pages/index.html"):
             entrypoint = site / name
             if not entrypoint.is_file() or entrypoint.stat().st_size == 0:

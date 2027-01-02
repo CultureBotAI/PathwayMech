@@ -11,6 +11,7 @@ from importlib.resources import files
 from pathlib import Path
 
 from pathwaymech.native_map_html import parse_map_html
+from pathwaymech.site_display import site_footer
 
 VIEWER_REVISION = "170639fd63574d85ee2256cb31e00f9592ceef59"
 VIEWPORT_REVISION = "94df088b0e488298dc2caff365e7db10b1f0c92b"
@@ -33,6 +34,8 @@ class NativeMenus:
         self.labels: dict[str, str] = {}
         self.options: dict[str, dict[str, str]] = {}
         document = parse_map_html(html, "native map controls")
+        self.provenance = next((p.text or "" for p in document.iter("p")
+                                if p.get("class") == "site-version"), "")
         for label in document.iter("label"):
             control = label.get("for")
             if control is None:
@@ -193,7 +196,8 @@ def export_pages_files(repo, revision, staged, *paths):
         name = Path(raw_path.decode("utf-8"))
         if mode not in {"100644", "100755"} or kind != "blob":
             raise ValueError("The native Pages tree contains a non-regular file")
-        if (name != Path("index.html") and name.parts[:1] != ("pages",)) or ".." in name.parts:
+        root_file = name in {Path("index.html"), Path("404.html")}
+        if (not root_file and name.parts[:1] != ("pages",)) or ".." in name.parts:
             raise ValueError("Invalid native Pages path")
         entries.append((staged / name, oid.encode("ascii")))
 
@@ -308,7 +312,15 @@ def stage_routes(repo, commit, bundle, sets, claw, *, viewport=False):
         asset = json.loads((installed / entry["path"]).read_bytes())
         modes = " ".join(profile) if sequence else ""
         default_mode = entry["default_view"] if sequence else ""
-        host = _host(title, index_file, archived, asset, viewport, modes, default_mode)
+        host = _host(title, index_file, archived, asset, viewport, modes,
+                     default_mode, menus.provenance)
+        if b'<details id="unplotted">' in native:
+            link = f'<p><a href="{archived}#unplotted">Records without text-map coordinates</a></p>'
+            host = host.replace('<p><a id="native-map"', link + '<p><a id="native-map"')
+        if (pages / "schema.html").is_file():
+            host = host.replace(
+                '<a href="https://culturebotai.github.io/mechs/">',
+                '<a href="schema.html">Schema</a> <a href="https://culturebotai.github.io/mechs/">')
         route.write_text(host, encoding="utf-8")
         release["routes"][filename] = {
             "native": archived,
@@ -320,7 +332,7 @@ def stage_routes(repo, commit, bundle, sets, claw, *, viewport=False):
     _write_json(installed / "release.json", release)
 
 
-def _host(title, index, native, asset, viewport, modes, default_mode):
+def _host(title, index, native, asset, viewport, modes, default_mode, provenance=""):
     sequence = asset["modality"] == "sequence"
     coverage = asset["coverage"]
     shown = coverage["shown"]
@@ -368,4 +380,5 @@ def _host(title, index, native, asset, viewport, modes, default_mode):
 <div id="map-host" data-index="map-preview/{index}" data-record-root="./"
  data-native-modes="{escape(modes)}"
  data-native-default-mode="{escape(default_mode)}"{viewport_attribute}></div>
-<script type="module" src="map-preview/route.js"></script></main></body></html>\n"""
+<script type="module" src="map-preview/route.js"></script></main>
+{site_footer(provenance)}</body></html>\n"""
