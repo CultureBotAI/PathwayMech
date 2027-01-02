@@ -75,8 +75,8 @@ def site(tmp_path, monkeypatch):
         "proteins": [
             {
                 "id": "P",
-                "x": 0.5,
-                "y": 0.5,
+                "x": 0.0,
+                "y": 1.0,
                 "label": "P",
                 "url": urls[0],
                 "pathway_urls": urls,
@@ -86,7 +86,7 @@ def site(tmp_path, monkeypatch):
             }
         ],
         "pathways": [
-            {"id": key, "label": key, "x": 0.5, "y": 0.5, "url": url, "proteins": ["P"]}
+            {"id": key, "label": key, "x": 0.0, "y": 1.0, "url": url, "proteins": ["P"]}
             for key, url in zip(ids, urls, strict=True)
         ],
     }
@@ -105,8 +105,8 @@ def site(tmp_path, monkeypatch):
                 "points": [
                     {
                         "protein_id": "P",
-                        "x": 0.5,
-                        "y": 0.5,
+                        "x": 0.0,
+                        "y": 1.0,
                         "class": "group",
                         "label": "P",
                         "primary_href": urls[0],
@@ -131,6 +131,33 @@ def test_receipt_normalizes_coordinates_in_both_fingerprints(site):
         changed = baseline.read_baseline(site, site)
         assert changed["source_html_sha256"] != original["source_html_sha256"]
         assert changed["text"] == original["text"]
+
+
+@pytest.mark.parametrize(
+    "route, tag, layer",
+    [
+        ("map.html", "corpus-map-data", "points"),
+        ("sequence-map.html", "seq-map-data", "proteins"),
+        ("sequence-map.html", "seq-map-data", "pathways"),
+    ],
+)
+def test_public_comparison_normalizes_only_coordinates(site, route, tag, layer):
+    receipt = baseline.read_baseline(site, site)
+    documents = {name: (site / name).read_text() for name in baseline.PAGE_NAMES}
+    body = json.loads(baseline.PublishedPage(documents[route]).payloads[tag])
+    row = body[layer][0]
+    for x in (0, -0.0):
+        row.update(x=x, y=1)
+        documents[route] = payload(tag, body)
+        baseline.compare_published(documents, receipt)
+    row.update(x=0.25, y=1.0)
+    documents[route] = payload(tag, body)
+    with pytest.raises(ValueError, match="geometry"):
+        baseline.compare_published(documents, receipt)
+    row.update(x=0.0, label="changed")
+    documents[route] = payload(tag, body)
+    with pytest.raises(ValueError, match="metadata"):
+        baseline.compare_published(documents, receipt)
 
 
 def test_published_geometry_and_membership_require_independent_receipt(site):

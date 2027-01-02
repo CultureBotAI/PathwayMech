@@ -174,7 +174,7 @@ def compare_published(documents, receipt):
             f"Published {layer} geometry or membership differs from receipt",
         )
         require(
-            fingerprint(rows) == saved["served_point_metadata_sha256"],
+            metadata_fingerprint(rows) == saved["served_point_metadata_sha256"],
             f"Published {layer} metadata differs from receipt",
         )
     for layer, payload in (("text", text), ("proteins", seq)):
