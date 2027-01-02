@@ -8,12 +8,12 @@ import json
 import math
 import subprocess
 from collections import defaultdict
-from html.parser import HTMLParser
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from pathwaymech.cross_mech import record_slug
-from pathwaymech.staged_map_routes import stage_routes
+from pathwaymech.native_map_html import parse_map_html
+from pathwaymech.staged_map_routes import sequence_default, stage_routes
 
 CATALOGUE = "pages/pathway_index.json"
 TEXT_PAGE = "pages/map.html"
@@ -22,33 +22,22 @@ TEXT_SOURCE = "data/embeddings/corpus_map.json"
 SEQUENCE_SOURCE = "data/embeddings/sequence_map.json"
 
 
-class MapPayload(HTMLParser):
+class MapPayload:
     def __init__(self, source: bytes, element_id: str):
-        super().__init__()
-        self.element_id = element_id
-        self.active = False
-        self.parts: list[str] = []
-        self.found = False
-        self.feed(source.decode("utf-8"))
-        self.close()
-
-    def handle_starttag(self, tag, attrs):
-        attrs = dict(attrs)
-        if tag == "script" and attrs.get("id") == self.element_id:
-            if self.found or attrs.get("type") != "application/json":
-                raise ValueError(f"Ambiguous JSON map payload: {self.element_id}")
-            self.active = self.found = True
-
-    def handle_endtag(self, tag):
-        if tag == "script":
-            self.active = False
-
-    def handle_data(self, data):
-        if self.active:
-            self.parts.append(data)
+        self.document = parse_map_html(source, element_id)
+        matches = [node for node in self.document.iter() if node.get("id") == element_id]
+        if not matches:
+            raise ValueError(f"Missing JSON map payload: {element_id}")
+        if (
+            len(matches) != 1
+            or matches[0].tag != "script"
+            or matches[0].get("type") != "application/json"
+        ):
+            raise ValueError(f"Ambiguous JSON map payload: {element_id}")
+        self.payload = matches[0].text or ""
 
     def read(self):
-        return json.loads("".join(self.parts))
+        return json.loads(self.payload)
 
 
 def json_bytes(data) -> bytes:
@@ -112,6 +101,24 @@ def _point(row: dict, routes: dict, kind: str) -> dict:
     return result
 
 
+def native_dimension(raw: dict, native: dict, set_id: str) -> int | None:
+    """Check the published dimension against the native renderer's source rules."""
+    published = native.get("dim")
+    expected = raw.get("dim")
+    if set_id == "protein-sequence":
+        if "dim" not in raw and "dim" not in native:
+            return None  # Older snapshots omit the field on both sides.
+        # _load_or_fallback_sequence_map supplies 1280 only for an absent key.
+        expected = raw.get("dim", 1280)
+    elif expected is None and published is None:
+        return None  # Text projections may leave the dimension unspecified.
+    if any(type(value) is not int or value <= 0 for value in (expected, published)):
+        raise ValueError(f"{set_id} requires a positive integer dimension")
+    if published != expected:
+        raise ValueError(f"{set_id} native dimension differs from its source")
+    return expected
+
+
 def _asset(
     raw: dict,
     source: bytes,
@@ -139,6 +146,7 @@ def _asset(
         raise ValueError(
             f"{set_id} includes a new coverage schema that requires an explicit mapping"
         )
+    dimension = native_dimension(raw, normalized, set_id)
     if "distance" in raw and not _text(raw["distance"]):
         raise ValueError(f"{set_id} needs a nonblank recorded projection distance")
     if "distance" in normalized and (
@@ -159,7 +167,8 @@ def _asset(
         coverage["reasons"]["total"] = "The source counts plotted proteins only."
     encoder = {
         "model": raw["model"],
-        **{k: raw[k] for k in ("dim", "pooling", "max_length") if raw.get(k) is not None},
+        **({"dim": dimension} if dimension is not None else {}),
+        **{k: raw[k] for k in ("pooling", "max_length") if raw.get(k) is not None},
     }
     projection = {"implementation": raw["method"]}
     if raw.get("distance"):
@@ -246,7 +255,8 @@ def build_assets(
     for centroid in centroids:
         group = members[centroid["id"]]
         if centroid["members"] != [p["id"] for p in group] or any(
-            centroid[a] != round(sum(p[a] for p in group) / len(group), 4) for a in ("x", "y")
+            centroid[a] != round(math.fsum(p[a] for p in group) / len(group), 4)
+            for a in ("x", "y")
         ):
             raise ValueError(f"Centroid differs from its source members: {centroid['id']}")
     text_set = _asset(
@@ -329,10 +339,12 @@ def stage(
         for path in (CATALOGUE, TEXT_PAGE, SEQUENCE_PAGE, TEXT_SOURCE, SEQUENCE_SOURCE)
     }
     catalogue = inputs[CATALOGUE]
+    sequence = MapPayload(inputs[SEQUENCE_PAGE], "seq-map-data")
+    default_mode = sequence_default(sequence.document)
     assets = build_assets(
         json.loads(catalogue)["records"],
         MapPayload(inputs[TEXT_PAGE], "corpus-map-data").read(),
-        MapPayload(inputs[SEQUENCE_PAGE], "seq-map-data").read(),
+        sequence.read(),
         inputs[TEXT_SOURCE],
         inputs[SEQUENCE_SOURCE],
         commit,
@@ -361,9 +373,9 @@ def stage(
                     "path": name,
                     "sha256": hashlib.sha256(encoded).hexdigest(),
                     "coverage": asset["coverage"],
-                    "default_view": "pathways"
-                    if asset["modality"] == "sequence"
-                    else asset["view_id"],
+                    "default_view": (
+                        default_mode if asset["modality"] == "sequence" else asset["view_id"]
+                    ),
                 }
             )
         (staged / "index.json").write_bytes(

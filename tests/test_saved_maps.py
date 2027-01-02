@@ -4,7 +4,9 @@ import hashlib
 import json
 import re
 import runpy
+import shutil
 import subprocess
+import sys
 from copy import deepcopy
 from pathlib import Path
 
@@ -79,12 +81,12 @@ def release():
             "id": beta["id"],
             "label": "Second label",
             "url": beta["page"],
-            "x": 0.75,
-            "y": 0.25,
+            "x": 0.0,
+            "y": 1.0,
             "taxa": None,
         }
     )
-    txt_source["points"].append([0.75, 0.25, 1, beta["id"]])
+    txt_source["points"].append([0.0, 1.0, 1, beta["id"]])
     txt_source["n"] = 2
     for identifier, x, y in [("protein-3", 0.45678, 0.91234), ("protein-2", 0.23, 0.31)]:
         seq["proteins"].append(
@@ -113,8 +115,11 @@ def release():
 
 
 @pytest.fixture
-def snapshot(tmp_path, release):
+def snapshot(tmp_path, release, request):
     cat, text, seq, raw_text, raw_seq = release
+    overrides = getattr(request, "param", {})
+    text["points"][1].update(overrides.get("text_point", {}))
+    seq.update(overrides.get("sequence", {}))
     repo = tmp_path / "repo"
     pages, embeds = repo / "pages", repo / "data/embeddings"
     pages.mkdir(parents=True)
@@ -151,6 +156,139 @@ def snapshot(tmp_path, release):
     sha = git("rev-parse", "HEAD").decode().strip()
     (pages / "map.html").write_text("uncommitted content")
     return repo, sha
+
+
+@pytest.mark.parametrize(
+    "fragment, unfinished",
+    [
+        (b'<select id="seq-mode"><option value="a">First</option>', "select"),
+        (b'<select id="seq-mode"><option value="" selected>All', "option"),
+        (b'<label for="seq-mode">View', "label"),
+    ],
+)
+def test_unfinished_native_menu(fragment, unfinished):
+    from pathwaymech.staged_map_routes import NativeMenus
+
+    with pytest.raises(ValueError, match=f"Unclosed native map {unfinished}.*seq-mode"):
+        NativeMenus(b"<!doctype html><main>" + fragment)
+
+
+@pytest.mark.parametrize(
+    ("fragment", "message"),
+    [
+        (b"<label>Unfinished", "Unclosed native map label"),
+        (b'<option value="orphan">Last', "Unclosed native map option"),
+        (b'<select id="first" ID="last"></select>', "Duplicate HTML attribute"),
+    ],
+)
+def test_native_menu_rejects_ambiguous_or_open_controls(fragment, message):
+    from pathwaymech.staged_map_routes import NativeMenus
+
+    with pytest.raises(ValueError, match=message):
+        NativeMenus(b'<label for="done">OK</label>' + fragment)
+
+
+def test_native_menu_uses_html_text_and_implicit_option_end_tags():
+    from pathwaymech.staged_map_routes import NativeMenus
+
+    menus = NativeMenus(
+        b'<textarea><select id="example"><option value="x">Fake</select></textarea>'
+        b'<label for="mode">View <strong>by</strong> '
+        b'<select id="mode"><option value="">All<option value="item">A &amp; B</select>'
+        b' group</label>'
+    )
+    assert menus.options == {"mode": {"": "All", "item": "A & B"}}
+    assert menus.labels == {"mode": "View by  group"}
+
+
+def test_empty_pages_export_reports_missing_selection(snapshot, tmp_path):
+    from pathwaymech.staged_map_routes import export_pages_files
+
+    repo, sha = snapshot
+    output = tmp_path / "empty"
+    with pytest.raises(ValueError, match="No native Pages files"):
+        export_pages_files(repo, sha, output, "pages/absent")
+    assert not output.exists()
+
+
+def test_pages_export_uses_one_blob_reader(snapshot, tmp_path, monkeypatch):
+    from pathwaymech.staged_map_routes import export_pages_files
+
+    repo, sha = snapshot
+    popen = subprocess.Popen
+    readers = []
+
+    def track_reader(args, **kwargs):
+        if "cat-file" in args:
+            readers.append(args)
+        return popen(args, **kwargs)
+
+    monkeypatch.setattr(subprocess, "Popen", track_reader)
+    output = tmp_path / "site"
+    export_pages_files(repo, sha, output, "pages")
+    assert len(readers) == 1
+    assert (output / "pages/sequence-map.html").read_bytes() == (
+        repo / "pages/sequence-map.html"
+    ).read_bytes()
+
+
+@pytest.mark.parametrize("element", ["corpus-map-data", "seq-map-data"])
+def test_map_payload_id_belongs_to_one_json_script(element):
+    from pathwaymech.saved_maps import MapPayload
+
+    script = f'<script id="{element}" type="application/json">[1]</script>'.encode()
+    other = f'<div id="{element}"></div>'.encode()
+    assert MapPayload(script, element).read() == [1]
+    invalid = (other + script, script + other, script * 2, other, script.replace(b"json", b"xml"))
+    for page in (*invalid, b"<main></main>"):
+        with pytest.raises(ValueError, match=element):
+            MapPayload(page, element).read()
+
+
+@pytest.mark.parametrize("element", ["corpus-map-data", "seq-map-data"])
+def test_map_payload_uses_document_elements_and_unambiguous_attributes(element):
+    from pathwaymech.saved_maps import MapPayload
+
+    script = f'<script id="{element}" type="application/json">[42]</script>'
+    example = f'<textarea><div id="{element}"></div></textarea>'
+    assert MapPayload((script + example).encode(), element).read() == [42]
+    invalid = [
+        f"<textarea>{script}</textarea>",
+        f'<p id="{element}" ID="other">first</p>' + script,
+        script.replace(" id=", ' id="other" id='),
+        script.replace(" type=", ' type="text/plain" TYPE='),
+        script.replace(" type=", ' type="application/json" type='),
+    ]
+    for page in invalid:
+        with pytest.raises(ValueError, match=element):
+            MapPayload(page.encode(), element).read()
+
+
+def test_native_packaging_and_revision_lookup_without_html5lib(snapshot, tmp_path):
+    repo, sha = snapshot
+    output = tmp_path / "native"
+    # Start fresh so imports cached during test collection cannot mask a dependency.
+    probe = """
+import sys
+from pathlib import Path
+
+sys.modules["html5lib"] = None
+from pathwaymech.staged_map_routes import VIEWPORT_REVISION
+from pathwaymech.pages_artifact import package
+
+print(f"revision={VIEWPORT_REVISION}")
+print(package(Path(sys.argv[1]), sys.argv[2], Path(sys.argv[3])))
+"""
+    result = subprocess.check_output(
+        [sys.executable, "-c", probe, repo, sha, output],
+        cwd=Path(__file__).resolve().parents[1] / "src",
+        text=True,
+    )
+    revision, packaged = result.splitlines()
+    assert re.fullmatch(r"revision=[0-9a-f]{40}", revision)
+    assert packaged == sha
+    assert (output / "pages/map.html").is_file()
+    assert (output / "pages/sequence-map.html").is_file()
 
 
 def test_native_pages_artifact_uses_committed_publish_tree(snapshot, tmp_path):
@@ -335,6 +473,22 @@ def test_rejects_changed_or_synthetic_native_data(release, change, message):
         build_assets(catalogue, text, sequence, json_bytes(raw_text), json_bytes(raw_seq), "a" * 40)
 
 
+@pytest.mark.parametrize("axis", ["x", "y"])
+def test_centroid_rounding_is_stable_at_four_decimals(release, axis):
+    cat, text, seq, raw_text, raw_seq = release
+    # Sequential addition on Python 3.11 rounds this mean to 0.1081.
+    for index, value in enumerate([0.1, 0.2, 0.02415]):
+        seq["proteins"][index][axis] = raw_seq["points"][index][axis] = value
+    alpha, beta = seq["pathways"]
+    alpha[axis] = 0.108
+    beta[axis] = 0.1
+    sources = json_bytes(raw_text), json_bytes(raw_seq)
+    build_assets(cat, text, seq, *sources, "f" * 40)
+    alpha[axis] = 0.1081
+    with pytest.raises(ValueError, match="Centroid differs"):
+        build_assets(cat, text, seq, *sources, "f" * 40)
+
+
 def test_extra_raw_text_point_without_catalogue_route(release):
     cat, text, seq, raw_text, raw_seq = release
     raw_text["points"].append([0.25, 0.5, 0, "X:missing"])
@@ -395,9 +549,46 @@ def test_staging_boundary_uses_the_resolved_public_directory(tmp_path):
     assert staging_destination(repo, tmp_path / "staged") == tmp_path / "staged"
 
 
-@pytest.mark.parametrize("viewport", [False, True])
+@pytest.mark.skipif(shutil.which("node") is None, reason="Node runs the staged route script")
+def test_blank_mode_uses_selected_native_view(tmp_path):
+    route = Path(__file__).resolve().parents[1] / "src/pathwaymech/assets/staged-map-route.js"
+    (tmp_path / "viewer.js").write_text("exports.mountViewer = host => host.mounted = true;")
+    # Keep the menu order stable while changing the native default.
+    setup = """
+    import assert from 'node:assert/strict';
+    const element = {
+      dataset: {nativeModes: 'groups items', nativeDefaultMode: 'items'},
+      addEventListener() {}, setAttribute() {},
+      replaceChildren() {}, removeAttribute() {}
+    };
+    globalThis.document = {
+      documentElement: element, querySelector: () => element, getElementById: () => element,
+      createElement: () => element
+    };
+    globalThis.window = element;
+    globalThis.matchMedia = () => element;
+    globalThis.location = new URL('https://example.org/sequence-map.html?mode=');
+    """
+    checks = """
+    assert.equal(element.mounted, true);
+    for (const query of ['?mode=', '?mode=&mode=items', '?mode=groups', '?mode=items&mode=items']) {
+      location.search = query;
+      assert.equal(unsupportedMode(), false, query);
+    }
+    for (const query of ['?mode=&mode=groups', '?mode=items&mode=groups', '?mode=retired']) {
+      location.search = query;
+      assert.equal(unsupportedMode(), true, query);
+    }
+    """
+    subprocess.run(
+        ["node", "--input-type=module"], cwd=tmp_path, input=setup + route.read_text() + checks,
+        text=True, check=True,
+    )
+
+
+@pytest.mark.parametrize("viewport, selected", [(False, None), (True, None), (False, "proteins")])
 def test_opt_in_route_hosts_use_committed_menus_and_keep_native_bytes(
-    tmp_path, snapshot, monkeypatch, capsys, viewport
+    tmp_path, snapshot, monkeypatch, capsys, viewport, selected
 ):
     from pathwaymech import staged_map_routes
 
@@ -425,7 +616,11 @@ def test_opt_in_route_hosts_use_committed_menus_and_keep_native_bytes(
             if prefix == "map" and key == "color":
                 choices.append(("has_proteins", "State"))
             identifier = prefix + "-" + key
-            menu = "".join(f'<option value="{v}">{label}' for v, label in choices)
+            menu = "".join(
+                f'<option value="{v}"{" selected" if key == "mode" and v == selected else ""}>'
+                f"{label}"
+                for v, label in choices
+            )
             native += (
                 f'<label for="{identifier}">{key}<select id="{identifier}">{menu}</select></label>'
             ).encode()
@@ -533,7 +728,11 @@ def test_opt_in_route_hosts_use_committed_menus_and_keep_native_bytes(
     assert grounding["value_labels"] == {"yes": "Recorded", "no": "Missing"}
     assert [item["key"] for item in spec["colors"]] == ["pathway_type", "top_taxon", "has_proteins"]
     seq = json.loads((assets / "protein-sequence-index.json").read_bytes())["sets"][0]
-    assert seq["default_view"] == "pathways" and seq["reset_to_default_view"]
+    expected = selected or "pathways"
+    root_index = json.loads((output / "index.json").read_bytes())
+    assert root_index["sets"][1]["default_view"] == seq["default_view"] == expected
+    assert seq["reset_to_default_view"]
+    assert f'data-native-default-mode="{expected}"' in sequence_host
     assert seq["preserve_cold_url"] and "preserve_mode_param" not in seq
     assert set(seq["view_profiles"]) == {"pathways", "proteins"}
     for view in seq["view_profiles"].values():
@@ -676,6 +875,66 @@ def test_route_taxon_fallback_preserves_source_and_explicit_empty_array(tmp_path
     assert json.loads(result.read_bytes()) == data
 
 
+@pytest.mark.parametrize(
+    "kind, published", [("text", 37), ("sequence", 37), ("sequence", None)]
+)
+def test_native_dimension_matches_saved_projection(release, kind, published):
+    cat, text, seq, raw_text, raw_seq = release
+    raw_seq["dim"] = seq["dim"] = 1280
+    text["dim"] = None  # The text source omits this field.
+    sources = json_bytes(raw_text), json_bytes(raw_seq)
+    text_asset, seq_asset = build_assets(cat, text, seq, *sources, "f" * 40)
+    assert "dim" not in text_asset["encoder"]
+    assert seq_asset["encoder"]["dim"] == 1280
+    native = text if kind == "text" else seq
+    if published is None:
+        del native["dim"]
+    else:
+        native["dim"] = published
+    with pytest.raises(ValueError, match="dimension"):
+        build_assets(cat, text, seq, *sources, "f" * 40)
+
+
+@pytest.mark.parametrize("kind", ["text", "sequence"])
+@pytest.mark.parametrize(
+    "declared, published",
+    [(1, True), (True, 1), (1, 1.0), (1.0, 1), (0, 0), (-1, -1), ("1", "1"), (1.5, 1.5)],
+)
+def test_only_positive_integer_dimensions(release, kind, declared, published):
+    cat, text, seq, raw_text, raw_seq = release
+    raw, native = (raw_text, text) if kind == "text" else (raw_seq, seq)
+    raw["dim"], native["dim"] = declared, published
+    with pytest.raises(ValueError, match="dimension"):
+        build_assets(cat, text, seq, json_bytes(raw_text), json_bytes(raw_seq), "f" * 40)
+
+
+@pytest.mark.parametrize("snapshot", [{"sequence": {"dim": 1280}}], indirect=True)
+def test_renderer_sequence_default_and_strict_staged_dimension(staged_baseline, snapshot):
+    output, baseline, compare, _ = staged_baseline
+    repo, _ = snapshot
+    compare(output, baseline, repo)
+    path = output / "protein-sequence.json"
+    asset = json.loads(path.read_bytes())
+    assert asset["encoder"]["dim"] == 1280
+    # Rehash the edited asset to exercise the verifier independently of staging.
+    asset["encoder"]["dim"] = 1280.0
+    path.write_bytes(json_bytes(asset))
+    index = output / "index.json"
+    data = json.loads(index.read_bytes())
+    data["sets"][1]["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+    index.write_bytes(json_bytes(data))
+    with pytest.raises(ValueError, match="encoder|dimension"):
+        compare(output, baseline, repo)
+
+
+def test_missing_sequence_dimension_never_licenses_an_arbitrary_value(release):
+    cat, text, seq, raw_text, raw_seq = release
+    for value in (37, 1280.0, None):
+        seq["dim"] = value
+        with pytest.raises(ValueError, match="dimension"):
+            build_assets(cat, text, seq, json_bytes(raw_text), json_bytes(raw_seq), "f" * 40)
+
+
 def test_explicit_encoder_fields_and_distance(release):
     cat, text, seq, raw_text, raw_seq = release
     raw_text.update(distance="cosine", dim=None, pooling=None, max_length=None)
@@ -685,7 +944,8 @@ def test_explicit_encoder_fields_and_distance(release):
     assert asset["projection"] == {"implementation": "pacmap", "distance": "cosine"}
 
 
-def test_baseline_verifies_committed_inputs_and_staged_contents(tmp_path, release, snapshot):
+@pytest.fixture
+def staged_baseline(tmp_path, release, snapshot):
     verifier = runpy.run_path(
         str(Path(__file__).resolve().parents[1] / "scripts/adhoc/check_staged_map_baseline.py")
     )
@@ -730,8 +990,44 @@ def test_baseline_verifies_committed_inputs_and_staged_contents(tmp_path, releas
         }
     baseline["proteins"]["points_with_multiple_destinations"] = 1
     baseline["pathway_centroids"]["coordinate_decimals"] = 4
+    return output, baseline, compare, fingerprint
+
+
+@pytest.mark.parametrize(
+    "snapshot",
+    [{"text_point": {"x": 0, "y": 1}}, {"text_point": {"x": -0.0, "y": 1.0}}],
+    indirect=True,
+)
+@pytest.mark.parametrize("receipt", ["original", "normalized", "without_xy"])
+def test_baseline_coordinate_spellings(staged_baseline, release, snapshot, receipt):
+    output, baseline, compare, fingerprint = staged_baseline
+    repo, _ = snapshot
+    rows = deepcopy(release[1]["points"])
+    if receipt != "original":
+        rows[1].update(x=0.0, y=1.0)
+        baseline["text"]["ordered_points_sha256"] = fingerprint([
+            [p["id"], [p["x"], p["y"]], p["url"], [p["url"]]] for p in rows
+        ])
+        if receipt == "without_xy":
+            for row in rows:
+                del row["x"], row["y"]
+        baseline["text"]["served_point_metadata_sha256"] = fingerprint(rows)
     compare(output, baseline, repo)
-    for name in native_pages:
+    for field in ("ordered_points_sha256", "served_point_metadata_sha256"):
+        wrong = deepcopy(baseline)
+        wrong["text"][field] = "0" * 64
+        with pytest.raises(ValueError, match="text geometry|text metadata"):
+            compare(output, wrong, repo)
+
+
+def test_baseline_verifies_committed_inputs_and_staged_contents(
+    tmp_path, release, snapshot, staged_baseline
+):
+    output, baseline, compare, _ = staged_baseline
+    repo, _ = snapshot
+    raw_text = release[3]
+    compare(output, baseline, repo)
+    for name in baseline["source_html_sha256"]:
         different_html = deepcopy(baseline)
         different_html["source_html_sha256"][name] = "0" * 64
         with pytest.raises(ValueError, match=f"Baseline HTML {name}"):
@@ -742,6 +1038,10 @@ def test_baseline_verifies_committed_inputs_and_staged_contents(tmp_path, releas
     original = json.loads(manifest_path.read_bytes())
     asset = json.loads(asset_path.read_bytes())
     for edit, message in [
+        (lambda i, a: a["points"][1].update(x=0, y=1), None),
+        (lambda i, a: a["points"][1].update(x=0.01), "Git point coordinates"),
+        (lambda i, a: a["points"][1].update(label="Changed"), "Git point metadata"),
+        (lambda i, a: a["points"][1].update(y=True), "coordinate"),
         (lambda i, a: i["sets"].append(i["sets"][0]), "Ordered map sets"),
         (lambda i, a: i["catalogue"].update(path="elsewhere"), "Catalogue path"),
         (lambda i, a: a["source"].update(path="elsewhere"), "coordinate path"),
@@ -758,6 +1058,9 @@ def test_baseline_verifies_committed_inputs_and_staged_contents(tmp_path, releas
         changed["sets"][0]["sha256"] = hashlib.sha256(raw).hexdigest()
         asset_path.write_bytes(raw)
         manifest_path.write_bytes(json_bytes(changed))
+        if message is None:
+            compare(output, baseline, repo)
+            continue
         with pytest.raises(ValueError, match=message):
             compare(output, baseline, repo)
     asset_path.write_bytes(json_bytes(asset))
