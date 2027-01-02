@@ -443,3 +443,48 @@ def test_schema_navigation_respects_the_depth_of_the_page():
         if name.endswith(".html"):
             link = "../schema.html" if name.startswith("records/") else "schema.html"
             assert link in hrefs(between(page, "<header>", "</header>"))
+
+
+def test_the_not_found_page_works_at_any_address():
+    """GitHub serves it at the missing address, at any depth: nothing may be relative."""
+    page = cli._not_found_page()
+    assert '<meta name="robots" content="noindex">' in page
+    head = between(page, "<head>", "</head>")
+    assert '<link rel="stylesheet" href="/PathwayMech/pages/style.css">' in head
+    assert '<script src="/PathwayMech/pages/assets/theme.js"></script>' in head
+    references = hrefs(page) + re.findall(r'(?:src|action)="([^"]+)"', page)
+    assert [ref for ref in references
+            if not ref.startswith(("/PathwayMech/", "https://", "#"))] == []
+    assert re.search(r'action="([^"]+)"', page).group(1) == "/PathwayMech/pages/browse.html"
+    main = between(page, "<main", "</main>")
+    assert {"/PathwayMech/pages/browse.html", "/PathwayMech/pages/index.html"} <= set(hrefs(main))
+    assert page.index('<a class="skip-link" href="#main-content">') < page.index("<main")
+    footer = between(page, '<footer class="site-footer">', "</footer>")
+    assert f"{cli.GITHUB_BLOB}/LICENSE-CODE" in hrefs(footer)
+    # No corpus date or record count, so a curation change never rewrites it.
+    assert "Corpus as of" not in page
+    assert not re.search(r"[0-9] pathway record", page)
+
+
+def _two_record_site(tmp_path: Path) -> Path:
+    for path in sorted((ROOT / "data" / "pathways").glob("*.yaml"))[:2]:
+        target = tmp_path / "data" / "pathways" / path.name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(path, target)
+    (tmp_path / "pages").mkdir()
+    (tmp_path / "pages" / "style.css").write_text("body {}\n")
+    (tmp_path / "pages" / ".nojekyll").write_text("\n")
+    return tmp_path
+
+
+def test_the_render_writes_the_root_not_found_page_and_the_check_guards_it(tmp_path, capsys):
+    site = _two_record_site(tmp_path)
+    assert cli.render_pages_main([], root=site) == 0
+    assert (site / "404.html").read_text() == cli._not_found_page()
+    assert not (site / "pages" / "404.html").exists()
+    assert cli.render_pages_main(["--check"], root=site) == 0
+    (site / "404.html").write_text("stale")
+    assert cli.render_pages_main(["--check"], root=site) == 1
+    assert "404.html: not what the renderer writes" in capsys.readouterr().err
+    (site / "404.html").unlink()
+    assert cli.render_pages_main(["--check"], root=site) == 1

@@ -292,6 +292,17 @@ print(package(Path(sys.argv[1]), sys.argv[2], Path(sys.argv[3])))
     assert (output / "pages/sequence-map.html").is_file()
 
 
+def test_pages_artifact_publishes_the_committed_root_404(snapshot, tmp_path):
+    repo, _ = snapshot
+    (repo / "404.html").write_text("Find a pathway")
+    subprocess.run(["git", "add", "404.html"], cwd=repo, check=True)
+    subprocess.run(["git", "commit", "-qm", "Add project recovery page"], cwd=repo, check=True)
+    (repo / "404.html").write_text("Unpublished")
+    output = tmp_path / "artifact"
+    package(repo, "HEAD", output)
+    assert (output / "404.html").read_text() == "Find a pathway"
+
+
 def test_native_pages_artifact_uses_committed_publish_tree(snapshot, tmp_path):
     repo, sha = snapshot
     (repo / "pages/untracked.html").write_text("unpublished")

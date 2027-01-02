@@ -196,7 +196,8 @@ def export_pages_files(repo, revision, staged, *paths):
         name = Path(raw_path.decode("utf-8"))
         if mode not in {"100644", "100755"} or kind != "blob":
             raise ValueError("The native Pages tree contains a non-regular file")
-        if (name != Path("index.html") and name.parts[:1] != ("pages",)) or ".." in name.parts:
+        root_file = name in {Path("index.html"), Path("404.html")}
+        if (not root_file and name.parts[:1] != ("pages",)) or ".." in name.parts:
             raise ValueError("Invalid native Pages path")
         entries.append((staged / name, oid.encode("ascii")))
 

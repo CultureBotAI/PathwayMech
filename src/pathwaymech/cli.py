@@ -593,8 +593,11 @@ def render_pages_main(argv: list[str] | None = None, *, root: Path = ROOT) -> in
         print(str(error), file=sys.stderr)
         return 1
 
+    not_found = _not_found_page().encode("utf-8")
     if args.check:
         problems = _site_problems(pages, expected)
+        if not (root / "404.html").is_file() or (root / "404.html").read_bytes() != not_found:
+            problems.append("404.html: not what the renderer writes")
         for line in problems:
             print(line, file=sys.stderr)
         if problems:
@@ -615,6 +618,7 @@ def render_pages_main(argv: list[str] | None = None, *, root: Path = ROOT) -> in
     orphaned = sorted(path for path in rendered - set(expected) if path.endswith(".html"))
     for path in orphaned:
         (pages / path).unlink()
+    (root / "404.html").write_bytes(not_found)
     (pages / "records").mkdir(parents=True, exist_ok=True)
     for path, text in expected.items():
         (pages / path).parent.mkdir(parents=True, exist_ok=True)
@@ -2904,3 +2908,29 @@ def _schema_page(*, corpus_note: str = "", schema_path: Path = SCHEMA_PATH) -> s
         digest.update(source.read_bytes())
     return _page("PathwayMech schema", _schema_reference(str(schema_path), digest.hexdigest()),
                  provenance=corpus_note)
+
+
+def _not_found_page() -> str:
+    """What GitHub Pages serves, with HTTP 404, at any address the site lacks.
+
+    Written beside the root redirect and copied by the Pages workflow to the
+    artifact root, where GitHub looks for it. It is served at the missing
+    address, at any depth, so every link and asset is site-root-absolute. It
+    states no corpus date or record count, so a curation change never
+    rewrites it.
+    """
+    body = f"""<p>There is no page at this address. Record pages are named after the
+      record's identifier, with <code>:</code> and <code>/</code> replaced by
+      <code>_</code>.</p>
+    <form class="page-search" action="{SITE_PATH}browse.html" method="get" role="search">
+      <label class="visually-hidden" for="not-found-search">Search pathways</label>
+      <input id="not-found-search" name="q" type="search"
+             placeholder="Search pathways, organisms, or IDs...">
+      <button type="submit">Search</button></form>
+    <ul class="not-found-routes">
+      <li><a href="{SITE_PATH}browse.html">Browse all pathway records</a></li>
+      <li><a href="{SITE_PATH}index.html">PathwayMech overview</a></li>
+      <li><a href="{GITHUB_REPO}/issues/new">Report a broken link</a></li>
+    </ul>"""
+    return _page("PathwayMech: page not found", body, f"{SITE_PATH}style.css",
+                 extra_head='<meta name="robots" content="noindex">')
