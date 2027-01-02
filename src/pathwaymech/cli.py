@@ -56,6 +56,7 @@ from pathwaymech.site_display import (
     GITHUB_REPO,
     _web_url,
     autolink_html,
+    available_source_url,
     corpus_as_of,
     evidence_html,
     history_html,
@@ -2613,7 +2614,7 @@ def _record_page(record: object, source_path: str | None = None,
         code = f"<code>{html.escape(identifier)}</code>"
         if identifier != record_id and identifier in (own_pages or {}):
             return f'<a href="{html.escape(own_pages[identifier])}">{code}</a>'
-        url = _term_url(identifier, categories.get(identifier, ""))
+        url = available_source_url(_term_url(identifier, categories.get(identifier, "")))
         return f'<a href="{html.escape(url)}">{code}</a>' if url else code
 
     components = []
@@ -2713,12 +2714,15 @@ def _record_page(record: object, source_path: str | None = None,
             _space_source_words(ref.get("title") or ""), ref.get("citation"),
         ) if value)
         identifier = html.escape(ref["id"])
-        retrieved = _web_url(ref.get("url") or "")
-        retrieved = _reference_url(ref["id"], retrieved) if retrieved else None
-        landing = _term_url(ref["id"], categories.get(ref["id"], ""))
-        source_url = landing or retrieved or _reference_url(ref["id"])
+        stored = _web_url(ref.get("url") or "")
+        retrieved = available_source_url(_reference_url(ref["id"], stored)) if stored else None
+        landing = available_source_url(_term_url(ref["id"], categories.get(ref["id"], "")))
+        source_url = landing or (retrieved if stored else
+                                 available_source_url(_reference_url(ref["id"])))
         if ref.get("source_version"):
             details += f" (source version: {autolink_html(_source_version_text(ref))})"
+        if stored and not retrieved:
+            details += f' · Recorded source (unavailable): <code>{html.escape(stored)}</code>'
         if landing and retrieved and retrieved != landing:
             details += f' · <a href="{html.escape(retrieved)}">retrieved source</a>'
         reference = (f'<a href="{html.escape(source_url)}">{identifier}</a>'

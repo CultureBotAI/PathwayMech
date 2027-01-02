@@ -505,3 +505,30 @@ def test_readable_identifiers_keep_whole_words_when_linked():
     selectors = ('main code a[href]', 'main a[href]:has(> code)', 'main a[href^="https://doi.org/"]')
     for selector in selectors:
         assert "overflow-wrap: normal" in between(css, selector, "}")
+
+
+def test_missing_source_addresses_remain_readable_and_keep_a_working_alternate():
+    missing_doi = "10.1021/ja101721e.s001"
+    missing = f"https://doi.org/{missing_doi}"
+    available = "https://doi.org/10.1021/ja061413o.s001"
+    archive = "https://example.org/saved-supplement"
+    retired = "https://biocyc.org/META/NEW-IMAGE?type=OBJECT&object=WATER"
+    original = record(
+        description=f"See DOI:{missing_doi}, {missing} and {available}.",
+        references=[{"id": f"DOI:{missing_doi}", "url": archive},
+                    {"id": "Unknown:source", "url": retired}],
+    )
+    page = _record_page(original)
+    assert missing not in hrefs(page) and retired not in hrefs(page)
+    assert available in hrefs(page) and archive in hrefs(page)
+    assert f"See DOI:{missing_doi}, {missing} and " in page
+    assert "Recorded source (unavailable)" in page
+    assert original.references[1]["url"] == retired
+
+
+def test_biocyc_landing_and_prose_keep_the_literal_plus_in_the_query():
+    url = "https://pathway.yeastgenome.org/getxml?id=META:MG+2&detail=full"
+    corrected = url.replace("MG+2", "MG%2B2")
+    page = _record_page(record(description=url, references=[{"id": "MetaCyc:MG+2", "url": url}]))
+    assert hrefs(page).count(corrected) == 2
+    assert url not in hrefs(page)

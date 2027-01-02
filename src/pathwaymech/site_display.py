@@ -56,6 +56,37 @@ def label_html(value: str) -> str:
                    for part in _FORMAT.split(html.unescape(value)))
 
 
+# These exact archived source addresses returned HTTP 404 or 410 on 2027-01-02.
+# Preserve the recorded text. Neighbouring accessions and supplement suffixes can resolve.
+_UNAVAILABLE_SOURCE_URLS = frozenset({
+    "https://biocyc.org/META/NEW-IMAGE?type=OBJECT&object=RXN-15012",
+    "https://biocyc.org/META/NEW-IMAGE?type=OBJECT&object=RXN-15013",
+    "https://biocyc.org/META/NEW-IMAGE?type=OBJECT&object=RXN-2462",
+    "https://biocyc.org/META/NEW-IMAGE?type=OBJECT&object=RXN-2463",
+    "https://biocyc.org/META/NEW-IMAGE?type=OBJECT&object=RXN-2464",
+    "https://biocyc.org/META/NEW-IMAGE?type=OBJECT&object=RXN-8032",
+    "https://biocyc.org/META/NEW-IMAGE?type=OBJECT&object=RXN-9983",
+    "https://biocyc.org/META/NEW-IMAGE?type=OBJECT&object=WATER",
+    "https://doi.org/10.1021/acscentsci.0c01285.s001",
+    "https://doi.org/10.1021/bi100317m.s001",
+    "https://doi.org/10.1021/bi102033a.s001",
+    "https://doi.org/10.1021/ja101721e.s001",
+    "https://doi.org/10.1021/ja3012963.s001",
+    "https://doi.org/10.1021/ja309036q.s001",
+    "https://doi.org/10.1021/ja312510m.s001",
+    "https://doi.org/10.1021/jacs.5b04557.s001",
+    "https://doi.org/10.1128/aem.00557-22.1",
+    "https://w3id.org/biopragmatics/resources/chebi/255/chebi.ofn",
+})
+
+
+def available_source_url(url: str | None) -> str | None:
+    """Use a verified equivalent retrieval URL or keep an unavailable source as text."""
+    if url == "https://pathway.yeastgenome.org/getxml?id=META:MG+2&detail=full":
+        return url.replace("MG+2", "MG%2B2")
+    return None if url in _UNAVAILABLE_SOURCE_URLS else url
+
+
 def _trim_token(token: str) -> str:
     """Cut a token at a closing parenthesis it never opened, then drop the
     sentence punctuation, emphasis marks and unbalanced closers that end it.
@@ -121,6 +152,7 @@ def autolink_html(value: str) -> str:
         if kind in {"url", "doi"}:
             token = _trim_token(token)
         url = _token_url(kind, token, match) if token else None
+        url = available_source_url(url)
         if not url:
             scan = match.end()
             continue
