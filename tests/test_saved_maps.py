@@ -296,7 +296,9 @@ def test_pages_artifact_publishes_the_committed_root_404(snapshot, tmp_path):
     repo, _ = snapshot
     (repo / "404.html").write_text("Find a pathway")
     subprocess.run(["git", "add", "404.html"], cwd=repo, check=True)
-    subprocess.run(["git", "commit", "-qm", "Add project recovery page"], cwd=repo, check=True)
+    identity = ["-c", "user.name=fixture", "-c", "user.email="]
+    command = ["git", *identity, "commit", "-qm", "Add project recovery page"]
+    subprocess.run(command, cwd=repo, check=True)
     (repo / "404.html").write_text("Unpublished")
     output = tmp_path / "artifact"
     package(repo, "HEAD", output)

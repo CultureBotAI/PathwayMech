@@ -122,7 +122,7 @@ def examples():
     yield "relative", "links.md", "", f"[docs](.{LINUX}) [doc](..{LINUX}) src{LINUX}", 0, 0
     yield "remote", "links.md", "", f"https://example.invalid{MAC} -Ihttps://site{LINUX}", 0, 1
     yield "flags", "build.log", "", f"cc prefix-I{LINUX} src/-L{MAC} -Irel{LINUX}", 0, 2
-    yield "file-uri", "log", "", "file://" + MAC + " file://localhost" + LINUX, 0, 1
+    yield "file-uri", "log", "", "file://" + MAC + " file://localhost" + LINUX, 0, 2
     yield "cleanup", "log", loc + " " + MAC, loc + ".new", 2, 1
     yield "account", "log", loc, MAC.replace(ACCOUNT, "other"), 1, 1
     yield "repeat", "log", loc, loc + " " + loc, 1, 2
