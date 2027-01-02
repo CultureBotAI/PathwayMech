@@ -76,7 +76,11 @@ def check_results(page, expected, total):
     rows = page.locator(CARDS + ":visible")
     expect(rows).to_have_count(len(expected))
     assert set(rows.evaluate_all("rows => rows.map(row => row.dataset.id)")) == expected
-    expect(page.locator("#pathway-status")).to_contain_text(f"{len(expected)} of {total}")
+    expect(page.locator("#pathway-status")).to_have_text(
+        f"{len(expected)} of {total} pathways match"
+    )
+    if not expected:
+        expect(page.locator("#pathway-empty")).to_be_visible()
 
 
 def check_short_desktop(page, url):
@@ -158,7 +162,6 @@ def check_interaction(page, url, screenshots, source):
         expect(unknown).to_be_disabled()
         for state in ("present", "missing"):
             expected = {rid for rid, values in vectors.items() if values[key] == state}
-            assert 0 < len(expected) < total, f"{key} does not vary"
             option = control.locator(f'option[value="{state}"]')
             expect(option).to_have_text(re.compile(rf"\({len(expected)}\)"))
             control.select_option(state)
@@ -190,7 +193,6 @@ def check_interaction(page, url, screenshots, source):
     expect(page.locator(f'[data-content-filter="{excluded}"]')).to_have_value("missing")
     page.locator("#pathway-query").fill("<unmatched>")
     check_results(page, set(), total)
-    expect(page.locator("#pathway-empty")).to_be_visible()
     reset = page.locator('#pathway-search [type="reset"]')
     reset.focus()
     reset.press("Enter")
@@ -232,7 +234,11 @@ def check_details(page, url, source):
     for key in FEATURES:
         control = page.locator(f'[data-content-filter="{key}"]')
         for state in ("present", "missing"):
+            expected = {rid for rid, values in source.items() if values[key] == state}
             control.select_option(state)
+            if not expected:
+                check_results(page, expected, len(source))
+                continue
             row = page.locator(CARDS + ":visible").first
             identifier = row.get_attribute("data-id")
             assert source[identifier][key] == state
@@ -256,9 +262,9 @@ def check_details(page, url, source):
             page.go_back()
             expect(page).to_have_url(previous)
             expect(control).to_have_value(state)
-            check_results(page, {rid for rid, v in source.items() if v[key] == state}, len(source))
+            check_results(page, expected, len(source))
         control.select_option("")
-    print("All four facets matched positive and negative record details and survived Back.")
+    print("Checked all four filters, record details for nonempty results and Back navigation.")
 
 
 def main():
