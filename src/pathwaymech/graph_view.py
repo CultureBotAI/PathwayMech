@@ -13,7 +13,7 @@ import textwrap
 from bisect import insort
 from collections import defaultdict, deque
 
-from pathwaymech.site_display import plain_label
+from pathwaymech.site_display import plain_label, space_source_words
 
 _CONTEXT = {"part_of", "has_part", "occurs_in", "located_in", "has_cofactor"}
 _CHEMICAL = {"chemical_entity", "small_molecule", "lipid", "polymer", "cofactor"}
@@ -121,7 +121,8 @@ def _qualifier_detail(qualifier: dict) -> str:
     detail = qualifier["kind"].replace("_", " ") + ": " + qualifier["description"]
     for evidence in qualifier["evidence"]:
         detail += "; Evidence " + evidence["reference_id"] + ": "
-        detail += evidence.get("quote", evidence.get("source_assertion", ""))
+        detail += (evidence["quote"] if "quote" in evidence
+                   else space_source_words(evidence.get("source_assertion", "")))
         if evidence.get("source_locator"):
             detail += " (" + evidence["source_locator"] + ")"
     return detail
@@ -322,7 +323,11 @@ def display_graph_html(
     uid = "pathway-graph-" + hashlib.sha256(json.dumps(
         [identity, nodes, edges], sort_keys=True, default=str,
     ).encode()).hexdigest()[:16]
-    wrapped = {key: textwrap.wrap(node["label"], 28) or [key] for key, node in nodes.items()}
+    # Python patch versions differ on spaces before a long word at a full line.
+    wrapped = {
+        key: [line.rstrip(" ") for line in textwrap.wrap(node["label"], 28)] or [key]
+        for key, node in nodes.items()
+    }
     heights = {key: max(78, 43 + len(lines) * 17) for key, lines in wrapped.items()}
     # Forward edges fit inside a column gutter; feedback/long edges use compact
     # reserved top lanes. Their labels sit beside the source, not above the graph.
@@ -345,6 +350,8 @@ def display_graph_html(
         lines = (textwrap.wrap(label, 20) if "coefficient" in edge else [label])
         if edge.get("assertion_status"):
             lines.append(edge["assertion_status"])
+        if edge.get("knowledge_level") == "prediction":
+            lines.append("prediction")
         if edge.get("source_reported"):
             lines.append("source-reported")
         edge_labels.append(lines)
@@ -354,8 +361,12 @@ def display_graph_html(
             y + _LABEL_SPACING * (len(lines) - 1)
             for (_, y), lines in zip(label_positions, edge_labels, strict=True)
         ) + _LABEL_BELOW + _MARGIN))
+    predictions = sum(edge.get("knowledge_level") == "prediction" for edge in edges)
+    edge_type = "directed" if predictions else "asserted directed"
     count = (f'{len(nodes)} node{"" if len(nodes) == 1 else "s"} · '
-             f'{len(edges)} asserted directed edge{"" if len(edges) == 1 else "s"}')
+             f'{len(edges)} {edge_type} edge{"" if len(edges) == 1 else "s"}')
+    if predictions:
+        count += f' · {predictions} prediction{"" if predictions == 1 else "s"}'
     out = [start, f'<p class="graph-status" role="status" aria-live="polite">{count}</p>',
            '<p class="graph-help">Arrows show recorded subject → object relationships, '
            'not necessarily metabolic flow. Select a node for details or an arrow for evidence. '

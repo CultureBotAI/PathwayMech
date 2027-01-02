@@ -28,6 +28,7 @@ import json
 import re
 import sys
 from collections import Counter
+from collections.abc import Iterator
 from pathlib import Path
 from xml.etree import ElementTree
 
@@ -108,19 +109,38 @@ def _text(mapping: dict, key: str, where: str) -> str:
     return value
 
 
+def _reference_id(item: dict, where: str) -> str:
+    reference_id = _text(item, "reference_id", where)
+    _require(reference_id == reference_id.strip(),
+             f"{where}: reference_id must not be blank or padded with whitespace")
+    _require(not any(char.isspace() for char in reference_id),
+             f"{where}: reference_id must not contain whitespace")
+    return reference_id
+
+
 def _unique_rhea_rows(data: dict, field: str, kind: str) -> dict:
     """Index a record's RHEA: declarations by id; a repeated id fails instead of shadowing."""
     rows = data.get(field, [])
     # A null or integer value is not iterable and would escape main() as a TypeError (#864).
     _require(isinstance(rows, list), f"{field} must be a list")
     indexed: dict = {}
-    for row in rows:
+    for index, row in enumerate(rows):
         row_id = row.get("id") if isinstance(row, dict) else None
         _require(isinstance(row_id, str), f"A {kind} declaration has no string id")
+        _require(row_id and row_id == row_id.strip(),
+                 f"{field}[{index}]: id must not be blank or padded with whitespace")
         if row_id.startswith("RHEA:"):
             _require(row_id not in indexed, f"Duplicate Rhea {kind} declaration: {row_id}")
             indexed[row_id] = row
     return indexed
+
+
+def _indexed_edges(data: dict) -> Iterator[tuple[int, dict]]:
+    edges = data.get("mechanistic_edges", [])
+    _require(isinstance(edges, list), "mechanistic_edges must be a list")
+    for index, edge in enumerate(edges):
+        _require(isinstance(edge, dict), f"mechanistic_edges[{index}] must be a mapping")
+        yield index, edge
 
 
 def rhea_checks(projection: dict, data: dict) -> list[dict]:
@@ -184,13 +204,13 @@ def rhea_checks(projection: dict, data: dict) -> list[dict]:
     results = []
     # Check each entry's shape before any method lookup or set membership, so a malformed
     # entry fails in one line instead of escaping main() as a traceback (#863).
-    edges = data.get("mechanistic_edges", [])
-    _require(isinstance(edges, list), "mechanistic_edges must be a list")
-    for index, edge in enumerate(edges):
-        _require(isinstance(edge, dict), f"mechanistic_edges[{index}] must be a mapping")
+    for index, edge in _indexed_edges(data):
         predicate = edge.get("predicate")
         _require(isinstance(predicate, str),
                  f"mechanistic_edges[{index}]: predicate must be a string")
+        _require(predicate and predicate == predicate.strip(),
+                 f"mechanistic_edges[{index}]: predicate must not be blank or padded "
+                 "with whitespace")
         if predicate not in {"consumes", "produces"}:
             continue
         where = "Material edge " + _text(edge, "id", "A material edge")
@@ -215,16 +235,11 @@ def rhea_checks(projection: dict, data: dict) -> list[dict]:
         items = edge.get("evidence") or []
         _require(isinstance(items, list) and all(isinstance(e, dict) for e in items),
                  f"{where}: evidence must be a list of mappings")
-        # Classify by prefix only once every identifier is a string; converting a null,
-        # number or list would drop that item silently beside a valid Rhea item (#862).
+        evidence = []
         for index, item in enumerate(items):
-            reference_id = _text(item, "reference_id", f"{where} evidence[{index}]")
-            # A blank or padded identifier is non-empty but can miss the prefix test, so it
-            # would be skipped beside a valid Rhea item (#870).
-            _require(reference_id == reference_id.strip(),
-                     f"{where} evidence[{index}]: reference_id must not be blank or padded "
-                     "with whitespace")
-        evidence = [e for e in items if e["reference_id"].startswith("RHEA:")]
+            reference_id = _reference_id(item, f"{where} evidence[{index}]")
+            if reference_id.startswith("RHEA:"):
+                evidence.append(item)
         _require(len(evidence) == 1 and evidence[0]["reference_id"] == reaction_id,
                  "Expected one matching Rhea material evidence item")
         match = MATERIAL_LOCATOR.fullmatch(_text(evidence[0], "source_locator", where))
@@ -257,22 +272,33 @@ def rhea_checks(projection: dict, data: dict) -> list[dict]:
     return results
 
 
-def quote_checks(downloads: Path, record: Path) -> list[dict]:
-    data = yaml.safe_load(record.read_text(encoding="utf-8"))
+def quote_checks(downloads: Path, data: dict) -> list[dict]:
     results = []
-    for edge in data.get("mechanistic_edges", []):
-        for evidence in edge.get("evidence", []):
-            ref = evidence.get("reference_id", "")
-            if not evidence.get("quote") or not ref.startswith("PMID:"):
+    for index, edge in _indexed_edges(data):
+        where = f"mechanistic_edges[{index}]"
+        items = edge.get("evidence", [])
+        _require(isinstance(items, list), f"{where}.evidence must be a list")
+        for item_index, evidence in enumerate(items):
+            item_where = f"{where}.evidence[{item_index}]"
+            _require(isinstance(evidence, dict), f"{item_where} must be a mapping")
+            if "quote" not in evidence:
                 continue
-            pmid = ref.split(":", 1)[1]
+            quote = evidence["quote"]
+            _require(isinstance(quote, str), f"{item_where}: quote must be a string")
+            _require(quote.strip(), f"{item_where}: quote must not be blank")
+            ref = _reference_id(evidence, item_where)
+            if not ref.startswith("PMID:"):
+                continue
+            pmid = ref.removeprefix("PMID:")
+            _require(re.fullmatch(r"[0-9]+", pmid),
+                     f"{item_where}: reference_id must contain ASCII digits after PMID:")
+            edge_id = _text(edge, "id", where)
             core_path = downloads / f"epmc-{pmid}" / "core.json"
             core = json.loads(core_path.read_text(encoding="utf-8"))
             abstract = core["resultList"]["result"][0].get("abstractText", "")
             results.append({
-                "edge": edge["id"], "pmid": pmid, "quote": evidence["quote"],
-                "exact_substring": evidence["quote"] in abstract,
-                "length": len(evidence["quote"]),
+                "edge": edge_id, "pmid": pmid, "quote": quote,
+                "exact_substring": quote in abstract, "length": len(quote),
             })
     return results
 
@@ -291,23 +317,30 @@ def main() -> None:
         parser.error("nothing to check: give --rhea, --record or both")
     if args.record is not None and not args.rhea and args.downloads is None:
         parser.error("--record without --rhea checks only quotes, so it needs --downloads")
+    data = None
+    if args.record is not None:
+        data = yaml.safe_load(args.record.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            raise SystemExit("Record root must be a mapping")
     report: dict = {}
     if args.rhea:
         report["rhea"] = rhea_projection(args.repo / RHEA_RDF)
         report["rhea_mode"] = "projection_only" if args.record is None else "record_reconciliation"
-        if args.record is not None:
-            data = yaml.safe_load(args.record.read_text(encoding="utf-8"))
+        if data is not None:
             try:
                 report["rhea_checks"] = rhea_checks(report["rhea"], data)
             except ValueError as error:
                 raise SystemExit(f"Rhea material check failed: {error}") from None
-    if args.record is not None:
+    if data is not None:
         if args.downloads is None:
             report["quote_mode"] = "skipped_no_downloads"
             print("Quote checks skipped: --downloads was not given.", file=sys.stderr)
         else:
             report["quote_mode"] = "checked"
-            report["quotes"] = quote_checks(args.downloads, args.record)
+            try:
+                report["quotes"] = quote_checks(args.downloads, data)
+            except ValueError as error:
+                raise SystemExit(f"Quote check failed: {error}") from None
     print(json.dumps(report, indent=1))
     if any(not q["exact_substring"] or q["length"] > 400 for q in report.get("quotes", [])):
         sys.exit(1)

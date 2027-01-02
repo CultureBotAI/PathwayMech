@@ -590,6 +590,28 @@ PROFILES = {'MetaCyc:ACETOACETYL-COA': {'slots': {'appears-in-left-side-of': 1,
                                        'parent': 1,
                                        'species': 1},
                              'tag': 'Protein'}}
+# Four additional Gene frames from the same release. Pin these to the original
+# acquisition receipts to preserve the gene/product assignments, including
+# cases where the locus tag appears only in a cross-reference or common name.
+GENE_ORIGINALS = {
+    "MetaCyc:G-44560": "8e330e2f36b66a30961c624fa62c9f6cad1b8ad6aacfc84c9e0e5e661fe10321",
+    "MetaCyc:G-44561": "d80f8aaf1afc87c2da720b703dacfed811198f01331405161c6138c90f8c4fd8",
+    "MetaCyc:G-80394": "59466b1d3ab3833438f4a4d7c49adc7b4925e7b17904b6c2f89ce445f4d7cbe2",
+    "MetaCyc:G1G01-166": "da8e8b0e4a9068a7030d8e7a4296c41f8bfc207c4c3fb8e0f1645d760e1a96e3",
+}
+_GENE_SLOTS = {"parent": 1, "product": 1, "common-name": 1}
+PROFILES.update({
+    "MetaCyc:G-44560": {"tag": "Gene", "slots": {**_GENE_SLOTS, "accession-1": 1, "dblink": 2}},
+    "MetaCyc:G-44561": {"tag": "Gene", "slots": {**_GENE_SLOTS, "dblink": 2}},
+    "MetaCyc:G-80394": {"tag": "Gene", "slots": {**_GENE_SLOTS, "dblink": 1}},
+    "MetaCyc:G1G01-166": {
+        "tag": "Gene",
+        "slots": {
+            **_GENE_SLOTS, "transcription-direction": 1, "accession-1": 1, "credits": 1,
+            "right-end-position": 1, "left-end-position": 1, "dblink": 2,
+        },
+    },
+})
 COMPLEXES = {'MetaCyc:ACETYL-COA-ACETYLTRANSFER-CPLX',
  'MetaCyc:CPLX-4041',
  'MetaCyc:CPLX-41',
@@ -606,6 +628,7 @@ NATIVE_MEMBERS = {
 COMPOSITE_MEMBERS = {"GLUTARYL-COA-DEHYDROG-RXN", "GLUTACONYL-COA-DECARBOXYLASE-RXN"}
 ETF_CLASSES = {"ETF-Oxidized", "ETF-Reduced"}
 NODE_ROLES = {
+    "native_glutaryl_gene": ("participants", {"gene"}),
     "native_glutaryl_compound": ("participants", {"small_molecule", "cofactor"}),
     "native_glutaryl_protein": ("participants", {"protein"}),
     "native_glutaryl_complex": ("participants", {"complex"}),
@@ -619,7 +642,7 @@ def _identity(kind: str) -> tuple[str, str]:
 
 
 def _source_frame(source: dict) -> str:
-    """Retain the exact bare request syntax of all 49 acquisition receipts.
+    """Retain the exact bare request syntax of the acquisition receipts.
 
     This source kind does not normalize an unacquired id= URL into provenance.
     Earlier typed source request contracts are unchanged.
@@ -641,6 +664,8 @@ def _envelope(body: bytes, source: dict, kind: str):
     require(ident in PROFILES, "outside the reviewed glutaryl frame scope")
     require(source["version"] == "27.0", "unsupported glutaryl source release")
     require(hashlib.sha256(body).hexdigest() == source["sha256"], "original hash mismatch")
+    if ident in GENE_ORIGINALS:
+        require(source["sha256"] == GENE_ORIGINALS[ident], "unexpected glutaryl gene original")
     root = ET.fromstring(body, parser=ET.XMLParser(target=_TreeBuilder()))
     legacy = f"http://{HOST}:443/"
     require(
@@ -741,6 +766,11 @@ def _projection(entity: ET.Element, ident: str) -> dict:
         "slots": [{"ordinal": i, "name": n.tag, "xml": ET.tostring(n, encoding="unicode")}
                   for i, n in enumerate(entity, 1)],
     }
+    if entity.tag == "Gene":
+        wrapper = one(entity, "product")
+        blank(wrapper)
+        require(not wrapper.attrib and len(wrapper) == 1, "invalid gene product link")
+        result["product"] = ref_node(wrapper[0], pgdb, "Protein")["id"]
     if entity.tag == "Reaction":
         result["sides"] = {side: _side(entity, side, pgdb) for side in ("left", "right")}
         direction = scalar(entity, "reaction-direction")
@@ -825,7 +855,7 @@ def glutaryl_term(metadata: dict, source_key: str) -> tuple[str, dict]:
     role = {
         "Compound": "compound", "Protein": "complex" if ident in COMPLEXES else "protein",
         "Enzymatic-Reaction": "activity", "Reaction": "reaction",
-        "Pathway": "pathway",
+        "Pathway": "pathway", "Gene": "gene",
     }[tag]
     return ident, {
         "label": native["label"], "synonyms": native["synonyms"], "source": source_key,

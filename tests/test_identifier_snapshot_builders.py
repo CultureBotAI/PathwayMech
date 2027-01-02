@@ -130,6 +130,22 @@ def test_missing_corpus_or_zero_identifier_selection_cannot_publish(
     assert not output.exists()
 
 
+def test_rhea_refresh_list_covers_new_snapshot_terms() -> None:
+    root = Path(__file__).resolve().parents[1]
+    updates = json.loads((root / "conf/rhea_identifier_updates.json").read_bytes())
+    snapshot = json.loads((root / "data/identifier_authorities/ontology.json").read_bytes())
+    assert updates["key"] in snapshot["sources"]
+    cited = {i for i, term in snapshot["terms"].items() if term["source"] == updates["key"]}
+
+    # #1039: freeze main's omissions by identity. Fixes can shrink this set
+    # without allowing a different term to take a repaired term's place.
+    fixture = root / "tests/fixtures/rhea/omissions-6543e49622.txt"
+    baseline = set(fixture.read_text(encoding="utf-8").splitlines())
+    assert len(baseline) == 329
+    missing = cited.difference(updates["ids"])
+    assert not (missing - baseline), sorted(missing - baseline)
+
+
 @pytest.mark.parametrize("defect", [None, "hash", "missing", "duplicate", "accession",
                                   "status", "equation", "class", "unselected"])
 def test_rhea_correction_uses_original_rdf_and_fails_closed(

@@ -14,8 +14,8 @@ are appended to conf/identifier_sources.json; files are rewritten only when
 something was added, and an existing entry that differs from its projection is
 an error, never overwritten.
 Inputs: --oak-dir (directory holding go.db, chebi.db, ncbitaxon.db, rhea.db),
---cache-dir (holding oxalate-catabolism/UniProt-<ACC>.json; the fetch script
-writes uniprot-<ACC>/UniProt-<ACC>.json, so copy those two files there first),
+--cache-dir (the fetch script's output directory, or a historical cache with
+oxalate-catabolism/UniProt-<ACC>.json which takes precedence when present),
 --scratch-dir (an existing durable directory, not a system temporary
 directory), optional --write.
 Outputs: updated snapshot files with --write; otherwise a check only.
@@ -26,13 +26,17 @@ Date: 2026-12-01.
 
 import argparse
 import json
+import shutil
 import tempfile
 from pathlib import Path
 
+from scripts.adhoc.fetch_oxalate_catabolism_sources_20261201 import (
+    UNIPROT,
+    is_temporary,
+    uniprot_path,
+)
 from scripts.build_ontology_identifier_snapshot import build_snapshot as build_ontology
 from scripts.build_source_identifier_snapshot import build_snapshot as build_sources
-
-TEMP_ROOTS = (Path("/tmp").resolve(), Path("/private/tmp"), Path(tempfile.gettempdir()).resolve())
 
 RECORD = "oxalate-catabolic-process.yaml"
 AUTHORITIES = "research/pathway_additions/2026-12-01-oxalate-catabolism/uniprot-authorities.json"
@@ -65,15 +69,15 @@ def merge(retained: dict, projected: dict, label: str) -> list[str]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--oak-dir", type=Path, required=True)
-    parser.add_argument("--cache-dir", type=Path, required=True)
+    parser.add_argument("--cache-dir", type=Path, required=True,
+                        help="Fetch output directory or historical cache root")
     parser.add_argument("--scratch-dir", type=Path, required=True)
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[2]
     if not args.scratch_dir.is_dir():
         parser.error("scratch-dir must be an existing durable directory")
-    scratch = args.scratch_dir.resolve()
-    if any(scratch.is_relative_to(root) for root in TEMP_ROOTS):
+    if is_temporary(args.scratch_dir):
         parser.error("scratch-dir must not be a system temporary directory")
     with tempfile.TemporaryDirectory(dir=args.scratch_dir) as directory:
         stage = Path(directory)
@@ -86,7 +90,16 @@ def main() -> None:
         if build_ontology(oak, records, [], output) != 0:
             raise SystemExit("ontology projection failed")
         ontology = json.loads(output.read_text(encoding="utf-8"))
-        sources = build_sources(root / AUTHORITIES, records, args.cache_dir)
+        cache = args.cache_dir
+        if not (cache / "oxalate-catabolism").exists():
+            # Stage the fetcher's bytes under the pinned paths for the usual digest checks.
+            target = stage / "oxalate-catabolism"
+            target.mkdir()
+            for accession in UNIPROT:
+                source = uniprot_path(cache, accession)
+                shutil.copyfile(source, target / source.name)
+            cache = stage
+        sources = build_sources(root / AUTHORITIES, records, cache)
     paths = {
         "ontology": root / "data/identifier_authorities/ontology.json",
         "sources": root / "data/identifier_authorities/sources.json",

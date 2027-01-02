@@ -1,0 +1,5004 @@
+# Scientific successor review of 6-hydroxymethyl-dihydropterin diphosphate biosynthesis I
+
+- Review: 20261230T043708Z-yeast-fol1-matrix-access
+- Repository: CultureBotAI/PathwayMech
+- Started UTC: 2026-12-30T04:37:02.157920Z
+- Finished UTC: 2026-12-30T04:37:08.271544Z
+- Reviewer: codex (self_review)
+- Completion: completed
+- Verdict: needs_curation
+- Scientific review: true
+
+## Summary
+
+The tagged C terminus of yeast Fol1 reached the mitochondrial matrix in all six growth conditions tested. The reporter follows the synthase domain. It cannot locate the earlier aldolase and kinase reactions or identify which form of Fol1 entered the matrix. The phosphatase upstream of Fol1 remains unidentified.
+
+## Scope And Provenance
+
+Complete exact maintained microbial record and generated projection, including claim-specific evidence and all predecessor findings.
+
+Selection: The full yeast pterin pathway, including both proposed phosphate-removal routes, the three reconstructions, both SGD protein mappings and compartment evidence for Fol1, Fol2 and Pho8. Compare the split GFP reporter with translation, targeting and domain evidence.
+Coverage: full; 1 reviewed / 1 in the declared population.
+Source: working_tree at Git base e40ae08c877f66687f8ed99341fe6a148a8e8313.
+Working-tree hashes do not imply those bytes were committed.
+
+| Target | Path / selector | Kind | Label |
+| --- | --- | --- | --- |
+| gomodel:YeastPathways_PWY-6147 | data/pathways/6-hydroxymethyl-dihydropterin-diphosphate-biosynthesis-i.yaml | maintained | 6-hydroxymethyl-dihydropterin diphosphate biosynthesis I |
+
+## Validation
+
+| Check | Status | Required | Targets | Result |
+| --- | --- | --- | --- | --- |
+| just render-pages | passed | True | gomodel:YeastPathways_PWY-6147 | Passed on the curated inputs. |
+| just sssom-export | passed | True | gomodel:YeastPathways_PWY-6147 | Passed on the curated inputs. |
+| just kgx-export --output-dir .temp/causal-graphs-2026-12-10/m5-fol1-matrix-access-1230/kgx | passed | True | gomodel:YeastPathways_PWY-6147 | Passed on the curated inputs. |
+| just lint | passed | True | gomodel:YeastPathways_PWY-6147 | Passed on the curated inputs. |
+| just validate-strict | passed | True | gomodel:YeastPathways_PWY-6147 | Passed on the curated inputs. |
+| just check-identifiers | passed | True | gomodel:YeastPathways_PWY-6147 | Passed on the curated inputs. |
+| just validate-history | passed | True | gomodel:YeastPathways_PWY-6147 | Passed on the curated inputs. |
+| just check-pages | passed | True | gomodel:YeastPathways_PWY-6147 | Passed on the curated inputs. |
+| just validate | passed | True | gomodel:YeastPathways_PWY-6147 | Passed on the curated inputs. |
+| just test | passed | True | gomodel:YeastPathways_PWY-6147 | 8448 passed, 3 skipped, 22 warnings in 841.87s (0:14:01) |
+| git diff --check | passed | True | gomodel:YeastPathways_PWY-6147 | No whitespace errors in the curation diff. |
+
+## Scientific And Domain Assessments
+
+### Microbial pathway identity and current graph
+
+graph: supported. Targets: gomodel:YeastPathways_PWY-6147.
+
+I checked all 37 participants, eight reactions, 91 edges, 37 predictions, 93 references and two protein mappings in the yeast pterin record. I traced both phosphate-removal proposals through the modeled transport step and reviewed the compartment evidence for Fol2, Pho8 and Fol1.
+
+### Claim-specific source support and causal interpretation
+
+evidence: supported. Targets: gomodel:YeastPathways_PWY-6147.
+
+The FOL1 well exceeded the split GFP threshold in all six conditions. All 123 controls were scored as unobserved. The reporter could capture transient matrix access. In SK1, translation data support several starts. A peptide upstream of Met1 is shared by two possible longer products. The blots do not distinguish their sizes or locations.
+
+### Reassessment of previous findings and remaining evidence gaps
+
+completeness: concern. Targets: gomodel:YeastPathways_PWY-6147.
+
+The two unnamed proteins in the source model still lack step-specific assignments. The analytical phosphatase was added after oxidation. Neither the matrix reporter nor the translation experiments traced the substrate from phosphate removal to the aldolase. I kept transport, the reaction sites and the proposed kinase bypass as open questions.
+
+### Native and generated graph agreement
+
+representation: supported. Targets: gomodel:YeastPathways_PWY-6147.
+
+All 91 graph links lead to the expected entries. The export agrees with all 985 direct and 94 qualifier evidence entries. One of 6,138 nodes gained the yeast pterin record as a source. The other 18,865 edges were unchanged.
+
+## Findings
+
+### phosphatase-catalysts: The yeast phosphate-removal sequence and its physiological catalyst assignment remain unresolved
+
+major / open / confirmed; issue key: pterin-diphosphate-yeast-20261212-phosphatase-catalysts.
+
+Yeast extracts hydrolyzed the triphosphate during the assay. The analytical phosphatase was added after oxidation. The experiments do not distinguish release of diphosphate from sequential release of orthophosphate or show that free monophosphate accumulates. The enzyme or enzymes responsible in yeast remain unknown.
+
+Disposition: The tagged end of Fol1 reached the matrix. That observation cannot identify the upstream yeast phosphatase, establish the order of phosphate release or show that a free monophosphate intermediate accumulates. The responsible enzyme or enzymes remain unknown.
+
+## Recommended Actions And Acceptance Checks
+
+### resolve-phosphatase-catalysts
+
+Look for yeast measurements distinguishing diphosphate release and monophosphate turnover from the net balance. Check enzyme identity, processing state, compartment and access to the pterin substrate. Keep the Pho8 prediction specific to the net model until direct evidence identifies a step.
+
+- Inspect exact original-source evidence and preserve organism, chemical and construct scope.
+- Save supported changes through native history and a successor scientific assessment; do not infer source absence from failed retrieval.
+
+## Category Boundaries
+
+
+## Evidence
+
+| Evidence | Reference / locator | Support | Observation |
+| --- | --- | --- | --- |
+| native | data/pathways/6-hydroxymethyl-dihydropterin-diphosphate-biosynthesis-i.yaml; All native participants, reactions, coefficients, endpoint qualifiers, evidence, references and mappings. | supports | I checked all 37 participants, eight reactions, 91 edges, 37 predictions, 93 references and two protein mappings in the yeast pterin record. I traced both phosphate-removal proposals through the modeled transport step and reviewed the compartment evidence for Fol2, Pho8 and Fol1. |
+| predecessor | reviews/structured/20261230T004940Z-yeast-fol2-proximity/review.yaml; Exact immutable predecessor findings, supporting observations and limitations. | context_only | The previous review separated Fol2 proximity labeling from evidence for substrate delivery to Fol1. It left both yeast phosphate-removal steps unresolved. |
+| projection | pages/records/gomodel_YeastPathways_PWY-6147.html; Rendered record, history, KGX rows, map, browser, index and two SGD mappings. | supports | All 91 graph links lead to the expected entries. The export agrees with all 985 direct and 94 qualifier evidence entries. One of 6,138 nodes gained the yeast pterin record as a source. The other 18,865 edges were unchanged. |
+| source-bindings | research/causal_graphs/2026-12-10/yeast-fol1-matrix-access-1230-application.json; Native edit, history, four new references and application details. | supports | Twelve observations support one new construct-specific edge and changes to eight existing edges. The record gained 45 direct and four qualifier evidence entries. All 37 previous predictions remain predictions. |
+| fol2-disruption-1996 | PMID:8573145; Nardese et al., original author abstract in Europe PMC core result 0, gene replacement results. | supports | The yeast FOL2 knockout lost detectable specific enzymatic activity and showed recessive folinic-acid auxotrophy. The author abstract leaves the knockout parent unspecified. |
+| fol2-fy1679-deposit | GenBank:X94314.1 and NCBIProtein:CAA63975.1; Original X94314.1 chromosome VII record, references and source/CDS features. | supports | The clone was from FY1679. Its 243-residue translation is identical to S288C P51601 and the CDS cross-references the model SGD locus. The clone background and the 1996 knockout parent are distinct provenance questions. |
+| fol2-complementation-1999 | PMID:10049741; Mancini et al. NLM-deposited author abstract, wild-type E. coli and human complementation and folE-3x controls. | supports | Bacterial folE and human GTP cyclohydrolase I cDNA restored folate prototrophy. The bacterial triple-mutant allele did not complement. These are heterologous rescue data in yeast. |
+| fol2-pterin-rescue | PMID:17220358; Original article, yeast genotypes in Materials and Methods, yeast Results and Figure 7. | supports | Compared with WT 971/6c, 971/6a fol2:HIS3 lost sustained growth without supplements. Downstream dihydropterins supported growth, and 6-hydroxymethylpterin was the only oxidized pterin to do so consistently. This whole-cell endpoint cannot identify downstream phosphatases. |
+| huh-fol2-record | Huh et al., DOI 10.1038/nature02026, YGR267C original gene record; Yeast GFP Fusion Localization Database, initial and final assignments for cytoplasm and nucleus; empty colocalization row. | supports | The 2003 screen scored both cytoplasm and nucleus for FOL2-GFP. Both assigned positions link to the same microscopy crop. The site lists no independent RFP confirmation for this ORF. |
+| huh-strain-construct | PMID:14562095; Complete original article pp. 690–691, GFP fusion collection construction and imaging methods. | supports | The genomic C-terminal GFP libraries were constructed in the ATCC 201388 parent. The different parent used for the red marker collection cannot be substituted for this GFP strain. |
+| loqate-experiment | Breker et al. LoQAtE, PMID:24150937; Original summary workbook, Sheet1 row 949, header row 1 and columns F, K, P, U, V, AA. | supports | LoQAtE scored cytosol for tagged YGR267C in its control, three stress conditions and two genetic backgrounds. The control median intensity was 52.81. These measurements come from a different screen than the Huh cytoplasm/nucleus calls. |
+| loqate-construct | DOI:10.1093/nar/gkt933; Original atlas paper p. D726 on library design; screening and localization classification. | supports | The atlas screened C-terminal GFP constructs expressed from natural yeast promoters. Fluorescence alone cannot locate the GTP cyclohydrolase reaction. |
+| yeast-model-conversion | gomodel:YeastPathways_PWY-6147; Noctua JSON archive member YeastPathways_PWY-6147.json, zero-based facts 3, 5 and 20, typed individuals and evidence instances. | supports | One computationally sourced handoff and two controller assertions derive from SGD_PWY:PWY-6147, GO_REF:0000123 and ECO:0000245. Each controller has the generic PR:000000001 type. Their model identifiers do not enumerate distinct physiological proteins. |
+| sgd-phosphatase-holes | SGD, PWY-6147 pathway holes; Current Pathway Holes report, consecutive rows for dihydroneopterin 3′-triphosphate pyrophosphohydrolase and dihydroneopterin 3′-phosphate phosphatase. | supports | SGD lists both transformations as pathway holes under 6-hydroxymethyl-dihydropterin diphosphate biosynthesis I. The issuer describes pathway holes as reactions inferred to occur without an identified enzyme. |
+| yeast-fol1-schematic | PMID:15169867; Original Güldener et al. Figure 1. First phosphate-removal arrow between triphosphorylated and free 7,8-dihydroneopterin, labeled Pase with a boxed question mark. Legend in the original article. | supports | A single schematic arrow spans the entire interval. Its caption allows one or more phosphatases and suggests PHO8. The figure provides neither intermediate measurements nor catalytic stoichiometry. |
+| yeast-fol1-downstream-assay | PMID:15169867; Materials and Methods, Assay of 7,8-Dihydroneopterin Aldolase. Table 3 DHNA column, three Saccharomyces rows, units and detection-limit footnote. Figure 1 legend. | supports | With 100 μM purchased free 7,8-dihydro-D-neopterin, extract activities were 6.0 ± 1 for CEN.PK2-1C, below 1.0 for YUG1 fol1Δ and 61.7 ± 20 for YUG3 FOL1 overexpression in nmol per mg protein per hour. HPLC detected the oxidized hydroxymethylpterin derivative. The assay bypassed release of the free substrate from its phosphates. |
+| pterin-directional-rhea | RHEA:25302 and RHEA:25306; Rhea RDF, oriented RHEA:25303 and RHEA:25308. The monophosphate species CHEBI:58762 cancels when the two native reactions are added. | supports | The formal net equation consumes two waters and dihydroneopterin triphosphate(4−) and produces free dihydroneopterin, one diphosphate(3−), one hydrogenphosphate and one proton. Rhea supplies reaction chemistry independent of the yeast pathway assignment. |
+| pterin-bigg-net | BiGG:AKP1 in iMM904; Model-specific BiGG API, signed metabolites[].stoichiometry, results[0].reaction_string, gene_reaction_rule and genes. | supports | The iMM904 reaction uses three waters and yields three orthophosphates, two protons and free dihydroneopterin. It attaches PHO8 to the lumped conversion. The formal phosphate products differ from the native split model by diphosphate hydrolysis. The gene rule supplies reconstruction provenance. |
+| fol2-to-anonymous-hydrolase | gomodel:YeastPathways_PWY-6147; NOCTUA YeastPathways_PWY-6147.json, zero-based facts 4, 5 and 22, with endpoint types in individuals 19 and 21. | supports | The modeled cyclohydrolase supplies the first anonymous phosphate-removal activity. The downstream Fol1 aldolase consumes free dihydroneopterin. |
+| yeast-fol1-coordinate-magnesium | PMID:15826662; Associated deposited structure 2BMB, chain A DBREF and HETATM records; PDBe nonpolymer ligand inventory, author residues 1865 and 1866. | supports | The recombinant HPPK–DHPS fragment spans yeast Fol1 residues 337–864. The two deposited ligands are pterin-6-yl-methyl-monophosphate. The coordinates contain water and no modeled magnesium. They do not determine metal occupancy on native Fol1. |
+| fol1-separate-assays | PMID:15169867; Güldener et al. (2004), Materials and Methods, Enzymatic Assays, DHNA and HPPK assays. | supports | The aldolase assay starts with free dihydroneopterin. The authors detected an oxidized hydroxymethylpterin derivative and supplied the corresponding reduced compound in the next assay. The pyrophosphorylated derivative had a different retention volume. |
+| fol1-hppk-dosage | PMID:15169867; Güldener et al. (2004), Table 3, yeast and XL1Blue rows, strain key and detection-limit footnote. | supports | Yeast kinase activities were 1.0 ± 0.5, below the 0.3 detection limit and 43.8 ± 15 nmol per mg per hour in the control, deletion and overexpression extracts. Both activities also increased above the bacterial host background. |
+| fol1-donor-boundary | PMID:15169867; Güldener et al. (2004), Materials and Methods, Enzymatic Assays, DHNA and HPPK assays. | supports | The HPPK mixture lists magnesium and the pterin substrate. ATP is missing from the published list. The paper does not compare donors or quantify AMP. It cannot resolve magnesium dependence. |
+| fol1-reaction-annotations | UniProtKB:P53848; UniProtKB P53848, /comments/1/reaction and /comments/2/reaction. | supports | The entry links the two consecutive Fol1 activities to RHEA:10540 and RHEA:11412. The annotations give glycolaldehyde as the aldolase coproduct and ATP, AMP and a proton in the kinase equation. Both cite the same 2004 study. |
+| fol1-bifunctional-enzyme | PMID:15866722; Berglez et al. (2005), Europe PMC MED abstract, expression and purification, activity readout and gel filtration. | supports | The authors report both kinase and synthase activity in a purified His-tagged fragment with these two domains. The incorporation of labeled aminobenzoate is a coupled readout. Gel filtration suggested a dimer for the fragment. |
+| fol1-pdb-numbering | PMID:15826662; 2BMB, chain A, COMPND, DBREF and SEQRES. Compare the 528 residues after the first 17 with UniProtKB P53848, entry 209, sequence/value. | supports | Chain A contains 545 declared residues. The deposition assigns the first 17 to the construct and the remaining 528 to the yeast sequence using historical positions 337–864. Its two pterin monophosphate ligands do not establish turnover or metal occupancy. |
+| fol1-current-numbering | UniProtKB:P53848; UniProtKB P53848, /sequence/length, /sequence/value, /features/3 through /features/6 and /uniProtKBCrossReferences/6. | supports | The 528 residues match the unique 297–824 suffix of the current Fol1 sequence exactly. The broader chain range of 293–824 given in a cross-reference is not an exact identity interval. The two N-terminal aldolase regions lie outside the matched segment. |
+| fol1-tag-and-antibody | PMID:15169867; Güldener et al. (2004), Figures 5 and 6 and Results, Fol1p Is Localized at the Mitochondrial Membrane. See also the discussion of membrane localization. | supports | The C-terminal fusion localized with mitochondrial staining in Figure 5. Figure 6 distinguishes N-terminal GFP immunogold from the native peptide antibody. The earlier qualifier cited Figure 8, which concerns filamentous growth. Membrane sidedness remains unresolved. |
+| folate-aldol-equation | RHEA:10540; Rhea 142 RDF, rh:10540 rh:directionalReaction rh:10541. Direction 10541, rh:substrates rh:10540_L and rh:products rh:10540_R. | supports | The approved direction 10541 reads 7,8-dihydroneopterin =&gt; 6-hydroxymethyl-7,8-dihydropterin + glycolaldehyde. The formal aldol cleavage yields a seven-carbon pterin product and glycolaldehyde. |
+| folate-kinase-equation | RHEA:11412; Rhea 142 RDF, rh:11412 rh:directionalReaction rh:11413. Direction 11413, rh:substrates rh:11412_L and rh:products rh:11412_R. | supports | The approved direction 11413 reads 6-hydroxymethyl-7,8-dihydropterin + ATP =&gt; (7,8-dihydropterin-6-yl)methyl diphosphate + AMP + H(+). The nucleotide pair is ATP and AMP. The formal pterin product is the reduced diphosphate. |
+| folate-gtp-equation | RHEA:17473; Rhea 142 RDF, rh:17473 rh:directionalReaction rh:17474. Direction 17474, rh:substrates rh:17473_L and rh:products rh:17473_R. | supports | The approved direction 17474 reads GTP + H2O =&gt; 7,8-dihydroneopterin 3'-triphosphate + formate + H(+). Formate and a proton accompany the triphosphate. The reaction uses one water. |
+| folate-triphosphate-hydrolysis | RHEA:25302; Rhea 142 RDF, rh:25302 rh:directionalReaction rh:25303. Direction 25303, rh:substrates rh:25302_L and rh:products rh:25302_R. | supports | The approved direction 25303 reads 7,8-dihydroneopterin 3'-triphosphate + H2O =&gt; 7,8-dihydroneopterin 3'-phosphate + diphosphate + H(+). The first formal hydrolysis releases diphosphate. The equation and its literature links do not specify a yeast enzyme. |
+| folate-ester-hydrolysis | RHEA:25306; Rhea 142 RDF, rh:25306 rh:directionalReaction rh:25308. Direction 25308, rh:substrates rh:25306_R and rh:products rh:25306_L. | supports | The approved direction 25308 reads 7,8-dihydroneopterin 3'-phosphate + H2O =&gt; 7,8-dihydroneopterin + phosphate. The hydrolysis runs right to left relative to the master. The substrate has one phosphate ester. The directional record supplies no yeast enzyme assignment. |
+| folate-synthase-equation | RHEA:19949; Rhea 142 RDF, rh:19950 rh:substrates rh:19949_L, rh:contains1 rh:Participant_19949_compound_7891, rh:compound rh:Compound_7891 and rh:accession. See rh:19950 rh:equation. | supports | The synthase direction uses one CHEBI:72950 with 4-aminobenzoate to give dihydropteroate and diphosphate. The kinase product and synthase substrate both use Compound_7891. |
+| folate-gene-replacement | PMID:8573145; Europe PMC core record, author abstract, gene replacement and identification of FOL2. | supports | The FOL2 knockout had no detectable specific GTP cyclohydrolase I activity and acquired recessive folinic-acid auxotrophy. |
+| folate-complementation | PMID:10049741; NLM XML MedlineCitation/Article/Abstract/AbstractText, wild-type heterologous genes and folE-3x comparison. | supports | Wild-type E. coli folE and human GTP cyclohydrolase I cDNA each restored folate prototrophy in the yeast fol2 mutant. The bacterial folE-3x allele failed to complement. |
+| folate-bypass | PMID:17220358; Materials and Methods, Escherichia coli and Yeast Strains; Results, Folate Synthesis from Dihydropterins or PtCH2OH in Yeast; Figure 7. | supports | The 971/6a fol2:HIS3 strain stopped growing after successive passages in unsupplemented medium. Dihydropterins sustained growth. Among oxidized pterins, 6-hydroxymethylpterin consistently rescued growth. The corresponding wild type was 971/6c. |
+| folate-gfp-collection | PMID:14562095; Methods pp. 690–691, Construction of GFP-tagged strains and Microscopic imaging of GFP-tagged strains. | supports | The study tagged chromosomal proteins at the C terminus in the ATCC 201388 parent and imaged the GFP fusions in growing yeast. |
+| folate-gfp-scoring | DOI:10.1038/nature02026; FOL2/YGR267C, initial and final localization fields o3514I0/I1 and o3514F0/F1. The colocalization row is empty. | supports | The initial and final calls for FOL2 are cytoplasm and nucleus. Both call links display the same image field. The record carries no separate RFP colocalization result. |
+| folate-atlas-methods | DOI:10.1093/nar/gkt933; Atlas introduction, p. D726, yeast GFP collection and microscopy scoring; Figure 1. | supports | The atlas visualized yeast proteins carrying C-terminal GFP under their natural promoters. The assigned locations concern the fluorescent proteins in the screened backgrounds. |
+| folate-atlas-proteins | PMID:24150937; Original proteomesummary workbook, Sheet1 A949/B949 and F949, K949, P949, U949, V949, AA949 with column headers in row 1. / Sheet1, row 4463, A and B with localization columns F, K, P, U, V and AA and row 1 headers. | supports | The FOL2/YGR267C row scores cytosol for control, DTT, peroxide, starvation, Pup2-DAmP and MA3. The control median GFP intensity is 52.81. The Fol1 reporter at YNL256W was classified as cytosolic under DTT, peroxide and starvation. The control, Pup2-DAmP and MA3 entries were below threshold. |
+| folate-net-balance | BiGG:AKP1; #/model_bigg_id, #/results/0/genes/0, #/results/0/gene_reaction_rule, #/results/0/reaction_string and #/metabolites/0 through /4. / #/metabolites/0 through /4 and #/results/0/reaction_string. Compare RHEA:25303 and RHEA:25308. | supports | iMM904 assigns YDR481C (PHO8) to the entire cytosolic AKP1 conversion. Its equation bypasses a separate monophosphate node. The gene rule does not identify either individual GO-CAM protein. The AKP1 model releases three phosphates and two protons with three waters consumed. The two Rhea hydrolyses together release one diphosphate, one phosphate and one proton with two waters consumed. The difference balances as diphosphate hydrolysis. Neither representation measures a yeast product spectrum. |
+| folate-two-domain-reference | PMID:15826662; 2BMB chain A, DBREF and SEQRES. Compare X96722.1, translation CAA65488.1, and P53848 sequence version 2. | supports | After 17 construct residues, the 528-residue yeast polymer matches CAA65488.1 positions 337–864 and current Fol1 positions 297–824. Its start is two residues inside the current kinase annotation. This alignment does not reconstruct the extract proteins. |
+| folate-coupled-readout | PMID:15866722; Berglez et al. (2005), Europe PMC MED abstract, expression and purification, activity readout and gel filtration. | supports | The authors purified a His-tagged two-domain yeast fragment expressed in bacteria. They reported pyrophosphokinase and dihydropteroate synthase activity by following incorporation of tritiated para-aminobenzoate. The latter substrate is used by the synthase. |
+| folate-synthase-activity | PMID:15169867; PMC491839, Methods, Assay of Dihydropteroate Synthase and Table 3, DHPS column and strain key. / PMC491839, Figure 1 caption and Results on assignment of three activities, Table 3 and its footnote. | supports | The assay supplied reduced pterin diphosphate and labeled aminobenzoate. The synthase activities were 16 in CEN.PK2-1C, 5 in YUG1 and 60 in YUG3, in nmol per mg per hour. The deletion value in this column is above zero. The paper places the aldolase, kinase and synthase in sequence and assigns all three to Fol1. The detection-limit notation applies to the first two activities in the deletion extract. The synthase column reports a residual value. |
+| folate-diphosphate-ion | CHEBI:33019; /rows/CHEBI:33019, rdfs:label, chemrof:generalized_empirical_formula and chemrof:charge. See /authority_snapshot. | supports | CHEBI:33019 is diphosphate(3-) with formula HO7P2 and charge -3. |
+| folate-diphosphate-acid | CHEBI:29888; /rows/CHEBI:29888, rdfs:label, chemrof:generalized_empirical_formula and chemrof:charge. See /authority_snapshot. | supports | CHEBI:29888 is diphosphoric acid with formula H4O7P2 and charge 0. |
+| folate-pterin-acid | CHEBI:73083; /rows/CHEBI:73083, rdfs:label, chemrof:generalized_empirical_formula and chemrof:charge. See /authority_snapshot. | supports | CHEBI:73083 is (7,8-dihydropterin-6-yl)methyl diphosphate with formula C7H11N5O8P2 and charge 0. |
+| folate-pterin-ion | CHEBI:72950; /rows/CHEBI:72950, rdfs:label, chemrof:generalized_empirical_formula and chemrof:charge. See /authority_snapshot. | supports | CHEBI:72950 is (7,8-dihydropterin-6-yl)methyl diphosphate(3-) with formula C7H8N5O8P2 and charge -3. |
+| folate-triphosphate | CHEBI:58462; /rows/CHEBI:58462, rdfs:label, chemrof:generalized_empirical_formula and chemrof:charge. See /authority_snapshot. | supports | CHEBI:58462 is 7,8-dihydroneopterin 3'-triphosphate(4-) with formula C9H12N5O13P3 and charge -4. |
+| folate-monophosphate | CHEBI:58762; /rows/CHEBI:58762, rdfs:label, chemrof:generalized_empirical_formula and chemrof:charge. See /authority_snapshot. | supports | CHEBI:58762 is 7,8-dihydroneopterin 3'-phosphate(2-) with formula C9H12N5O7P and charge -2. |
+| folate-aldol-substrate | CHEBI:17001; /rows/CHEBI:17001, rdfs:label, chemrof:generalized_empirical_formula and chemrof:charge. See /authority_snapshot. | supports | CHEBI:17001 is 7,8-dihydroneopterin with formula C9H13N5O4 and charge 0. |
+| folate-kinase-substrate | CHEBI:44841; /rows/CHEBI:44841, rdfs:label, chemrof:generalized_empirical_formula and chemrof:charge. See /authority_snapshot. | supports | CHEBI:44841 is 2-amino-6-(hydroxymethyl)-7,8-dihydropteridin-4-one with formula C7H9N5O2 and charge 0. |
+| folate-phosphate-ion | CHEBI:43474; /rows/CHEBI:43474, rdfs:label, chemrof:generalized_empirical_formula and chemrof:charge. See /authority_snapshot. | supports | CHEBI:43474 is hydrogenphosphate with formula HO4P and charge -2. |
+| folate-zinc-ion | CHEBI:29105; /rows/CHEBI:29105, rdfs:label, chemrof:generalized_empirical_formula and chemrof:charge. See /authority_snapshot. | supports | CHEBI:29105 is zinc(2+) with formula Zn and charge 2. |
+| folate-receiver | gomodel:YeastPathways_PWY-6614; #/annotations/4 and /9, #/facts/17, #/individuals/16/type and /44/type, /individuals/50/annotations. / #/facts/13 and /19, #/individuals/13/type, /16/type and /18/type. Evidence individuals 37 and 40. | supports | In the S288C import, dihydropteroate synthase belongs to the tetrahydrofolate biosynthetic process GO:0046654. The pathway reference is SGD_PWY:PWY-6614. The model assigns the synthase to SGD:S000005200 and identifies the pterin input as CHEBI:73083. The upstream model uses the same neutral form as its kinase product. Both are represented here by the trianion. |
+| folate-inner-membrane-term | GO:0031314; #/results/0/id, /name, /aspect and /definition/text. | supports | The term describes a protein or complex bound at the surface of the inner membrane without integration into its hydrophobic region. It does not choose a membrane face. |
+| folate-matrix-group | DOI:10.1016/j.celrep.2017.06.014; Table S1, Results - Summary of Study, row 5557, A–B, F, H, M, AT, AV, AW and BH–BJ. Header row 2. / Table S1, Results - Summary of Study, row 2832, A–B, F, H, M, AT, AV, AW and BH, with row 2 headers. | supports | YNL256W, FOL1 and P53848 map to group 1198. Fol1 is a high-confidence mitochondrial protein in class 1 with mean log2 purified to crude ratio 0.293238 across four replicates. Its high-confidence subcompartment call is Matrix/IM. FOL2/YGR267C, P51601, is in class 3. The mean log2 purified to crude mitochondrial ratio is −0.903238 over four replicates. The study gives neither a high-confidence mitochondrial assignment nor a submitochondrial classification for Fol2. |
+| folate-accessibility-methods | PMID:28658629; PMC5494306, sec2.4, paragraph on protease accessibility and Figure 5A–D. | supports | The authors profiled accessibility in intact mitochondria, mitoplasts and lysed organelles. Their classification groups matrix-exposed proteins, including inner membrane proteins exposed to the matrix. It does not establish solubility by itself. |
+| folate-fractionation | DOI:10.1038/s41467-017-00359-0; Supplementary Data 5, row 261, columns A–B, D–E, G–J and K–M with the row 2 headers. / Supplementary Data 5, row 261, columns A–B, H and N–Q, headers in row 2. | supports | The FOL1/YNL256W row reports supernatant to pellet ratios of 0.8106 after sonication and 4.8492 after carbonate extraction. The authors classify Fol1 as peripheral. The peripheral, integral and soluble scores are 0.8538, 0.0292 and 0, respectively. The integrated map marks the peripheral column H and the inner membrane column O for Fol1. This is a protein classification, without an assigned active-site orientation. |
+| folate-integrated-methods | PMID:28819139; PMC5561175, sections Sec3, Sec5 and Sec6, Figure 4f and Sec17, Statistical model and prediction. | supports | The authors classified solubility using sonication and carbonate profiles. They combined this with reference proteomes for the outer membrane and intermembrane space. Their separate outer versus total membrane comparison concerned integral proteins. |
+| folate-matrix-proximity | DOI:10.1038/s44318-025-00486-1; Dataset EV1, Normalized signal sum, row 1080, A–D, AC–AN and AO–AZ with header row 1. / Dataset EV1, MR6 IMS - MR6 Su9, row 76, A–G, comparison and headers in row 1. | supports | The row connects P53848, YNL256W, S000005200 and FOL1. All four Su9 values exceed the measured intermembrane space values in the MR6 group and separately in the WT group. One WT intermembrane space value and the mock values are marked NA. The ordered MR6 intermembrane space minus matrix comparison for Fol1 has log2 fold change −4.512 and reported P value 2.25 × 10⁻¹². The direction favors proximity to the matrix probe. |
+| folate-proximity-methods | PMID:40524011; PMC12317151, Sec3, APEX-based sublocalization of the mitoproteome, Figure 1B–J and Figure EV1. | supports | The authors compared matrix and intermembrane space probes in isolated yeast mitochondria, using four replicates. Inner membrane proteins could show either pattern depending on topology. The reporters labeled neighboring proteins. |
+| folate-fol2-mapping | NCBIProtein:CAA69198.1; Y07893.1, lines 18 and 41, CDS complement(2768..3499) at lines 64–79, protein_id, db_xref and translation. | supports | The deposit labels the strain S288C (FY1679), links PMID 9605509 and assigns CAA69198.1 to fol2, SGD:S000003499 and P51601. All 243 residues match P51601. This is evidence for identity. |
+| folate-human-site | UniProtKB:P30793; #/features/4, #/features/5, #/features/6, #/uniProtKBCrossReferences/27, #/sequence/value | supports | Human GCH1 has zinc binding annotations at Cys141, His144 and Cys212 with experimental evidence from PMID 11087827. The entry links structure 1FB1. |
+| folate-human-structure | DOI:10.2210/pdb1fb1/pdb; 1FB1, DBREF A–E, REMARK 620 and ATOM/HETATM coordinates for His143, His144, Cys141, Cys212 and Zn300 in each chain. | supports | All five chains map to P30793. The metal contacts list His144 NE2 and the two cysteines. Across chains, His144 NE2 is within 2.20 Å of zinc and the nearest His143 ring nitrogen is over 4.82 Å away. These are model distances at 3.1 Å resolution. |
+| folate-human-numbering | PMID:11087827; PMC17616, Results for the Δ42 human enzyme, section 18, metal identification and Figure 1a. | supports | The authors identified zinc by atomic absorption and reported two cysteine ligands and a histidine in a truncated human preparation. Their text calls the histidine His143. The deposited coordinates and the reviewed human entry put this ligand at His144. |
+| folate-extended-translation | NCBIProtein:CAA65488.1; X96722.1, lines 43–47 and 165–192. CDS 9626..12220, ORF N0848, protein_id and translation. Compare P53848 sequence version 2. | supports | The chromosome XIV record names S288C, substrain FY1679, and cosmid 14-4. CAA65488.1 contains 864 residues. Positions 41–864 are identical to all 824 residues of current Fol1. This accounts for a 40-residue numbering offset. |
+| folate-fol1-regions | UniProtKB:P53848; #/features/3, #/features/4, #/features/5, #/features/6 / #/comments/14, #/comments/15, #/uniProtKBCrossReferences/0, #/uniProtKBCrossReferences/1, #/uniProtKBCrossReferences/2, #/references/3 | supports | The current sequence has two annotated aldolase regions at 22–144 and 147–284, followed by kinase at 295–466 and synthase at 506–824. These regions do not establish two separately active aldolases. UniProt flags the extended N termini of CAA65488.1 and CAA96163.1 as erroneous initiation. It links AY899248 to the partial translation and cites the W303-1A transcript study for residues 1–85. |
+| folate-fol2-annotation | UniProtKB:P51601; #/references/0, #/comments/0, #/comments/1/reaction, #/comments/2 / #/features/2, #/features/3, #/features/4, #/sequence/value | supports | The first-step function has experimental annotation. The complete RHEA:17473 equation and the one-step triphosphate pathway bear ECO:0000305. Reference 1 is a genomic submission for C836. The accession for the FY1679 sequence is distinct. The three yeast zinc sites at Cys132, His135 and Cys203 each have ECO:0000250 from human P30793. The record does not assign direct yeast binding evidence to these sites. |
+| folate-first-translation | NCBIProtein:CAA63975.1; GenBank X94314.1 source strain and clone fields, CDS protein_id, db_xref and translation, citing PMID 8573145. | supports | The FY1679 genomic clone encodes CAA63975.1. Its 243 translated residues match the reviewed S288C P51601 sequence, and the CDS cross-references SGD:S000003499. |
+| folate-partial-transcript | NCBIProtein:AAX83933.1; AY899248.1, lines 21, 39 and 45–62. Partial CDS 92..&gt;346, protein_id and translation. Compare P53848 sequence version 2. | supports | The partial W303-1A mRNA encodes AAX83933.1. All 85 residues match positions 1–85 of current Fol1. This record cannot independently verify the remainder of the protein or the start used in an extract. |
+| folate-start-sites | PMID:15905473; PMC1131933, Results on correction of gene annotation and Table 3, XML table-wrap tbl3, all 14 data rows. | supports | The authors discuss possible changes in translation initiation. YNL256W is absent from the 14 proposed corrections in Table 3. The table cannot verify a revised FOL1 start or establish the N terminus of the earlier construct. |
+| folate-import | gomodel:YeastPathways_PWY-6147; Noctua member ./YeastPathways_PWY-6147.json, facts 0–40, especially 2, 5, 8, 15, 20 and 36. Individuals 18, 21, 66 and 68. See individual 18, annotation 7. | supports | The imported hydrolyses have separate protein instances typed only as PR:000000001. The second equation describes a phosphate ester despite its anhydride type. Two imported outputs use neutral acids. Cytosolic Fol1 assignments in facts 8 and 36 are withheld. |
+| folate-authority-batch | https://rest.uniprot.org/uniprotkb/stream; Reviewed S288C proteome JSON, #/results/3922/uniProtKBCrossReferences/0 and #/results/2262/uniProtKBCrossReferences/0, gene and organism fields. | supports | The two reference mappings connect YGR267C and SGD:S000003499 with P51601 and YNL256W and SGD:S000005200 with P53848. The two anonymous proteins have no gene mapping here. |
+| folate-yeast-gaps | https://pathway.yeastgenome.org/YEAST/missing-rxns.html; SGD Yeast Pathways, Pathway Holes, HTML tr indices 52 and 53, dihydroneopterin triphosphate pyrophosphohydrolase and dihydroneopterin monophosphate phosphatase. | supports | The report lists both hydrolyses under the same pathway without identifying the proteins. EC 3.6.1.67 accompanies the first step. The second row reports an incomplete 3.6.1 designation for a monophosphate substrate. The named reaction does not establish an anhydride bond. |
+| folate-unresolved-arrow | https://cdn.ncbi.nlm.nih.gov/pmc/blobs/af4a/491839/3952b7784f87/zmk0080427680001.jpg; PMC491839, original Figure 1, Pase arrow and the two flanking pterins. Read with the caption and Table 3 of PMID 15169867. | supports | The scheme leaves one question mark over phosphate removal. A single arrow links triphosphorylated and free dihydroneopterin without specifying an intermediate. The experimental comparison of Fol1 activities begins downstream. |
+| folate-raw-fractionation | https://pmc-oa-opendata.s3.amazonaws.com/PMC5561175.1/41467_2017_359_MOESM4_ESM.xlsx; Supplementary Data 2, sheet Supplementaryl Data 2, row 715, A–B, D–E, S, AF, AS, BF and DI–DP. Compare Supplementary Data 5 row 261. | supports | The two sonication and two carbonate measurements have peptide counts of 6, 5, 11 and 3. The pairwise means reproduce 0.8106 and 4.8492. The second set of count fields is blank. This is one dataset underlying the integrated classification. |
+| folate-raw-accessibility | https://pmc-oa-opendata.s3.amazonaws.com/PMC5494306.1/mmc3.xlsx; Table S2, G - submito profiling (1), header row 1, row 1077, A–I, N–W and AA–AQ. Compare Table S1 group 1198. | supports | The P53848 sequence matches after removal of the terminal stop. Accounting for the reciprocal second replicate gives mean ratios of 0.74087, 0.47162 and 0.06449 for the three conditions. Group 1198 belongs to cluster 3 in this sheet. Its Table S1 call is Matrix/IM. |
+| pho8-gene | Entrez:852092; Entrezgene_track-info/Gene-track, Org-ref_taxname and taxon, Gene-ref_locus, Gene-ref_locus-tag and SGD Dbtag. See the RefSeq Gene-commentary accession and version pairs and Swiss-Prot Dbtags. | supports | NCBI Gene 852092 is the S288C locus PHO8, YDR481C, SGD S000002889. The record lists NM_001180789.3 and NP_010769.3. P11491 is one of several Swiss-Prot links, so the link alone does not identify the reference protein. |
+| pho8-reference | UniProtKB:P11491; #/organism/taxonId, #/genes/0, #/sequence/length, #/uniProtKBCrossReferences/5, #/uniProtKBCrossReferences/18, #/uniProtKBCrossReferences/21 | supports | The reviewed 566-residue S288C protein maps to PHO8, YDR481C, SGD S000002889 and GeneID 852092. It links NP_010769.3 and NM_001180789.3. These paired identifiers distinguish this reference from other protein links at the locus. |
+| pho8-chains | UniProtKB:P11491; #/features/0, #/features/2, #/features/3, #/features/4, #/features/5, #/comments/7, #/uniProtKBCrossReferences/38 / #/features/1, #/comments/8, #/references/5/referencePositions | supports | The membrane form retains the N terminus. P11491 annotates cytoplasmic residues 1–33, a predicted helix at 34–59 and a vacuolar region starting at 60. The start of the C-terminal propeptide is unknown. The SGD location cross-reference for GO:0000329 carries IDA evidence. The soluble chain PRO_0000401198 begins at residue 63 and has an unspecified C terminus. The entry assigns this form to cytoplasm. The cited sequence work covers residues 63–79 and concerns farnesyl diphosphatase activity. |
+| pho8-substrates | UniProtKB:P11491; #/comments/0, #/comments/1/reaction, #/comments/2/reaction, #/comments/3/reaction | supports | The entry lists a generic phosphate monoester, farnesyl diphosphate and fructose 2,6-bisphosphate in separate catalytic annotations. Only the farnesyl diphosphate activity is explicitly assigned to a truncated soluble form in the function comment. None of these annotations identifies a pterin substrate. |
+| pho8-ion-sites | UniProtKB:P11491; #/comments/5, #/features/10, #/features/14, #/features/15, #/features/16, #/features/17, #/features/18, #/sequence/value / #/comments/4, #/features/9, #/features/11, #/features/12, #/features/13, #/sequence/value | supports | Two zinc ions are annotated by similarity. The first ligand set is Asp330, His334 and His484. The second is Asp75, Asp373 and His374. The coordinates and ion count are transferred annotations. The annotation assigns one magnesium ion by similarity. The inferred contacts are Asp75, Asp174, Thr176 and Glu325. The entry supplies no direct occupancy measurement at these positions. |
+| pho8-membrane-term | GO:0000329; #/results/0/id, /name, /aspect, /isObsolete and /definition/text. | supports | The active cellular component term describes the lipid bilayer that separates a fungal-type vacuole from the cytoplasm. Its definition gives budding yeast as an example. |
+| pho8-interior-term | GO:0000328; #/results/0/id, /name, /aspect, /isObsolete and /definition/text. | supports | The active cellular component term describes the volume inside the vacuolar membrane. The definition names S. cerevisiae as an example. The membrane itself has a separate identifier. |
+| pho8-model-gene | BiGG:iMM904; #/reactions/73/gene_reaction_rule and #/genes/338, including annotation/ncbigene and annotation/sgd. | supports | The model assigns YDR481C to the net AKP1 reaction. The gene row names PHO8 and links SGD S000002889 and NCBI Gene 852092. The rule does not specify the protein form or identify any individual hydrolysis. |
+| pho8-compartment | BiGG:iMM904; #/reactions/73/metabolites, #/compartments/c and #/metabolites/224, /407, /619, /657 and /1065. | supports | Every AKP1 metabolite has compartment c, which the model defines as cytosol. This places the conversion in the model. It does not localize the gene product experimentally. |
+| pho8-bounds | BiGG:iMM904; #/reactions/73/id, /lower_bound, /upper_bound and /subsystem. Compare #/compartments/c. | supports | AKP1 belongs to S_Folate_Metabolism. Its lower and upper bounds are 0 and 999999, respectively. The reconstruction permits forward flow or zero. It does not establish the magnitude or occurrence of a physiological flux. |
+| pho8-stoichiometry | BiGG:iMM904; #/reactions/73/metabolites. Compare the two directional equations for RHEA:25303 and RHEA:25308. | supports | AKP1 consumes three waters and releases three hydrogenphosphates and two protons per triphosphate. Relative to the two separate hydrolyses, the net balance consumes one diphosphate and one more water and releases two more hydrogenphosphates and one more proton. |
+| pho8-clone | PMID:3319783; Europe PMC MED, #/resultList/result/0/abstractText, PHO8 locus and the previously isolated clone. | supports | Kaneko et al. describe a 1,698-base PHO8 coding region. An earlier clone replaced the final 22 amino acids with 17 vector-derived residues. That clone retained alkaline phosphatase activity without proteinase A. The abstract does not report turnover of a folate intermediate. |
+| pho8-membrane | PMID:2676517; pp. 2243–2244, Figures 2 and 3 and Results, Membrane association of alkaline phosphatase. / pp. 2244–2245, Figures 5 and 6, Location of the ALP propeptide. See also Discussion, p. 2248. | supports | Figure 3 shows mature alkaline phosphatase in the pellet of SEY2101 and precursor in the pellet of its pep4 deletion derivative. The corresponding carboxypeptidase Y bands are in the supernatants. After carbonate extraction the authors report 70% of mature phosphatase in the pellet. Protease on the cytoplasmic side changes the mobility of precursor and mature protein. Mature protein retains the two initial methionines by Edman analysis. The authors infer a cytoplasmic N terminus, a lumen-facing C-terminal region and removal of a C-terminal propeptide. |
+| pho8-strain | PMID:2676517; Figure 3 legend, p. 2243. Compare the Figure 6 legend on p. 2245 and Strains and media on p. 2248. | supports | The membrane fractionation names SEY2101 and SEY2101-Δpep4. The sequencing legend names SEY2108. The methods list includes SEY2109 but does not specify SEY2108. The figures cannot be taken as a single strain-resolved series. |
+| pho8-purified-soluble | PMID:16484724; Europe PMC MED, #/resultList/result/0/abstractText, first three sentences, phosphatase peaks and N-terminal sequence. / Europe PMC MED, #/resultList/result/0/abstractText, isoprenyl diphosphate selectivity and metal effects. | supports | Song found two p-nitrophenyl phosphatase peaks in the soluble fraction of a yeast extract. Only the second converted farnesyl diphosphate to E,E-farnesol. The purified enzyme lacked the first 62 residues of Pho8. Fractionation after cell disruption does not establish where the protein acted in the cell. The purified Pho8Δ62 hydrolyzed farnesyl, geranyl and geranylgeranyl diphosphates. Magnesium and manganese inhibited the farnesyl and geranylgeranyl reactions. These observations concern the truncated protein with particular substrates. The abstract reports no pterin hydrolysis. |
+| pho8-sugar-assay | PMID:1848184; Results, p. 193 and Table 3, p. 194, strains P28-24C, K160-3A, K160-3C, K118-1A and YHH32. | supports | Fructose 2,6-bisphosphate 6-phosphatase activity was 4.0 and 0.8 mU/mg in the two PHO8-positive strains, including a pho13 mutant. Both pho8 mutants and the proteinase A and B mutant YHH32 gave less than 0.1 mU/mg. K160-3C retained 60 mU/mg with the nitrophenyl substrate. |
+| pho8-activity-ratios | PMID:1848184; Table 1, p. 192, ratio and specific activity columns. Compare Figure 1, p. 193 and Table 4, p. 194. | supports | The nitrophenyl phosphate to sugar bisphosphate activity ratios are 133 and 130 at the first and last stages. The heat step prints 45, although 0.529 U/mg divided by 3.65 mU/mg gives about 145. The substrates have different pH profiles. The broader sugar phosphate panel includes no pterin. |
+| pho8-vacuolar-enrichment | PMID:1848184; Table 2 and Results, p. 192. Compare the lysate denominator in the legend with the stated enrichment in the final paragraph. | supports | The relative specific activity of the sugar 6-phosphatase in the vacuole preparation is 17 in Table 2, with the spheroplast lysate set to one. The text reports a 45-fold increase over lysate. Both indicate enrichment. The exact factor is inconsistent and the experiment does not localize a pterin reaction. |
+| pho8-access-hypotheses | PMID:1848184; Discussion, p. 195, final paragraph before the acknowledgments, spanning both columns. | supports | The authors consider two explanations for access to cytosolic fructose 2,6-bisphosphate. The enzyme might leave the vacuole or the substrate might enter it. They do not demonstrate either route, and the discussion concerns a sugar phosphate. |
+| pho8-metal-recovery | PMID:1848184; Enzyme assays, p. 192, and Figure 3 with Results, p. 194. Compare Discussion, p. 195. / Results, p. 194 and Figure 4A–B, p. 195, sugar 6-phosphatase assay after exposure to neocuproine. | supports | The authors report about 1.5 zinc and 1.3 copper atoms per subunit by atomic absorption, using a subunit mass of 60 kDa. Elemental analysis does not establish site occupancy or a catalytic role for each metal. Zinc restored activity of the purified enzyme after chelation. Copper did not restore it in the comparison. This supports a functional zinc requirement for the sugar phosphate assay without establishing which form binds zinc in a cell. |
+| pho8-soluble-band | PMID:19298366; PMC2741694, Results P10, Figure 1C and legend P50, with fractionation method P40. / PMC2741694, Results P10, interpretation of soluble m2 after the Figure 1C immunoblot. | supports | The authors distinguish a precursor near 71 kDa from two mature forms near 69 and 63 kDa. They report that m1 remained membrane associated while m2 cofractionated with soluble proteins. Both fractions had phosphatase activity. The immunoblot and the fractionation answer different questions. Detection after acid lysis led the authors to favor production of m2 in vivo. They propose cleavage on the luminal side of the anchor and release into the vacuole. Their comparison with the purified protein missing 62 residues does not establish the m2 cleavage site. |
+| pho8-zinc-readout | PMID:19298366; PMC2741694, Experimental Procedures P38, Alkaline phosphatase activity assays. / PMC2741694, Figure 7B–C, Results P20–P21 and legend P56. | supports | The study used PNPP to assay alkaline phosphatase in permeabilized cells. The buffer contained magnesium sulfate and EDTA. This readout does not measure activity with dihydroneopterin phosphates or test whether magnesium is essential. At similar amounts of mature Pho8, the activity normalized to m1 plus m2 remained low under zinc limitation. In zinc-replete cells the zrc1 cot1 mutant had lower normalized activity than wild type. Treatment with a zinc ionophore restored activity toward wild type. |
+| pho8-ligand-mutant | PMID:19298366; PMC2741694, Figure 5A–C and Results P17–P18. | supports | The Pho8lig variant, altered at ligands in both proposed zinc sites, lacked detectable activity in both zinc conditions. Its abundance still responded to zinc. The activity result and the protein stability response are therefore distinct observations. |
+| pho8-deletions | PMID:19298366; PMC2741694, Results P25–P27, Figure 9A–E and legend P58. | supports | Figure 9 distinguishes engineered Pho8ΔN60 and Pho8ΔN60ΔC22 in BY4743 pho8 cells. The doubly deleted protein showed activity under zinc- and nitrogen-replete conditions, with an increase after nitrogen withdrawal. These constructs differ from the purified protein missing 62 N-terminal residues. |
+| pho8-universal | https://bigg.ucsd.edu/api/v2/universal/reactions/AKP1; Universal reaction JSON, #/bigg_id, /name, /reaction_string, /metabolites and /models_containing_reaction. | supports | The universal AKP1 entry has a reversible arrow. The organism-specific iMM904 reaction and the complete model set a zero lower bound and retain a forward arrow. The local direction follows the yeast model. |
+| pho8-abstract | https://europepmc.org/article/MED/1848184; Europe PMC MED result for PMID 1848184, #/resultList/result/0/abstractText. Compare pp. 192–195 of the original article. | supports | The abstract describes the activity ratio as constant and reports preferential vacuolar activity. It does not give the inconsistent enrichment figures or the separate residual activities in the strain comparison. The table measurements and the zinc recovery result were checked in the full article. |
+| pho8-panel-1 | https://cdn.ncbi.nlm.nih.gov/pmc/blobs/9473/2741694/b45741063bfc/nihms141593f1.jpg; PMC2741694, original Figure 1, panels A–C. Compare the legend and Results in PMID 19298366. | supports | The largest zinc response in A belongs to wild-type cells expressing PHO8 from the plasmid. In C the pep4 lane shows precursor, while the wild-type series resolves m1 and m2. This blot distinguishes the bands without assigning their fractions. |
+| pho8-panel-5 | https://cdn.ncbi.nlm.nih.gov/pmc/blobs/9473/2741694/0ccf4d425867/nihms141593f5.jpg; PMC2741694, original Figure 5, panels A–C. Compare the legend and Results in PMID 19298366. | supports | Panel A marks four substitutions across the two proposed zinc sites. The zinc-replete activity of the ligand variant in B is near vector background. The immunoblot in C still detects protein in the zinc-replete wild-type background. |
+| pho8-panel-7 | https://cdn.ncbi.nlm.nih.gov/pmc/blobs/9473/2741694/3a43568e4011/nihms141593f7.jpg; PMC2741694, original Figure 7, panels B–C. Compare the legend and Results in PMID 19298366. | supports | The blot compares the mature forms alongside Pgk1. In C the normalized activities under zinc limitation are low in both strains. Zinc alone leaves the mutant below wild type. With zinc and pyrithione the mutant approaches the wild-type value. |
+| pho8-panel-9 | https://cdn.ncbi.nlm.nih.gov/pmc/blobs/9473/2741694/b6df2aaabb3c/nihms141593f9.jpg; PMC2741694, original Figure 9, panels A–E. Compare the legend and Results in PMID 19298366. | supports | Panel A separates the two deletions by retention of the inhibitory peptide. With nitrogen and zinc present, the double deletion in C has a higher initial activity than the single deletion in B. The blot in E distinguishes their mobilities. Neither is the purified form missing 62 residues. |
+| pterin-location-fol2-recovery | DOI:10.1038/s41467-025-66946-8; Supplementary Data 1, (B) Cytosolic pool estimates, row 2671, A–G and M. Compare (A) Protein copy numbers, row 2444, A–C. | supports | Fol2 (P51601, YGR267C) had mean cytosolic recovery 0.8378 with standard deviation 0.0222. The remaining fraction was 0.1622. The estimate covers six maps and is assigned to the protein group. |
+| pterin-location-design | PMID:41330938; Results, Establishment of the DOMs spatial proteomics approach, Figure 1a–c. Methods, Yeast strains and Cytosolic pool analysis. | supports | The six steady-state maps represent three biological replicates of unperturbed W303-derived yeast with two technical replicates each. The cytosolic estimate uses intensities weighted by protein recovery in each of seven fractions. Proteins released during fractionation can enter the supernatant. |
+| pterin-location-fol2-shared | DOI:10.1038/s41467-025-66946-8; Supplementary Data 1, (C) SVM predictions, row 2859, A–F. Compare (D) SVMs vs reference database, row 559, A–H. | supports | The classifier assigns Fol2 (P51601) to vacuole with medium confidence. The reference reads cytosol. Agreement changes from 0 to 1 when the additional cytosolic pool is considered. |
+| pterin-location-comparison | PMID:41330938; Methods, Organellar mapping data analysis in DOM-ABC, SVM compartment classification, Cytosolic pool analysis and Comparison of SVM localization predictions with reference database. | supports | The classifier used profiles across the six organelle fractions. The cytosolic fraction was excluded. A protein with an organelle assignment and more than 30% cytosolic recovery was considered potentially dual in distribution. The classifier score is not a fraction of the cellular protein. |
+| pterin-location-fol2-score | DOI:10.1016/j.cbpa.2018.10.026; Supplementary Data 3, Vacuole, A49–E49. Cutoff at D70–E70. See the legend on Vacuole, A1. | supports | The P51601 row for FOL2 scores 0.5109 against the vacuole cutoff of 0.3109. The score lies above the threshold. The blank disagreement cell allows both corroboration and a lack of earlier low-throughput evidence. |
+| pterin-location-profiling | PMID:30503867; Paragraph par0180 and Figure 2. Supplementary data 1 and 3. | supports | The study combined four biological replicates of yeast spatial proteomics, two with nuclear preparations and two without. A support vector machine classified the profiles of 2,846 common protein groups. A classification does not measure the fraction of a protein in that compartment. |
+| pterin-location-fol1-recovery | DOI:10.1038/s41467-025-66946-8; Supplementary Data 1, (B) Cytosolic pool estimates, row 2968, A–G and M. Compare (A) Protein copy numbers, row 2707, A–C. | supports | Fol1 (P53848, YNL256W) had mean cytosolic recovery 0.6832 with standard deviation 0.0307. The remaining fraction was 0.3168. The estimate covers six maps and is assigned to the protein group. |
+| pterin-location-fol1-classifier | DOI:10.1038/s41467-025-66946-8; Supplementary Data 1, (C) SVM predictions, row 1431, A–F. Compare (D) SVMs vs reference database, row 1429, A–H. | supports | The classifier assigns Fol1 (P53848) to mitochondria with low confidence. The reference reads mitochondria. The reference and classifier agree before the separate recovery estimate is considered. |
+| pterin-location-fol1-consensus | DOI:10.1038/s41467-026-72525-2; Supplementary Data 1, core set, row 219, A–F and J–M. Source headings in rows 3–5. | supports | The Fol1 row cites the 2004 envelope result, records an inner membrane assignment from Vögtle and an outer membrane prediction from DeepMito. The final consensus leaves the submitochondrial compartment unknown. |
+| pterin-location-core-assignment | PMID:42086547; Results, AP-MS profiling of mitochondrial proteins, first paragraph and Figure 1b. | supports | The study integrated prior evidence and predictions when assigning mitochondrial compartments. Reuse of a previous location in the core list does not establish a new measurement of orientation. |
+| pterin-location-fol1-score | DOI:10.1016/j.cbpa.2018.10.026; Supplementary Data 3, Nucleus, A101–E101. Cutoff at D172–E172. See the legend on Vacuole, A1. | supports | The P53848 row for FOL1 scores 0.6411 against the nucleus cutoff of 0.5411. The score lies above the threshold. The authors flag disagreement with earlier low-throughput evidence. |
+| pterin-location-pho8-recovery | DOI:10.1038/s41467-025-66946-8; Supplementary Data 1, (B) Cytosolic pool estimates, row 333, A–G and M. Compare (A) Protein copy numbers, row 311, A–C. | supports | Pho8 (P11491, YDR481C) had mean cytosolic recovery 0.0567 with standard deviation 0.0096. The remaining fraction was 0.9433. The estimate covers six maps and is assigned to the protein group. |
+| pterin-location-pho8-classifier | DOI:10.1038/s41467-025-66946-8; Supplementary Data 1, (C) SVM predictions, row 2818, A–F. Compare (D) SVMs vs reference database, row 2529, A–H. | supports | The classifier assigns Pho8 (P11491) to vacuole with high confidence. The reference reads vacuole. The reference and classifier agree before the separate recovery estimate is considered. |
+| pterin-location-marker | PMID:41330938; Results, Figure 1b–c. Methods, SVM compartment classification. Supplementary Data 2, (B) Compartment markers, row 1799, A–E. | supports | The study lists P11491 (Pho8, YDR481C) as a vacuole marker. The classifier assigned locations to the profiled proteins, including its training markers. Its agreement with the marker label supplies limited independent evidence. |
+| pterin-location-fol1-ratios | DOI:10.7554/eLife.108181; Primary analysis, row 1259, A–N, Q and AM–AT. | supports | The FOL1 group (P53848) has 11 unique peptides. Values in H, J and L are 1.265, 0.737 and 0.301. They fall on both sides of one. The significance columns are blank. This comparison does not resolve an organelle-specific pool. |
+| pterin-location-grouped | DOI:10.7554/eLife.108181; Primary analysis, row 3047, M–Q and AP–AT. | supports | P11491 appears in both protein identifier columns. The PHO8 row lists 38 unique peptides, names both repressible and soluble alkaline phosphatase and reports one protein group. Its abundance cannot be apportioned between mature forms. |
+| pterin-location-summary-table | DOI:10.7554/eLife.108181; Tabelle1, A1, C2–J2, A9–J9. Compare Primary analysis, H3047, J3047 and L3047. | supports | The summary labels the comparison as vacuolar fraction over total extract of BY4742 spheroplasts. The three Pho8 values are 40.4592, 27.3867 and 34.6438. Their mean is 34.1632 with sample standard deviation 6.5495. The same values occur in the primary analysis. |
+| pterin-location-formulas | DOI:10.7554/eLife.108181; Primary analysis, A1–L1, G3047–L3047 and AN3047. Compare Tabelle1 A1. | supports | The formulas exponentiate the differences A minus B, C minus D and E minus F with base two. The labels put spheroplasts first in each pair. This order is opposite to the heading in the summary. The first pair is labeled Bj and the next two By. |
+| pterin-location-assignment | PMID:41324358; Data availability, PRIDE PXD060102. Sample_list.xlsx A2–E7 and sample_description.sdrf.txt rows 2–7, assay name, data file and purification. Compare Supplementary file 1, Primary analysis A1–F1. | supports | Both deposited files identify 14371, 14392 and 14394 as vacuoles. Their paired samples 14370, 14393 and 14395 are whole-cell preparations. By assay ID the ratios are vacuole over extract. The text labels in columns A–F reverse the fractions. |
+| pterin-location-strain | PMID:41324358; Data availability, PRIDE PXD060102. Sample_list.xlsx B2–B7 and sample_description.sdrf.txt, strain/breed column. Compare Supplementary file 1, Tabelle1 A1. | supports | The deposit identifies the first pair as Bj3505 and the other two as BY4741. The summary worksheet names BY4742. The mean combines the three comparisons and cannot be assigned specifically to BY4742. |
+| pterin-location-results | PMID:41324358; Results, section s2-3, paragraph on mass spectrometry of purified vacuoles. Methods, Quantification of the vacuolar proteome. | supports | The authors report 34-fold enrichment of Pho8 in purified vacuoles relative to whole-cell extract. They compare this marker with Pho91. This is a protein-level comparison. The reported direction agrees with the deposited sample assignments. |
+| pterin-location-fol2-ratios | DOI:10.7554/eLife.108181; Primary analysis, row 869, A–N, Q and AM–AT. | supports | The FOL2 group (P51601) has 15 unique peptides. Values in H, J and L are 1.557, 0.623 and 0.746. They fall on both sides of one. The significance columns are blank. This comparison does not resolve an organelle-specific pool. |
+| pterin-location-training | PMID:30503867; Paragraph par0180, training data. Supplementary data 2, mmc2.xlsx, row 210. | supports | The training set lists YDR481C (Pho8) as a vacuole marker. Neither YGR267C (Fol2) nor YNL256W (Fol1) appears in that set. The Pho8 result reuses known localization information. |
+| pterin-location-fol2-comparison | DOI:10.1038/s41467-025-66946-8; Supplementary Data 1, (E) SVMs vs LOPIT, row 756, A–F. | supports | The comparison assigns Fol2 to vacuole in the Nightingale dataset and to vacuole in this study. The calls refer to protein distributions across fractions. |
+| pterin-location-fol1-comparison | DOI:10.1038/s41467-025-66946-8; Supplementary Data 1, (E) SVMs vs LOPIT, row 455, A–F. | supports | The comparison assigns Fol1 to nucleus in the Nightingale dataset and to mitochondria in this study. The calls refer to protein distributions across fractions. |
+| pterin-location-pho8-score | DOI:10.1016/j.cbpa.2018.10.026; Supplementary Data 3, Vacuole, A4–E4. Cutoff at D70–E70. See the legend on Vacuole, A1. | supports | The P11491 row for PHO8 scores 1.0000 against the vacuole cutoff of 0.3109. The score lies above the threshold. This classification does not identify the form or orientation of Pho8. |
+| pterin-location-pho8-comparison | DOI:10.1038/s41467-025-66946-8; Supplementary Data 1, (E) SVMs vs LOPIT, row 717, A–F. | supports | The comparison assigns Pho8 to vacuole in the Nightingale dataset and to vacuole in this study. The calls refer to protein distributions across fractions. |
+| pterin-location-pho8-depletion | DOI:10.1016/j.celrep.2017.06.014; Table S1, Results - Summary of Study, row 1727, columns A–B, F, H, M and AT–AW. | supports | The sequence for YDR481C matches P11491. Pho8 has a mean log₂ purified to crude mitochondrial ratio of −3.19724 across four replicates and falls in class 4, outside the high-confidence mitochondrial set. Depletion cannot identify a specific vacuolar form. |
+| pterin-location-mitochondrial-ratios | https://pmc-oa-opendata.s3.amazonaws.com/PMC5561175.1/41467_2017_359_MOESM4_ESM.xlsx; Supplementary Data 2, row 715. Mean ratios D–E and individual measurements S, AF, AS, BF, BS, CF, CS and DF. | supports | The two reported ratios for each treatment reproduce the Fol1 means 0.8106 and 4.8492. Four other entries are dashes. The measurements concern membrane association and do not locate the individual catalytic domains. |
+| pterin-location-markers | https://pmc-oa-opendata.s3.amazonaws.com/PMC12672650.1/41467_2025_66946_MOESM5_ESM.xlsx; Supplementary Data 2, (A) reference rows 1167, 2831 and 5287. (B) Compartment markers A1799–E1799. | supports | The reference list assigns Fol2 to cytosol, Fol1 to mitochondria and Pho8 to vacuole. Of these proteins only Pho8 occurs in the compartment marker list. The vacuole label was used for training. |
+| pterin-location-profile-scores | https://pmc-oa-opendata.s3.amazonaws.com/PMC12672650.1/41467_2025_66946_MOESM6_ESM.xlsx; Supplementary Data 3, MC split Q4277, Q944 and Q2220. SVM predictions rows 2818, 2859 and 1431. ReferenceMaps_normalized_data rows 261, 1925 and 2111. | supports | Pho8 and Fol2 have vacuole scores of 0.8633 and 0.7741. Their cytosol fraction estimates are 0.0567 and 0.8378. Fol1 has a mitochondrial score of 0.6145 and cytosolic recovery of 0.6832. These scores concern the six organelle fractions. |
+| pterin-location-map-input | https://pmc-oa-opendata.s3.amazonaws.com/PMC12672650.1/41467_2025_66946_MOESM17_ESM.zip; Supplementary Data 14, Steady State Maps, ProteinGroups_Yeast_Steady_State_Maps.txt rows 416, 2803 and 3102. AnalysedDatasets_Yeast_Steady_State_Maps.json, 0/1 normalized data, keys 297, 2256 and 2496. | supports | The individual Pho8, Fol2 and Fol1 groups have 24, 15 and 32 unique peptides. Within-map normalization of six fraction intensities reproduces 18 reported organelle profiles. The separate, weighted cytosol estimates were checked against the processed tables. |
+| pterin-location-bait | https://pmc-oa-opendata.s3.amazonaws.com/PMC13350749.1/41467_2026_72525_MOESM4_ESM.xlsx; Supplementary Data 2, A–C, row 190. Compare Supplementary Data 1, core set row 219, BC–BD. | supports | The bait list reports two attempts for Fol1. The core table leaves the success field dashed. These entries do not resolve its membrane orientation. |
+| pterin-location-protein-list | https://pmc-oa-opendata.s3.amazonaws.com/PMC13350749.1/41467_2026_72525_MOESM9_ESM.xlsx; Supplementary Data 7, Final from previous sheet, rows 3889, 4735 and 6662, A–J. | supports | The list assigns Fol2 to cytosol, Fol1 to mitochondria and cytosol, and Pho8 to vacuole. These labels provide context for the classification differences. They do not establish where pterins are dephosphorylated. |
+| pterin-location-measured-profiles | https://pmc-oa-opendata.s3.amazonaws.com/PMC6391909.1/mmc1.csv; Supplementary data 1, mmc1.csv, rows 255, 1860 and 2037. Compare the four groups of ten fractions described in the first row. | supports | P11491, P51601 and P53848 have profiles across the forty fraction columns. The measured intensities define the protein groups used for the comparison with the classifier results. |
+| pterin-location-training-set | https://pmc-oa-opendata.s3.amazonaws.com/PMC6391909.1/mmc2.xlsx; Supplementary data 2, Appendix 4.1, marker list, row 210. | supports | YDR481C was a vacuole marker. Neither Fol1 nor Fol2 is listed as a training protein. The distinction matters when assessing the matching vacuole calls for Pho8. |
+| pterin-location-filtered | https://pmc-oa-opendata.s3.amazonaws.com/PMC6391909.1/mmc4.xlsx; Supplementary data 4, Vacuole rows 10 and 50 and Nucleus row 16. Compare the filtered localization column with the Huh column. | supports | The filtered comparison retains the vacuolar assignments for Pho8 and Fol2 and the nuclear assignment for Fol1. The microscopy comparison puts Fol2 in cytoplasm and nucleus and Fol1 in cytoplasm and mitochondria. |
+| pterin-location-assay-list | https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/09/PXD060102/Sample_list.xlsx; PRIDE PXD060102, Sample_list.xlsx, rows 2–7, A–E. | supports | The samples numbered 14371, 14392 and 14394 are vacuoles. The paired IDs 14370, 14393 and 14395 denote whole-cell preparations. The first two samples have Bj3505 names, and the remaining four have BY4741 names. |
+| pterin-location-sample-assignment | https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/09/PXD060102/sample_description.sdrf.txt; PRIDE PXD060102, sample_description.sdrf.txt, rows 2–7. Source name, strain, assay, data file and purification fields. | supports | Each file name, numeric assay, strain and purification label agrees with the sample list. Pairing by assay number resolves the direction of the three ratios despite the reversed text labels in the published worksheet. The summary strain discrepancy persists. |
+| pterin-location-sample-integrity | https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/09/PXD060102/checksum.txt; PRIDE PXD060102, checksum.txt, rows 4–5. | supports | The recorded checksums match the original Sample_list.xlsx and sample_description.sdrf.txt. These records document the mapping of sample IDs. They do not verify the identities of the physical samples. |
+| pterin-assay-strains | PMID:12221287; Materials and Methods, Yeast Strains and Culture Conditions. Compare the Figure 3A and 3B legends. | context_only | The strain list and panel A identify 971/6c as wild type and 971/6a as the fol2:HIS3 mutant. The panel B legend also calls 971/6a wild type. The extract comparison follows the WT and vector labels without assigning the WT bar to a particular isolate. |
+| pterin-assay-rescue | PMID:12221287; Figure 3A, both plates and legend. Results, complementation and retransformation. | supports | With folate supplied, all five sectors show growth. Without it, the wild type and the mutant expressing either full-length plant enzyme grew. The untransformed mutant and the mutant carrying the empty vector did not. The authors also report rescue upon retransformation. |
+| pterin-assay-rate | PMID:12221287; Figure 3B, WT, V, Le, At, Le-N and Le-C bars and legend. Results, activity in desalted extracts. | supports | The WT bar is just above 5 pmol per minute per mg of protein. The full-length tomato and Arabidopsis enzymes gave higher activities in the mutant. The authors detected no activity in the empty-vector control or with either isolated tomato domain. |
+| pterin-assay-gtp | PMID:12221287; Materials and Methods, Protein Extraction and Analysis and GCHI Assays. Figure 3B–C. | supports | The standard assay used 1 mM GTP with enzyme for one hour. The yeast extracts were clarified and desalted. The GTP concentration series in panel C tests the recombinant tomato enzyme. |
+| pterin-assay-hydrolysis | PMID:12221287; Materials and Methods, GCHI Assays, bracketed control after the oxidation protocol. | supports | The authors report hydrolysis of dihydroneopterin triphosphate by phosphatases in yeast extracts during the reaction. They did not identify the enzyme, measure the released phosphate species or resolve the order of cleavage. |
+| pterin-assay-cyclization | PMID:12221287; Materials and Methods, GCHI Assays, control for the alkaline treatment. Results following Figure 3E. | context_only | Triphosphate remaining at the alkaline step can form a cyclic monophosphate that resists phosphatase. The authors used cyclization as a diagnostic for triphosphate. This cyclic product is chemically distinct from a linear 3′-phosphate. |
+| pterin-assay-workup | PMID:12221287; Materials and Methods, GCHI Assays, quench, alkaline phosphatase treatment and fluorescence detection. | supports | The investigators stopped the assay with an acidic iodine solution, then treated the oxidized sample with alkaline phosphatase. They quantified neopterin by fluorescence against a standard. This added phosphatase was part of the analytical procedure. |
+| pterin-assay-spike | PMID:12221287; Materials and Methods, GCHI Assays, recovery correction before the pterin standards. | context_only | The investigators added 7,8-dihydro-D-neopterin 3′-monophosphate before incubation to estimate recovery. They corrected the results for about 50% recovery. This addition does not show that yeast formed the monophosphate. |
+| pterin-assay-wt | PMID:12221287; Figure 3D, N, WT and Le traces. Results, assay product after oxidation and dephosphorylation. | supports | The processed WT and tomato samples gave peaks near the neopterin standard at about seven minutes. The readout does not distinguish the phosphorylation states present before sample processing. |
+| pterin-assay-tomato | PMID:12221287; Figure 3E, T and Le traces and legend. Results, direct product of the plant enzyme. | context_only | After chromatographic separation from endogenous phosphatases, the oxidized tomato enzyme product coeluted with neopterin triphosphate without added phosphatase treatment. This panel has no WT yeast trace. |
+| pterin-assay-neopterin | PMID:17220358; Figure 7, NPt row and upper controls. See the Figure 6 legend for abbreviations and the yeast Results for serial growth. | supports | The fol2 mutant grew when supplied with dihydroneopterin. The oxidized neopterin comparison lacked visible mutant growth, although wild type grew. Folinic acid also supported the mutant. Growth on the supplied dihydro form bypasses the proposed phosphate removals. |
+| pterin-assay-hydroxymethyl | PMID:17220358; Figure 7, PtCH₂OH row. Results, Folate Synthesis from Dihydropterins or PtCH₂OH in Yeast. | supports | Both reduced and oxidized hydroxymethylpterin supported growth of the fol2 mutant. The authors infer reduction of the oxidized compound. These plates do not identify a reductase or measure the substrate bound by the Fol1 kinase. |
+| pterin-assay-conditions | PMID:17220358; Figure 7, yeast growth conditions and replication in the legend. | context_only | The experiment compared four independent mutant clones with wild type after two successive streaks. The medium contained ascorbate and dithiothreitol and the plates were incubated under nitrogen. The endpoint was growth under these reducing conditions. |
+| pterin-assay-formyl | PMID:17220358; Figure 7, PtCHO row, and the last sentences of the yeast Results. | context_only | The reduced aldehyde supported mutant growth. The photographed oxidized aldehyde condition shows no comparable growth. The authors mention occasional growth with the oxidized compound in other experiments. This variability limits inference from a single plate. |
+| pterin-assay-extracts | PMID:12221287; Figure 3A–B, sectors and bars. Compare the genotype list and caption. | supports | The full-length tomato and Arabidopsis constructs support growth without added folate. Their bars are approximately 11 and 21 pmol per minute per mg of protein. The WT control is near 5.5. The values are visual estimates from a plot of means with standard errors for three replicates. They cannot be assigned to equivalent amounts of purified enzyme. |
+| pterin-assay-chromatograms | PMID:12221287; Figure 3D and E, labeled traces, standards and separate time axes. | supports | Panel D compares processed WT, Le and neopterin traces near seven minutes. Panel E compares only Le and the triphosphate standard between two and three minutes. An intact yeast triphosphate peak cannot be read from panel E. |
+| pterin-assay-genotypes | PMID:17220358; Materials and Methods, Escherichia coli and Yeast Strains. Compare the strain list in the 2002 assay paper. | context_only | The later study also lists 971/6c without the disruption and 971/6a with fol2:HIS3. The genotype lists support the growth comparison. They cannot resolve the conflicting WT designation on the earlier extract panel. |
+| pterin-assay-plate | PMID:17220358; Figure 7, upper rescue controls and NPt, MPt, PtCH₂OH, Pte and PtCHO rows. Compare the yeast Results. | supports | The mutant streaks are visible in all five dihydro rows. Among the photographed oxidized compounds, clear mutant growth is confined to the hydroxymethyl row. The WT streaks are visible in the oxidized column throughout. The comparison measures growth and does not identify a transport or reduction enzyme. |
+| pterin-assay-folio | PMID:15169867; Materials and Methods, reagents and aldolase assay. Figure 1 legend and Table 3, yeast rows. | supports | The investigators started the aldolase assay with purchased free dihydroneopterin. Activity was below the detection limit in the fol1 deletion extract and rose with Fol1 overexpression. The scheme suggests Pho8 upstream. The aldolase experiment did not supply the triphosphate to test that suggestion. |
+| pterin-assay-chebi | CHEBI:58762; ChEBI release 255, CHEBI:58762 label, empirical formula and charge. Compare the two linear phosphate edges in the maintained record. | context_only | The linear dianion has formula C9H12N5O7P and charge −2. It cancels with coefficient one on summing the two modeled reactions. The alkaline cyclization control did not identify this intermediate. |
+| pterin-assay-equations | BiGG:iMM904; Zero-based reactions 73 and 1319, metabolites, lower bounds and gene rules. Compare native edges for both GO-CAM hydrolyses. | context_only | The two steps consume two waters and yield one diphosphate, one orthophosphate and one proton along with the free pterin. Reaction PPA consumes a diphosphate and water and yields two orthophosphates and one proton. The sum is identical to AKP1 for every metabolite and charge. This is a stoichiometric comparison. |
+| pterin-assay-rules | BiGG:iMM904; Zero-based reactions 73, 1319 and 1320. Gene rows 338, 648 and 651 and compartment suffixes. | context_only | AKP1 uses YDR481C, PHO8. The cytosolic PPA rule specifies YBR011C, IPP1. PPAm uses mitochondrial metabolites and YMR267W, PPA2. The mitochondrial equation cannot be substituted in the cytosolic balance without specifying transport. |
+| pterin-assay-ipp | PMID:23479727; Pages 13083 and 13085, strain and assay methods, Figure 1A–B and legend. | context_only | YPC3 is a W303-1a derivative with conditional IPP1 expression. The release assay used inorganic diphosphate. The authors subtracted activity remaining with fluoride. Activity decreased on both glucose regimens while the galactose control retained activity. They did not test pterin phosphates. |
+| pterin-assay-timing | PMID:23479727; Pages 13083–13085, Cell Extracts and Enzymatic Assays, Results on Ipp1 depletion, Figure 1B, both square symbols at six hours. | context_only | The text describes undetectable activity at six hours on glucose, but both plotted means are above zero at that time. The legend describes whole lysates and the methods describe fractions enriched for cytosol. The direction of the change is clear. The exact time of activity loss and fraction purity are uncertain. |
+| pho8-study-pep4 | UniProtKB:P07267; #/organism/taxonId, #/genes/0, #/proteinDescription/recommendedName and #/uniProtKBCrossReferences/38. | supports | The reviewed yeast entry maps PEP4 at YPL154C to SGD S000006075 in S288C (taxon 559292). Its recommended protein name is Saccharopepsin. |
+| pho8-study-zrc1 | UniProtKB:P20107; #/organism/taxonId, #/genes/0, #/proteinDescription/recommendedName and #/uniProtKBCrossReferences/22. | supports | The reviewed yeast entry maps ZRC1 at YMR243C to SGD S000004856 in S288C (taxon 559292). Its recommended protein name is Vacuolar zinc transporter ZRC1. |
+| pho8-study-cot1 | UniProtKB:P32798; #/organism/taxonId, #/genes/0, #/proteinDescription/recommendedName and #/uniProtKBCrossReferences/22. | supports | The reviewed yeast entry maps COT1 at YOR316C to SGD S000005843 in S288C (taxon 559292). Its recommended protein name is Vacuolar zinc transporter COT1. |
+| pho8-study-vps4 | UniProtKB:P52917; #/organism/taxonId, #/genes/0, #/proteinDescription/recommendedName and #/uniProtKBCrossReferences/47. | supports | The reviewed yeast entry maps VPS4 at YPR173C to SGD S000006377 in S288C (taxon 559292). Its recommended protein name is Vacuolar protein sorting-associated protein 4. |
+| pho8-study-protease | UniProtKB:P07267; #/comments/0/texts and #/comments/2/subcellularLocations/0. | supports | The reviewed entry places the aspartyl protease Pep4 in the vacuole and describes its role in processing other vacuolar proteases. |
+| pho8-study-zrc-membrane | UniProtKB:P20107; #/comments/3/subcellularLocations/0 and #/comments/0/texts/0. | supports | UniProt places Zrc1 in the vacuole membrane and describes zinc transport into the vacuole. The location carries experimental evidence. The multipass topology is a sequence prediction. |
+| pho8-study-cot-membrane | UniProtKB:P32798; #/comments/3/subcellularLocations/0 and #/comments/0/texts/0. | supports | UniProt places Cot1 in the vacuole membrane and describes zinc transport into the vacuole. The location carries experimental evidence. The multipass topology is a sequence prediction. |
+| pho8-study-sorting | UniProtKB:P52917; #/comments/0/texts/0. | supports | The reviewed yeast record assigns Vps4 a role in multivesicular body sorting and transport from the prevacuolar compartment. |
+| pho8-study-strains | PMID:19298366; Experimental Procedures, yeast strains. Compare Figures 1, 2, 6 and 7. | context_only | WQY11 carries the pep4 disruption in CM100. CM102 and CM103 are the respective zrc1 and cot1 single mutants in that background. CM137 carries both disruptions. |
+| pho8-study-precursor | PMID:19298366; Results on Pho8 turnover, Figure 2A–C. Compare Figure 1A. | supports | After shutting off expression, Pho8 signal declined faster at low zinc. In pep4 cells, the authors detected only precursor, with little change across zinc levels. They note that several proteases depend on Pep4 for maturation. |
+| pho8-study-pellet | PMID:2676517; Figure 3, p. 2243, and Figures 5–6, pp. 2244–2245. | supports | Mature Pho8 in SEY2101 and precursor in the pep4 derivative both partitioned into the membrane pellet. The mature form retained its N terminus. The authors inferred processing at the C terminus. |
+| pho8-study-bypass | PMID:19298366; Results and Figure 8A–B, full-length Pho8 and Pho8ΔC22. The two plots in B have different scales. | supports | Deleting the 22 C-terminal residues removed the inhibitory segment. The shortened protein gave zinc-responsive phosphatase activity in pep4 cells, where the full-length construct gave little activity. The pep4 signal for the shortened protein remained below that in wild type. |
+| pho8-study-truncated | PMID:19298366; Figure 8C, pPHO8-ΔC22. Compare Figure 6A. | supports | The C-terminal deletion retained a strong response to zinc. In zinc-replete cells loss of both Zrc1 and Cot1 still reduced the activity of this construct. Loss of Msc2 and Zrg17 together had little effect in cells retaining Zrc1 and Cot1. |
+| pho8-study-pair | PMID:19298366; Results and Figure 6A–B, pGAL1-PHO8. Compare the single, double and quadruple mutants. | supports | With ample zinc, either single mutant retained near-control activity. The authors report about 30% of control activity in the zrc1 cot1 double mutant. Additional loss of Msc2 and Zrg17 did not eliminate the residual activity. |
+| pho8-study-normalized | PMID:19298366; Figure 7A–C, expression adjustment and normalization to m1 plus m2. | supports | Under zinc-replete conditions, the double mutant showed lower activity than wild type after adjustment for mature Pho8. Zinc plus pyrithione raised normalized activity toward the wild-type value. The analysis combined both mature forms. |
+| pho8-study-nterm | PMID:19298366; Figure 9A–C and E, Pho8ΔN60 and Pho8ΔN60ΔC22. | supports | The ΔN60 reporter retains the C-terminal inhibitory region. With zinc and nitrogen present, the construct lacking both termini showed more activity than ΔN60. The authors could not resolve a processed ΔN60 band on the blot after nitrogen withdrawal. |
+| pho8-study-withdrawal | PMID:19298366; Figure 9C–D and Results on cytosolic Pho8ΔN60ΔC22. | supports | The doubly truncated reporter had appreciable initial activity in both backgrounds in panel D. Nitrogen withdrawal increased activity in wild type. The zrc1 cot1 mutant lacked this increase. The test did not identify the active compartment of each molecule. |
+| pho8-study-reporter | PMID:19298366; Experimental Procedures, alkaline phosphatase activity assay. Compare Figures 6–9. | context_only | The alkaline phosphatase readout used p-nitrophenyl phosphate in permeabilized cells. It does not measure dephosphorylation of a pterin or zinc occupancy of either mature form. |
+| pho8-study-total | PMID:10856230; Figure 8A (cdd305f8), CM100–107, ZRT3-positive and zrt3 backgrounds. | supports | Atomic absorption measurements showed less cell-associated zinc in each single mutant and the lowest amounts with both ZRC1 and COT1 disrupted. The additional accumulation seen on loss of ZRT3 largely disappeared in the double transporter mutant. |
+| pho8-study-vesicles | PMID:12161436; #/resultList/result/0/abstractText, vacuolar membrane vesicles. | supports | The authors measured a ZRC1-dependent zinc transport activity in yeast vacuolar membrane vesicles. They also measured residual transport independent of both Zrc1 and Cot1. The vesicle assay does not assign this residual component to Cot1. |
+| pho8-study-storage | PMID:17526722; #/resultList/result/0/abstractText, fractionation and X-ray microanalysis. | supports | The authors report a joint requirement for Zrc1 and Cot1 in vacuolar zinc uptake during steady growth. Other transporters contributed when cells received zinc after zinc limitation. |
+| pho8-study-endogenous | PMID:25902403; Materials and methods, yeast strains and Pho8 assays. Compare Figure 5B–C. | supports | The study used the SEY6210 background for Figure 5. The fluorigenic assay measured endogenous soluble Pho8. The authors separately assayed an engineered Pho8Δ60 reporter in strains from a different background. |
+| pho8-study-mutants | DOI:10.7554/eLife.07736.023; Blatt1, A4–B16 and A40–B40. Compare the strain exceptions in the article methods. | context_only | MBY3 and MBY4 carry vps4 disruptions in SEY6210 and SEY6210.1, respectively. TVY614 carries pep4, prc1 and prb1 disruptions in SEY6210. Rows 15–16 list the separate PHO8Δ60 reporter strains. The table alone does not assign a single vps4 isolate to each panel. |
+| pho8-study-triple | PMID:25902403; Figure 5B, lane 1, and Figure 5C, left group. | supports | The pep4 prb1 prc1 triple mutant retained precursor. The authors detected neither maturation nor soluble activity. This comparison removes three peptidases together. |
+| pho8-study-processing | PMID:25902403; Figure 5B, lanes 2–5, and Results on the production of soluble Pho8. | supports | Cells lacking Vps4 still formed mature membrane Pho8. During starvation the soluble band increased much less than in wild type. The authors attribute release of soluble Pho8 to a second, unidentified proteolytic activity in the vacuole. |
+| pho8-study-activity | PMID:25902403; Figure 5C, rich medium and three hours of starvation. Compare the atg8 and atg5 controls. | supports | Within three hours, soluble Pho8 activity rose at least fivefold in wild type and roughly twofold from a lower baseline in the vps4 mutant. Both autophagy mutants retained an early increase. The values are relative activities, with four replicates. |
+| pho8-study-sorting-control | PMID:25902403; Figure 5D and legend, Figure 5 supplement 1C and Results on Vps10 overexpression. | context_only | Extra Vps10 raised soluble Pho8 activity in vps4 cells to about 80% of the control in rich medium. A large deficit remained after three hours of starvation. The control in panels D and E carried a multicopy VPS10 plasmid in a vps10 deletion strain. |
+| pho8-study-tagged | PMID:25902403; Figure 5E, Pep4-GFP and FM4-64, rich medium and four hours of starvation. See also Results on hydrolase sorting. | supports | Pep4-GFP signal occupied the vacuole lumen in the control. In vps4 cells the authors detected the fusion in both the vacuole lumen and class E compartments. Delivery to the vacuole persisted. |
+| pho8-study-pho8-ratio | DOI:10.7554/eLife.07736.019; Sheet1, A1–H4 and A2496–H2496. Compare Figure 5A. | context_only | The PHO8 row (YDR481C) reports normalized log2 starvation-to-rich ratios of 0.683483 in wild type and 0.163591 in vps4 cells. The row lists five and four unique peptides, respectively. Neither significance column is marked. These measurements pool Pho8 forms. |
+| pho8-study-pep4-ratio | DOI:10.7554/eLife.07736.019; Sheet1, A1–H4 and A2563–H2563. Compare Figure 5A. | context_only | The PEP4 row (YPL154C) gives normalized log2 starvation-to-rich ratios of 0.962266 in wild type and 0.370322 in vps4 cells, with 14 and 11 unique peptides. Only the wild-type change is marked significant. The flags concern changes within each genotype. |
+| pho8-check-precursor | https://cdn.ncbi.nlm.nih.gov/pmc/blobs/9473/2741694/d68521af809e/nihms141593f2.jpg; PMID:19298366, Figure 2A–C. Compare the three Pho8 bands with the Pgk1 loading control. | context_only | The pep4 lanes retain one upper band across zinc conditions. The chase and the steady-state comparison test different effects. Loss of the precursor band can reflect maturation as well as degradation. |
+| pho8-check-double | https://cdn.ncbi.nlm.nih.gov/pmc/blobs/9473/2741694/883ee89d0b5e/nihms141593f6.jpg; PMID:19298366, Figure 6A and B. The panels compare activity in the indicated genotypes. | context_only | The high-zinc bars for the single mutants lie close to wild type. The double and quadruple mutants retain measurable activity across the upper range. The panel gives no evidence of direct binding between a transporter and Pho8. |
+| pho8-check-tail | https://cdn.ncbi.nlm.nih.gov/pmc/blobs/9473/2741694/2dde1260e143/nihms141593f8.jpg; PMID:19298366, Figure 8A–C. Compare the scales in panel B and the transporter pairs in C. | context_only | The pep4 axis in B runs to 50 and the wild-type axis to 250. Removing the tail permits zinc-responsive activity in pep4 cells without restoring the wild-type magnitude. The transmembrane region remains in this construct. |
+| pho8-check-cells | https://cdn.ncbi.nlm.nih.gov/pmc/blobs/a5e9/203372/8a3e2eb3fca6/cdd305f8.jpg; PMID:10856230, Figure 8A and B. Compare the two ZRT3 backgrounds. | context_only | Panel A measures zinc per cell number. In each ZRT3 background the double mutant has less cell-associated zinc than either single mutant. Panel B measures a transcriptional response. Neither reports occupancy of Pho8. |
+| pho8-check-soluble | https://pmc-oa-opendata.s3.amazonaws.com/PMC4424281.1/elife07736f005.jpg; PMID:25902403, Figure 5B–E. Compare bands p, m and s with the three time points in panel C. | context_only | The mutant retains the mature membrane band while wild type accumulates a strong soluble band. The plot puts wild type in rich medium at one. The fold changes compare each genotype with its own baseline. The Pep4 fusion images at four hours are separate from the three-hour protein comparison. |
+| pho8-check-control | https://pmc-oa-opendata.s3.amazonaws.com/PMC4424281.1/elife07736fs005.jpg; PMID:25902403, Figure 5 supplement 1A–C, particularly the Pho8 series in C. | context_only | The authors distinguish precursor, mature and soluble Pho8 on the blot. The Vps10 comparison also examines other hydrolases. The sorting reporter in B uses a Prc1 signal and cannot itself localize Pho8. |
+| pho8-check-ionophore | PMID:19298366; Figure 7B–C, paired blots and activities after expression adjustment. | context_only | The high-zinc bar for the double mutant is still lower after normalization. The ionophore narrows that difference. This does not separate m1 from m2 or measure metal on either form. |
+| pho8-check-cytosol | PMID:19298366; Figure 9A–E, including time zero in D and the mobility controls in E. | context_only | The double transporter mutant starts above wild type in panel D. The distinguishing observation is the increase after nitrogen withdrawal in wild type. The reporter lacks 60 N-terminal and 22 C-terminal residues. No identity with a native soluble form follows. |
+| pho8-check-balances | BiGG:iMM904; Reactions 73, 1319 and 1320, genes 338, 648 and 651. Compare the charged molecules with the two GO-CAM balances. | context_only | The net AKP1 balance equals the sum of the two model hydrolyses plus cytosolic diphosphate hydrolysis. Only AKP1 lists PHO8. The other two gene rules identify IPP1 and PPA2. This algebra does not identify a pterin substrate of any of the three proteins. |
+| pho8-check-extract | PMID:12221287; GCHI assay methods, endogenous hydrolysis and added alkaline phosphatase. Compare the yeast extract assay with the isolated plant protein. | context_only | The yeast extract observation can accommodate multiple enzymes. The added phosphatase acted after oxidation. None of the zinc, sorting or cleavage comparisons identifies the enzyme acting on the original yeast product. |
+| pho8-model-split | BiGG:iMM904; #/reactions/397 and #/reactions/396, metabolites, lower and upper bounds and BioCyc cross-references. | context_only | The reconstruction includes a two-step route alongside AKP1. DNTPPA produces the monophosphate and diphosphate. DNMPPA consumes the monophosphate and yields free dihydroneopterin and orthophosphate. Both balances match the corresponding GO-CAM hydrolyses. |
+| pho8-model-intermediate | BiGG:iMM904; #/metabolites/412 and the dhpmp_c coefficients in reactions 397 and 396. | context_only | The shared model species is cytosolic dhpmp_c, with formula C9H12N5O7P and charge −2. The list of cross-references includes CHEBI:58762. Agreement of the formula and charge cannot establish the intermediate in a yeast cell. |
+| pho8-model-rules | BiGG:iMM904; #/reactions/397/gene_reaction_rule, #/reactions/396/gene_reaction_rule, #/genes/126 and #/reactions/73. | context_only | DNTPPA has a blank gene rule. DNMPPA lists YDL100C, named GET3 with synonym ARR4 and SGD identifier S000002258. The separate AKP1 rule assigns YDR481C. These are reconstruction choices. They do not name the two anonymous GO-CAM protein instances. |
+| pho8-model-identity | UniProtKB:Q12154; Reviewed entry 212, #/genes/0, #/organism/taxonId, #/uniProtKBCrossReferences/45 and #/comments/0. | context_only | Q12154 maps GET3, also named ARR4, to YDL100C and SGD S000002258 in S288C. The entry describes an ATPase involved in delivering tail-anchored proteins to the endoplasmic reticulum. |
+| pho8-model-substrate | PMID:23610396; PMC3651441, final paragraph of the Introduction, Results on Figures 2 and 5 and ATPase assay methods. | context_only | The authors measured hydrolysis of ATP by yeast Get3, including a comparison with the Get3–Sbh1 complex. The radiolabeled substrate was ATP. These measurements cannot establish or exclude hydrolysis of dihydroneopterin monophosphate. |
+| fol2-separate | BiGG:iND750 https://bigg.ucsd.edu/static/models/iND750.json; BiGG iND750 JSON, #/reactions/665 and #/reactions/664, metabolites, bounds and gene_reaction_rule. | supports | The cytosolic DNTPPA equation releases diphosphate and the monophosphate intermediate. Its gene rule is empty. DNMPPA consumes the monophosphate, releasing orthophosphate and free dihydroneopterin. Only DNMPPA lists YDL100C. |
+| fol2-gene | BiGG:iND750 https://bigg.ucsd.edu/static/models/iND750.json; BiGG iND750 JSON, #/genes/239 and #/metabolites/658. Compare #/reactions/664. | supports | The model names YDL100C as GET3 with synonym ARR4 and SGD identifier S000002258. The DNMPPA substrate dhpmp_c has formula C9H12N5O7P and includes a cross-reference to CHEBI:58762. These annotations do not establish a substrate of the yeast protein. |
+| fol2-net | BiGG:iND750 https://bigg.ucsd.edu/static/models/iND750.json; BiGG iND750 JSON, #/reactions/487 and #/genes/241. Compare #/reactions/664 and #/reactions/665. | supports | AKP1 consumes the triphosphate and three waters, producing free dihydroneopterin, three orthophosphates and two protons. It names YDR481C, or PHO8. The two separate reactions give this balance only after adding hydrolysis of the released diphosphate. |
+| fol2-double-mutant | PMID:41091082 https://pmc.ncbi.nlm.nih.gov/articles/PMC12687453/; Vashist et al., p. 1609, Figure 1B and Results directly below the panel. Tetrad methods on p. 1621. | supports | On medium containing folinic acid, W303 spores lacking FOL2 alone formed smaller colonies than wild type. Spores also lacking OPT1 showed no visible growth on day three. The authors report tiny colonies on day six. |
+| fol2-tetrads | DOI:10.1042/BCJ20253359 https://pmc-oa-opendata.s3.amazonaws.com/PMC12687453.1/bcj-482-21-BCJ20253359-s001.docx; Supplementary Table S3, the W303 diploid row. Table S6, strains ABC6515 and ABC6516. | supports | The W303 cross yielded 32 tetrads. Six were parental ditypes, 20 were tetratypes and six were nonparental ditypes. The table counts genotype classes. The three examples in Figure 1B do not provide a quantitative estimate of colony size for all spores. |
+| fol2-complement | PMID:41091082 https://pmc.ncbi.nlm.nih.gov/articles/PMC12687453/; Printed p. 1611, Figure 3C and preceding Results paragraph. Compare A and B. | supports | The BY4742 fol2 deletion strain carrying TEF-OPT1 grew better than the vector control on supplied folinic acid, methyltetrahydrofolate and folic acid. The authors could not measure folic acid uptake directly because of its low solubility. |
+| fol2-intracellular | PMID:41091082 https://pmc.ncbi.nlm.nih.gov/articles/PMC12687453/; Printed p. 1611, Figure 3A and B, legend, Results on pp. 1610–1611 and Transport experiments on p. 1622. | context_only | In opt1 deletion cells given folinic acid, the five-minute peak area for intracellular folinic acid was about 40,000 cpm with TEF-OPT1 and 4,000 cpm with empty vector. These are estimates from the plotted means. This comparison used a different strain from the fol2 growth assay. |
+| fol2-direction | BiGG:iND750 https://bigg.ucsd.edu/static/models/iND750.json; BiGG iND750 JSON, #/reactions/665 and #/reactions/664, annotation/rhea, metabolites and lower_bound. | supports | Both reaction entries cross-reference both directions in Rhea. The signed coefficients and zero lower bounds select triphosphate hydrolysis as in RHEA:25303 and monophosphate hydrolysis as in RHEA:25308. The latter runs opposite to the master equation. |
+| fol2-product | BiGG:iMM904 https://bigg.ucsd.edu/static/models/iMM904.json; BiGG iMM904 JSON, #/reactions/397/metabolites and #/reactions/396/metabolites. Compare #/metabolites/412. | supports | The coefficient of dhpmp_c is +1 in DNTPPA and −1 in DNMPPA. The other phosphorus product of DNTPPA is ppi_c. DNMPPA releases pi_c. No coefficient here distinguishes one bifunctional phosphatase from two enzymes. |
+| fol2-compartment | BiGG:iND750 https://bigg.ucsd.edu/static/models/iND750.json; BiGG iND750 JSON, #/compartments/c, #/metabolites/417, 658 and 412 and #/reactions/665, 664 and 487. | supports | The model assigns the triphosphate, monophosphate and free dihydroneopterin to the cytosol. All participants in DNTPPA, DNMPPA and AKP1 use that compartment. The model assignments do not locate the hydrolytic activity measured in yeast extracts. |
+| fol2-ions | DOI:10.1042/BCJ20253359 https://pmc-oa-opendata.s3.amazonaws.com/PMC12687453.1/bcj-482-21-BCJ20253359-s001.docx; Supplementary Table S4, metabolite rows and Q1/Q3 columns. | context_only | The table assigns distinct parent and product ions to folinic acid and methyltetrahydrofolate. It includes a folic acid transition. Listing that transition does not show uptake of folic acid in the cells used for Figure 3. |
+| fol2-screen | DOI:10.1042/BCJ20253359 https://pmc-oa-opendata.s3.amazonaws.com/PMC12687453.1/bcj-482-21-BCJ20253359-s001.docx; Supplementary Table 1, data rows 27, 76 and 80. Table S6, ABC1530, ABC6349, ABC6363 and ABC1481. | context_only | The 80 rows list 79 distinct systematic identifiers. MMP1 occurs twice as YLL061W. Both entries correspond to parental strain ABC1530 and the two derived strains have different numbers. The sole OPT1 entry lists YJL212C. The rows cannot establish 80 distinct loci. |
+| fol2-frequencies | DOI:10.1042/BCJ20253359 https://pmc-oa-opendata.s3.amazonaws.com/PMC12687453.1/bcj-482-21-BCJ20253359-s001.docx; Supplementary Table 2, both BY4741 rows. Compare Figure S1 caption and p. 1608 of the main article. | context_only | Among the colonies examined, 17 of 21 in wild type and none of 68 in the opt1 deletion showed folate auxotrophy. The wild-type fraction is about 81% from the counts. The table prints about 85%. The comparison scores a growth phenotype and leaves integration sites unverified. |
+| fol2-alleles | DOI:10.1042/BCJ20253359 https://pmc-oa-opendata.s3.amazonaws.com/PMC12687453.1/bcj-482-21-BCJ20253359-s001.docx; Supplementary Table S6, ABC6480, ABC1481, ABC6515 and ABC6516. Table S8, first row and mutants beginning with pA179G. | context_only | The strain list separates the BY4742 fol2 deletion, the BY4741 YJL212C deletion and the W303 cross. The mutant plasmids specify a His-Hgt1-HA construct. The labels in Figure 3 do not resolve the tag on the tested TEF-OPT1 plasmid. |
+| fol2-separate-assays | PMID:41091082 https://pmc.ncbi.nlm.nih.gov/articles/PMC12687453/; Figures 1B and 3A–C, substrate names and strain backgrounds. | context_only | Folinic acid supports a route around the FOL2 requirement. These assays do not measure uptake of dihydroneopterin, removal of phosphate from its triphosphate or the supply of endogenous substrate to Fol1. |
+| fol1-transfer-entry | BiGG:DHNPTtm https://bigg.ucsd.edu/api/v2/universal/reactions/DHNPTtm; Universal reaction DHNPTtm, bigg_id, models_containing_reaction, metabolites and reaction_string. | supports | BiGG lists iND750 and iMM904 for S. cerevisiae S288C. The two terms are one dihydroneopterin in c and one in m with opposite signs. The equation contains neither a second solute nor an energy donor. |
+| fol1-transfer-nd | BiGG:iND750 https://bigg.ucsd.edu/static/models/iND750.json; iND750 JSON, reactions[646], compartments.c and compartments.m, metabolites[412] and [612]. | supports | DHNPTtm takes one dhnpt_c from the cytosol and gives one dhnpt_m in mitochondria in the written direction. Both have formula C9H13N5O4. Bounds of −999999 and 999999 allow reverse flow. The gene rule is empty. |
+| fol1-transfer-mm | BiGG:iMM904 https://bigg.ucsd.edu/static/models/iMM904.json; iMM904 JSON, reactions[367], compartments.c and compartments.m, metabolites[407] and [408]. | supports | The signed terms for DHNPTtm are −1 dhnpt_c and +1 dhnpt_m. Both are neutral with the same formula. The bounds extend from −999999 to 999999. The model leaves the gene rule empty. |
+| fol1-transfer-species | DOI:10.5281/zenodo.14210050 https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.0.2/model/yeast-GEM.xml; SBML listOfSpecies, s_0343 and s_0344, compartment, fbc chemicalFormula and charge, and ChEBI links. See listOfCompartments, c and m. | supports | The cytoplasmic and mitochondrial species both map to 7,8-dihydroneopterin (CHEBI:17001), with formula C9H13N5O4 and charge zero. Phosphorylated forms have separate identifiers. |
+| fol1-transfer-exchange | DOI:10.5281/zenodo.14210050 https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.0.2/model/yeast-GEM.xml; SBML r_1738, notes, annotation, reactant, product and flux bounds. See parameters FB1N1000 and FB5N1000. | supports | The reversible reaction links s_0343 to s_0344 at unit stoichiometry and cites BiGG DHNPTtm. The flux bounds are −1000 and 1000. The confidence level is 0 and the reaction lacks a gene product association. |
+| fol1-transfer-method | PMID:39134886 https://pmc.ncbi.nlm.nih.gov/articles/PMC11450192/; Methods, Curation of transporter annotations. Discussion, paragraph beginning “From a mathematical perspective”. | context_only | The authors used TCDB, SGD, UniProt and KEGG for transporter curation. They explain why feasible model fluxes can differ from biological fluxes. The methods supply no substrate uptake measurement for DHNPTtm. |
+| fol1-transfer-branch | DOI:10.5281/zenodo.14210050 https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.0.2/model/yeast-GEM.xml; SBML r_1744 and r_0348, notes, gene product associations and the species s_0346, s_0345 and s_0343. | supports | The model releases diphosphate from the triphosphate in r_1744. This reaction has confidence 0 and no gene rule. The monophosphate s_0345 supplies r_0348, which assigns YDL100C to release of phosphate and free s_0343 in c. |
+| fol1-transfer-net | DOI:10.5281/zenodo.14210050 https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.0.2/model/yeast-GEM.xml; SBML r_0188, fbc gene product association and lists of reactants and products. Compare r_0348 and r_1738. | supports | The model assigns YDR481C to the conversion of s_0346 and three waters to s_0343, two protons and three phosphates in c. Its product enters the same modeled pool as the product of r_0348. |
+| fol1-transfer-mono | BiGG:iMM904 https://bigg.ucsd.edu/static/models/iMM904.json; iMM904 JSON, reactions[396], [367] and [366], metabolites and lower_bound. | supports | DNMPPA produces one dhnpt_c. The forward direction of DHNPTtm converts that pool to dhnpt_m, which DHNPAm consumes. The phosphatase and aldolase have zero lower bounds. Only the transport reaction in this sequence is reversible. |
+| fol1-transfer-akp | BiGG:iND750 https://bigg.ucsd.edu/static/models/iND750.json; iND750 JSON, reactions[487], [646] and [645], metabolites and gene_reaction_rule. | supports | AKP1 with gene rule YDR481C releases dhnpt_c. The forward direction of the unassigned DHNPTtm supplies dhnpt_m to DHNPAm with gene rule YNL256W. This route requires access to substrate on the cytosolic side. |
+| fol1-transfer-balance | DOI:10.5281/zenodo.14210050 https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.0.2/model/yeast-GEM.xml; SBML listOfReactions, all species references to s_0343 and s_0344 in r_0188, r_0348, r_1738 and r_0347. | supports | The only sources of s_0343 outside the exchange are r_0188 and r_0348. The only other reaction using s_0344 is forward aldolase r_0347. At steady state the model therefore requires net import equal to the aldolase flux if that flux is positive. |
+| fol1-transfer-ald | DOI:10.5281/zenodo.14210050 https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.0.2/model/yeast-GEM.xml; SBML r_0347, YNL256W, reactant s_0344 and products s_0148 and s_0777. Compare r_1738. | supports | The mitochondrial aldolase assigned to FOL1 uses free 7,8-dihydroneopterin and produces a hydroxymethylpterin and glycolaldehyde. Its only substrate is the mitochondrial species on the product side of the written transport equation. |
+| fol1-transfer-kin | DOI:10.5281/zenodo.14210050 https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.0.2/model/yeast-GEM.xml; SBML r_0017 and r_0347, gene product YNL256W and metabolites s_0148, s_0437, s_0006 and s_0424. | supports | The model places the kinase in mitochondria with the aldolase. It takes s_0148 and ATP and produces the activated pterin, AMP and a proton. The model uses the 4-ol form of the intermediate (CHEBI:17083). |
+| fol1-transfer-aldold | BiGG:iND750 https://bigg.ucsd.edu/static/models/iND750.json; iND750 JSON, reactions[645] and [942], metabolites and gene_reaction_rule. | supports | The model assigns DHNPAm and HPPKm to YNL256W. Both use the mitochondrial pool 2ahhmp_m. DHNPAm also releases h_m. This proton term is specific to the model comparison. |
+| fol1-transfer-kinold | BiGG:iMM904 https://bigg.ucsd.edu/static/models/iMM904.json; iMM904 JSON, reactions[366] and [930], gene_reaction_rule and metabolites. | supports | DHNPAm produces 2ahhmp_m. HPPKm consumes this intermediate and atp_m and releases 2ahhmd_m, amp_m and h_m. Both reactions carry YNL256W. The common compartment is m. |
+| fol1-transfer-synth | DOI:10.5281/zenodo.14210050 https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.0.2/model/yeast-GEM.xml; SBML r_0017, r_0351 and r_0350, lists of reactants and products and annotations on s_0006 and s_0148. | supports | The activated product s_0006 (CHEBI:57602) enters r_0351 with aminobenzoate, releasing diphosphate. The separate entry r_0350 uses unactivated s_0148 with aminobenzoate and releases water. All three reactions carry YNL256W. |
+| fol1-transfer-later | PMID:15169867 https://pmc.ncbi.nlm.nih.gov/articles/PMC491839/; Discussion, paragraph beginning “What are the implications” on the localization of Fol1p. Compare Figure 1 and Table 3. | context_only | The authors speculate about movement of dihydropteroate or folate derivatives after the Fol1 reactions. Their proposal concerns downstream compounds. The extract activities do not measure mitochondrial uptake of the free aldolase substrate. |
+| fol1-transfer-release | yeast912 https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.1.2/model/yeast-GEM.xml; Yeast-GEM v9.1.2 SBML, R_r_0017, 0188, 0347, 0348, 0350, 0351, 0524, 1738 and 1744. Compare the same nine reactions in v9.0.2. | context_only | The two releases agree on all nine sets of signed species, flux bounds, reversibility and gene rules after accounting for SBML identifier prefixes. R_r_1738 still has confidence 0 and no gene assignment. The releases share model history. |
+| pterin-route-pool | PMID:14576278 https://pmc.ncbi.nlm.nih.gov/articles/PMC263752/; PMC263752, Results on Figure 1C and the combined list in Table 1. | context_only | The authors combined several separation methods, including analyses of material released with salt or trypsin. Their list of 750 proteins does not specify the contributing fractions for each identification. |
+| pterin-route-sickrow | DOI:10.1073/pnas.2135385100 https://sgd-prod-upload.s3.amazonaws.com:443/S000251698/14576278.zip; Supplementary Table 1, row 167 counting the header. Compare row 647. | supports | YNL256w (FOL1) has 17.6% sequence coverage and a predicted mass of 97,675 Da. The mention of FOL2 in the description at row 647 concerns the region next to YGR266w. It is not an identification of Fol2. |
+| pterin-route-lc | PMID:16823961 https://sgd-prod-upload.s3.amazonaws.com:443/S000253824/16823961.zip; Tables 2, 5 and 6, PDF pp. 28, 44, 47 and 64. The column headers on p. 44 apply to the continuation on p. 47. | supports | YNL256w appears in the last column of Table 5, for proteins identified only by two-dimensional liquid chromatography. The tables list 93,119 Da and two predicted transmembrane domains. They do not establish membrane insertion or the position of active sites. |
+| pterin-route-cross | PMID:16407407 https://sgd-prod-upload.s3.amazonaws.com:443/S000253292/16407407.zip; Table3.pdf, headings on p. 1 and YNL256w on p. 13. | context_only | The YNL256w row marks the earlier Sickmann survey. The outer membrane column is blank. This comparison supplies no additional detection of Fol1 in the outer membrane. |
+| pterin-route-sequence | UniProtKB:P53848 https://rest.uniprot.org/uniprotkb/P53848.json; Reviewed Fol1 entry, sequence.length, sequence.molWeight and sequence.value. Compare the X96722.1 translation CAA65488.1. | context_only | The present 824-residue sequence has a calculated mass of 93,120 Da. The last 824 residues of the historical 864-residue translation match it exactly. The mass columns in the two proteomic lists cannot determine which amino terminus was present. |
+| pterin-route-strain | PMID:31323700 https://doi.org/10.1111/febs.15007; Table 2 on p. 339, RJY5323. Figure 5A and B, p. 334, lane 3. Methods on chromosomal tagging. | supports | RJY5323 carries FOL2 tagged at the C terminus with mCherry and the GFP-Sec63 plasmid pJK59. The immunoblot shows an anti-mCherry band in the Fol2 lane. The images concern this fusion. |
+| pterin-route-image | PMID:31323700 https://doi.org/10.1111/febs.15007; Results on p. 333, Figure 5D on p. 334 and discussion on p. 337. | supports | Fluorescence from Fol2-mCherry was enriched in the nucleus. The authors also detected a weaker cytoplasmic signal. GFP-Sec63 outlines the nuclear envelope and labels the continuous endoplasmic reticulum. |
+| pterin-route-proximity | PMID:31323700 https://doi.org/10.1111/febs.15007; Figures 3 and 4, Table 2 strains RJY5156, RJY5157 and RJY5158, and discussion of the matrix cutoff. | context_only | Separate experiments used a matrix reporter or an APEX2 fusion to histone Htb1. Cytosolic labeling served as a comparison. The matrix filter missed seven positive controls. Proximity to the histone reporter does not demonstrate chromatin binding. |
+| pterin-route-frac2 | DOI:10.1111/febs.15007 https://sgd-prod-upload.s3.amazonaws.com:443/S000276061/31323700.zip; Table S1, proteins_R11R12R13R14, row 1580, columns A–I. Table S2, proteinGroups_R16_APEX_mito, row 254, columns A–F and AC. | context_only | The Fol2 group P51601 has six Htb1 and seven cytosolic peptides in R11 and R12. R13 and R14 list zero. The separate R16 group has six peptides and fails the matrix cutoff. These counts do not measure the relative sizes of the pools. |
+| pterin-route-nuc2 | DOI:10.1111/febs.15007 https://sgd-prod-upload.s3.amazonaws.com:443/S000276061/31323700.zip; Table S2, proteinGroups_R18_APEX_chrom, row 2, columns A–J and Z. | context_only | The FOL2 group P51601 passed the chromatin filter with log₂ heavy to light and heavy to medium ratios of 5.802 and 2.321. The table classifies it as a positive control. This is a proximity measurement with a different reporter from Fol2-mCherry. |
+| pterin-route-frac1 | DOI:10.1111/febs.15007 https://sgd-prod-upload.s3.amazonaws.com:443/S000276061/31323700.zip; Table S1, proteins_R11R12R13R14, row 1730, columns A–I and L–O. Table S2, proteinGroups_R16_APEX_mito, 1,444 data rows. | context_only | The FOL1 group P53848 has two peptides with 2.9% coverage in the cytosolic R12 sample and zero in R11, R13 and R14. No R16 group lists P53848. These differences limit the comparison between the cytosol and matrix. |
+| pterin-route-nuc1 | DOI:10.1111/febs.15007 https://sgd-prod-upload.s3.amazonaws.com:443/S000276061/31323700.zip; Table S2, proteinGroups_R18_APEX_chrom, row 366, columns A–D and Z. Compare row 2. | context_only | The Fol1 group repeats P53848 three times and falls below the histone proximity cutoff. The Fol2 group passes. The Fol1 result does not exclude a nuclear pool. |
+| pterin-route-pho | DOI:10.1111/febs.15007 https://sgd-prod-upload.s3.amazonaws.com:443/S000276061/31323700.zip; Table S1, proteins_R11R12R13R14, row 242, columns A–I. Table S2, proteinGroups_R18_APEX_chrom, row 1407, columns A–J and Z. | context_only | Pho8 (P11491) has one peptide in R11 and three in R12. Its R18 group lacks numeric ratios. The presence of Pho8 and Fol2 in the same labeling lists does not show that Fol2 product reaches the active site of Pho8. |
+| pterin-route-ind | BiGG:iND750 https://bigg.ucsd.edu/static/models/iND750.json; BiGG JSON, reactions[645], [653], [785] and [942] (zero-based). Inspect all occurrences of 2ahhmp_m and 2ahhmd_m. | supports | DHNPAm supplies 2ahhmp_m to either HPPKm or DHPSm. HPPKm uses ATP to make 2ahhmd_m. Only FOLD3m consumes that diphosphate. DHPSm combines the unactivated intermediate with 4abz_m and releases water. All four reactions have the YNL256W gene rule. |
+| pterin-route-imm | BiGG:iMM904 https://bigg.ucsd.edu/static/models/iMM904.json; BiGG JSON, reactions[366], [377], [930] and [978] (zero-based), bounds and coefficients. | supports | The four YNL256W reactions run forward in the model. DHPSm and FOLD3m both consume 4abz_m and produce dhpt_m. DHPSm takes the free product of DHNPAm, whereas FOLD3m takes the diphosphate from HPPKm and releases ppi_m. |
+| pterin-route-net | BiGG:iMM904 https://bigg.ucsd.edu/static/models/iMM904.json; Sum HPPKm and FOLD3m, then subtract DHPSm. Compare coefficients, formulas and charges in the mitochondrial compartment. | supports | Cancellation leaves ATP plus water on the input side and AMP, diphosphate and a proton on the output side. The difference conserves atoms and charge. This comparison describes the extra ATP cost of the activated route in the model. |
+| pterin-route-steady | DOI:10.5281/zenodo.14210050 https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.0.2/model/yeast-GEM.xml; Yeast9 SBML, all reactant and product lists containing s_0148 or s_0006. See r_0347, r_0017, r_0350 and r_0351. | supports | At steady state the sole source and sink of s_0006 require equal flux through r_0017 and r_0351. Product s_0148 from r_0347 can instead feed r_0350. This equation omits activation. All four reactions have the same YNL256W gene association. |
+| pterin-route-ucsd | UCSD iND750 reaction table https://systemsbiology.ucsd.edu/sites/systemsbiology.ucsd.edu/files/Attachments/Images/InSilicoOrganisms/yeast/iND750_network.pdf; Indexed table, Folate Metabolism and Transport, Mitochondrial. Selected rows in local reading. | context_only | The indexed DNTPPA and DHNPTtm rows lack an ORF. DNMPPA lists YDL100C and AKP1 lists YDR481C. The indexed kinase row repeats the free substrate code. I used the explicit BiGG JSON pools for stoichiometry. The digest covers selected indexed fields, not the original PDF. |
+| pterin-route-coupled | PMID:17134675 https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A17134675+AND+SRC%3AMED&amp;format=json&amp;resultType=core; Europe PMC core record, author abstract. | context_only | The assay follows a reduction downstream of the synthase. The abstract does not specify a yeast construct or distinguish direct use of the free intermediate from use of the diphosphate. I did not use it as yeast-specific support. |
+| fol1-matrix-split | PMID:41400464 https://pmc-oa-opendata.s3.amazonaws.com/PMC12707816.1/PMC12707816.1.xml; Introduction, final paragraph, and Results, construction of the diploid BiG Mito-Split library, Figure 1. | supports | The nuclear gene encoded a C-terminal 3×GFP11 fusion. The GFP1–10 fragment was encoded in mitochondrial DNA and made in the matrix. A fluorescent signal requires the tagged end to reach that fragment and avoids complementation in the cytosol before import. |
+| fol1-matrix-control | PMID:41400464 https://pmc-oa-opendata.s3.amazonaws.com/PMC12707816.1/PMC12707816.1.xml; Results, Figure 2, and Methods, secondary imaging and quantification of 543 selected strains, 123 controls and 102 additional strains. | supports | The authors identified mitochondrial objects with mCherry, measured GFP within them and standardized the median signal against nonfluorescent controls. They classed scores above five standard deviations as confident. A score does not measure the fraction of an enzyme in the matrix. |
+| fol1-matrix-well | DOI:10.7554/eLife.98889 https://cdn.elifesciences.org/articles/98889/elife-98889-supp1-v1.xlsx; Supplementary file 1, Data, A166:R166, columns H–M in header order. See Legend, rows 9–19. | supports | YNL256W (FOL1), plate 1 well F09, scored 13.69 in glucose log phase, 12.52 in stationary phase, 5.53 in phosphate depletion, 7.17 with DTT, 10.01 during nitrogen starvation and 7.45 on oleate. The row records six scores above five and an OBSERVED call. |
+| fol1-matrix-limits | PMID:41400464 https://pmc-oa-opendata.s3.amazonaws.com/PMC12707816.1/PMC12707816.1.xml; Results, Figure 5B and comparison of 23 inner membrane proteins, and Discussion, paragraph on translocation intermediates. | supports | The screen detected seven inner membrane proteins whose C termini were expected to face the intermembrane space. The authors consider transient access during sorting. A positive signal need not identify the final orientation of the protein. |
+| fol1-matrix-predict | DOI:10.7554/eLife.98889 https://cdn.elifesciences.org/articles/98889/elife-98889-supp1-v1.xlsx; Supplementary file 1, Data, AB166:AE166, and Legend, rows 29–32. | supports | The highest predicted mitochondrial targeting score for Fol1 was 0.688 at the annotated start and 0.9569 at a start 40 codons upstream. These are sequence predictions. The fluorescence measurement does not distinguish start sites. |
+| fol1-matrix-regions | UniProtKB:P53848 https://rest.uniprot.org/uniprotkb/P53848.json; Reviewed P53848, sequence length and Region features DHNA 1, DHNA 2, HPPK and DHPS. | supports | The 824-residue reference assigns residues 22–144 and 147–284 to aldolase regions, 295–466 to kinase and 506–824 to synthase. A C-terminal tag follows the synthase region. The aldolase and kinase are farther from the tag. |
+| fol1-matrix-starts | PMID:32710835 https://compbio.mit.edu/publications/Eisenberg_CellSystems_20.pdf; Figure 6H–I and Results on FOL1, p. 154. STAR Methods, yeast strains and GFP constructs. | supports | In SK1 yeast the authors identified an upstream in-frame GUG, the annotated AUG and a second AUG at Met20. Initiation profiles varied by condition. The Fol1-GFP blot did not separate the three products by size. |
+| fol1-matrix-length | DOI:10.1016/j.cels.2020.06.011 https://sgd-prod-upload.s3.amazonaws.com:443/S000276938/32710835.zip; Tables S2 and S4, mmc3.xlsx row 5353 and mmc5.xlsx row 191, Sheet1. Compare columns A–K and M–S in Table S4. | supports | The annotated YNL256W call encodes 824 residues. Table S4 lists a GTG extension with 840 residues in total and 16 before the annotated start. The extension score is 0.664. The table also records evidence for translation at the annotated AUG. |
+| fol1-matrix-bands | PMID:32710835 https://compbio.mit.edu/publications/Eisenberg_CellSystems_20.pdf; Figure 6E–I, p. 154. Compare Fol1-GFP, α-tubulin and the transcript panel. | supports | Fol1-GFP was detectable with an upstream stop and either M1A or M20A, leaving the other AUG available. With both AUGs changed and no upstream stop, the protein and transcript signals fell. Loss of UPF1 partially restored both. These measurements concern expression. |
+| fol1-matrix-repeat | DOI:10.1016/j.cels.2020.06.011 https://sgd-prod-upload.s3.amazonaws.com:443/S000276938/32710835.zip; Supplementary Figure S5E–F, mmc1.pdf pp. 7–8, and Table S5, mmc6.xlsx rows 27, 30, 34–36 and 39–41. | supports | Table S5 lists the TRP1-integrated Fol1 reporters. In the replicate blot, ustop-M1A gave a weaker GFP band than ustop-M20A. The double mutant gave a clearer band with UPF1 deleted. The blot cannot quantify the relative amounts of native isoforms. |
+| fol1-matrix-peptide | PMID:32710835 https://compbio.mit.edu/publications/Eisenberg_CellSystems_20.pdf; Figure 4A, p. 151, FOL1 row and caption. STAR Methods, analysis of meiotic mass spectrometry data, p. e5. | supports | Reanalysis of meiotic mass spectra assigned VIASSLINK to positions 1–9 of the Fol1 extension. The search used Trypsin/P and included predicted protein extensions. The peptide provides evidence for sequence upstream of the annotated start. It does not locate that protein within the cell. |
+| fol1-matrix-older | NCBIProtein:CAA65488.1 https://www.ebi.ac.uk/ena/browser/view/X96722.1; ENA X96722.1, chromosome XIV, CDS 9626..12220 and translation CAA65488.1, residues 24–41 and 60. Coordinates are one-based. | supports | The historical CDS starts at ATG 9626. GTG 9698 is 16 codons before ATG 9746, which corresponds to current Met1. ATG 9803 corresponds to Met20. The peptide VIASSLINK also occurs at positions 25–33 of the historical translation, immediately after Lys24. The peptide alone cannot distinguish these upstream starts. |
+| fol1-matrix-images | biad-fol1 https://www.ebi.ac.uk/biostudies/api/v1/studies/S-BIAD2409/files?search=YNL256W&amp;offset=0&amp;limit=200; BioImage Archive S-BIAD2409, file manifest for YNL256W, plate 1, well F9, number 129. | context_only | All 84 entries refer to FOL1. The manifest lists GFP, mCherry and transmitted light at 28 positions across the six conditions. I checked the well assignment and used the published measurements. |
+| fol1-matrix-roster | DOI:10.3390/cells12111550 https://pmc-oa-opendata.s3.amazonaws.com/PMC10252432.1/cells-12-01550-s001.zip; Table S8, S. cerevisiae Data, YNL256W row 2860, columns G–J. Compare the split GFP workbook, Data S166. | context_only | G, I and J are empty. The 12.363133 in H belongs to a separate assay. The NOT FOUND entry in the comparison column of the split GFP workbook cannot be interpreted as a measured negative. |
+| fol1-matrix-archive | tis-archive https://www.yeastgenome.org/backend/reference/32710835; SGD S000276938, supplement metadata for PMID 32710835. | context_only | The SGD entry identifies the 7,984,166-byte supplement archive for this article. The individual tables and replicate figure belong to the same study. |
+| fol1-matrix-methods | tis-xml https://pmc-oa-opendata.s3.amazonaws.com/PMC7508262.1/PMC7508262.1.xml; PMC7508262, STAR Methods, strain background and peptide identification. | context_only | The reporters were studied in SK1. The MaxQuant 1.6.0.16 search used Trypsin/P, 1% peptide and protein false discovery rates and a 2014_09 S288C database supplemented with predicted sequences. |
+
+## Limits And Additional Notes
+
+- The 1996 and 1999 primary evidence inspected for knockout and rescue comes from the complete author abstracts. The FY1679 accession documents the cloned genomic sequence. It does not establish which strain supplied the knockout cells.
+- The 2007 971/6a fol2:HIS3 rescue experiment measures growth after alternative pterin supply. It does not identify the protein responsible for a salvage reaction or either model phosphatase.
+- The 2003 ATCC 201388 study scored cytoplasm and nucleus for the chromosomal Fol2-GFP fusion. The separate LoQAtE study scored cytosol in its own backgrounds. The observations locate tagged protein, while upstream reaction compartments in the model remain computational.
+- The measured Fol1 reaction used a free, purchased substrate in extracts. It does not establish endogenous production, transfer to Fol1, a hydrolytic compartment or a physiological phosphate-product spectrum.
+- No yeast measurement in the reviewed material establishes the reduced monophosphate, the order of release, the number of proteins, spontaneous hydrolysis, or a substrate-specific PHO8 or GET3 assignment. A single pathway arrow or lumped net reaction leaves all of these questions open.
+- The earlier uncertainty about Fol1 activity compartments, mitochondrial membrane side and transport persists.
+- Yeast Fol1 magnesium occupancy and any module-specific metal requirement remain unresolved. Absence of a metal in 2BMB does not exclude activity with magnesium.
+- The coupled activity and dimer assignment were evaluated from the Berglez et al. abstract. The identity of the purified activity preparation with the deposited crystallographic construct has not been established.
+- The deposited polymer comparison excludes 17 construct residues. It does not imply coverage by resolved atoms of every position or identity of the full historical 864-residue ORF to the 824-residue reference.
+- The 243-residue FY1679 translations agree with P51601. The cited UniProt function submission names C836. These records do not identify the knockout parent or measure yeast zinc binding. The human paper numbers a histidine differently from the structure and reviewed human sequence.
+- The 864-residue genomic translation contains the entire current reference after a 40-residue extension. The cosmid name is shared with the assay report. The partial W303-1A transcript covers 85 residues and the start-site table omits YNL256W. Neither establishes the N terminus of the assayed protein.
+- The model and the yeast extract assays support the aldolase to kinase connection. The kinase methods omit ATP from the listed mixture. Glycolaldehyde and AMP were not separate assay readouts. The synthase assay supplied the diphosphate directly and retained measurable activity in the deletion extract.
+- The peripheral inner membrane assignment combines fractionation, classification and proximity to a matrix probe. The second set of extraction counts is blank and one WT intermembrane signal is missing. The chromosomal reporter was below threshold in control cells. The stress calls do not show mitochondrial export.
+- The formal phosphate-removal model conserves atoms and charge. This check cannot distinguish the two physiological routes or demonstrate a phosphate balance in cells. The adjacent tetrahydrofolate pathway is represented only at the receiving boundary.
+- The reaction and gene rule in the yeast reconstruction are model assumptions. The same five metabolite terms occur in the universal entry, whose arrow differs. Chemical balance does not establish pathway flux.
+- The 1989 paper uses SEY2108 in two legends and lists SEY2109 in the methods. The membrane fractionation names its own pair of strains. The proposed luminal release of m2 comes from the 2009 Results. The supplementary fractionation figure was unavailable. The m2 band, the sequenced soluble protein and the engineered truncations cannot be treated as identical.
+- Plankert et al. report 45-fold vacuolar enrichment in the text and 17 in Table 2. Table 1 also contains a ratio inconsistent with the specific activities in its heat-treatment row. The zinc recovery experiment concerns a sugar phosphate. No pterin activity, copper cofactor assignment or native metal occupancy follows from it.
+- The Kaneko and Song comparisons use their indexed abstracts. The full Plankert article was inspected under institutional access. Its checksum and page locators distinguish it from the public abstract.
+- Cytosolic recovery after disruption can include protein released from organelles. The two classifiers used Pho8 as a training marker. Their agreement does not independently establish membrane topology.
+- The numerical assay IDs in PXD060102 resolve the reversed fraction labels in Primary analysis. The deposit names Bj3505 and BY4741, while Tabelle1 names BY4742. The comparison supports a protein group, with no estimate specific to an individual form or to BY4742. The raw mass spectra were not reprocessed.
+- The earlier nuclear classification of Fol1 conflicts with mitochondrial evidence. The later mitochondrial consensus leaves the membrane unresolved. Neither the recovered cytosol fraction nor the reporter observations assign catalysis to a compartment.
+- The two genotype lists and Figure 3A agree on the mutant. The wild-type strain suffix in Figure 3B conflicts with that designation. Use the displayed control labels for the extract comparison.
+- The authors report hydrolysis in the yeast extract in the assay methods. They did not isolate the endogenous enzyme or quantify its products independently. The direct triphosphate comparison used the separated tomato enzyme.
+- The monophosphate spike controls analytical recovery. Cyclization under alkaline conditions does not demonstrate formation of the modeled linear phosphate. The in vivo phosphate-removal sequence remains uncertain.
+- Growth supported by the supplied compounds cannot distinguish transport, chemical reduction in the medium and enzymatic conversion inside the cell. The yeast and bacterial plates are separate experiments.
+- The Ipp1 measurement used inorganic diphosphate in a different strain. The six-hour activity and fraction descriptions differ between the plot, legend and text. No pterin flux through Ipp1 is implied by the model sum.
+- The deletion of 22 C-terminal residues bypasses a processing requirement. It does not determine the native cleavage site. The two panels comparing pep4 and wild type use different vertical scales.
+- The pep4 mutation affects several proteases. The second study removed three proteases together. Neither experiment resolves the enzyme that releases soluble Pho8 or establishes that the soluble bands across studies have identical termini.
+- The zinc transporter single mutants retain substantial Pho8 activity. Joint loss reduces activity even after correction for mature protein abundance. This genetic effect does not establish direct transfer of zinc to Pho8 or identify the metal content of either mature form.
+- Two zinc studies were available at abstract scope. They distinguish vesicle transport, steady-state storage and resupply after limitation. The additional whole-cell measurements cannot specify the free zinc concentration in the vacuole.
+- The four-hour Pep4-GFP images and the three-hour soluble activity comparison have different readouts. Figure 5D and E use a VPS10-complemented control. The proteomics flags concern changes within each genotype. The table does not test a difference between those changes.
+- The engineered Pho8ΔN60 reporter and its additional tail deletion differ from the protein purified from yeast with its first 62 residues missing. The endogenous soluble activity assay does not localize that purified form or demonstrate access to the modeled pterin.
+- The YDL100C assignment comes from the gene rule for DNMPPA. The GET3 synonym ARR4 and the SGD identifier agree across the model and the reference protein. The independent ATPase study neither demonstrates nor excludes a second substrate.
+- The iND750 comparison uses the public BiGG JSON. I could not verify the original publication supplement. Agreement with iMM904 is agreement between reconstructions. Neither model measured intracellular phosphate release or identified the two GO-CAM proteins.
+- The W303 tetrad counts describe segregation. Three representative tetrads illustrate growth. The BY4742 complementation assay and the intracellular measurements in opt1 deletion cells used different strains. The figure labels leave the protein tag unspecified.
+- Peak areas at five minutes are estimates from Figure 3A. The mass spectrometry table lists a transition for folic acid, but the authors report that its low solubility prevented direct uptake measurement. The folic acid result concerns growth.
+- Table S1 lists 80 rows for 79 distinct loci. Two MMP1 derivatives share a parent. In Table S2 the wild-type count gives 17 of 21, about 81%, where the table reports about 85%. Neither discrepancy changes the tetrad counts in Table S3.
+- The targeted searches for yeast pterin activity of Get3, Pho13, Phm8 and Sdt1 did not establish a catalyst. This search cannot exclude other sources or an additional substrate for any of these proteins.
+- BiGG lists DHNPTtm in both S288C reconstructions. Yeast9 links r_1738 to the same identifier. The shared annotation and agreement between software releases do not constitute independent experimental replication.
+- At steady state, the mitochondrial free pool in each model has one exchange and one sink. Consumption requires net import under these constraints. The bounds alone permit both directions and do not show that the pathway carries flux.
+- Neither r_1738 nor DHNPTtm specifies a carrier, a separate membrane step or an energy source. The confidence level of zero in Yeast9 is a model field. It is not a measured probability of transport.
+- The two transported pools match CHEBI:17001. Yeast9 uses CHEBI:17083 and CHEBI:57602 for later products, while the Rhea equations use CHEBI:44841 and CHEBI:72950. The BiGG aldolase reactions include an additional proton. The location comparisons do not replace the Rhea equations.
+- The Fol1 paper discusses possible movement of downstream compounds. Extract assays, a peripheral membrane assignment and recovery in a cytosolic fraction do not identify the compartment of catalysis. A cytosolic route might avoid import.
+- The Fol2-mCherry fusion in RJY5323 and the chromosomal GFP fusion from the earlier collection differ. The histone labeling used a third reporter. A nuclear signal does not locate GTP turnover. R18 treats Fol2 as a positive control and lacks usable ratios for Pho8.
+- The Sickmann and Reinders surveys list different predicted masses for YNL256W. Neither mass identifies an amino terminus. The Zahedi comparison marks the earlier survey only. The R16 list has no P53848 group and its cutoff missed seven controls. These observations do not exclude a Fol1 pool.
+- The balance calculation uses the charges in iMM904 and Yeast9. The iND750 JSON supplies formulas without charge fields for these species. The extra ATP cost is a difference between model equations. It does not measure flux or establish a physiological kinase bypass.
+- I could inspect an indexed rendering of the UCSD reaction table. Its kinase line may contain a transcription error. Direct retrieval of the original PDF failed, so the indexed fields cannot establish an error in the publication.
+- Only the abstract of PMID 17134675 was verified. Its coupled endpoint cannot identify which substrate the yeast synthase accepts in cells.
+- The split GFP assay can trap a transient encounter in the matrix. It cannot resolve native topology, accessibility of the earlier catalytic domains or the fraction of Fol1 in any compartment. I did not remeasure the deposited images.
+- The 40-residue extension used for the targeting prediction and the 16-residue GUG extension in the SK1 study are distinct. The upstream peptide after Lys24 in the older sequence cannot choose between the two starts.
+- The SK1 reporters leave alternative initiation sites available. Changing both AUGs also affected transcript abundance. A weaker GFP band cannot establish a smaller native pool in a particular compartment.
+- The two studies used different constructs. Neither identified the translation start of the molecule that complemented GFP or measured transport of the pterin substrate.
+- I retained all 266 earlier source observations and added 12 graph observations and four contextual checks. Each article and its supplements describe one study. I kept the protein sequence comparisons separate from the reporter experiments.
+- The two unnamed GO-CAM proteins remain distinct placeholders. The gene rule for the net reaction cannot identify either step. The separate unactivated synthase equation in Yeast9 does not establish a physiological kinase bypass.
+
+## Complete Structured Record
+
+The sibling review.yaml is authoritative.
+
+```yaml
+schema_version: 1.0.0
+review_id: 20261230T043708Z-yeast-fol1-matrix-access
+kind: record
+repository: CultureBotAI/PathwayMech
+title: Scientific successor review of 6-hydroxymethyl-dihydropterin diphosphate biosynthesis
+  I
+started_at: '2026-12-30T04:37:02.157920Z'
+finished_at: '2026-12-30T04:37:08.271544Z'
+reviewer:
+  identity: codex
+  kind: agent
+  model: gpt-6
+  independence: self_review
+  independence_basis: The same agent curated and assessed this record. This is a self-review.
+skill: review-yaml-record via curate-causal-graphs
+completion: completed
+verdict: needs_curation
+scientific_review: true
+summary: The tagged C terminus of yeast Fol1 reached the mitochondrial matrix in all
+  six growth conditions tested. The reporter follows the synthase domain. It cannot
+  locate the earlier aldolase and kinase reactions or identify which form of Fol1
+  entered the matrix. The phosphatase upstream of Fol1 remains unidentified.
+source:
+  git_revision: e40ae08c877f66687f8ed99341fe6a148a8e8313
+  state: working_tree
+  inputs:
+  - path: conf/identifier_sources.json
+    sha256: 6f9b1fd5fb2153c0c7d6e013488c6193050869cdd2866f1f98ab72427513754e
+    role: context
+  - path: conf/rhea_directions.json
+    sha256: 457116b982e566cefdf7f9e57822325c23591bbfabbfa5aac56f5a0503ecf8bb
+    role: context
+  - path: conf/rhea_identifier_updates.json
+    sha256: 81efe047e31e531b3b9f39ec48b638daa41f6ad0ac1ba407e5d3207af7b5e25d
+    role: context
+  - path: data/identifier_authorities/ontology.json
+    sha256: 406b1ac39ad5fb582a9aee98786dc3d77b724ae05466ea690b3a8ea05dc12c6f
+    role: context
+  - path: data/identifier_authorities/sources.json
+    sha256: 8318b0ac41f473bd79897985114daa188af1efdf3627f9411144cc9c98f4e872
+    role: context
+  - path: data/pathways/6-hydroxymethyl-dihydropterin-diphosphate-biosynthesis-i.yaml
+    sha256: a04182ccf2fb372b7276cd3156cc31d1dfeb51607cd2cabd6bf7e760cb3a1328
+    role: target
+  - path: docs/CAUSAL_GRAPHS.md
+    sha256: b20616d4c3504a1b2bfa4f0e044772467932c23b0c5a6827490eb14dce7e8230
+    role: context
+  - path: research/causal_graphs/2026-12-10/yeast-fol1-matrix-access-1230-application.json
+    sha256: 0cc37c0d4908bfded9408795a11b840f5eb8a98db4e91d0e245428eb9c56e067
+    role: context
+  - path: reviews/structured/20261230T004940Z-yeast-fol2-proximity/review.yaml
+    sha256: a322ffde8fe16edcaa184c9bfc7c51455795d49824444420de30926c4915826d
+    role: context
+  - path: src/pathwaymech/kgx.py
+    sha256: d74a41ee95659b8c2beab578e29f63568b8dfe761f050faabde27c1c4a9f9856
+    role: context
+  - path: src/pathwaymech/reaction_mechanisms.py
+    sha256: 6b9efe0e147ba6356fd7a686bbc8f6325902224f15bcf62ee08a974c37a28d07
+    role: context
+  - path: src/pathwaymech/schema.py
+    sha256: 6bb972fb00127699599edb26c21c5b5115dc5bbb8e20597e218c0e34fa5fba17
+    role: context
+  - path: src/pathwaymech/schema/pathwaymech.yaml
+    sha256: d34c1af555125f17f65b91beb47fd16d3ecf69cbaa7ebda5acbacf0d1d28077b
+    role: context
+targets:
+- target_id: gomodel:YeastPathways_PWY-6147
+  path: data/pathways/6-hydroxymethyl-dihydropterin-diphosphate-biosynthesis-i.yaml
+  label: 6-hydroxymethyl-dihydropterin diphosphate biosynthesis I
+  kind: maintained
+  owner_paths:
+  - repository: CultureBotAI/PathwayMech
+    path: data/pathways/6-hydroxymethyl-dihydropterin-diphosphate-biosynthesis-i.yaml
+    role: maintained pathway record
+scope:
+  description: Complete exact maintained microbial record and generated projection,
+    including claim-specific evidence and all predecessor findings.
+  selection: The full yeast pterin pathway, including both proposed phosphate-removal
+    routes, the three reconstructions, both SGD protein mappings and compartment evidence
+    for Fol1, Fol2 and Pho8. Compare the split GFP reporter with translation, targeting
+    and domain evidence.
+  coverage: full
+  population_size: 1
+  reviewed_target_ids:
+  - gomodel:YeastPathways_PWY-6147
+checks:
+- check_id: gate-1
+  command: just render-pages
+  name: just render-pages
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Passed on the curated inputs.
+  target_ids:
+  - gomodel:YeastPathways_PWY-6147
+- check_id: gate-2
+  command: just sssom-export
+  name: just sssom-export
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Passed on the curated inputs.
+  target_ids:
+  - gomodel:YeastPathways_PWY-6147
+- check_id: gate-3
+  command: just kgx-export --output-dir .temp/causal-graphs-2026-12-10/m5-fol1-matrix-access-1230/kgx
+  name: just kgx-export --output-dir .temp/causal-graphs-2026-12-10/m5-fol1-matrix-access-1230/kgx
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Passed on the curated inputs.
+  target_ids:
+  - gomodel:YeastPathways_PWY-6147
+- check_id: gate-4
+  command: just lint
+  name: just lint
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Passed on the curated inputs.
+  target_ids:
+  - gomodel:YeastPathways_PWY-6147
+- check_id: gate-5
+  command: just validate-strict
+  name: just validate-strict
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Passed on the curated inputs.
+  target_ids:
+  - gomodel:YeastPathways_PWY-6147
+- check_id: gate-6
+  command: just check-identifiers
+  name: just check-identifiers
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Passed on the curated inputs.
+  target_ids:
+  - gomodel:YeastPathways_PWY-6147
+- check_id: gate-7
+  command: just validate-history
+  name: just validate-history
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Passed on the curated inputs.
+  target_ids:
+  - gomodel:YeastPathways_PWY-6147
+- check_id: gate-8
+  command: just check-pages
+  name: just check-pages
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Passed on the curated inputs.
+  target_ids:
+  - gomodel:YeastPathways_PWY-6147
+- check_id: gate-9
+  command: just validate
+  name: just validate
+  status: passed
+  required: true
+  exit_code: 0
+  summary: Passed on the curated inputs.
+  target_ids:
+  - gomodel:YeastPathways_PWY-6147
+- check_id: full-suite
+  name: just test
+  command: just test
+  status: passed
+  required: true
+  exit_code: 0
+  summary: 8448 passed, 3 skipped, 22 warnings in 841.87s (0:14:01)
+  target_ids:
+  - gomodel:YeastPathways_PWY-6147
+- check_id: diff-check
+  name: git diff --check
+  command: git diff --check
+  status: passed
+  required: true
+  exit_code: 0
+  summary: No whitespace errors in the curation diff.
+  target_ids:
+  - gomodel:YeastPathways_PWY-6147
+evidence:
+- evidence_id: native
+  kind: record_content
+  reference: data/pathways/6-hydroxymethyl-dihydropterin-diphosphate-biosynthesis-i.yaml
+  locator: All native participants, reactions, coefficients, endpoint qualifiers,
+    evidence, references and mappings.
+  accessed_at: '2026-12-30T04:37:08.271544Z'
+  support: supports
+  snapshot_sha256: a04182ccf2fb372b7276cd3156cc31d1dfeb51607cd2cabd6bf7e760cb3a1328
+  summary: I checked all 37 participants, eight reactions, 91 edges, 37 predictions,
+    93 references and two protein mappings in the yeast pterin record. I traced both
+    phosphate-removal proposals through the modeled transport step and reviewed the
+    compartment evidence for Fol2, Pho8 and Fol1.
+- evidence_id: predecessor
+  kind: record_content
+  reference: reviews/structured/20261230T004940Z-yeast-fol2-proximity/review.yaml
+  locator: Exact immutable predecessor findings, supporting observations and limitations.
+  accessed_at: '2026-12-30T04:37:08.271544Z'
+  support: context_only
+  snapshot_sha256: a322ffde8fe16edcaa184c9bfc7c51455795d49824444420de30926c4915826d
+  summary: The previous review separated Fol2 proximity labeling from evidence for
+    substrate delivery to Fol1. It left both yeast phosphate-removal steps unresolved.
+- evidence_id: projection
+  kind: record_content
+  reference: pages/records/gomodel_YeastPathways_PWY-6147.html
+  locator: Rendered record, history, KGX rows, map, browser, index and two SGD mappings.
+  accessed_at: '2026-12-30T04:37:08.271544Z'
+  support: supports
+  summary: All 91 graph links lead to the expected entries. The export agrees with
+    all 985 direct and 94 qualifier evidence entries. One of 6,138 nodes gained the
+    yeast pterin record as a source. The other 18,865 edges were unchanged.
+  snapshot_sha256: fa7e7aa4c9411ddcf13f1be48d8f262700d0890a7090bb07504f92352a792df3
+- evidence_id: source-bindings
+  kind: record_content
+  reference: research/causal_graphs/2026-12-10/yeast-fol1-matrix-access-1230-application.json
+  locator: Native edit, history, four new references and application details.
+  accessed_at: '2026-12-30T04:37:08.271544Z'
+  support: supports
+  snapshot_sha256: 0cc37c0d4908bfded9408795a11b840f5eb8a98db4e91d0e245428eb9c56e067
+  summary: Twelve observations support one new construct-specific edge and changes
+    to eight existing edges. The record gained 45 direct and four qualifier evidence
+    entries. All 37 previous predictions remain predictions.
+- evidence_id: fol2-disruption-1996
+  kind: primary_source
+  reference: PMID:8573145
+  locator: Nardese et al., original author abstract in Europe PMC core result 0, gene
+    replacement results.
+  summary: The yeast FOL2 knockout lost detectable specific enzymatic activity and
+    showed recessive folinic-acid auxotrophy. The author abstract leaves the knockout
+    parent unspecified.
+  snapshot_sha256: 46a8f06212799be2c75918068336fd1689211f0ab4078c7d80096c721efc1780
+  support: supports
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: fol2-fy1679-deposit
+  kind: database
+  reference: GenBank:X94314.1 and NCBIProtein:CAA63975.1
+  locator: Original X94314.1 chromosome VII record, references and source/CDS features.
+  summary: The clone was from FY1679. Its 243-residue translation is identical to
+    S288C P51601 and the CDS cross-references the model SGD locus. The clone background
+    and the 1996 knockout parent are distinct provenance questions.
+  snapshot_sha256: 3673f605861a55b3071c69b4d12f6b61e844aa4804c2101c31103aea1eed7bfb
+  support: supports
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: fol2-complementation-1999
+  kind: primary_source
+  reference: PMID:10049741
+  locator: Mancini et al. NLM-deposited author abstract, wild-type E. coli and human
+    complementation and folE-3x controls.
+  summary: Bacterial folE and human GTP cyclohydrolase I cDNA restored folate prototrophy.
+    The bacterial triple-mutant allele did not complement. These are heterologous
+    rescue data in yeast.
+  snapshot_sha256: 7e570759be9689c51e338f3252783edd00285ea118dd95d326cd172cb19e72ab
+  support: supports
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: fol2-pterin-rescue
+  kind: primary_source
+  reference: PMID:17220358
+  locator: Original article, yeast genotypes in Materials and Methods, yeast Results
+    and Figure 7.
+  summary: Compared with WT 971/6c, 971/6a fol2:HIS3 lost sustained growth without
+    supplements. Downstream dihydropterins supported growth, and 6-hydroxymethylpterin
+    was the only oxidized pterin to do so consistently. This whole-cell endpoint cannot
+    identify downstream phosphatases.
+  snapshot_sha256: 3efb86e2722d1c5a5075a8d4370c95c1f6cb71596d09e6f4d7f5d7409439927e
+  support: supports
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: huh-fol2-record
+  kind: primary_source
+  reference: Huh et al., DOI 10.1038/nature02026, YGR267C original gene record
+  locator: Yeast GFP Fusion Localization Database, initial and final assignments for
+    cytoplasm and nucleus; empty colocalization row.
+  summary: The 2003 screen scored both cytoplasm and nucleus for FOL2-GFP. Both assigned
+    positions link to the same microscopy crop. The site lists no independent RFP
+    confirmation for this ORF.
+  snapshot_sha256: 2b360ddaa25980db350966357c3d6cc4d2dbb332bac83d7d8948ec65500f9e06
+  support: supports
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: huh-strain-construct
+  kind: primary_source
+  reference: PMID:14562095
+  locator: Complete original article pp. 690–691, GFP fusion collection construction
+    and imaging methods.
+  summary: The genomic C-terminal GFP libraries were constructed in the ATCC 201388
+    parent. The different parent used for the red marker collection cannot be substituted
+    for this GFP strain.
+  snapshot_sha256: 664a4205db1726d46b115fa5a856b3683da811f2a0112ba26d4bada34d40f65c
+  support: supports
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: loqate-experiment
+  kind: primary_source
+  reference: Breker et al. LoQAtE, PMID:24150937
+  locator: Original summary workbook, Sheet1 row 949, header row 1 and columns F,
+    K, P, U, V, AA.
+  summary: LoQAtE scored cytosol for tagged YGR267C in its control, three stress conditions
+    and two genetic backgrounds. The control median intensity was 52.81. These measurements
+    come from a different screen than the Huh cytoplasm/nucleus calls.
+  snapshot_sha256: 9ad7901893ba0cc015d941a9f25540f041d9131f59bf1b92dd8f83000a0e43e7
+  support: supports
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: loqate-construct
+  kind: primary_source
+  reference: DOI:10.1093/nar/gkt933
+  locator: Original atlas paper p. D726 on library design; screening and localization
+    classification.
+  summary: The atlas screened C-terminal GFP constructs expressed from natural yeast
+    promoters. Fluorescence alone cannot locate the GTP cyclohydrolase reaction.
+  snapshot_sha256: cd7208baef193038737d86f83a5c589d8fdda3ca52aceeccb7fb0471a4eb86ca
+  support: supports
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: yeast-model-conversion
+  kind: database
+  reference: gomodel:YeastPathways_PWY-6147
+  locator: Noctua JSON archive member YeastPathways_PWY-6147.json, zero-based facts
+    3, 5 and 20, typed individuals and evidence instances.
+  snapshot_sha256: 7a6999245e9265f2167d6e47c7565adb17433ad26611f1a877dc79564279523b
+  support: supports
+  summary: One computationally sourced handoff and two controller assertions derive
+    from SGD_PWY:PWY-6147, GO_REF:0000123 and ECO:0000245. Each controller has the
+    generic PR:000000001 type. Their model identifiers do not enumerate distinct physiological
+    proteins.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: sgd-phosphatase-holes
+  kind: database
+  reference: SGD, PWY-6147 pathway holes
+  locator: Current Pathway Holes report, consecutive rows for dihydroneopterin 3′-triphosphate
+    pyrophosphohydrolase and dihydroneopterin 3′-phosphate phosphatase.
+  snapshot_sha256: 8f25aab25c4e60208c0c6018b970c9a587a671955184fb50f5ac42272975bd68
+  support: supports
+  summary: SGD lists both transformations as pathway holes under 6-hydroxymethyl-dihydropterin
+    diphosphate biosynthesis I. The issuer describes pathway holes as reactions inferred
+    to occur without an identified enzyme.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: yeast-fol1-schematic
+  kind: primary_source
+  reference: PMID:15169867
+  locator: Original Güldener et al. Figure 1. First phosphate-removal arrow between
+    triphosphorylated and free 7,8-dihydroneopterin, labeled Pase with a boxed question
+    mark. Legend in the original article.
+  snapshot_sha256: 6dd98dba9208ce5bc87f8682e4a227aa90357bd0a8f42d690b8d65c49a201739
+  support: supports
+  summary: A single schematic arrow spans the entire interval. Its caption allows
+    one or more phosphatases and suggests PHO8. The figure provides neither intermediate
+    measurements nor catalytic stoichiometry.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: yeast-fol1-downstream-assay
+  kind: primary_source
+  reference: PMID:15169867
+  locator: Materials and Methods, Assay of 7,8-Dihydroneopterin Aldolase. Table 3
+    DHNA column, three Saccharomyces rows, units and detection-limit footnote. Figure
+    1 legend.
+  snapshot_sha256: 5303b1a517fdf4b6fa0e80173641c7a9d97e30c338b9009b661c8f8dac1267a8
+  support: supports
+  summary: With 100 μM purchased free 7,8-dihydro-D-neopterin, extract activities
+    were 6.0 ± 1 for CEN.PK2-1C, below 1.0 for YUG1 fol1Δ and 61.7 ± 20 for YUG3 FOL1
+    overexpression in nmol per mg protein per hour. HPLC detected the oxidized hydroxymethylpterin
+    derivative. The assay bypassed release of the free substrate from its phosphates.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: pterin-directional-rhea
+  kind: database
+  reference: RHEA:25302 and RHEA:25306
+  locator: Rhea RDF, oriented RHEA:25303 and RHEA:25308. The monophosphate species
+    CHEBI:58762 cancels when the two native reactions are added.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  summary: The formal net equation consumes two waters and dihydroneopterin triphosphate(4−)
+    and produces free dihydroneopterin, one diphosphate(3−), one hydrogenphosphate
+    and one proton. Rhea supplies reaction chemistry independent of the yeast pathway
+    assignment.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: pterin-bigg-net
+  kind: database
+  reference: BiGG:AKP1 in iMM904
+  locator: Model-specific BiGG API, signed metabolites[].stoichiometry, results[0].reaction_string,
+    gene_reaction_rule and genes.
+  snapshot_sha256: cd48cfae46b2219672a794693158471f983e6e9a016ff6e49a6f19dcd0d8818b
+  support: supports
+  summary: The iMM904 reaction uses three waters and yields three orthophosphates,
+    two protons and free dihydroneopterin. It attaches PHO8 to the lumped conversion.
+    The formal phosphate products differ from the native split model by diphosphate
+    hydrolysis. The gene rule supplies reconstruction provenance.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: fol2-to-anonymous-hydrolase
+  kind: database
+  reference: gomodel:YeastPathways_PWY-6147
+  locator: NOCTUA YeastPathways_PWY-6147.json, zero-based facts 4, 5 and 22, with
+    endpoint types in individuals 19 and 21.
+  snapshot_sha256: a62f1d63d3fee78025af07c36718a06a4e6cb4244fb0718a5d688923e2925de9
+  support: supports
+  summary: The modeled cyclohydrolase supplies the first anonymous phosphate-removal
+    activity. The downstream Fol1 aldolase consumes free dihydroneopterin.
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: yeast-fol1-coordinate-magnesium
+  kind: primary_source
+  reference: PMID:15826662
+  locator: Associated deposited structure 2BMB, chain A DBREF and HETATM records;
+    PDBe nonpolymer ligand inventory, author residues 1865 and 1866.
+  summary: The recombinant HPPK–DHPS fragment spans yeast Fol1 residues 337–864. The
+    two deposited ligands are pterin-6-yl-methyl-monophosphate. The coordinates contain
+    water and no modeled magnesium. They do not determine metal occupancy on native
+    Fol1.
+  snapshot_sha256: 2f3933ea6617d7bb16030d0a7eaf412aa61e9a950d1fbf2a24c7d2dd5b3d2c74
+  support: supports
+  accessed_at: '2026-12-15T21:41:47.405889Z'
+- evidence_id: fol1-separate-assays
+  reference: PMID:15169867
+  kind: primary_source
+  locator: Güldener et al. (2004), Materials and Methods, Enzymatic Assays, DHNA and
+    HPPK assays.
+  snapshot_sha256: 5303b1a517fdf4b6fa0e80173641c7a9d97e30c338b9009b661c8f8dac1267a8
+  support: supports
+  summary: The aldolase assay starts with free dihydroneopterin. The authors detected
+    an oxidized hydroxymethylpterin derivative and supplied the corresponding reduced
+    compound in the next assay. The pyrophosphorylated derivative had a different
+    retention volume.
+  accessed_at: '2026-12-18T04:49:44.207030Z'
+- evidence_id: fol1-hppk-dosage
+  reference: PMID:15169867
+  kind: primary_source
+  locator: Güldener et al. (2004), Table 3, yeast and XL1Blue rows, strain key and
+    detection-limit footnote.
+  snapshot_sha256: 5303b1a517fdf4b6fa0e80173641c7a9d97e30c338b9009b661c8f8dac1267a8
+  support: supports
+  summary: Yeast kinase activities were 1.0 ± 0.5, below the 0.3 detection limit and
+    43.8 ± 15 nmol per mg per hour in the control, deletion and overexpression extracts.
+    Both activities also increased above the bacterial host background.
+  accessed_at: '2026-12-18T04:49:44.207030Z'
+- evidence_id: fol1-donor-boundary
+  reference: PMID:15169867
+  kind: primary_source
+  locator: Güldener et al. (2004), Materials and Methods, Enzymatic Assays, DHNA and
+    HPPK assays.
+  snapshot_sha256: 5303b1a517fdf4b6fa0e80173641c7a9d97e30c338b9009b661c8f8dac1267a8
+  support: supports
+  summary: The HPPK mixture lists magnesium and the pterin substrate. ATP is missing
+    from the published list. The paper does not compare donors or quantify AMP. It
+    cannot resolve magnesium dependence.
+  accessed_at: '2026-12-18T04:49:44.207030Z'
+- evidence_id: fol1-reaction-annotations
+  reference: UniProtKB:P53848
+  kind: database
+  locator: UniProtKB P53848, /comments/1/reaction and /comments/2/reaction.
+  snapshot_sha256: e5acc32c05acc49e183bee643c92fc1cf2b4206eea73e3c97fb3e6460082af7d
+  support: supports
+  summary: The entry links the two consecutive Fol1 activities to RHEA:10540 and RHEA:11412.
+    The annotations give glycolaldehyde as the aldolase coproduct and ATP, AMP and
+    a proton in the kinase equation. Both cite the same 2004 study.
+  accessed_at: '2026-12-18T04:49:44.207030Z'
+- evidence_id: fol1-bifunctional-enzyme
+  reference: PMID:15866722
+  kind: primary_source
+  locator: Berglez et al. (2005), Europe PMC MED abstract, expression and purification,
+    activity readout and gel filtration.
+  snapshot_sha256: a32a223c31eb26bfdf6cd2ae60343a874f440222636152dda0ee3048c76339c0
+  support: supports
+  summary: The authors report both kinase and synthase activity in a purified His-tagged
+    fragment with these two domains. The incorporation of labeled aminobenzoate is
+    a coupled readout. Gel filtration suggested a dimer for the fragment.
+  accessed_at: '2026-12-18T04:49:44.207030Z'
+- evidence_id: fol1-pdb-numbering
+  reference: PMID:15826662
+  kind: database
+  locator: 2BMB, chain A, COMPND, DBREF and SEQRES. Compare the 528 residues after
+    the first 17 with UniProtKB P53848, entry 209, sequence/value.
+  snapshot_sha256: 2f3933ea6617d7bb16030d0a7eaf412aa61e9a950d1fbf2a24c7d2dd5b3d2c74
+  support: supports
+  summary: Chain A contains 545 declared residues. The deposition assigns the first
+    17 to the construct and the remaining 528 to the yeast sequence using historical
+    positions 337–864. Its two pterin monophosphate ligands do not establish turnover
+    or metal occupancy.
+  accessed_at: '2026-12-18T04:49:44.207030Z'
+- evidence_id: fol1-current-numbering
+  reference: UniProtKB:P53848
+  kind: database
+  locator: UniProtKB P53848, /sequence/length, /sequence/value, /features/3 through
+    /features/6 and /uniProtKBCrossReferences/6.
+  snapshot_sha256: e5acc32c05acc49e183bee643c92fc1cf2b4206eea73e3c97fb3e6460082af7d
+  support: supports
+  summary: The 528 residues match the unique 297–824 suffix of the current Fol1 sequence
+    exactly. The broader chain range of 293–824 given in a cross-reference is not
+    an exact identity interval. The two N-terminal aldolase regions lie outside the
+    matched segment.
+  accessed_at: '2026-12-18T04:49:44.207030Z'
+- evidence_id: fol1-tag-and-antibody
+  reference: PMID:15169867
+  kind: primary_source
+  locator: Güldener et al. (2004), Figures 5 and 6 and Results, Fol1p Is Localized
+    at the Mitochondrial Membrane. See also the discussion of membrane localization.
+  snapshot_sha256: 5303b1a517fdf4b6fa0e80173641c7a9d97e30c338b9009b661c8f8dac1267a8
+  support: supports
+  summary: The C-terminal fusion localized with mitochondrial staining in Figure 5.
+    Figure 6 distinguishes N-terminal GFP immunogold from the native peptide antibody.
+    The earlier qualifier cited Figure 8, which concerns filamentous growth. Membrane
+    sidedness remains unresolved.
+  accessed_at: '2026-12-18T04:49:44.207030Z'
+- evidence_id: folate-aldol-equation
+  kind: database
+  reference: RHEA:10540
+  locator: Rhea 142 RDF, rh:10540 rh:directionalReaction rh:10541. Direction 10541,
+    rh:substrates rh:10540_L and rh:products rh:10540_R.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  summary: The approved direction 10541 reads 7,8-dihydroneopterin => 6-hydroxymethyl-7,8-dihydropterin
+    + glycolaldehyde. The formal aldol cleavage yields a seven-carbon pterin product
+    and glycolaldehyde.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-kinase-equation
+  kind: database
+  reference: RHEA:11412
+  locator: Rhea 142 RDF, rh:11412 rh:directionalReaction rh:11413. Direction 11413,
+    rh:substrates rh:11412_L and rh:products rh:11412_R.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  summary: The approved direction 11413 reads 6-hydroxymethyl-7,8-dihydropterin +
+    ATP => (7,8-dihydropterin-6-yl)methyl diphosphate + AMP + H(+). The nucleotide
+    pair is ATP and AMP. The formal pterin product is the reduced diphosphate.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-gtp-equation
+  kind: database
+  reference: RHEA:17473
+  locator: Rhea 142 RDF, rh:17473 rh:directionalReaction rh:17474. Direction 17474,
+    rh:substrates rh:17473_L and rh:products rh:17473_R.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  summary: The approved direction 17474 reads GTP + H2O => 7,8-dihydroneopterin 3'-triphosphate
+    + formate + H(+). Formate and a proton accompany the triphosphate. The reaction
+    uses one water.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-triphosphate-hydrolysis
+  kind: database
+  reference: RHEA:25302
+  locator: Rhea 142 RDF, rh:25302 rh:directionalReaction rh:25303. Direction 25303,
+    rh:substrates rh:25302_L and rh:products rh:25302_R.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  summary: The approved direction 25303 reads 7,8-dihydroneopterin 3'-triphosphate
+    + H2O => 7,8-dihydroneopterin 3'-phosphate + diphosphate + H(+). The first formal
+    hydrolysis releases diphosphate. The equation and its literature links do not
+    specify a yeast enzyme.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-ester-hydrolysis
+  kind: database
+  reference: RHEA:25306
+  locator: Rhea 142 RDF, rh:25306 rh:directionalReaction rh:25308. Direction 25308,
+    rh:substrates rh:25306_R and rh:products rh:25306_L.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  summary: The approved direction 25308 reads 7,8-dihydroneopterin 3'-phosphate +
+    H2O => 7,8-dihydroneopterin + phosphate. The hydrolysis runs right to left relative
+    to the master. The substrate has one phosphate ester. The directional record supplies
+    no yeast enzyme assignment.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-synthase-equation
+  kind: database
+  reference: RHEA:19949
+  locator: Rhea 142 RDF, rh:19950 rh:substrates rh:19949_L, rh:contains1 rh:Participant_19949_compound_7891,
+    rh:compound rh:Compound_7891 and rh:accession. See rh:19950 rh:equation.
+  snapshot_sha256: 8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf
+  support: supports
+  summary: The synthase direction uses one CHEBI:72950 with 4-aminobenzoate to give
+    dihydropteroate and diphosphate. The kinase product and synthase substrate both
+    use Compound_7891.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-gene-replacement
+  kind: primary_source
+  reference: PMID:8573145
+  locator: Europe PMC core record, author abstract, gene replacement and identification
+    of FOL2.
+  snapshot_sha256: 46a8f06212799be2c75918068336fd1689211f0ab4078c7d80096c721efc1780
+  support: supports
+  summary: The FOL2 knockout had no detectable specific GTP cyclohydrolase I activity
+    and acquired recessive folinic-acid auxotrophy.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-complementation
+  kind: primary_source
+  reference: PMID:10049741
+  locator: NLM XML MedlineCitation/Article/Abstract/AbstractText, wild-type heterologous
+    genes and folE-3x comparison.
+  snapshot_sha256: 7e570759be9689c51e338f3252783edd00285ea118dd95d326cd172cb19e72ab
+  support: supports
+  summary: Wild-type E. coli folE and human GTP cyclohydrolase I cDNA each restored
+    folate prototrophy in the yeast fol2 mutant. The bacterial folE-3x allele failed
+    to complement.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-bypass
+  kind: primary_source
+  reference: PMID:17220358
+  locator: Materials and Methods, Escherichia coli and Yeast Strains; Results, Folate
+    Synthesis from Dihydropterins or PtCH2OH in Yeast; Figure 7.
+  snapshot_sha256: 3efb86e2722d1c5a5075a8d4370c95c1f6cb71596d09e6f4d7f5d7409439927e
+  support: supports
+  summary: The 971/6a fol2:HIS3 strain stopped growing after successive passages in
+    unsupplemented medium. Dihydropterins sustained growth. Among oxidized pterins,
+    6-hydroxymethylpterin consistently rescued growth. The corresponding wild type
+    was 971/6c.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-gfp-collection
+  kind: primary_source
+  reference: PMID:14562095
+  locator: Methods pp. 690–691, Construction of GFP-tagged strains and Microscopic
+    imaging of GFP-tagged strains.
+  snapshot_sha256: 664a4205db1726d46b115fa5a856b3683da811f2a0112ba26d4bada34d40f65c
+  support: supports
+  summary: The study tagged chromosomal proteins at the C terminus in the ATCC 201388
+    parent and imaged the GFP fusions in growing yeast.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-gfp-scoring
+  kind: primary_source
+  reference: DOI:10.1038/nature02026
+  locator: FOL2/YGR267C, initial and final localization fields o3514I0/I1 and o3514F0/F1.
+    The colocalization row is empty.
+  snapshot_sha256: 2b360ddaa25980db350966357c3d6cc4d2dbb332bac83d7d8948ec65500f9e06
+  support: supports
+  summary: The initial and final calls for FOL2 are cytoplasm and nucleus. Both call
+    links display the same image field. The record carries no separate RFP colocalization
+    result.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-atlas-methods
+  kind: primary_source
+  reference: DOI:10.1093/nar/gkt933
+  locator: Atlas introduction, p. D726, yeast GFP collection and microscopy scoring;
+    Figure 1.
+  snapshot_sha256: cd7208baef193038737d86f83a5c589d8fdda3ca52aceeccb7fb0471a4eb86ca
+  support: supports
+  summary: The atlas visualized yeast proteins carrying C-terminal GFP under their
+    natural promoters. The assigned locations concern the fluorescent proteins in
+    the screened backgrounds.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-atlas-proteins
+  kind: primary_source
+  reference: PMID:24150937
+  locator: Original proteomesummary workbook, Sheet1 A949/B949 and F949, K949, P949,
+    U949, V949, AA949 with column headers in row 1. / Sheet1, row 4463, A and B with
+    localization columns F, K, P, U, V and AA and row 1 headers.
+  snapshot_sha256: 9ad7901893ba0cc015d941a9f25540f041d9131f59bf1b92dd8f83000a0e43e7
+  support: supports
+  summary: The FOL2/YGR267C row scores cytosol for control, DTT, peroxide, starvation,
+    Pup2-DAmP and MA3. The control median GFP intensity is 52.81. The Fol1 reporter
+    at YNL256W was classified as cytosolic under DTT, peroxide and starvation. The
+    control, Pup2-DAmP and MA3 entries were below threshold.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-net-balance
+  kind: database
+  reference: BiGG:AKP1
+  locator: '#/model_bigg_id, #/results/0/genes/0, #/results/0/gene_reaction_rule,
+    #/results/0/reaction_string and #/metabolites/0 through /4. / #/metabolites/0
+    through /4 and #/results/0/reaction_string. Compare RHEA:25303 and RHEA:25308.'
+  snapshot_sha256: cd48cfae46b2219672a794693158471f983e6e9a016ff6e49a6f19dcd0d8818b
+  support: supports
+  summary: iMM904 assigns YDR481C (PHO8) to the entire cytosolic AKP1 conversion.
+    Its equation bypasses a separate monophosphate node. The gene rule does not identify
+    either individual GO-CAM protein. The AKP1 model releases three phosphates and
+    two protons with three waters consumed. The two Rhea hydrolyses together release
+    one diphosphate, one phosphate and one proton with two waters consumed. The difference
+    balances as diphosphate hydrolysis. Neither representation measures a yeast product
+    spectrum.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-two-domain-reference
+  kind: database
+  reference: PMID:15826662
+  locator: 2BMB chain A, DBREF and SEQRES. Compare X96722.1, translation CAA65488.1,
+    and P53848 sequence version 2.
+  snapshot_sha256: 2f3933ea6617d7bb16030d0a7eaf412aa61e9a950d1fbf2a24c7d2dd5b3d2c74
+  support: supports
+  summary: After 17 construct residues, the 528-residue yeast polymer matches CAA65488.1
+    positions 337–864 and current Fol1 positions 297–824. Its start is two residues
+    inside the current kinase annotation. This alignment does not reconstruct the
+    extract proteins.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-coupled-readout
+  kind: primary_source
+  reference: PMID:15866722
+  locator: Berglez et al. (2005), Europe PMC MED abstract, expression and purification,
+    activity readout and gel filtration.
+  snapshot_sha256: a32a223c31eb26bfdf6cd2ae60343a874f440222636152dda0ee3048c76339c0
+  support: supports
+  summary: The authors purified a His-tagged two-domain yeast fragment expressed in
+    bacteria. They reported pyrophosphokinase and dihydropteroate synthase activity
+    by following incorporation of tritiated para-aminobenzoate. The latter substrate
+    is used by the synthase.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-synthase-activity
+  kind: primary_source
+  reference: PMID:15169867
+  locator: PMC491839, Methods, Assay of Dihydropteroate Synthase and Table 3, DHPS
+    column and strain key. / PMC491839, Figure 1 caption and Results on assignment
+    of three activities, Table 3 and its footnote.
+  snapshot_sha256: 5303b1a517fdf4b6fa0e80173641c7a9d97e30c338b9009b661c8f8dac1267a8
+  support: supports
+  summary: The assay supplied reduced pterin diphosphate and labeled aminobenzoate.
+    The synthase activities were 16 in CEN.PK2-1C, 5 in YUG1 and 60 in YUG3, in nmol
+    per mg per hour. The deletion value in this column is above zero. The paper places
+    the aldolase, kinase and synthase in sequence and assigns all three to Fol1. The
+    detection-limit notation applies to the first two activities in the deletion extract.
+    The synthase column reports a residual value.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-diphosphate-ion
+  kind: database
+  reference: CHEBI:33019
+  locator: /rows/CHEBI:33019, rdfs:label, chemrof:generalized_empirical_formula and
+    chemrof:charge. See /authority_snapshot.
+  snapshot_sha256: 522dc9f4a0ff436781b46363a5528254905c4c30a75e62ea2118f24753ee8f1d
+  support: supports
+  summary: CHEBI:33019 is diphosphate(3-) with formula HO7P2 and charge -3.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-diphosphate-acid
+  kind: database
+  reference: CHEBI:29888
+  locator: /rows/CHEBI:29888, rdfs:label, chemrof:generalized_empirical_formula and
+    chemrof:charge. See /authority_snapshot.
+  snapshot_sha256: 522dc9f4a0ff436781b46363a5528254905c4c30a75e62ea2118f24753ee8f1d
+  support: supports
+  summary: CHEBI:29888 is diphosphoric acid with formula H4O7P2 and charge 0.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-pterin-acid
+  kind: database
+  reference: CHEBI:73083
+  locator: /rows/CHEBI:73083, rdfs:label, chemrof:generalized_empirical_formula and
+    chemrof:charge. See /authority_snapshot.
+  snapshot_sha256: 522dc9f4a0ff436781b46363a5528254905c4c30a75e62ea2118f24753ee8f1d
+  support: supports
+  summary: CHEBI:73083 is (7,8-dihydropterin-6-yl)methyl diphosphate with formula
+    C7H11N5O8P2 and charge 0.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-pterin-ion
+  kind: database
+  reference: CHEBI:72950
+  locator: /rows/CHEBI:72950, rdfs:label, chemrof:generalized_empirical_formula and
+    chemrof:charge. See /authority_snapshot.
+  snapshot_sha256: 522dc9f4a0ff436781b46363a5528254905c4c30a75e62ea2118f24753ee8f1d
+  support: supports
+  summary: CHEBI:72950 is (7,8-dihydropterin-6-yl)methyl diphosphate(3-) with formula
+    C7H8N5O8P2 and charge -3.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-triphosphate
+  kind: database
+  reference: CHEBI:58462
+  locator: /rows/CHEBI:58462, rdfs:label, chemrof:generalized_empirical_formula and
+    chemrof:charge. See /authority_snapshot.
+  snapshot_sha256: 522dc9f4a0ff436781b46363a5528254905c4c30a75e62ea2118f24753ee8f1d
+  support: supports
+  summary: CHEBI:58462 is 7,8-dihydroneopterin 3'-triphosphate(4-) with formula C9H12N5O13P3
+    and charge -4.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-monophosphate
+  kind: database
+  reference: CHEBI:58762
+  locator: /rows/CHEBI:58762, rdfs:label, chemrof:generalized_empirical_formula and
+    chemrof:charge. See /authority_snapshot.
+  snapshot_sha256: 522dc9f4a0ff436781b46363a5528254905c4c30a75e62ea2118f24753ee8f1d
+  support: supports
+  summary: CHEBI:58762 is 7,8-dihydroneopterin 3'-phosphate(2-) with formula C9H12N5O7P
+    and charge -2.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-aldol-substrate
+  kind: database
+  reference: CHEBI:17001
+  locator: /rows/CHEBI:17001, rdfs:label, chemrof:generalized_empirical_formula and
+    chemrof:charge. See /authority_snapshot.
+  snapshot_sha256: 522dc9f4a0ff436781b46363a5528254905c4c30a75e62ea2118f24753ee8f1d
+  support: supports
+  summary: CHEBI:17001 is 7,8-dihydroneopterin with formula C9H13N5O4 and charge 0.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-kinase-substrate
+  kind: database
+  reference: CHEBI:44841
+  locator: /rows/CHEBI:44841, rdfs:label, chemrof:generalized_empirical_formula and
+    chemrof:charge. See /authority_snapshot.
+  snapshot_sha256: 522dc9f4a0ff436781b46363a5528254905c4c30a75e62ea2118f24753ee8f1d
+  support: supports
+  summary: CHEBI:44841 is 2-amino-6-(hydroxymethyl)-7,8-dihydropteridin-4-one with
+    formula C7H9N5O2 and charge 0.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-phosphate-ion
+  kind: database
+  reference: CHEBI:43474
+  locator: /rows/CHEBI:43474, rdfs:label, chemrof:generalized_empirical_formula and
+    chemrof:charge. See /authority_snapshot.
+  snapshot_sha256: 522dc9f4a0ff436781b46363a5528254905c4c30a75e62ea2118f24753ee8f1d
+  support: supports
+  summary: CHEBI:43474 is hydrogenphosphate with formula HO4P and charge -2.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-zinc-ion
+  kind: database
+  reference: CHEBI:29105
+  locator: /rows/CHEBI:29105, rdfs:label, chemrof:generalized_empirical_formula and
+    chemrof:charge. See /authority_snapshot.
+  snapshot_sha256: 522dc9f4a0ff436781b46363a5528254905c4c30a75e62ea2118f24753ee8f1d
+  support: supports
+  summary: CHEBI:29105 is zinc(2+) with formula Zn and charge 2.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-receiver
+  kind: database
+  reference: gomodel:YeastPathways_PWY-6614
+  locator: '#/annotations/4 and /9, #/facts/17, #/individuals/16/type and /44/type,
+    /individuals/50/annotations. / #/facts/13 and /19, #/individuals/13/type, /16/type
+    and /18/type. Evidence individuals 37 and 40.'
+  snapshot_sha256: 5d12cba0618dc9121f9b6be6ca2ac52a5cccdaf8b0514e78f9b5481727bb6100
+  support: supports
+  summary: In the S288C import, dihydropteroate synthase belongs to the tetrahydrofolate
+    biosynthetic process GO:0046654. The pathway reference is SGD_PWY:PWY-6614. The
+    model assigns the synthase to SGD:S000005200 and identifies the pterin input as
+    CHEBI:73083. The upstream model uses the same neutral form as its kinase product.
+    Both are represented here by the trianion.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-inner-membrane-term
+  kind: database
+  reference: GO:0031314
+  locator: '#/results/0/id, /name, /aspect and /definition/text.'
+  snapshot_sha256: 69791bb861bebe52d877ee4a61bde5c1303d8b12d32bc5f953bf9475d3549f7c
+  support: supports
+  summary: The term describes a protein or complex bound at the surface of the inner
+    membrane without integration into its hydrophobic region. It does not choose a
+    membrane face.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-matrix-group
+  kind: primary_source
+  reference: DOI:10.1016/j.celrep.2017.06.014
+  locator: Table S1, Results - Summary of Study, row 5557, A–B, F, H, M, AT, AV, AW
+    and BH–BJ. Header row 2. / Table S1, Results - Summary of Study, row 2832, A–B,
+    F, H, M, AT, AV, AW and BH, with row 2 headers.
+  snapshot_sha256: 6ba5e58d420dccfa4369e75ce1c33796197fb236ac579bf43088004443da64e7
+  support: supports
+  summary: YNL256W, FOL1 and P53848 map to group 1198. Fol1 is a high-confidence mitochondrial
+    protein in class 1 with mean log2 purified to crude ratio 0.293238 across four
+    replicates. Its high-confidence subcompartment call is Matrix/IM. FOL2/YGR267C,
+    P51601, is in class 3. The mean log2 purified to crude mitochondrial ratio is
+    −0.903238 over four replicates. The study gives neither a high-confidence mitochondrial
+    assignment nor a submitochondrial classification for Fol2.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-accessibility-methods
+  kind: primary_source
+  reference: PMID:28658629
+  locator: PMC5494306, sec2.4, paragraph on protease accessibility and Figure 5A–D.
+  snapshot_sha256: ab2f9743a73c577a37e97da77ae21c372cd5b53414c489ea59706cc807c493f2
+  support: supports
+  summary: The authors profiled accessibility in intact mitochondria, mitoplasts and
+    lysed organelles. Their classification groups matrix-exposed proteins, including
+    inner membrane proteins exposed to the matrix. It does not establish solubility
+    by itself.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-fractionation
+  kind: primary_source
+  reference: DOI:10.1038/s41467-017-00359-0
+  locator: Supplementary Data 5, row 261, columns A–B, D–E, G–J and K–M with the row
+    2 headers. / Supplementary Data 5, row 261, columns A–B, H and N–Q, headers in
+    row 2.
+  snapshot_sha256: b31619df13a0b0b321f9f0e38b425e83f87534ad8ca1c7d454a356eb78f1d1f7
+  support: supports
+  summary: The FOL1/YNL256W row reports supernatant to pellet ratios of 0.8106 after
+    sonication and 4.8492 after carbonate extraction. The authors classify Fol1 as
+    peripheral. The peripheral, integral and soluble scores are 0.8538, 0.0292 and
+    0, respectively. The integrated map marks the peripheral column H and the inner
+    membrane column O for Fol1. This is a protein classification, without an assigned
+    active-site orientation.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-integrated-methods
+  kind: primary_source
+  reference: PMID:28819139
+  locator: PMC5561175, sections Sec3, Sec5 and Sec6, Figure 4f and Sec17, Statistical
+    model and prediction.
+  snapshot_sha256: 25bbbde34f60fcc7a047ba8fcdd8971f4ea9c76acaf3827007613aad3d21b2df
+  support: supports
+  summary: The authors classified solubility using sonication and carbonate profiles.
+    They combined this with reference proteomes for the outer membrane and intermembrane
+    space. Their separate outer versus total membrane comparison concerned integral
+    proteins.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-matrix-proximity
+  kind: primary_source
+  reference: DOI:10.1038/s44318-025-00486-1
+  locator: Dataset EV1, Normalized signal sum, row 1080, A–D, AC–AN and AO–AZ with
+    header row 1. / Dataset EV1, MR6 IMS - MR6 Su9, row 76, A–G, comparison and headers
+    in row 1.
+  snapshot_sha256: 25a5c005af2de355fe4fc23d41cac92dae9e2acbc5542e8325e55417f62db8d8
+  support: supports
+  summary: The row connects P53848, YNL256W, S000005200 and FOL1. All four Su9 values
+    exceed the measured intermembrane space values in the MR6 group and separately
+    in the WT group. One WT intermembrane space value and the mock values are marked
+    NA. The ordered MR6 intermembrane space minus matrix comparison for Fol1 has log2
+    fold change −4.512 and reported P value 2.25 × 10⁻¹². The direction favors proximity
+    to the matrix probe.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-proximity-methods
+  kind: primary_source
+  reference: PMID:40524011
+  locator: PMC12317151, Sec3, APEX-based sublocalization of the mitoproteome, Figure
+    1B–J and Figure EV1.
+  snapshot_sha256: 7ad3e924ff20dadef9f66abc3e599451733dc7fafb62045472dbf6468fdf7a62
+  support: supports
+  summary: The authors compared matrix and intermembrane space probes in isolated
+    yeast mitochondria, using four replicates. Inner membrane proteins could show
+    either pattern depending on topology. The reporters labeled neighboring proteins.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-fol2-mapping
+  kind: database
+  reference: NCBIProtein:CAA69198.1
+  locator: Y07893.1, lines 18 and 41, CDS complement(2768..3499) at lines 64–79, protein_id,
+    db_xref and translation.
+  snapshot_sha256: 1c60d42e82438532cdc50198dc7471ce262b5c88ad3b889b78c2e4860b19ed39
+  support: supports
+  summary: The deposit labels the strain S288C (FY1679), links PMID 9605509 and assigns
+    CAA69198.1 to fol2, SGD:S000003499 and P51601. All 243 residues match P51601.
+    This is evidence for identity.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-human-site
+  kind: database
+  reference: UniProtKB:P30793
+  locator: '#/features/4, #/features/5, #/features/6, #/uniProtKBCrossReferences/27,
+    #/sequence/value'
+  snapshot_sha256: 9ea6d947e0620fb149524b3e5231376ca20820ecd1e0dea521b2293f7a9228ef
+  support: supports
+  summary: Human GCH1 has zinc binding annotations at Cys141, His144 and Cys212 with
+    experimental evidence from PMID 11087827. The entry links structure 1FB1.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-human-structure
+  kind: database
+  reference: DOI:10.2210/pdb1fb1/pdb
+  locator: 1FB1, DBREF A–E, REMARK 620 and ATOM/HETATM coordinates for His143, His144,
+    Cys141, Cys212 and Zn300 in each chain.
+  snapshot_sha256: 47fa4379a588aa04ff5e48c7b088789c1b95c2ea14dc09877be3c97f470c7558
+  support: supports
+  summary: All five chains map to P30793. The metal contacts list His144 NE2 and the
+    two cysteines. Across chains, His144 NE2 is within 2.20 Å of zinc and the nearest
+    His143 ring nitrogen is over 4.82 Å away. These are model distances at 3.1 Å resolution.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-human-numbering
+  kind: primary_source
+  reference: PMID:11087827
+  locator: PMC17616, Results for the Δ42 human enzyme, section 18, metal identification
+    and Figure 1a.
+  snapshot_sha256: 73df9b92c0f8ec27dd3f8dc15de183d163efed3108b65b200e4b5c86fff90673
+  support: supports
+  summary: The authors identified zinc by atomic absorption and reported two cysteine
+    ligands and a histidine in a truncated human preparation. Their text calls the
+    histidine His143. The deposited coordinates and the reviewed human entry put this
+    ligand at His144.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-extended-translation
+  kind: database
+  reference: NCBIProtein:CAA65488.1
+  locator: X96722.1, lines 43–47 and 165–192. CDS 9626..12220, ORF N0848, protein_id
+    and translation. Compare P53848 sequence version 2.
+  snapshot_sha256: c840d0e5b2dccd27c484c02aa52884b48f072eedcb8c8279b238f4856ef1ba87
+  support: supports
+  summary: The chromosome XIV record names S288C, substrain FY1679, and cosmid 14-4.
+    CAA65488.1 contains 864 residues. Positions 41–864 are identical to all 824 residues
+    of current Fol1. This accounts for a 40-residue numbering offset.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-fol1-regions
+  kind: database
+  reference: UniProtKB:P53848
+  locator: '#/features/3, #/features/4, #/features/5, #/features/6 / #/comments/14,
+    #/comments/15, #/uniProtKBCrossReferences/0, #/uniProtKBCrossReferences/1, #/uniProtKBCrossReferences/2,
+    #/references/3'
+  snapshot_sha256: e5acc32c05acc49e183bee643c92fc1cf2b4206eea73e3c97fb3e6460082af7d
+  support: supports
+  summary: The current sequence has two annotated aldolase regions at 22–144 and 147–284,
+    followed by kinase at 295–466 and synthase at 506–824. These regions do not establish
+    two separately active aldolases. UniProt flags the extended N termini of CAA65488.1
+    and CAA96163.1 as erroneous initiation. It links AY899248 to the partial translation
+    and cites the W303-1A transcript study for residues 1–85.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-fol2-annotation
+  kind: database
+  reference: UniProtKB:P51601
+  locator: '#/references/0, #/comments/0, #/comments/1/reaction, #/comments/2 / #/features/2,
+    #/features/3, #/features/4, #/sequence/value'
+  snapshot_sha256: 35d54ed6387b24c1408684175006ea1d1434811940b812d8ee8abd62a69776dc
+  support: supports
+  summary: The first-step function has experimental annotation. The complete RHEA:17473
+    equation and the one-step triphosphate pathway bear ECO:0000305. Reference 1 is
+    a genomic submission for C836. The accession for the FY1679 sequence is distinct.
+    The three yeast zinc sites at Cys132, His135 and Cys203 each have ECO:0000250
+    from human P30793. The record does not assign direct yeast binding evidence to
+    these sites.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-first-translation
+  kind: database
+  reference: NCBIProtein:CAA63975.1
+  locator: GenBank X94314.1 source strain and clone fields, CDS protein_id, db_xref
+    and translation, citing PMID 8573145.
+  snapshot_sha256: 3673f605861a55b3071c69b4d12f6b61e844aa4804c2101c31103aea1eed7bfb
+  support: supports
+  summary: The FY1679 genomic clone encodes CAA63975.1. Its 243 translated residues
+    match the reviewed S288C P51601 sequence, and the CDS cross-references SGD:S000003499.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-partial-transcript
+  kind: database
+  reference: NCBIProtein:AAX83933.1
+  locator: AY899248.1, lines 21, 39 and 45–62. Partial CDS 92..>346, protein_id and
+    translation. Compare P53848 sequence version 2.
+  snapshot_sha256: 7d46334bb18cff7a7fe606016332a7d44a21150635e3fe2d8fd8f8ec9f0dd61b
+  support: supports
+  summary: The partial W303-1A mRNA encodes AAX83933.1. All 85 residues match positions
+    1–85 of current Fol1. This record cannot independently verify the remainder of
+    the protein or the start used in an extract.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-start-sites
+  kind: primary_source
+  reference: PMID:15905473
+  locator: PMC1131933, Results on correction of gene annotation and Table 3, XML table-wrap
+    tbl3, all 14 data rows.
+  snapshot_sha256: 20a84545f0f443905ee2521e32498bc1be0ab32400f7f658098ea0fcb34afccb
+  support: supports
+  summary: The authors discuss possible changes in translation initiation. YNL256W
+    is absent from the 14 proposed corrections in Table 3. The table cannot verify
+    a revised FOL1 start or establish the N terminus of the earlier construct.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-import
+  kind: database
+  reference: gomodel:YeastPathways_PWY-6147
+  locator: Noctua member ./YeastPathways_PWY-6147.json, facts 0–40, especially 2,
+    5, 8, 15, 20 and 36. Individuals 18, 21, 66 and 68. See individual 18, annotation
+    7.
+  snapshot_sha256: 7a6999245e9265f2167d6e47c7565adb17433ad26611f1a877dc79564279523b
+  support: supports
+  summary: The imported hydrolyses have separate protein instances typed only as PR:000000001.
+    The second equation describes a phosphate ester despite its anhydride type. Two
+    imported outputs use neutral acids. Cytosolic Fol1 assignments in facts 8 and
+    36 are withheld.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-authority-batch
+  kind: database
+  reference: https://rest.uniprot.org/uniprotkb/stream
+  locator: 'Reviewed S288C proteome JSON, #/results/3922/uniProtKBCrossReferences/0
+    and #/results/2262/uniProtKBCrossReferences/0, gene and organism fields.'
+  snapshot_sha256: 1378282d22c5518215707964664b55946f468ba74a227a6ea1bbf27db69ddbc4
+  support: supports
+  summary: The two reference mappings connect YGR267C and SGD:S000003499 with P51601
+    and YNL256W and SGD:S000005200 with P53848. The two anonymous proteins have no
+    gene mapping here.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-yeast-gaps
+  kind: database
+  reference: https://pathway.yeastgenome.org/YEAST/missing-rxns.html
+  locator: SGD Yeast Pathways, Pathway Holes, HTML tr indices 52 and 53, dihydroneopterin
+    triphosphate pyrophosphohydrolase and dihydroneopterin monophosphate phosphatase.
+  snapshot_sha256: 8f25aab25c4e60208c0c6018b970c9a587a671955184fb50f5ac42272975bd68
+  support: supports
+  summary: The report lists both hydrolyses under the same pathway without identifying
+    the proteins. EC 3.6.1.67 accompanies the first step. The second row reports an
+    incomplete 3.6.1 designation for a monophosphate substrate. The named reaction
+    does not establish an anhydride bond.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-unresolved-arrow
+  kind: primary_source
+  reference: https://cdn.ncbi.nlm.nih.gov/pmc/blobs/af4a/491839/3952b7784f87/zmk0080427680001.jpg
+  locator: PMC491839, original Figure 1, Pase arrow and the two flanking pterins.
+    Read with the caption and Table 3 of PMID 15169867.
+  snapshot_sha256: 6dd98dba9208ce5bc87f8682e4a227aa90357bd0a8f42d690b8d65c49a201739
+  support: supports
+  summary: The scheme leaves one question mark over phosphate removal. A single arrow
+    links triphosphorylated and free dihydroneopterin without specifying an intermediate.
+    The experimental comparison of Fol1 activities begins downstream.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-raw-fractionation
+  kind: primary_source
+  reference: https://pmc-oa-opendata.s3.amazonaws.com/PMC5561175.1/41467_2017_359_MOESM4_ESM.xlsx
+  locator: Supplementary Data 2, sheet Supplementaryl Data 2, row 715, A–B, D–E, S,
+    AF, AS, BF and DI–DP. Compare Supplementary Data 5 row 261.
+  snapshot_sha256: 92817f80b8f41954a4379cd073a50efe3e829756663eedf792f718545d518a6b
+  support: supports
+  summary: The two sonication and two carbonate measurements have peptide counts of
+    6, 5, 11 and 3. The pairwise means reproduce 0.8106 and 4.8492. The second set
+    of count fields is blank. This is one dataset underlying the integrated classification.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: folate-raw-accessibility
+  kind: primary_source
+  reference: https://pmc-oa-opendata.s3.amazonaws.com/PMC5494306.1/mmc3.xlsx
+  locator: Table S2, G - submito profiling (1), header row 1, row 1077, A–I, N–W and
+    AA–AQ. Compare Table S1 group 1198.
+  snapshot_sha256: 1792892f06a12d4e1c80644720d8f6fd9ec0c87be044224a914186946cdc60b5
+  support: supports
+  summary: The P53848 sequence matches after removal of the terminal stop. Accounting
+    for the reciprocal second replicate gives mean ratios of 0.74087, 0.47162 and
+    0.06449 for the three conditions. Group 1198 belongs to cluster 3 in this sheet.
+    Its Table S1 call is Matrix/IM.
+  accessed_at: '2026-12-19T19:36:48.045728Z'
+- evidence_id: pho8-gene
+  kind: database
+  reference: Entrez:852092
+  locator: Entrezgene_track-info/Gene-track, Org-ref_taxname and taxon, Gene-ref_locus,
+    Gene-ref_locus-tag and SGD Dbtag. See the RefSeq Gene-commentary accession and
+    version pairs and Swiss-Prot Dbtags.
+  snapshot_sha256: d058a99191d4c3bc15e726e40b282bbd19e67e709633f31ea67c2dcc791f0c43
+  support: supports
+  summary: NCBI Gene 852092 is the S288C locus PHO8, YDR481C, SGD S000002889. The
+    record lists NM_001180789.3 and NP_010769.3. P11491 is one of several Swiss-Prot
+    links, so the link alone does not identify the reference protein.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: pho8-reference
+  kind: database
+  reference: UniProtKB:P11491
+  locator: '#/organism/taxonId, #/genes/0, #/sequence/length, #/uniProtKBCrossReferences/5,
+    #/uniProtKBCrossReferences/18, #/uniProtKBCrossReferences/21'
+  snapshot_sha256: 088df9eb7c5e24da3969c2a71a1884d7a92e616fd0dd7718a2dd3efc04427c0e
+  support: supports
+  summary: The reviewed 566-residue S288C protein maps to PHO8, YDR481C, SGD S000002889
+    and GeneID 852092. It links NP_010769.3 and NM_001180789.3. These paired identifiers
+    distinguish this reference from other protein links at the locus.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: pho8-chains
+  kind: database
+  reference: UniProtKB:P11491
+  locator: '#/features/0, #/features/2, #/features/3, #/features/4, #/features/5,
+    #/comments/7, #/uniProtKBCrossReferences/38 / #/features/1, #/comments/8, #/references/5/referencePositions'
+  snapshot_sha256: 088df9eb7c5e24da3969c2a71a1884d7a92e616fd0dd7718a2dd3efc04427c0e
+  support: supports
+  summary: The membrane form retains the N terminus. P11491 annotates cytoplasmic
+    residues 1–33, a predicted helix at 34–59 and a vacuolar region starting at 60.
+    The start of the C-terminal propeptide is unknown. The SGD location cross-reference
+    for GO:0000329 carries IDA evidence. The soluble chain PRO_0000401198 begins at
+    residue 63 and has an unspecified C terminus. The entry assigns this form to cytoplasm.
+    The cited sequence work covers residues 63–79 and concerns farnesyl diphosphatase
+    activity.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: pho8-substrates
+  kind: database
+  reference: UniProtKB:P11491
+  locator: '#/comments/0, #/comments/1/reaction, #/comments/2/reaction, #/comments/3/reaction'
+  snapshot_sha256: 088df9eb7c5e24da3969c2a71a1884d7a92e616fd0dd7718a2dd3efc04427c0e
+  support: supports
+  summary: The entry lists a generic phosphate monoester, farnesyl diphosphate and
+    fructose 2,6-bisphosphate in separate catalytic annotations. Only the farnesyl
+    diphosphate activity is explicitly assigned to a truncated soluble form in the
+    function comment. None of these annotations identifies a pterin substrate.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: pho8-ion-sites
+  kind: database
+  reference: UniProtKB:P11491
+  locator: '#/comments/5, #/features/10, #/features/14, #/features/15, #/features/16,
+    #/features/17, #/features/18, #/sequence/value / #/comments/4, #/features/9, #/features/11,
+    #/features/12, #/features/13, #/sequence/value'
+  snapshot_sha256: 088df9eb7c5e24da3969c2a71a1884d7a92e616fd0dd7718a2dd3efc04427c0e
+  support: supports
+  summary: Two zinc ions are annotated by similarity. The first ligand set is Asp330,
+    His334 and His484. The second is Asp75, Asp373 and His374. The coordinates and
+    ion count are transferred annotations. The annotation assigns one magnesium ion
+    by similarity. The inferred contacts are Asp75, Asp174, Thr176 and Glu325. The
+    entry supplies no direct occupancy measurement at these positions.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: pho8-membrane-term
+  kind: database
+  reference: GO:0000329
+  locator: '#/results/0/id, /name, /aspect, /isObsolete and /definition/text.'
+  snapshot_sha256: 6f63981050a5fa2b09c7671501b2d0c0ecca28d39a8a97af212d6027b50544ac
+  support: supports
+  summary: The active cellular component term describes the lipid bilayer that separates
+    a fungal-type vacuole from the cytoplasm. Its definition gives budding yeast as
+    an example.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: pho8-interior-term
+  kind: database
+  reference: GO:0000328
+  locator: '#/results/0/id, /name, /aspect, /isObsolete and /definition/text.'
+  snapshot_sha256: 8cbe313823b2ad3a8c0d100e1a2e405bfea1d7cfeb813496a3b0f8eed6797c4a
+  support: supports
+  summary: The active cellular component term describes the volume inside the vacuolar
+    membrane. The definition names S. cerevisiae as an example. The membrane itself
+    has a separate identifier.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: pho8-model-gene
+  kind: database
+  reference: BiGG:iMM904
+  locator: '#/reactions/73/gene_reaction_rule and #/genes/338, including annotation/ncbigene
+    and annotation/sgd.'
+  snapshot_sha256: 1f7c573c2cf3da104fe48c49d6ae8e5a4a3472e7dc03c173c660e8bd9bb2557f
+  support: supports
+  summary: The model assigns YDR481C to the net AKP1 reaction. The gene row names
+    PHO8 and links SGD S000002889 and NCBI Gene 852092. The rule does not specify
+    the protein form or identify any individual hydrolysis.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: pho8-compartment
+  kind: database
+  reference: BiGG:iMM904
+  locator: '#/reactions/73/metabolites, #/compartments/c and #/metabolites/224, /407,
+    /619, /657 and /1065.'
+  snapshot_sha256: 1f7c573c2cf3da104fe48c49d6ae8e5a4a3472e7dc03c173c660e8bd9bb2557f
+  support: supports
+  summary: Every AKP1 metabolite has compartment c, which the model defines as cytosol.
+    This places the conversion in the model. It does not localize the gene product
+    experimentally.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: pho8-bounds
+  kind: database
+  reference: BiGG:iMM904
+  locator: '#/reactions/73/id, /lower_bound, /upper_bound and /subsystem. Compare
+    #/compartments/c.'
+  snapshot_sha256: 1f7c573c2cf3da104fe48c49d6ae8e5a4a3472e7dc03c173c660e8bd9bb2557f
+  support: supports
+  summary: AKP1 belongs to S_Folate_Metabolism. Its lower and upper bounds are 0 and
+    999999, respectively. The reconstruction permits forward flow or zero. It does
+    not establish the magnitude or occurrence of a physiological flux.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: pho8-stoichiometry
+  kind: database
+  reference: BiGG:iMM904
+  locator: '#/reactions/73/metabolites. Compare the two directional equations for
+    RHEA:25303 and RHEA:25308.'
+  snapshot_sha256: 1f7c573c2cf3da104fe48c49d6ae8e5a4a3472e7dc03c173c660e8bd9bb2557f
+  support: supports
+  summary: AKP1 consumes three waters and releases three hydrogenphosphates and two
+    protons per triphosphate. Relative to the two separate hydrolyses, the net balance
+    consumes one diphosphate and one more water and releases two more hydrogenphosphates
+    and one more proton.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: pho8-clone
+  kind: primary_source
+  reference: PMID:3319783
+  locator: 'Europe PMC MED, #/resultList/result/0/abstractText, PHO8 locus and the
+    previously isolated clone.'
+  snapshot_sha256: 007b37cb07fb63d48bfb8c3a4078fa005d1137cfbda279782b024bbe80058c9a
+  support: supports
+  summary: Kaneko et al. describe a 1,698-base PHO8 coding region. An earlier clone
+    replaced the final 22 amino acids with 17 vector-derived residues. That clone
+    retained alkaline phosphatase activity without proteinase A. The abstract does
+    not report turnover of a folate intermediate.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: pho8-membrane
+  kind: primary_source
+  reference: PMID:2676517
+  locator: pp. 2243–2244, Figures 2 and 3 and Results, Membrane association of alkaline
+    phosphatase. / pp. 2244–2245, Figures 5 and 6, Location of the ALP propeptide.
+    See also Discussion, p. 2248.
+  snapshot_sha256: 45ceb6665c451e5ade4b47ccd3c5fa349cfdf665cf588176c151c186d639d564
+  support: supports
+  summary: Figure 3 shows mature alkaline phosphatase in the pellet of SEY2101 and
+    precursor in the pellet of its pep4 deletion derivative. The corresponding carboxypeptidase
+    Y bands are in the supernatants. After carbonate extraction the authors report
+    70% of mature phosphatase in the pellet. Protease on the cytoplasmic side changes
+    the mobility of precursor and mature protein. Mature protein retains the two initial
+    methionines by Edman analysis. The authors infer a cytoplasmic N terminus, a lumen-facing
+    C-terminal region and removal of a C-terminal propeptide.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: pho8-strain
+  kind: primary_source
+  reference: PMID:2676517
+  locator: Figure 3 legend, p. 2243. Compare the Figure 6 legend on p. 2245 and Strains
+    and media on p. 2248.
+  snapshot_sha256: 45ceb6665c451e5ade4b47ccd3c5fa349cfdf665cf588176c151c186d639d564
+  support: supports
+  summary: The membrane fractionation names SEY2101 and SEY2101-Δpep4. The sequencing
+    legend names SEY2108. The methods list includes SEY2109 but does not specify SEY2108.
+    The figures cannot be taken as a single strain-resolved series.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: pho8-purified-soluble
+  kind: primary_source
+  reference: PMID:16484724
+  locator: 'Europe PMC MED, #/resultList/result/0/abstractText, first three sentences,
+    phosphatase peaks and N-terminal sequence. / Europe PMC MED, #/resultList/result/0/abstractText,
+    isoprenyl diphosphate selectivity and metal effects.'
+  snapshot_sha256: 5de08410f8379c1cac37f773905554f7ff99951e099d32915720b389c0832f6f
+  support: supports
+  summary: Song found two p-nitrophenyl phosphatase peaks in the soluble fraction
+    of a yeast extract. Only the second converted farnesyl diphosphate to E,E-farnesol.
+    The purified enzyme lacked the first 62 residues of Pho8. Fractionation after
+    cell disruption does not establish where the protein acted in the cell. The purified
+    Pho8Δ62 hydrolyzed farnesyl, geranyl and geranylgeranyl diphosphates. Magnesium
+    and manganese inhibited the farnesyl and geranylgeranyl reactions. These observations
+    concern the truncated protein with particular substrates. The abstract reports
+    no pterin hydrolysis.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: pho8-sugar-assay
+  kind: primary_source
+  reference: PMID:1848184
+  locator: Results, p. 193 and Table 3, p. 194, strains P28-24C, K160-3A, K160-3C,
+    K118-1A and YHH32.
+  snapshot_sha256: 46a8012d78e7efcbe232d19ff455dca9a4d4898c0a3a29312c42afb74d4eaf56
+  support: supports
+  summary: Fructose 2,6-bisphosphate 6-phosphatase activity was 4.0 and 0.8 mU/mg
+    in the two PHO8-positive strains, including a pho13 mutant. Both pho8 mutants
+    and the proteinase A and B mutant YHH32 gave less than 0.1 mU/mg. K160-3C retained
+    60 mU/mg with the nitrophenyl substrate.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: pho8-activity-ratios
+  kind: primary_source
+  reference: PMID:1848184
+  locator: Table 1, p. 192, ratio and specific activity columns. Compare Figure 1,
+    p. 193 and Table 4, p. 194.
+  snapshot_sha256: 46a8012d78e7efcbe232d19ff455dca9a4d4898c0a3a29312c42afb74d4eaf56
+  support: supports
+  summary: The nitrophenyl phosphate to sugar bisphosphate activity ratios are 133
+    and 130 at the first and last stages. The heat step prints 45, although 0.529
+    U/mg divided by 3.65 mU/mg gives about 145. The substrates have different pH profiles.
+    The broader sugar phosphate panel includes no pterin.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: pho8-vacuolar-enrichment
+  kind: primary_source
+  reference: PMID:1848184
+  locator: Table 2 and Results, p. 192. Compare the lysate denominator in the legend
+    with the stated enrichment in the final paragraph.
+  snapshot_sha256: 46a8012d78e7efcbe232d19ff455dca9a4d4898c0a3a29312c42afb74d4eaf56
+  support: supports
+  summary: The relative specific activity of the sugar 6-phosphatase in the vacuole
+    preparation is 17 in Table 2, with the spheroplast lysate set to one. The text
+    reports a 45-fold increase over lysate. Both indicate enrichment. The exact factor
+    is inconsistent and the experiment does not localize a pterin reaction.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: pho8-access-hypotheses
+  kind: primary_source
+  reference: PMID:1848184
+  locator: Discussion, p. 195, final paragraph before the acknowledgments, spanning
+    both columns.
+  snapshot_sha256: 46a8012d78e7efcbe232d19ff455dca9a4d4898c0a3a29312c42afb74d4eaf56
+  support: supports
+  summary: The authors consider two explanations for access to cytosolic fructose
+    2,6-bisphosphate. The enzyme might leave the vacuole or the substrate might enter
+    it. They do not demonstrate either route, and the discussion concerns a sugar
+    phosphate.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: pho8-metal-recovery
+  kind: primary_source
+  reference: PMID:1848184
+  locator: Enzyme assays, p. 192, and Figure 3 with Results, p. 194. Compare Discussion,
+    p. 195. / Results, p. 194 and Figure 4A–B, p. 195, sugar 6-phosphatase assay after
+    exposure to neocuproine.
+  snapshot_sha256: 46a8012d78e7efcbe232d19ff455dca9a4d4898c0a3a29312c42afb74d4eaf56
+  support: supports
+  summary: The authors report about 1.5 zinc and 1.3 copper atoms per subunit by atomic
+    absorption, using a subunit mass of 60 kDa. Elemental analysis does not establish
+    site occupancy or a catalytic role for each metal. Zinc restored activity of the
+    purified enzyme after chelation. Copper did not restore it in the comparison.
+    This supports a functional zinc requirement for the sugar phosphate assay without
+    establishing which form binds zinc in a cell.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: pho8-soluble-band
+  kind: primary_source
+  reference: PMID:19298366
+  locator: PMC2741694, Results P10, Figure 1C and legend P50, with fractionation method
+    P40. / PMC2741694, Results P10, interpretation of soluble m2 after the Figure
+    1C immunoblot.
+  snapshot_sha256: 405f7a0fa293b9476b3f55649f47e22b5cb3f422a72cc1620b9e212aaf988f42
+  support: supports
+  summary: The authors distinguish a precursor near 71 kDa from two mature forms near
+    69 and 63 kDa. They report that m1 remained membrane associated while m2 cofractionated
+    with soluble proteins. Both fractions had phosphatase activity. The immunoblot
+    and the fractionation answer different questions. Detection after acid lysis led
+    the authors to favor production of m2 in vivo. They propose cleavage on the luminal
+    side of the anchor and release into the vacuole. Their comparison with the purified
+    protein missing 62 residues does not establish the m2 cleavage site.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: pho8-zinc-readout
+  kind: primary_source
+  reference: PMID:19298366
+  locator: PMC2741694, Experimental Procedures P38, Alkaline phosphatase activity
+    assays. / PMC2741694, Figure 7B–C, Results P20–P21 and legend P56.
+  snapshot_sha256: 405f7a0fa293b9476b3f55649f47e22b5cb3f422a72cc1620b9e212aaf988f42
+  support: supports
+  summary: The study used PNPP to assay alkaline phosphatase in permeabilized cells.
+    The buffer contained magnesium sulfate and EDTA. This readout does not measure
+    activity with dihydroneopterin phosphates or test whether magnesium is essential.
+    At similar amounts of mature Pho8, the activity normalized to m1 plus m2 remained
+    low under zinc limitation. In zinc-replete cells the zrc1 cot1 mutant had lower
+    normalized activity than wild type. Treatment with a zinc ionophore restored activity
+    toward wild type.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: pho8-ligand-mutant
+  kind: primary_source
+  reference: PMID:19298366
+  locator: PMC2741694, Figure 5A–C and Results P17–P18.
+  snapshot_sha256: 405f7a0fa293b9476b3f55649f47e22b5cb3f422a72cc1620b9e212aaf988f42
+  support: supports
+  summary: The Pho8lig variant, altered at ligands in both proposed zinc sites, lacked
+    detectable activity in both zinc conditions. Its abundance still responded to
+    zinc. The activity result and the protein stability response are therefore distinct
+    observations.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: pho8-deletions
+  kind: primary_source
+  reference: PMID:19298366
+  locator: PMC2741694, Results P25–P27, Figure 9A–E and legend P58.
+  snapshot_sha256: 405f7a0fa293b9476b3f55649f47e22b5cb3f422a72cc1620b9e212aaf988f42
+  support: supports
+  summary: Figure 9 distinguishes engineered Pho8ΔN60 and Pho8ΔN60ΔC22 in BY4743 pho8
+    cells. The doubly deleted protein showed activity under zinc- and nitrogen-replete
+    conditions, with an increase after nitrogen withdrawal. These constructs differ
+    from the purified protein missing 62 N-terminal residues.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: pho8-universal
+  kind: database
+  reference: https://bigg.ucsd.edu/api/v2/universal/reactions/AKP1
+  locator: 'Universal reaction JSON, #/bigg_id, /name, /reaction_string, /metabolites
+    and /models_containing_reaction.'
+  snapshot_sha256: 9d64d61aa20bdf6d5a04e7a4731835a166fbfed0b01c65ee4540e8cce56e7d99
+  support: supports
+  summary: The universal AKP1 entry has a reversible arrow. The organism-specific
+    iMM904 reaction and the complete model set a zero lower bound and retain a forward
+    arrow. The local direction follows the yeast model.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: pho8-abstract
+  kind: primary_source
+  reference: https://europepmc.org/article/MED/1848184
+  locator: 'Europe PMC MED result for PMID 1848184, #/resultList/result/0/abstractText.
+    Compare pp. 192–195 of the original article.'
+  snapshot_sha256: 7fe8f04286af05256138e0fd8b6591931b6fb53edc35007d8f600dbc2aa93b91
+  support: supports
+  summary: The abstract describes the activity ratio as constant and reports preferential
+    vacuolar activity. It does not give the inconsistent enrichment figures or the
+    separate residual activities in the strain comparison. The table measurements
+    and the zinc recovery result were checked in the full article.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: pho8-panel-1
+  kind: primary_source
+  reference: https://cdn.ncbi.nlm.nih.gov/pmc/blobs/9473/2741694/b45741063bfc/nihms141593f1.jpg
+  locator: PMC2741694, original Figure 1, panels A–C. Compare the legend and Results
+    in PMID 19298366.
+  snapshot_sha256: 2e90d08e93c01a6d8b6cbbcba7a0cf6c779d08ace65c649110d6c782517117ff
+  support: supports
+  summary: The largest zinc response in A belongs to wild-type cells expressing PHO8
+    from the plasmid. In C the pep4 lane shows precursor, while the wild-type series
+    resolves m1 and m2. This blot distinguishes the bands without assigning their
+    fractions.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: pho8-panel-5
+  kind: primary_source
+  reference: https://cdn.ncbi.nlm.nih.gov/pmc/blobs/9473/2741694/0ccf4d425867/nihms141593f5.jpg
+  locator: PMC2741694, original Figure 5, panels A–C. Compare the legend and Results
+    in PMID 19298366.
+  snapshot_sha256: 9e5698f69c3ce75eae5d4907a6a9dde81eed47258f66a9870aaa3a2db5e9ce7e
+  support: supports
+  summary: Panel A marks four substitutions across the two proposed zinc sites. The
+    zinc-replete activity of the ligand variant in B is near vector background. The
+    immunoblot in C still detects protein in the zinc-replete wild-type background.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: pho8-panel-7
+  kind: primary_source
+  reference: https://cdn.ncbi.nlm.nih.gov/pmc/blobs/9473/2741694/3a43568e4011/nihms141593f7.jpg
+  locator: PMC2741694, original Figure 7, panels B–C. Compare the legend and Results
+    in PMID 19298366.
+  snapshot_sha256: 47f1b1f656e076180adf05f48674a6dd2d53af8a8d5f389695a1b564d1dad32c
+  support: supports
+  summary: The blot compares the mature forms alongside Pgk1. In C the normalized
+    activities under zinc limitation are low in both strains. Zinc alone leaves the
+    mutant below wild type. With zinc and pyrithione the mutant approaches the wild-type
+    value.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: pho8-panel-9
+  kind: primary_source
+  reference: https://cdn.ncbi.nlm.nih.gov/pmc/blobs/9473/2741694/b6df2aaabb3c/nihms141593f9.jpg
+  locator: PMC2741694, original Figure 9, panels A–E. Compare the legend and Results
+    in PMID 19298366.
+  snapshot_sha256: da418856f3634196dc58988b0e1c213e5f76c6f14231ea155d31f20ccbd16606
+  support: supports
+  summary: Panel A separates the two deletions by retention of the inhibitory peptide.
+    With nitrogen and zinc present, the double deletion in C has a higher initial
+    activity than the single deletion in B. The blot in E distinguishes their mobilities.
+    Neither is the purified form missing 62 residues.
+  accessed_at: '2026-12-20T10:30:54.468049Z'
+- evidence_id: pterin-location-fol2-recovery
+  kind: primary_source
+  reference: DOI:10.1038/s41467-025-66946-8
+  locator: Supplementary Data 1, (B) Cytosolic pool estimates, row 2671, A–G and M.
+    Compare (A) Protein copy numbers, row 2444, A–C.
+  snapshot_sha256: 0d8d363adab87aa42d9cc291ab69d6585128bc058d47cca8808b887a125c9a09
+  support: supports
+  summary: Fol2 (P51601, YGR267C) had mean cytosolic recovery 0.8378 with standard
+    deviation 0.0222. The remaining fraction was 0.1622. The estimate covers six maps
+    and is assigned to the protein group.
+  accessed_at: '2026-12-28T08:23:46.782682Z'
+- evidence_id: pterin-location-design
+  kind: primary_source
+  reference: PMID:41330938
+  locator: Results, Establishment of the DOMs spatial proteomics approach, Figure
+    1a–c. Methods, Yeast strains and Cytosolic pool analysis.
+  snapshot_sha256: 40e548d5bca26c46d3fb4facf256c81a840314e065823a2c62e6334fab8c28bd
+  support: supports
+  summary: The six steady-state maps represent three biological replicates of unperturbed
+    W303-derived yeast with two technical replicates each. The cytosolic estimate
+    uses intensities weighted by protein recovery in each of seven fractions. Proteins
+    released during fractionation can enter the supernatant.
+  accessed_at: '2026-12-28T08:23:46.782789Z'
+- evidence_id: pterin-location-fol2-shared
+  kind: primary_source
+  reference: DOI:10.1038/s41467-025-66946-8
+  locator: Supplementary Data 1, (C) SVM predictions, row 2859, A–F. Compare (D) SVMs
+    vs reference database, row 559, A–H.
+  snapshot_sha256: 0d8d363adab87aa42d9cc291ab69d6585128bc058d47cca8808b887a125c9a09
+  support: supports
+  summary: The classifier assigns Fol2 (P51601) to vacuole with medium confidence.
+    The reference reads cytosol. Agreement changes from 0 to 1 when the additional
+    cytosolic pool is considered.
+  accessed_at: '2026-12-28T08:23:46.783244Z'
+- evidence_id: pterin-location-comparison
+  kind: primary_source
+  reference: PMID:41330938
+  locator: Methods, Organellar mapping data analysis in DOM-ABC, SVM compartment classification,
+    Cytosolic pool analysis and Comparison of SVM localization predictions with reference
+    database.
+  snapshot_sha256: 40e548d5bca26c46d3fb4facf256c81a840314e065823a2c62e6334fab8c28bd
+  support: supports
+  summary: The classifier used profiles across the six organelle fractions. The cytosolic
+    fraction was excluded. A protein with an organelle assignment and more than 30%
+    cytosolic recovery was considered potentially dual in distribution. The classifier
+    score is not a fraction of the cellular protein.
+  accessed_at: '2026-12-28T08:23:46.783335Z'
+- evidence_id: pterin-location-fol2-score
+  kind: primary_source
+  reference: DOI:10.1016/j.cbpa.2018.10.026
+  locator: Supplementary Data 3, Vacuole, A49–E49. Cutoff at D70–E70. See the legend
+    on Vacuole, A1.
+  snapshot_sha256: 89360626ba39ddf4b5b074f99563fd5e9ba9911bfcb77edcbae0b777ae4b480b
+  support: supports
+  summary: The P51601 row for FOL2 scores 0.5109 against the vacuole cutoff of 0.3109.
+    The score lies above the threshold. The blank disagreement cell allows both corroboration
+    and a lack of earlier low-throughput evidence.
+  accessed_at: '2026-12-28T08:23:46.783853Z'
+- evidence_id: pterin-location-profiling
+  kind: primary_source
+  reference: PMID:30503867
+  locator: Paragraph par0180 and Figure 2. Supplementary data 1 and 3.
+  snapshot_sha256: 22466db6d0acd3f5a0b6da45fa9c9833b0c3b71670a8bd16021d135002f0bbf0
+  support: supports
+  summary: The study combined four biological replicates of yeast spatial proteomics,
+    two with nuclear preparations and two without. A support vector machine classified
+    the profiles of 2,846 common protein groups. A classification does not measure
+    the fraction of a protein in that compartment.
+  accessed_at: '2026-12-28T08:23:46.784222Z'
+- evidence_id: pterin-location-fol1-recovery
+  kind: primary_source
+  reference: DOI:10.1038/s41467-025-66946-8
+  locator: Supplementary Data 1, (B) Cytosolic pool estimates, row 2968, A–G and M.
+    Compare (A) Protein copy numbers, row 2707, A–C.
+  snapshot_sha256: 0d8d363adab87aa42d9cc291ab69d6585128bc058d47cca8808b887a125c9a09
+  support: supports
+  summary: Fol1 (P53848, YNL256W) had mean cytosolic recovery 0.6832 with standard
+    deviation 0.0307. The remaining fraction was 0.3168. The estimate covers six maps
+    and is assigned to the protein group.
+  accessed_at: '2026-12-28T08:23:46.784742Z'
+- evidence_id: pterin-location-fol1-classifier
+  kind: primary_source
+  reference: DOI:10.1038/s41467-025-66946-8
+  locator: Supplementary Data 1, (C) SVM predictions, row 1431, A–F. Compare (D) SVMs
+    vs reference database, row 1429, A–H.
+  snapshot_sha256: 0d8d363adab87aa42d9cc291ab69d6585128bc058d47cca8808b887a125c9a09
+  support: supports
+  summary: The classifier assigns Fol1 (P53848) to mitochondria with low confidence.
+    The reference reads mitochondria. The reference and classifier agree before the
+    separate recovery estimate is considered.
+  accessed_at: '2026-12-28T08:23:46.785203Z'
+- evidence_id: pterin-location-fol1-consensus
+  kind: primary_source
+  reference: DOI:10.1038/s41467-026-72525-2
+  locator: Supplementary Data 1, core set, row 219, A–F and J–M. Source headings in
+    rows 3–5.
+  snapshot_sha256: db3dc2e60a57b4cd83b49abefb6ab330f518f0cb06950a7d5cdfae2798d4a5a9
+  support: supports
+  summary: The Fol1 row cites the 2004 envelope result, records an inner membrane
+    assignment from Vögtle and an outer membrane prediction from DeepMito. The final
+    consensus leaves the submitochondrial compartment unknown.
+  accessed_at: '2026-12-28T08:23:46.785327Z'
+- evidence_id: pterin-location-core-assignment
+  kind: primary_source
+  reference: PMID:42086547
+  locator: Results, AP-MS profiling of mitochondrial proteins, first paragraph and
+    Figure 1b.
+  snapshot_sha256: 0676077f1719a62f1fca70f1b730fe46c652fe9a18c4b1e1c27fb09a98bcf54f
+  support: supports
+  summary: The study integrated prior evidence and predictions when assigning mitochondrial
+    compartments. Reuse of a previous location in the core list does not establish
+    a new measurement of orientation.
+  accessed_at: '2026-12-28T08:23:46.785434Z'
+- evidence_id: pterin-location-fol1-score
+  kind: primary_source
+  reference: DOI:10.1016/j.cbpa.2018.10.026
+  locator: Supplementary Data 3, Nucleus, A101–E101. Cutoff at D172–E172. See the
+    legend on Vacuole, A1.
+  snapshot_sha256: 89360626ba39ddf4b5b074f99563fd5e9ba9911bfcb77edcbae0b777ae4b480b
+  support: supports
+  summary: The P53848 row for FOL1 scores 0.6411 against the nucleus cutoff of 0.5411.
+    The score lies above the threshold. The authors flag disagreement with earlier
+    low-throughput evidence.
+  accessed_at: '2026-12-28T08:23:46.785532Z'
+- evidence_id: pterin-location-pho8-recovery
+  kind: primary_source
+  reference: DOI:10.1038/s41467-025-66946-8
+  locator: Supplementary Data 1, (B) Cytosolic pool estimates, row 333, A–G and M.
+    Compare (A) Protein copy numbers, row 311, A–C.
+  snapshot_sha256: 0d8d363adab87aa42d9cc291ab69d6585128bc058d47cca8808b887a125c9a09
+  support: supports
+  summary: Pho8 (P11491, YDR481C) had mean cytosolic recovery 0.0567 with standard
+    deviation 0.0096. The remaining fraction was 0.9433. The estimate covers six maps
+    and is assigned to the protein group.
+  accessed_at: '2026-12-28T08:23:46.786038Z'
+- evidence_id: pterin-location-pho8-classifier
+  kind: primary_source
+  reference: DOI:10.1038/s41467-025-66946-8
+  locator: Supplementary Data 1, (C) SVM predictions, row 2818, A–F. Compare (D) SVMs
+    vs reference database, row 2529, A–H.
+  snapshot_sha256: 0d8d363adab87aa42d9cc291ab69d6585128bc058d47cca8808b887a125c9a09
+  support: supports
+  summary: The classifier assigns Pho8 (P11491) to vacuole with high confidence. The
+    reference reads vacuole. The reference and classifier agree before the separate
+    recovery estimate is considered.
+  accessed_at: '2026-12-28T08:23:46.786505Z'
+- evidence_id: pterin-location-marker
+  kind: primary_source
+  reference: PMID:41330938
+  locator: Results, Figure 1b–c. Methods, SVM compartment classification. Supplementary
+    Data 2, (B) Compartment markers, row 1799, A–E.
+  snapshot_sha256: 40e548d5bca26c46d3fb4facf256c81a840314e065823a2c62e6334fab8c28bd
+  support: supports
+  summary: The study lists P11491 (Pho8, YDR481C) as a vacuole marker. The classifier
+    assigned locations to the profiled proteins, including its training markers. Its
+    agreement with the marker label supplies limited independent evidence.
+  accessed_at: '2026-12-28T08:23:46.786613Z'
+- evidence_id: pterin-location-fol1-ratios
+  kind: primary_source
+  reference: DOI:10.7554/eLife.108181
+  locator: Primary analysis, row 1259, A–N, Q and AM–AT.
+  snapshot_sha256: 3fc50fa5f1846d3afb596707c0d35f6adf0773dbbb5c5517fabf8b2c0fd67577
+  support: supports
+  summary: The FOL1 group (P53848) has 11 unique peptides. Values in H, J and L are
+    1.265, 0.737 and 0.301. They fall on both sides of one. The significance columns
+    are blank. This comparison does not resolve an organelle-specific pool.
+  accessed_at: '2026-12-28T08:23:46.787968Z'
+- evidence_id: pterin-location-grouped
+  kind: primary_source
+  reference: DOI:10.7554/eLife.108181
+  locator: Primary analysis, row 3047, M–Q and AP–AT.
+  snapshot_sha256: 3fc50fa5f1846d3afb596707c0d35f6adf0773dbbb5c5517fabf8b2c0fd67577
+  support: supports
+  summary: P11491 appears in both protein identifier columns. The PHO8 row lists 38
+    unique peptides, names both repressible and soluble alkaline phosphatase and reports
+    one protein group. Its abundance cannot be apportioned between mature forms.
+  accessed_at: '2026-12-28T08:23:46.788930Z'
+- evidence_id: pterin-location-summary-table
+  kind: primary_source
+  reference: DOI:10.7554/eLife.108181
+  locator: Tabelle1, A1, C2–J2, A9–J9. Compare Primary analysis, H3047, J3047 and
+    L3047.
+  snapshot_sha256: 3fc50fa5f1846d3afb596707c0d35f6adf0773dbbb5c5517fabf8b2c0fd67577
+  support: supports
+  summary: The summary labels the comparison as vacuolar fraction over total extract
+    of BY4742 spheroplasts. The three Pho8 values are 40.4592, 27.3867 and 34.6438.
+    Their mean is 34.1632 with sample standard deviation 6.5495. The same values occur
+    in the primary analysis.
+  accessed_at: '2026-12-28T08:23:46.789813Z'
+- evidence_id: pterin-location-formulas
+  kind: primary_source
+  reference: DOI:10.7554/eLife.108181
+  locator: Primary analysis, A1–L1, G3047–L3047 and AN3047. Compare Tabelle1 A1.
+  snapshot_sha256: 3fc50fa5f1846d3afb596707c0d35f6adf0773dbbb5c5517fabf8b2c0fd67577
+  support: supports
+  summary: The formulas exponentiate the differences A minus B, C minus D and E minus
+    F with base two. The labels put spheroplasts first in each pair. This order is
+    opposite to the heading in the summary. The first pair is labeled Bj and the next
+    two By.
+  accessed_at: '2026-12-28T08:23:46.790696Z'
+- evidence_id: pterin-location-assignment
+  kind: primary_source
+  reference: PMID:41324358
+  locator: Data availability, PRIDE PXD060102. Sample_list.xlsx A2–E7 and sample_description.sdrf.txt
+    rows 2–7, assay name, data file and purification. Compare Supplementary file 1,
+    Primary analysis A1–F1.
+  snapshot_sha256: 7428fdd754ce8e666aaa5212bb77a13a03e0fa6416dca98b694192b91f618ef9
+  support: supports
+  summary: Both deposited files identify 14371, 14392 and 14394 as vacuoles. Their
+    paired samples 14370, 14393 and 14395 are whole-cell preparations. By assay ID
+    the ratios are vacuole over extract. The text labels in columns A–F reverse the
+    fractions.
+  accessed_at: '2026-12-28T08:23:46.791068Z'
+- evidence_id: pterin-location-strain
+  kind: primary_source
+  reference: PMID:41324358
+  locator: Data availability, PRIDE PXD060102. Sample_list.xlsx B2–B7 and sample_description.sdrf.txt,
+    strain/breed column. Compare Supplementary file 1, Tabelle1 A1.
+  snapshot_sha256: 7428fdd754ce8e666aaa5212bb77a13a03e0fa6416dca98b694192b91f618ef9
+  support: supports
+  summary: The deposit identifies the first pair as Bj3505 and the other two as BY4741.
+    The summary worksheet names BY4742. The mean combines the three comparisons and
+    cannot be assigned specifically to BY4742.
+  accessed_at: '2026-12-28T08:23:46.791219Z'
+- evidence_id: pterin-location-results
+  kind: primary_source
+  reference: PMID:41324358
+  locator: Results, section s2-3, paragraph on mass spectrometry of purified vacuoles.
+    Methods, Quantification of the vacuolar proteome.
+  snapshot_sha256: 7428fdd754ce8e666aaa5212bb77a13a03e0fa6416dca98b694192b91f618ef9
+  support: supports
+  summary: The authors report 34-fold enrichment of Pho8 in purified vacuoles relative
+    to whole-cell extract. They compare this marker with Pho91. This is a protein-level
+    comparison. The reported direction agrees with the deposited sample assignments.
+  accessed_at: '2026-12-28T08:23:46.791327Z'
+- evidence_id: pterin-location-fol2-ratios
+  kind: primary_source
+  reference: DOI:10.7554/eLife.108181
+  locator: Primary analysis, row 869, A–N, Q and AM–AT.
+  snapshot_sha256: 3fc50fa5f1846d3afb596707c0d35f6adf0773dbbb5c5517fabf8b2c0fd67577
+  support: supports
+  summary: The FOL2 group (P51601) has 15 unique peptides. Values in H, J and L are
+    1.557, 0.623 and 0.746. They fall on both sides of one. The significance columns
+    are blank. This comparison does not resolve an organelle-specific pool.
+  accessed_at: '2026-12-28T08:23:46.792249Z'
+- evidence_id: pterin-location-training
+  kind: primary_source
+  reference: PMID:30503867
+  locator: Paragraph par0180, training data. Supplementary data 2, mmc2.xlsx, row
+    210.
+  snapshot_sha256: 22466db6d0acd3f5a0b6da45fa9c9833b0c3b71670a8bd16021d135002f0bbf0
+  support: supports
+  summary: The training set lists YDR481C (Pho8) as a vacuole marker. Neither YGR267C
+    (Fol2) nor YNL256W (Fol1) appears in that set. The Pho8 result reuses known localization
+    information.
+  accessed_at: '2026-12-28T08:23:46.792350Z'
+- evidence_id: pterin-location-fol2-comparison
+  kind: primary_source
+  reference: DOI:10.1038/s41467-025-66946-8
+  locator: Supplementary Data 1, (E) SVMs vs LOPIT, row 756, A–F.
+  snapshot_sha256: 0d8d363adab87aa42d9cc291ab69d6585128bc058d47cca8808b887a125c9a09
+  support: supports
+  summary: The comparison assigns Fol2 to vacuole in the Nightingale dataset and to
+    vacuole in this study. The calls refer to protein distributions across fractions.
+  accessed_at: '2026-12-28T08:23:46.792890Z'
+- evidence_id: pterin-location-fol1-comparison
+  kind: primary_source
+  reference: DOI:10.1038/s41467-025-66946-8
+  locator: Supplementary Data 1, (E) SVMs vs LOPIT, row 455, A–F.
+  snapshot_sha256: 0d8d363adab87aa42d9cc291ab69d6585128bc058d47cca8808b887a125c9a09
+  support: supports
+  summary: The comparison assigns Fol1 to nucleus in the Nightingale dataset and to
+    mitochondria in this study. The calls refer to protein distributions across fractions.
+  accessed_at: '2026-12-28T08:23:46.793377Z'
+- evidence_id: pterin-location-pho8-score
+  kind: primary_source
+  reference: DOI:10.1016/j.cbpa.2018.10.026
+  locator: Supplementary Data 3, Vacuole, A4–E4. Cutoff at D70–E70. See the legend
+    on Vacuole, A1.
+  snapshot_sha256: 89360626ba39ddf4b5b074f99563fd5e9ba9911bfcb77edcbae0b777ae4b480b
+  support: supports
+  summary: The P11491 row for PHO8 scores 1.0000 against the vacuole cutoff of 0.3109.
+    The score lies above the threshold. This classification does not identify the
+    form or orientation of Pho8.
+  accessed_at: '2026-12-28T08:23:46.793472Z'
+- evidence_id: pterin-location-pho8-comparison
+  kind: primary_source
+  reference: DOI:10.1038/s41467-025-66946-8
+  locator: Supplementary Data 1, (E) SVMs vs LOPIT, row 717, A–F.
+  snapshot_sha256: 0d8d363adab87aa42d9cc291ab69d6585128bc058d47cca8808b887a125c9a09
+  support: supports
+  summary: The comparison assigns Pho8 to vacuole in the Nightingale dataset and to
+    vacuole in this study. The calls refer to protein distributions across fractions.
+  accessed_at: '2026-12-28T08:23:46.793953Z'
+- evidence_id: pterin-location-pho8-depletion
+  kind: primary_source
+  reference: DOI:10.1016/j.celrep.2017.06.014
+  locator: Table S1, Results - Summary of Study, row 1727, columns A–B, F, H, M and
+    AT–AW.
+  snapshot_sha256: 6ba5e58d420dccfa4369e75ce1c33796197fb236ac579bf43088004443da64e7
+  support: supports
+  summary: The sequence for YDR481C matches P11491. Pho8 has a mean log₂ purified
+    to crude mitochondrial ratio of −3.19724 across four replicates and falls in class
+    4, outside the high-confidence mitochondrial set. Depletion cannot identify a
+    specific vacuolar form.
+  accessed_at: '2026-12-28T08:23:46.796316Z'
+- evidence_id: pterin-location-mitochondrial-ratios
+  kind: primary_source
+  reference: https://pmc-oa-opendata.s3.amazonaws.com/PMC5561175.1/41467_2017_359_MOESM4_ESM.xlsx
+  locator: Supplementary Data 2, row 715. Mean ratios D–E and individual measurements
+    S, AF, AS, BF, BS, CF, CS and DF.
+  snapshot_sha256: 92817f80b8f41954a4379cd073a50efe3e829756663eedf792f718545d518a6b
+  support: supports
+  summary: The two reported ratios for each treatment reproduce the Fol1 means 0.8106
+    and 4.8492. Four other entries are dashes. The measurements concern membrane association
+    and do not locate the individual catalytic domains.
+  accessed_at: '2026-12-28T08:23:46.796852Z'
+- evidence_id: pterin-location-markers
+  kind: primary_source
+  reference: https://pmc-oa-opendata.s3.amazonaws.com/PMC12672650.1/41467_2025_66946_MOESM5_ESM.xlsx
+  locator: Supplementary Data 2, (A) reference rows 1167, 2831 and 5287. (B) Compartment
+    markers A1799–E1799.
+  snapshot_sha256: d78659c95201f2e44f4ddf2003b78908d410e9c4c19519cedc799fa82c84bead
+  support: supports
+  summary: The reference list assigns Fol2 to cytosol, Fol1 to mitochondria and Pho8
+    to vacuole. Of these proteins only Pho8 occurs in the compartment marker list.
+    The vacuole label was used for training.
+  accessed_at: '2026-12-28T08:23:46.797088Z'
+- evidence_id: pterin-location-profile-scores
+  kind: primary_source
+  reference: https://pmc-oa-opendata.s3.amazonaws.com/PMC12672650.1/41467_2025_66946_MOESM6_ESM.xlsx
+  locator: Supplementary Data 3, MC split Q4277, Q944 and Q2220. SVM predictions rows
+    2818, 2859 and 1431. ReferenceMaps_normalized_data rows 261, 1925 and 2111.
+  snapshot_sha256: 95f0a55f7e759e5f0ab46c3e99b8eb2c1f72bf9081db6542177c54b139a2bc0b
+  support: supports
+  summary: Pho8 and Fol2 have vacuole scores of 0.8633 and 0.7741. Their cytosol fraction
+    estimates are 0.0567 and 0.8378. Fol1 has a mitochondrial score of 0.6145 and
+    cytosolic recovery of 0.6832. These scores concern the six organelle fractions.
+  accessed_at: '2026-12-28T08:23:46.800403Z'
+- evidence_id: pterin-location-map-input
+  kind: primary_source
+  reference: https://pmc-oa-opendata.s3.amazonaws.com/PMC12672650.1/41467_2025_66946_MOESM17_ESM.zip
+  locator: Supplementary Data 14, Steady State Maps, ProteinGroups_Yeast_Steady_State_Maps.txt
+    rows 416, 2803 and 3102. AnalysedDatasets_Yeast_Steady_State_Maps.json, 0/1 normalized
+    data, keys 297, 2256 and 2496.
+  snapshot_sha256: f54c1f5f519732a75b35e86a7a9aa6f32e769968ac9671644f33ec3b1b020945
+  support: supports
+  summary: The individual Pho8, Fol2 and Fol1 groups have 24, 15 and 32 unique peptides.
+    Within-map normalization of six fraction intensities reproduces 18 reported organelle
+    profiles. The separate, weighted cytosol estimates were checked against the processed
+    tables.
+  accessed_at: '2026-12-28T08:23:46.805517Z'
+- evidence_id: pterin-location-bait
+  kind: primary_source
+  reference: https://pmc-oa-opendata.s3.amazonaws.com/PMC13350749.1/41467_2026_72525_MOESM4_ESM.xlsx
+  locator: Supplementary Data 2, A–C, row 190. Compare Supplementary Data 1, core
+    set row 219, BC–BD.
+  snapshot_sha256: 68201bdcf2f1fac7a6d7e38573c52f4940521bbf8b444003fc80cbda3a05e760
+  support: supports
+  summary: The bait list reports two attempts for Fol1. The core table leaves the
+    success field dashed. These entries do not resolve its membrane orientation.
+  accessed_at: '2026-12-28T08:23:46.805602Z'
+- evidence_id: pterin-location-protein-list
+  kind: primary_source
+  reference: https://pmc-oa-opendata.s3.amazonaws.com/PMC13350749.1/41467_2026_72525_MOESM9_ESM.xlsx
+  locator: Supplementary Data 7, Final from previous sheet, rows 3889, 4735 and 6662,
+    A–J.
+  snapshot_sha256: 8d3733c5e7eb5c35a0afdf56bd980f93ea41187648adf201bd5f47cdf9429549
+  support: supports
+  summary: The list assigns Fol2 to cytosol, Fol1 to mitochondria and cytosol, and
+    Pho8 to vacuole. These labels provide context for the classification differences.
+    They do not establish where pterins are dephosphorylated.
+  accessed_at: '2026-12-28T08:23:46.807060Z'
+- evidence_id: pterin-location-measured-profiles
+  kind: primary_source
+  reference: https://pmc-oa-opendata.s3.amazonaws.com/PMC6391909.1/mmc1.csv
+  locator: Supplementary data 1, mmc1.csv, rows 255, 1860 and 2037. Compare the four
+    groups of ten fractions described in the first row.
+  snapshot_sha256: 98abb07c6d27a0dcf6f8b75dc6ea4060f6930c6ef6e4af17527673e5d94e17e2
+  support: supports
+  summary: P11491, P51601 and P53848 have profiles across the forty fraction columns.
+    The measured intensities define the protein groups used for the comparison with
+    the classifier results.
+  accessed_at: '2026-12-28T08:23:46.808280Z'
+- evidence_id: pterin-location-training-set
+  kind: primary_source
+  reference: https://pmc-oa-opendata.s3.amazonaws.com/PMC6391909.1/mmc2.xlsx
+  locator: Supplementary data 2, Appendix 4.1, marker list, row 210.
+  snapshot_sha256: b832649b693dbc25e467b4d6e7f10e1adeb8b940d4a47332492e60f2e04daea7
+  support: supports
+  summary: YDR481C was a vacuole marker. Neither Fol1 nor Fol2 is listed as a training
+    protein. The distinction matters when assessing the matching vacuole calls for
+    Pho8.
+  accessed_at: '2026-12-28T08:23:46.808523Z'
+- evidence_id: pterin-location-filtered
+  kind: primary_source
+  reference: https://pmc-oa-opendata.s3.amazonaws.com/PMC6391909.1/mmc4.xlsx
+  locator: Supplementary data 4, Vacuole rows 10 and 50 and Nucleus row 16. Compare
+    the filtered localization column with the Huh column.
+  snapshot_sha256: ebb2e4f3c739a3f71707ea857c74b0708f22f023608b150345e56d0c37c47992
+  support: supports
+  summary: The filtered comparison retains the vacuolar assignments for Pho8 and Fol2
+    and the nuclear assignment for Fol1. The microscopy comparison puts Fol2 in cytoplasm
+    and nucleus and Fol1 in cytoplasm and mitochondria.
+  accessed_at: '2026-12-28T08:23:46.808810Z'
+- evidence_id: pterin-location-assay-list
+  kind: primary_source
+  reference: https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/09/PXD060102/Sample_list.xlsx
+  locator: PRIDE PXD060102, Sample_list.xlsx, rows 2–7, A–E.
+  snapshot_sha256: 35585203395673a6ca732277f8b284ae47c091ab6211cc7c384279677f761f2a
+  support: supports
+  summary: The samples numbered 14371, 14392 and 14394 are vacuoles. The paired IDs
+    14370, 14393 and 14395 denote whole-cell preparations. The first two samples have
+    Bj3505 names, and the remaining four have BY4741 names.
+  accessed_at: '2026-12-28T08:23:46.809143Z'
+- evidence_id: pterin-location-sample-assignment
+  kind: primary_source
+  reference: https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/09/PXD060102/sample_description.sdrf.txt
+  locator: PRIDE PXD060102, sample_description.sdrf.txt, rows 2–7. Source name, strain,
+    assay, data file and purification fields.
+  snapshot_sha256: aba03b8eac345de730369308fb88f5e6259cec311e8bb4f711bb58d8d825b60d
+  support: supports
+  summary: Each file name, numeric assay, strain and purification label agrees with
+    the sample list. Pairing by assay number resolves the direction of the three ratios
+    despite the reversed text labels in the published worksheet. The summary strain
+    discrepancy persists.
+  accessed_at: '2026-12-28T08:23:46.809361Z'
+- evidence_id: pterin-location-sample-integrity
+  kind: primary_source
+  reference: https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/09/PXD060102/checksum.txt
+  locator: PRIDE PXD060102, checksum.txt, rows 4–5.
+  snapshot_sha256: ac8f003963417e982b0cb751ea95331bd5fc53d58728dfedc9072a66c6ebcf73
+  support: supports
+  summary: The recorded checksums match the original Sample_list.xlsx and sample_description.sdrf.txt.
+    These records document the mapping of sample IDs. They do not verify the identities
+    of the physical samples.
+  accessed_at: '2026-12-28T08:23:46.809496Z'
+- evidence_id: pterin-assay-strains
+  kind: primary_source
+  reference: PMID:12221287
+  locator: Materials and Methods, Yeast Strains and Culture Conditions. Compare the
+    Figure 3A and 3B legends.
+  summary: The strain list and panel A identify 971/6c as wild type and 971/6a as
+    the fol2:HIS3 mutant. The panel B legend also calls 971/6a wild type. The extract
+    comparison follows the WT and vector labels without assigning the WT bar to a
+    particular isolate.
+  snapshot_sha256: 4cbb66224eb4089d300df0e162bed1823d81d2a414490fd0fc3e17d00dd6ccfe
+  support: context_only
+  accessed_at: '2026-12-28T16:21:17.624960Z'
+- evidence_id: pterin-assay-rescue
+  kind: primary_source
+  reference: PMID:12221287
+  locator: Figure 3A, both plates and legend. Results, complementation and retransformation.
+  summary: With folate supplied, all five sectors show growth. Without it, the wild
+    type and the mutant expressing either full-length plant enzyme grew. The untransformed
+    mutant and the mutant carrying the empty vector did not. The authors also report
+    rescue upon retransformation.
+  snapshot_sha256: 4cbb66224eb4089d300df0e162bed1823d81d2a414490fd0fc3e17d00dd6ccfe
+  support: supports
+  accessed_at: '2026-12-28T16:21:17.624960Z'
+- evidence_id: pterin-assay-rate
+  kind: primary_source
+  reference: PMID:12221287
+  locator: Figure 3B, WT, V, Le, At, Le-N and Le-C bars and legend. Results, activity
+    in desalted extracts.
+  summary: The WT bar is just above 5 pmol per minute per mg of protein. The full-length
+    tomato and Arabidopsis enzymes gave higher activities in the mutant. The authors
+    detected no activity in the empty-vector control or with either isolated tomato
+    domain.
+  snapshot_sha256: 4cbb66224eb4089d300df0e162bed1823d81d2a414490fd0fc3e17d00dd6ccfe
+  support: supports
+  accessed_at: '2026-12-28T16:21:17.624960Z'
+- evidence_id: pterin-assay-gtp
+  kind: primary_source
+  reference: PMID:12221287
+  locator: Materials and Methods, Protein Extraction and Analysis and GCHI Assays.
+    Figure 3B–C.
+  summary: The standard assay used 1 mM GTP with enzyme for one hour. The yeast extracts
+    were clarified and desalted. The GTP concentration series in panel C tests the
+    recombinant tomato enzyme.
+  snapshot_sha256: 4cbb66224eb4089d300df0e162bed1823d81d2a414490fd0fc3e17d00dd6ccfe
+  support: supports
+  accessed_at: '2026-12-28T16:21:17.624960Z'
+- evidence_id: pterin-assay-hydrolysis
+  kind: primary_source
+  reference: PMID:12221287
+  locator: Materials and Methods, GCHI Assays, bracketed control after the oxidation
+    protocol.
+  summary: The authors report hydrolysis of dihydroneopterin triphosphate by phosphatases
+    in yeast extracts during the reaction. They did not identify the enzyme, measure
+    the released phosphate species or resolve the order of cleavage.
+  snapshot_sha256: 4cbb66224eb4089d300df0e162bed1823d81d2a414490fd0fc3e17d00dd6ccfe
+  support: supports
+  accessed_at: '2026-12-28T16:21:17.624960Z'
+- evidence_id: pterin-assay-cyclization
+  kind: primary_source
+  reference: PMID:12221287
+  locator: Materials and Methods, GCHI Assays, control for the alkaline treatment.
+    Results following Figure 3E.
+  summary: Triphosphate remaining at the alkaline step can form a cyclic monophosphate
+    that resists phosphatase. The authors used cyclization as a diagnostic for triphosphate.
+    This cyclic product is chemically distinct from a linear 3′-phosphate.
+  snapshot_sha256: 4cbb66224eb4089d300df0e162bed1823d81d2a414490fd0fc3e17d00dd6ccfe
+  support: context_only
+  accessed_at: '2026-12-28T16:21:17.624960Z'
+- evidence_id: pterin-assay-workup
+  kind: primary_source
+  reference: PMID:12221287
+  locator: Materials and Methods, GCHI Assays, quench, alkaline phosphatase treatment
+    and fluorescence detection.
+  summary: The investigators stopped the assay with an acidic iodine solution, then
+    treated the oxidized sample with alkaline phosphatase. They quantified neopterin
+    by fluorescence against a standard. This added phosphatase was part of the analytical
+    procedure.
+  snapshot_sha256: 4cbb66224eb4089d300df0e162bed1823d81d2a414490fd0fc3e17d00dd6ccfe
+  support: supports
+  accessed_at: '2026-12-28T16:21:17.624960Z'
+- evidence_id: pterin-assay-spike
+  kind: primary_source
+  reference: PMID:12221287
+  locator: Materials and Methods, GCHI Assays, recovery correction before the pterin
+    standards.
+  summary: The investigators added 7,8-dihydro-D-neopterin 3′-monophosphate before
+    incubation to estimate recovery. They corrected the results for about 50% recovery.
+    This addition does not show that yeast formed the monophosphate.
+  snapshot_sha256: 4cbb66224eb4089d300df0e162bed1823d81d2a414490fd0fc3e17d00dd6ccfe
+  support: context_only
+  accessed_at: '2026-12-28T16:21:17.624960Z'
+- evidence_id: pterin-assay-wt
+  kind: primary_source
+  reference: PMID:12221287
+  locator: Figure 3D, N, WT and Le traces. Results, assay product after oxidation
+    and dephosphorylation.
+  summary: The processed WT and tomato samples gave peaks near the neopterin standard
+    at about seven minutes. The readout does not distinguish the phosphorylation states
+    present before sample processing.
+  snapshot_sha256: 4cbb66224eb4089d300df0e162bed1823d81d2a414490fd0fc3e17d00dd6ccfe
+  support: supports
+  accessed_at: '2026-12-28T16:21:17.624960Z'
+- evidence_id: pterin-assay-tomato
+  kind: primary_source
+  reference: PMID:12221287
+  locator: Figure 3E, T and Le traces and legend. Results, direct product of the plant
+    enzyme.
+  summary: After chromatographic separation from endogenous phosphatases, the oxidized
+    tomato enzyme product coeluted with neopterin triphosphate without added phosphatase
+    treatment. This panel has no WT yeast trace.
+  snapshot_sha256: 4cbb66224eb4089d300df0e162bed1823d81d2a414490fd0fc3e17d00dd6ccfe
+  support: context_only
+  accessed_at: '2026-12-28T16:21:17.624960Z'
+- evidence_id: pterin-assay-neopterin
+  kind: primary_source
+  reference: PMID:17220358
+  locator: Figure 7, NPt row and upper controls. See the Figure 6 legend for abbreviations
+    and the yeast Results for serial growth.
+  summary: The fol2 mutant grew when supplied with dihydroneopterin. The oxidized
+    neopterin comparison lacked visible mutant growth, although wild type grew. Folinic
+    acid also supported the mutant. Growth on the supplied dihydro form bypasses the
+    proposed phosphate removals.
+  snapshot_sha256: 3efb86e2722d1c5a5075a8d4370c95c1f6cb71596d09e6f4d7f5d7409439927e
+  support: supports
+  accessed_at: '2026-12-28T16:21:17.624960Z'
+- evidence_id: pterin-assay-hydroxymethyl
+  kind: primary_source
+  reference: PMID:17220358
+  locator: Figure 7, PtCH₂OH row. Results, Folate Synthesis from Dihydropterins or
+    PtCH₂OH in Yeast.
+  summary: Both reduced and oxidized hydroxymethylpterin supported growth of the fol2
+    mutant. The authors infer reduction of the oxidized compound. These plates do
+    not identify a reductase or measure the substrate bound by the Fol1 kinase.
+  snapshot_sha256: 3efb86e2722d1c5a5075a8d4370c95c1f6cb71596d09e6f4d7f5d7409439927e
+  support: supports
+  accessed_at: '2026-12-28T16:21:17.624960Z'
+- evidence_id: pterin-assay-conditions
+  kind: primary_source
+  reference: PMID:17220358
+  locator: Figure 7, yeast growth conditions and replication in the legend.
+  summary: The experiment compared four independent mutant clones with wild type after
+    two successive streaks. The medium contained ascorbate and dithiothreitol and
+    the plates were incubated under nitrogen. The endpoint was growth under these
+    reducing conditions.
+  snapshot_sha256: 3efb86e2722d1c5a5075a8d4370c95c1f6cb71596d09e6f4d7f5d7409439927e
+  support: context_only
+  accessed_at: '2026-12-28T16:21:17.624960Z'
+- evidence_id: pterin-assay-formyl
+  kind: primary_source
+  reference: PMID:17220358
+  locator: Figure 7, PtCHO row, and the last sentences of the yeast Results.
+  summary: The reduced aldehyde supported mutant growth. The photographed oxidized
+    aldehyde condition shows no comparable growth. The authors mention occasional
+    growth with the oxidized compound in other experiments. This variability limits
+    inference from a single plate.
+  snapshot_sha256: 3efb86e2722d1c5a5075a8d4370c95c1f6cb71596d09e6f4d7f5d7409439927e
+  support: context_only
+  accessed_at: '2026-12-28T16:21:17.624960Z'
+- evidence_id: pterin-assay-extracts
+  kind: primary_source
+  reference: PMID:12221287
+  locator: Figure 3A–B, sectors and bars. Compare the genotype list and caption.
+  summary: The full-length tomato and Arabidopsis constructs support growth without
+    added folate. Their bars are approximately 11 and 21 pmol per minute per mg of
+    protein. The WT control is near 5.5. The values are visual estimates from a plot
+    of means with standard errors for three replicates. They cannot be assigned to
+    equivalent amounts of purified enzyme.
+  snapshot_sha256: 39a2994cce2c08b5a3894ed6f575674a35af31a3a41cde814a13f9674d392608
+  support: supports
+  accessed_at: '2026-12-28T16:21:17.624960Z'
+- evidence_id: pterin-assay-chromatograms
+  kind: primary_source
+  reference: PMID:12221287
+  locator: Figure 3D and E, labeled traces, standards and separate time axes.
+  summary: Panel D compares processed WT, Le and neopterin traces near seven minutes.
+    Panel E compares only Le and the triphosphate standard between two and three minutes.
+    An intact yeast triphosphate peak cannot be read from panel E.
+  snapshot_sha256: 39a2994cce2c08b5a3894ed6f575674a35af31a3a41cde814a13f9674d392608
+  support: supports
+  accessed_at: '2026-12-28T16:21:17.624960Z'
+- evidence_id: pterin-assay-genotypes
+  kind: primary_source
+  reference: PMID:17220358
+  locator: Materials and Methods, Escherichia coli and Yeast Strains. Compare the
+    strain list in the 2002 assay paper.
+  summary: The later study also lists 971/6c without the disruption and 971/6a with
+    fol2:HIS3. The genotype lists support the growth comparison. They cannot resolve
+    the conflicting WT designation on the earlier extract panel.
+  snapshot_sha256: 3efb86e2722d1c5a5075a8d4370c95c1f6cb71596d09e6f4d7f5d7409439927e
+  support: context_only
+  accessed_at: '2026-12-28T16:21:17.624960Z'
+- evidence_id: pterin-assay-plate
+  kind: primary_source
+  reference: PMID:17220358
+  locator: Figure 7, upper rescue controls and NPt, MPt, PtCH₂OH, Pte and PtCHO rows.
+    Compare the yeast Results.
+  summary: The mutant streaks are visible in all five dihydro rows. Among the photographed
+    oxidized compounds, clear mutant growth is confined to the hydroxymethyl row.
+    The WT streaks are visible in the oxidized column throughout. The comparison measures
+    growth and does not identify a transport or reduction enzyme.
+  snapshot_sha256: 9d88bfeb39416eef41bb8f90af2d925885cf0300140a8e41650ceaf0d17fb29a
+  support: supports
+  accessed_at: '2026-12-28T16:21:17.624960Z'
+- evidence_id: pterin-assay-folio
+  kind: primary_source
+  reference: PMID:15169867
+  locator: Materials and Methods, reagents and aldolase assay. Figure 1 legend and
+    Table 3, yeast rows.
+  summary: The investigators started the aldolase assay with purchased free dihydroneopterin.
+    Activity was below the detection limit in the fol1 deletion extract and rose with
+    Fol1 overexpression. The scheme suggests Pho8 upstream. The aldolase experiment
+    did not supply the triphosphate to test that suggestion.
+  snapshot_sha256: 5303b1a517fdf4b6fa0e80173641c7a9d97e30c338b9009b661c8f8dac1267a8
+  support: supports
+  accessed_at: '2026-12-28T16:21:17.624960Z'
+- evidence_id: pterin-assay-chebi
+  kind: database
+  reference: CHEBI:58762
+  locator: ChEBI release 255, CHEBI:58762 label, empirical formula and charge. Compare
+    the two linear phosphate edges in the maintained record.
+  summary: The linear dianion has formula C9H12N5O7P and charge −2. It cancels with
+    coefficient one on summing the two modeled reactions. The alkaline cyclization
+    control did not identify this intermediate.
+  snapshot_sha256: 522dc9f4a0ff436781b46363a5528254905c4c30a75e62ea2118f24753ee8f1d
+  support: context_only
+  accessed_at: '2026-12-28T16:21:17.624960Z'
+- evidence_id: pterin-assay-equations
+  kind: database
+  reference: BiGG:iMM904
+  locator: Zero-based reactions 73 and 1319, metabolites, lower bounds and gene rules.
+    Compare native edges for both GO-CAM hydrolyses.
+  summary: The two steps consume two waters and yield one diphosphate, one orthophosphate
+    and one proton along with the free pterin. Reaction PPA consumes a diphosphate
+    and water and yields two orthophosphates and one proton. The sum is identical
+    to AKP1 for every metabolite and charge. This is a stoichiometric comparison.
+  snapshot_sha256: 1f7c573c2cf3da104fe48c49d6ae8e5a4a3472e7dc03c173c660e8bd9bb2557f
+  support: context_only
+  accessed_at: '2026-12-28T16:21:17.624960Z'
+- evidence_id: pterin-assay-rules
+  kind: database
+  reference: BiGG:iMM904
+  locator: Zero-based reactions 73, 1319 and 1320. Gene rows 338, 648 and 651 and
+    compartment suffixes.
+  summary: AKP1 uses YDR481C, PHO8. The cytosolic PPA rule specifies YBR011C, IPP1.
+    PPAm uses mitochondrial metabolites and YMR267W, PPA2. The mitochondrial equation
+    cannot be substituted in the cytosolic balance without specifying transport.
+  snapshot_sha256: 1f7c573c2cf3da104fe48c49d6ae8e5a4a3472e7dc03c173c660e8bd9bb2557f
+  support: context_only
+  accessed_at: '2026-12-28T16:21:17.624960Z'
+- evidence_id: pterin-assay-ipp
+  kind: primary_source
+  reference: PMID:23479727
+  locator: Pages 13083 and 13085, strain and assay methods, Figure 1A–B and legend.
+  summary: YPC3 is a W303-1a derivative with conditional IPP1 expression. The release
+    assay used inorganic diphosphate. The authors subtracted activity remaining with
+    fluoride. Activity decreased on both glucose regimens while the galactose control
+    retained activity. They did not test pterin phosphates.
+  snapshot_sha256: 0485453a314f78c93277f64b51312d3417d1f654e46cdd15a3398c00da424fe6
+  support: context_only
+  accessed_at: '2026-12-28T16:21:17.624960Z'
+- evidence_id: pterin-assay-timing
+  kind: primary_source
+  reference: PMID:23479727
+  locator: Pages 13083–13085, Cell Extracts and Enzymatic Assays, Results on Ipp1
+    depletion, Figure 1B, both square symbols at six hours.
+  summary: The text describes undetectable activity at six hours on glucose, but both
+    plotted means are above zero at that time. The legend describes whole lysates
+    and the methods describe fractions enriched for cytosol. The direction of the
+    change is clear. The exact time of activity loss and fraction purity are uncertain.
+  snapshot_sha256: 0485453a314f78c93277f64b51312d3417d1f654e46cdd15a3398c00da424fe6
+  support: context_only
+  accessed_at: '2026-12-28T16:21:17.624960Z'
+- evidence_id: pho8-study-pep4
+  reference: UniProtKB:P07267
+  kind: authority
+  locator: '#/organism/taxonId, #/genes/0, #/proteinDescription/recommendedName and
+    #/uniProtKBCrossReferences/38.'
+  summary: The reviewed yeast entry maps PEP4 at YPL154C to SGD S000006075 in S288C
+    (taxon 559292). Its recommended protein name is Saccharopepsin.
+  snapshot_sha256: d351c2047fe3314c46b441ee7e5b85f56b199b36e34a337686c1227a22c2e944
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+  support: supports
+- evidence_id: pho8-study-zrc1
+  reference: UniProtKB:P20107
+  kind: authority
+  locator: '#/organism/taxonId, #/genes/0, #/proteinDescription/recommendedName and
+    #/uniProtKBCrossReferences/22.'
+  summary: The reviewed yeast entry maps ZRC1 at YMR243C to SGD S000004856 in S288C
+    (taxon 559292). Its recommended protein name is Vacuolar zinc transporter ZRC1.
+  snapshot_sha256: 99bc70b90e8acd84a6c7daf32c0fccc9b93e4951137dfcda41fa641d791f2a5e
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+  support: supports
+- evidence_id: pho8-study-cot1
+  reference: UniProtKB:P32798
+  kind: authority
+  locator: '#/organism/taxonId, #/genes/0, #/proteinDescription/recommendedName and
+    #/uniProtKBCrossReferences/22.'
+  summary: The reviewed yeast entry maps COT1 at YOR316C to SGD S000005843 in S288C
+    (taxon 559292). Its recommended protein name is Vacuolar zinc transporter COT1.
+  snapshot_sha256: f837bcc3f4da809d3bf58583b948a235abbdf1adfb27bf650f0bc0ee0094059e
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+  support: supports
+- evidence_id: pho8-study-vps4
+  reference: UniProtKB:P52917
+  kind: authority
+  locator: '#/organism/taxonId, #/genes/0, #/proteinDescription/recommendedName and
+    #/uniProtKBCrossReferences/47.'
+  summary: The reviewed yeast entry maps VPS4 at YPR173C to SGD S000006377 in S288C
+    (taxon 559292). Its recommended protein name is Vacuolar protein sorting-associated
+    protein 4.
+  snapshot_sha256: 1c21ec9d43901eb7299891de3aecd4f1cc9756e005906c44ccc47152fce1a509
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+  support: supports
+- evidence_id: pho8-study-protease
+  reference: UniProtKB:P07267
+  kind: authority
+  locator: '#/comments/0/texts and #/comments/2/subcellularLocations/0.'
+  summary: The reviewed entry places the aspartyl protease Pep4 in the vacuole and
+    describes its role in processing other vacuolar proteases.
+  snapshot_sha256: d351c2047fe3314c46b441ee7e5b85f56b199b36e34a337686c1227a22c2e944
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+  support: supports
+- evidence_id: pho8-study-zrc-membrane
+  reference: UniProtKB:P20107
+  kind: authority
+  locator: '#/comments/3/subcellularLocations/0 and #/comments/0/texts/0.'
+  summary: UniProt places Zrc1 in the vacuole membrane and describes zinc transport
+    into the vacuole. The location carries experimental evidence. The multipass topology
+    is a sequence prediction.
+  snapshot_sha256: 99bc70b90e8acd84a6c7daf32c0fccc9b93e4951137dfcda41fa641d791f2a5e
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+  support: supports
+- evidence_id: pho8-study-cot-membrane
+  reference: UniProtKB:P32798
+  kind: authority
+  locator: '#/comments/3/subcellularLocations/0 and #/comments/0/texts/0.'
+  summary: UniProt places Cot1 in the vacuole membrane and describes zinc transport
+    into the vacuole. The location carries experimental evidence. The multipass topology
+    is a sequence prediction.
+  snapshot_sha256: f837bcc3f4da809d3bf58583b948a235abbdf1adfb27bf650f0bc0ee0094059e
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+  support: supports
+- evidence_id: pho8-study-sorting
+  reference: UniProtKB:P52917
+  kind: authority
+  locator: '#/comments/0/texts/0.'
+  summary: The reviewed yeast record assigns Vps4 a role in multivesicular body sorting
+    and transport from the prevacuolar compartment.
+  snapshot_sha256: 1c21ec9d43901eb7299891de3aecd4f1cc9756e005906c44ccc47152fce1a509
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+  support: supports
+- evidence_id: pho8-study-strains
+  reference: PMID:19298366
+  kind: primary_source
+  locator: Experimental Procedures, yeast strains. Compare Figures 1, 2, 6 and 7.
+  summary: WQY11 carries the pep4 disruption in CM100. CM102 and CM103 are the respective
+    zrc1 and cot1 single mutants in that background. CM137 carries both disruptions.
+  snapshot_sha256: 405f7a0fa293b9476b3f55649f47e22b5cb3f422a72cc1620b9e212aaf988f42
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+  support: context_only
+- evidence_id: pho8-study-precursor
+  reference: PMID:19298366
+  kind: primary_source
+  locator: Results on Pho8 turnover, Figure 2A–C. Compare Figure 1A.
+  summary: After shutting off expression, Pho8 signal declined faster at low zinc.
+    In pep4 cells, the authors detected only precursor, with little change across
+    zinc levels. They note that several proteases depend on Pep4 for maturation.
+  snapshot_sha256: 405f7a0fa293b9476b3f55649f47e22b5cb3f422a72cc1620b9e212aaf988f42
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+  support: supports
+- evidence_id: pho8-study-pellet
+  reference: PMID:2676517
+  kind: primary_source
+  locator: Figure 3, p. 2243, and Figures 5–6, pp. 2244–2245.
+  summary: Mature Pho8 in SEY2101 and precursor in the pep4 derivative both partitioned
+    into the membrane pellet. The mature form retained its N terminus. The authors
+    inferred processing at the C terminus.
+  snapshot_sha256: 45ceb6665c451e5ade4b47ccd3c5fa349cfdf665cf588176c151c186d639d564
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+  support: supports
+- evidence_id: pho8-study-bypass
+  reference: PMID:19298366
+  kind: primary_source
+  locator: Results and Figure 8A–B, full-length Pho8 and Pho8ΔC22. The two plots in
+    B have different scales.
+  summary: Deleting the 22 C-terminal residues removed the inhibitory segment. The
+    shortened protein gave zinc-responsive phosphatase activity in pep4 cells, where
+    the full-length construct gave little activity. The pep4 signal for the shortened
+    protein remained below that in wild type.
+  snapshot_sha256: 405f7a0fa293b9476b3f55649f47e22b5cb3f422a72cc1620b9e212aaf988f42
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+  support: supports
+- evidence_id: pho8-study-truncated
+  reference: PMID:19298366
+  kind: primary_source
+  locator: Figure 8C, pPHO8-ΔC22. Compare Figure 6A.
+  summary: The C-terminal deletion retained a strong response to zinc. In zinc-replete
+    cells loss of both Zrc1 and Cot1 still reduced the activity of this construct.
+    Loss of Msc2 and Zrg17 together had little effect in cells retaining Zrc1 and
+    Cot1.
+  snapshot_sha256: 405f7a0fa293b9476b3f55649f47e22b5cb3f422a72cc1620b9e212aaf988f42
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+  support: supports
+- evidence_id: pho8-study-pair
+  reference: PMID:19298366
+  kind: primary_source
+  locator: Results and Figure 6A–B, pGAL1-PHO8. Compare the single, double and quadruple
+    mutants.
+  summary: With ample zinc, either single mutant retained near-control activity. The
+    authors report about 30% of control activity in the zrc1 cot1 double mutant. Additional
+    loss of Msc2 and Zrg17 did not eliminate the residual activity.
+  snapshot_sha256: 405f7a0fa293b9476b3f55649f47e22b5cb3f422a72cc1620b9e212aaf988f42
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+  support: supports
+- evidence_id: pho8-study-normalized
+  reference: PMID:19298366
+  kind: primary_source
+  locator: Figure 7A–C, expression adjustment and normalization to m1 plus m2.
+  summary: Under zinc-replete conditions, the double mutant showed lower activity
+    than wild type after adjustment for mature Pho8. Zinc plus pyrithione raised normalized
+    activity toward the wild-type value. The analysis combined both mature forms.
+  snapshot_sha256: 405f7a0fa293b9476b3f55649f47e22b5cb3f422a72cc1620b9e212aaf988f42
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+  support: supports
+- evidence_id: pho8-study-nterm
+  reference: PMID:19298366
+  kind: primary_source
+  locator: Figure 9A–C and E, Pho8ΔN60 and Pho8ΔN60ΔC22.
+  summary: The ΔN60 reporter retains the C-terminal inhibitory region. With zinc and
+    nitrogen present, the construct lacking both termini showed more activity than
+    ΔN60. The authors could not resolve a processed ΔN60 band on the blot after nitrogen
+    withdrawal.
+  snapshot_sha256: 405f7a0fa293b9476b3f55649f47e22b5cb3f422a72cc1620b9e212aaf988f42
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+  support: supports
+- evidence_id: pho8-study-withdrawal
+  reference: PMID:19298366
+  kind: primary_source
+  locator: Figure 9C–D and Results on cytosolic Pho8ΔN60ΔC22.
+  summary: The doubly truncated reporter had appreciable initial activity in both
+    backgrounds in panel D. Nitrogen withdrawal increased activity in wild type. The
+    zrc1 cot1 mutant lacked this increase. The test did not identify the active compartment
+    of each molecule.
+  snapshot_sha256: 405f7a0fa293b9476b3f55649f47e22b5cb3f422a72cc1620b9e212aaf988f42
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+  support: supports
+- evidence_id: pho8-study-reporter
+  reference: PMID:19298366
+  kind: primary_source
+  locator: Experimental Procedures, alkaline phosphatase activity assay. Compare Figures
+    6–9.
+  summary: The alkaline phosphatase readout used p-nitrophenyl phosphate in permeabilized
+    cells. It does not measure dephosphorylation of a pterin or zinc occupancy of
+    either mature form.
+  snapshot_sha256: 405f7a0fa293b9476b3f55649f47e22b5cb3f422a72cc1620b9e212aaf988f42
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+  support: context_only
+- evidence_id: pho8-study-total
+  reference: PMID:10856230
+  kind: primary_source
+  locator: Figure 8A (cdd305f8), CM100–107, ZRT3-positive and zrt3 backgrounds.
+  summary: Atomic absorption measurements showed less cell-associated zinc in each
+    single mutant and the lowest amounts with both ZRC1 and COT1 disrupted. The additional
+    accumulation seen on loss of ZRT3 largely disappeared in the double transporter
+    mutant.
+  snapshot_sha256: 55395808cdb43cfa9e43ed086d2c278e40ea1543a7a763ffade3e2cdbdca655f
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+  support: supports
+- evidence_id: pho8-study-vesicles
+  reference: PMID:12161436
+  kind: primary_source
+  locator: '#/resultList/result/0/abstractText, vacuolar membrane vesicles.'
+  summary: The authors measured a ZRC1-dependent zinc transport activity in yeast
+    vacuolar membrane vesicles. They also measured residual transport independent
+    of both Zrc1 and Cot1. The vesicle assay does not assign this residual component
+    to Cot1.
+  snapshot_sha256: f097cda482f02e82e691dcbe0c7ca56f53d4d165bb15c86584c082a26ba08ed7
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+  support: supports
+- evidence_id: pho8-study-storage
+  reference: PMID:17526722
+  kind: primary_source
+  locator: '#/resultList/result/0/abstractText, fractionation and X-ray microanalysis.'
+  summary: The authors report a joint requirement for Zrc1 and Cot1 in vacuolar zinc
+    uptake during steady growth. Other transporters contributed when cells received
+    zinc after zinc limitation.
+  snapshot_sha256: a6f4c05c632296469aaab630dd8f27166c3e23a32bc188872e75da79da69b0ac
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+  support: supports
+- evidence_id: pho8-study-endogenous
+  reference: PMID:25902403
+  kind: primary_source
+  locator: Materials and methods, yeast strains and Pho8 assays. Compare Figure 5B–C.
+  summary: The study used the SEY6210 background for Figure 5. The fluorigenic assay
+    measured endogenous soluble Pho8. The authors separately assayed an engineered
+    Pho8Δ60 reporter in strains from a different background.
+  snapshot_sha256: 6ce227e33cd092924800f94d52a2e82d8e421956a82f8c08aa1b57bbd9847aef
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+  support: supports
+- evidence_id: pho8-study-mutants
+  reference: DOI:10.7554/eLife.07736.023
+  kind: primary_source
+  locator: Blatt1, A4–B16 and A40–B40. Compare the strain exceptions in the article
+    methods.
+  summary: MBY3 and MBY4 carry vps4 disruptions in SEY6210 and SEY6210.1, respectively.
+    TVY614 carries pep4, prc1 and prb1 disruptions in SEY6210. Rows 15–16 list the
+    separate PHO8Δ60 reporter strains. The table alone does not assign a single vps4
+    isolate to each panel.
+  snapshot_sha256: 65be7093dfcf038b2500cb062cdc8075dcadf20f89a73ed8aa6ed7170e6e187b
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+  support: context_only
+- evidence_id: pho8-study-triple
+  reference: PMID:25902403
+  kind: primary_source
+  locator: Figure 5B, lane 1, and Figure 5C, left group.
+  summary: The pep4 prb1 prc1 triple mutant retained precursor. The authors detected
+    neither maturation nor soluble activity. This comparison removes three peptidases
+    together.
+  snapshot_sha256: 6ce227e33cd092924800f94d52a2e82d8e421956a82f8c08aa1b57bbd9847aef
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+  support: supports
+- evidence_id: pho8-study-processing
+  reference: PMID:25902403
+  kind: primary_source
+  locator: Figure 5B, lanes 2–5, and Results on the production of soluble Pho8.
+  summary: Cells lacking Vps4 still formed mature membrane Pho8. During starvation
+    the soluble band increased much less than in wild type. The authors attribute
+    release of soluble Pho8 to a second, unidentified proteolytic activity in the
+    vacuole.
+  snapshot_sha256: 6ce227e33cd092924800f94d52a2e82d8e421956a82f8c08aa1b57bbd9847aef
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+  support: supports
+- evidence_id: pho8-study-activity
+  reference: PMID:25902403
+  kind: primary_source
+  locator: Figure 5C, rich medium and three hours of starvation. Compare the atg8
+    and atg5 controls.
+  summary: Within three hours, soluble Pho8 activity rose at least fivefold in wild
+    type and roughly twofold from a lower baseline in the vps4 mutant. Both autophagy
+    mutants retained an early increase. The values are relative activities, with four
+    replicates.
+  snapshot_sha256: 6ce227e33cd092924800f94d52a2e82d8e421956a82f8c08aa1b57bbd9847aef
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+  support: supports
+- evidence_id: pho8-study-sorting-control
+  reference: PMID:25902403
+  kind: primary_source
+  locator: Figure 5D and legend, Figure 5 supplement 1C and Results on Vps10 overexpression.
+  summary: Extra Vps10 raised soluble Pho8 activity in vps4 cells to about 80% of
+    the control in rich medium. A large deficit remained after three hours of starvation.
+    The control in panels D and E carried a multicopy VPS10 plasmid in a vps10 deletion
+    strain.
+  snapshot_sha256: 6ce227e33cd092924800f94d52a2e82d8e421956a82f8c08aa1b57bbd9847aef
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+  support: context_only
+- evidence_id: pho8-study-tagged
+  reference: PMID:25902403
+  kind: primary_source
+  locator: Figure 5E, Pep4-GFP and FM4-64, rich medium and four hours of starvation.
+    See also Results on hydrolase sorting.
+  summary: Pep4-GFP signal occupied the vacuole lumen in the control. In vps4 cells
+    the authors detected the fusion in both the vacuole lumen and class E compartments.
+    Delivery to the vacuole persisted.
+  snapshot_sha256: 6ce227e33cd092924800f94d52a2e82d8e421956a82f8c08aa1b57bbd9847aef
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+  support: supports
+- evidence_id: pho8-study-pho8-ratio
+  reference: DOI:10.7554/eLife.07736.019
+  kind: primary_source
+  locator: Sheet1, A1–H4 and A2496–H2496. Compare Figure 5A.
+  summary: The PHO8 row (YDR481C) reports normalized log2 starvation-to-rich ratios
+    of 0.683483 in wild type and 0.163591 in vps4 cells. The row lists five and four
+    unique peptides, respectively. Neither significance column is marked. These measurements
+    pool Pho8 forms.
+  snapshot_sha256: f5a5226938c509568f4b40059391f01674ed1a973ed45903a3ea0cb356d93f6e
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+  support: context_only
+- evidence_id: pho8-study-pep4-ratio
+  reference: DOI:10.7554/eLife.07736.019
+  kind: primary_source
+  locator: Sheet1, A1–H4 and A2563–H2563. Compare Figure 5A.
+  summary: The PEP4 row (YPL154C) gives normalized log2 starvation-to-rich ratios
+    of 0.962266 in wild type and 0.370322 in vps4 cells, with 14 and 11 unique peptides.
+    Only the wild-type change is marked significant. The flags concern changes within
+    each genotype.
+  snapshot_sha256: f5a5226938c509568f4b40059391f01674ed1a973ed45903a3ea0cb356d93f6e
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+  support: context_only
+- reference: https://cdn.ncbi.nlm.nih.gov/pmc/blobs/9473/2741694/d68521af809e/nihms141593f2.jpg
+  locator: PMID:19298366, Figure 2A–C. Compare the three Pho8 bands with the Pgk1
+    loading control.
+  summary: The pep4 lanes retain one upper band across zinc conditions. The chase
+    and the steady-state comparison test different effects. Loss of the precursor
+    band can reflect maturation as well as degradation.
+  kind: primary_source
+  snapshot_sha256: a72fd5281184b6691af895c47a14078dbe2b2808f54a3bd2d46b6c8646231aea
+  evidence_id: pho8-check-precursor
+  support: context_only
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+- reference: https://cdn.ncbi.nlm.nih.gov/pmc/blobs/9473/2741694/883ee89d0b5e/nihms141593f6.jpg
+  locator: PMID:19298366, Figure 6A and B. The panels compare activity in the indicated
+    genotypes.
+  summary: The high-zinc bars for the single mutants lie close to wild type. The double
+    and quadruple mutants retain measurable activity across the upper range. The panel
+    gives no evidence of direct binding between a transporter and Pho8.
+  kind: primary_source
+  snapshot_sha256: 7abbbd398b9c3ce4aee7a04096608568209c554b2c28fbc6849a8eef74472043
+  evidence_id: pho8-check-double
+  support: context_only
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+- reference: https://cdn.ncbi.nlm.nih.gov/pmc/blobs/9473/2741694/2dde1260e143/nihms141593f8.jpg
+  locator: PMID:19298366, Figure 8A–C. Compare the scales in panel B and the transporter
+    pairs in C.
+  summary: The pep4 axis in B runs to 50 and the wild-type axis to 250. Removing the
+    tail permits zinc-responsive activity in pep4 cells without restoring the wild-type
+    magnitude. The transmembrane region remains in this construct.
+  kind: primary_source
+  snapshot_sha256: 903a6574b948730545e346a0a895c1aa53ad85b788ab07539751a47ac58ec1d9
+  evidence_id: pho8-check-tail
+  support: context_only
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+- reference: https://cdn.ncbi.nlm.nih.gov/pmc/blobs/a5e9/203372/8a3e2eb3fca6/cdd305f8.jpg
+  locator: PMID:10856230, Figure 8A and B. Compare the two ZRT3 backgrounds.
+  summary: Panel A measures zinc per cell number. In each ZRT3 background the double
+    mutant has less cell-associated zinc than either single mutant. Panel B measures
+    a transcriptional response. Neither reports occupancy of Pho8.
+  kind: primary_source
+  snapshot_sha256: f96514e3875736318e30ac25c263e481cea531a2db389bbec44d38c1127d55bf
+  evidence_id: pho8-check-cells
+  support: context_only
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+- reference: https://pmc-oa-opendata.s3.amazonaws.com/PMC4424281.1/elife07736f005.jpg
+  locator: PMID:25902403, Figure 5B–E. Compare bands p, m and s with the three time
+    points in panel C.
+  summary: The mutant retains the mature membrane band while wild type accumulates
+    a strong soluble band. The plot puts wild type in rich medium at one. The fold
+    changes compare each genotype with its own baseline. The Pep4 fusion images at
+    four hours are separate from the three-hour protein comparison.
+  kind: primary_source
+  snapshot_sha256: 5201dbf8321cf71fa348e36265a0697ec7feaf780b725adc988bd00788b359d1
+  evidence_id: pho8-check-soluble
+  support: context_only
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+- reference: https://pmc-oa-opendata.s3.amazonaws.com/PMC4424281.1/elife07736fs005.jpg
+  locator: PMID:25902403, Figure 5 supplement 1A–C, particularly the Pho8 series in
+    C.
+  summary: The authors distinguish precursor, mature and soluble Pho8 on the blot.
+    The Vps10 comparison also examines other hydrolases. The sorting reporter in B
+    uses a Prc1 signal and cannot itself localize Pho8.
+  kind: primary_source
+  snapshot_sha256: 1d8b76929f186653458e7289eadd2f35fd5451e95cf8dd712fe8551486cb79e4
+  evidence_id: pho8-check-control
+  support: context_only
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+- reference: PMID:19298366
+  locator: Figure 7B–C, paired blots and activities after expression adjustment.
+  summary: The high-zinc bar for the double mutant is still lower after normalization.
+    The ionophore narrows that difference. This does not separate m1 from m2 or measure
+    metal on either form.
+  kind: primary_source
+  snapshot_sha256: 405f7a0fa293b9476b3f55649f47e22b5cb3f422a72cc1620b9e212aaf988f42
+  evidence_id: pho8-check-ionophore
+  support: context_only
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+- reference: PMID:19298366
+  locator: Figure 9A–E, including time zero in D and the mobility controls in E.
+  summary: The double transporter mutant starts above wild type in panel D. The distinguishing
+    observation is the increase after nitrogen withdrawal in wild type. The reporter
+    lacks 60 N-terminal and 22 C-terminal residues. No identity with a native soluble
+    form follows.
+  kind: primary_source
+  snapshot_sha256: 405f7a0fa293b9476b3f55649f47e22b5cb3f422a72cc1620b9e212aaf988f42
+  evidence_id: pho8-check-cytosol
+  support: context_only
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+- reference: BiGG:iMM904
+  locator: Reactions 73, 1319 and 1320, genes 338, 648 and 651. Compare the charged
+    molecules with the two GO-CAM balances.
+  summary: The net AKP1 balance equals the sum of the two model hydrolyses plus cytosolic
+    diphosphate hydrolysis. Only AKP1 lists PHO8. The other two gene rules identify
+    IPP1 and PPA2. This algebra does not identify a pterin substrate of any of the
+    three proteins.
+  kind: database
+  snapshot_sha256: 1f7c573c2cf3da104fe48c49d6ae8e5a4a3472e7dc03c173c660e8bd9bb2557f
+  evidence_id: pho8-check-balances
+  support: context_only
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+- reference: PMID:12221287
+  locator: GCHI assay methods, endogenous hydrolysis and added alkaline phosphatase.
+    Compare the yeast extract assay with the isolated plant protein.
+  summary: The yeast extract observation can accommodate multiple enzymes. The added
+    phosphatase acted after oxidation. None of the zinc, sorting or cleavage comparisons
+    identifies the enzyme acting on the original yeast product.
+  kind: primary_source
+  snapshot_sha256: 4cbb66224eb4089d300df0e162bed1823d81d2a414490fd0fc3e17d00dd6ccfe
+  evidence_id: pho8-check-extract
+  support: context_only
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+- kind: database
+  reference: BiGG:iMM904
+  locator: '#/reactions/397 and #/reactions/396, metabolites, lower and upper bounds
+    and BioCyc cross-references.'
+  summary: The reconstruction includes a two-step route alongside AKP1. DNTPPA produces
+    the monophosphate and diphosphate. DNMPPA consumes the monophosphate and yields
+    free dihydroneopterin and orthophosphate. Both balances match the corresponding
+    GO-CAM hydrolyses.
+  snapshot_sha256: 1f7c573c2cf3da104fe48c49d6ae8e5a4a3472e7dc03c173c660e8bd9bb2557f
+  evidence_id: pho8-model-split
+  support: context_only
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+- kind: database
+  reference: BiGG:iMM904
+  locator: '#/metabolites/412 and the dhpmp_c coefficients in reactions 397 and 396.'
+  summary: The shared model species is cytosolic dhpmp_c, with formula C9H12N5O7P
+    and charge −2. The list of cross-references includes CHEBI:58762. Agreement of
+    the formula and charge cannot establish the intermediate in a yeast cell.
+  snapshot_sha256: 1f7c573c2cf3da104fe48c49d6ae8e5a4a3472e7dc03c173c660e8bd9bb2557f
+  evidence_id: pho8-model-intermediate
+  support: context_only
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+- kind: database
+  reference: BiGG:iMM904
+  locator: '#/reactions/397/gene_reaction_rule, #/reactions/396/gene_reaction_rule,
+    #/genes/126 and #/reactions/73.'
+  summary: DNTPPA has a blank gene rule. DNMPPA lists YDL100C, named GET3 with synonym
+    ARR4 and SGD identifier S000002258. The separate AKP1 rule assigns YDR481C. These
+    are reconstruction choices. They do not name the two anonymous GO-CAM protein
+    instances.
+  snapshot_sha256: 1f7c573c2cf3da104fe48c49d6ae8e5a4a3472e7dc03c173c660e8bd9bb2557f
+  evidence_id: pho8-model-rules
+  support: context_only
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+- kind: authority
+  reference: UniProtKB:Q12154
+  locator: 'Reviewed entry 212, #/genes/0, #/organism/taxonId, #/uniProtKBCrossReferences/45
+    and #/comments/0.'
+  summary: Q12154 maps GET3, also named ARR4, to YDL100C and SGD S000002258 in S288C.
+    The entry describes an ATPase involved in delivering tail-anchored proteins to
+    the endoplasmic reticulum.
+  snapshot_sha256: 335bcfb7efc1db7f4faba9797a9651e495f3d777a878499d5a1f61b84ff2e0b8
+  evidence_id: pho8-model-identity
+  support: context_only
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+- kind: primary_source
+  reference: PMID:23610396
+  locator: PMC3651441, final paragraph of the Introduction, Results on Figures 2 and
+    5 and ATPase assay methods.
+  summary: The authors measured hydrolysis of ATP by yeast Get3, including a comparison
+    with the Get3–Sbh1 complex. The radiolabeled substrate was ATP. These measurements
+    cannot establish or exclude hydrolysis of dihydroneopterin monophosphate.
+  snapshot_sha256: 8997c061d9d80ee50b5880867db718b28ec150715eda08ec3e786ffeff7af277
+  evidence_id: pho8-model-substrate
+  support: context_only
+  accessed_at: '2026-12-28T21:00:53.699121Z'
+- evidence_id: fol2-separate
+  kind: database
+  reference: BiGG:iND750 https://bigg.ucsd.edu/static/models/iND750.json
+  locator: 'BiGG iND750 JSON, #/reactions/665 and #/reactions/664, metabolites, bounds
+    and gene_reaction_rule.'
+  summary: The cytosolic DNTPPA equation releases diphosphate and the monophosphate
+    intermediate. Its gene rule is empty. DNMPPA consumes the monophosphate, releasing
+    orthophosphate and free dihydroneopterin. Only DNMPPA lists YDL100C.
+  snapshot_sha256: 878997a0a205e9a559642142c5085dcbd1d1e05b116c60032783e539b6ea39dd
+  support: supports
+  accessed_at: '2026-12-29T03:14:08.289076Z'
+- evidence_id: fol2-gene
+  kind: database
+  reference: BiGG:iND750 https://bigg.ucsd.edu/static/models/iND750.json
+  locator: 'BiGG iND750 JSON, #/genes/239 and #/metabolites/658. Compare #/reactions/664.'
+  summary: The model names YDL100C as GET3 with synonym ARR4 and SGD identifier S000002258.
+    The DNMPPA substrate dhpmp_c has formula C9H12N5O7P and includes a cross-reference
+    to CHEBI:58762. These annotations do not establish a substrate of the yeast protein.
+  snapshot_sha256: 878997a0a205e9a559642142c5085dcbd1d1e05b116c60032783e539b6ea39dd
+  support: supports
+  accessed_at: '2026-12-29T03:14:08.289076Z'
+- evidence_id: fol2-net
+  kind: database
+  reference: BiGG:iND750 https://bigg.ucsd.edu/static/models/iND750.json
+  locator: 'BiGG iND750 JSON, #/reactions/487 and #/genes/241. Compare #/reactions/664
+    and #/reactions/665.'
+  summary: AKP1 consumes the triphosphate and three waters, producing free dihydroneopterin,
+    three orthophosphates and two protons. It names YDR481C, or PHO8. The two separate
+    reactions give this balance only after adding hydrolysis of the released diphosphate.
+  snapshot_sha256: 878997a0a205e9a559642142c5085dcbd1d1e05b116c60032783e539b6ea39dd
+  support: supports
+  accessed_at: '2026-12-29T03:14:08.289076Z'
+- evidence_id: fol2-double-mutant
+  kind: primary_source
+  reference: PMID:41091082 https://pmc.ncbi.nlm.nih.gov/articles/PMC12687453/
+  locator: Vashist et al., p. 1609, Figure 1B and Results directly below the panel.
+    Tetrad methods on p. 1621.
+  summary: On medium containing folinic acid, W303 spores lacking FOL2 alone formed
+    smaller colonies than wild type. Spores also lacking OPT1 showed no visible growth
+    on day three. The authors report tiny colonies on day six.
+  snapshot_sha256: b9f8ed77d39abf12ec5b024ecc529fb22d87d4b4c9cf75f6ffcac86e440f6b53
+  support: supports
+  accessed_at: '2026-12-29T03:14:08.289076Z'
+- evidence_id: fol2-tetrads
+  kind: primary_source
+  reference: DOI:10.1042/BCJ20253359 https://pmc-oa-opendata.s3.amazonaws.com/PMC12687453.1/bcj-482-21-BCJ20253359-s001.docx
+  locator: Supplementary Table S3, the W303 diploid row. Table S6, strains ABC6515
+    and ABC6516.
+  summary: The W303 cross yielded 32 tetrads. Six were parental ditypes, 20 were tetratypes
+    and six were nonparental ditypes. The table counts genotype classes. The three
+    examples in Figure 1B do not provide a quantitative estimate of colony size for
+    all spores.
+  snapshot_sha256: 9f5ece6c902ee2511014effe7b4b6c4fe182a3b8be0d87b2a88039880f2c841d
+  support: supports
+  accessed_at: '2026-12-29T03:14:08.289076Z'
+- evidence_id: fol2-complement
+  kind: primary_source
+  reference: PMID:41091082 https://pmc.ncbi.nlm.nih.gov/articles/PMC12687453/
+  locator: Printed p. 1611, Figure 3C and preceding Results paragraph. Compare A and
+    B.
+  summary: The BY4742 fol2 deletion strain carrying TEF-OPT1 grew better than the
+    vector control on supplied folinic acid, methyltetrahydrofolate and folic acid.
+    The authors could not measure folic acid uptake directly because of its low solubility.
+  snapshot_sha256: b9f8ed77d39abf12ec5b024ecc529fb22d87d4b4c9cf75f6ffcac86e440f6b53
+  support: supports
+  accessed_at: '2026-12-29T03:14:08.289076Z'
+- evidence_id: fol2-intracellular
+  kind: primary_source
+  reference: PMID:41091082 https://pmc.ncbi.nlm.nih.gov/articles/PMC12687453/
+  locator: Printed p. 1611, Figure 3A and B, legend, Results on pp. 1610–1611 and
+    Transport experiments on p. 1622.
+  summary: In opt1 deletion cells given folinic acid, the five-minute peak area for
+    intracellular folinic acid was about 40,000 cpm with TEF-OPT1 and 4,000 cpm with
+    empty vector. These are estimates from the plotted means. This comparison used
+    a different strain from the fol2 growth assay.
+  snapshot_sha256: b9f8ed77d39abf12ec5b024ecc529fb22d87d4b4c9cf75f6ffcac86e440f6b53
+  support: context_only
+  accessed_at: '2026-12-29T03:14:08.289076Z'
+- evidence_id: fol2-direction
+  kind: database
+  reference: BiGG:iND750 https://bigg.ucsd.edu/static/models/iND750.json
+  locator: 'BiGG iND750 JSON, #/reactions/665 and #/reactions/664, annotation/rhea,
+    metabolites and lower_bound.'
+  summary: Both reaction entries cross-reference both directions in Rhea. The signed
+    coefficients and zero lower bounds select triphosphate hydrolysis as in RHEA:25303
+    and monophosphate hydrolysis as in RHEA:25308. The latter runs opposite to the
+    master equation.
+  snapshot_sha256: 878997a0a205e9a559642142c5085dcbd1d1e05b116c60032783e539b6ea39dd
+  support: supports
+  accessed_at: '2026-12-29T03:14:08.289076Z'
+- evidence_id: fol2-product
+  kind: database
+  reference: BiGG:iMM904 https://bigg.ucsd.edu/static/models/iMM904.json
+  locator: 'BiGG iMM904 JSON, #/reactions/397/metabolites and #/reactions/396/metabolites.
+    Compare #/metabolites/412.'
+  summary: The coefficient of dhpmp_c is +1 in DNTPPA and −1 in DNMPPA. The other
+    phosphorus product of DNTPPA is ppi_c. DNMPPA releases pi_c. No coefficient here
+    distinguishes one bifunctional phosphatase from two enzymes.
+  snapshot_sha256: 1f7c573c2cf3da104fe48c49d6ae8e5a4a3472e7dc03c173c660e8bd9bb2557f
+  support: supports
+  accessed_at: '2026-12-29T03:14:08.289076Z'
+- evidence_id: fol2-compartment
+  kind: database
+  reference: BiGG:iND750 https://bigg.ucsd.edu/static/models/iND750.json
+  locator: 'BiGG iND750 JSON, #/compartments/c, #/metabolites/417, 658 and 412 and
+    #/reactions/665, 664 and 487.'
+  summary: The model assigns the triphosphate, monophosphate and free dihydroneopterin
+    to the cytosol. All participants in DNTPPA, DNMPPA and AKP1 use that compartment.
+    The model assignments do not locate the hydrolytic activity measured in yeast
+    extracts.
+  snapshot_sha256: 878997a0a205e9a559642142c5085dcbd1d1e05b116c60032783e539b6ea39dd
+  support: supports
+  accessed_at: '2026-12-29T03:14:08.289076Z'
+- evidence_id: fol2-ions
+  kind: primary_source
+  reference: DOI:10.1042/BCJ20253359 https://pmc-oa-opendata.s3.amazonaws.com/PMC12687453.1/bcj-482-21-BCJ20253359-s001.docx
+  locator: Supplementary Table S4, metabolite rows and Q1/Q3 columns.
+  summary: The table assigns distinct parent and product ions to folinic acid and
+    methyltetrahydrofolate. It includes a folic acid transition. Listing that transition
+    does not show uptake of folic acid in the cells used for Figure 3.
+  snapshot_sha256: 9f5ece6c902ee2511014effe7b4b6c4fe182a3b8be0d87b2a88039880f2c841d
+  support: context_only
+  accessed_at: '2026-12-29T03:14:08.289076Z'
+- evidence_id: fol2-screen
+  kind: primary_source
+  reference: DOI:10.1042/BCJ20253359 https://pmc-oa-opendata.s3.amazonaws.com/PMC12687453.1/bcj-482-21-BCJ20253359-s001.docx
+  locator: Supplementary Table 1, data rows 27, 76 and 80. Table S6, ABC1530, ABC6349,
+    ABC6363 and ABC1481.
+  summary: The 80 rows list 79 distinct systematic identifiers. MMP1 occurs twice
+    as YLL061W. Both entries correspond to parental strain ABC1530 and the two derived
+    strains have different numbers. The sole OPT1 entry lists YJL212C. The rows cannot
+    establish 80 distinct loci.
+  snapshot_sha256: 9f5ece6c902ee2511014effe7b4b6c4fe182a3b8be0d87b2a88039880f2c841d
+  support: context_only
+  accessed_at: '2026-12-29T03:14:08.289076Z'
+- evidence_id: fol2-frequencies
+  kind: primary_source
+  reference: DOI:10.1042/BCJ20253359 https://pmc-oa-opendata.s3.amazonaws.com/PMC12687453.1/bcj-482-21-BCJ20253359-s001.docx
+  locator: Supplementary Table 2, both BY4741 rows. Compare Figure S1 caption and
+    p. 1608 of the main article.
+  summary: Among the colonies examined, 17 of 21 in wild type and none of 68 in the
+    opt1 deletion showed folate auxotrophy. The wild-type fraction is about 81% from
+    the counts. The table prints about 85%. The comparison scores a growth phenotype
+    and leaves integration sites unverified.
+  snapshot_sha256: 9f5ece6c902ee2511014effe7b4b6c4fe182a3b8be0d87b2a88039880f2c841d
+  support: context_only
+  accessed_at: '2026-12-29T03:14:08.289076Z'
+- evidence_id: fol2-alleles
+  kind: primary_source
+  reference: DOI:10.1042/BCJ20253359 https://pmc-oa-opendata.s3.amazonaws.com/PMC12687453.1/bcj-482-21-BCJ20253359-s001.docx
+  locator: Supplementary Table S6, ABC6480, ABC1481, ABC6515 and ABC6516. Table S8,
+    first row and mutants beginning with pA179G.
+  summary: The strain list separates the BY4742 fol2 deletion, the BY4741 YJL212C
+    deletion and the W303 cross. The mutant plasmids specify a His-Hgt1-HA construct.
+    The labels in Figure 3 do not resolve the tag on the tested TEF-OPT1 plasmid.
+  snapshot_sha256: 9f5ece6c902ee2511014effe7b4b6c4fe182a3b8be0d87b2a88039880f2c841d
+  support: context_only
+  accessed_at: '2026-12-29T03:14:08.289076Z'
+- evidence_id: fol2-separate-assays
+  kind: primary_source
+  reference: PMID:41091082 https://pmc.ncbi.nlm.nih.gov/articles/PMC12687453/
+  locator: Figures 1B and 3A–C, substrate names and strain backgrounds.
+  summary: Folinic acid supports a route around the FOL2 requirement. These assays
+    do not measure uptake of dihydroneopterin, removal of phosphate from its triphosphate
+    or the supply of endogenous substrate to Fol1.
+  snapshot_sha256: b9f8ed77d39abf12ec5b024ecc529fb22d87d4b4c9cf75f6ffcac86e440f6b53
+  support: context_only
+  accessed_at: '2026-12-29T03:14:08.289076Z'
+- evidence_id: fol1-transfer-entry
+  kind: database
+  reference: BiGG:DHNPTtm https://bigg.ucsd.edu/api/v2/universal/reactions/DHNPTtm
+  locator: Universal reaction DHNPTtm, bigg_id, models_containing_reaction, metabolites
+    and reaction_string.
+  summary: BiGG lists iND750 and iMM904 for S. cerevisiae S288C. The two terms are
+    one dihydroneopterin in c and one in m with opposite signs. The equation contains
+    neither a second solute nor an energy donor.
+  snapshot_sha256: 2975676a77993871baab9e20ccc6ba88621323b105f633f110656353f0f9e726
+  support: supports
+  accessed_at: '2026-12-29T08:35:35.802867Z'
+- evidence_id: fol1-transfer-nd
+  kind: database
+  reference: BiGG:iND750 https://bigg.ucsd.edu/static/models/iND750.json
+  locator: iND750 JSON, reactions[646], compartments.c and compartments.m, metabolites[412]
+    and [612].
+  summary: DHNPTtm takes one dhnpt_c from the cytosol and gives one dhnpt_m in mitochondria
+    in the written direction. Both have formula C9H13N5O4. Bounds of −999999 and 999999
+    allow reverse flow. The gene rule is empty.
+  snapshot_sha256: 878997a0a205e9a559642142c5085dcbd1d1e05b116c60032783e539b6ea39dd
+  support: supports
+  accessed_at: '2026-12-29T08:35:35.802867Z'
+- evidence_id: fol1-transfer-mm
+  kind: database
+  reference: BiGG:iMM904 https://bigg.ucsd.edu/static/models/iMM904.json
+  locator: iMM904 JSON, reactions[367], compartments.c and compartments.m, metabolites[407]
+    and [408].
+  summary: The signed terms for DHNPTtm are −1 dhnpt_c and +1 dhnpt_m. Both are neutral
+    with the same formula. The bounds extend from −999999 to 999999. The model leaves
+    the gene rule empty.
+  snapshot_sha256: 1f7c573c2cf3da104fe48c49d6ae8e5a4a3472e7dc03c173c660e8bd9bb2557f
+  support: supports
+  accessed_at: '2026-12-29T08:35:35.802867Z'
+- evidence_id: fol1-transfer-species
+  kind: database
+  reference: DOI:10.5281/zenodo.14210050 https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.0.2/model/yeast-GEM.xml
+  locator: SBML listOfSpecies, s_0343 and s_0344, compartment, fbc chemicalFormula
+    and charge, and ChEBI links. See listOfCompartments, c and m.
+  summary: The cytoplasmic and mitochondrial species both map to 7,8-dihydroneopterin
+    (CHEBI:17001), with formula C9H13N5O4 and charge zero. Phosphorylated forms have
+    separate identifiers.
+  snapshot_sha256: 9fd2c572cace73c2ea835205617313554d1bf89f4ef077f49defbdfa219a4ad7
+  support: supports
+  accessed_at: '2026-12-29T08:35:35.802867Z'
+- evidence_id: fol1-transfer-exchange
+  kind: database
+  reference: DOI:10.5281/zenodo.14210050 https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.0.2/model/yeast-GEM.xml
+  locator: SBML r_1738, notes, annotation, reactant, product and flux bounds. See
+    parameters FB1N1000 and FB5N1000.
+  summary: The reversible reaction links s_0343 to s_0344 at unit stoichiometry and
+    cites BiGG DHNPTtm. The flux bounds are −1000 and 1000. The confidence level is
+    0 and the reaction lacks a gene product association.
+  snapshot_sha256: 9fd2c572cace73c2ea835205617313554d1bf89f4ef077f49defbdfa219a4ad7
+  support: supports
+  accessed_at: '2026-12-29T08:35:35.802867Z'
+- evidence_id: fol1-transfer-method
+  kind: primary_source
+  reference: PMID:39134886 https://pmc.ncbi.nlm.nih.gov/articles/PMC11450192/
+  locator: Methods, Curation of transporter annotations. Discussion, paragraph beginning
+    “From a mathematical perspective”.
+  summary: The authors used TCDB, SGD, UniProt and KEGG for transporter curation.
+    They explain why feasible model fluxes can differ from biological fluxes. The
+    methods supply no substrate uptake measurement for DHNPTtm.
+  snapshot_sha256: 2569d7fecc88d906692b175ec754899a25b643667c02efd9350f73cba4b72369
+  support: context_only
+  accessed_at: '2026-12-29T08:35:35.802867Z'
+- evidence_id: fol1-transfer-branch
+  kind: database
+  reference: DOI:10.5281/zenodo.14210050 https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.0.2/model/yeast-GEM.xml
+  locator: SBML r_1744 and r_0348, notes, gene product associations and the species
+    s_0346, s_0345 and s_0343.
+  summary: The model releases diphosphate from the triphosphate in r_1744. This reaction
+    has confidence 0 and no gene rule. The monophosphate s_0345 supplies r_0348, which
+    assigns YDL100C to release of phosphate and free s_0343 in c.
+  snapshot_sha256: 9fd2c572cace73c2ea835205617313554d1bf89f4ef077f49defbdfa219a4ad7
+  support: supports
+  accessed_at: '2026-12-29T08:35:35.802867Z'
+- evidence_id: fol1-transfer-net
+  kind: database
+  reference: DOI:10.5281/zenodo.14210050 https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.0.2/model/yeast-GEM.xml
+  locator: SBML r_0188, fbc gene product association and lists of reactants and products.
+    Compare r_0348 and r_1738.
+  summary: The model assigns YDR481C to the conversion of s_0346 and three waters
+    to s_0343, two protons and three phosphates in c. Its product enters the same
+    modeled pool as the product of r_0348.
+  snapshot_sha256: 9fd2c572cace73c2ea835205617313554d1bf89f4ef077f49defbdfa219a4ad7
+  support: supports
+  accessed_at: '2026-12-29T08:35:35.802867Z'
+- evidence_id: fol1-transfer-mono
+  kind: database
+  reference: BiGG:iMM904 https://bigg.ucsd.edu/static/models/iMM904.json
+  locator: iMM904 JSON, reactions[396], [367] and [366], metabolites and lower_bound.
+  summary: DNMPPA produces one dhnpt_c. The forward direction of DHNPTtm converts
+    that pool to dhnpt_m, which DHNPAm consumes. The phosphatase and aldolase have
+    zero lower bounds. Only the transport reaction in this sequence is reversible.
+  snapshot_sha256: 1f7c573c2cf3da104fe48c49d6ae8e5a4a3472e7dc03c173c660e8bd9bb2557f
+  support: supports
+  accessed_at: '2026-12-29T08:35:35.802867Z'
+- evidence_id: fol1-transfer-akp
+  kind: database
+  reference: BiGG:iND750 https://bigg.ucsd.edu/static/models/iND750.json
+  locator: iND750 JSON, reactions[487], [646] and [645], metabolites and gene_reaction_rule.
+  summary: AKP1 with gene rule YDR481C releases dhnpt_c. The forward direction of
+    the unassigned DHNPTtm supplies dhnpt_m to DHNPAm with gene rule YNL256W. This
+    route requires access to substrate on the cytosolic side.
+  snapshot_sha256: 878997a0a205e9a559642142c5085dcbd1d1e05b116c60032783e539b6ea39dd
+  support: supports
+  accessed_at: '2026-12-29T08:35:35.802867Z'
+- evidence_id: fol1-transfer-balance
+  kind: database
+  reference: DOI:10.5281/zenodo.14210050 https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.0.2/model/yeast-GEM.xml
+  locator: SBML listOfReactions, all species references to s_0343 and s_0344 in r_0188,
+    r_0348, r_1738 and r_0347.
+  summary: The only sources of s_0343 outside the exchange are r_0188 and r_0348.
+    The only other reaction using s_0344 is forward aldolase r_0347. At steady state
+    the model therefore requires net import equal to the aldolase flux if that flux
+    is positive.
+  snapshot_sha256: 9fd2c572cace73c2ea835205617313554d1bf89f4ef077f49defbdfa219a4ad7
+  support: supports
+  accessed_at: '2026-12-29T08:35:35.802867Z'
+- evidence_id: fol1-transfer-ald
+  kind: database
+  reference: DOI:10.5281/zenodo.14210050 https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.0.2/model/yeast-GEM.xml
+  locator: SBML r_0347, YNL256W, reactant s_0344 and products s_0148 and s_0777. Compare
+    r_1738.
+  summary: The mitochondrial aldolase assigned to FOL1 uses free 7,8-dihydroneopterin
+    and produces a hydroxymethylpterin and glycolaldehyde. Its only substrate is the
+    mitochondrial species on the product side of the written transport equation.
+  snapshot_sha256: 9fd2c572cace73c2ea835205617313554d1bf89f4ef077f49defbdfa219a4ad7
+  support: supports
+  accessed_at: '2026-12-29T08:35:35.802867Z'
+- evidence_id: fol1-transfer-kin
+  kind: database
+  reference: DOI:10.5281/zenodo.14210050 https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.0.2/model/yeast-GEM.xml
+  locator: SBML r_0017 and r_0347, gene product YNL256W and metabolites s_0148, s_0437,
+    s_0006 and s_0424.
+  summary: The model places the kinase in mitochondria with the aldolase. It takes
+    s_0148 and ATP and produces the activated pterin, AMP and a proton. The model
+    uses the 4-ol form of the intermediate (CHEBI:17083).
+  snapshot_sha256: 9fd2c572cace73c2ea835205617313554d1bf89f4ef077f49defbdfa219a4ad7
+  support: supports
+  accessed_at: '2026-12-29T08:35:35.802867Z'
+- evidence_id: fol1-transfer-aldold
+  kind: database
+  reference: BiGG:iND750 https://bigg.ucsd.edu/static/models/iND750.json
+  locator: iND750 JSON, reactions[645] and [942], metabolites and gene_reaction_rule.
+  summary: The model assigns DHNPAm and HPPKm to YNL256W. Both use the mitochondrial
+    pool 2ahhmp_m. DHNPAm also releases h_m. This proton term is specific to the model
+    comparison.
+  snapshot_sha256: 878997a0a205e9a559642142c5085dcbd1d1e05b116c60032783e539b6ea39dd
+  support: supports
+  accessed_at: '2026-12-29T08:35:35.802867Z'
+- evidence_id: fol1-transfer-kinold
+  kind: database
+  reference: BiGG:iMM904 https://bigg.ucsd.edu/static/models/iMM904.json
+  locator: iMM904 JSON, reactions[366] and [930], gene_reaction_rule and metabolites.
+  summary: DHNPAm produces 2ahhmp_m. HPPKm consumes this intermediate and atp_m and
+    releases 2ahhmd_m, amp_m and h_m. Both reactions carry YNL256W. The common compartment
+    is m.
+  snapshot_sha256: 1f7c573c2cf3da104fe48c49d6ae8e5a4a3472e7dc03c173c660e8bd9bb2557f
+  support: supports
+  accessed_at: '2026-12-29T08:35:35.802867Z'
+- evidence_id: fol1-transfer-synth
+  kind: database
+  reference: DOI:10.5281/zenodo.14210050 https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.0.2/model/yeast-GEM.xml
+  locator: SBML r_0017, r_0351 and r_0350, lists of reactants and products and annotations
+    on s_0006 and s_0148.
+  summary: The activated product s_0006 (CHEBI:57602) enters r_0351 with aminobenzoate,
+    releasing diphosphate. The separate entry r_0350 uses unactivated s_0148 with
+    aminobenzoate and releases water. All three reactions carry YNL256W.
+  snapshot_sha256: 9fd2c572cace73c2ea835205617313554d1bf89f4ef077f49defbdfa219a4ad7
+  support: supports
+  accessed_at: '2026-12-29T08:35:35.802867Z'
+- evidence_id: fol1-transfer-later
+  kind: primary_source
+  reference: PMID:15169867 https://pmc.ncbi.nlm.nih.gov/articles/PMC491839/
+  locator: Discussion, paragraph beginning “What are the implications” on the localization
+    of Fol1p. Compare Figure 1 and Table 3.
+  summary: The authors speculate about movement of dihydropteroate or folate derivatives
+    after the Fol1 reactions. Their proposal concerns downstream compounds. The extract
+    activities do not measure mitochondrial uptake of the free aldolase substrate.
+  snapshot_sha256: 5303b1a517fdf4b6fa0e80173641c7a9d97e30c338b9009b661c8f8dac1267a8
+  support: context_only
+  accessed_at: '2026-12-29T08:35:35.802867Z'
+- evidence_id: fol1-transfer-release
+  kind: database
+  reference: yeast912 https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.1.2/model/yeast-GEM.xml
+  locator: Yeast-GEM v9.1.2 SBML, R_r_0017, 0188, 0347, 0348, 0350, 0351, 0524, 1738
+    and 1744. Compare the same nine reactions in v9.0.2.
+  summary: The two releases agree on all nine sets of signed species, flux bounds,
+    reversibility and gene rules after accounting for SBML identifier prefixes. R_r_1738
+    still has confidence 0 and no gene assignment. The releases share model history.
+  snapshot_sha256: 1d107f1d5508324ff82b05bb4c974b41711cdf1599733aabe92ace150ea4808f
+  support: context_only
+  accessed_at: '2026-12-29T08:35:35.802867Z'
+- evidence_id: pterin-route-pool
+  kind: primary_source
+  reference: PMID:14576278 https://pmc.ncbi.nlm.nih.gov/articles/PMC263752/
+  locator: PMC263752, Results on Figure 1C and the combined list in Table 1.
+  summary: The authors combined several separation methods, including analyses of
+    material released with salt or trypsin. Their list of 750 proteins does not specify
+    the contributing fractions for each identification.
+  snapshot_sha256: 24adfb6301d721444abda53dc601d23d0edec13dd7300d7fb54524f7885ad127
+  support: context_only
+  accessed_at: '2026-12-30T00:49:40.860064Z'
+- evidence_id: pterin-route-sickrow
+  kind: primary_source
+  reference: DOI:10.1073/pnas.2135385100 https://sgd-prod-upload.s3.amazonaws.com:443/S000251698/14576278.zip
+  locator: Supplementary Table 1, row 167 counting the header. Compare row 647.
+  summary: YNL256w (FOL1) has 17.6% sequence coverage and a predicted mass of 97,675
+    Da. The mention of FOL2 in the description at row 647 concerns the region next
+    to YGR266w. It is not an identification of Fol2.
+  snapshot_sha256: d1339dd1935e2e21f54ee46c8d5871b04440b0002e4c67680259311b35423f6b
+  support: supports
+  accessed_at: '2026-12-30T00:49:40.860064Z'
+- evidence_id: pterin-route-lc
+  kind: primary_source
+  reference: PMID:16823961 https://sgd-prod-upload.s3.amazonaws.com:443/S000253824/16823961.zip
+  locator: Tables 2, 5 and 6, PDF pp. 28, 44, 47 and 64. The column headers on p.
+    44 apply to the continuation on p. 47.
+  summary: YNL256w appears in the last column of Table 5, for proteins identified
+    only by two-dimensional liquid chromatography. The tables list 93,119 Da and two
+    predicted transmembrane domains. They do not establish membrane insertion or the
+    position of active sites.
+  snapshot_sha256: fdcfea79f2a6343a14e5c021810cf182bbc5c857470eb446f2e243cfa01e01f3
+  support: supports
+  accessed_at: '2026-12-30T00:49:40.860064Z'
+- evidence_id: pterin-route-cross
+  kind: primary_source
+  reference: PMID:16407407 https://sgd-prod-upload.s3.amazonaws.com:443/S000253292/16407407.zip
+  locator: Table3.pdf, headings on p. 1 and YNL256w on p. 13.
+  summary: The YNL256w row marks the earlier Sickmann survey. The outer membrane column
+    is blank. This comparison supplies no additional detection of Fol1 in the outer
+    membrane.
+  snapshot_sha256: ee17d1ed525d821f31089b88b6ad6329cf5f0ec8c2b4cb7fe4bbcc70a25853f1
+  support: context_only
+  accessed_at: '2026-12-30T00:49:40.860064Z'
+- evidence_id: pterin-route-sequence
+  kind: database
+  reference: UniProtKB:P53848 https://rest.uniprot.org/uniprotkb/P53848.json
+  locator: Reviewed Fol1 entry, sequence.length, sequence.molWeight and sequence.value.
+    Compare the X96722.1 translation CAA65488.1.
+  summary: The present 824-residue sequence has a calculated mass of 93,120 Da. The
+    last 824 residues of the historical 864-residue translation match it exactly.
+    The mass columns in the two proteomic lists cannot determine which amino terminus
+    was present.
+  snapshot_sha256: e5acc32c05acc49e183bee643c92fc1cf2b4206eea73e3c97fb3e6460082af7d
+  support: context_only
+  accessed_at: '2026-12-30T00:49:40.860064Z'
+- evidence_id: pterin-route-strain
+  kind: primary_source
+  reference: PMID:31323700 https://doi.org/10.1111/febs.15007
+  locator: Table 2 on p. 339, RJY5323. Figure 5A and B, p. 334, lane 3. Methods on
+    chromosomal tagging.
+  summary: RJY5323 carries FOL2 tagged at the C terminus with mCherry and the GFP-Sec63
+    plasmid pJK59. The immunoblot shows an anti-mCherry band in the Fol2 lane. The
+    images concern this fusion.
+  snapshot_sha256: df859b4f6405ebcfe6a2a72472129cd116f7ef4d44f334465e201f78bd0187a6
+  support: supports
+  accessed_at: '2026-12-30T00:49:40.860064Z'
+- evidence_id: pterin-route-image
+  kind: primary_source
+  reference: PMID:31323700 https://doi.org/10.1111/febs.15007
+  locator: Results on p. 333, Figure 5D on p. 334 and discussion on p. 337.
+  summary: Fluorescence from Fol2-mCherry was enriched in the nucleus. The authors
+    also detected a weaker cytoplasmic signal. GFP-Sec63 outlines the nuclear envelope
+    and labels the continuous endoplasmic reticulum.
+  snapshot_sha256: df859b4f6405ebcfe6a2a72472129cd116f7ef4d44f334465e201f78bd0187a6
+  support: supports
+  accessed_at: '2026-12-30T00:49:40.860064Z'
+- evidence_id: pterin-route-proximity
+  kind: primary_source
+  reference: PMID:31323700 https://doi.org/10.1111/febs.15007
+  locator: Figures 3 and 4, Table 2 strains RJY5156, RJY5157 and RJY5158, and discussion
+    of the matrix cutoff.
+  summary: Separate experiments used a matrix reporter or an APEX2 fusion to histone
+    Htb1. Cytosolic labeling served as a comparison. The matrix filter missed seven
+    positive controls. Proximity to the histone reporter does not demonstrate chromatin
+    binding.
+  snapshot_sha256: df859b4f6405ebcfe6a2a72472129cd116f7ef4d44f334465e201f78bd0187a6
+  support: context_only
+  accessed_at: '2026-12-30T00:49:40.860064Z'
+- evidence_id: pterin-route-frac2
+  kind: primary_source
+  reference: DOI:10.1111/febs.15007 https://sgd-prod-upload.s3.amazonaws.com:443/S000276061/31323700.zip
+  locator: Table S1, proteins_R11R12R13R14, row 1580, columns A–I. Table S2, proteinGroups_R16_APEX_mito,
+    row 254, columns A–F and AC.
+  summary: The Fol2 group P51601 has six Htb1 and seven cytosolic peptides in R11
+    and R12. R13 and R14 list zero. The separate R16 group has six peptides and fails
+    the matrix cutoff. These counts do not measure the relative sizes of the pools.
+  snapshot_sha256: 4bd7bbfdc2826c0e0fae3c34f54afce420ae6516a8e59792e1668de14baae132
+  support: context_only
+  accessed_at: '2026-12-30T00:49:40.860064Z'
+- evidence_id: pterin-route-nuc2
+  kind: primary_source
+  reference: DOI:10.1111/febs.15007 https://sgd-prod-upload.s3.amazonaws.com:443/S000276061/31323700.zip
+  locator: Table S2, proteinGroups_R18_APEX_chrom, row 2, columns A–J and Z.
+  summary: The FOL2 group P51601 passed the chromatin filter with log₂ heavy to light
+    and heavy to medium ratios of 5.802 and 2.321. The table classifies it as a positive
+    control. This is a proximity measurement with a different reporter from Fol2-mCherry.
+  snapshot_sha256: 4bd7bbfdc2826c0e0fae3c34f54afce420ae6516a8e59792e1668de14baae132
+  support: context_only
+  accessed_at: '2026-12-30T00:49:40.860064Z'
+- evidence_id: pterin-route-frac1
+  kind: primary_source
+  reference: DOI:10.1111/febs.15007 https://sgd-prod-upload.s3.amazonaws.com:443/S000276061/31323700.zip
+  locator: Table S1, proteins_R11R12R13R14, row 1730, columns A–I and L–O. Table S2,
+    proteinGroups_R16_APEX_mito, 1,444 data rows.
+  summary: The FOL1 group P53848 has two peptides with 2.9% coverage in the cytosolic
+    R12 sample and zero in R11, R13 and R14. No R16 group lists P53848. These differences
+    limit the comparison between the cytosol and matrix.
+  snapshot_sha256: 4bd7bbfdc2826c0e0fae3c34f54afce420ae6516a8e59792e1668de14baae132
+  support: context_only
+  accessed_at: '2026-12-30T00:49:40.860064Z'
+- evidence_id: pterin-route-nuc1
+  kind: primary_source
+  reference: DOI:10.1111/febs.15007 https://sgd-prod-upload.s3.amazonaws.com:443/S000276061/31323700.zip
+  locator: Table S2, proteinGroups_R18_APEX_chrom, row 366, columns A–D and Z. Compare
+    row 2.
+  summary: The Fol1 group repeats P53848 three times and falls below the histone proximity
+    cutoff. The Fol2 group passes. The Fol1 result does not exclude a nuclear pool.
+  snapshot_sha256: 4bd7bbfdc2826c0e0fae3c34f54afce420ae6516a8e59792e1668de14baae132
+  support: context_only
+  accessed_at: '2026-12-30T00:49:40.860064Z'
+- evidence_id: pterin-route-pho
+  kind: primary_source
+  reference: DOI:10.1111/febs.15007 https://sgd-prod-upload.s3.amazonaws.com:443/S000276061/31323700.zip
+  locator: Table S1, proteins_R11R12R13R14, row 242, columns A–I. Table S2, proteinGroups_R18_APEX_chrom,
+    row 1407, columns A–J and Z.
+  summary: Pho8 (P11491) has one peptide in R11 and three in R12. Its R18 group lacks
+    numeric ratios. The presence of Pho8 and Fol2 in the same labeling lists does
+    not show that Fol2 product reaches the active site of Pho8.
+  snapshot_sha256: 4bd7bbfdc2826c0e0fae3c34f54afce420ae6516a8e59792e1668de14baae132
+  support: context_only
+  accessed_at: '2026-12-30T00:49:40.860064Z'
+- evidence_id: pterin-route-ind
+  kind: database
+  reference: BiGG:iND750 https://bigg.ucsd.edu/static/models/iND750.json
+  locator: BiGG JSON, reactions[645], [653], [785] and [942] (zero-based). Inspect
+    all occurrences of 2ahhmp_m and 2ahhmd_m.
+  summary: DHNPAm supplies 2ahhmp_m to either HPPKm or DHPSm. HPPKm uses ATP to make
+    2ahhmd_m. Only FOLD3m consumes that diphosphate. DHPSm combines the unactivated
+    intermediate with 4abz_m and releases water. All four reactions have the YNL256W
+    gene rule.
+  snapshot_sha256: 878997a0a205e9a559642142c5085dcbd1d1e05b116c60032783e539b6ea39dd
+  support: supports
+  accessed_at: '2026-12-30T00:49:40.860064Z'
+- evidence_id: pterin-route-imm
+  kind: database
+  reference: BiGG:iMM904 https://bigg.ucsd.edu/static/models/iMM904.json
+  locator: BiGG JSON, reactions[366], [377], [930] and [978] (zero-based), bounds
+    and coefficients.
+  summary: The four YNL256W reactions run forward in the model. DHPSm and FOLD3m both
+    consume 4abz_m and produce dhpt_m. DHPSm takes the free product of DHNPAm, whereas
+    FOLD3m takes the diphosphate from HPPKm and releases ppi_m.
+  snapshot_sha256: 1f7c573c2cf3da104fe48c49d6ae8e5a4a3472e7dc03c173c660e8bd9bb2557f
+  support: supports
+  accessed_at: '2026-12-30T00:49:40.860064Z'
+- evidence_id: pterin-route-net
+  kind: database
+  reference: BiGG:iMM904 https://bigg.ucsd.edu/static/models/iMM904.json
+  locator: Sum HPPKm and FOLD3m, then subtract DHPSm. Compare coefficients, formulas
+    and charges in the mitochondrial compartment.
+  summary: Cancellation leaves ATP plus water on the input side and AMP, diphosphate
+    and a proton on the output side. The difference conserves atoms and charge. This
+    comparison describes the extra ATP cost of the activated route in the model.
+  snapshot_sha256: 1f7c573c2cf3da104fe48c49d6ae8e5a4a3472e7dc03c173c660e8bd9bb2557f
+  support: supports
+  accessed_at: '2026-12-30T00:49:40.860064Z'
+- evidence_id: pterin-route-steady
+  kind: database
+  reference: DOI:10.5281/zenodo.14210050 https://raw.githubusercontent.com/SysBioChalmers/yeast-GEM/v9.0.2/model/yeast-GEM.xml
+  locator: Yeast9 SBML, all reactant and product lists containing s_0148 or s_0006.
+    See r_0347, r_0017, r_0350 and r_0351.
+  summary: At steady state the sole source and sink of s_0006 require equal flux through
+    r_0017 and r_0351. Product s_0148 from r_0347 can instead feed r_0350. This equation
+    omits activation. All four reactions have the same YNL256W gene association.
+  snapshot_sha256: 9fd2c572cace73c2ea835205617313554d1bf89f4ef077f49defbdfa219a4ad7
+  support: supports
+  accessed_at: '2026-12-30T00:49:40.860064Z'
+- evidence_id: pterin-route-ucsd
+  kind: database
+  reference: UCSD iND750 reaction table https://systemsbiology.ucsd.edu/sites/systemsbiology.ucsd.edu/files/Attachments/Images/InSilicoOrganisms/yeast/iND750_network.pdf
+  locator: Indexed table, Folate Metabolism and Transport, Mitochondrial. Selected
+    rows in local reading.
+  summary: The indexed DNTPPA and DHNPTtm rows lack an ORF. DNMPPA lists YDL100C and
+    AKP1 lists YDR481C. The indexed kinase row repeats the free substrate code. I
+    used the explicit BiGG JSON pools for stoichiometry. The digest covers selected
+    indexed fields, not the original PDF.
+  snapshot_sha256: c9679835cb77d28c75ac605a877895d81028ac98a1531f3724eb92d4bc6bc52d
+  support: context_only
+  accessed_at: '2026-12-30T00:49:40.860064Z'
+- evidence_id: pterin-route-coupled
+  kind: primary_source
+  reference: PMID:17134675 https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A17134675+AND+SRC%3AMED&format=json&resultType=core
+  locator: Europe PMC core record, author abstract.
+  summary: The assay follows a reduction downstream of the synthase. The abstract
+    does not specify a yeast construct or distinguish direct use of the free intermediate
+    from use of the diphosphate. I did not use it as yeast-specific support.
+  snapshot_sha256: e5b89c61f920847a6f4edc2f1d4c0bbe30205cb0c8cedc3dd565016d007e307c
+  support: context_only
+  accessed_at: '2026-12-30T00:49:40.860064Z'
+- evidence_id: fol1-matrix-split
+  kind: primary_source
+  reference: PMID:41400464 https://pmc-oa-opendata.s3.amazonaws.com/PMC12707816.1/PMC12707816.1.xml
+  locator: Introduction, final paragraph, and Results, construction of the diploid
+    BiG Mito-Split library, Figure 1.
+  summary: The nuclear gene encoded a C-terminal 3×GFP11 fusion. The GFP1–10 fragment
+    was encoded in mitochondrial DNA and made in the matrix. A fluorescent signal
+    requires the tagged end to reach that fragment and avoids complementation in the
+    cytosol before import.
+  snapshot_sha256: 05a93a4f1a1e85eafba0153bf2b76d93db18a2650b057bf635dd50a846bd68ca
+  support: supports
+  accessed_at: '2026-12-30T04:37:08.271544Z'
+- evidence_id: fol1-matrix-control
+  kind: primary_source
+  reference: PMID:41400464 https://pmc-oa-opendata.s3.amazonaws.com/PMC12707816.1/PMC12707816.1.xml
+  locator: Results, Figure 2, and Methods, secondary imaging and quantification of
+    543 selected strains, 123 controls and 102 additional strains.
+  summary: The authors identified mitochondrial objects with mCherry, measured GFP
+    within them and standardized the median signal against nonfluorescent controls.
+    They classed scores above five standard deviations as confident. A score does
+    not measure the fraction of an enzyme in the matrix.
+  snapshot_sha256: 05a93a4f1a1e85eafba0153bf2b76d93db18a2650b057bf635dd50a846bd68ca
+  support: supports
+  accessed_at: '2026-12-30T04:37:08.271544Z'
+- evidence_id: fol1-matrix-well
+  kind: primary_source
+  reference: DOI:10.7554/eLife.98889 https://cdn.elifesciences.org/articles/98889/elife-98889-supp1-v1.xlsx
+  locator: Supplementary file 1, Data, A166:R166, columns H–M in header order. See
+    Legend, rows 9–19.
+  summary: YNL256W (FOL1), plate 1 well F09, scored 13.69 in glucose log phase, 12.52
+    in stationary phase, 5.53 in phosphate depletion, 7.17 with DTT, 10.01 during
+    nitrogen starvation and 7.45 on oleate. The row records six scores above five
+    and an OBSERVED call.
+  snapshot_sha256: 79c44e69d3c172ee54ce22648c2d4309633a23c16a6911234c4f14837a4ef6e8
+  support: supports
+  accessed_at: '2026-12-30T04:37:08.271544Z'
+- evidence_id: fol1-matrix-limits
+  kind: primary_source
+  reference: PMID:41400464 https://pmc-oa-opendata.s3.amazonaws.com/PMC12707816.1/PMC12707816.1.xml
+  locator: Results, Figure 5B and comparison of 23 inner membrane proteins, and Discussion,
+    paragraph on translocation intermediates.
+  summary: The screen detected seven inner membrane proteins whose C termini were
+    expected to face the intermembrane space. The authors consider transient access
+    during sorting. A positive signal need not identify the final orientation of the
+    protein.
+  snapshot_sha256: 05a93a4f1a1e85eafba0153bf2b76d93db18a2650b057bf635dd50a846bd68ca
+  support: supports
+  accessed_at: '2026-12-30T04:37:08.271544Z'
+- evidence_id: fol1-matrix-predict
+  kind: primary_source
+  reference: DOI:10.7554/eLife.98889 https://cdn.elifesciences.org/articles/98889/elife-98889-supp1-v1.xlsx
+  locator: Supplementary file 1, Data, AB166:AE166, and Legend, rows 29–32.
+  summary: The highest predicted mitochondrial targeting score for Fol1 was 0.688
+    at the annotated start and 0.9569 at a start 40 codons upstream. These are sequence
+    predictions. The fluorescence measurement does not distinguish start sites.
+  snapshot_sha256: 79c44e69d3c172ee54ce22648c2d4309633a23c16a6911234c4f14837a4ef6e8
+  support: supports
+  accessed_at: '2026-12-30T04:37:08.271544Z'
+- evidence_id: fol1-matrix-regions
+  kind: database
+  reference: UniProtKB:P53848 https://rest.uniprot.org/uniprotkb/P53848.json
+  locator: Reviewed P53848, sequence length and Region features DHNA 1, DHNA 2, HPPK
+    and DHPS.
+  summary: The 824-residue reference assigns residues 22–144 and 147–284 to aldolase
+    regions, 295–466 to kinase and 506–824 to synthase. A C-terminal tag follows the
+    synthase region. The aldolase and kinase are farther from the tag.
+  snapshot_sha256: e5acc32c05acc49e183bee643c92fc1cf2b4206eea73e3c97fb3e6460082af7d
+  support: supports
+  accessed_at: '2026-12-30T04:37:08.271544Z'
+- evidence_id: fol1-matrix-starts
+  kind: primary_source
+  reference: PMID:32710835 https://compbio.mit.edu/publications/Eisenberg_CellSystems_20.pdf
+  locator: Figure 6H–I and Results on FOL1, p. 154. STAR Methods, yeast strains and
+    GFP constructs.
+  summary: In SK1 yeast the authors identified an upstream in-frame GUG, the annotated
+    AUG and a second AUG at Met20. Initiation profiles varied by condition. The Fol1-GFP
+    blot did not separate the three products by size.
+  snapshot_sha256: 61e578f9cfb468cd36d682722cf7418f314dce77c01148db61a257c69ec87d4d
+  support: supports
+  accessed_at: '2026-12-30T04:37:08.271544Z'
+- evidence_id: fol1-matrix-length
+  kind: primary_source
+  reference: DOI:10.1016/j.cels.2020.06.011 https://sgd-prod-upload.s3.amazonaws.com:443/S000276938/32710835.zip
+  locator: Tables S2 and S4, mmc3.xlsx row 5353 and mmc5.xlsx row 191, Sheet1. Compare
+    columns A–K and M–S in Table S4.
+  summary: The annotated YNL256W call encodes 824 residues. Table S4 lists a GTG extension
+    with 840 residues in total and 16 before the annotated start. The extension score
+    is 0.664. The table also records evidence for translation at the annotated AUG.
+  snapshot_sha256: 74260429c5e7ed60da9610eef765dab4afade4884c6c645ebcc47c0150365de9
+  support: supports
+  accessed_at: '2026-12-30T04:37:08.271544Z'
+- evidence_id: fol1-matrix-bands
+  kind: primary_source
+  reference: PMID:32710835 https://compbio.mit.edu/publications/Eisenberg_CellSystems_20.pdf
+  locator: Figure 6E–I, p. 154. Compare Fol1-GFP, α-tubulin and the transcript panel.
+  summary: Fol1-GFP was detectable with an upstream stop and either M1A or M20A, leaving
+    the other AUG available. With both AUGs changed and no upstream stop, the protein
+    and transcript signals fell. Loss of UPF1 partially restored both. These measurements
+    concern expression.
+  snapshot_sha256: 61e578f9cfb468cd36d682722cf7418f314dce77c01148db61a257c69ec87d4d
+  support: supports
+  accessed_at: '2026-12-30T04:37:08.271544Z'
+- evidence_id: fol1-matrix-repeat
+  kind: primary_source
+  reference: DOI:10.1016/j.cels.2020.06.011 https://sgd-prod-upload.s3.amazonaws.com:443/S000276938/32710835.zip
+  locator: Supplementary Figure S5E–F, mmc1.pdf pp. 7–8, and Table S5, mmc6.xlsx rows
+    27, 30, 34–36 and 39–41.
+  summary: Table S5 lists the TRP1-integrated Fol1 reporters. In the replicate blot,
+    ustop-M1A gave a weaker GFP band than ustop-M20A. The double mutant gave a clearer
+    band with UPF1 deleted. The blot cannot quantify the relative amounts of native
+    isoforms.
+  snapshot_sha256: 74260429c5e7ed60da9610eef765dab4afade4884c6c645ebcc47c0150365de9
+  support: supports
+  accessed_at: '2026-12-30T04:37:08.271544Z'
+- evidence_id: fol1-matrix-peptide
+  kind: primary_source
+  reference: PMID:32710835 https://compbio.mit.edu/publications/Eisenberg_CellSystems_20.pdf
+  locator: Figure 4A, p. 151, FOL1 row and caption. STAR Methods, analysis of meiotic
+    mass spectrometry data, p. e5.
+  summary: Reanalysis of meiotic mass spectra assigned VIASSLINK to positions 1–9
+    of the Fol1 extension. The search used Trypsin/P and included predicted protein
+    extensions. The peptide provides evidence for sequence upstream of the annotated
+    start. It does not locate that protein within the cell.
+  snapshot_sha256: 61e578f9cfb468cd36d682722cf7418f314dce77c01148db61a257c69ec87d4d
+  support: supports
+  accessed_at: '2026-12-30T04:37:08.271544Z'
+- evidence_id: fol1-matrix-older
+  kind: database
+  reference: NCBIProtein:CAA65488.1 https://www.ebi.ac.uk/ena/browser/view/X96722.1
+  locator: ENA X96722.1, chromosome XIV, CDS 9626..12220 and translation CAA65488.1,
+    residues 24–41 and 60. Coordinates are one-based.
+  summary: The historical CDS starts at ATG 9626. GTG 9698 is 16 codons before ATG
+    9746, which corresponds to current Met1. ATG 9803 corresponds to Met20. The peptide
+    VIASSLINK also occurs at positions 25–33 of the historical translation, immediately
+    after Lys24. The peptide alone cannot distinguish these upstream starts.
+  snapshot_sha256: c840d0e5b2dccd27c484c02aa52884b48f072eedcb8c8279b238f4856ef1ba87
+  support: supports
+  accessed_at: '2026-12-30T04:37:08.271544Z'
+- evidence_id: fol1-matrix-images
+  kind: database
+  reference: biad-fol1 https://www.ebi.ac.uk/biostudies/api/v1/studies/S-BIAD2409/files?search=YNL256W&offset=0&limit=200
+  locator: BioImage Archive S-BIAD2409, file manifest for YNL256W, plate 1, well F9,
+    number 129.
+  summary: All 84 entries refer to FOL1. The manifest lists GFP, mCherry and transmitted
+    light at 28 positions across the six conditions. I checked the well assignment
+    and used the published measurements.
+  snapshot_sha256: e4c77a95a35a6b234edbaa33e92570a2149b2e924a7e4b9c5a142604003b98ea
+  support: context_only
+  accessed_at: '2026-12-30T04:37:08.271544Z'
+- evidence_id: fol1-matrix-roster
+  kind: primary_source
+  reference: DOI:10.3390/cells12111550 https://pmc-oa-opendata.s3.amazonaws.com/PMC10252432.1/cells-12-01550-s001.zip
+  locator: Table S8, S. cerevisiae Data, YNL256W row 2860, columns G–J. Compare the
+    split GFP workbook, Data S166.
+  summary: G, I and J are empty. The 12.363133 in H belongs to a separate assay. The
+    NOT FOUND entry in the comparison column of the split GFP workbook cannot be interpreted
+    as a measured negative.
+  snapshot_sha256: 37bd180671ba15e99b08e3855bcdaf74580fcd2e54266a616aff7c1d295063a7
+  support: context_only
+  accessed_at: '2026-12-30T04:37:08.271544Z'
+- evidence_id: fol1-matrix-archive
+  kind: database
+  reference: tis-archive https://www.yeastgenome.org/backend/reference/32710835
+  locator: SGD S000276938, supplement metadata for PMID 32710835.
+  summary: The SGD entry identifies the 7,984,166-byte supplement archive for this
+    article. The individual tables and replicate figure belong to the same study.
+  snapshot_sha256: c6e8205bdef62ac9454ed24396e07cc0e58ed6c5ba7072aa6935714bf044b835
+  support: context_only
+  accessed_at: '2026-12-30T04:37:08.271544Z'
+- evidence_id: fol1-matrix-methods
+  kind: primary_source
+  reference: tis-xml https://pmc-oa-opendata.s3.amazonaws.com/PMC7508262.1/PMC7508262.1.xml
+  locator: PMC7508262, STAR Methods, strain background and peptide identification.
+  summary: The reporters were studied in SK1. The MaxQuant 1.6.0.16 search used Trypsin/P,
+    1% peptide and protein false discovery rates and a 2014_09 S288C database supplemented
+    with predicted sequences.
+  snapshot_sha256: 0bb4fa7598c5fa5a0f6f9f41fb5f98948157aa37752c92260fa442dd19a23d85
+  support: context_only
+  accessed_at: '2026-12-30T04:37:08.271544Z'
+assessments:
+- assessment_id: current-scope
+  area: graph
+  topic: Microbial pathway identity and current graph
+  outcome: supported
+  summary: I checked all 37 participants, eight reactions, 91 edges, 37 predictions,
+    93 references and two protein mappings in the yeast pterin record. I traced both
+    phosphate-removal proposals through the modeled transport step and reviewed the
+    compartment evidence for Fol2, Pho8 and Fol1.
+  target_ids:
+  - gomodel:YeastPathways_PWY-6147
+  evidence_ids:
+  - native
+  - pterin-location-fol2-recovery
+  - pterin-location-design
+  - pterin-location-fol2-shared
+  - pterin-location-comparison
+  - pterin-location-fol2-score
+  - pterin-location-profiling
+  - pterin-location-fol1-recovery
+  - pterin-location-fol1-classifier
+  - pterin-location-fol1-consensus
+  - pterin-location-core-assignment
+  - pterin-location-fol1-score
+  - pterin-location-pho8-recovery
+  - pterin-location-pho8-classifier
+  - pterin-location-marker
+  - pterin-location-fol1-ratios
+  - pterin-location-grouped
+  - pterin-location-summary-table
+  - pterin-location-formulas
+  - pterin-location-assignment
+  - pterin-location-strain
+  - pterin-location-results
+  - pterin-location-fol2-ratios
+  - pterin-location-training
+  - pterin-location-fol2-comparison
+  - pterin-location-fol1-comparison
+  - pterin-location-pho8-score
+  - pterin-location-pho8-comparison
+  - pterin-location-pho8-depletion
+  - pterin-location-mitochondrial-ratios
+  - pterin-location-markers
+  - pterin-location-profile-scores
+  - pterin-location-map-input
+  - pterin-location-bait
+  - pterin-location-protein-list
+  - pterin-location-measured-profiles
+  - pterin-location-training-set
+  - pterin-location-filtered
+  - pterin-location-assay-list
+  - pterin-location-sample-assignment
+  - pterin-location-sample-integrity
+  - pterin-assay-strains
+  - pterin-assay-rescue
+  - pterin-assay-rate
+  - pterin-assay-gtp
+  - pterin-assay-hydrolysis
+  - pterin-assay-cyclization
+  - pterin-assay-workup
+  - pterin-assay-spike
+  - pterin-assay-wt
+  - pterin-assay-tomato
+  - pterin-assay-neopterin
+  - pterin-assay-hydroxymethyl
+  - pterin-assay-conditions
+  - pterin-assay-formyl
+  - pterin-assay-extracts
+  - pterin-assay-chromatograms
+  - pterin-assay-genotypes
+  - pterin-assay-plate
+  - pterin-assay-folio
+  - pterin-assay-chebi
+  - pterin-assay-equations
+  - pterin-assay-rules
+  - pterin-assay-ipp
+  - pterin-assay-timing
+  - pho8-study-pep4
+  - pho8-study-zrc1
+  - pho8-study-cot1
+  - pho8-study-vps4
+  - pho8-study-protease
+  - pho8-study-zrc-membrane
+  - pho8-study-cot-membrane
+  - pho8-study-sorting
+  - pho8-study-strains
+  - pho8-study-precursor
+  - pho8-study-pellet
+  - pho8-study-bypass
+  - pho8-study-truncated
+  - pho8-study-pair
+  - pho8-study-normalized
+  - pho8-study-nterm
+  - pho8-study-withdrawal
+  - pho8-study-reporter
+  - pho8-study-total
+  - pho8-study-vesicles
+  - pho8-study-storage
+  - pho8-study-endogenous
+  - pho8-study-mutants
+  - pho8-study-triple
+  - pho8-study-processing
+  - pho8-study-activity
+  - pho8-study-sorting-control
+  - pho8-study-tagged
+  - pho8-study-pho8-ratio
+  - pho8-study-pep4-ratio
+  - pho8-check-precursor
+  - pho8-check-double
+  - pho8-check-tail
+  - pho8-check-cells
+  - pho8-check-soluble
+  - pho8-check-control
+  - pho8-check-ionophore
+  - pho8-check-cytosol
+  - pho8-check-balances
+  - pho8-check-extract
+  - pho8-model-split
+  - pho8-model-intermediate
+  - pho8-model-rules
+  - pho8-model-identity
+  - pho8-model-substrate
+  - fol2-separate
+  - fol2-gene
+  - fol2-net
+  - fol2-double-mutant
+  - fol2-tetrads
+  - fol2-complement
+  - fol2-intracellular
+  - fol2-direction
+  - fol2-product
+  - fol2-compartment
+  - fol2-ions
+  - fol2-screen
+  - fol2-frequencies
+  - fol2-alleles
+  - fol2-separate-assays
+  - fol1-transfer-entry
+  - fol1-transfer-nd
+  - fol1-transfer-mm
+  - fol1-transfer-species
+  - fol1-transfer-exchange
+  - fol1-transfer-method
+  - fol1-transfer-branch
+  - fol1-transfer-net
+  - fol1-transfer-mono
+  - fol1-transfer-akp
+  - fol1-transfer-balance
+  - fol1-transfer-ald
+  - fol1-transfer-kin
+  - fol1-transfer-aldold
+  - fol1-transfer-kinold
+  - fol1-transfer-synth
+  - fol1-transfer-later
+  - fol1-transfer-release
+  - pterin-route-pool
+  - pterin-route-sickrow
+  - pterin-route-lc
+  - pterin-route-cross
+  - pterin-route-sequence
+  - pterin-route-strain
+  - pterin-route-image
+  - pterin-route-proximity
+  - pterin-route-frac2
+  - pterin-route-nuc2
+  - pterin-route-frac1
+  - pterin-route-nuc1
+  - pterin-route-pho
+  - pterin-route-ind
+  - pterin-route-imm
+  - pterin-route-net
+  - pterin-route-steady
+  - pterin-route-ucsd
+  - pterin-route-coupled
+  - fol1-matrix-split
+  - fol1-matrix-control
+  - fol1-matrix-well
+  - fol1-matrix-limits
+  - fol1-matrix-predict
+  - fol1-matrix-regions
+  - fol1-matrix-starts
+  - fol1-matrix-length
+  - fol1-matrix-bands
+  - fol1-matrix-repeat
+  - fol1-matrix-peptide
+  - fol1-matrix-older
+  - fol1-matrix-images
+  - fol1-matrix-roster
+  - fol1-matrix-archive
+  - fol1-matrix-methods
+- assessment_id: source-specific-support
+  area: evidence
+  topic: Claim-specific source support and causal interpretation
+  outcome: supported
+  summary: The FOL1 well exceeded the split GFP threshold in all six conditions. All
+    123 controls were scored as unobserved. The reporter could capture transient matrix
+    access. In SK1, translation data support several starts. A peptide upstream of
+    Met1 is shared by two possible longer products. The blots do not distinguish their
+    sizes or locations.
+  target_ids:
+  - gomodel:YeastPathways_PWY-6147
+  evidence_ids:
+  - native
+  - pterin-location-fol2-recovery
+  - pterin-location-design
+  - pterin-location-fol2-shared
+  - pterin-location-comparison
+  - pterin-location-fol2-score
+  - pterin-location-profiling
+  - pterin-location-fol1-recovery
+  - pterin-location-fol1-classifier
+  - pterin-location-fol1-consensus
+  - pterin-location-core-assignment
+  - pterin-location-fol1-score
+  - pterin-location-pho8-recovery
+  - pterin-location-pho8-classifier
+  - pterin-location-marker
+  - pterin-location-fol1-ratios
+  - pterin-location-grouped
+  - pterin-location-summary-table
+  - pterin-location-formulas
+  - pterin-location-assignment
+  - pterin-location-strain
+  - pterin-location-results
+  - pterin-location-fol2-ratios
+  - pterin-location-training
+  - pterin-location-fol2-comparison
+  - pterin-location-fol1-comparison
+  - pterin-location-pho8-score
+  - pterin-location-pho8-comparison
+  - pterin-location-pho8-depletion
+  - pterin-location-mitochondrial-ratios
+  - pterin-location-markers
+  - pterin-location-profile-scores
+  - pterin-location-map-input
+  - pterin-location-bait
+  - pterin-location-protein-list
+  - pterin-location-measured-profiles
+  - pterin-location-training-set
+  - pterin-location-filtered
+  - pterin-location-assay-list
+  - pterin-location-sample-assignment
+  - pterin-location-sample-integrity
+  - pterin-assay-strains
+  - pterin-assay-rescue
+  - pterin-assay-rate
+  - pterin-assay-gtp
+  - pterin-assay-hydrolysis
+  - pterin-assay-cyclization
+  - pterin-assay-workup
+  - pterin-assay-spike
+  - pterin-assay-wt
+  - pterin-assay-tomato
+  - pterin-assay-neopterin
+  - pterin-assay-hydroxymethyl
+  - pterin-assay-conditions
+  - pterin-assay-formyl
+  - pterin-assay-extracts
+  - pterin-assay-chromatograms
+  - pterin-assay-genotypes
+  - pterin-assay-plate
+  - pterin-assay-folio
+  - pterin-assay-chebi
+  - pterin-assay-equations
+  - pterin-assay-rules
+  - pterin-assay-ipp
+  - pterin-assay-timing
+  - pho8-study-pep4
+  - pho8-study-zrc1
+  - pho8-study-cot1
+  - pho8-study-vps4
+  - pho8-study-protease
+  - pho8-study-zrc-membrane
+  - pho8-study-cot-membrane
+  - pho8-study-sorting
+  - pho8-study-strains
+  - pho8-study-precursor
+  - pho8-study-pellet
+  - pho8-study-bypass
+  - pho8-study-truncated
+  - pho8-study-pair
+  - pho8-study-normalized
+  - pho8-study-nterm
+  - pho8-study-withdrawal
+  - pho8-study-reporter
+  - pho8-study-total
+  - pho8-study-vesicles
+  - pho8-study-storage
+  - pho8-study-endogenous
+  - pho8-study-mutants
+  - pho8-study-triple
+  - pho8-study-processing
+  - pho8-study-activity
+  - pho8-study-sorting-control
+  - pho8-study-tagged
+  - pho8-study-pho8-ratio
+  - pho8-study-pep4-ratio
+  - pho8-check-precursor
+  - pho8-check-double
+  - pho8-check-tail
+  - pho8-check-cells
+  - pho8-check-soluble
+  - pho8-check-control
+  - pho8-check-ionophore
+  - pho8-check-cytosol
+  - pho8-check-balances
+  - pho8-check-extract
+  - pho8-model-split
+  - pho8-model-intermediate
+  - pho8-model-rules
+  - pho8-model-identity
+  - pho8-model-substrate
+  - fol2-separate
+  - fol2-gene
+  - fol2-net
+  - fol2-double-mutant
+  - fol2-tetrads
+  - fol2-complement
+  - fol2-intracellular
+  - fol2-direction
+  - fol2-product
+  - fol2-compartment
+  - fol2-ions
+  - fol2-screen
+  - fol2-frequencies
+  - fol2-alleles
+  - fol2-separate-assays
+  - fol1-transfer-entry
+  - fol1-transfer-nd
+  - fol1-transfer-mm
+  - fol1-transfer-species
+  - fol1-transfer-exchange
+  - fol1-transfer-method
+  - fol1-transfer-branch
+  - fol1-transfer-net
+  - fol1-transfer-mono
+  - fol1-transfer-akp
+  - fol1-transfer-balance
+  - fol1-transfer-ald
+  - fol1-transfer-kin
+  - fol1-transfer-aldold
+  - fol1-transfer-kinold
+  - fol1-transfer-synth
+  - fol1-transfer-later
+  - fol1-transfer-release
+  - pterin-route-pool
+  - pterin-route-sickrow
+  - pterin-route-lc
+  - pterin-route-cross
+  - pterin-route-sequence
+  - pterin-route-strain
+  - pterin-route-image
+  - pterin-route-proximity
+  - pterin-route-frac2
+  - pterin-route-nuc2
+  - pterin-route-frac1
+  - pterin-route-nuc1
+  - pterin-route-pho
+  - pterin-route-ind
+  - pterin-route-imm
+  - pterin-route-net
+  - pterin-route-steady
+  - pterin-route-ucsd
+  - pterin-route-coupled
+  - fol1-matrix-split
+  - fol1-matrix-control
+  - fol1-matrix-well
+  - fol1-matrix-limits
+  - fol1-matrix-predict
+  - fol1-matrix-regions
+  - fol1-matrix-starts
+  - fol1-matrix-length
+  - fol1-matrix-bands
+  - fol1-matrix-repeat
+  - fol1-matrix-peptide
+  - fol1-matrix-older
+  - fol1-matrix-images
+  - fol1-matrix-roster
+  - fol1-matrix-archive
+  - fol1-matrix-methods
+- assessment_id: remaining-gaps
+  area: completeness
+  topic: Reassessment of previous findings and remaining evidence gaps
+  outcome: concern
+  summary: The two unnamed proteins in the source model still lack step-specific assignments.
+    The analytical phosphatase was added after oxidation. Neither the matrix reporter
+    nor the translation experiments traced the substrate from phosphate removal to
+    the aldolase. I kept transport, the reaction sites and the proposed kinase bypass
+    as open questions.
+  target_ids:
+  - gomodel:YeastPathways_PWY-6147
+  evidence_ids:
+  - native
+  - pterin-location-fol2-recovery
+  - pterin-location-design
+  - pterin-location-fol2-shared
+  - pterin-location-comparison
+  - pterin-location-fol2-score
+  - pterin-location-profiling
+  - pterin-location-fol1-recovery
+  - pterin-location-fol1-classifier
+  - pterin-location-fol1-consensus
+  - pterin-location-core-assignment
+  - pterin-location-fol1-score
+  - pterin-location-pho8-recovery
+  - pterin-location-pho8-classifier
+  - pterin-location-marker
+  - pterin-location-fol1-ratios
+  - pterin-location-grouped
+  - pterin-location-summary-table
+  - pterin-location-formulas
+  - pterin-location-assignment
+  - pterin-location-strain
+  - pterin-location-results
+  - pterin-location-fol2-ratios
+  - pterin-location-training
+  - pterin-location-fol2-comparison
+  - pterin-location-fol1-comparison
+  - pterin-location-pho8-score
+  - pterin-location-pho8-comparison
+  - pterin-location-pho8-depletion
+  - pterin-location-mitochondrial-ratios
+  - pterin-location-markers
+  - pterin-location-profile-scores
+  - pterin-location-map-input
+  - pterin-location-bait
+  - pterin-location-protein-list
+  - pterin-location-measured-profiles
+  - pterin-location-training-set
+  - pterin-location-filtered
+  - pterin-location-assay-list
+  - pterin-location-sample-assignment
+  - pterin-location-sample-integrity
+  - predecessor
+  - pterin-assay-strains
+  - pterin-assay-rescue
+  - pterin-assay-rate
+  - pterin-assay-gtp
+  - pterin-assay-hydrolysis
+  - pterin-assay-cyclization
+  - pterin-assay-workup
+  - pterin-assay-spike
+  - pterin-assay-wt
+  - pterin-assay-tomato
+  - pterin-assay-neopterin
+  - pterin-assay-hydroxymethyl
+  - pterin-assay-conditions
+  - pterin-assay-formyl
+  - pterin-assay-extracts
+  - pterin-assay-chromatograms
+  - pterin-assay-genotypes
+  - pterin-assay-plate
+  - pterin-assay-folio
+  - pterin-assay-chebi
+  - pterin-assay-equations
+  - pterin-assay-rules
+  - pterin-assay-ipp
+  - pterin-assay-timing
+  - pho8-study-pep4
+  - pho8-study-zrc1
+  - pho8-study-cot1
+  - pho8-study-vps4
+  - pho8-study-protease
+  - pho8-study-zrc-membrane
+  - pho8-study-cot-membrane
+  - pho8-study-sorting
+  - pho8-study-strains
+  - pho8-study-precursor
+  - pho8-study-pellet
+  - pho8-study-bypass
+  - pho8-study-truncated
+  - pho8-study-pair
+  - pho8-study-normalized
+  - pho8-study-nterm
+  - pho8-study-withdrawal
+  - pho8-study-reporter
+  - pho8-study-total
+  - pho8-study-vesicles
+  - pho8-study-storage
+  - pho8-study-endogenous
+  - pho8-study-mutants
+  - pho8-study-triple
+  - pho8-study-processing
+  - pho8-study-activity
+  - pho8-study-sorting-control
+  - pho8-study-tagged
+  - pho8-study-pho8-ratio
+  - pho8-study-pep4-ratio
+  - pho8-check-precursor
+  - pho8-check-double
+  - pho8-check-tail
+  - pho8-check-cells
+  - pho8-check-soluble
+  - pho8-check-control
+  - pho8-check-ionophore
+  - pho8-check-cytosol
+  - pho8-check-balances
+  - pho8-check-extract
+  - pho8-model-split
+  - pho8-model-intermediate
+  - pho8-model-rules
+  - pho8-model-identity
+  - pho8-model-substrate
+  - fol2-separate
+  - fol2-gene
+  - fol2-net
+  - fol2-double-mutant
+  - fol2-tetrads
+  - fol2-complement
+  - fol2-intracellular
+  - fol2-direction
+  - fol2-product
+  - fol2-compartment
+  - fol2-ions
+  - fol2-screen
+  - fol2-frequencies
+  - fol2-alleles
+  - fol2-separate-assays
+  - fol1-transfer-nd
+  - fol1-transfer-mm
+  - fol1-transfer-species
+  - fol1-transfer-exchange
+  - fol1-transfer-method
+  - fol1-transfer-branch
+  - fol1-transfer-net
+  - fol1-transfer-mono
+  - fol1-transfer-akp
+  - fol1-transfer-balance
+  - fol1-transfer-ald
+  - fol1-transfer-kin
+  - fol1-transfer-aldold
+  - fol1-transfer-kinold
+  - fol1-transfer-synth
+  - fol1-transfer-later
+  - fol1-transfer-release
+  - pterin-route-pool
+  - pterin-route-sickrow
+  - pterin-route-lc
+  - pterin-route-cross
+  - pterin-route-sequence
+  - pterin-route-strain
+  - pterin-route-image
+  - pterin-route-proximity
+  - pterin-route-frac2
+  - pterin-route-nuc2
+  - pterin-route-frac1
+  - pterin-route-nuc1
+  - pterin-route-pho
+  - pterin-route-ind
+  - pterin-route-imm
+  - pterin-route-net
+  - pterin-route-steady
+  - pterin-route-ucsd
+  - pterin-route-coupled
+  - fol1-matrix-split
+  - fol1-matrix-control
+  - fol1-matrix-well
+  - fol1-matrix-limits
+  - fol1-matrix-predict
+  - fol1-matrix-regions
+  - fol1-matrix-starts
+  - fol1-matrix-length
+  - fol1-matrix-bands
+  - fol1-matrix-repeat
+  - fol1-matrix-peptide
+  - fol1-matrix-older
+  - fol1-matrix-images
+  - fol1-matrix-roster
+  - fol1-matrix-archive
+  - fol1-matrix-methods
+- assessment_id: projection-agreement
+  area: representation
+  topic: Native and generated graph agreement
+  outcome: supported
+  summary: All 91 graph links lead to the expected entries. The export agrees with
+    all 985 direct and 94 qualifier evidence entries. One of 6,138 nodes gained the
+    yeast pterin record as a source. The other 18,865 edges were unchanged.
+  target_ids:
+  - gomodel:YeastPathways_PWY-6147
+  evidence_ids:
+  - projection
+findings:
+- finding_id: phosphatase-catalysts
+  issue_key: pterin-diphosphate-yeast-20261212-phosphatase-catalysts
+  category: evidence
+  severity: major
+  status: open
+  certainty: confirmed
+  title: The yeast phosphate-removal sequence and its physiological catalyst assignment
+    remain unresolved
+  description: Yeast extracts hydrolyzed the triphosphate during the assay. The analytical
+    phosphatase was added after oxidation. The experiments do not distinguish release
+    of diphosphate from sequential release of orthophosphate or show that free monophosphate
+    accumulates. The enzyme or enzymes responsible in yeast remain unknown.
+  target_ids:
+  - gomodel:YeastPathways_PWY-6147
+  field_paths:
+  - mechanistic_edges[id=edge-004]
+  - mechanistic_edges[id=edge-006]
+  - mechanistic_edges[id=edge-021]
+  - mechanistic_edges[id=edge-035]
+  - mechanistic_edges[id=edge-040]
+  - mechanistic_edges[id=edge-027]
+  - mechanistic_edges[id=edge-002]
+  - mechanistic_edges[id=edge-005]
+  - mechanistic_edges[id=edge-012]
+  - mechanistic_edges[id=edge-013]
+  - mechanistic_edges[id=edge-032]
+  - mechanistic_edges[id=edge-003]
+  - mechanistic_edges[id=edge-011]
+  - mechanistic_edges[id=edge-015]
+  - mechanistic_edges[id=edge-022]
+  - mechanistic_edges[id=edge-026]
+  - mechanistic_edges[id=edge-039]
+  - mechanistic_edges[id=akp1-triphosphate]
+  - mechanistic_edges[id=akp1-water]
+  - mechanistic_edges[id=akp1-free-dihydroneopterin]
+  - mechanistic_edges[id=akp1-protons]
+  - mechanistic_edges[id=akp1-orthophosphate]
+  - mechanistic_edges[id=fol2-to-akp1]
+  - mechanistic_edges[id=akp1-to-fol1]
+  - mechanistic_edges[id=akp1-folate-membership]
+  - mechanistic_edges[id=pho8-reference-product]
+  - mechanistic_edges[id=pho8-vacuole-membrane]
+  - mechanistic_edges[id=pho8-soluble-cytoplasm]
+  - mechanistic_edges[id=pho8-m2-lumen]
+  - mechanistic_edges[id=pho8-akp1]
+  - mechanistic_edges[id=akp1-cytosol]
+  - mechanistic_edges[id=edge-007]
+  - mechanistic_edges[id=fol1-inner-membrane]
+  - mechanistic_edges[id=fol1-cytosol-under-stress]
+  - mechanistic_edges[id=fol2-cytosolic-pool]
+  - mechanistic_edges[id=fol2-vacuole-profile]
+  - mechanistic_edges[id=fol1-basal-cytosol]
+  - mechanistic_edges[id=fol1-nuclear-profile]
+  - mechanistic_edges[id=pho8-vacuole-associated-pool]
+  - mechanistic_edges[id=edge-023]
+  - mechanistic_edges[id=edge-030]
+  - mechanistic_edges[id=edge-038]
+  - mechanistic_edges[id=edge-036]
+  - mechanistic_edges[id=edge-018]
+  - mechanistic_edges[id=edge-001]
+  - references[id=PMID:12221287]
+  - mechanistic_edges[id=pep4-pho8-processing]
+  - mechanistic_edges[id=pep4-vacuole-lumen]
+  - mechanistic_edges[id=vps4-pep4-sorting]
+  - mechanistic_edges[id=vps4-pho8-soluble-activity]
+  - mechanistic_edges[id=zrc1-vacuole-membrane]
+  - mechanistic_edges[id=zrc1-vacuolar-zinc]
+  - mechanistic_edges[id=zrc1-pho8-activity]
+  - mechanistic_edges[id=cot1-vacuole-membrane]
+  - mechanistic_edges[id=cot1-vacuolar-zinc]
+  - mechanistic_edges[id=cot1-pho8-activity]
+  - mechanistic_edges[id=pho8-zinc-activity]
+  - references[id=PMID:25902403]
+  - references[id=PMID:10856230]
+  - references[id=PMID:12161436]
+  - references[id=PMID:17526722]
+  - references[id=DOI:10.7554/eLife.07736.019]
+  - references[id=DOI:10.7554/eLife.07736.023]
+  - references[id=UniProtKB:P07267]
+  - references[id=UniProtKB:P20107]
+  - references[id=UniProtKB:P32798]
+  - references[id=UniProtKB:P52917]
+  - references[id=PMID:19298366]
+  - references[id=BiGG:iND750]
+  - references[id=UniProtKB:Q12154]
+  - references[id=PMID:23610396]
+  - references[id=PMID:41091082]
+  - references[id=DOI:10.1042/BCJ20253359]
+  - reactions[id=BiGG:DHNPTtm]
+  - participants[id=GO:0005739]
+  - mechanistic_edges[id=fol1-diphosphate-to-thf]
+  - mechanistic_edges[id=dhnpt-transport-input]
+  - mechanistic_edges[id=dhnpt-transport-output]
+  - mechanistic_edges[id=monophosphate-route-to-dhnpt-transport]
+  - mechanistic_edges[id=akp1-to-dhnpt-transport]
+  - mechanistic_edges[id=dhnpt-transport-to-fol1]
+  - mechanistic_edges[id=fol1-aldolase-mitochondrion]
+  - mechanistic_edges[id=fol1-kinase-mitochondrion]
+  - references[id=BiGG:DHNPTtm]
+  - references[id=DOI:10.5281/zenodo.14210050]
+  - references[id=PMID:39134886]
+  - mechanistic_edges[id=fol2-mcherry-nucleus]
+  - mechanistic_edges[id=fol2-mcherry-cytoplasm]
+  - references[id=PMID:14576278]
+  - references[id=DOI:10.1073/pnas.2135385100]
+  - references[id=PMID:16823961]
+  - references[id=PMID:16407407]
+  - references[id=PMID:31323700]
+  - references[id=DOI:10.1111/febs.15007]
+  - mechanistic_edges[id=edge-031]
+  - mechanistic_edges[id=edge-041]
+  - mechanistic_edges[id=fol1-c-terminus-matrix]
+  - references[id=PMID:41400464]
+  - references[id=DOI:10.7554/eLife.98889]
+  - references[id=PMID:32710835]
+  - references[id=DOI:10.1016/j.cels.2020.06.011]
+  evidence_ids:
+  - native
+  - predecessor
+  - yeast-model-conversion
+  - sgd-phosphatase-holes
+  - yeast-fol1-schematic
+  - yeast-fol1-downstream-assay
+  - pterin-directional-rhea
+  - pterin-bigg-net
+  - fol1-separate-assays
+  - fol1-hppk-dosage
+  - fol1-bifunctional-enzyme
+  - folate-import
+  - folate-yeast-gaps
+  - folate-unresolved-arrow
+  - folate-net-balance
+  - folate-triphosphate-hydrolysis
+  - folate-ester-hydrolysis
+  - folate-triphosphate
+  - folate-monophosphate
+  - folate-diphosphate-ion
+  - folate-phosphate-ion
+  - folate-aldol-substrate
+  - folate-aldol-equation
+  - folate-fol2-annotation
+  - folate-fol1-regions
+  - folate-fractionation
+  - folate-matrix-proximity
+  - pho8-gene
+  - pho8-reference
+  - pho8-chains
+  - pho8-substrates
+  - pho8-membrane-term
+  - pho8-interior-term
+  - pho8-model-gene
+  - pho8-compartment
+  - pho8-bounds
+  - pho8-stoichiometry
+  - pho8-clone
+  - pho8-membrane
+  - pho8-strain
+  - pho8-purified-soluble
+  - pho8-sugar-assay
+  - pho8-vacuolar-enrichment
+  - pho8-access-hypotheses
+  - pho8-metal-recovery
+  - pho8-soluble-band
+  - pho8-zinc-readout
+  - pho8-universal
+  - pho8-panel-1
+  - pterin-location-fol2-recovery
+  - pterin-location-design
+  - pterin-location-fol2-shared
+  - pterin-location-comparison
+  - pterin-location-fol2-score
+  - pterin-location-profiling
+  - pterin-location-fol1-recovery
+  - pterin-location-fol1-classifier
+  - pterin-location-fol1-consensus
+  - pterin-location-core-assignment
+  - pterin-location-fol1-score
+  - pterin-location-pho8-recovery
+  - pterin-location-pho8-classifier
+  - pterin-location-marker
+  - pterin-location-fol1-ratios
+  - pterin-location-grouped
+  - pterin-location-summary-table
+  - pterin-location-formulas
+  - pterin-location-assignment
+  - pterin-location-strain
+  - pterin-location-results
+  - pterin-location-fol2-ratios
+  - pterin-location-training
+  - pterin-location-fol2-comparison
+  - pterin-location-fol1-comparison
+  - pterin-location-pho8-score
+  - pterin-location-pho8-comparison
+  - pterin-location-pho8-depletion
+  - pterin-location-mitochondrial-ratios
+  - pterin-location-markers
+  - pterin-location-profile-scores
+  - pterin-location-map-input
+  - pterin-location-bait
+  - pterin-location-protein-list
+  - pterin-location-measured-profiles
+  - pterin-location-training-set
+  - pterin-location-filtered
+  - pterin-location-assay-list
+  - pterin-location-sample-assignment
+  - pterin-location-sample-integrity
+  - pterin-assay-strains
+  - pterin-assay-rescue
+  - pterin-assay-rate
+  - pterin-assay-gtp
+  - pterin-assay-hydrolysis
+  - pterin-assay-cyclization
+  - pterin-assay-workup
+  - pterin-assay-spike
+  - pterin-assay-wt
+  - pterin-assay-tomato
+  - pterin-assay-neopterin
+  - pterin-assay-hydroxymethyl
+  - pterin-assay-conditions
+  - pterin-assay-formyl
+  - pterin-assay-extracts
+  - pterin-assay-chromatograms
+  - pterin-assay-genotypes
+  - pterin-assay-plate
+  - pterin-assay-folio
+  - pterin-assay-chebi
+  - pterin-assay-equations
+  - pterin-assay-rules
+  - pterin-assay-ipp
+  - pterin-assay-timing
+  - pho8-study-pep4
+  - pho8-study-zrc1
+  - pho8-study-cot1
+  - pho8-study-vps4
+  - pho8-study-protease
+  - pho8-study-zrc-membrane
+  - pho8-study-cot-membrane
+  - pho8-study-sorting
+  - pho8-study-strains
+  - pho8-study-precursor
+  - pho8-study-pellet
+  - pho8-study-bypass
+  - pho8-study-truncated
+  - pho8-study-pair
+  - pho8-study-normalized
+  - pho8-study-nterm
+  - pho8-study-withdrawal
+  - pho8-study-reporter
+  - pho8-study-total
+  - pho8-study-vesicles
+  - pho8-study-storage
+  - pho8-study-endogenous
+  - pho8-study-mutants
+  - pho8-study-triple
+  - pho8-study-processing
+  - pho8-study-activity
+  - pho8-study-sorting-control
+  - pho8-study-tagged
+  - pho8-study-pho8-ratio
+  - pho8-study-pep4-ratio
+  - pho8-check-precursor
+  - pho8-check-double
+  - pho8-check-tail
+  - pho8-check-cells
+  - pho8-check-soluble
+  - pho8-check-control
+  - pho8-check-ionophore
+  - pho8-check-cytosol
+  - pho8-check-balances
+  - pho8-check-extract
+  - pho8-model-split
+  - pho8-model-intermediate
+  - pho8-model-rules
+  - pho8-model-identity
+  - pho8-model-substrate
+  - fol2-separate
+  - fol2-gene
+  - fol2-net
+  - fol2-double-mutant
+  - fol2-tetrads
+  - fol2-complement
+  - fol2-intracellular
+  - fol2-direction
+  - fol2-product
+  - fol2-compartment
+  - fol2-ions
+  - fol2-screen
+  - fol2-frequencies
+  - fol2-alleles
+  - fol2-separate-assays
+  - fol1-transfer-entry
+  - fol1-transfer-nd
+  - fol1-transfer-mm
+  - fol1-transfer-species
+  - fol1-transfer-exchange
+  - fol1-transfer-method
+  - fol1-transfer-branch
+  - fol1-transfer-net
+  - fol1-transfer-mono
+  - fol1-transfer-akp
+  - fol1-transfer-balance
+  - fol1-transfer-ald
+  - fol1-transfer-kin
+  - fol1-transfer-aldold
+  - fol1-transfer-kinold
+  - fol1-transfer-synth
+  - fol1-transfer-later
+  - fol1-transfer-release
+  - pterin-route-pool
+  - pterin-route-sickrow
+  - pterin-route-lc
+  - pterin-route-cross
+  - pterin-route-sequence
+  - pterin-route-strain
+  - pterin-route-image
+  - pterin-route-proximity
+  - pterin-route-frac2
+  - pterin-route-nuc2
+  - pterin-route-frac1
+  - pterin-route-nuc1
+  - pterin-route-pho
+  - pterin-route-ucsd
+  - fol1-matrix-split
+  - fol1-matrix-control
+  - fol1-matrix-well
+  - fol1-matrix-limits
+  - fol1-matrix-predict
+  - fol1-matrix-regions
+  - fol1-matrix-starts
+  - fol1-matrix-length
+  - fol1-matrix-bands
+  - fol1-matrix-repeat
+  - fol1-matrix-peptide
+  - fol1-matrix-older
+  normalization_reason: The organism-specific inferred assignments are now labeled
+    predictions. The unresolved conversion remains internal to the selected route.
+  owner_paths:
+  - repository: CultureBotAI/PathwayMech
+    path: data/pathways/6-hydroxymethyl-dihydropterin-diphosphate-biosynthesis-i.yaml
+    role: maintained pathway record
+  previous_occurrences:
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261213T202311Z-pterin-diphosphate-yeast-causal-graph
+    finding_id: phosphatase-catalysts
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261215T184330Z-yeast-fol2-evidence
+    finding_id: phosphatase-catalysts
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261215T214147Z-yeast-folate-anonymous-phosphatase-predictions
+    finding_id: phosphatase-catalysts
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261218T044944Z-yeast-fol1-aldolase-kinase-evidence
+    finding_id: phosphatase-catalysts
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261219T193648Z-yeast-pterin-phosphate-and-fol1-topology
+    finding_id: phosphatase-catalysts
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261220T103054Z-yeast-pho8-forms-and-pterin-phosphate-balance
+    finding_id: phosphatase-catalysts
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261228T082346Z-yeast-pterin-hydrolysis-and-vacuole-evidence
+    finding_id: phosphatase-catalysts
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261228T162117Z-yeast-pterin-hydrolysis
+    finding_id: phosphatase-catalysts
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261228T210053Z-yeast-pho8-maturation
+    finding_id: phosphatase-catalysts
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261229T031408Z-yeast-fol2-opt1
+    finding_id: phosphatase-catalysts
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261229T083535Z-yeast-fol1-compartments
+    finding_id: phosphatase-catalysts
+  - repository: CultureBotAI/PathwayMech
+    review_id: 20261230T004940Z-yeast-fol2-proximity
+    finding_id: phosphatase-catalysts
+  disposition_reason: The tagged end of Fol1 reached the matrix. That observation
+    cannot identify the upstream yeast phosphatase, establish the order of phosphate
+    release or show that a free monophosphate intermediate accumulates. The responsible
+    enzyme or enzymes remain unknown.
+actions:
+- action_id: resolve-phosphatase-catalysts
+  description: Look for yeast measurements distinguishing diphosphate release and
+    monophosphate turnover from the net balance. Check enzyme identity, processing
+    state, compartment and access to the pterin substrate. Keep the Pho8 prediction
+    specific to the net model until direct evidence identifies a step.
+  finding_ids:
+  - phosphatase-catalysts
+  target_ids:
+  - gomodel:YeastPathways_PWY-6147
+  owner_paths:
+  - repository: CultureBotAI/PathwayMech
+    path: data/pathways/6-hydroxymethyl-dihydropterin-diphosphate-biosynthesis-i.yaml
+    role: maintained pathway record
+  acceptance_checks:
+  - Inspect exact original-source evidence and preserve organism, chemical and construct
+    scope.
+  - Save supported changes through native history and a successor scientific assessment;
+    do not infer source absence from failed retrieval.
+limitations:
+- The 1996 and 1999 primary evidence inspected for knockout and rescue comes from
+  the complete author abstracts. The FY1679 accession documents the cloned genomic
+  sequence. It does not establish which strain supplied the knockout cells.
+- The 2007 971/6a fol2:HIS3 rescue experiment measures growth after alternative pterin
+  supply. It does not identify the protein responsible for a salvage reaction or either
+  model phosphatase.
+- The 2003 ATCC 201388 study scored cytoplasm and nucleus for the chromosomal Fol2-GFP
+  fusion. The separate LoQAtE study scored cytosol in its own backgrounds. The observations
+  locate tagged protein, while upstream reaction compartments in the model remain
+  computational.
+- The measured Fol1 reaction used a free, purchased substrate in extracts. It does
+  not establish endogenous production, transfer to Fol1, a hydrolytic compartment
+  or a physiological phosphate-product spectrum.
+- No yeast measurement in the reviewed material establishes the reduced monophosphate,
+  the order of release, the number of proteins, spontaneous hydrolysis, or a substrate-specific
+  PHO8 or GET3 assignment. A single pathway arrow or lumped net reaction leaves all
+  of these questions open.
+- The earlier uncertainty about Fol1 activity compartments, mitochondrial membrane
+  side and transport persists.
+- Yeast Fol1 magnesium occupancy and any module-specific metal requirement remain
+  unresolved. Absence of a metal in 2BMB does not exclude activity with magnesium.
+- The coupled activity and dimer assignment were evaluated from the Berglez et al.
+  abstract. The identity of the purified activity preparation with the deposited crystallographic
+  construct has not been established.
+- The deposited polymer comparison excludes 17 construct residues. It does not imply
+  coverage by resolved atoms of every position or identity of the full historical
+  864-residue ORF to the 824-residue reference.
+- The 243-residue FY1679 translations agree with P51601. The cited UniProt function
+  submission names C836. These records do not identify the knockout parent or measure
+  yeast zinc binding. The human paper numbers a histidine differently from the structure
+  and reviewed human sequence.
+- The 864-residue genomic translation contains the entire current reference after
+  a 40-residue extension. The cosmid name is shared with the assay report. The partial
+  W303-1A transcript covers 85 residues and the start-site table omits YNL256W. Neither
+  establishes the N terminus of the assayed protein.
+- The model and the yeast extract assays support the aldolase to kinase connection.
+  The kinase methods omit ATP from the listed mixture. Glycolaldehyde and AMP were
+  not separate assay readouts. The synthase assay supplied the diphosphate directly
+  and retained measurable activity in the deletion extract.
+- The peripheral inner membrane assignment combines fractionation, classification
+  and proximity to a matrix probe. The second set of extraction counts is blank and
+  one WT intermembrane signal is missing. The chromosomal reporter was below threshold
+  in control cells. The stress calls do not show mitochondrial export.
+- The formal phosphate-removal model conserves atoms and charge. This check cannot
+  distinguish the two physiological routes or demonstrate a phosphate balance in cells.
+  The adjacent tetrahydrofolate pathway is represented only at the receiving boundary.
+- The reaction and gene rule in the yeast reconstruction are model assumptions. The
+  same five metabolite terms occur in the universal entry, whose arrow differs. Chemical
+  balance does not establish pathway flux.
+- The 1989 paper uses SEY2108 in two legends and lists SEY2109 in the methods. The
+  membrane fractionation names its own pair of strains. The proposed luminal release
+  of m2 comes from the 2009 Results. The supplementary fractionation figure was unavailable.
+  The m2 band, the sequenced soluble protein and the engineered truncations cannot
+  be treated as identical.
+- Plankert et al. report 45-fold vacuolar enrichment in the text and 17 in Table 2.
+  Table 1 also contains a ratio inconsistent with the specific activities in its heat-treatment
+  row. The zinc recovery experiment concerns a sugar phosphate. No pterin activity,
+  copper cofactor assignment or native metal occupancy follows from it.
+- The Kaneko and Song comparisons use their indexed abstracts. The full Plankert article
+  was inspected under institutional access. Its checksum and page locators distinguish
+  it from the public abstract.
+- Cytosolic recovery after disruption can include protein released from organelles.
+  The two classifiers used Pho8 as a training marker. Their agreement does not independently
+  establish membrane topology.
+- The numerical assay IDs in PXD060102 resolve the reversed fraction labels in Primary
+  analysis. The deposit names Bj3505 and BY4741, while Tabelle1 names BY4742. The
+  comparison supports a protein group, with no estimate specific to an individual
+  form or to BY4742. The raw mass spectra were not reprocessed.
+- The earlier nuclear classification of Fol1 conflicts with mitochondrial evidence.
+  The later mitochondrial consensus leaves the membrane unresolved. Neither the recovered
+  cytosol fraction nor the reporter observations assign catalysis to a compartment.
+- The two genotype lists and Figure 3A agree on the mutant. The wild-type strain suffix
+  in Figure 3B conflicts with that designation. Use the displayed control labels for
+  the extract comparison.
+- The authors report hydrolysis in the yeast extract in the assay methods. They did
+  not isolate the endogenous enzyme or quantify its products independently. The direct
+  triphosphate comparison used the separated tomato enzyme.
+- The monophosphate spike controls analytical recovery. Cyclization under alkaline
+  conditions does not demonstrate formation of the modeled linear phosphate. The in
+  vivo phosphate-removal sequence remains uncertain.
+- Growth supported by the supplied compounds cannot distinguish transport, chemical
+  reduction in the medium and enzymatic conversion inside the cell. The yeast and
+  bacterial plates are separate experiments.
+- The Ipp1 measurement used inorganic diphosphate in a different strain. The six-hour
+  activity and fraction descriptions differ between the plot, legend and text. No
+  pterin flux through Ipp1 is implied by the model sum.
+- The deletion of 22 C-terminal residues bypasses a processing requirement. It does
+  not determine the native cleavage site. The two panels comparing pep4 and wild type
+  use different vertical scales.
+- The pep4 mutation affects several proteases. The second study removed three proteases
+  together. Neither experiment resolves the enzyme that releases soluble Pho8 or establishes
+  that the soluble bands across studies have identical termini.
+- The zinc transporter single mutants retain substantial Pho8 activity. Joint loss
+  reduces activity even after correction for mature protein abundance. This genetic
+  effect does not establish direct transfer of zinc to Pho8 or identify the metal
+  content of either mature form.
+- Two zinc studies were available at abstract scope. They distinguish vesicle transport,
+  steady-state storage and resupply after limitation. The additional whole-cell measurements
+  cannot specify the free zinc concentration in the vacuole.
+- The four-hour Pep4-GFP images and the three-hour soluble activity comparison have
+  different readouts. Figure 5D and E use a VPS10-complemented control. The proteomics
+  flags concern changes within each genotype. The table does not test a difference
+  between those changes.
+- The engineered Pho8ΔN60 reporter and its additional tail deletion differ from the
+  protein purified from yeast with its first 62 residues missing. The endogenous soluble
+  activity assay does not localize that purified form or demonstrate access to the
+  modeled pterin.
+- The YDL100C assignment comes from the gene rule for DNMPPA. The GET3 synonym ARR4
+  and the SGD identifier agree across the model and the reference protein. The independent
+  ATPase study neither demonstrates nor excludes a second substrate.
+- The iND750 comparison uses the public BiGG JSON. I could not verify the original
+  publication supplement. Agreement with iMM904 is agreement between reconstructions.
+  Neither model measured intracellular phosphate release or identified the two GO-CAM
+  proteins.
+- The W303 tetrad counts describe segregation. Three representative tetrads illustrate
+  growth. The BY4742 complementation assay and the intracellular measurements in opt1
+  deletion cells used different strains. The figure labels leave the protein tag unspecified.
+- Peak areas at five minutes are estimates from Figure 3A. The mass spectrometry table
+  lists a transition for folic acid, but the authors report that its low solubility
+  prevented direct uptake measurement. The folic acid result concerns growth.
+- Table S1 lists 80 rows for 79 distinct loci. Two MMP1 derivatives share a parent.
+  In Table S2 the wild-type count gives 17 of 21, about 81%, where the table reports
+  about 85%. Neither discrepancy changes the tetrad counts in Table S3.
+- The targeted searches for yeast pterin activity of Get3, Pho13, Phm8 and Sdt1 did
+  not establish a catalyst. This search cannot exclude other sources or an additional
+  substrate for any of these proteins.
+- BiGG lists DHNPTtm in both S288C reconstructions. Yeast9 links r_1738 to the same
+  identifier. The shared annotation and agreement between software releases do not
+  constitute independent experimental replication.
+- At steady state, the mitochondrial free pool in each model has one exchange and
+  one sink. Consumption requires net import under these constraints. The bounds alone
+  permit both directions and do not show that the pathway carries flux.
+- Neither r_1738 nor DHNPTtm specifies a carrier, a separate membrane step or an energy
+  source. The confidence level of zero in Yeast9 is a model field. It is not a measured
+  probability of transport.
+- The two transported pools match CHEBI:17001. Yeast9 uses CHEBI:17083 and CHEBI:57602
+  for later products, while the Rhea equations use CHEBI:44841 and CHEBI:72950. The
+  BiGG aldolase reactions include an additional proton. The location comparisons do
+  not replace the Rhea equations.
+- The Fol1 paper discusses possible movement of downstream compounds. Extract assays,
+  a peripheral membrane assignment and recovery in a cytosolic fraction do not identify
+  the compartment of catalysis. A cytosolic route might avoid import.
+- The Fol2-mCherry fusion in RJY5323 and the chromosomal GFP fusion from the earlier
+  collection differ. The histone labeling used a third reporter. A nuclear signal
+  does not locate GTP turnover. R18 treats Fol2 as a positive control and lacks usable
+  ratios for Pho8.
+- The Sickmann and Reinders surveys list different predicted masses for YNL256W. Neither
+  mass identifies an amino terminus. The Zahedi comparison marks the earlier survey
+  only. The R16 list has no P53848 group and its cutoff missed seven controls. These
+  observations do not exclude a Fol1 pool.
+- The balance calculation uses the charges in iMM904 and Yeast9. The iND750 JSON supplies
+  formulas without charge fields for these species. The extra ATP cost is a difference
+  between model equations. It does not measure flux or establish a physiological kinase
+  bypass.
+- I could inspect an indexed rendering of the UCSD reaction table. Its kinase line
+  may contain a transcription error. Direct retrieval of the original PDF failed,
+  so the indexed fields cannot establish an error in the publication.
+- Only the abstract of PMID 17134675 was verified. Its coupled endpoint cannot identify
+  which substrate the yeast synthase accepts in cells.
+- The split GFP assay can trap a transient encounter in the matrix. It cannot resolve
+  native topology, accessibility of the earlier catalytic domains or the fraction
+  of Fol1 in any compartment. I did not remeasure the deposited images.
+- The 40-residue extension used for the targeting prediction and the 16-residue GUG
+  extension in the SK1 study are distinct. The upstream peptide after Lys24 in the
+  older sequence cannot choose between the two starts.
+- The SK1 reporters leave alternative initiation sites available. Changing both AUGs
+  also affected transcript abundance. A weaker GFP band cannot establish a smaller
+  native pool in a particular compartment.
+- The two studies used different constructs. Neither identified the translation start
+  of the molecule that complemented GFP or measured transport of the pterin substrate.
+related_reviews:
+- repository: CultureBotAI/PathwayMech
+  review_id: 20261230T004940Z-yeast-fol2-proximity
+  relationship: Reassesses substrate delivery to Fol1 in light of its tagged C terminus
+    and alternate translation starts.
+notes:
+- I retained all 266 earlier source observations and added 12 graph observations and
+  four contextual checks. Each article and its supplements describe one study. I kept
+  the protein sequence comparisons separate from the reporter experiments.
+- The two unnamed GO-CAM proteins remain distinct placeholders. The gene rule for
+  the net reaction cannot identify either step. The separate unactivated synthase
+  equation in Yeast9 does not establish a physiological kinase bypass.
+```

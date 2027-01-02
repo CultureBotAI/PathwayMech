@@ -14,6 +14,7 @@ import yaml
 from pathwaymech.cli import _record_page, render_pages_main, render_site
 from pathwaymech.mechanism_view import mechanism_anchor
 from pathwaymech.schema import validate_record
+from pathwaymech.site_display import space_source_words
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ("assets/pathway-network.js", "assets/pathway-network.css")
@@ -96,6 +97,14 @@ def test_every_published_graph_preserves_directed_edges_and_evidence_targets(rec
                 edge.get("data-predicate"),
                 edge.get("data-object-id", edge.get("data-object")))
 
+    def assert_evidence_in_row(evidence, row, name, row_id):
+        assert evidence["reference_id"] in row, (name, row_id)
+        if "source_assertion" in evidence:
+            assert space_source_words(evidence["source_assertion"]) in row, (name, row_id)
+        for field in ("source_locator", "quote"):
+            if field in evidence:
+                assert evidence[field] in row, (name, row_id, field)
+
     for name, record in records.items():
         page = _record_page(record)
         parsed = Page(page)
@@ -134,11 +143,7 @@ def test_every_published_graph_preserves_directed_edges_and_evidence_targets(rec
                     assert display_key == edge[role], (name, row_id, role)
             row = " ".join(parsed.rows[row_id])
             for evidence in edge["evidence"]:
-                assert evidence["reference_id"] in row, (name, row_id)
-                if "source_assertion" in evidence:
-                    assert evidence["source_assertion"] in row, (name, row_id)
-                if "source_locator" in evidence:
-                    assert evidence["source_locator"] in row, (name, row_id)
+                assert_evidence_in_row(evidence, row, name, row_id)
         ids = [attrs["id"] for _, attrs in parsed.elements if attrs.get("id")]
         assert len(ids) == len(set(ids)), name
         graphs = [attrs for tag, attrs in parsed.elements
@@ -160,10 +165,7 @@ def test_every_published_graph_preserves_directed_edges_and_evidence_targets(rec
                 ), (name, row_id)
                 row = " ".join(parsed.rows[row_id])
                 for evidence in edge["evidence"]:
-                    assert evidence["reference_id"] in row, (name, row_id)
-                    for field in ("source_assertion", "source_locator", "quote"):
-                        if field in evidence:
-                            assert evidence[field] in row, (name, row_id, field)
+                    assert_evidence_in_row(evidence, row, name, row_id)
 
 
 @pytest.mark.parametrize("name", [
@@ -183,8 +185,29 @@ def test_real_graph_nodes_retain_declared_identities_and_component_navigation(re
     assert len(actual) == len(set(actual))
     declared = {node["id"] for node in record.participants + record.reactions}
     endpoints = {edge[key] for edge in record.mechanistic_edges for key in ("subject", "object")}
-    assert set(actual) == declared | endpoints
-    for node in nodes:
+    base_nodes = [node for node in nodes if node.get("data-qualified") != "true"]
+    qualified_nodes = [node for node in nodes if node.get("data-qualified") == "true"]
+    detail_only = set(record.detail_only_participant_ids)
+    assert detail_only.isdisjoint(endpoints)
+    assert {node.get("data-node-id") for node in base_nodes} == (declared - detail_only) | endpoints
+    detail_nodes = []
+    for mechanism in record.reaction_mechanisms:
+        section = mechanism_anchor(record.id, mechanism["key"], "graph") + "-pathway-network"
+        detail_nodes.extend(svg_elements(page, "graph-node", section))
+    assert detail_only <= {node.get("data-node-id") for node in detail_nodes}
+    expected_qualifiers = Counter(
+        (f"#mechanism-edge-{index}-qualifier-{qualifier['endpoint']}",
+         edge[qualifier["endpoint"]])
+        for index, edge in enumerate(record.mechanistic_edges, 1)
+        for qualifier in edge.get("endpoint_qualifiers", [])
+    )
+    assert Counter((node.get("href"), node.get("data-base-node-id"))
+                   for node in qualified_nodes) == expected_qualifiers
+    anchors = {attrs.get("id") for _, attrs in parsed.elements}
+    for node in qualified_nodes:
+        assert node.get("data-node-id") not in declared | endpoints
+        assert node.get("href")[1:] in anchors
+    for node in nodes + detail_nodes:
         identifier = node.get("data-node-id")
         if identifier not in declared:
             continue

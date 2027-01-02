@@ -24,6 +24,14 @@ _ECO_CODE = re.compile(r"^ECO:[0-9]{7}(?![\s\S])")
 # Reference-only Handle subset: numeric dot-separated prefix and a simple ASCII
 # suffix. This deliberately does not cover every syntax the Handle system allows.
 _HANDLE_REFERENCE = re.compile(r"hdl:[0-9]+(?:\.[0-9]+)*/[A-Za-z0-9][A-Za-z0-9._-]*")
+# Bioregistry google.patent document numbers retain publication kind codes.
+_PATENT_REFERENCE = re.compile(r"google\.patent:[A-Z]{2,4}[0-9]+[A-Z]?[0-9]?")
+# Reference-only German NBN subset: lowercase alphanumeric namespace segments,
+# then an ASCII alphanumeric/hyphen suffix of at least two characters ending
+# in a digit. Syntax admission does not verify issuance or the check digit.
+_URN_NBN_DE_REFERENCE = re.compile(
+    r"urn:nbn:de:[a-z0-9]+(?::[a-z0-9]+)*-[A-Za-z0-9][A-Za-z0-9-]*[0-9]"
+)
 _SOURCE_XML_EVIDENCE_TAGS = {
     "Anchor",
     "DataNode",
@@ -395,6 +403,12 @@ def _validate_references(value: Any, errors: list[str]) -> set[str]:
             if reference_id.startswith("hdl:"):
                 if not _HANDLE_REFERENCE.fullmatch(reference_id):
                     errors.append(f"{path}.id must use the supported Handle reference syntax")
+            elif reference_id.startswith("google.patent:"):
+                if not _PATENT_REFERENCE.fullmatch(reference_id):
+                    errors.append(f"{path}.id must use a Google Patents document identifier")
+            elif reference_id.startswith("urn:"):
+                if not _URN_NBN_DE_REFERENCE.fullmatch(reference_id):
+                    errors.append(f"{path}.id must use the supported German NBN reference syntax")
             else:
                 _validate_curie(reference_id, f"{path}.id", errors)
             ids.add(reference_id)
@@ -519,13 +533,19 @@ def _validate_edges(
             errors.append(f"{path}.subject does not resolve locally: {subject!r}")
         if not object_resolves:
             errors.append(f"{path}.object does not resolve locally: {obj!r}")
-        if predicate not in ALLOWED_EDGE_PREDICATES:
+        if not isinstance(predicate, str):
+            errors.append(f"{path}.predicate must be a string")
+        elif predicate not in ALLOWED_EDGE_PREDICATES:
             errors.append(f"{path}.predicate is not supported: {predicate!r}")
+        if "knowledge_level" in item and item["knowledge_level"] not in (
+            "knowledge_assertion", "prediction",
+        ):
+            errors.append(f"{path}.knowledge_level must be knowledge_assertion or prediction")
         if "coefficient" in item and (
             type(item["coefficient"]) is not int or item["coefficient"] < 1
         ):
             errors.append(f"{path}.coefficient must be a positive integer")
-        if subject_resolves and object_resolves:
+        if subject_resolves and object_resolves and isinstance(predicate, str):
             _validate_edge_endpoint_types(
                 path,
                 predicate,
@@ -590,7 +610,7 @@ def _validate_endpoint_qualifiers(
 
 def _validate_edge_endpoint_types(
     path: str,
-    predicate: Any,
+    predicate: str,
     subject: Any,
     obj: Any,
     participant_ids: set[str],

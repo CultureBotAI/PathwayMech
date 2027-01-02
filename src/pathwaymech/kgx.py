@@ -32,6 +32,7 @@ EDGE_COLUMNS = (
     "evidence",
     "reference_metadata",
     "endpoint_qualifiers",
+    "coefficient",
 )
 
 LOCAL_PREDICATE_CURIES = {
@@ -131,6 +132,7 @@ class KgxEdge:
     evidence: str = ""
     reference_metadata: str = ""
     endpoint_qualifiers: str = ""
+    coefficient: int | None = None
 
 
 def kgx_nodes(records: list[PathwayRecord]) -> list[KgxNode]:
@@ -206,8 +208,10 @@ def kgx_edges(records: list[PathwayRecord]) -> list[KgxEdge]:
                     subject=edge["subject"],
                     predicate=predicate,
                     object=edge["object"],
+                    knowledge_level=edge.get("knowledge_level", "knowledge_assertion"),
                     source_records="|".join(source_records),
                     description=edge.get("description", ""),
+                    coefficient=edge.get("coefficient"),
                     evidence=json.dumps(edge["evidence"], ensure_ascii=False, sort_keys=True),
                     reference_metadata=json.dumps(
                         [references[identifier] for identifier in source_records],

@@ -499,6 +499,44 @@ def test_cli_rejects_blank_or_padded_evidence_identifier_beside_valid_rhea_item(
         "blank or padded with whitespace")
 
 
+def test_cli_rejects_padded_identifier_before_valid_rhea_item(tmp_path):
+    _, record = inputs()
+    item = {**fixture_evidence(record), "reference_id": " " + FIXTURE_REACTION}
+    fixture_edge(record)["evidence"].insert(0, item)
+    result = run_on_record(tmp_path, record, "padded-first-identifier")
+    assert_fails_in_one_line(
+        result, f"Material edge {FIXTURE_EDGE} evidence[0]: reference_id must not be "
+        "blank or padded with whitespace")
+
+
+@pytest.mark.parametrize("reference_id", ["RH EA:16546", "PMID:236 1939", "PMID:236\t1939"])
+def test_rejects_internal_whitespace_before_classifying_evidence(reference_id):
+    projection, record = inputs()
+    fixture_edge(record)["evidence"].insert(0, {"reference_id": reference_id})
+    with pytest.raises(ValueError) as caught:
+        check(projection, record)
+    assert str(caught.value) == (
+        f"Material edge {FIXTURE_EDGE} evidence[0]: reference_id must not contain whitespace")
+
+
+@pytest.mark.parametrize("predicate", ["", "   ", " consumes", "produces\t"])
+def test_rejects_blank_or_padded_predicates_before_dispatch(predicate):
+    projection, record = inputs()
+    record["mechanistic_edges"].insert(0, {**fixture_edge(record), "id": "extra",
+                                            "predicate": predicate})
+    with pytest.raises(ValueError) as caught:
+        check(projection, record)
+    assert str(caught.value) == (
+        "mechanistic_edges[0]: predicate must not be blank or padded with whitespace")
+
+
+def test_accepts_unrelated_unpadded_predicate():
+    projection, record = inputs()
+    expected = check(projection, record)
+    record["mechanistic_edges"].insert(0, {"id": "extra", "predicate": "catalyzes"})
+    assert check(projection, record) == expected
+
+
 LIST_PREDICATE_EDGE = {"id": "list-predicate", "subject": "CHEBI:57376",
                        "predicate": ["consumes"], "object": FIXTURE_REACTION}
 
@@ -562,6 +600,21 @@ def test_cli_reports_non_mapping_declaration_row_in_one_line(tmp_path, field, ki
     assert_fails_in_one_line(result, f"A {kind} declaration has no string id")
 
 
+@pytest.mark.parametrize("declaration_id", [
+    "", "   ", " " + FIXTURE_REACTION, FIXTURE_REACTION + "\t",
+], ids=["empty", "blank", "leading", "trailing"])
+@pytest.mark.parametrize("field", ["references", "reactions"])
+def test_rejects_blank_or_padded_declarations_before_indexing(field, declaration_id):
+    projection, record = inputs()
+    genuine = only(record[field], "id", FIXTURE_REACTION)
+    conflict = {"source_sha256": "0" * 64} if field == "references" else {
+        "direction": "right_to_left"}
+    record[field].insert(0, {**genuine, **conflict, "id": declaration_id})
+    with pytest.raises(ValueError) as caught:
+        check(projection, record)
+    assert str(caught.value) == f"{field}[0]: id must not be blank or padded with whitespace"
+
+
 def test_cli_projection_only_does_not_require_downloads():
     result = run_checker("--rhea")
     assert result.returncode == 0, result.stderr
@@ -569,6 +622,110 @@ def test_cli_projection_only_does_not_require_downloads():
     assert report["rhea_mode"] == "projection_only"
     assert "rhea_checks" not in report
     assert "quote_mode" not in report
+
+
+def run_quote_check(tmp_path, record):
+    path = tmp_path / "record.json"
+    path.write_text(json.dumps(record), encoding="utf-8")
+    return run_checker("--record", str(path), "--downloads", str(tmp_path))
+
+
+@pytest.mark.parametrize("edges, problem", [
+    (None, "mechanistic_edges must be a list"),
+    ([{}, None], "mechanistic_edges[1] must be a mapping"),
+    ([{}, {"evidence": None}], "mechanistic_edges[1].evidence must be a list"),
+    ([{}, {"evidence": [{}, None]}], "mechanistic_edges[1].evidence[1] must be a mapping"),
+    ([{"evidence": [{"reference_id": None, "quote": "text"}]}],
+     "mechanistic_edges[0].evidence[0]: reference_id must be a non-empty string"),
+    ([{"evidence": [{"reference_id": "PMID:1", "quote": []}]}],
+     "mechanistic_edges[0].evidence[0]: quote must be a string"),
+    ([{"evidence": [{"reference_id": "PMID:1", "quote": "text"}]}],
+     "mechanistic_edges[0]: id must be a non-empty string"),
+])
+def test_quote_cli_reports_malformed_nested_field(tmp_path, edges, problem):
+    result = run_quote_check(tmp_path, {"mechanistic_edges": edges})
+    assert result.returncode == 1
+    assert result.stdout == ""
+    assert result.stderr.splitlines() == [f"Quote check failed: {problem}"]
+
+
+@pytest.mark.parametrize("reference_id, problem", [
+    ("", "must be a non-empty string"),
+    ("   ", "must not be blank or padded with whitespace"),
+    (" PMID:1", "must not be blank or padded with whitespace"),
+    ("PMID:1 ", "must not be blank or padded with whitespace"),
+    ("PM ID:1", "must not contain whitespace"),
+    ("PMID:1 2", "must not contain whitespace"),
+])
+def test_quote_cli_validates_raw_identifier_before_prefix_and_lookup(
+        tmp_path, reference_id, problem):
+    items = [{"reference_id": reference_id, "quote": "text"}, {"reference_id": "PMID:1"}]
+    record = {"mechanistic_edges": [{}, {"id": "e", "evidence": items}]}
+    result = run_quote_check(tmp_path, record)
+    assert result.returncode == 1
+    assert result.stdout == ""
+    assert result.stderr.splitlines() == [
+        f"Quote check failed: mechanistic_edges[1].evidence[0]: reference_id {problem}"]
+
+
+def write_quote_cache(tmp_path):
+    cache = tmp_path / "epmc-1"
+    cache.mkdir()
+    (cache / "core.json").write_text(json.dumps({
+        "resultList": {"result": [{"abstractText": "The abstract has some words."}]},
+    }), encoding="utf-8")
+
+
+@pytest.mark.parametrize("field, value, problem", [
+    ("quote", None, "quote must be a string"),
+    ("quote", "", "quote must not be blank"),
+    ("quote", " ", "quote must not be blank"),
+    ("quote", "\t\n", "quote must not be blank"),
+    ("quote", 12, "quote must be a string"),
+    ("reference_id", "PMID:", "reference_id must contain ASCII digits after PMID:"),
+    ("reference_id", "PMID:x", "reference_id must contain ASCII digits after PMID:"),
+    ("reference_id", "PMID:1x", "reference_id must contain ASCII digits after PMID:"),
+    ("reference_id", "PMID:１２", "reference_id must contain ASCII digits after PMID:"),
+], ids=["null", "empty", "space", "tab-newline", "number", "empty-pmid", "letter-pmid",
+        "mixed-pmid", "unicode-pmid"])
+def test_quote_cli_rejects_invalid_quote_or_pmid(tmp_path, field, value, problem):
+    write_quote_cache(tmp_path)
+    valid = {"reference_id": "PMID:1", "quote": "some words"}
+    evidence = [valid, {"reference_id": "OTHER:2"}, {**valid, field: value}]
+    record = {"mechanistic_edges": [{}, {"id": "e", "evidence": evidence}]}
+    result = run_quote_check(tmp_path, record)
+    assert result.returncode == 1
+    assert result.stdout == ""
+    assert result.stderr.splitlines() == [
+        f"Quote check failed: mechanistic_edges[1].evidence[2]: {problem}"]
+
+
+@pytest.mark.parametrize("quote, matches", [("some words", True), ("absent", False),
+                                           (" some words ", False)])
+def test_quote_cli_reports_exact_substring(tmp_path, quote, matches):
+    write_quote_cache(tmp_path)
+    evidence = [{"reference_id": "OTHER:1", "quote": "elsewhere"},
+                {"reference_id": "PMID:1"}, {"reference_id": "PMID:1", "quote": quote}]
+    result = run_quote_check(tmp_path, {"mechanistic_edges": [{"id": "e", "evidence": evidence}]})
+    assert result.returncode == (0 if matches else 1)
+    assert result.stderr == ""
+    assert json.loads(result.stdout) == {
+        "quote_mode": "checked", "quotes": [
+            {"edge": "e", "pmid": "1", "quote": quote, "exact_substring": matches,
+             "length": len(quote)}],
+    }
+
+
+@pytest.mark.parametrize("record", [None, [], "scalar"], ids=["null", "list", "scalar"])
+@pytest.mark.parametrize("mode", ["rhea", "quotes"])
+def test_cli_rejects_non_mapping_record_root(tmp_path, record, mode):
+    if mode == "rhea":
+        result = run_on_record(tmp_path, record, "non-mapping")
+    else:
+        result = run_quote_check(tmp_path, record)
+    assert result.returncode == 1
+    assert result.stdout == ""
+    assert result.stderr.splitlines() == ["Record root must be a mapping"]
 
 
 def test_cli_quote_only_mode_requires_downloads():

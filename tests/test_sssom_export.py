@@ -111,6 +111,7 @@ def test_write_sssom_uses_yaml_safe_curie_map_for_all_source_prefixes(
                             ("PathBank", "SMP0002123/Compound/PW_C000414"),
                             ("PubChem", "647"),
                             ("Reactome", "R-MTU-1989781"),
+                            ("RHEA", "22837"),
                             ("SGD", "S000000207"),
                             ("UniProt", "P12345"),
                         ],
@@ -142,6 +143,7 @@ def test_write_sssom_uses_yaml_safe_curie_map_for_all_source_prefixes(
         "PathBank": "https://w3id.org/culturebotai/pathwaymech/pathbank/",
         "PubChem": "https://identifiers.org/pubchem.compound:",
         "Reactome": "https://identifiers.org/reactome:",
+        "RHEA": "https://www.rhea-db.org/rhea/",
         "semapv": "https://w3id.org/semapv/vocab/",
         "SGD": "https://identifiers.org/sgd:",
         "skos": "http://www.w3.org/2004/02/skos/core#",
@@ -197,13 +199,15 @@ def test_committed_sssom_output_is_current(tmp_path: Path) -> None:
             "SMP0002123/Compound/PW_C000414",
         ),
         ("Reactome:R-MTU-1989781", "https://identifiers.org/reactome:R-MTU-1989781"),
+        ("RHEA:22837", "https://www.rhea-db.org/rhea/22837"),
         ("SGD:S000000207", "https://identifiers.org/sgd:S000000207"),
     ],
 )
+@pytest.mark.parametrize("field", ["subject_id", "object_id"])
 def test_sssom_expands_native_frame_and_scoped_instance_ids(
-    tmp_path: Path, identifier: str, uri: str,
+    tmp_path: Path, identifier: str, uri: str, field: str,
 ) -> None:
-    mapping = dict(record().source_mappings[0], subject_id=identifier)
+    mapping = dict(record().source_mappings[0], **{field: identifier})
     path = write_sssom([record([mapping])], tmp_path / "mappings.tsv")
 
     parsed = parse_sssom_table(path)

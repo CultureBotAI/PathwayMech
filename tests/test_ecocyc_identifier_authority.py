@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+import gzip
 import hashlib
 import io
 import json
@@ -284,6 +285,19 @@ def test_conflicting_releases_of_distinct_ids_fail_before_filter(tmp_path):
     tree = ET.fromstring(NATIVE.replace(FRAME, "OTHER").replace("27.0", "28.0"))
     entries = [entry(tmp_path), entry(tmp_path, "other.xml", tree,
         url=URL.replace(FRAME, "OTHER"), version="28.0")]
+    manifest, records = fixture(tmp_path, entries, selected=False)
+    with pytest.raises(ValueError, match="conflicting EcoCyc native PGDB versions"):
+        build_snapshot(manifest, records, tmp_path)
+
+
+@pytest.mark.parametrize("activity_first", [True, False])
+def test_activity_and_protein_share_one_ecocyc_release(tmp_path, activity_first):
+    folder = Path(__file__).parent / "fixtures/ecocyc_activity_authority"
+    activity = json.loads((folder / "manifest.json").read_text())[0]
+    raw = gzip.decompress((folder / (activity["path"] + ".gz")).read_bytes())
+    (tmp_path / activity["path"]).write_bytes(raw)
+    protein = entry(tmp_path, tree=ET.fromstring(NATIVE.replace("27.0", "28.0")), version="28.0")
+    entries = [activity, protein] if activity_first else [protein, activity]
     manifest, records = fixture(tmp_path, entries, selected=False)
     with pytest.raises(ValueError, match="conflicting EcoCyc native PGDB versions"):
         build_snapshot(manifest, records, tmp_path)

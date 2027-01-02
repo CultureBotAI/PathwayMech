@@ -64,6 +64,12 @@ from pathwaymech.biocyc_aceto import (
     aceto_term,
     validate_aceto_assertions,
 )
+from pathwaymech.biocyc_aceto_activity import (
+    ACETO_ACTIVITY_KINDS,
+    aceto_activity_metadata,
+    aceto_activity_term,
+    validate_aceto_activity_assertions,
+)
 from pathwaymech.biocyc_benzoyl import (
     BENZOYL_KINDS,
     HYDROLYTIC_KIND,
@@ -1461,9 +1467,9 @@ def _ncbi_gene_record(path: Path, url: str) -> tuple[tuple[str, str, list[str]],
         or request.fragment
         or any(char.isspace() for char in url)
         or len(fields) != 3
-        or set(query) != {"db", "id", "rettype"}
+        or set(query) not in ({"db", "id", "rettype"}, {"db", "id", "retmode"})
         or query.get("db") != "gene"
-        or query.get("rettype") != "xml"
+        or query.get("rettype", query.get("retmode")) != "xml"
         or not re.fullmatch(r"[1-9][0-9]*", query.get("id", ""))
     ):
         raise ValueError("NCBI Gene source requires one exact official gene EFetch XML request")
@@ -1910,6 +1916,12 @@ def build_snapshot(manifest: Path, records: Path, cache_dir: Path) -> dict[str, 
         for index, entry in enumerate(entries)
     }
     validate_phenylacetate_assertions(phenylacetate_sources, [])
+    aceto_activity_sources = {
+        index: aceto_activity_metadata(entry, cache_dir)
+        if entry["kind"] in ACETO_ACTIVITY_KINDS else entry
+        for index, entry in enumerate(entries)
+    }
+    validate_aceto_activity_assertions(aceto_activity_sources, [])
     glutaryl_sources = {
         index: glutaryl_metadata(entry, cache_dir)
         if entry["kind"] in GLUTARYL_KINDS else entry
@@ -1986,7 +1998,8 @@ def build_snapshot(manifest: Path, records: Path, cache_dir: Path) -> dict[str, 
         path = cache_dir / artifact
         if entry["kind"] in (
             ACETO_KINDS | BENZOYL_KINDS | P321_KINDS | PHENYLACETATE_KINDS
-            | GLUTARYL_KINDS | METHANOGENESIS_KINDS | ACETATE_METHANOGENESIS_KINDS
+            | ACETO_ACTIVITY_KINDS | GLUTARYL_KINDS | METHANOGENESIS_KINDS
+            | ACETATE_METHANOGENESIS_KINDS
             | ETHANOLAMINE_KINDS
         ) | {
             CARRIER_CLASS_KIND,
@@ -2047,6 +2060,13 @@ def build_snapshot(manifest: Path, records: Path, cache_dir: Path) -> dict[str, 
                     if "/" not in identifier
                 ],
             )
+        elif entry["kind"] in ACETO_ACTIVITY_KINDS:
+            ecocyc_versions.add(entry["version"])
+            if len(ecocyc_versions) != 1:
+                raise ValueError("conflicting EcoCyc native PGDB versions")
+            metadata = aceto_activity_sources[entry_index]
+            identifier, typed_term = aceto_activity_term(metadata, key)
+            parsed_terms = [(identifier, typed_term["label"], typed_term["synonyms"])]
         elif entry["kind"] in GLUTARYL_KINDS:
             metadata = glutaryl_sources[entry_index]
             identifier, typed_term = glutaryl_term(metadata, key)
@@ -2331,7 +2351,9 @@ def build_snapshot(manifest: Path, records: Path, cache_dir: Path) -> dict[str, 
                 and entry["kind"] not in ECOCYC_SOURCE_TYPES
                 and entry["kind"]
                 not in {ECOCYC_COMPLEX_KIND, ECOCYC_STATE_KIND, NAMED_COMPLEX_KIND, NESTED_KIND}
-                and entry["kind"] not in PHENYLACETATE_KINDS | ETHANOLAMINE_KINDS
+                and entry["kind"] not in (
+                    PHENYLACETATE_KINDS | ETHANOLAMINE_KINDS | ACETO_ACTIVITY_KINDS
+                )
             ):
                 raise ValueError("EcoCyc identifiers require native ECOLI XML authority")
             if identifier.startswith("BiGG:") and entry["kind"] not in BIGG_SOURCE_TYPES:
@@ -2398,6 +2420,8 @@ def build_snapshot(manifest: Path, records: Path, cache_dir: Path) -> dict[str, 
                 terms[identifier] = gene_term(metadata, key)[1]
             if entry["kind"] in PHENYLACETATE_KINDS:
                 terms[identifier] = phenylacetate_term(metadata, key)[1]
+            if entry["kind"] in ACETO_ACTIVITY_KINDS:
+                terms[identifier] = aceto_activity_term(metadata, key)[1]
             if entry["kind"] in GLUTARYL_KINDS:
                 terms[identifier] = glutaryl_term(metadata, key)[1]
             if entry["kind"] in ETHANOLAMINE_KINDS:
@@ -2449,6 +2473,7 @@ def build_snapshot(manifest: Path, records: Path, cache_dir: Path) -> dict[str, 
         all_aceto_claims,
     )
     validate_phenylacetate_assertions(all_aceto_sources, all_aceto_claims)
+    validate_aceto_activity_assertions(all_aceto_sources, all_aceto_claims)
     validate_glutaryl_assertions(all_aceto_sources, all_aceto_claims)
     validate_methanogenesis_assertions(all_aceto_sources, all_aceto_claims)
     validate_acetate_methanogenesis_assertions(all_aceto_sources, all_aceto_claims)

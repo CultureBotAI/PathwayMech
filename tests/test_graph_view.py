@@ -97,6 +97,19 @@ def test_declared_types_directions_edges_ids_and_evidence_are_preserved():
     assert item == before
 
 
+def test_full_node_label_line_before_a_long_word_has_no_trailing_space():
+    # The separator fills column 28 before the next word has to split.
+    label = "a" * 27 + " " + "b" * 31
+    item = record(
+        participants=[{"id": "a", "label": label}, {"id": "b", "label": "Target"}],
+        mechanistic_edges=[edge("a", "b")],
+    )
+    node = diagram(item).find('.//s:a[@data-node-id="a"]', NS)
+    assert node.attrib["data-node-label"] == label
+    lines = node.findall('s:text[@class="graph-node-label"]', NS)
+    assert [line.text for line in lines] == ["a" * 27, "b" * 28, "bbb"]
+
+
 def test_empty_cluster_has_no_invented_network_and_taxa_only_appear_when_asserted():
     empty = graph_html(record(gene_clusters=[{"id": "cluster:1"}]), {}, {})
     assert "No supported network is recorded" in empty
@@ -222,6 +235,20 @@ def test_deterministic_markup_progressive_controls_and_plain_text_picker():
         return diagram(r).find(".//s:marker", NS).attrib["id"]
 
     assert marker(item) != marker(other)
+
+
+@pytest.mark.parametrize(("levels", "expected"), [
+    (["knowledge_assertion"], "1 node · 1 asserted directed edge"),
+    (["prediction"], "1 node · 1 directed edge · 1 prediction"),
+    (["knowledge_assertion", "prediction"], "1 node · 2 directed edges · 1 prediction"),
+    (["prediction", "prediction"], "1 node · 2 directed edges · 2 predictions"),
+])
+def test_prediction_counts_in_visible_and_accessible_graph_captions(levels, expected):
+    edges = [{**edge("a", "a"), "knowledge_level": level} for level in levels]
+    rendered = graph_html(record(participants=[{"id": "a", "label": "A"}],
+                                 mechanistic_edges=edges), {}, {})
+    assert f'aria-live="polite">{expected}</p>' in rendered
+    assert f'>{expected}. Every arrow' in rendered
 
 
 def test_identifier_prefix_does_not_infer_a_category_or_silently_override_roles():

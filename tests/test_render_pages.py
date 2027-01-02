@@ -10,15 +10,65 @@ import yaml
 
 from pathwaymech.cli import (
     SiteError,
+    _browse_content,
+    _browse_controls,
+    _content_vector,
     _home_page,
     _load_or_fallback_corpus_map,
     _load_or_fallback_sequence_map,
     _page,
+    _record_facets,
     _record_page,
     _slug,
     check_pages_main,
     render_pages_main,
 )
+
+
+@pytest.mark.parametrize(("reference", "participant", "expected"), [
+    ("PMID:123", {"id": "UniProtKB:example"}, ["publications", "protein-grounded"]),
+    ("DOI:10.1234/example", {"id": "Other:1"}, ["publications"]),
+    ("DOI:10.1234/", {"id": "Other:1"}, []),
+    ("DOI:10.1/a b", {"id": "Other:1"}, []),
+    ("DOI:10./suffix", {"id": "Other:1"}, []),
+    ("DOI:10./", {"id": "Other:1"}, []),
+    ("PMID:²", {"id": "Other:1"}, []),
+    ("PMID:unknown", {"id": "Other:2", "category": "gene_product"}, ["protein-grounded"]),
+    ("DOI:10.invalid", {"id": "Other:3", "category": "protein"}, ["protein-grounded"]),
+    ("RHEA:123", {"id": "Other:4"}, []),
+])
+def test_record_content_checks_publication_ids_and_proteins(reference, participant, expected):
+    record = SimpleNamespace(pathway_type="example", participants=[participant],
+                             references=[{"id": reference}],
+                             reaction_mechanisms=[], gene_clusters=[], mechanistic_edges=[{}])
+    _, _, grounding = _record_facets(record)
+    states = _browse_content(record, grounding)
+    assert [key for key, state in states.items() if state == "present"] == expected
+    assert all(state == "missing" for key, state in states.items() if key not in expected)
+    record.reaction_mechanisms.append({})
+    record.gene_clusters.append({})
+    _, _, grounding = _record_facets(record)
+    states = _browse_content(record, grounding)
+    assert [key for key, state in states.items() if state == "present"] == [
+        *expected, "reaction-mechanisms", "gene-clusters",
+    ]
+
+
+def test_partial_content_assessments_have_a_distinct_rendered_state():
+    partial = SimpleNamespace(pathway_type="example", participants=[], reaction_mechanisms=None,
+                              mechanistic_edges=[])
+    _, _, grounding = _record_facets(partial)
+    states = _browse_content(partial, grounding)
+    assert states == {"publications": "unassessed", "protein-grounded": "missing",
+                      "reaction-mechanisms": "unassessed", "gene-clusters": "unassessed"}
+    strip = _content_vector(states)
+    assert "Publication IDs: not assessed" in strip and ">?Pub</span>" in strip
+    assert "Protein participants: not recorded" in strip and ">−Prot</span>" in strip
+    counts = {key: {state: int(actual == state) for state in ("present", "missing", "unassessed")}
+              for key, actual in states.items()}
+    controls = _browse_controls([], [], counts)
+    assert 'value="missing">Not recorded (0)' in controls
+    assert 'value="unassessed">Not assessed (1)' in controls
 
 
 def test_home_statistics_count_records_and_deduplicate_taxa_and_references() -> None:
@@ -36,6 +86,20 @@ def test_home_statistics_count_records_and_deduplicate_taxa_and_references() -> 
     assert '<dt>Distinct references</dt><dd>2</dd>' in page
 
 
+def test_landing_metadata_stays_on_the_homepage() -> None:
+    page = _home_page([], "Sample coverage")
+    url = "https://culturebotai.github.io/PathwayMech/pages/index.html"
+    assert page.count('rel="canonical"') == 1
+    assert f'<link rel="canonical" href="{url}">' in page
+    assert f'<meta property="og:url" content="{url}">' in page
+    payload = page.split('<script type="application/ld+json">', 1)[1].split("</script>", 1)[0]
+    data = json.loads(payload)
+    assert data["url"] == url and data["@type"] == "CollectionPage"
+    assert f'<title>{data["name"]}</title>' in page
+    assert f'<meta name="description" content="{data["description"]}">' in page
+    assert f'rel="canonical" href="{url}"' not in _page("Other", "<p>Other</p>")
+
+
 def test_empty_home_collection_has_zero_statistics_and_working_navigation() -> None:
     page = _home_page([], "Sample coverage")
 
@@ -43,6 +107,15 @@ def test_empty_home_collection_has_zero_statistics_and_working_navigation() -> N
     assert page.count('<h1') == 1
     assert 'href="browse.html"' in page
     assert 'href="https://culturebotai.github.io/mechs/"' in page
+
+
+def test_record_words_and_identifiers_stay_inside_the_table_scroller() -> None:
+    css = (Path(__file__).resolve().parents[1] / "pages/style.css").read_text()
+    assert "overflow-wrap: anywhere" not in css
+    assert "details > code { overflow-wrap: break-word; }" in css
+    assert "overflow-x: auto" in css.split(".table-scroll {", 1)[1].split("}", 1)[0]
+    assert "white-space: nowrap" in css.split(".table-scroll td > code", 1)[1].split("}", 1)[0]
+    assert 'placeholder="Pathway name, organism or ID"' in _home_page([], "")
 
 
 def test_slug_uses_safe_path_characters() -> None:
@@ -222,6 +295,22 @@ def test_a_file_that_is_neither_rendered_nor_hand_kept_fails_the_check(
     (site / "pages" / stray).write_text("<html></html>")
     assert render_pages_main(["--check"], root=site) == 1
     assert f"pages/{stray}: neither rendered from a record nor hand-kept" in capsys.readouterr().err
+
+
+def test_browse_classes_are_independent_of_edge_counts(site: Path) -> None:
+    # Copy the same record twice so only the type and identifier differ.
+    for code, kind in (("A", "biosynthesis"), ("B", "degradation")):
+        _record_with_id(site, f"WikiPathways:WP{code}", f"zz-{code}.yaml", pathway_type=kind)
+    assert render_pages_main([], root=site) == 0
+    page = (site / "pages/browse.html").read_text()
+    choices = page.split('<select id="pathway-type">')[1].split("</select>")[0]
+    count = len(yaml.safe_load((site / "data/pathways/zz-A.yaml").read_text())["mechanistic_edges"])
+    for code, kind in (("A", "biosynthesis"), ("B", "degradation")):
+        assert f'<option value="{kind}">{kind}</option>' in choices
+        assert f'data-id="WikiPathways:WP{code}" data-edges="{count}" data-type="{kind}"' in page
+        assert f"WikiPathways:WP{code} — {count} mechanistic edges" in page
+    assert "mechanistic edges" not in choices
+    assert _record_facets(SimpleNamespace())[0] == "Not recorded"
 
 
 def test_a_missing_hand_kept_file_fails_the_check(site: Path, capsys) -> None:

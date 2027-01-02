@@ -1,6 +1,6 @@
 """Verify issue #896 coverage and #895 marker routing in Chrome (2026-12-10).
 
-Input is a rendered PathwayMech pages directory URL with a trailing slash.
+Input is an archived native PathwayMech pages directory URL with a trailing slash.
 Print coverage, viewport and the HTTP status of the yeast glycolysis marker.
 """
 
@@ -85,7 +85,19 @@ def reset_controls(page, base, route, prefix, defaults):
         expect(page.locator(f"#{prefix}-{key}")).to_have_value(value)
 
 
+def native_points(page, base):
+    page.goto(urljoin(base, "map.html"), wait_until="domcontentloaded")
+    payload = page.locator('script#corpus-map-data[type="application/json"]')
+    if not payload.count():
+        raise ValueError(
+            "map.html lacks native #corpus-map-data. For the published shared viewer, "
+            "follow docs/STAGE_SAVED_MAPS.md#verify-the-published-shared-maps."
+        )
+    return payload.evaluate("el => JSON.parse(el.textContent).points")
+
+
 def check(page, base):
+    points = native_points(page, base)
     page.goto(urljoin(base, "browse.html"))
     catalogue = set(
         page.locator("#pathway-list li[data-id]").evaluate_all(
@@ -97,7 +109,6 @@ def check(page, base):
     home_summary = card.locator("p").inner_text()
     card.get_by_role("link").click()
     page.wait_for_url(urljoin(base, "map.html"), wait_until="domcontentloaded")
-    points = page.locator("#corpus-map-data").evaluate("el => JSON.parse(el.textContent).points")
     projected = {point["id"] for point in points}
     assert projected <= catalogue
     coverage = f"{len(projected):,} of {len(catalogue):,} pathways"
