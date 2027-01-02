@@ -101,11 +101,15 @@ async function main() {
     const rows = Array.from({length: 51}, (_, n) => ({
       id: "Test:" + String(n).padStart(2, "0"), pathway_type: "Test", page: "index.html",
     }));
+    rows[0].label = "Alpha-<i>D</i> synthesis";
+    rows[0].display_label = "Alpha-D synthesis";
     await probe.route("**/pathway_index.json", route => route.fulfill({json: {records: rows}}));
     await probe.route("**/pathway_index.json", route => route.fulfill({status: 503}), {times: 1});
     await probe.goto(treeURL.href);
     await probe.getByRole("button", {name: "Retry"}).click();
     await probe.locator(".mt-chart-link").first().click();
+    assert.equal(await probe.locator(".mt-record").first().textContent(),
+      rows[0].display_label + rows[0].id);
     await probe.getByRole("link", {name: "Next", exact: true}).first().click();
     await probe.locator(".mt-id").filter({hasText: "Test:50"}).waitFor();
     assert.equal(await probe.locator(".mt-record").count(), 1);
