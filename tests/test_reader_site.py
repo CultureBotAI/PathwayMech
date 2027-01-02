@@ -1,5 +1,7 @@
 """Reader-facing website contracts."""
 import re
+import shutil
+import subprocess
 from dataclasses import replace
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
@@ -7,7 +9,7 @@ from urllib.parse import parse_qs, urlsplit
 import pytest
 
 import pathwaymech.cli as cli
-from pathwaymech.cli import SITE_URL, _record_page, _reference_url, _term_url
+from pathwaymech.cli import render_site, SITE_URL, _record_page, _reference_url, _term_url
 from pathwaymech.site_display import autolink_html, rich_text_html
 from pathwaymech.schema import PathwayRecord
 
@@ -241,3 +243,34 @@ def test_unplotted_records_remain_reachable_by_their_rendered_id():
     links = hrefs(between(page, '<details id="unplotted">', "</details>"))
     assert links == ["records/RHEA_12345.html"]
     assert links[0] in files
+
+
+HARNESS = ROOT / "tests" / "site_features_harness.cjs"
+needs_node = pytest.mark.skipif(shutil.which("node") is None, reason="requires Node.js")
+
+
+def test_each_map_offers_its_data_as_a_keyboard_reachable_table():
+    files = render_site([record()])
+    for name, prefix in (("map.html", "map"), ("sequence-map.html", "seq")):
+        page = files[name]
+        table = between(page, f'<details class="map-table" id="{prefix}-table">', "</details>")
+        assert "<summary>View data as table</summary>" in table, name
+        assert re.search(r'<div class="table-scroll" role="region" tabindex="0" '
+                         r'aria-label="[^"]+">', table), name
+        assert hrefs(between(page, "<noscript>", "</noscript>")) == ["browse.html"], name
+
+
+@needs_node
+@pytest.mark.parametrize("name, scenario", [
+    ("map.html", "map_table_lists_the_plotted_records_and_follows_the_search"),
+    ("sequence-map.html", "sequence_table_links_each_proteins_pathways"),
+])
+def test_shipped_map_table(tmp_path, name, scenario):
+    scripts = re.findall(r"<script>(.*?)</script>", render_site([record()])[name], re.S)
+    assert len(scripts) == 1
+    script = tmp_path / "map.js"
+    script.write_text(scripts[0])
+    result = subprocess.run(["node", str(HARNESS), str(script), scenario],
+                            capture_output=True, text=True, timeout=15)
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert f"Site feature passed: {scenario}" in result.stdout

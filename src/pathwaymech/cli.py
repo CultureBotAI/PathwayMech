@@ -1737,6 +1737,70 @@ def _text_map_description(payload: dict, catalogue_size: int) -> str:
     )
 
 
+_MAP_NOSCRIPT = (
+    '<noscript><p class="map-coverage">This map and its data table are drawn with '
+    'JavaScript. Every pathway record is listed on <a href="browse.html">Browse '
+    "pathways</a>, which works without it.</p></noscript>"
+)
+
+# Fills a map's data table from the points it plots. Rows are built from the
+# page's own JSON, with text set as text, when the disclosure is opened.
+_MAP_TABLE_JS = """
+      function fillTable(prefix, columns, rows) {
+        const headRow = document.createElement('tr');
+        columns.forEach(name => {
+          const th = document.createElement('th');
+          th.scope = 'col';
+          th.textContent = name;
+          headRow.appendChild(th);
+        });
+        document.getElementById(prefix + '-table-head').replaceChildren(headRow);
+        const fragment = document.createDocumentFragment();
+        rows.forEach(cells => {
+          const tr = document.createElement('tr');
+          cells.forEach((value, index) => {
+            const cell = document.createElement(index === 0 ? 'th' : 'td');
+            if (index === 0) cell.scope = 'row';
+            (Array.isArray(value) ? value : [value]).forEach((part, n) => {
+              if (n) cell.appendChild(document.createTextNode(', '));
+              if (part && part.href) {
+                const link = document.createElement('a');
+                link.href = part.href;
+                link.textContent = part.text;
+                cell.appendChild(link);
+              } else if (part && part.code) {
+                const code = document.createElement('code');
+                code.textContent = part.code;
+                cell.appendChild(code);
+              } else {
+                cell.appendChild(document.createTextNode(part == null ? '' : String(part)));
+              }
+            });
+            tr.appendChild(cell);
+          });
+          fragment.appendChild(tr);
+        });
+        document.getElementById(prefix + '-table-body').replaceChildren(fragment);
+      }
+"""
+
+
+def _map_table(prefix: str, caption: str) -> str:
+    """The table alternative to an embedding map: what it plots, each row
+    linking its record. It follows the map's search and filters."""
+    label = html.escape(caption)
+    return f"""<details class="map-table" id="{prefix}-table">
+          <summary>View data as table</summary>
+          <p id="{prefix}-table-count" class="map-coverage"></p>
+          <div class="table-scroll" role="region" tabindex="0" aria-label="{label}">
+            <table><caption>{label}</caption>
+              <thead id="{prefix}-table-head"></thead>
+              <tbody id="{prefix}-table-body"></tbody>
+            </table>
+          </div>
+        </details>"""
+
+
 def _map_page(payload: dict, description: str, records: tuple | list = ()) -> str:
     points = payload.get("points", [])
     plotted = {point["id"] for point in points}
@@ -1821,6 +1885,8 @@ to open its pathway record.</p>
 aria-label="Pathways on the text map"></canvas>
           <div id="map-tooltip" class="map-tooltip" hidden></div>
         </div>
+        {_MAP_NOSCRIPT}
+        {_map_table("map", "Pathways on the text map")}
       </div>
     </div>
     <script id="corpus-map-data" type="application/json">{json_blob}</script>
@@ -1957,6 +2023,19 @@ aria-label="Pathways on the text map"></canvas>
         statusEl.textContent = activeCount + ' of ' + points.length + ' markers visible';
       }}
 
+{_MAP_TABLE_JS}
+      const tableEl = document.getElementById('map-table');
+      function renderTable() {{
+        if (!tableEl.open) return;
+        const shown = points.filter(p => p._active);
+        fillTable('map', ['Pathway', 'Identifier', 'Pathway class', 'Primary taxon'],
+          shown.map(p => [p.url ? {{href: p.url, text: p.label}} : p.label, {{code: p.id}},
+                          p.pathway_type, p.top_taxon]));
+        document.getElementById('map-table-count').textContent =
+          shown.length + ' of ' + points.length + ' plotted pathways, as filtered above.';
+      }}
+      tableEl.addEventListener('toggle', renderTable);
+
       function syncUrl() {{
         const url = new URL(window.location.href);
         if (queryEl.value) url.searchParams.set('q', queryEl.value);
@@ -1974,6 +2053,7 @@ aria-label="Pathways on the text map"></canvas>
         else url.searchParams.delete('grounding');
         history.replaceState(null, '', url);
         draw();
+        renderTable();
       }}
 
       canvas.addEventListener('mousedown', e => {{
@@ -2138,6 +2218,8 @@ placeholder="e.g. UniProtKB, rubisco, E. coli...">
 aria-label="2D ESM-2 sequence embedding scatter plot"></canvas>
           <div id="seq-tooltip" class="map-tooltip" hidden></div>
         </div>
+        {_MAP_NOSCRIPT}
+        {_map_table("seq", "Points on the sequence map")}
       </div>
     </div>
     <script id="seq-map-data" type="application/json">{json_blob}</script>
@@ -2283,6 +2365,30 @@ aria-label="2D ESM-2 sequence embedding scatter plot"></canvas>
         statusEl.textContent = activeCount + ' of ' + pts.length + ' ' + unit + ' visible';
       }}
 
+{_MAP_TABLE_JS}
+      const tableEl = document.getElementById('seq-table');
+      function renderTable() {{
+        if (!tableEl.open) return;
+        const proteinMode = modeEl.value === 'proteins';
+        const all = activePoints();
+        const shown = all.filter(p => p._active);
+        if (proteinMode) {{
+          fillTable('seq', ['Protein', 'UniProtKB', 'Organism', 'Pathway records'],
+            shown.map(p => [p.label, {{code: p.id}}, p.taxon,
+              (p.pathway_labels || []).map((label, i) => {{
+                const url = (p.pathway_urls || [])[i];
+                return url ? {{href: url, text: label}} : label;
+              }})]));
+        }} else {{
+          fillTable('seq', ['Pathway', 'Identifier', 'Pathway class', 'Taxa', 'Proteins'],
+            shown.map(p => [p.url ? {{href: p.url, text: p.label}} : p.label, {{code: p.id}},
+                            p.pathway_type, (p.taxa || []).join(', '), p.protein_count]));
+        }}
+        document.getElementById('seq-table-count').textContent = shown.length + ' of ' +
+          all.length + (proteinMode ? ' proteins' : ' pathway centroids') + ', as filtered above.';
+      }}
+      tableEl.addEventListener('toggle', renderTable);
+
       function syncSeqUrl() {{
         const url = new URL(window.location.href);
         if (queryEl.value) url.searchParams.set('q', queryEl.value);
@@ -2303,6 +2409,7 @@ aria-label="2D ESM-2 sequence embedding scatter plot"></canvas>
         else url.searchParams.delete('taxon');
         history.replaceState(null, '', url);
         draw();
+        renderTable();
       }}
 
       canvas.addEventListener('mousedown', e => {{
