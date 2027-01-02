@@ -63,6 +63,7 @@ def site(tmp_path, monkeypatch):
     fields = {"model": "fixture", "method": "projection"}
     text = {
         **fields,
+        "dim": None,
         "count": 1,
         "points": [
             {"id": "A", "x": 0.0, "y": 1.0, "label": "A", "url": urls[0], "pathway_type": "group"}
@@ -70,6 +71,7 @@ def site(tmp_path, monkeypatch):
     }
     sequence = {
         **fields,
+        "dim": 1280,
         "protein_count": 1,
         "pathway_count": 2,
         "proteins": [
@@ -100,6 +102,7 @@ def site(tmp_path, monkeypatch):
         json.dumps(
             {
                 **fields,
+                "dim": 1280,
                 "n": 1,
                 "n_pathways_covered": 2,
                 "points": [
@@ -119,6 +122,25 @@ def site(tmp_path, monkeypatch):
         )
     )
     return tmp_path
+
+
+def test_receipt_records_native_dimensions_and_source_revision(site):
+    receipt = baseline.read_baseline(site, site)
+    assert receipt["source_commit"] == baseline.REVISION
+    assert receipt["text"]["dim"] is None
+    assert receipt["proteins"]["dim"] == 1280
+
+
+@pytest.mark.parametrize(
+    "route, tag", [("map.html", "corpus-map-data"), ("sequence-map.html", "seq-map-data")]
+)
+def test_receipt_checks_dimension_against_source(site, route, tag):
+    page = site / route
+    body = json.loads(baseline.PublishedPage(page.read_text()).payloads[tag])
+    body["dim"] = 37
+    page.write_text(payload(tag, body))
+    with pytest.raises(ValueError, match="dimension"):
+        baseline.read_baseline(site, site)
 
 
 def test_receipt_normalizes_coordinates_in_both_fingerprints(site):

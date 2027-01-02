@@ -17,8 +17,11 @@ both their primary destination and the ordered list of all their destinations.
 The counts describe plotted points. The eligible and fully embedded totals
 for the complete protein population remain unknown.
 
-The machine-readable baseline records the model for each projection, the two
-input file hashes and the ordered identities, coordinates and links in all three
+The receipt records the embedding model and dimension for each projection.
+The text input omits the dimension, so the displayed value is unspecified
+(`null`). The sequence input and display both give 1280. The checker uses
+the same dimension rules as the saved map exporter. The receipt also includes
+both input file hashes and the ordered identities, coordinates and links in all three
 views. The centroid fingerprint also covers every member ID in its published
 order. Each view has a second fingerprint that includes all the published point
 metadata, including its display labels. The catalogue has a separate fingerprint
@@ -48,7 +51,7 @@ git archive "$baseline_rev" \
   pages/index.html pages/browse.html pages/map.html pages/sequence-map.html \
   pages/records pages/style.css pages/assets \
   data/embeddings/corpus_map.json data/embeddings/sequence_map.json | tar -x -C "$baseline_dir"
-python3.13 scripts/adhoc/check_map_viewer_baseline.py --pages "$baseline_dir/pages" \
+uv run --locked --python 3.13 python scripts/adhoc/check_map_viewer_baseline.py --pages "$baseline_dir/pages" \
   --embeddings "$baseline_dir/data/embeddings" > "$baseline_dir/receipt.json"
 diff -u reports/map-viewer-baseline.json "$baseline_dir/receipt.json"
 ```
@@ -68,7 +71,7 @@ its name, `--published-url` expects an archived native site.
 
 ```sh
 archive_url=http://127.0.0.1:8000/pages/
-python3.13 scripts/adhoc/check_map_viewer_baseline.py --published-url "$archive_url"
+uv run --locked --python 3.13 python scripts/adhoc/check_map_viewer_baseline.py --published-url "$archive_url"
 python3 scripts/adhoc/check_text_map_coverage.py "$archive_url"
 python3 scripts/adhoc/check_sequence_map_views.py "$archive_url"
 ```

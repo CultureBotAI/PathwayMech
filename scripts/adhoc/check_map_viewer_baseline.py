@@ -18,6 +18,8 @@ from pathlib import Path
 from urllib.parse import urljoin
 from urllib.request import urlopen
 
+from pathwaymech.saved_maps import native_dimension
+
 REVISION = "782f2dba25c9cace9a32858a11e023d041ca4d90"
 PAGE_NAMES = ("browse.html", "map.html", "sequence-map.html")
 ROOT = Path(__file__).resolve().parents[2]
@@ -315,6 +317,7 @@ def read_baseline(pages, embeddings):
         "catalogue": {"count": len(routes), "record_routes_sha256": fingerprint(routes)},
         "text": {
             **text_result,
+            "dim": native_dimension(raw_text, text, "pathway-text"),
             "model": raw_text["model"],
             "projection": raw_text["method"],
             "served_point_metadata_sha256": metadata_fingerprint(text["points"]),
@@ -322,6 +325,7 @@ def read_baseline(pages, embeddings):
         },
         "proteins": {
             **protein_result,
+            "dim": native_dimension(raw_seq, seq, "protein-sequence"),
             "model": raw_seq["model"],
             "projection": raw_seq["method"],
             "served_point_metadata_sha256": metadata_fingerprint(seq["proteins"]),
