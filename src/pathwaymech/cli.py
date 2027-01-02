@@ -2837,6 +2837,11 @@ def _schema_reference(schema_path: str, _digest: str) -> str:
         note = " (identifier)" if slot.identifier else ""
         cardinality = ("Required" if slot.required or slot.identifier else "Optional") + (
             ", multivalued" if slot.multivalued else "")
+        if owner == "EvidenceItem":
+            if slot.name in {"quote", "source_assertion"}:
+                cardinality = "Exactly one of the two"
+            elif slot.name == "source_locator":
+                cardinality = "Required with <code>source_assertion</code>"
         pattern = (f'<br><span class="schema-pattern">Pattern '
                    f'<code>{html.escape(slot.pattern)}</code></span>' if slot.pattern else "")
         return (f'<tr id="class-{html.escape(owner)}-{name}"><th scope="row"><code>{name}</code>'
@@ -2855,11 +2860,18 @@ def _schema_reference(schema_path: str, _digest: str) -> str:
                  "</table></div>" if slots else "<p>This class declares no slots.</p>")
         parent = (f' <span class="schema-meta">is a <a href="#class-{html.escape(element.is_a)}">'
                   f"{html.escape(element.is_a)}</a></span>" if element.is_a else "")
+        intro = html.escape(element.description or "")
+        if name == "EvidenceItem":
+            intro += (" " if intro else "") + (
+                "Supply either a <code>quote</code> or a <code>source_assertion</code>, "
+                "never both. A <code>source_assertion</code> also requires a "
+                "<code>source_locator</code>."
+            )
         sections.append(
             f'<section class="schema-class" id="class-{anchor}" '
             f'aria-labelledby="class-{anchor}-heading">'
             f'<h3 id="class-{anchor}-heading">{anchor}{parent}</h3>'
-            f"<p>{html.escape(element.description or '')}</p>{table}</section>")
+            f"<p>{intro}</p>{table}</section>")
     values = []
     for name, enum in enums.items():
         anchor = html.escape(name)

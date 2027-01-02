@@ -385,6 +385,18 @@ def test_schema_page_documents_every_class_slot_and_enum():
     assert "<td>Optional, multivalued</td>" in history
 
 
+def test_schema_evidence_choice_and_locator_are_explicit():
+    section = between(cli._schema_page(), 'id="class-EvidenceItem"', "</section>")
+    intro = re.sub(r"<[^>]+>", "", section.split("<table>")[0])
+    assert "Supply either a quote or a source_assertion, never both." in intro
+    assert "A source_assertion also requires a source_locator." in intro
+    for slot in ("quote", "source_assertion"):
+        row = between(section, f'<tr id="class-EvidenceItem-{slot}">', "</tr>")
+        assert "<td>Exactly one of the two</td>" in row
+    locator = between(section, '<tr id="class-EvidenceItem-source_locator">', "</tr>")
+    assert "Required with <code>source_assertion</code>" in locator
+
+
 def test_schema_prose_keeps_format_examples_as_text(tmp_path):
     """Schema descriptions give identifier formats, not citations to follow."""
     schema = tmp_path / "fixture.yaml"
