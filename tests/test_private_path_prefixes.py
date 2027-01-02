@@ -252,14 +252,15 @@ def test_worktree_and_per_file_counts(tmp_path):
 def test_required_base_and_workflow(tmp_path):
     workflow = CHECK.parents[1] / ".github/workflows/main.yaml"
     document = yaml.safe_load(workflow.read_text())
-    job = document["jobs"]["qc"]
+    job = document["jobs"]["checks"]
     base = job["env"]["RECORD_REVIEW_BASE"]
     assert "github.event.pull_request.base.sha" in base
     assert "github.event.merge_group.base_sha" in base
     assert "github.event.before" in base
     steps = job["steps"]
     command = 'check_private_paths.py --base "$RECORD_REVIEW_BASE" --head HEAD'
-    assert any(command in step.get("run", "") for step in steps)
+    (scan,) = [step for step in steps if command in step.get("run", "")]
+    assert scan["if"] == "matrix.part == 'reviews'"
     git(tmp_path, "init", "-q")
     commit(tmp_path, "receipt", MAC)
     assert b"--base" in check(tmp_path, 2)

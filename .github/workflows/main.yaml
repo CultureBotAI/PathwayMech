@@ -17,8 +17,17 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  qc:
+  checks:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [early, late, reviews]
+    # Each runner sets only its own output, and only after pytest succeeds.
+    outputs:
+      early: ${{ steps.tests.outputs.early }}
+      late: ${{ steps.tests.outputs.late }}
+      reviews: ${{ steps.tests.outputs.reviews }}
     env:
       RECORD_REVIEW_BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
 
@@ -39,22 +48,48 @@ jobs:
         run: uv sync --locked --extra dev
 
       - name: Check for new home directory paths
+        if: matrix.part == 'reviews'
         run: uv run --locked python scripts/check_private_paths.py --base "$RECORD_REVIEW_BASE" --head HEAD
 
+      # Only the saved-review contract needs these historical commits.
       - name: Restore historical review commits
+        if: matrix.part == 'reviews'
         run: uv run --locked python scripts/fetch_review_revisions.py
 
       # The same commands as `just lint`, `just test` and `just validate`.
       - name: Lint
+        if: matrix.part == 'late'
         run: uv run --locked --extra dev ruff check .
-
-      - name: Test
-        run: uv run --locked --extra dev pytest -q
 
       # Skills, record validation (including the closed LinkML schema),
       # provenance, sources, docs, research contract, and generated-site drift
       # (pages/ must be what the records render to).
       - name: Run the quality gate
+        if: matrix.part == 'early'
         run: |
           uv run --locked python scripts/validate_claude_skills.py
           uv run --locked pathwaymech-run-qc
+
+      - name: Test
+        id: tests
+        run: |
+          uv run --locked --extra dev pytest -q --ci-part=${{ matrix.part }} &&
+            echo "${{ matrix.part }}=passed" >> "$GITHUB_OUTPUT"
+
+  # Keep the required check even when a runner failed or was skipped.
+  qc:
+    needs: checks
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every test part
+        env:
+          RESULT: ${{ needs.checks.result }}
+          EARLY: ${{ needs.checks.outputs.early }}
+          LATE: ${{ needs.checks.outputs.late }}
+          REVIEWS: ${{ needs.checks.outputs.reviews }}
+        run: |
+          test "$RESULT" = success &&
+          test "$EARLY" = passed &&
+          test "$LATE" = passed &&
+          test "$REVIEWS" = passed
