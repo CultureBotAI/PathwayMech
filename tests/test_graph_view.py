@@ -97,17 +97,31 @@ def test_declared_types_directions_edges_ids_and_evidence_are_preserved():
     assert item == before
 
 
-def test_full_node_label_line_before_a_long_word_has_no_trailing_space():
-    # The separator fills column 28 before the next word has to split.
-    label = "a" * 27 + " " + "b" * 31
+@pytest.mark.parametrize(("label", "expected"), [
+    ("a" * 27 + " " + "b" * 31, ["a" * 27, "b" * 31]),
+    ("a" * 23 + "/beta-gamma", ["a" * 23 + "/", "beta-gamma"]),
+    ("x" * 25 + "-ethyl", ["x" * 25 + "-", "ethyl"]),
+    ("ethanolaminephosphotransferase activity", ["ethanolaminephosphotransferase", "activity"]),
+])
+def test_node_label_wraps_at_word_boundaries(label, expected):
     item = record(
         participants=[{"id": "a", "label": label}, {"id": "b", "label": "Target"}],
         mechanistic_edges=[edge("a", "b")],
     )
-    node = diagram(item).find('.//s:a[@data-node-id="a"]', NS)
+    root = diagram(item)
+    node, target = elements(root, "graph-node")
     assert node.attrib["data-node-label"] == label
-    lines = node.findall('s:text[@class="graph-node-label"]', NS)
-    assert [line.text for line in lines] == ["a" * 27, "b" * 28, "bbb"]
+    assert [line.text for line in node.findall('s:text[@class="graph-node-label"]', NS)] == expected
+    source_box = node.find("s:rect", NS)
+    right = float(source_box.attrib["x"]) + float(source_box.attrib["width"])
+    if max(map(len, expected)) > 28:
+        assert float(source_box.attrib["width"]) > 236
+    left = float(target.find("s:rect", NS).attrib["x"])
+    path = elements(root, "graph-edge")[0].find("s:path", NS).attrib["d"]
+    assert float(path[1:].split(",", 1)[0]) == right
+    assert float(path.split()[-1].split(",")[0]) == left
+    assert left - right == 212
+    assert_separate_label_boxes(root)
 
 
 def test_empty_cluster_has_no_invented_network_and_taxa_only_appear_when_asserted():
@@ -227,7 +241,7 @@ def test_deterministic_markup_progressive_controls_and_plain_text_picker():
     assert '<option value="a">A2 — a</option>' in first
     assert 'id="graph-native-size"' in first
     assert 'id="graph-viewport" tabindex="0"' in first
-    assert "1 node · 1 asserted directed edge" in first
+    assert "1 node · 1 directed edge" in first
     assert "<script" not in first
     other = record(id="other:pathway", participants=item.participants,
                    mechanistic_edges=item.mechanistic_edges)
@@ -239,16 +253,33 @@ def test_deterministic_markup_progressive_controls_and_plain_text_picker():
 
 @pytest.mark.parametrize(("levels", "expected"), [
     (["knowledge_assertion"], "1 node · 1 asserted directed edge"),
+    (["knowledge_assertion", None], "1 node · 2 directed edges"),
     (["prediction"], "1 node · 1 directed edge · 1 prediction"),
     (["knowledge_assertion", "prediction"], "1 node · 2 directed edges · 1 prediction"),
     (["prediction", "prediction"], "1 node · 2 directed edges · 2 predictions"),
 ])
 def test_prediction_counts_in_visible_and_accessible_graph_captions(levels, expected):
-    edges = [{**edge("a", "a"), "knowledge_level": level} for level in levels]
+    edges = [{**edge("a", "a"), "knowledge_level": level} if level else edge("a", "a")
+             for level in levels]
     rendered = graph_html(record(participants=[{"id": "a", "label": "A"}],
                                  mechanistic_edges=edges), {}, {})
     assert f'aria-live="polite">{expected}</p>' in rendered
     assert f'>{expected}. Every arrow' in rendered
+
+
+@pytest.mark.parametrize("statuses", [
+    ["supported"], ["inferred"], ["proposed"],
+    ["supported", "inferred", "proposed", "inferred", "inferred", "proposed", "proposed"],
+])
+def test_mechanism_status_is_not_a_knowledge_assertion(statuses):
+    edges = [{**edge("a", "a"), "assertion_status": status} for status in statuses]
+    rendered = graph_html(record(participants=[{"id": "a", "label": "A"}],
+                                 mechanistic_edges=edges), {}, {})
+    count = f'1 node · {len(edges)} directed edge{"" if len(edges) == 1 else "s"}'
+    assert f'aria-live="polite">{count}</p>' in rendered
+    assert f'>{count}. Every arrow' in rendered
+    for status in set(statuses):
+        assert rendered.count(f">{status}</text>") == statuses.count(status)
 
 
 def test_identifier_prefix_does_not_infer_a_category_or_silently_override_roles():

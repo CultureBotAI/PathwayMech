@@ -122,7 +122,7 @@ def examples():
     yield "relative", "links.md", "", f"[docs](.{LINUX}) [doc](..{LINUX}) src{LINUX}", 0, 0
     yield "remote", "links.md", "", f"https://example.invalid{MAC} -Ihttps://site{LINUX}", 0, 1
     yield "flags", "build.log", "", f"cc prefix-I{LINUX} src/-L{MAC} -Irel{LINUX}", 0, 2
-    yield "file-uri", "log", "", "file://" + MAC + " file://localhost" + LINUX, 0, 1
+    yield "file-uri", "log", "", "file://" + MAC + " file://localhost" + LINUX, 0, 2
     yield "cleanup", "log", loc + " " + MAC, loc + ".new", 2, 1
     yield "account", "log", loc, MAC.replace(ACCOUNT, "other"), 1, 1
     yield "repeat", "log", loc, loc + " " + loc, 1, 2
@@ -252,14 +252,15 @@ def test_worktree_and_per_file_counts(tmp_path):
 def test_required_base_and_workflow(tmp_path):
     workflow = CHECK.parents[1] / ".github/workflows/main.yaml"
     document = yaml.safe_load(workflow.read_text())
-    job = document["jobs"]["qc"]
+    job = document["jobs"]["checks"]
     base = job["env"]["RECORD_REVIEW_BASE"]
     assert "github.event.pull_request.base.sha" in base
     assert "github.event.merge_group.base_sha" in base
     assert "github.event.before" in base
     steps = job["steps"]
     command = 'check_private_paths.py --base "$RECORD_REVIEW_BASE" --head HEAD'
-    assert any(command in step.get("run", "") for step in steps)
+    (scan,) = [step for step in steps if command in step.get("run", "")]
+    assert scan["if"] == "matrix.part == 'reviews'"
     git(tmp_path, "init", "-q")
     commit(tmp_path, "receipt", MAC)
     assert b"--base" in check(tmp_path, 2)

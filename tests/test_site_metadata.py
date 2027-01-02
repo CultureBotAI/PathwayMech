@@ -34,7 +34,8 @@ def test_tree_entry_points_assets_and_theme():
         assert "mech-tree/" + name in tree
         assert files["mech-tree/" + name].strip()
     assert files["mech-tree/LICENSE-CODE"].strip()
-    assert "getElementById('theme-toggle')" in tree
+    assert '<script src="assets/theme.js"></script>' in tree
+    assert "getElementById('theme-toggle')" in files["assets/theme.js"]
 
 
 def test_duplicate_tree_identifiers_are_rejected():

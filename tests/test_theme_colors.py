@@ -27,6 +27,8 @@ def browser_results(tmp_path, system, page, probe, route="sequence-map.html"):
     source = tmp_path / route
     source.write_text(page.replace("</body>", probe + "</body>"))
     shutil.copyfile(cli.ROOT / "pages/style.css", tmp_path / "style.css")
+    (tmp_path / "assets").mkdir(exist_ok=True)
+    shutil.copyfile(cli.ROOT / "src/pathwaymech/assets/theme.js", tmp_path / "assets/theme.js")
     args = [chrome, "--headless", "--disable-gpu", "--no-first-run",
             "--disable-background-networking", f"--user-data-dir={tmp_path / 'profile'}"]
     if os.environ.get("CI"):

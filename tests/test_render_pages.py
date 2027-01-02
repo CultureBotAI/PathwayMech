@@ -66,7 +66,7 @@ def test_partial_content_assessments_have_a_distinct_rendered_state():
     assert "Protein participants: not recorded" in strip and ">−Prot</span>" in strip
     counts = {key: {state: int(actual == state) for state in ("present", "missing", "unassessed")}
               for key, actual in states.items()}
-    controls = _browse_controls([], [], counts)
+    controls = _browse_controls({}, [], counts)
     assert 'value="missing">Not recorded (0)' in controls
     assert 'value="unassessed">Not assessed (1)' in controls
 
@@ -306,9 +306,11 @@ def test_browse_classes_are_independent_of_edge_counts(site: Path) -> None:
     choices = page.split('<select id="pathway-type">')[1].split("</select>")[0]
     count = len(yaml.safe_load((site / "data/pathways/zz-A.yaml").read_text())["mechanistic_edges"])
     for code, kind in (("A", "biosynthesis"), ("B", "degradation")):
-        assert f'<option value="{kind}">{kind}</option>' in choices
+        type_count = page.count(f'data-type="{kind}"')
+        assert f'<option value="{kind}">{kind} ({type_count})</option>' in choices
         assert f'data-id="WikiPathways:WP{code}" data-edges="{count}" data-type="{kind}"' in page
         assert f"WikiPathways:WP{code} — {count} mechanistic edges" in page
+        assert f"Pathway type: {kind}</span>" in page
     assert "mechanistic edges" not in choices
     assert _record_facets(SimpleNamespace())[0] == "Not recorded"
 

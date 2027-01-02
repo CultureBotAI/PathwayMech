@@ -33,48 +33,54 @@ catalogue denominator. A source that introduces explicit coverage fields needs
 an updated adapter before publication.
 
 To compare a staged release with the migration baseline, supply the saved JSON
-receipt from PathwayMech #906. To verify compatibility with the shared reader,
-supply a CLAW checkout containing the saved-coordinate interface from #1449.
+receipt in this checkout. To verify compatibility with the shared reader,
+set `CLAW_CHECKOUT` to the path of a CLAW checkout containing the saved-coordinate
+interface from #1449 and the pinned viewer revision used below.
 Both checks run offline. Configure the eventual viewer's catalogue root to the
 PathwayMech `pages/` directory so relative record links resolve as they do in
 the native maps. The Node check verifies the shipped SHA-256 before loading the
-current self-contained browser module. [Baseline receipt in #906](https://github.com/CultureBotAI/PathwayMech/pull/906/files) · [Reader contract](https://github.com/CultureBotAI/culturebotai-claw/blob/main/docs/guides/SHARED_MAP_VIEWER.md)
+current self-contained browser module. [Baseline receipt](../reports/map-viewer-baseline.json) · [Reader contract](https://github.com/CultureBotAI/culturebotai-claw/blob/main/docs/guides/SHARED_MAP_VIEWER.md)
 
 ```sh
 uv run --locked python3 scripts/adhoc/check_staged_map_baseline.py --bundle .temp/map-stage-50559c47 \
-  --baseline "$PATHWAY_BASELINE_CHECKOUT/reports/map-viewer-baseline.json"
+  --baseline reports/map-viewer-baseline.json
 node scripts/adhoc/check_staged_map_reader.mjs .temp/map-stage-50559c47 "$CLAW_CHECKOUT"
-```
-
-To exercise the staged reader at the PathwayMech project path, run the browser
-check with Chrome and Python Playwright installed. Use the `pages/` directory
-from the same native release as the catalogue. The check opens both independent
-sets and the centroid view, follows a secondary pathway link, checks its record
-identifier, checks the focused secondary destination after Back, and opens the
-saved bookmark in a fresh browser context. Use a shared viewer build that implements
-return focus for linked records. The check covers
-desktop and mobile layout across all views, including the expanded destination
-list. A 390-pixel forced-colors run also verifies keyboard focus and visible
-destination links. The local preview serves the native record assets and verifies the viewer
-and coordinate files before launching Chrome.
-
-```sh
-python3 scripts/adhoc/check_staged_map_browser.py --bundle .temp/map-stage-50559c47 \
-  --pages pages --claw "$CLAW_CHECKOUT"
 ```
 
 ## Preview the original entry URLs
 
-The optional route preview builds a local copy of the committed Pages tree.
+Build the route preview before running the browser check. The preview
+includes the Pages tree from the same release as the coordinate bundle.
 It loads the two shared reader files from the CLAW Git commit pinned in
 `pathwaymech.staged_map_routes.VIEWER_REVISION` and verifies their release
-checksums. The same command still writes the standalone coordinate bundle.
-Use a new output directory for each run.
+checksums. Use a new output directory for each run.
 
 ```sh
 uv run --locked pathwaymech-stage-saved-maps \
   --revision 50559c477d1b0e26b5b4de515d8b6ab29dda5e77 \
   --preview-with-claw "$CLAW_CHECKOUT" --out .temp/pathway-route-preview
+```
+
+Run the browser check with Chrome and Python Playwright installed. Use the
+preview’s `PathwayMech/pages` directory so its catalogue matches the staged
+release. The check verifies the viewer and coordinate files before launching
+Chrome and serving the native record assets locally.
+
+The check opens both sets and the centroid view, follows a secondary pathway
+link, verifies its record ID and checks focus after Back. It also opens the
+saved bookmark in a fresh browser context. Use a shared viewer build that
+restores focus to linked records. The check covers desktop and mobile layouts
+with the destination list expanded. A 390-pixel forced-colors run also checks
+keyboard focus and visible destination links.
+
+```sh
+python3 scripts/adhoc/check_staged_map_browser.py --bundle .temp/map-stage-50559c47 \
+  --pages .temp/pathway-route-preview/PathwayMech/pages --claw "$CLAW_CHECKOUT"
+```
+
+To explore the preview yourself, start a local server in another terminal.
+
+```sh
 python3 -m http.server 8080 --bind 127.0.0.1 --directory .temp/pathway-route-preview
 ```
 
@@ -231,41 +237,10 @@ saved protein bookmark against the resulting native package.
 
 ## Reproduce the historical native maps
 
-The migration receipt describes the native pages published on 12 December 2026.
-For today's deployment, use [Verify the published shared maps](#verify-the-published-shared-maps).
-Those routes load an external index. The historical checks read point data
-embedded in the HTML.
-
-Set `PATHWAY_BASELINE_CHECKOUT` to a checkout containing the verifier and
-receipt from [PathwayMech #906](https://github.com/CultureBotAI/PathwayMech/pull/906).
-Both checkouts need the historical revision below. The verifier looks up Git blobs
-in its own checkout. From the root of this repository, extract the inputs from
-main history and compare the receipt offline.
-
-```bash
-set -euo pipefail
-baseline_rev=782f2dba25c9cace9a32858a11e023d041ca4d90
-mkdir -p .temp
-archive=$(mktemp -d .temp/native-map-baseline.XXXXXX)
-git archive "$baseline_rev" pages/index.html pages/browse.html pages/map.html \
-  pages/sequence-map.html pages/records pages/style.css pages/assets \
-  data/embeddings/corpus_map.json data/embeddings/sequence_map.json | tar -x -C "$archive"
-python3 "$PATHWAY_BASELINE_CHECKOUT/scripts/adhoc/check_map_viewer_baseline.py" \
-  --pages "$archive/pages" --embeddings "$archive/data/embeddings" > "$archive/receipt.json"
-diff -u "$PATHWAY_BASELINE_CHECKOUT/reports/map-viewer-baseline.json" "$archive/receipt.json"
-```
-
-The receipt uses the catalogue, both maps, their 330 record destinations and
-both embedding files. The browser checks also navigate from the native home
-page and use the original stylesheet and record assets. Serve the extracted
-site with `python3 -m http.server 8000 --bind 127.0.0.1 --directory "$archive"`.
-In a second shell, with Chrome and Python Playwright installed, run the text and
-sequence checks against that archive.
-
-```sh
-python3 scripts/adhoc/check_text_map_coverage.py http://127.0.0.1:8000/pages/
-python3 "$PATHWAY_BASELINE_CHECKOUT/scripts/adhoc/check_sequence_map_views.py" http://127.0.0.1:8000/pages/
-```
+Follow [Reproduce the native receipt](MAP_VIEWER_BASELINE.md#reproduce-the-native-receipt)
+to extract the December 2026 pages, compare the saved receipt and exercise
+both native routes locally. The historical checks expect inline map data.
+For the current viewer, use the published checks below.
 
 ## Verify the published shared maps
 

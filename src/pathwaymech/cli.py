@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import html
 import json
@@ -11,7 +12,7 @@ import sys
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
-from urllib.parse import quote, urlsplit
+from urllib.parse import quote, urlencode, urlsplit
 from xml.etree import ElementTree
 
 import yaml
@@ -51,6 +52,12 @@ from pathwaymech.rhea import load_rhea_tsv, rhea_seed_rows
 from pathwaymech.schema import ValidationError, validate_record
 from pathwaymech.seed_subsystems import load_seed_subsystem_bundle, seed_subsystem_rows
 from pathwaymech.site_display import (
+    GITHUB_BLOB,
+    GITHUB_REPO,
+    _web_url,
+    autolink_html,
+    available_source_url,
+    corpus_as_of,
     evidence_html,
     history_html,
     label_html,
@@ -58,6 +65,8 @@ from pathwaymech.site_display import (
     plain_label,
     record_kind,
     record_metadata,
+    rich_text_html,
+    site_footer,
 )
 from pathwaymech.site_display import (
     space_source_words as _space_source_words,
@@ -78,6 +87,12 @@ from pathwaymech.wikipathways import (
 from pathwaymech.yaml_io import load_pathway_records, pathway_files
 
 ROOT = Path(__file__).resolve().parents[2]
+# Where GitHub Pages serves pages/: site-root-absolute, for the not-found page,
+# which is served at whatever address was missing; and as a URL, for links
+# that leave the site, such as an issue naming a record page.
+SCHEMA_PATH = Path(__file__).parent / "schema" / "pathwaymech.yaml"
+SITE_PATH = "/PathwayMech/pages/"
+SITE_URL = f"https://culturebotai.github.io{SITE_PATH}"
 
 
 def validate_main() -> int:
@@ -265,6 +280,23 @@ def _record_facets(record: object) -> tuple[str, list[str], list[str]]:
     return kind, taxa, grounding
 
 
+def _corpus_note(records: list, sessions: list[list[dict]]) -> str:
+    """The dated corpus version every page footer states."""
+    count = f"{len(records):,} pathway record{'' if len(records) == 1 else 's'}"
+    as_of = corpus_as_of(records, sessions)
+    return f"Corpus as of {as_of} · {count}" if as_of else count
+
+
+def _record_note(record: object, sessions: list[dict]) -> str:
+    """A record page's dated version: its own latest recorded curation.
+
+    Never the corpus date or count, which would make every curation commit
+    rewrite every record page and every concurrent record PR conflict.
+    """
+    as_of = corpus_as_of([record], [sessions])
+    return f"Record as of {as_of}" if as_of else ""
+
+
 def render_site(records: list, source_paths: dict[str, str] | None = None,
                 histories: dict[str, list[dict]] | None = None,
                 *, root: Path = ROOT) -> dict[str, str]:
@@ -274,9 +306,12 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
     rows = []
     if len({record.id for record in records}) != len(records):
         raise SiteError("Duplicate pathway identifier in the catalogue")
-    all_kinds: set[str] = set()
+    sessions = {r.id: (histories or {}).get((source_paths or {}).get(r.id), []) for r in records}
+    note = _corpus_note(records, list(sessions.values()))
+    type_counts: dict[str, int] = {}
     taxon_counts: dict[str, int] = {}
     content_counts = {key: dict.fromkeys(CONTENT_STATES, 0) for key in BROWSE_CONTENT}
+    own_pages = {r.id: f"{_slug(r.id)}.html" for r in records}
     for record in sorted(records, key=lambda r: (plain_label(r.label).casefold(), r.id)):
         slug = _slug(record.id)
         # Compared without case: on a case-insensitive filesystem two slugs that
@@ -291,7 +326,7 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
         for key, state in content.items():
             content_counts[key][state] += 1
         content_attr = "|".join(f"{key}:{state}" for key, state in content.items())
-        all_kinds.add(kind)
+        type_counts[kind] = type_counts.get(kind, 0) + 1
         for t in taxa:
             taxon_counts[t] = taxon_counts.get(t, 0) + 1
         search = html.escape(f"{plain_label(record.label)} {record.id}", quote=True)
@@ -309,14 +344,14 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
             f'<a href="records/{slug}.html">'
             f'<strong>{label_html(record.label)}</strong>'
             f"<span>{html.escape(record.id)} — {record_kind(record)}</span>"
+            f'<span>Pathway type: {html.escape(kind.replace("-", " "))}</span>'
             f"{_content_vector(content)}</a></li>"
         )
         source_path = (source_paths or {}).get(record.id)
         files[f"records/{slug}.html"] = _record_page(
-            record, source_path, (histories or {}).get(source_path, [])
+            record, source_path, sessions[record.id], own_pages=own_pages
         )
 
-    sorted_kinds = sorted(all_kinds)
     sorted_taxa = [
         t for t, _ in sorted(taxon_counts.items(), key=lambda kv: (-kv[1], kv[0].casefold()))
     ]
@@ -328,7 +363,7 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
         '<span aria-current="page">Browse pathways</span></nav>'
         '<p><a href="pathway-tree.html">Explore the pathway tree</a></p>'
         '<div class="browse-layout">'
-        + _browse_controls(sorted_kinds, sorted_taxa, content_counts)
+        + _browse_controls(type_counts, sorted_taxa, content_counts)
         + '<div class="browse-results">'
         + '<section class="content-key" aria-label="Record content legend">'
         + '<strong>Record content</strong>'
@@ -340,12 +375,18 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
         + '</section>'
         + '<ul class="record-list" id="pathway-list" data-content-profile="pathway-v1">'
         + browse_body + '</ul>'
-        + "</div></div>"
+        + "</div></div>", provenance=note,
     )
     text_map = _load_or_fallback_corpus_map(records, root)
+    sequence_map = _load_or_fallback_sequence_map(records, root)
+    for url in sorted(_map_urls(text_map) | _map_urls(sequence_map)):
+        if url not in files:
+            raise SiteError(f"an embedding map links pages/{url}, which no record renders")
     map_description = _text_map_description(text_map, len(records))
-    files["map.html"] = _map_page(text_map, map_description)
-    files["sequence-map.html"] = _sequence_map_page(records, root=root)
+    files["map.html"] = _map_page(text_map, map_description, records, provenance=note)
+    files["sequence-map.html"] = _sequence_map_page(
+        records, root=root, payload=sequence_map, provenance=note,
+    )
     exports = render_kgx(records)
     fingerprint = hashlib.sha256("".join(exports.values()).encode()).hexdigest()
     for name, text in exports.items():
@@ -359,7 +400,8 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
                   for name, text in exports.items()},
     }
     files["downloads/manifest.json"] = json.dumps(manifest, indent=2) + "\n"
-    files["index.html"] = _home_page(records, map_description, fingerprint)
+    files["index.html"] = _home_page(records, map_description, fingerprint, provenance=note)
+    files["schema.html"] = _schema_page(corpus_note=note)
     files["pathway_index.json"] = pathway_index_json(records)
     # Shared viewer pinned to ProteinTraitsMech 9352c9602571c3e74a8eecfc0b5a45dbd8f11bc5.
     tree_source = Path(__file__).with_name("mech_tree")
@@ -373,18 +415,19 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
         ' <span aria-hidden="true">/</span> <span aria-current="page">Pathway tree</span></nav>'
         '<p>Browse pathways by identifier source and recorded pathway type.</p>'
         '<div id="pathway-tree"></div><noscript><p>'
-        '<a href="browse.html">Browse all pathways</a> without JavaScript.</p></noscript>'
-        + _theme_script(),
+        '<a href="browse.html">Browse all pathways</a> without JavaScript.</p></noscript>',
+        provenance=note,
         extra_head='<link rel="stylesheet" href="mech-tree/mech-tree.css">\n' +
         "\n".join(f'<script defer src="mech-tree/{name}"></script>'
                 for name in ("mech-tree.js", "portable-adapter.js", "pathway-tree.js")),
     )
-    for name in ("pathway-network.css", "pathway-network.js"):
+    for name in ("pathway-network.css", "pathway-network.js", "theme.js"):
         files[f"assets/{name}"] = (Path(__file__).parent / "assets" / name).read_text()
     return files
 
 
-def _home_page(records: list, map_description: str, version: str = "") -> str:
+def _home_page(records: list, map_description: str, version: str = "",
+               *, provenance: str = "") -> str:
     """Describe the same published records that populate the pathway browser."""
     metrics = [
         (len(records), "Pathway records"),
@@ -462,6 +505,7 @@ mechanistic evidence to individual pathway edges.</p>
         <a href="pathway_index.json" download>Pathway index (JSON)</a>, and
         <a href="downloads/manifest.json">Version, row counts and file checksums</a>.</p>
       <p><strong>LinkML Schema &amp; Data Model:</strong>
+        <a href="schema.html">Read the schema guide</a> ·
         <a href="{gh_blob}/src/pathwaymech/schema/pathwaymech.yaml">\
 PathwayMech LinkML schema (<code>pathwaymech.yaml</code>)</a> ·
         <a href="{gh_blob}/src/pathwaymech/schema/mech_shared.yaml">\
@@ -475,12 +519,11 @@ Corpus text embedding coordinates (JSON)</a> ·
         <a href="{gh_blob}/data/embeddings/sequence_map.json">\
 ESM-2 sequence embedding coordinates (JSON)</a>.</p>
       <p>Graph version: <code>{version or "See download manifest"}</code>.
-        Data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>;
+        Data: <a href="{gh_blob}/LICENSE-DATA">CC BY 4.0</a>.
+        Code: <a href="{gh_blob}/LICENSE-CODE">BSD-3-Clause</a>.
         upstream source terms still apply.</p>
     </section>
-    <footer class="home-footer">Part of the CultureBotAI Mech knowledge bases.
-      <a href="https://culturebotai.github.io/mechs/">Explore all Mech projects</a>
-    </footer>{_theme_script()}"""
+"""
     url = "https://culturebotai.github.io/PathwayMech/pages/index.html"
     title = "PathwayMech — microbial pathways and proteins"
     summary = (
@@ -505,32 +548,7 @@ ESM-2 sequence embedding coordinates (JSON)</a>.</p>
 <script type="application/ld+json">
 {structured}
 </script>"""
-    return _page(title, body, homepage=True, extra_head=discovery)
-
-
-def _theme_script() -> str:
-    return """
-    <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem('mech-theme');
-        if (saved === 'dark' || saved === 'light') {
-          document.documentElement.setAttribute('data-theme', saved);
-        }
-      } catch (e) {}
-      var btn = document.getElementById('theme-toggle');
-      if (btn) {
-        btn.addEventListener('click', function () {
-          var cur = document.documentElement.getAttribute('data-theme');
-          var mq = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          var isDark = cur ? cur === 'dark' : mq;
-          var next = isDark ? 'light' : 'dark';
-          document.documentElement.setAttribute('data-theme', next);
-          try { localStorage.setItem('mech-theme', next); } catch (e) {}
-        });
-      }
-    }());
-    </script>"""
+    return _page(title, body, homepage=True, extra_head=discovery, provenance=provenance)
 
 
 def _files_under(pages: Path) -> set[str]:
@@ -579,8 +597,11 @@ def render_pages_main(argv: list[str] | None = None, *, root: Path = ROOT) -> in
         print(str(error), file=sys.stderr)
         return 1
 
+    not_found = _not_found_page().encode("utf-8")
     if args.check:
         problems = _site_problems(pages, expected)
+        if not (root / "404.html").is_file() or (root / "404.html").read_bytes() != not_found:
+            problems.append("404.html: not what the renderer writes")
         for line in problems:
             print(line, file=sys.stderr)
         if problems:
@@ -601,6 +622,7 @@ def render_pages_main(argv: list[str] | None = None, *, root: Path = ROOT) -> in
     orphaned = sorted(path for path in rendered - set(expected) if path.endswith(".html"))
     for path in orphaned:
         (pages / path).unlink()
+    (root / "404.html").write_bytes(not_found)
     (pages / "records").mkdir(parents=True, exist_ok=True)
     for path, text in expected.items():
         (pages / path).parent.mkdir(parents=True, exist_ok=True)
@@ -1229,7 +1251,7 @@ def import_veupathdb_main(argv: list[str] | None = None) -> int:
 
 def _page(
     title: str, body: str, stylesheet_href: str = "style.css", *, homepage: bool = False,
-    extra_head: str = "",
+    extra_head: str = "", provenance: str = "",
 ) -> str:
     site_root = html.escape(stylesheet_href.removesuffix("style.css"))
     body_class = ' class="home-page"' if homepage else ""
@@ -1241,6 +1263,7 @@ def _page(
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{html.escape(plain_label(title))}</title>
   <link rel="stylesheet" href="{html.escape(stylesheet_href)}">
+  <script src="{site_root}assets/theme.js"></script>
 {extra_head}
 </head>
 <body{body_class}>
@@ -1250,7 +1273,8 @@ def _page(
     <a href="{site_root}browse.html">Browse pathways</a>
     <a href="{site_root}map.html">Text map</a>
     <a href="{site_root}sequence-map.html">Sequence map (pLM)</a>
-    <a href="{site_root}index.html#downloads-title">Downloads &amp; Schema</a>
+    <a href="{site_root}index.html#downloads-title">Downloads</a>
+    <a href="{site_root}schema.html">Schema</a>
     <a href="https://github.com/CultureBotAI/PathwayMech">Source</a>
     <a href="https://culturebotai.github.io/mechs/">All Mech projects</a>
     <button type="button" id="theme-toggle" class="theme-toggle" \
@@ -1260,19 +1284,21 @@ aria-label="Toggle dark mode">Theme</button>
 {heading}
     {body}
   </main>
+  {site_footer(provenance)}
 </body>
 </html>
 """
 
 
 def _browse_controls(
-    kinds: list[str],
+    kinds: dict[str, int],
     taxa: list[str],
     content_counts: dict[str, dict[str, int]],
 ) -> str:
     kind_opts = "".join(
-        f'<option value="{html.escape(k, quote=True)}">{html.escape(k)}</option>'
-        for k in kinds
+        f'<option value="{html.escape(k, quote=True)}">'
+        f'{html.escape(k.replace("-", " "))} ({kinds[k]:,})</option>'
+        for k in sorted(kinds)
     )
     taxon_opts = "".join(
         f'<option value="{html.escape(t, quote=True)}">{html.escape(t)}</option>'
@@ -1297,9 +1323,9 @@ def _browse_controls(
 placeholder="e.g. methanogenesis">
   </div>
   <div class="facet-group">
-    <label for="pathway-type">Pathway class</label>
+    <label for="pathway-type">Pathway type</label>
     <select id="pathway-type">
-      <option value="">All pathway classes</option>
+      <option value="">All pathway types</option>
       {kind_opts}
     </select>
   </div>
@@ -1323,7 +1349,7 @@ placeholder="e.g. methanogenesis">
       <option value="edges-desc">Mechanistic edges (high–low)</option>
       <option value="edges-asc">Mechanistic edges (low–high)</option>
       <option value="id-asc">Identifier (A–Z)</option>
-      <option value="type-asc">Pathway class (A–Z)</option>
+      <option value="type-asc">Pathway type (A–Z)</option>
     </select>
   </div>
   <div class="facet-actions">
@@ -1348,22 +1374,6 @@ document.addEventListener('DOMContentLoaded', function () {{
   let requireCuratedEdges = false;
   const sortSelect = document.getElementById('pathway-sort');
   const listEl = document.getElementById('pathway-list');
-  const themeBtn = document.getElementById('theme-toggle');
-  if (themeBtn && document.documentElement) {{
-    try {{
-      const saved = localStorage.getItem('mech-theme');
-      if (saved === 'dark' || saved === 'light') {{
-        document.documentElement.setAttribute('data-theme', saved);
-      }}
-    }} catch (e) {{}}
-    themeBtn.addEventListener('click', function () {{
-      const cur = document.documentElement.getAttribute('data-theme') ||
-        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      const next = cur === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      try {{ localStorage.setItem('mech-theme', next); }} catch (e) {{}}
-    }});
-  }}
   const rows = Array.from(document.querySelectorAll('#pathway-list li'));
   function filter() {{
     const term = query.value.trim().toLowerCase();
@@ -1695,6 +1705,15 @@ def _load_or_fallback_sequence_map(records: list, root: Path) -> dict[str, Any]:
     }
 
 
+def _map_urls(payload: dict[str, Any]) -> set[str]:
+    """Every record page an embedding map's points open."""
+    urls = set()
+    for item in (*payload.get("points", []), *payload.get("pathways", []),
+                 *payload.get("proteins", [])):
+        urls.update(url for url in (item.get("url"), *item.get("pathway_urls", [])) if url)
+    return urls
+
+
 def _text_map_description(payload: dict, catalogue_size: int) -> str:
     if payload["method"] == "catalogue-grid":
         return "Saved text coordinates are unavailable. The map shows pathways in a catalogue grid."
@@ -1713,8 +1732,81 @@ def _text_map_description(payload: dict, catalogue_size: int) -> str:
     )
 
 
-def _map_page(payload: dict, description: str) -> str:
+_MAP_NOSCRIPT = (
+    '<noscript><p class="map-coverage">This map and its data table are drawn with '
+    'JavaScript. Every pathway record is listed on <a href="browse.html">Browse '
+    "pathways</a>, which works without it.</p></noscript>"
+)
+
+# Fills a map's data table from the points it plots. Rows are built from the
+# page's own JSON, with text set as text, when the disclosure is opened.
+_MAP_TABLE_JS = """
+      function fillTable(prefix, columns, rows) {
+        const headRow = document.createElement('tr');
+        columns.forEach(name => {
+          const th = document.createElement('th');
+          th.scope = 'col';
+          th.textContent = name;
+          headRow.appendChild(th);
+        });
+        document.getElementById(prefix + '-table-head').replaceChildren(headRow);
+        const fragment = document.createDocumentFragment();
+        rows.forEach(cells => {
+          const tr = document.createElement('tr');
+          cells.forEach((value, index) => {
+            const cell = document.createElement(index === 0 ? 'th' : 'td');
+            if (index === 0) cell.scope = 'row';
+            (Array.isArray(value) ? value : [value]).forEach((part, n) => {
+              if (n) cell.appendChild(document.createTextNode(', '));
+              if (part && part.href) {
+                const link = document.createElement('a');
+                link.href = part.href;
+                link.textContent = part.text;
+                cell.appendChild(link);
+              } else if (part && part.code) {
+                const code = document.createElement('code');
+                code.textContent = part.code;
+                cell.appendChild(code);
+              } else {
+                cell.appendChild(document.createTextNode(part == null ? '' : String(part)));
+              }
+            });
+            tr.appendChild(cell);
+          });
+          fragment.appendChild(tr);
+        });
+        document.getElementById(prefix + '-table-body').replaceChildren(fragment);
+      }
+"""
+
+
+def _map_table(prefix: str, caption: str) -> str:
+    """The table alternative to an embedding map: what it plots, each row
+    linking its record. It follows the map's search and filters."""
+    label = html.escape(caption)
+    return f"""<details class="map-table" id="{prefix}-table">
+          <summary>View data as table</summary>
+          <p id="{prefix}-table-count" class="map-coverage"></p>
+          <div class="table-scroll" role="region" tabindex="0" aria-label="{label}">
+            <table><caption>{label}</caption>
+              <thead id="{prefix}-table-head"></thead>
+              <tbody id="{prefix}-table-body"></tbody>
+            </table>
+          </div>
+        </details>"""
+
+
+def _map_page(payload: dict, description: str, records: tuple | list = (),
+              *, provenance: str = "") -> str:
     points = payload.get("points", [])
+    plotted = {point["id"] for point in points}
+    missing = sorted((record for record in records if record.id not in plotted),
+                     key=lambda record: record.id)
+    links = "".join(f'<li><a href="records/{_slug(r.id)}.html">{label_html(r.label)}</a> '
+                    f'<code>{html.escape(r.id)}</code></li>' for r in missing)
+    coverage = (f'<details id="unplotted"><summary>{len(missing)} catalogue records '
+                f'without text-map coordinates</summary><ul>{links}</ul></details>'
+                if links else "")
     types = sorted({str(p.get("pathway_type", "pathway")) for p in points})
     taxon_counts: dict[str, int] = {}
     for p in points:
@@ -1739,6 +1831,7 @@ def _map_page(payload: dict, description: str) -> str:
     <p class="map-intro">{description} <a href="browse.html">Browse all pathways</a>.
       Drag to pan, scroll to zoom, hover for details, and click any point \
 to open its pathway record.</p>
+    {coverage}
     <div class="browse-layout">
       <aside class="facet-sidebar" aria-label="Embedding map filters">
         <form id="map-filter-form" class="facet-form">
@@ -1757,7 +1850,7 @@ to open its pathway record.</p>
           <div class="facet-group">
             <label for="map-type">Pathway class</label>
             <select id="map-type">
-              <option value="">All pathway classes</option>
+              <option value="">All pathway types</option>
               {type_opts}
             </select>
           </div>
@@ -1789,29 +1882,15 @@ to open its pathway record.</p>
 aria-label="Pathways on the text map"></canvas>
           <div id="map-tooltip" class="map-tooltip" hidden></div>
         </div>
+        {_MAP_NOSCRIPT}
+        {_map_table("map", "Pathways on the text map")}
       </div>
     </div>
     <script id="corpus-map-data" type="application/json">{json_blob}</script>
     <script>
     document.addEventListener('DOMContentLoaded', function () {{
       'use strict';
-      const themeBtn = document.getElementById('theme-toggle');
-      if (themeBtn) {{
-        try {{
-          const saved = localStorage.getItem('mech-theme');
-          if (saved === 'dark' || saved === 'light') {{
-            document.documentElement.setAttribute('data-theme', saved);
-          }}
-        }} catch (e) {{}}
-        themeBtn.addEventListener('click', function () {{
-          const cur = document.documentElement.getAttribute('data-theme') ||
-            (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-          const next = cur === 'dark' ? 'light' : 'dark';
-          document.documentElement.setAttribute('data-theme', next);
-          try {{ localStorage.setItem('mech-theme', next); }} catch (e) {{}}
-          draw();
-        }});
-      }}
+      window.addEventListener('pathway-theme-change', () => draw());
       const payload = JSON.parse(document.getElementById('corpus-map-data').textContent);
       const points = payload.points || [];
       const canvas = document.getElementById('map-canvas');
@@ -1925,6 +2004,19 @@ aria-label="Pathways on the text map"></canvas>
         statusEl.textContent = activeCount + ' of ' + points.length + ' markers visible';
       }}
 
+{_MAP_TABLE_JS}
+      const tableEl = document.getElementById('map-table');
+      function renderTable() {{
+        if (!tableEl.open) return;
+        const shown = points.filter(p => p._active);
+        fillTable('map', ['Pathway', 'Identifier', 'Pathway class', 'Primary taxon'],
+          shown.map(p => [p.url ? {{href: p.url, text: p.label}} : p.label, {{code: p.id}},
+                          p.pathway_type, p.top_taxon]));
+        document.getElementById('map-table-count').textContent =
+          shown.length + ' of ' + points.length + ' plotted pathways, as filtered above.';
+      }}
+      tableEl.addEventListener('toggle', renderTable);
+
       function syncUrl() {{
         const url = new URL(window.location.href);
         if (queryEl.value) url.searchParams.set('q', queryEl.value);
@@ -1942,6 +2034,7 @@ aria-label="Pathways on the text map"></canvas>
         else url.searchParams.delete('grounding');
         history.replaceState(null, '', url);
         draw();
+        renderTable();
       }}
 
       canvas.addEventListener('mousedown', e => {{
@@ -2017,11 +2110,13 @@ aria-label="Pathways on the text map"></canvas>
       draw();
     }});
     </script>"""
-    return _page("PathwayMech text embedding map", body)
+    return _page("PathwayMech text embedding map", body, provenance=provenance)
 
 
-def _sequence_map_page(records: list, *, root: Path = ROOT) -> str:
-    payload = _load_or_fallback_sequence_map(records, root)
+def _sequence_map_page(records: list, *, root: Path = ROOT, payload: dict | None = None,
+                       provenance: str = "") -> str:
+    if payload is None:
+        payload = _load_or_fallback_sequence_map(records, root)
     proteins = payload.get("proteins", [])
     pathways = payload.get("pathways", [])
     types = sorted({
@@ -2081,7 +2176,7 @@ placeholder="e.g. UniProtKB, rubisco, E. coli...">
           <div class="facet-group">
             <label for="seq-type">Pathway class</label>
             <select id="seq-type">
-              <option value="">All pathway classes</option>
+              <option value="">All pathway types</option>
               {type_opts}
             </select>
           </div>
@@ -2105,29 +2200,15 @@ placeholder="e.g. UniProtKB, rubisco, E. coli...">
 aria-label="2D ESM-2 sequence embedding scatter plot"></canvas>
           <div id="seq-tooltip" class="map-tooltip" hidden></div>
         </div>
+        {_MAP_NOSCRIPT}
+        {_map_table("seq", "Points on the sequence map")}
       </div>
     </div>
     <script id="seq-map-data" type="application/json">{json_blob}</script>
     <script>
     document.addEventListener('DOMContentLoaded', function () {{
       'use strict';
-      const themeBtn = document.getElementById('theme-toggle');
-      if (themeBtn) {{
-        try {{
-          const saved = localStorage.getItem('mech-theme');
-          if (saved === 'dark' || saved === 'light') {{
-            document.documentElement.setAttribute('data-theme', saved);
-          }}
-        }} catch (e) {{}}
-        themeBtn.addEventListener('click', function () {{
-          const cur = document.documentElement.getAttribute('data-theme') ||
-            (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-          const next = cur === 'dark' ? 'light' : 'dark';
-          document.documentElement.setAttribute('data-theme', next);
-          try {{ localStorage.setItem('mech-theme', next); }} catch (e) {{}}
-          draw();
-        }});
-      }}
+      window.addEventListener('pathway-theme-change', () => draw());
       const payload = JSON.parse(document.getElementById('seq-map-data').textContent);
       const canvas = document.getElementById('seq-canvas');
       const ctx = canvas.getContext('2d');
@@ -2250,6 +2331,30 @@ aria-label="2D ESM-2 sequence embedding scatter plot"></canvas>
         statusEl.textContent = activeCount + ' of ' + pts.length + ' ' + unit + ' visible';
       }}
 
+{_MAP_TABLE_JS}
+      const tableEl = document.getElementById('seq-table');
+      function renderTable() {{
+        if (!tableEl.open) return;
+        const proteinMode = modeEl.value === 'proteins';
+        const all = activePoints();
+        const shown = all.filter(p => p._active);
+        if (proteinMode) {{
+          fillTable('seq', ['Protein', 'UniProtKB', 'Organism', 'Pathway records'],
+            shown.map(p => [p.label, {{code: p.id}}, p.taxon,
+              (p.pathway_labels || []).map((label, i) => {{
+                const url = (p.pathway_urls || [])[i];
+                return url ? {{href: url, text: label}} : label;
+              }})]));
+        }} else {{
+          fillTable('seq', ['Pathway', 'Identifier', 'Pathway class', 'Taxa', 'Proteins'],
+            shown.map(p => [p.url ? {{href: p.url, text: p.label}} : p.label, {{code: p.id}},
+                            p.pathway_type, (p.taxa || []).join(', '), p.protein_count]));
+        }}
+        document.getElementById('seq-table-count').textContent = shown.length + ' of ' +
+          all.length + (proteinMode ? ' proteins' : ' pathway centroids') + ', as filtered above.';
+      }}
+      tableEl.addEventListener('toggle', renderTable);
+
       function syncSeqUrl() {{
         const url = new URL(window.location.href);
         if (queryEl.value) url.searchParams.set('q', queryEl.value);
@@ -2270,6 +2375,7 @@ aria-label="2D ESM-2 sequence embedding scatter plot"></canvas>
         else url.searchParams.delete('taxon');
         history.replaceState(null, '', url);
         draw();
+        renderTable();
       }}
 
       canvas.addEventListener('mousedown', e => {{
@@ -2353,7 +2459,7 @@ aria-label="2D ESM-2 sequence embedding scatter plot"></canvas>
       draw();
     }});
     </script>"""
-    return _page("PathwayMech sequence embedding map (ESM-2 pLM)", body)
+    return _page("PathwayMech sequence embedding map (ESM-2 pLM)", body, provenance=provenance)
 
 
 _UNIPROT_AUDIT_LABELS = {
@@ -2385,6 +2491,61 @@ def _source_version_text(ref: dict) -> str:
     return _space_source_words(text)
 
 
+# The public page for each namespace a record page shows: the local-id shape a
+# page exists for, and its URL. An identifier whose shape does not match has no
+# page of its own and is left unlinked rather than sent to a 404 -- the GO-CAM
+# and GPML node ids scoped to their source model, PathBank's BioPAX objects and
+# PathWhiz PW ids. MetaCyc and EcoCyc are the citation routes this repository
+# already used; _term_url() types them by what the record declares.
+_ROUTES: dict[str, tuple[str, str]] = {
+    "CHEBI": (r"[0-9]+", "https://www.ebi.ac.uk/chebi/CHEBI:{}"),
+    "EC": (r"[0-9]+\.[0-9]+\.[0-9]+\.n?[0-9]+", "https://enzyme.expasy.org/EC/{}"),
+    "EcoCyc": (r"[A-Za-z0-9][A-Za-z0-9_.-]*", "https://ecocyc.org/gene?id={}"),
+    "Entrez": (r"[0-9]+", "https://www.ncbi.nlm.nih.gov/gene/{}"),
+    "GO": (r"[0-9]{7}", "https://www.ebi.ac.uk/QuickGO/term/GO:{}"),
+    "gomodel": (r"[0-9a-f]{16}|YeastPathways_[A-Za-z0-9+_.-]+",
+                "https://model.geneontology.org/{}"),
+    "hdl": (r"[0-9][0-9.]*/[A-Za-z0-9._-]+", "https://hdl.handle.net/{}"),
+    "KEGG": (r"[CDGKMR][0-9]{5}|[a-z]{3,4}:[A-Za-z0-9_.-]+", "https://www.kegg.jp/entry/{}"),
+    "MetaCyc": (r"[A-Za-z0-9_.-]+", "https://metacyc.org/META/NEW-IMAGE?type=PATHWAY&object={}"),
+    "metanetx.chemical": (r"MNXM[0-9]+", "https://www.metanetx.org/chem_info/{}"),
+    "MIBiG": (r"BGC[0-9]+(?:\.[0-9]+)?", "https://mibig.secondarymetabolites.org/go/{}"),
+    "NCBIProtein": (r"[A-Z]{1,3}_?[0-9]+(?:\.[0-9]+)?", "https://www.ncbi.nlm.nih.gov/protein/{}"),
+    "NCBITaxon": (r"[0-9]+", "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id={}"),
+    "PathBank": (r"SMP[0-9]{7}", "https://pathbank.org/view/{}"),
+    "PubChem": (r"[0-9]+", "https://pubchem.ncbi.nlm.nih.gov/compound/{}"),
+    "Reactome": (r"R-[A-Z]+-[0-9]+(?:\.[0-9]+)?", "https://reactome.org/content/detail/{}"),
+    "RHEA": (r"[0-9]+", "https://www.rhea-db.org/rhea/{}"),
+    "SGD": (r"S[0-9]{9}", "https://www.yeastgenome.org/locus/{}"),
+    "UniProtKB": (r"[A-Z0-9]{6,10}(?:-[0-9]+)?", "https://www.uniprot.org/uniprotkb/{}/entry"),
+    "WikiPathways": (r"WP[0-9]+", "https://www.wikipathways.org/instance/{}"),
+}
+# BioCyc and BiGG pages are typed (biocyc.org/linking.shtml): the route follows
+# the category a record declares for the node. With no declared category --
+# a reference the record cites but does not declare -- there is no link rather
+# than a page of the wrong type.
+_KIND_OF_CATEGORY = {
+    "pathway": "pathway", "biological_process": "pathway",
+    "molecular_activity": "reaction",
+    "chemical_entity": "compound", "small_molecule": "compound", "cofactor": "compound",
+    "lipid": "compound", "polymer": "compound",
+    "protein": "gene", "complex": "gene", "rna": "gene", "gene": "gene",
+}
+_TYPED_ROUTES = {
+    ("MetaCyc", "pathway"): "https://metacyc.org/META/NEW-IMAGE?type=PATHWAY&object={}",
+    ("MetaCyc", "reaction"): "https://metacyc.org/META/NEW-IMAGE?type=REACTION&object={}",
+    ("MetaCyc", "compound"): "https://metacyc.org/compound?orgid=META&id={}",
+    ("MetaCyc", "gene"): "https://metacyc.org/gene?orgid=META&id={}",
+    ("EcoCyc", "pathway"): "https://ecocyc.org/ECOLI/NEW-IMAGE?type=PATHWAY&object={}",
+    ("EcoCyc", "reaction"): "https://ecocyc.org/ECOLI/NEW-IMAGE?type=REACTION&object={}",
+    ("EcoCyc", "compound"): "https://ecocyc.org/compound?orgid=ECOLI&id={}",
+    ("EcoCyc", "gene"): "https://ecocyc.org/gene?id={}",
+    ("BiGG", "reaction"): "https://bigg.ucsd.edu/universal/reactions/{}",
+    ("BiGG", "compound"): "https://bigg.ucsd.edu/universal/metabolites/{}",
+}
+_TYPED_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9+_.-]*")
+
+
 def _reference_url(identifier: str, url: str | None = None) -> str | None:
     """Resolve citation links while preserving valid explicit source routes."""
     prefix, _, local_id = identifier.partition(":")
@@ -2404,25 +2565,36 @@ def _reference_url(identifier: str, url: str | None = None) -> str | None:
         return f"https://pubmed.ncbi.nlm.nih.gov/{local_id}/"
     if prefix == "DOI" and re.fullmatch(r"10\.[^/\s]+/.*\S.*", local_id):
         return "https://doi.org/" + quote(local_id, safe="/")
-    if prefix == "RHEA" and local_id.isdigit():
-        return f"https://www.rhea-db.org/rhea/{local_id}"
-    if prefix == "WikiPathways" and re.fullmatch(r"WP[0-9]+", local_id):
-        return f"https://www.wikipathways.org/instance/{local_id}"
-    if prefix == "MIBiG" and re.fullmatch(r"BGC[0-9]+(?:\.[0-9]+)?", local_id):
-        return f"https://mibig.secondarymetabolites.org/go/{local_id}"
-    if prefix == "Reactome" and re.fullmatch(r"R-[A-Z]+-[0-9]+(?:\.[0-9]+)?", local_id):
-        return f"https://reactome.org/content/detail/{local_id}"
-    if prefix == "EcoCyc" and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", local_id):
-        return f"https://ecocyc.org/gene?id={local_id}"
-    if prefix == "MetaCyc" and re.fullmatch(r"[A-Za-z0-9_.-]+", local_id):
-        return f"https://metacyc.org/META/NEW-IMAGE?type=PATHWAY&object={local_id}"
+    route = _ROUTES.get(prefix)
+    if route and re.fullmatch(route[0], local_id):
+        return route[1].format(quote(local_id, safe=":/"))
     if prefix == "gomodel" and re.fullmatch(r"[A-Za-z0-9_.-]+", local_id):
         return f"https://model.geneontology.org/{local_id}"
     return None
 
 
+def _term_url(identifier: str, category: str = "") -> str | None:
+    """Where a reader can look up a displayed identifier, or None if nowhere.
+
+    `category` is the node category the record declares for it (or "pathway"
+    for the record's own id), which the typed BioCyc and BiGG routes need.
+    Unknown namespaces and local model nodes have no verified public route.
+    """
+    prefix, _, local_id = identifier.partition(":")
+    if prefix in {"MetaCyc", "EcoCyc", "BiGG"}:
+        route = _TYPED_ROUTES.get((prefix, _KIND_OF_CATEGORY.get(category, "")))
+        if route and _TYPED_ID.fullmatch(local_id):
+            return route.format(quote(local_id, safe=""))
+        return None
+    route = _ROUTES.get(prefix)
+    if route and re.fullmatch(route[0], local_id):
+        return route[1].format(quote(local_id, safe=":/"))
+    return _reference_url(identifier) if prefix in {"PMID", "DOI"} else None
+
+
 def _record_page(record: object, source_path: str | None = None,
-                 sessions: list[dict] | None = None) -> str:
+                 sessions: list[dict] | None = None, *,
+                 own_pages: dict[str, str] | None = None) -> str:
     """Publish the declared endpoints and evidence without interpreting them."""
     labels: dict[str, set[str]] = {}
     for field in ("taxa", "participants", "reactions", "gene_clusters"):
@@ -2430,6 +2602,21 @@ def _record_page(record: object, source_path: str | None = None,
             labels.setdefault(node["id"], set()).add(node.get("label") or node["id"])
     nodes = {identifier: next(iter(values)) if len(values) == 1 else identifier
              for identifier, values in labels.items()}
+    record_id = getattr(record, "id", "")
+    # The declared category types a BioCyc or BiGG link; the record itself is a pathway.
+    categories = {record_id: "pathway"}
+    for field, default in (("participants", ""), ("reactions", "molecular_activity")):
+        for node in getattr(record, field, []):
+            categories.setdefault(node["id"], node.get("category") or default)
+
+    def curie_html(identifier: str) -> str:
+        """The identifier as code, linked to where a reader can look it up."""
+        code = f"<code>{html.escape(identifier)}</code>"
+        if identifier != record_id and identifier in (own_pages or {}):
+            return f'<a href="{html.escape(own_pages[identifier])}">{code}</a>'
+        url = available_source_url(_term_url(identifier, categories.get(identifier, "")))
+        return f'<a href="{html.escape(url)}">{code}</a>' if url else code
+
     components = []
     component_anchors: dict[str, str] = {}
     detail_only = set(getattr(record, "detail_only_participant_ids", []))
@@ -2443,7 +2630,7 @@ def _record_page(record: object, source_path: str | None = None,
                      if node["id"] in detail_only else "")
             components.append(
                 f'<tr id="{component_anchor}"><td>{label_html(nodes[node["id"]])}<br>'
-                f"<code>{html.escape(node['id'])}</code></td>"
+                f"{curie_html(node['id'])}</td>"
                 f"<td>{html.escape(kind.replace('_', ' '))}{scope}</td>"
                 f"<td>{html.escape(direction.replace('_', ' '))}</td></tr>"
             )
@@ -2458,15 +2645,15 @@ def _record_page(record: object, source_path: str | None = None,
 
     def endpoint(identifier: str, edge: dict, number: int, role: str) -> str:
         label = nodes.get(identifier, identifier)
-        rendered = (f"{label_html(label)}<br><code>{html.escape(identifier)}</code>"
-                    if label != identifier else f"<code>{html.escape(identifier)}</code>")
+        rendered = (f"{label_html(label)}<br>{curie_html(identifier)}"
+                    if label != identifier else curie_html(identifier))
         for qualifier in edge.get("endpoint_qualifiers", []):
             if qualifier["endpoint"] == role:
                 rendered += (
                     '<div class="endpoint-qualifier" '
                     f'id="mechanism-edge-{number}-qualifier-{role}">'
                     f'<p><strong>{html.escape(qualifier["kind"].replace("_", " "))}:</strong> '
-                    f'{html.escape(qualifier["description"])}</p>'
+                    f'{autolink_html(qualifier["description"])}</p>'
                     '<details><summary>Qualification evidence</summary><ul>'
                     + citations_html(qualifier["evidence"]) + '</ul></details></div>'
                 )
@@ -2484,7 +2671,7 @@ def _record_page(record: object, source_path: str | None = None,
                 support = evidence_html(evidence["reference_id"], evidence["quote"])
             else:
                 support = ("<p><strong>Source assertion:</strong> "
-                           f"{html.escape(_space_source_words(evidence['source_assertion']))}</p>")
+                           f"{autolink_html(_space_source_words(evidence['source_assertion']))}</p>")
             if evidence.get("source_locator"):
                 support += ("<details><summary>Source location</summary><code>"
                             f"{html.escape(evidence['source_locator'])}</code></details>")
@@ -2493,7 +2680,7 @@ def _record_page(record: object, source_path: str | None = None,
 
     rows = []
     for edge_number, edge in enumerate(record.mechanistic_edges, 1):
-        description = html.escape(edge.get("description", ""))
+        description = autolink_html(edge.get("description", ""))
         predicate = html.escape(edge["predicate"])
         if "coefficient" in edge:
             predicate += " × " + html.escape(str(edge["coefficient"]))
@@ -2523,20 +2710,37 @@ def _record_page(record: object, source_path: str | None = None,
                  else '<p>No mechanistic edges recorded.</p>')
     cited = []
     for ref in references:
-        details = " — ".join(label_html(value) for value in (
+        details = " — ".join(rich_text_html(value) for value in (
             _space_source_words(ref.get("title") or ""), ref.get("citation"),
         ) if value)
         identifier = html.escape(ref["id"])
-        source_url = _reference_url(ref["id"], ref.get("url"))
+        stored = _web_url(ref.get("url") or "")
+        retrieved = available_source_url(_reference_url(ref["id"], stored)) if stored else None
+        landing = available_source_url(_term_url(ref["id"], categories.get(ref["id"], "")))
+        source_url = landing or (retrieved if stored else
+                                 available_source_url(_reference_url(ref["id"])))
         if ref.get("source_version"):
-            details += f" (source version: {html.escape(_source_version_text(ref))})"
+            details += f" (source version: {autolink_html(_source_version_text(ref))})"
+        if stored and not retrieved:
+            details += f' · Recorded source (unavailable): <code>{html.escape(stored)}</code>'
+        if landing and retrieved and retrieved != landing:
+            details += f' · <a href="{html.escape(retrieved)}">retrieved source</a>'
         reference = (f'<a href="{html.escape(source_url)}">{identifier}</a>'
                      if source_url else identifier)
         cited.append(f'<li id="{ref_anchors[ref["id"]]}"><code>{reference}</code> {details}</li>')
     reference_section = f"<h2>References</h2><ul>{''.join(cited)}</ul>" if cited else ""
-    provenance = (f'<p><a href="https://github.com/CultureBotAI/PathwayMech/blob/main/'
-                  f'{quote(source_path, safe="/")}">Read the source YAML</a></p>'
-                  if source_path else "")
+    actions = []
+    if source_path:
+        path = quote(source_path, safe="/")
+        actions.append(f'<a href="{GITHUB_BLOB}/{path}">Read the source YAML</a>')
+        actions.append(f'<a href="{GITHUB_REPO}/edit/main/{path}">Edit on GitHub</a>')
+    if record_id:
+        report = urlencode({"title": f"Problem with {record_id}",
+                            "body": f"{SITE_URL}records/{_slug(record_id)}.html"},
+                           quote_via=quote)
+        actions.append(f'<a href="{GITHUB_REPO}/issues/new?{html.escape(report)}">'
+                       "Report a problem with this record</a>")
+    provenance = (f'<p class="record-actions">{" · ".join(actions)}</p>' if actions else "")
     clusters = _gene_clusters(getattr(record, "gene_clusters", []))
     identifier = html.escape(getattr(record, "id", ""))
     if getattr(record, "id", None):
@@ -2556,14 +2760,14 @@ def _record_page(record: object, source_path: str | None = None,
     )
     return _page(
         record.label,
-        f'{top_bar}<p id="pathway-identity"><code>{identifier}</code></p>'
-        + "".join(f"<p>{label_html(paragraph)}</p>"
+        f'{top_bar}<p id="pathway-identity">{curie_html(record_id)}</p>'
+        + "".join(f"<p>{rich_text_html(paragraph)}</p>"
                   for paragraph in re.split(r"\n\s*\n", record.description))
         + f"{record_metadata(record)}{provenance}{graph_html(record, nodes, component_anchors)}"
         f"{details}"
         f"{component_section}<h2 id=\"mechanistic-edges\">Mechanistic edges</h2>"
         f"{edges}{clusters}{reference_section}{history_html(record, sessions or [])}",
-        stylesheet_href="../style.css",
+        stylesheet_href="../style.css", provenance=_record_note(record, sessions or []),
         extra_head=('<link rel="stylesheet" href="../assets/pathway-network.css">\n'
                     '<script src="../assets/pathway-network.js" defer></script>'),
     )
@@ -2608,3 +2812,148 @@ def _gene_clusters(clusters: list[dict[str, object]]) -> str:
             "</li>"
         )
     return f"<h2>Biosynthetic gene clusters</h2><ul>{''.join(rendered)}</ul>"
+
+
+@functools.lru_cache(maxsize=4)
+def _schema_reference(schema_path: str, _digest: str) -> str:
+    """The schema page's content, cached on the schema's bytes (`_digest`)."""
+    from linkml_runtime.utils.schemaview import SchemaView
+
+    view = SchemaView(schema_path)
+    classes = view.all_classes()
+    enums = view.all_enums()
+
+    def ranges(slot: Any) -> str:
+        names = [alt.range for alt in (slot.any_of or slot.exactly_one_of or []) if alt.range]
+        out = []
+        for name in names or [slot.range or view.schema.default_range or "string"]:
+            code = f"<code>{html.escape(name)}</code>"
+            kind = "class" if name in classes else "enum" if name in enums else ""
+            out.append(f'<a href="#{kind}-{html.escape(name)}">{code}</a>' if kind else code)
+        return " or ".join(out)
+
+    def slot_row(owner: str, slot: Any) -> str:
+        name = html.escape(slot.name)
+        note = " (identifier)" if slot.identifier else ""
+        cardinality = ("Required" if slot.required or slot.identifier else "Optional") + (
+            ", multivalued" if slot.multivalued else "")
+        if owner == "EvidenceItem":
+            if slot.name in {"quote", "source_assertion"}:
+                cardinality = "Exactly one of the two"
+            elif slot.name == "source_locator":
+                cardinality = "Required with <code>source_assertion</code>"
+        pattern = (f'<br><span class="schema-pattern">Pattern '
+                   f'<code>{html.escape(slot.pattern)}</code></span>' if slot.pattern else "")
+        return (f'<tr id="class-{html.escape(owner)}-{name}"><th scope="row"><code>{name}</code>'
+                f"{note}</th><td>{ranges(slot)}</td><td>{cardinality}</td>"
+                f"<td>{html.escape(slot.description or '')}{pattern}</td></tr>")
+
+    sections = []
+    for name, element in classes.items():
+        slots = view.class_induced_slots(name)
+        anchor = html.escape(name)
+        table = (f'<div class="table-scroll" role="region" tabindex="0" '
+                 f'aria-label="{anchor} slots"><table><caption>{anchor} slots ({len(slots)})'
+                 '</caption><thead><tr><th scope="col">Slot</th><th scope="col">Range</th>'
+                 '<th scope="col">Cardinality</th><th scope="col">Description</th></tr>'
+                 f"</thead><tbody>{''.join(slot_row(name, slot) for slot in slots)}</tbody>"
+                 "</table></div>" if slots else "<p>This class declares no slots.</p>")
+        parent = (f' <span class="schema-meta">is a <a href="#class-{html.escape(element.is_a)}">'
+                  f"{html.escape(element.is_a)}</a></span>" if element.is_a else "")
+        intro = html.escape(element.description or "")
+        if name == "EvidenceItem":
+            intro += (" " if intro else "") + (
+                "Supply either a <code>quote</code> or a <code>source_assertion</code>, "
+                "never both. A <code>source_assertion</code> also requires a "
+                "<code>source_locator</code>."
+            )
+        sections.append(
+            f'<section class="schema-class" id="class-{anchor}" '
+            f'aria-labelledby="class-{anchor}-heading">'
+            f'<h3 id="class-{anchor}-heading">{anchor}{parent}</h3>'
+            f"<p>{intro}</p>{table}</section>")
+    values = []
+    for name, enum in enums.items():
+        anchor = html.escape(name)
+        entries = []
+        for text, value in (enum.permissible_values or {}).items():
+            meaning = ""
+            if value.meaning:
+                url = _term_url(value.meaning)
+                code = f"<code>{html.escape(value.meaning)}</code>"
+                meaning = f' <a href="{html.escape(url)}">{code}</a>' if url else f" {code}"
+            entries.append(f"<dt><code>{html.escape(text)}</code>{meaning}</dt>"
+                           f"<dd>{html.escape(value.description or 'No description.')}</dd>")
+        values.append(
+            f'<section class="schema-enum" id="enum-{anchor}" '
+            f'aria-labelledby="enum-{anchor}-heading">'
+            f'<h3 id="enum-{anchor}-heading">{anchor}</h3>'
+            f"<p>{html.escape(enum.description or '')}</p>"
+            f'<dl class="schema-values">{"".join(entries)}</dl></section>')
+    source = f"src/pathwaymech/schema/{Path(schema_path).name}"
+    shared = " and ".join(
+        f'<a href="{GITHUB_BLOB}/src/pathwaymech/schema/{name}"><code>{name}</code></a>'
+        for name in ("mech_shared.yaml", "history.yaml"))
+    contents = " · ".join(f'<a href="#class-{html.escape(n)}">{html.escape(n)}</a>'
+                          for n in classes)
+    enum_contents = " · ".join(f'<a href="#enum-{html.escape(n)}">{html.escape(n)}</a>'
+                               for n in enums)
+    return f"""<nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">PathwayMech</a> <span aria-hidden="true">/</span>
+      <span aria-current="page">Schema</span></nav>
+    <p>{html.escape(view.schema.description or "")}</p>
+    <p class="schema-meta">Generated by <code>just render-pages</code> from
+      <a href="{GITHUB_BLOB}/{source}"><code>{source}</code></a>, version
+      {html.escape(str(view.schema.version or "not stated"))}. Each class lists the slots
+      LinkML resolves for it. Descriptions are shown as written, without links: the
+      identifiers in them are format examples. Schema licence:
+      <a href="{GITHUB_BLOB}/LICENSE-CODE">{html.escape(view.schema.license or "BSD-3-Clause")}</a>.
+      The vendored fleet schemas {shared} are published as YAML.</p>
+    <nav class="schema-contents" aria-labelledby="schema-contents-title">
+      <h2 id="schema-contents-title">Contents</h2>
+      <p><strong>Classes:</strong> {contents}</p>
+      <p><strong>Enumerations:</strong> {enum_contents}</p></nav>
+    <section aria-labelledby="schema-classes">
+      <h2 id="schema-classes">Classes ({len(classes)})</h2>{"".join(sections)}</section>
+    <section aria-labelledby="schema-enums">
+      <h2 id="schema-enums">Enumerations ({len(enums)})</h2>{"".join(values)}</section>"""
+
+
+def _schema_page(*, corpus_note: str = "", schema_path: Path = SCHEMA_PATH) -> str:
+    """Readable documentation of the record schema, read from the schema itself.
+
+    Every class with its induced slots and every enumeration with its values,
+    in the schema's own order and with no clock, so an unchanged schema renders
+    the same bytes and the pages/ check covers it.
+    """
+    digest = hashlib.sha256()
+    for source in sorted(schema_path.parent.glob("*.yaml")):
+        digest.update(source.read_bytes())
+    return _page("PathwayMech schema", _schema_reference(str(schema_path), digest.hexdigest()),
+                 provenance=corpus_note)
+
+
+def _not_found_page() -> str:
+    """What GitHub Pages serves, with HTTP 404, at any address the site lacks.
+
+    Written beside the root redirect and copied by the Pages workflow to the
+    artifact root, where GitHub looks for it. It is served at the missing
+    address, at any depth, so every link and asset is site-root-absolute. It
+    states no corpus date or record count, so a curation change never
+    rewrites it.
+    """
+    body = f"""<p>There is no page at this address. Record pages are named after the
+      record's identifier, with <code>:</code> and <code>/</code> replaced by
+      <code>_</code>.</p>
+    <form class="page-search" action="{SITE_PATH}browse.html" method="get" role="search">
+      <label class="visually-hidden" for="not-found-search">Search pathways</label>
+      <input id="not-found-search" name="q" type="search"
+             placeholder="Search pathways, organisms, or IDs...">
+      <button type="submit">Search</button></form>
+    <ul class="not-found-routes">
+      <li><a href="{SITE_PATH}browse.html">Browse all pathway records</a></li>
+      <li><a href="{SITE_PATH}index.html">PathwayMech overview</a></li>
+      <li><a href="{GITHUB_REPO}/issues/new">Report a broken link</a></li>
+    </ul>"""
+    return _page("PathwayMech: page not found", body, f"{SITE_PATH}style.css",
+                 extra_head='<meta name="robots" content="noindex">')

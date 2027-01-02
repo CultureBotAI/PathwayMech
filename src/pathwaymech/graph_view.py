@@ -1,4 +1,4 @@
-"""Build-time pathway diagrams of declared nodes and asserted edges only.
+"""Build-time pathway diagrams of declared nodes and recorded relationships.
 
 The SVG and evidence links work without JavaScript or network dependencies.
 Coordinates are presentation choices, never evidence for ordering or causation.
@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import html
 import json
+import re
 import textwrap
 from bisect import insort
 from collections import defaultdict, deque
@@ -201,7 +202,25 @@ def _route_lanes(edges: list[dict], levels: dict[str, int]) -> dict[int, int]:
     return lanes
 
 
-def _edge_routes(edges: list[dict], positions: dict, heights: dict,
+def _label_lines(label: str) -> list[str]:
+    """Wrap at a space or after a slash or hyphen, keeping separators in the label."""
+    lines = []
+    line = ""
+    for part in re.split(r"(?= )|(?<=[/-])", " ".join(label.split())):
+        if line and len(line + part) > 28:
+            lines.append(line)
+            line = ""
+        line = (line + part).lstrip()
+    return [*lines, line]
+
+
+def _label_width(line: str) -> int:
+    """Allow room for 13 px system text and the inset sides of a protein node."""
+    return 32 + sum(13 if char in "MWmw" or not char.isascii() else
+                    9 if char.islower() else 11 for char in line)
+
+
+def _edge_routes(edges: list[dict], positions: dict, heights: dict, widths: dict,
                  lanes: dict[int, int]) -> list[tuple[str, float, float, float, float]]:
     """Keep arrow geometry separate from movable labels and their attachment points."""
     pairs = defaultdict(int)
@@ -221,7 +240,7 @@ def _edge_routes(edges: list[dict], positions: dict, heights: dict,
         fraction = (number + 1) / (pairs[pair] + 1)
         sy = y1 + 22 + fraction * (heights[subject] - 38)
         ty = y2 + 22 + fraction * (heights[obj] - 38)
-        sx, tx = x1 + _WIDTH, x2
+        sx, tx = x1 + widths[subject], x2
         if index not in lanes:
             bend = (sx + tx) / 2
             path = f"M{sx},{sy} C{bend},{sy} {bend},{ty} {tx},{ty}"
@@ -323,11 +342,19 @@ def display_graph_html(
     uid = "pathway-graph-" + hashlib.sha256(json.dumps(
         [identity, nodes, edges], sort_keys=True, default=str,
     ).encode()).hexdigest()[:16]
-    # Python patch versions differ on spaces before a long word at a full line.
-    wrapped = {
-        key: [line.rstrip(" ") for line in textwrap.wrap(node["label"], 28)] or [key]
-        for key, node in nodes.items()
-    }
+    wrapped = {key: _label_lines(node["label"] or key) for key, node in nodes.items()}
+    # Keep one right edge per column so arrows and their labels share the same gutter.
+    column_widths = dict.fromkeys(levels.values(), _WIDTH)
+    for key, lines in wrapped.items():
+        col = levels[key]
+        column_widths[col] = max(column_widths[col], *map(_label_width, lines))
+    column_x = {}
+    x = _MARGIN
+    for col in sorted(column_widths):
+        column_x[col] = x
+        x += column_widths[col] + _GAP
+    width = x
+    widths = {key: column_widths[col] for key, col in levels.items()}
     heights = {key: max(78, 43 + len(lines) * 17) for key, lines in wrapped.items()}
     # Forward edges fit inside a column gutter; feedback/long edges use compact
     # reserved top lanes. Their labels sit beside the source, not above the graph.
@@ -337,11 +364,10 @@ def display_graph_html(
     positions = {}
     for key in nodes:
         column = levels[key]
-        positions[key] = (_MARGIN + column * (_WIDTH + _GAP), column_bottom[column])
+        positions[key] = (column_x[column], column_bottom[column])
         column_bottom[column] += heights[key] + 66
-    width = int(max(x for x, _ in positions.values()) + _WIDTH + _GAP)
     height = int(max(y + heights[key] for key, (_, y) in positions.items()) + _MARGIN)
-    routes = _edge_routes(edges, positions, heights, lanes)
+    routes = _edge_routes(edges, positions, heights, widths, lanes)
     edge_labels = []
     for edge in edges:
         label = edge["predicate"].replace("_", " ")
@@ -362,7 +388,11 @@ def display_graph_html(
             for (_, y), lines in zip(label_positions, edge_labels, strict=True)
         ) + _LABEL_BELOW + _MARGIN))
     predictions = sum(edge.get("knowledge_level") == "prediction" for edge in edges)
-    edge_type = "directed" if predictions else "asserted directed"
+    all_asserted = bool(edges) and all(
+        edge.get("knowledge_level") == "knowledge_assertion" and not edge.get("assertion_status")
+        for edge in edges
+    )
+    edge_type = "asserted directed" if all_asserted else "directed"
     count = (f'{len(nodes)} node{"" if len(nodes) == 1 else "s"} · '
              f'{len(edges)} {edge_type} edge{"" if len(edges) == 1 else "s"}')
     if predictions:
@@ -478,12 +508,12 @@ def display_graph_html(
                    f'data-kind="{node["kind"]}"{native_attrs} '
                    f'href="#{_escape(target)}" tabindex="0" aria-label="{_escape(node["detail"])}">'
                    f'<title id="{title_id}">{_escape(node["detail"])}</title>'
-                   + _shape(node["kind"], x, y, _WIDTH, heights[key]))
-        out.append(f'<text class="graph-node-type" x="{x + _WIDTH / 2}" y="{y + 19}" '
+                   + _shape(node["kind"], x, y, widths[key], heights[key]))
+        out.append(f'<text class="graph-node-type" x="{x + widths[key] / 2}" y="{y + 19}" '
                    'text-anchor="middle" font-size="10" fill="#475569">'
                    f'{_escape(node["type_label"])}</text>')
         for line, text in enumerate(wrapped[key]):
-            out.append(f'<text class="graph-node-label" x="{x + _WIDTH / 2}" '
+            out.append(f'<text class="graph-node-label" x="{x + widths[key] / 2}" '
                        f'y="{y + 41 + line * 17}" text-anchor="middle" '
                        f'font-size="13" fill="#172033">{_escape(text)}</text>')
         out.append("</a>")

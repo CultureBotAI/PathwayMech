@@ -2033,6 +2033,18 @@ def build_snapshot(manifest: Path, records: Path, cache_dir: Path) -> dict[str, 
         elif entry["kind"] == PATHBANK_CONTEXT_KIND:
             metadata = context_sources[entry_index]
             parsed_terms = context_projections[entry_index].values()
+        elif entry["kind"] == "pathbank-biopax" and "member_root" in entry:
+            # Historical member hashes cover the extracted OWL. Replay only the
+            # primary name, after validating its native identity and attached stubs.
+            root_id = entry["member_root"]
+            if not isinstance(root_id, str) or not metadata.get("sha256_scope"):
+                raise ValueError("PathBank member requires its primary accession and hash scope")
+            parsed_terms = [
+                term for term in pathbank_terms(
+                    ElementTree.parse(path).getroot(), url=entry["url"], archive_root=root_id
+                )
+                if term[0] == "PathBank:" + root_id
+            ]
         elif entry["kind"] == PATHBANK_ARCHIVE_KIND:
             if entry.keys() != {
                 "key",

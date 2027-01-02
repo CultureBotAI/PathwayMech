@@ -141,7 +141,7 @@ def test_every_published_graph_preserves_directed_edges_and_evidence_targets(rec
                     assert any(attrs.get("id") == anchor for _, attrs in parsed.elements)
                 else:
                     assert display_key == edge[role], (name, row_id, role)
-            row = " ".join(parsed.rows[row_id])
+            row = "".join(parsed.rows[row_id])
             for evidence in edge["evidence"]:
                 assert_evidence_in_row(evidence, row, name, row_id)
         ids = [attrs["id"] for _, attrs in parsed.elements if attrs.get("id")]
@@ -163,7 +163,7 @@ def test_every_published_graph_preserves_directed_edges_and_evidence_targets(rec
                 assert native_triple(diagram_edge) == (
                     endpoints[0], edge["predicate"], endpoints[1]
                 ), (name, row_id)
-                row = " ".join(parsed.rows[row_id])
+                row = "".join(parsed.rows[row_id])
                 for evidence in edge["evidence"]:
                     assert_evidence_in_row(evidence, row, name, row_id)
 
