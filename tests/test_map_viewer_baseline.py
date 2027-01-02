@@ -157,3 +157,12 @@ def test_mismatched_sources_fail_before_receipt(site, case):
         path.write_text(json.dumps(data))
     with pytest.raises(ValueError):
         baseline.read_baseline(site, site)
+
+
+def test_unmapped_text_point_with_matching_counts(site):
+    path = site / "corpus_map.json"
+    data = json.loads(path.read_text())
+    data["points"][0][3] = "absent"
+    path.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="Unmapped text record absent"):
+        baseline.read_baseline(site, site)
