@@ -477,28 +477,29 @@ a supported source namespace stops the refresh before replacing the existing
 snapshot; partial results are not published.
 
 For ontology snapshots, supply the independently downloaded, uncompressed OAK
-Semantic SQL databases. The explicit GO IDs retain coverage for that configured
-namespace even when the current corpus has no GO named nodes. Use Bash and
-jq to pass all retained Rhea IDs explicitly. The usual selection check still
-applies to both update manifests. This command writes a candidate in
-scratch space. Other historical IDs outside this selection require their
-own explicit inclusions. Compare all IDs, labels and synonyms before
-replacing a reviewed snapshot.
+Semantic SQL databases. Use Bash and jq to include every ID from the reviewed
+snapshot, including terms that now appear only in references. The builder
+also selects IDs from the current records. Labels and synonyms come from the
+source artifacts. The builder refuses to overwrite a file if it would lose
+any stored ID or cannot read its term list.
 
 ```bash
-rhea_ids=()
+reviewed_ids=()
 while read -r id; do
-  rhea_ids+=(--include-id "$id")
-done < <(jq -r '.ids[]' conf/rhea_identifier_updates.json)
+  reviewed_ids+=(--include-id "$id")
+done < <(jq -r '.terms | keys[]' data/identifier_authorities/ontology.json)
 uv run python scripts/build_ontology_identifier_snapshot.py \
   --source GO=/path/to/go.db --source CHEBI=/path/to/chebi.db \
   --source NCBITaxon=/path/to/ncbitaxon.db --source RHEA=/path/to/rhea.db \
-  --rhea-updates conf/rhea_identifier_updates.json "${rhea_ids[@]}" \
+  --rhea-updates conf/rhea_identifier_updates.json "${reviewed_ids[@]}" \
   --quickgo-updates conf/quickgo_identifier_updates.json --cache-dir /path/to/source-cache \
   --corpus data/pathways \
-  --include-id GO:0008150 --include-id GO:0006096 --include-id GO:0005975 \
   --output .temp/ontology-candidate.json
 ```
+
+Compare the candidate’s IDs, labels and synonyms with the reviewed file
+before replacement. Stop if any ID is missing. A manual copy bypasses the
+builder’s overwrite check.
 
 Review the resulting provenance and label differences, then run
 `just check-identifiers` and `just validate` before committing either refresh.
