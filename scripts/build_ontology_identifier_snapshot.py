@@ -3,17 +3,11 @@
 
 Only the requested identifiers come from the corpus. Labels, exact synonyms,
 release identifiers and licenses are read from the authority's Semantic SQL
-database, or explicitly selected original Rhea RDF with pinned provenance.
+database or pinned Rhea RDF and QuickGO responses.
 Missing identifiers abort the build, rather than seeding
 the snapshot with the labels that it is intended to validate.
 
-Example (replace the database paths with downloaded OAK Semantic SQL releases)::
-
-    uv run python scripts/build_ontology_identifier_snapshot.py \
-        --source GO=/path/to/go.db --source CHEBI=/path/to/chebi.db \
-        --source NCBITaxon=/path/to/ncbitaxon.db --source RHEA=/path/to/rhea.db \
-        --corpus data/pathways --include-id GO:0008150 --include-id GO:0006096 \
-        --include-id GO:0005975 --output data/identifier_authorities/ontology.json
+See docs/IDENTIFIERS.md for the offline replay command and historical IDs.
 
 The recorded SHA-256 identifies the complete uncompressed Semantic SQL database
 bytes, not the OWL/OBO version IRI in ``url`` or a compressed download archive.
@@ -33,6 +27,7 @@ import sqlite3
 import sys
 from pathlib import Path
 from typing import Any
+from urllib.parse import unquote
 from xml.etree import ElementTree
 
 import yaml
@@ -220,9 +215,56 @@ def read_rhea_updates(
     return entry["key"], metadata, terms
 
 
+def read_quickgo_updates(
+    manifest: Path, cache_dir: Path, selected: set[str]
+) -> tuple[dict[str, dict[str, str]], dict[str, dict[str, Any]]]:
+    """Replay individual QuickGO term responses, retaining exact synonyms in issuer order."""
+    entries = json.loads(manifest.read_bytes())
+    if not isinstance(entries, list) or not entries:
+        raise ValueError("QuickGO updates require a nonempty list")
+    sources, terms = {}, {}
+    provenance = {"url", "version", "license", "sha256"}
+    for entry in entries:
+        if (not isinstance(entry, dict) or set(entry) != provenance | {"key", "id", "path"}
+                or not all(isinstance(v, str) and v.strip() for v in entry.values())):
+            raise ValueError("Invalid QuickGO update provenance")
+        identifier, key = entry["id"], entry["key"]
+        url = "https://www.ebi.ac.uk/QuickGO/services/ontology/go/terms/" + identifier
+        if (not re.fullmatch(r"GO:[0-9]{7}", identifier) or identifier not in selected
+                or identifier in terms or key in sources or unquote(entry["url"]) != url):
+            raise ValueError(f"Invalid, duplicate or unselected QuickGO request: {identifier}")
+        relative = Path(entry["path"])
+        if relative.is_absolute() or ".." in relative.parts:
+            raise ValueError("QuickGO updates require a relative cache path")
+        raw = (cache_dir / relative).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != entry["sha256"]:
+            raise ValueError(f"QuickGO response hash mismatch for {identifier}")
+        response = json.loads(raw)
+        results = response.get("results") if isinstance(response, dict) else None
+        if (not isinstance(results, list) or len(results) != 1 or response.get("numberOfHits") != 1
+                or not isinstance(results[0], dict) or results[0].get("id") != identifier
+                or results[0].get("isObsolete") is not False):
+            raise ValueError(f"Expected one current QuickGO result for {identifier}")
+        hit = results[0]
+        synonyms = hit.get("synonyms", [])
+        if (not isinstance(synonyms, list)
+                or not all(isinstance(s, dict) and isinstance(s.get("type"), str)
+                           and isinstance(s.get("name"), str) and s["name"].strip()
+                           for s in synonyms)
+                or not isinstance(hit.get("name"), str) or not hit["name"].strip()):
+            raise ValueError(f"Invalid QuickGO name or synonym for {identifier}")
+        sources[key] = {k: entry[k] for k in provenance}
+        terms[identifier] = {
+            "label": hit["name"], "source": key,
+            "synonyms": [s["name"] for s in synonyms if s["type"] == "exact"],
+        }
+    return sources, terms
+
+
 def build_snapshot(
     sources: dict[str, Path], corpus: Path, include_ids: list[str], output: Path,
     rhea_manifest: Path | None = None, cache_dir: Path | None = None,
+    quickgo_manifest: Path | None = None,
 ) -> int:
     paths = sorted(path for path in corpus.rglob("*.yaml") if path.is_file())
     if not paths:
@@ -248,7 +290,15 @@ def build_snapshot(
             raise ValueError("Rhea updates require --cache-dir")
         key, metadata, updates = read_rhea_updates(rhea_manifest, cache_dir, selected)
         snapshot["sources"][key] = metadata
-        snapshot["terms"].update(updates)
+    if quickgo_manifest is not None:
+        if cache_dir is None:
+            raise ValueError("QuickGO updates require --cache-dir")
+        go_sources, go_terms = read_quickgo_updates(quickgo_manifest, cache_dir, selected)
+        if snapshot["sources"].keys() & go_sources.keys():
+            raise ValueError("Duplicate authority source key in QuickGO updates")
+        snapshot["sources"].update(go_sources)
+        updates.update(go_terms)
+    snapshot["terms"].update(updates)
     missing = []
     for prefix, path in sorted(sources.items()):
         identifiers = sorted(identifier for identifier in selected
@@ -293,7 +343,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--rhea-updates", type=Path,
                         help="Explicit current-Rhea RDF manifest; never reads labels from records")
-    parser.add_argument("--cache-dir", type=Path, help="Root for Rhea manifest artifact paths")
+    parser.add_argument("--quickgo-updates", type=Path, help="Pinned QuickGO response manifest")
+    parser.add_argument("--cache-dir", type=Path, help="Root for update manifest artifact paths")
     args = parser.parse_args(argv)
     sources = {}
     for argument in args.source:
@@ -302,10 +353,10 @@ def main(argv: list[str] | None = None) -> int:
             parser.error("each --source must be a unique PREFIX=SQLITE pair")
         sources[prefix] = Path(filename)
     try:
-        if args.cache_dir is not None and args.rhea_updates is None:
-            parser.error("--cache-dir requires --rhea-updates")
+        if args.cache_dir is not None and not (args.rhea_updates or args.quickgo_updates):
+            parser.error("--cache-dir requires --rhea-updates or --quickgo-updates")
         return build_snapshot(sources, args.corpus, args.include_id, args.output,
-                              args.rhea_updates, args.cache_dir)
+                              args.rhea_updates, args.cache_dir, args.quickgo_updates)
     except (
         OSError, ValueError, EOFError, ElementTree.ParseError, sqlite3.Error, yaml.YAMLError
     ) as error:

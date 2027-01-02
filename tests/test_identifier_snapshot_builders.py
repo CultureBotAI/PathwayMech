@@ -137,13 +137,55 @@ def test_rhea_refresh_list_covers_new_snapshot_terms() -> None:
     assert updates["key"] in snapshot["sources"]
     cited = {i for i, term in snapshot["terms"].items() if term["source"] == updates["key"]}
 
-    # #1039: freeze main's omissions by identity. Fixes can shrink this set
-    # without allowing a different term to take a repaired term's place.
-    fixture = root / "tests/fixtures/rhea/omissions-6543e49622.txt"
-    baseline = set(fixture.read_text(encoding="utf-8").splitlines())
-    assert len(baseline) == 329
-    missing = cited.difference(updates["ids"])
-    assert not (missing - baseline), sorted(missing - baseline)
+    assert set(updates["ids"]) == cited
+    assert len(updates["ids"]) == len(cited)
+
+
+def test_quickgo_manifest_covers_the_saved_responses() -> None:
+    root = Path(__file__).resolve().parents[1]
+    entries = json.loads((root / "conf/quickgo_identifier_updates.json").read_bytes())
+    snapshot = json.loads((root / "data/identifier_authorities/ontology.json").read_bytes())
+    assert {e["id"] for e in entries} == {"GO:0005476", "GO:0032153"}
+    for entry in entries:
+        key = snapshot["terms"][entry["id"]]["source"]
+        assert entry["key"] == key
+        assert {k: entry[k] for k in snapshot["sources"][key]} == snapshot["sources"][key]
+
+
+@pytest.mark.parametrize("defect", [None, "hash", "id", "obsolete", "ambiguous", "unselected"])
+def test_quickgo_replay_uses_only_the_pinned_live_term(tmp_path, authority, defect):
+    corpus = tmp_path / "corpus"
+    write_record(corpus, "record.yaml", "GO:0008150", "invented label")
+    item = {
+        "id": "GO:0006096" if defect in {"id", "unselected"} else "GO:0008150",
+        "name": "issuer name", "isObsolete": defect == "obsolete",
+        "synonyms": [{"type": "exact", "name": "second"}, {"type": "related", "name": "ignore"},
+                     {"type": "exact", "name": "first"}],
+    }
+    results = [item, item] if defect == "ambiguous" else [item]
+    raw = json.dumps({"numberOfHits": len(results), "results": results}).encode()
+    (tmp_path / "go.json").write_bytes(raw)
+    identifier = "GO:0006096" if defect == "unselected" else "GO:0008150"
+    entry = {
+        "id": identifier, "key": "quickgo-example", "path": "go.json",
+        "url": f"https://www.ebi.ac.uk/QuickGO/services/ontology/go/terms/{identifier}",
+        "version": "example", "license": "CC-BY-4.0",
+        "sha256": "0" * 64 if defect == "hash" else hashlib.sha256(raw).hexdigest(),
+    }
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(json.dumps([entry]))
+    output = tmp_path / "snapshot.json"
+    status = main([
+        "--source", f"GO={authority}", "--corpus", str(corpus), "--output", str(output),
+        "--quickgo-updates", str(manifest), "--cache-dir", str(tmp_path),
+    ])
+    if defect:
+        assert status == 1 and not output.exists()
+    else:
+        assert status == 0
+        assert json.loads(output.read_bytes())["terms"]["GO:0008150"] == {
+            "label": "issuer name", "synonyms": ["second", "first"], "source": "quickgo-example",
+        }
 
 
 @pytest.mark.parametrize("defect", [None, "hash", "missing", "duplicate", "accession",
