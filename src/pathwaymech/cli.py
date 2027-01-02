@@ -11,7 +11,7 @@ import sys
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
-from urllib.parse import quote, urlsplit
+from urllib.parse import quote, urlencode, urlsplit
 from xml.etree import ElementTree
 
 import yaml
@@ -78,6 +78,13 @@ from pathwaymech.wikipathways import (
 from pathwaymech.yaml_io import load_pathway_records, pathway_files
 
 ROOT = Path(__file__).resolve().parents[2]
+GITHUB_REPO = "https://github.com/CultureBotAI/PathwayMech"
+GITHUB_BLOB = f"{GITHUB_REPO}/blob/main"
+# Where GitHub Pages serves pages/: site-root-absolute, for the not-found page,
+# which is served at whatever address was missing; and as a URL, for links
+# that leave the site, such as an issue naming a record page.
+SITE_PATH = "/PathwayMech/pages/"
+SITE_URL = f"https://culturebotai.github.io{SITE_PATH}"
 
 
 def validate_main() -> int:
@@ -2534,9 +2541,19 @@ def _record_page(record: object, source_path: str | None = None,
                      if source_url else identifier)
         cited.append(f'<li id="{ref_anchors[ref["id"]]}"><code>{reference}</code> {details}</li>')
     reference_section = f"<h2>References</h2><ul>{''.join(cited)}</ul>" if cited else ""
-    provenance = (f'<p><a href="https://github.com/CultureBotAI/PathwayMech/blob/main/'
-                  f'{quote(source_path, safe="/")}">Read the source YAML</a></p>'
-                  if source_path else "")
+    record_id = getattr(record, "id", "")
+    actions = []
+    if source_path:
+        path = quote(source_path, safe="/")
+        actions.append(f'<a href="{GITHUB_BLOB}/{path}">Read the source YAML</a>')
+        actions.append(f'<a href="{GITHUB_REPO}/edit/main/{path}">Edit on GitHub</a>')
+    if record_id:
+        report = urlencode({"title": f"Problem with {record_id}",
+                            "body": f"{SITE_URL}records/{_slug(record_id)}.html"},
+                           quote_via=quote)
+        actions.append(f'<a href="{GITHUB_REPO}/issues/new?{html.escape(report)}">'
+                       "Report a problem with this record</a>")
+    provenance = (f'<p class="record-actions">{" · ".join(actions)}</p>' if actions else "")
     clusters = _gene_clusters(getattr(record, "gene_clusters", []))
     identifier = html.escape(getattr(record, "id", ""))
     if getattr(record, "id", None):
