@@ -323,7 +323,11 @@ def display_graph_html(
     uid = "pathway-graph-" + hashlib.sha256(json.dumps(
         [identity, nodes, edges], sort_keys=True, default=str,
     ).encode()).hexdigest()[:16]
-    wrapped = {key: textwrap.wrap(node["label"], 28) or [key] for key, node in nodes.items()}
+    # Python patch versions differ on spaces before a long word at a full line.
+    wrapped = {
+        key: [line.rstrip(" ") for line in textwrap.wrap(node["label"], 28)] or [key]
+        for key, node in nodes.items()
+    }
     heights = {key: max(78, 43 + len(lines) * 17) for key, lines in wrapped.items()}
     # Forward edges fit inside a column gutter; feedback/long edges use compact
     # reserved top lanes. Their labels sit beside the source, not above the graph.
