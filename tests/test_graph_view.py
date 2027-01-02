@@ -97,17 +97,31 @@ def test_declared_types_directions_edges_ids_and_evidence_are_preserved():
     assert item == before
 
 
-def test_full_node_label_line_before_a_long_word_has_no_trailing_space():
-    # The separator fills column 28 before the next word has to split.
-    label = "a" * 27 + " " + "b" * 31
+@pytest.mark.parametrize(("label", "expected"), [
+    ("a" * 27 + " " + "b" * 31, ["a" * 27, "b" * 31]),
+    ("a" * 23 + "/beta-gamma", ["a" * 23 + "/", "beta-gamma"]),
+    ("x" * 25 + "-ethyl", ["x" * 25 + "-", "ethyl"]),
+    ("ethanolaminephosphotransferase activity", ["ethanolaminephosphotransferase", "activity"]),
+])
+def test_node_label_wraps_at_word_boundaries(label, expected):
     item = record(
         participants=[{"id": "a", "label": label}, {"id": "b", "label": "Target"}],
         mechanistic_edges=[edge("a", "b")],
     )
-    node = diagram(item).find('.//s:a[@data-node-id="a"]', NS)
+    root = diagram(item)
+    node, target = elements(root, "graph-node")
     assert node.attrib["data-node-label"] == label
-    lines = node.findall('s:text[@class="graph-node-label"]', NS)
-    assert [line.text for line in lines] == ["a" * 27, "b" * 28, "bbb"]
+    assert [line.text for line in node.findall('s:text[@class="graph-node-label"]', NS)] == expected
+    source_box = node.find("s:rect", NS)
+    right = float(source_box.attrib["x"]) + float(source_box.attrib["width"])
+    if max(map(len, expected)) > 28:
+        assert float(source_box.attrib["width"]) > 236
+    left = float(target.find("s:rect", NS).attrib["x"])
+    path = elements(root, "graph-edge")[0].find("s:path", NS).attrib["d"]
+    assert float(path[1:].split(",", 1)[0]) == right
+    assert float(path.split()[-1].split(",")[0]) == left
+    assert left - right == 212
+    assert_separate_label_boxes(root)
 
 
 def test_empty_cluster_has_no_invented_network_and_taxa_only_appear_when_asserted():
