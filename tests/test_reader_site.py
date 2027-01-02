@@ -10,9 +10,9 @@ import pytest
 import yaml
 
 import pathwaymech.cli as cli
-from pathwaymech.cli import render_site, SITE_URL, _record_page, _reference_url, _term_url
-from pathwaymech.site_display import autolink_html, corpus_as_of, rich_text_html
+from pathwaymech.cli import SITE_URL, _record_page, _reference_url, _term_url, render_site
 from pathwaymech.schema import PathwayRecord
+from pathwaymech.site_display import autolink_html, corpus_as_of, rich_text_html
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -225,19 +225,6 @@ def test_citations_link_in_every_part_of_a_record_page():
     assert hrefs(locator) == []
 
 
-def test_a_map_link_to_a_page_no_record_renders_fails_the_render(monkeypatch):
-    real = cli._load_or_fallback_corpus_map
-
-    def stale(records, root):
-        payload = real(records, root)
-        payload["points"] = [{"id": "missing", "url": "records/not-a-record.html"}]
-        return payload
-
-    monkeypatch.setattr(cli, "_load_or_fallback_corpus_map", stale)
-    with pytest.raises(cli.SiteError, match="records/not-a-record.html"):
-        cli.render_site([record()])
-
-
 def test_unplotted_records_remain_reachable_by_their_rendered_id():
     files = cli.render_site([record(), record(id="RHEA:12345", label="Unplotted")])
     page = cli._map_page({"points": []}, "No coordinates", [record(id="RHEA:12345")])
@@ -293,7 +280,8 @@ def test_native_pages_share_one_early_theme_preference():
     for name, page in files.items():
         if name.endswith(".html"):
             prefix = "../" if name.startswith("records/") else ""
-            assert f'<script src="{prefix}assets/theme.js"></script>' in between(page, "<head>", "</head>")
+            head = between(page, "<head>", "</head>")
+            assert f'<script src="{prefix}assets/theme.js"></script>' in head
             assert "mech-theme" not in page
     assert "mech-theme" not in files["assets/pathway-network.js"]
 
@@ -488,3 +476,32 @@ def test_the_render_writes_the_root_not_found_page_and_the_check_guards_it(tmp_p
     assert "404.html: not what the renderer writes" in capsys.readouterr().err
     (site / "404.html").unlink()
     assert cli.render_pages_main(["--check"], root=site) == 1
+
+
+def test_a_map_link_to_a_page_no_record_renders_fails_the_render(monkeypatch):
+    real = cli._load_or_fallback_corpus_map
+
+    def stale(records, root):
+        payload = real(records, root)
+        payload["points"] = [{"id": "missing", "url": "records/not-a-record.html"}]
+        return payload
+
+    monkeypatch.setattr(cli, "_load_or_fallback_corpus_map", stale)
+    with pytest.raises(cli.SiteError, match="records/not-a-record.html"):
+        render_site([record()])
+
+
+def test_the_narrow_layout_keeps_a_wide_table_inside_its_scrolling_region():
+    """At 390 px a bare `1fr` column grew to fit the open protein table, so the
+    page scrolled sideways and the table's own region never did."""
+    css = (ROOT / "pages/style.css").read_text()
+    narrow = between(css, "@media (max-width: 860px) {", "\n}\n")
+    rule = between(narrow, ".browse-layout {", "}")
+    assert "grid-template-columns: minmax(0, 1fr);" in rule
+
+
+def test_readable_identifiers_keep_whole_words_when_linked():
+    css = (ROOT / "pages/style.css").read_text()
+    selectors = ('main code a[href]', 'main a[href]:has(> code)', 'main a[href^="https://doi.org/"]')
+    for selector in selectors:
+        assert "overflow-wrap: normal" in between(css, selector, "}")

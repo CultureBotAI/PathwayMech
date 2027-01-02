@@ -383,7 +383,9 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
             raise SiteError(f"an embedding map links pages/{url}, which no record renders")
     map_description = _text_map_description(text_map, len(records))
     files["map.html"] = _map_page(text_map, map_description, records, provenance=note)
-    files["sequence-map.html"] = _sequence_map_page(records, root=root, payload=sequence_map, provenance=note)
+    files["sequence-map.html"] = _sequence_map_page(
+        records, root=root, payload=sequence_map, provenance=note,
+    )
     exports = render_kgx(records)
     fingerprint = hashlib.sha256("".join(exports.values()).encode()).hexdigest()
     for name, text in exports.items():
@@ -423,7 +425,8 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
     return files
 
 
-def _home_page(records: list, map_description: str, version: str = "", *, provenance: str = "") -> str:
+def _home_page(records: list, map_description: str, version: str = "",
+               *, provenance: str = "") -> str:
     """Describe the same published records that populate the pathway browser."""
     metrics = [
         (len(records), "Pathway records"),
@@ -1292,7 +1295,8 @@ def _browse_controls(
     content_counts: dict[str, dict[str, int]],
 ) -> str:
     kind_opts = "".join(
-        f'<option value="{html.escape(k, quote=True)}">{html.escape(k.replace("-", " "))} ({kinds[k]:,})</option>'
+        f'<option value="{html.escape(k, quote=True)}">'
+        f'{html.escape(k.replace("-", " "))} ({kinds[k]:,})</option>'
         for k in sorted(kinds)
     )
     taxon_opts = "".join(
@@ -1791,7 +1795,8 @@ def _map_table(prefix: str, caption: str) -> str:
         </details>"""
 
 
-def _map_page(payload: dict, description: str, records: tuple | list = (), *, provenance: str = "") -> str:
+def _map_page(payload: dict, description: str, records: tuple | list = (),
+              *, provenance: str = "") -> str:
     points = payload.get("points", [])
     plotted = {point["id"] for point in points}
     missing = sorted((record for record in records if record.id not in plotted),
@@ -1799,7 +1804,8 @@ def _map_page(payload: dict, description: str, records: tuple | list = (), *, pr
     links = "".join(f'<li><a href="records/{_slug(r.id)}.html">{label_html(r.label)}</a> '
                     f'<code>{html.escape(r.id)}</code></li>' for r in missing)
     coverage = (f'<details id="unplotted"><summary>{len(missing)} catalogue records '
-                f'without text-map coordinates</summary><ul>{links}</ul></details>' if links else "")
+                f'without text-map coordinates</summary><ul>{links}</ul></details>'
+                if links else "")
     types = sorted({str(p.get("pathway_type", "pathway")) for p in points})
     taxon_counts: dict[str, int] = {}
     for p in points:
@@ -2586,7 +2592,8 @@ def _term_url(identifier: str, category: str = "") -> str | None:
 
 
 def _record_page(record: object, source_path: str | None = None,
-                 sessions: list[dict] | None = None, *, own_pages: dict[str, str] | None = None) -> str:
+                 sessions: list[dict] | None = None, *,
+                 own_pages: dict[str, str] | None = None) -> str:
     """Publish the declared endpoints and evidence without interpreting them."""
     labels: dict[str, set[str]] = {}
     for field in ("taxa", "participants", "reactions", "gene_clusters"):
