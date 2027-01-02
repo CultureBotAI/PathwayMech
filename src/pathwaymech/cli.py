@@ -59,6 +59,9 @@ from pathwaymech.site_display import (
     record_kind,
     record_metadata,
 )
+from pathwaymech.site_display import (
+    space_source_words as _space_source_words,
+)
 from pathwaymech.sources import (
     SourceInventoryError,
     load_source_inventory,
@@ -239,7 +242,7 @@ def _content_vector(content: dict[str, str]) -> str:
 
 
 def _record_facets(record: object) -> tuple[str, list[str], list[str]]:
-    kind = record_kind(record)
+    kind = (getattr(record, "pathway_type", None) or "").strip() or "Not recorded"
     taxa = sorted({
         (taxon.get("label") or taxon["id"]).strip()
         for taxon in getattr(record, "taxa", [])
@@ -1355,7 +1358,8 @@ document.addEventListener('DOMContentLoaded', function () {{
       }}
     }} catch (e) {{}}
     themeBtn.addEventListener('click', function () {{
-      const cur = document.documentElement.getAttribute('data-theme');
+      const cur = document.documentElement.getAttribute('data-theme') ||
+        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       const next = cur === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
       try {{ localStorage.setItem('mech-theme', next); }} catch (e) {{}}
@@ -1440,7 +1444,11 @@ document.addEventListener('DOMContentLoaded', function () {{
   function restore() {{
     const params = new URLSearchParams(window.location.search);
     query.value = params.get('q') || '';
-    if (typeFilter) typeFilter.value = params.get('type') || '';
+    if (typeFilter) {{
+      typeFilter.value = params.get('type') || '';
+      // Old bookmarks stored an edge count instead of a pathway type.
+      if (typeFilter.selectedIndex < 0) typeFilter.value = '';
+    }}
     if (taxonFilter) taxonFilter.value = params.get('taxon') || '';
     const present = new Set(params.getAll('has'));
     const missing = new Set(params.getAll('missing'));
@@ -1797,7 +1805,8 @@ aria-label="Pathways on the text map"></canvas>
           }}
         }} catch (e) {{}}
         themeBtn.addEventListener('click', function () {{
-          const cur = document.documentElement.getAttribute('data-theme');
+          const cur = document.documentElement.getAttribute('data-theme') ||
+            (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
           const next = cur === 'dark' ? 'light' : 'dark';
           document.documentElement.setAttribute('data-theme', next);
           try {{ localStorage.setItem('mech-theme', next); }} catch (e) {{}}
@@ -2112,7 +2121,8 @@ aria-label="2D ESM-2 sequence embedding scatter plot"></canvas>
           }}
         }} catch (e) {{}}
         themeBtn.addEventListener('click', function () {{
-          const cur = document.documentElement.getAttribute('data-theme');
+          const cur = document.documentElement.getAttribute('data-theme') ||
+            (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
           const next = cur === 'dark' ? 'light' : 'dark';
           document.documentElement.setAttribute('data-theme', next);
           try {{ localStorage.setItem('mech-theme', next); }} catch (e) {{}}
@@ -2347,9 +2357,50 @@ aria-label="2D ESM-2 sequence embedding scatter plot"></canvas>
     return _page("PathwayMech sequence embedding map (ESM-2 pLM)", body)
 
 
-def _reference_url(identifier: str) -> str | None:
-    """Resolve only citation namespaces with a known public source route."""
+_UNIPROT_AUDIT_LABELS = {
+    "entryVersion": "entry version",
+    "sequenceVersion": "sequence version",
+    "firstPublicDate": "first public",
+    "lastAnnotationUpdateDate": "last annotation update",
+    "lastSequenceUpdateDate": "last sequence update",
+}
+
+
+def _source_version_text(ref: dict) -> str:
+    text = ref["source_version"]
+    prefix, marker, encoded = text.partition("entryAudit ")
+    if ref["id"].startswith("UniProtKB:") and marker:
+        encoded = encoded.lstrip()
+        try:
+            audit, end = json.JSONDecoder().raw_decode(encoded)
+        except ValueError:
+            return text
+        # Preserve unfamiliar audit shapes verbatim so new fields cannot silently disappear.
+        if (isinstance(audit, dict) and audit and audit.keys() <= _UNIPROT_AUDIT_LABELS.keys()
+                and all(isinstance(value, (str, int)) for value in audit.values())):
+            fields = [f"{label} {audit[key]}" for key, label in _UNIPROT_AUDIT_LABELS.items()
+                      if key in audit]
+            return (_space_source_words(prefix) + ", ".join(fields)
+                    + _space_source_words(encoded[end:]))
+        return text
+    return _space_source_words(text)
+
+
+def _reference_url(identifier: str, url: str | None = None) -> str | None:
+    """Resolve citation links while preserving valid explicit source routes."""
     prefix, _, local_id = identifier.partition(":")
+    if url:
+        if (prefix == "PathBank" and re.fullmatch(r"SMP[0-9]+", local_id)
+                and url == f"https://pathbank.org/pathways/{local_id}"):
+            return f"https://pathbank.org/view/{local_id}"
+        # The cited GO snapshot has no public archive at that date. Link the term.
+        if (re.fullmatch(r"GO:[0-9]{7}", identifier) and url ==
+                "http://purl.obolibrary.org/obo/go/releases/2026-07-26/extensions/go-plus.ofn"):
+            return f"https://www.ebi.ac.uk/QuickGO/term/{identifier}"
+        ecocyc_query = "https://bf2i-artsymbiocyc.insa-lyon.fr/getxml?id=ECOLI:"
+        if prefix == "EcoCyc" and "+" in local_id and url == ecocyc_query + local_id:
+            return ecocyc_query + quote(local_id, safe="")
+        return url
     if prefix == "PMID" and re.fullmatch(r"[0-9]+", local_id):
         return f"https://pubmed.ncbi.nlm.nih.gov/{local_id}/"
     if prefix == "DOI" and re.fullmatch(r"10\.[^/\s]+/.*\S.*", local_id):
@@ -2434,7 +2485,7 @@ def _record_page(record: object, source_path: str | None = None,
                 support = evidence_html(evidence["reference_id"], evidence["quote"])
             else:
                 support = ("<p><strong>Source assertion:</strong> "
-                           f"{html.escape(evidence['source_assertion'])}</p>")
+                           f"{html.escape(_space_source_words(evidence['source_assertion']))}</p>")
             if evidence.get("source_locator"):
                 support += ("<details><summary>Source location</summary><code>"
                             f"{html.escape(evidence['source_locator'])}</code></details>")
@@ -2473,12 +2524,13 @@ def _record_page(record: object, source_path: str | None = None,
                  else '<p>No mechanistic edges recorded.</p>')
     cited = []
     for ref in references:
-        details = " — ".join(label_html(ref[field])
-                             for field in ("title", "citation") if ref.get(field))
+        details = " — ".join(label_html(value) for value in (
+            _space_source_words(ref.get("title") or ""), ref.get("citation"),
+        ) if value)
         identifier = html.escape(ref["id"])
-        source_url = ref.get("url") or _reference_url(ref["id"])
+        source_url = _reference_url(ref["id"], ref.get("url"))
         if ref.get("source_version"):
-            details += f" (source version: {html.escape(ref['source_version'])})"
+            details += f" (source version: {html.escape(_source_version_text(ref))})"
         reference = (f'<a href="{html.escape(source_url)}">{identifier}</a>'
                      if source_url else identifier)
         cited.append(f'<li id="{ref_anchors[ref["id"]]}"><code>{reference}</code> {details}</li>')

@@ -5,6 +5,7 @@ from copy import deepcopy
 import pytest
 from lxml import html
 
+from pathwaymech import cli
 from pathwaymech.cli import _record_page
 from pathwaymech.kgx import kgx_edges, kgx_nodes, write_kgx
 from pathwaymech.schema import ValidationError, validate_record
@@ -30,6 +31,27 @@ def record():
         }],
         "references": [{"id": "gomodel:test", "title": "Source model"}],
     }
+
+
+@pytest.mark.parametrize("predicate", ["occurs_in", ["occurs_in"], {"name": "occurs_in"}])
+def test_native_cli_indexes_invalid_predicate(record, predicate, tmp_path, monkeypatch, capsys):
+    edges = record["mechanistic_edges"]
+    edges.append(dict(edges[0], id="e2", predicate=predicate))
+    directory = tmp_path / "data" / "pathways"
+    directory.mkdir(parents=True)
+    (directory / "fixture.yaml").write_text(json.dumps(record), encoding="utf-8")
+    monkeypatch.setattr(cli, "ROOT", tmp_path)
+
+    status = cli.validate_main()
+    output = capsys.readouterr()
+    if isinstance(predicate, str):
+        assert status == 0
+        assert "validated 1 pathway records" in output.out
+        assert output.err == ""
+    else:
+        assert status == 1
+        assert output.out == ""
+        assert output.err.strip() == "mechanistic_edges[1].predicate must be a string"
 
 
 @pytest.fixture(scope="module")

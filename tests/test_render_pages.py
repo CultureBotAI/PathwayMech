@@ -288,6 +288,22 @@ def test_a_file_that_is_neither_rendered_nor_hand_kept_fails_the_check(
     assert f"pages/{stray}: neither rendered from a record nor hand-kept" in capsys.readouterr().err
 
 
+def test_browse_classes_are_independent_of_edge_counts(site: Path) -> None:
+    # Copy the same record twice so only the type and identifier differ.
+    for code, kind in (("A", "biosynthesis"), ("B", "degradation")):
+        _record_with_id(site, f"WikiPathways:WP{code}", f"zz-{code}.yaml", pathway_type=kind)
+    assert render_pages_main([], root=site) == 0
+    page = (site / "pages/browse.html").read_text()
+    choices = page.split('<select id="pathway-type">')[1].split("</select>")[0]
+    count = len(yaml.safe_load((site / "data/pathways/zz-A.yaml").read_text())["mechanistic_edges"])
+    for code, kind in (("A", "biosynthesis"), ("B", "degradation")):
+        assert f'<option value="{kind}">{kind}</option>' in choices
+        assert f'data-id="WikiPathways:WP{code}" data-edges="{count}" data-type="{kind}"' in page
+        assert f"WikiPathways:WP{code} — {count} mechanistic edges" in page
+    assert "mechanistic edges" not in choices
+    assert _record_facets(SimpleNamespace())[0] == "Not recorded"
+
+
 def test_a_missing_hand_kept_file_fails_the_check(site: Path, capsys) -> None:
     (site / "pages" / "style.css").unlink()
     assert render_pages_main(["--check"], root=site) == 1
