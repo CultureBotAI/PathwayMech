@@ -1,4 +1,4 @@
-"""Build-time pathway diagrams of declared nodes and asserted edges only.
+"""Build-time pathway diagrams of declared nodes and recorded relationships.
 
 The SVG and evidence links work without JavaScript or network dependencies.
 Coordinates are presentation choices, never evidence for ordering or causation.
@@ -388,7 +388,11 @@ def display_graph_html(
             for (_, y), lines in zip(label_positions, edge_labels, strict=True)
         ) + _LABEL_BELOW + _MARGIN))
     predictions = sum(edge.get("knowledge_level") == "prediction" for edge in edges)
-    edge_type = "directed" if predictions else "asserted directed"
+    all_asserted = bool(edges) and all(
+        edge.get("knowledge_level") == "knowledge_assertion" and not edge.get("assertion_status")
+        for edge in edges
+    )
+    edge_type = "asserted directed" if all_asserted else "directed"
     count = (f'{len(nodes)} node{"" if len(nodes) == 1 else "s"} · '
              f'{len(edges)} {edge_type} edge{"" if len(edges) == 1 else "s"}')
     if predictions:

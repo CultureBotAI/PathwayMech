@@ -241,7 +241,7 @@ def test_deterministic_markup_progressive_controls_and_plain_text_picker():
     assert '<option value="a">A2 — a</option>' in first
     assert 'id="graph-native-size"' in first
     assert 'id="graph-viewport" tabindex="0"' in first
-    assert "1 node · 1 asserted directed edge" in first
+    assert "1 node · 1 directed edge" in first
     assert "<script" not in first
     other = record(id="other:pathway", participants=item.participants,
                    mechanistic_edges=item.mechanistic_edges)
@@ -253,16 +253,33 @@ def test_deterministic_markup_progressive_controls_and_plain_text_picker():
 
 @pytest.mark.parametrize(("levels", "expected"), [
     (["knowledge_assertion"], "1 node · 1 asserted directed edge"),
+    (["knowledge_assertion", None], "1 node · 2 directed edges"),
     (["prediction"], "1 node · 1 directed edge · 1 prediction"),
     (["knowledge_assertion", "prediction"], "1 node · 2 directed edges · 1 prediction"),
     (["prediction", "prediction"], "1 node · 2 directed edges · 2 predictions"),
 ])
 def test_prediction_counts_in_visible_and_accessible_graph_captions(levels, expected):
-    edges = [{**edge("a", "a"), "knowledge_level": level} for level in levels]
+    edges = [{**edge("a", "a"), "knowledge_level": level} if level else edge("a", "a")
+             for level in levels]
     rendered = graph_html(record(participants=[{"id": "a", "label": "A"}],
                                  mechanistic_edges=edges), {}, {})
     assert f'aria-live="polite">{expected}</p>' in rendered
     assert f'>{expected}. Every arrow' in rendered
+
+
+@pytest.mark.parametrize("statuses", [
+    ["supported"], ["inferred"], ["proposed"],
+    ["supported", "inferred", "proposed", "inferred", "inferred", "proposed", "proposed"],
+])
+def test_mechanism_status_is_not_a_knowledge_assertion(statuses):
+    edges = [{**edge("a", "a"), "assertion_status": status} for status in statuses]
+    rendered = graph_html(record(participants=[{"id": "a", "label": "A"}],
+                                 mechanistic_edges=edges), {}, {})
+    count = f'1 node · {len(edges)} directed edge{"" if len(edges) == 1 else "s"}'
+    assert f'aria-live="polite">{count}</p>' in rendered
+    assert f'>{count}. Every arrow' in rendered
+    for status in set(statuses):
+        assert rendered.count(f">{status}</text>") == statuses.count(status)
 
 
 def test_identifier_prefix_does_not_infer_a_category_or_silently_override_roles():
