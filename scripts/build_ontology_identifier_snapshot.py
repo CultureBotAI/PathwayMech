@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Extract a compact identifier authority from independently acquired OAK databases.
 
-Only the requested identifiers come from the corpus. Labels, exact synonyms,
+The corpus and explicit selections supply only identifiers. Labels, exact synonyms,
 release identifiers and licenses are read from the authority's Semantic SQL
 database or pinned Rhea RDF and QuickGO responses.
 Missing identifiers abort the build, rather than seeding
@@ -329,6 +329,15 @@ def build_snapshot(
             print(f"UNRESOLVED\t{identifier}", file=sys.stderr)
         print("Snapshot not written: resolve missing authority identifiers first.", file=sys.stderr)
         return 1
+    if output.exists():
+        previous = json.loads(output.read_bytes())
+        if not isinstance(previous, dict) or not isinstance(previous.get("terms"), dict):
+            raise ValueError(f"Cannot check existing term IDs in {output}")
+        omitted = previous["terms"].keys() - snapshot["terms"].keys()
+        if omitted:
+            raise ValueError(
+                f"{output} would lose {len(omitted)} term(s) including {min(omitted)}"
+            )
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(snapshot, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(f"Wrote {len(snapshot['terms'])} authority terms to {output}")

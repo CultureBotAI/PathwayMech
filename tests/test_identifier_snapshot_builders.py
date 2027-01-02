@@ -79,6 +79,33 @@ def test_nested_snapshot_uses_authority_not_corpus_labels(
     }
 
 
+def test_refresh_preserves_existing_ids(tmp_path, authority, capsys):
+    corpus = tmp_path / "corpus"
+    output = tmp_path / "snapshot.json"
+    write_record(corpus, "record.yaml", "GO:0008150", "biological_process")
+    assert build(authority, corpus, output) == 0
+    original = output.read_bytes()
+
+    # The same number of selected terms can still lose a reviewed identifier.
+    write_record(corpus, "record.yaml", "GO:0006096", "glycolytic process")
+    assert build(authority, corpus, output) == 1
+    assert "GO:0008150" in capsys.readouterr().err
+    assert output.read_bytes() == original
+
+    write_record(corpus, "other.yaml", "GO:0008150", "biological_process")
+    assert build(authority, corpus, output) == 0
+    assert set(json.loads(output.read_bytes())["terms"]) == {"GO:0008150", "GO:0006096"}
+
+
+def test_refresh_refuses_unreadable_term_list(tmp_path, authority):
+    corpus = tmp_path / "corpus"
+    write_record(corpus, "record.yaml", "GO:0008150", "biological_process")
+    output = tmp_path / "snapshot.json"
+    output.write_text('{"terms": []}')
+    assert build(authority, corpus, output) == 1
+    assert output.read_text() == '{"terms": []}'
+
+
 def test_unresolved_identifier_does_not_publish_or_replace_snapshot(
     tmp_path: Path, authority: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
@@ -230,7 +257,8 @@ def test_rhea_correction_uses_original_rdf_and_fails_closed(
         "ids": ["RHEA:99999" if defect == "unselected" else "RHEA:27983"],
     }))
     output = tmp_path / "snapshot.json"
-    output.write_text("previous reviewed snapshot\n")
+    assert build(authority, corpus, output) == 0
+    original = output.read_bytes()
     result = main([
         "--source", f"GO={authority}", "--source", f"RHEA={authority}",
         "--corpus", str(corpus), "--output", str(output),
@@ -238,7 +266,7 @@ def test_rhea_correction_uses_original_rdf_and_fails_closed(
     ])
     if defect:
         assert result == 1
-        assert output.read_text() == "previous reviewed snapshot\n"
+        assert output.read_bytes() == original
     else:
         assert result == 0
         snapshot = json.loads(output.read_text())
