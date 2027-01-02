@@ -34,7 +34,8 @@ an updated adapter before publication.
 
 To compare a staged release with the migration baseline, supply the saved JSON
 receipt in this checkout. To verify compatibility with the shared reader,
-supply a CLAW checkout containing the saved-coordinate interface from #1449.
+set `CLAW_CHECKOUT` to the path of a CLAW checkout containing the saved-coordinate
+interface from #1449 and the pinned viewer revision used below.
 Both checks run offline. Configure the eventual viewer's catalogue root to the
 PathwayMech `pages/` directory so relative record links resolve as they do in
 the native maps. The Node check verifies the shipped SHA-256 before loading the
@@ -46,35 +47,40 @@ uv run --locked python3 scripts/adhoc/check_staged_map_baseline.py --bundle .tem
 node scripts/adhoc/check_staged_map_reader.mjs .temp/map-stage-50559c47 "$CLAW_CHECKOUT"
 ```
 
-To exercise the staged reader at the PathwayMech project path, run the browser
-check with Chrome and Python Playwright installed. Use the `pages/` directory
-from the same native release as the catalogue. The check opens both independent
-sets and the centroid view, follows a secondary pathway link, checks its record
-identifier, checks the focused secondary destination after Back, and opens the
-saved bookmark in a fresh browser context. Use a shared viewer build that implements
-return focus for linked records. The check covers
-desktop and mobile layout across all views, including the expanded destination
-list. A 390-pixel forced-colors run also verifies keyboard focus and visible
-destination links. The local preview serves the native record assets and verifies the viewer
-and coordinate files before launching Chrome.
-
-```sh
-python3 scripts/adhoc/check_staged_map_browser.py --bundle .temp/map-stage-50559c47 \
-  --pages pages --claw "$CLAW_CHECKOUT"
-```
-
 ## Preview the original entry URLs
 
-The optional route preview builds a local copy of the committed Pages tree.
+Build the route preview before running the browser check. The preview
+includes the Pages tree from the same release as the coordinate bundle.
 It loads the two shared reader files from the CLAW Git commit pinned in
 `pathwaymech.staged_map_routes.VIEWER_REVISION` and verifies their release
-checksums. The same command still writes the standalone coordinate bundle.
-Use a new output directory for each run.
+checksums. Use a new output directory for each run.
 
 ```sh
 uv run --locked pathwaymech-stage-saved-maps \
   --revision 50559c477d1b0e26b5b4de515d8b6ab29dda5e77 \
   --preview-with-claw "$CLAW_CHECKOUT" --out .temp/pathway-route-preview
+```
+
+Run the browser check with Chrome and Python Playwright installed. Use the
+preview’s `PathwayMech/pages` directory so its catalogue matches the staged
+release. The check verifies the viewer and coordinate files before launching
+Chrome and serving the native record assets locally.
+
+The check opens both sets and the centroid view, follows a secondary pathway
+link, verifies its record ID and checks focus after Back. It also opens the
+saved bookmark in a fresh browser context. Use a shared viewer build that
+restores focus to linked records. The check covers desktop and mobile layouts
+with the destination list expanded. A 390-pixel forced-colors run also checks
+keyboard focus and visible destination links.
+
+```sh
+python3 scripts/adhoc/check_staged_map_browser.py --bundle .temp/map-stage-50559c47 \
+  --pages .temp/pathway-route-preview/PathwayMech/pages --claw "$CLAW_CHECKOUT"
+```
+
+To explore the preview yourself, start a local server in another terminal.
+
+```sh
 python3 -m http.server 8080 --bind 127.0.0.1 --directory .temp/pathway-route-preview
 ```
 
