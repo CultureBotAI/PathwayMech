@@ -9,8 +9,9 @@ The text and protein maps use separate PaCMAP projections. The text map shows
 Its second view places 216 pathways in that same protein coordinate system. Each
 pathway sits at the mean of its plotted member positions, using Python's
 round-to-nearest, ties-to-even rule at four decimal places. The legacy canvas
-uses normalized coordinates from zero to one on both axes. The geometry hash
-treats equal numeric literals, including signed zero, as the same position.
+uses normalized coordinates from zero to one on both axes. The geometry and
+point metadata hashes treat equal coordinates, including signed zero, as
+the same position. The source hashes still identify the exact input bytes.
 Of the 994 proteins, 142 link to more than one catalogue record. Keep
 both their primary destination and the ordered list of all their destinations.
 The counts describe plotted points. The eligible and fully embedded totals

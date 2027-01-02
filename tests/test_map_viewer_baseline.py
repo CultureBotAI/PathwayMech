@@ -65,7 +65,7 @@ def site(tmp_path, monkeypatch):
         **fields,
         "count": 1,
         "points": [
-            {"id": "A", "x": 0, "y": 1, "label": "A", "url": urls[0], "pathway_type": "group"}
+            {"id": "A", "x": 0.0, "y": 1.0, "label": "A", "url": urls[0], "pathway_type": "group"}
         ],
     }
     sequence = {
@@ -119,6 +119,18 @@ def site(tmp_path, monkeypatch):
         )
     )
     return tmp_path
+
+
+def test_receipt_normalizes_coordinates_in_both_fingerprints(site):
+    original = baseline.read_baseline(site, site)
+    page = site / "map.html"
+    for x in (0, -0.0):
+        text = json.loads(baseline.PublishedPage(page.read_text()).payloads["corpus-map-data"])
+        text["points"][0].update(x=x, y=1)
+        page.write_text(payload("corpus-map-data", text))
+        changed = baseline.read_baseline(site, site)
+        assert changed["source_html_sha256"] != original["source_html_sha256"]
+        assert changed["text"] == original["text"]
 
 
 def test_published_geometry_and_membership_require_independent_receipt(site):

@@ -97,6 +97,14 @@ def coordinates(x, y):
     return [0.0 if axis == 0 else float(axis) for axis in (x, y)]
 
 
+def metadata_fingerprint(rows):
+    normalized = []
+    for row in rows:
+        x, y = coordinates(row["x"], row["y"])
+        normalized.append({**row, "x": x, "y": y})
+    return fingerprint(normalized)
+
+
 def point(point_id, xy, primary, destinations):
     return [point_id, xy, primary, destinations]
 
@@ -309,14 +317,14 @@ def read_baseline(pages, embeddings):
             **text_result,
             "model": raw_text["model"],
             "projection": raw_text["method"],
-            "served_point_metadata_sha256": fingerprint(text["points"]),
+            "served_point_metadata_sha256": metadata_fingerprint(text["points"]),
             "source_sha256": hashlib.sha256(text_path.read_bytes()).hexdigest(),
         },
         "proteins": {
             **protein_result,
             "model": raw_seq["model"],
             "projection": raw_seq["method"],
-            "served_point_metadata_sha256": fingerprint(seq["proteins"]),
+            "served_point_metadata_sha256": metadata_fingerprint(seq["proteins"]),
             "source_sha256": hashlib.sha256(seq_path.read_bytes()).hexdigest(),
             "points_with_multiple_destinations": sum(len(row[3]) > 1 for row in proteins),
         },
@@ -324,7 +332,7 @@ def read_baseline(pages, embeddings):
             **centroid_result,
             "parent": "proteins",
             "coordinate_decimals": 4,
-            "served_point_metadata_sha256": fingerprint(seq["pathways"]),
+            "served_point_metadata_sha256": metadata_fingerprint(seq["pathways"]),
             "aggregation": "arithmetic mean of member projected positions",
         },
     }
