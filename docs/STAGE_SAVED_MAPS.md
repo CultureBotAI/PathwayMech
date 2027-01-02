@@ -38,7 +38,7 @@ supply a CLAW checkout containing the saved-coordinate interface from #1449.
 Both checks run offline. Configure the eventual viewer's catalogue root to the
 PathwayMech `pages/` directory so relative record links resolve as they do in
 the native maps. The Node check verifies the shipped SHA-256 before loading the
-current self-contained browser module. [Baseline receipt](https://github.com/CultureBotAI/PathwayMech/blob/243631bf126c75c1ee8c7253d8fe8acc9e239548/reports/map-viewer-baseline.json) · [Reader contract](https://github.com/CultureBotAI/culturebotai-claw/blob/124edbb27304679080b3161b56c16294eb547b1c/docs/guides/SHARED_MAP_VIEWER.md)
+current self-contained browser module. [Baseline receipt in #906](https://github.com/CultureBotAI/PathwayMech/pull/906/files) · [Reader contract](https://github.com/CultureBotAI/culturebotai-claw/blob/main/docs/guides/SHARED_MAP_VIEWER.md)
 
 ```sh
 uv run --locked python3 scripts/adhoc/check_staged_map_baseline.py --bundle .temp/map-stage-50559c47 \
@@ -192,6 +192,13 @@ uv run --locked pathwaymech-package-pages --out .temp/map-rehearsal/shared/Pathw
   --shared-with-claw "$CLAW_CHECKOUT"
 ```
 
+The packaging command counts all files and sums their uncompressed sizes in
+the final site directory before releasing it for upload. The shared command
+above measured 359 files and 174,540,390 bytes on 2027-01-01, including the
+root redirect and generated assets. Adding 25% and rounding up to the next
+10 files and 10 million bytes gives limits of 450 files and 220,000,000 bytes.
+Exceeding either limit stops packaging. Both workflows log usage and limits.
+
 Both packages should use the same PathwayMech commit. Pass `--revision` to
 package a particular commit. Each site goes in a new directory. Serve either
 `native/` or `shared/` as the HTTP root, then open `/PathwayMech/`. The
@@ -221,6 +228,44 @@ from the Pages publishing workflow. Keep the native site-freshness check and
 the successful-main-build guard. Rebuild from the current PathwayMech commit
 so later catalogue edits are retained. Check both public map URLs and the
 saved protein bookmark against the resulting native package.
+
+## Reproduce the historical native maps
+
+The migration receipt describes the native pages published on 12 December 2026.
+For today's deployment, use [Verify the published shared maps](#verify-the-published-shared-maps).
+Those routes load an external index. The historical checks read point data
+embedded in the HTML.
+
+Set `PATHWAY_BASELINE_CHECKOUT` to a checkout containing the verifier and
+receipt from [PathwayMech #906](https://github.com/CultureBotAI/PathwayMech/pull/906).
+Both checkouts need the historical revision below. The verifier looks up Git blobs
+in its own checkout. From the root of this repository, extract the inputs from
+main history and compare the receipt offline.
+
+```bash
+set -euo pipefail
+baseline_rev=782f2dba25c9cace9a32858a11e023d041ca4d90
+mkdir -p .temp
+archive=$(mktemp -d .temp/native-map-baseline.XXXXXX)
+git archive "$baseline_rev" pages/index.html pages/browse.html pages/map.html \
+  pages/sequence-map.html pages/records pages/style.css pages/assets \
+  data/embeddings/corpus_map.json data/embeddings/sequence_map.json | tar -x -C "$archive"
+python3 "$PATHWAY_BASELINE_CHECKOUT/scripts/adhoc/check_map_viewer_baseline.py" \
+  --pages "$archive/pages" --embeddings "$archive/data/embeddings" > "$archive/receipt.json"
+diff -u "$PATHWAY_BASELINE_CHECKOUT/reports/map-viewer-baseline.json" "$archive/receipt.json"
+```
+
+The receipt uses the catalogue, both maps, their 330 record destinations and
+both embedding files. The browser checks also navigate from the native home
+page and use the original stylesheet and record assets. Serve the extracted
+site with `python3 -m http.server 8000 --bind 127.0.0.1 --directory "$archive"`.
+In a second shell, with Chrome and Python Playwright installed, run the text and
+sequence checks against that archive.
+
+```sh
+python3 scripts/adhoc/check_text_map_coverage.py http://127.0.0.1:8000/pages/
+python3 "$PATHWAY_BASELINE_CHECKOUT/scripts/adhoc/check_sequence_map_views.py" http://127.0.0.1:8000/pages/
+```
 
 ## Verify the published shared maps
 

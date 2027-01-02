@@ -11,7 +11,7 @@ import re
 import subprocess
 from pathlib import Path
 
-from pathwaymech.saved_maps import MapPayload
+from pathwaymech.saved_maps import MapPayload, native_dimension
 
 
 def digest(data):
@@ -27,6 +27,11 @@ def fingerprint(value):
 def same(actual, expected, description):
     if actual != expected:
         raise ValueError(f"{description} differs: got {actual!r}, expected {expected!r}")
+
+
+def check_fingerprint(expected, description, *representations):
+    if not any(fingerprint(rows) == expected for rows in representations):
+        raise ValueError(f"{description} differs from receipt")
 
 
 def check_coverage(entry, asset, kind, count, catalogue_count):
@@ -90,7 +95,8 @@ def compare(bundle, baseline, repo):
     same(fingerprint(routes), baseline["catalogue"]["record_routes_sha256"], "Catalogue routes")
 
     def check_rows(kind, rows, original):
-        geometry, metadata = [], []
+        geometry, original_geometry = [], []
+        metadata, normalized_rows = [], []
         for p, source_row in zip(rows, original, strict=True):
             if p["metadata"].keys() & {
                 "id",
@@ -103,12 +109,16 @@ def compare(bundle, baseline, repo):
                 "proteins",
             }:
                 raise ValueError("Reserved point metadata field")
+            # Numeric equality is exact. JSON spelling only matters to legacy digests.
+            xy = [p["x"], p["y"]]
+            original_xy = [source_row["x"], source_row["y"]]
+            if any(type(v) not in (float, int) or not 0 <= v <= 1 for v in xy + original_xy):
+                raise ValueError(f"Invalid {kind} coordinate")
+            same(xy, original_xy, kind + " Git point coordinates")
             native = {
                 **p["metadata"],
                 "id": p["id"],
                 "label": p["label"],
-                "x": p["x"],
-                "y": p["y"],
                 "url": p["page"],
             }
             destinations = [p["page"]]
@@ -118,8 +128,11 @@ def compare(bundle, baseline, repo):
                 native["pathway_labels"] = [link["label"] for link in p["links"]]
             elif kind == "pathway_centroids":
                 destinations = native["proteins"] = p["members"]
-            geometry.append([p["id"], [p["x"], p["y"]], p["page"], destinations])
+            coordinates = [0.0 if v == 0 else float(v) for v in xy]
+            geometry.append([p["id"], coordinates, p["page"], destinations])
+            original_geometry.append([p["id"], original_xy, p["page"], destinations])
             metadata.append(native)
+            normalized_rows.append({**native, "x": coordinates[0], "y": coordinates[1]})
             components = [
                 *(source_row.get("taxa") or []),
                 *(source_row.get("proteins") or []),
@@ -130,13 +143,22 @@ def compare(bundle, baseline, repo):
                 dict.fromkeys(t for t in components if isinstance(t, str) and t.strip())
             )
             same(p["search_terms"], expected_terms, kind + " search terms")
-        same(fingerprint(metadata), fingerprint(original), kind + " Git point metadata")
+        original_metadata = [
+            {k: v for k, v in row.items() if k not in {"x", "y"}} for row in original
+        ]
+        same(fingerprint(metadata), fingerprint(original_metadata), kind + " Git point metadata")
         same(len(rows), baseline[kind]["count"], kind + " count")
-        same(fingerprint(geometry), baseline[kind]["ordered_points_sha256"], kind + " geometry")
-        same(
-            fingerprint(metadata),
+        check_fingerprint(
+            baseline[kind]["ordered_points_sha256"], kind + " geometry", geometry, original_geometry
+        )
+        # Older metadata receipts included both coordinates. Retain their native
+        # and float spellings only at this boundary, after checking every other field.
+        check_fingerprint(
             baseline[kind]["served_point_metadata_sha256"],
             kind + " metadata",
+            metadata,
+            original,
+            normalized_rows,
         )
 
     same(index["default_set"], "pathway-text", "Default set")
@@ -156,11 +178,20 @@ def compare(bundle, baseline, repo):
         same(asset["source"]["path"], source_path, name + " coordinate path")
         same(asset["source"]["sha256"], digest(inputs[source_path]), name + " Git coordinates")
         raw = json.loads(inputs[source_path])
+        page, element = (
+            ("pages/map.html", "corpus-map-data")
+            if kind == "text"
+            else ("pages/sequence-map.html", "seq-map-data")
+        )
+        native = MapPayload(inputs[page], element).read()
+        dimension = native_dimension(raw, native, name)
         encoder = {
             "model": raw["model"],
-            **{k: raw[k] for k in ("dim", "pooling", "max_length") if raw.get(k) is not None},
+            **({"dim": dimension} if dimension is not None else {}),
+            **{k: raw[k] for k in ("pooling", "max_length") if raw.get(k) is not None},
         }
-        same(asset["encoder"], encoder, name + " Git encoder")
+        # JSON types matter here. Python considers True, 1 and 1.0 equal.
+        same(fingerprint(asset["encoder"]), fingerprint(encoder), name + " Git encoder")
         projection = {"implementation": raw["method"]}
         if "distance" in raw:
             projection["distance"] = raw["distance"]
@@ -174,12 +205,6 @@ def compare(bundle, baseline, repo):
         same(asset["source"]["revision"], catalogue["revision"], name + " release")
         same(asset["encoder"]["model"], baseline[kind]["model"], name + " model")
         same(asset["projection"]["implementation"], baseline[kind]["projection"], name + " method")
-        page, element = (
-            ("pages/map.html", "corpus-map-data")
-            if kind == "text"
-            else ("pages/sequence-map.html", "seq-map-data")
-        )
-        native = MapPayload(inputs[page], element).read()
         check_rows(kind, asset["points"], native["points" if kind == "text" else "proteins"])
         if kind == "proteins":
             multi = sum(len(p["links"]) > 1 for p in asset["points"])

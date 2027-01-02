@@ -8,6 +8,16 @@ import hashlib
 import json
 
 
+def verify_scalar_matches(fields, cases):
+    """A sampled value must match somewhere, even if one native view has no hits."""
+    for name, sample in fields.items():
+        if sample["populated"]:
+            query = sample["query"]
+            assert any(
+                case["constraints"] == {"q": query} and case["count"] > 0 for case in cases
+            ), f"No native matches for {name} query {query!r}"
+
+
 def verify_points(canonical_entry, canonical, routed_entry, routed):
     for name in ("id", "path"):
         if canonical_entry[name] != routed_entry[name]:
