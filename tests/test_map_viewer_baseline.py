@@ -143,6 +143,26 @@ def test_receipt_checks_dimension_against_source(site, route, tag):
         baseline.read_baseline(site, site)
 
 
+@pytest.mark.parametrize(
+    "route, tag, dim",
+    [
+        ("map.html", "corpus-map-data", 37),
+        ("sequence-map.html", "seq-map-data", 37),
+        ("sequence-map.html", "seq-map-data", None),
+        ("sequence-map.html", "seq-map-data", 1280.0),
+    ],
+)
+def test_public_dimension_matches_receipt(site, route, tag, dim):
+    receipt = baseline.read_baseline(site, site)
+    documents = {name: (site / name).read_text() for name in baseline.PAGE_NAMES}
+    baseline.compare_published(documents, receipt)
+    body = json.loads(baseline.PublishedPage(documents[route]).payloads[tag])
+    body["dim"] = dim
+    documents[route] = payload(tag, body)
+    with pytest.raises(ValueError, match="dimension"):
+        baseline.compare_published(documents, receipt)
+
+
 def test_receipt_normalizes_coordinates_in_both_fingerprints(site):
     original = baseline.read_baseline(site, site)
     page = site / "map.html"

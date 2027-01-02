@@ -180,6 +180,11 @@ def compare_published(documents, receipt):
             f"Published {layer} metadata differs from receipt",
         )
     for layer, payload in (("text", text), ("proteins", seq)):
+        dimension = payload.get("dim")
+        require(
+            (dimension is None or type(dimension) is int) and dimension == receipt[layer]["dim"],
+            f"Published {layer} dimension differs from receipt",
+        )
         require(
             (payload["model"], payload["method"])
             == (receipt[layer]["model"], receipt[layer]["projection"]),
