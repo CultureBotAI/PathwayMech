@@ -8,6 +8,7 @@ import pytest
 
 import pathwaymech.cli as cli
 from pathwaymech.cli import SITE_URL, _record_page, _reference_url, _term_url
+from pathwaymech.site_display import autolink_html, rich_text_html
 from pathwaymech.schema import PathwayRecord
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -123,3 +124,99 @@ def test_citation_routes_keep_their_contract():
         "https://metacyc.org/META/NEW-IMAGE?type=PATHWAY&object=PWY-6543")
     assert _reference_url("EcoCyc:CPLX0-226") == "https://ecocyc.org/gene?id=CPLX0-226"
     assert _reference_url("FOO:1") is None
+
+
+def test_references_open_the_sources_page_and_keep_the_retrieved_file():
+    page = _record_page(record(references=[
+        {"id": "UniProtKB:P00001", "title": "Protein",
+         "url": "https://rest.uniprot.org/uniprotkb/P00001.json"},
+        {"id": "PMID:42", "title": "Paper", "url": "https://pubmed.ncbi.nlm.nih.gov/42/"},
+        {"id": "MetaCyc:ENZRXN-1", "title": "Undeclared frame",
+         "url": "https://websvc.biocyc.org/getxml?META:ENZRXN-1"},
+    ]))
+    references = between(page, "<h2>References</h2>", "</ul>")
+    first = between(references, '<li id="reference-1">', "</li>")
+    assert hrefs(first) == ["https://www.uniprot.org/uniprotkb/P00001/entry",
+                            "https://rest.uniprot.org/uniprotkb/P00001.json"]
+    assert "retrieved source" in first
+    second = between(references, '<li id="reference-2">', "</li>")
+    assert hrefs(second) == ["https://pubmed.ncbi.nlm.nih.gov/42/"]
+    third = between(references, '<li id="reference-3">', "</li>")
+    assert hrefs(third) == ["https://websvc.biocyc.org/getxml?META:ENZRXN-1"]
+
+
+@pytest.mark.parametrize("text, links", [
+    ("with ECO:0000269 PMID:11697907.", [("https://pubmed.ncbi.nlm.nih.gov/11697907/",
+                                          "PMID:11697907")]),
+    ("see doi:10.1038/nrmicro.2016.94).", [("https://doi.org/10.1038/nrmicro.2016.94",
+                                            "doi:10.1038/nrmicro.2016.94")]),
+    ("(10.1016/0005-2744(70)90044-4)", [("https://doi.org/10.1016/0005-2744%2870%2990044-4",
+                                         "10.1016/0005-2744(70)90044-4")]),
+    ("full text PMC94635.html", [("https://pmc.ncbi.nlm.nih.gov/articles/PMC94635/",
+                                  "PMC94635")]),
+    ("at https://example.org/a?b=1&c=2, then", [("https://example.org/a?b=1&amp;c=2",
+                                                 "https://example.org/a?b=1&amp;c=2")]),
+    ("javascript:alert(1) and PMID:x", []),
+    ("https://user:secret@example.org/x", []),
+    # Markup around a citation ends the token instead of joining it (TraitMech #2022).
+    ("[10.1038/x](https://doi.org/10.1038/x)", [
+        ("https://doi.org/10.1038/x", "10.1038/x"),
+        ("https://doi.org/10.1038/x", "https://doi.org/10.1038/x")]),
+    ("**10.1099/y**", [("https://doi.org/10.1099/y", "10.1099/y")]),
+    ("`10.1146/z`", [("https://doi.org/10.1146/z", "10.1146/z")]),
+    ("see **https://example.org/b**; and https://example.org/c:", [
+        ("https://example.org/b", "https://example.org/b"),
+        ("https://example.org/c", "https://example.org/c")]),
+    ("(https://example.org/a)-(https://example.org/b)", [
+        ("https://example.org/a", "https://example.org/a"),
+        ("https://example.org/b", "https://example.org/b")]),
+    ("rdf:about='http://rdf.rhea-db.org/20374'", [
+        ("http://rdf.rhea-db.org/20374", "http://rdf.rhea-db.org/20374")]),
+    ('https://example.org/"><script>x</script>', [("https://example.org/", "https://example.org/")]),
+])
+def test_autolink_links_only_citation_tokens_and_keeps_the_text(text, links):
+    rendered = autolink_html(text)
+    assert re.findall(r'<a href="([^"]*)">([^<]*)</a>', rendered) == links
+    assert "<script>" not in rendered
+    assert re.sub(r"<[^>]+>", "", rendered).replace("&amp;", "&").replace(
+        "&lt;", "<").replace("&gt;", ">").replace("&quot;", '"').replace("&#x27;", "'") == text
+
+
+def test_scientific_formatting_survives_beside_a_linked_citation():
+    assert rich_text_html("H<sup>+</sup> efflux (PMID:7)") == (
+        'H<sup>+</sup> efflux (<a href="https://pubmed.ncbi.nlm.nih.gov/7/">PMID:7</a>)')
+
+
+def test_citations_link_in_every_part_of_a_record_page():
+    page = _record_page(record(
+        description="Described in PMID:101.",
+        participants=[{"id": "UniProtKB:P00001", "label": "protein", "category": "protein"}],
+        reactions=[{"id": "RHEA:1", "label": "reaction"}],
+        mechanistic_edges=[{
+            "id": "edge-1", "subject": "RHEA:1", "predicate": "has_participant",
+            "object": "UniProtKB:P00001", "description": "Edge note PMID:102.",
+            "endpoint_qualifiers": [{"endpoint": "object", "kind": "construct",
+                                     "description": "Construct from PMID:103.",
+                                     "evidence": [{"reference_id": "PMID:1", "quote": "q"}]}],
+            "evidence": [{"reference_id": "PMID:1",
+                          "source_assertion": "Asserted with ECO:0000269 PMID:104.",
+                          "source_locator": "PMID:999 locator stays code"}]}],
+        references=[{"id": "PMID:1", "title": "Title citing doi:10.1000/xyz",
+                     "source_version": "DOI 10.1000/abc; retrieved"}],
+        curation_history=[{"timestamp": "2026-10-01T00:00:00Z", "changes": "Fixed per PMID:105"}],
+    ))
+    expected = {
+        between(page, "<main", "<dl>"): "https://pubmed.ncbi.nlm.nih.gov/101/",
+        between(page, "<p>Edge note", "</p>"): "https://pubmed.ncbi.nlm.nih.gov/102/",
+        between(page, '<div class="endpoint-qualifier"', "</p>"):
+            "https://pubmed.ncbi.nlm.nih.gov/103/",
+        between(page, "<strong>Source assertion:</strong>", "</p>"):
+            "https://pubmed.ncbi.nlm.nih.gov/104/",
+        between(page, '<li id="reference-1">', "</li>"): "https://doi.org/10.1000/xyz",
+        between(page, 'id="history-title"', "</section>"): "https://pubmed.ncbi.nlm.nih.gov/105/",
+    }
+    for section, url in expected.items():
+        assert url in hrefs(section), section[:60]
+    assert "https://doi.org/10.1000/abc" in hrefs(between(page, '<li id="reference-1">', "</li>"))
+    locator = between(page, "<summary>Source location</summary>", "</details>")
+    assert hrefs(locator) == []

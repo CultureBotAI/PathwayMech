@@ -51,6 +51,8 @@ from pathwaymech.rhea import load_rhea_tsv, rhea_seed_rows
 from pathwaymech.schema import ValidationError, validate_record
 from pathwaymech.seed_subsystems import load_seed_subsystem_bundle, seed_subsystem_rows
 from pathwaymech.site_display import (
+    _web_url,
+    autolink_html,
     evidence_html,
     history_html,
     label_html,
@@ -58,6 +60,7 @@ from pathwaymech.site_display import (
     plain_label,
     record_kind,
     record_metadata,
+    rich_text_html,
 )
 from pathwaymech.site_display import (
     space_source_words as _space_source_words,
@@ -2554,7 +2557,7 @@ def _record_page(record: object, source_path: str | None = None,
                     '<div class="endpoint-qualifier" '
                     f'id="mechanism-edge-{number}-qualifier-{role}">'
                     f'<p><strong>{html.escape(qualifier["kind"].replace("_", " "))}:</strong> '
-                    f'{html.escape(qualifier["description"])}</p>'
+                    f'{autolink_html(qualifier["description"])}</p>'
                     '<details><summary>Qualification evidence</summary><ul>'
                     + citations_html(qualifier["evidence"]) + '</ul></details></div>'
                 )
@@ -2572,7 +2575,7 @@ def _record_page(record: object, source_path: str | None = None,
                 support = evidence_html(evidence["reference_id"], evidence["quote"])
             else:
                 support = ("<p><strong>Source assertion:</strong> "
-                           f"{html.escape(_space_source_words(evidence['source_assertion']))}</p>")
+                           f"{autolink_html(_space_source_words(evidence['source_assertion']))}</p>")
             if evidence.get("source_locator"):
                 support += ("<details><summary>Source location</summary><code>"
                             f"{html.escape(evidence['source_locator'])}</code></details>")
@@ -2581,7 +2584,7 @@ def _record_page(record: object, source_path: str | None = None,
 
     rows = []
     for edge_number, edge in enumerate(record.mechanistic_edges, 1):
-        description = html.escape(edge.get("description", ""))
+        description = autolink_html(edge.get("description", ""))
         predicate = html.escape(edge["predicate"])
         if "coefficient" in edge:
             predicate += " × " + html.escape(str(edge["coefficient"]))
@@ -2611,13 +2614,18 @@ def _record_page(record: object, source_path: str | None = None,
                  else '<p>No mechanistic edges recorded.</p>')
     cited = []
     for ref in references:
-        details = " — ".join(label_html(value) for value in (
+        details = " — ".join(rich_text_html(value) for value in (
             _space_source_words(ref.get("title") or ""), ref.get("citation"),
         ) if value)
         identifier = html.escape(ref["id"])
-        source_url = _reference_url(ref["id"], ref.get("url"))
+        retrieved = _web_url(ref.get("url") or "")
+        retrieved = _reference_url(ref["id"], retrieved) if retrieved else None
+        landing = _term_url(ref["id"], categories.get(ref["id"], ""))
+        source_url = landing or retrieved or _reference_url(ref["id"])
         if ref.get("source_version"):
-            details += f" (source version: {html.escape(_source_version_text(ref))})"
+            details += f" (source version: {autolink_html(_source_version_text(ref))})"
+        if landing and retrieved and retrieved != landing:
+            details += f' · <a href="{html.escape(retrieved)}">retrieved source</a>'
         reference = (f'<a href="{html.escape(source_url)}">{identifier}</a>'
                      if source_url else identifier)
         cited.append(f'<li id="{ref_anchors[ref["id"]]}"><code>{reference}</code> {details}</li>')
@@ -2654,7 +2662,7 @@ def _record_page(record: object, source_path: str | None = None,
     return _page(
         record.label,
         f'{top_bar}<p id="pathway-identity">{curie_html(record_id)}</p>'
-        + "".join(f"<p>{label_html(paragraph)}</p>"
+        + "".join(f"<p>{rich_text_html(paragraph)}</p>"
                   for paragraph in re.split(r"\n\s*\n", record.description))
         + f"{record_metadata(record)}{provenance}{graph_html(record, nodes, component_anchors)}"
         f"{details}"

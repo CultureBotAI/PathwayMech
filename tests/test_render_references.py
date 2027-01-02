@@ -40,7 +40,9 @@ def test_reference_link_resolves_the_cited_identity(identifier, url, expected):
         reference["url"] = url
     original = dict(reference)
     page = reference_page(reference)
-    assert f'<a href="{html.escape(expected)}">{identifier}</a>' in page
+    references = fromstring(page).xpath('//li[@id="reference-1"]')[0]
+    links = {link.text: link.get("href") for link in references.iter("a")}
+    assert expected in (links[identifier], links.get("retrieved source"))
     assert "(source version: original version)" in page
     assert reference == original
 
@@ -49,7 +51,7 @@ def test_source_words_in_urls_and_identifiers_keep_their_spelling():
     version = ("source https://example.org/MetaCyc22.5; Archive:x/PGDB27.0; "
                "Rhea25152; RHEA17739; ChEBI58671")
     reference = {"id": "PMID:123", "source_version": version}
-    assert version in reference_page(reference)
+    assert version in fromstring(reference_page(reference)).text_content()
 
 
 def test_joined_doi_label_preserves_entire_identifier():
@@ -57,7 +59,7 @@ def test_joined_doi_label_preserves_entire_identifier():
     version = f"DOI{doi}; compared to {doi}; retrieved2026-10-12"
     reference = {"id": "PMID:123", "source_version": version}
     expected = f"DOI {doi}; compared to {doi}; retrieved 2026-10-12"
-    assert expected in reference_page(reference)
+    assert expected in fromstring(reference_page(reference)).text_content()
     assert reference["source_version"] == version
 
 
@@ -79,7 +81,7 @@ def test_source_words_are_spaced_without_editing_verbatim_evidence_or_ids():
     edges = [{"subject": "A", "predicate": "precedes", "object": "B", "evidence": evidence,
               "endpoint_qualifiers": [qualifier]}]
     page = reference_page(reference, edges)
-    assert expected in page
+    assert expected in fromstring(page).text_content()
     assert "Rhea 142 reaction RHEA:27378" in page
     assert "MG1655 taxon 511145</p>" in page
     qualifier_labels = fromstring(page).xpath('//*[@data-qualified="true"]/@aria-label')
