@@ -39,3 +39,33 @@ def test_native_host_returns_inline_points(page):
     assert check_text_map_coverage.native_points(page, "https://fixture.invalid/pages/") == [
         {"id": "P"}
     ]
+
+
+@pytest.mark.parametrize("status", [200, 304, 404])
+def test_marker_reports_the_observed_document_status(status, capsys):
+    from unittest.mock import MagicMock
+
+    from scripts.adhoc import check_text_map_coverage as coverage
+
+    page = MagicMock()
+    point = {"id": coverage.GLYCOLYSIS, "url": "records/yeast.html"}
+    page.locator.return_value.locator.return_value = page.locator.return_value
+    page.locator.return_value.evaluate.return_value = [point]
+    page.locator.return_value.evaluate_all.return_value = [point["id"]]
+    page.locator.return_value.inner_text.return_value = f"1 of 1 pathways {point['id']}"
+    response = page.expect_response.return_value.__enter__.return_value.value
+    response.status = status
+    if status == 404:
+        with pytest.raises(AssertionError):
+            coverage.check(page, "https://fixture.invalid/pages/")
+        return
+
+    coverage.check(page, "https://fixture.invalid/pages/")
+    assert f"selected record HTTP {status}" in capsys.readouterr().out
+    matches = page.expect_response.call_args.args[0]
+    response.url = "https://fixture.invalid/pages/records/yeast.html"
+    response.frame = page.main_frame
+    response.request.is_navigation_request.return_value = True
+    assert matches(response)
+    response.request.is_navigation_request.return_value = False
+    assert not matches(response)
