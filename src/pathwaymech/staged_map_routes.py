@@ -34,6 +34,8 @@ class NativeMenus:
         self.labels: dict[str, str] = {}
         self.options: dict[str, dict[str, str]] = {}
         document = parse_map_html(html, "native map controls")
+        self.provenance = next((p.text or "" for p in document.iter("p")
+                                if p.get("class") == "site-version"), "")
         for label in document.iter("label"):
             control = label.get("for")
             if control is None:
@@ -309,7 +311,7 @@ def stage_routes(repo, commit, bundle, sets, claw, *, viewport=False):
         asset = json.loads((installed / entry["path"]).read_bytes())
         modes = " ".join(profile) if sequence else ""
         default_mode = entry["default_view"] if sequence else ""
-        host = _host(title, index_file, archived, asset, viewport, modes, default_mode)
+        host = _host(title, index_file, archived, asset, viewport, modes, default_mode, menus.provenance)
         if b'<details id="unplotted">' in native:
             link = f'<p><a href="{archived}#unplotted">Records without text-map coordinates</a></p>'
             host = host.replace('<p><a id="native-map"', link + '<p><a id="native-map"')
@@ -324,7 +326,7 @@ def stage_routes(repo, commit, bundle, sets, claw, *, viewport=False):
     _write_json(installed / "release.json", release)
 
 
-def _host(title, index, native, asset, viewport, modes, default_mode):
+def _host(title, index, native, asset, viewport, modes, default_mode, provenance=""):
     sequence = asset["modality"] == "sequence"
     coverage = asset["coverage"]
     shown = coverage["shown"]
@@ -372,4 +374,4 @@ def _host(title, index, native, asset, viewport, modes, default_mode):
 <div id="map-host" data-index="map-preview/{index}" data-record-root="./"
  data-native-modes="{escape(modes)}"
  data-native-default-mode="{escape(default_mode)}"{viewport_attribute}></div>
-<script type="module" src="map-preview/route.js"></script></main>{site_footer()}</body></html>\n"""
+<script type="module" src="map-preview/route.js"></script></main>{site_footer(provenance)}</body></html>\n"""

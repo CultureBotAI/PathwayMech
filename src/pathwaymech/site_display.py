@@ -4,6 +4,7 @@ from __future__ import annotations
 import html
 import json
 import re
+from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import quote, urlsplit
 
@@ -142,12 +143,13 @@ GITHUB_REPO = "https://github.com/CultureBotAI/PathwayMech"
 GITHUB_BLOB = f"{GITHUB_REPO}/blob/main"
 
 
-def site_footer() -> str:
+def site_footer(provenance: str = "") -> str:
+    dated = f'<p class="site-version">{html.escape(provenance)}</p>' if provenance else ""
     return f'''<footer class="site-footer">
     <p>Project data: <a href="{GITHUB_BLOB}/LICENSE-DATA">CC BY 4.0</a>.
     Code: <a href="{GITHUB_BLOB}/LICENSE-CODE">BSD-3-Clause</a>.
     Third-party source material keeps its own terms
-    (<a href="{GITHUB_BLOB}/LICENSE">licence scope</a>).</p>
+    (<a href="{GITHUB_BLOB}/LICENSE">licence scope</a>).</p>{dated}
     <p>Part of the CultureBotAI Mech knowledge bases.
     <a href="https://culturebotai.github.io/mechs/">Explore all Mech projects</a></p>
   </footer>'''
@@ -196,6 +198,35 @@ def evidence_html(reference: str, fragment: str) -> str:
             'not a quotation from an experimental publication).</p>'
             f'<ul>{facts}</ul><details><summary>Exact source fragment</summary>'
             f'<pre>{html.escape(fragment)}</pre></details>')
+
+
+def _as_utc(value: object) -> datetime | None:
+    """A timezone-aware timestamp in UTC; None for anything else."""
+    if isinstance(value, datetime):
+        moment = value
+    else:
+        try:
+            moment = datetime.fromisoformat(str(value).strip())
+        except ValueError:
+            return None
+    return moment.astimezone(UTC) if moment.tzinfo else None
+
+
+def corpus_as_of(records: list, sessions: list[list[dict]]) -> str:
+    """The latest curation event or session recorded for the published records.
+
+    Taken from the records themselves, never from the clock, so rendering
+    unchanged records twice gives the same bytes and `pages/` stays checkable.
+    `sessions` holds each record's matched history sessions; a session whose
+    target is not a published record does not date the corpus. Empty when
+    nothing carries a usable timestamp: there is then no date to claim.
+    """
+    moments = [_as_utc(event.get("timestamp"))
+               for record in records for event in getattr(record, "curation_history", [])]
+    moments += [_as_utc(item["session"].get("timestamp"))
+                for matched in sessions for item in matched]
+    known = [moment for moment in moments if moment is not None]
+    return max(known).strftime("%Y-%m-%d %H:%M UTC") if known else ""
 
 
 def load_site_history(root: Path) -> dict[str, list[dict]]:

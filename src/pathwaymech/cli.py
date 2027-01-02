@@ -55,6 +55,7 @@ from pathwaymech.site_display import (
     GITHUB_REPO,
     _web_url,
     autolink_html,
+    corpus_as_of,
     evidence_html,
     history_html,
     label_html,
@@ -276,6 +277,23 @@ def _record_facets(record: object) -> tuple[str, list[str], list[str]]:
     return kind, taxa, grounding
 
 
+def _corpus_note(records: list, sessions: list[list[dict]]) -> str:
+    """The dated corpus version every page footer states."""
+    count = f"{len(records):,} pathway record{'' if len(records) == 1 else 's'}"
+    as_of = corpus_as_of(records, sessions)
+    return f"Corpus as of {as_of} · {count}" if as_of else count
+
+
+def _record_note(record: object, sessions: list[dict]) -> str:
+    """A record page's dated version: its own latest recorded curation.
+
+    Never the corpus date or count, which would make every curation commit
+    rewrite every record page and every concurrent record PR conflict.
+    """
+    as_of = corpus_as_of([record], [sessions])
+    return f"Record as of {as_of}" if as_of else ""
+
+
 def render_site(records: list, source_paths: dict[str, str] | None = None,
                 histories: dict[str, list[dict]] | None = None,
                 *, root: Path = ROOT) -> dict[str, str]:
@@ -285,6 +303,8 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
     rows = []
     if len({record.id for record in records}) != len(records):
         raise SiteError("Duplicate pathway identifier in the catalogue")
+    sessions = {r.id: (histories or {}).get((source_paths or {}).get(r.id), []) for r in records}
+    note = _corpus_note(records, list(sessions.values()))
     type_counts: dict[str, int] = {}
     taxon_counts: dict[str, int] = {}
     content_counts = {key: dict.fromkeys(CONTENT_STATES, 0) for key in BROWSE_CONTENT}
@@ -326,7 +346,7 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
         )
         source_path = (source_paths or {}).get(record.id)
         files[f"records/{slug}.html"] = _record_page(
-            record, source_path, (histories or {}).get(source_path, []), own_pages=own_pages
+            record, source_path, sessions[record.id], own_pages=own_pages
         )
 
     sorted_taxa = [
@@ -352,7 +372,7 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
         + '</section>'
         + '<ul class="record-list" id="pathway-list" data-content-profile="pathway-v1">'
         + browse_body + '</ul>'
-        + "</div></div>"
+        + "</div></div>", provenance=note,
     )
     text_map = _load_or_fallback_corpus_map(records, root)
     sequence_map = _load_or_fallback_sequence_map(records, root)
@@ -360,8 +380,8 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
         if url not in files:
             raise SiteError(f"an embedding map links pages/{url}, which no record renders")
     map_description = _text_map_description(text_map, len(records))
-    files["map.html"] = _map_page(text_map, map_description, records)
-    files["sequence-map.html"] = _sequence_map_page(records, root=root, payload=sequence_map)
+    files["map.html"] = _map_page(text_map, map_description, records, provenance=note)
+    files["sequence-map.html"] = _sequence_map_page(records, root=root, payload=sequence_map, provenance=note)
     exports = render_kgx(records)
     fingerprint = hashlib.sha256("".join(exports.values()).encode()).hexdigest()
     for name, text in exports.items():
@@ -375,7 +395,7 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
                   for name, text in exports.items()},
     }
     files["downloads/manifest.json"] = json.dumps(manifest, indent=2) + "\n"
-    files["index.html"] = _home_page(records, map_description, fingerprint)
+    files["index.html"] = _home_page(records, map_description, fingerprint, provenance=note)
     files["pathway_index.json"] = pathway_index_json(records)
     # Shared viewer pinned to ProteinTraitsMech 9352c9602571c3e74a8eecfc0b5a45dbd8f11bc5.
     tree_source = Path(__file__).with_name("mech_tree")
@@ -390,6 +410,7 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
         '<p>Browse pathways by identifier source and recorded pathway type.</p>'
         '<div id="pathway-tree"></div><noscript><p>'
         '<a href="browse.html">Browse all pathways</a> without JavaScript.</p></noscript>',
+        provenance=note,
         extra_head='<link rel="stylesheet" href="mech-tree/mech-tree.css">\n' +
         "\n".join(f'<script defer src="mech-tree/{name}"></script>'
                 for name in ("mech-tree.js", "portable-adapter.js", "pathway-tree.js")),
@@ -399,7 +420,7 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
     return files
 
 
-def _home_page(records: list, map_description: str, version: str = "") -> str:
+def _home_page(records: list, map_description: str, version: str = "", *, provenance: str = "") -> str:
     """Describe the same published records that populate the pathway browser."""
     metrics = [
         (len(records), "Pathway records"),
@@ -519,7 +540,7 @@ ESM-2 sequence embedding coordinates (JSON)</a>.</p>
 <script type="application/ld+json">
 {structured}
 </script>"""
-    return _page(title, body, homepage=True, extra_head=discovery)
+    return _page(title, body, homepage=True, extra_head=discovery, provenance=provenance)
 
 
 def _files_under(pages: Path) -> set[str]:
@@ -1218,7 +1239,7 @@ def import_veupathdb_main(argv: list[str] | None = None) -> int:
 
 def _page(
     title: str, body: str, stylesheet_href: str = "style.css", *, homepage: bool = False,
-    extra_head: str = "",
+    extra_head: str = "", provenance: str = "",
 ) -> str:
     site_root = html.escape(stylesheet_href.removesuffix("style.css"))
     body_class = ' class="home-page"' if homepage else ""
@@ -1250,7 +1271,7 @@ aria-label="Toggle dark mode">Theme</button>
 {heading}
     {body}
   </main>
-  {site_footer()}
+  {site_footer(provenance)}
 </body>
 </html>
 """
@@ -1761,7 +1782,7 @@ def _map_table(prefix: str, caption: str) -> str:
         </details>"""
 
 
-def _map_page(payload: dict, description: str, records: tuple | list = ()) -> str:
+def _map_page(payload: dict, description: str, records: tuple | list = (), *, provenance: str = "") -> str:
     points = payload.get("points", [])
     plotted = {point["id"] for point in points}
     missing = sorted((record for record in records if record.id not in plotted),
@@ -2073,10 +2094,11 @@ aria-label="Pathways on the text map"></canvas>
       draw();
     }});
     </script>"""
-    return _page("PathwayMech text embedding map", body)
+    return _page("PathwayMech text embedding map", body, provenance=provenance)
 
 
-def _sequence_map_page(records: list, *, root: Path = ROOT, payload: dict | None = None) -> str:
+def _sequence_map_page(records: list, *, root: Path = ROOT, payload: dict | None = None,
+                       provenance: str = "") -> str:
     if payload is None:
         payload = _load_or_fallback_sequence_map(records, root)
     proteins = payload.get("proteins", [])
@@ -2421,7 +2443,7 @@ aria-label="2D ESM-2 sequence embedding scatter plot"></canvas>
       draw();
     }});
     </script>"""
-    return _page("PathwayMech sequence embedding map (ESM-2 pLM)", body)
+    return _page("PathwayMech sequence embedding map (ESM-2 pLM)", body, provenance=provenance)
 
 
 _UNIPROT_AUDIT_LABELS = {
@@ -2725,7 +2747,7 @@ def _record_page(record: object, source_path: str | None = None,
         f"{details}"
         f"{component_section}<h2 id=\"mechanistic-edges\">Mechanistic edges</h2>"
         f"{edges}{clusters}{reference_section}{history_html(record, sessions or [])}",
-        stylesheet_href="../style.css",
+        stylesheet_href="../style.css", provenance=_record_note(record, sessions or []),
         extra_head=('<link rel="stylesheet" href="../assets/pathway-network.css">\n'
                     '<script src="../assets/pathway-network.js" defer></script>'),
     )
