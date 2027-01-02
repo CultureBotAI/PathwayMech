@@ -51,6 +51,8 @@ from pathwaymech.rhea import load_rhea_tsv, rhea_seed_rows
 from pathwaymech.schema import ValidationError, validate_record
 from pathwaymech.seed_subsystems import load_seed_subsystem_bundle, seed_subsystem_rows
 from pathwaymech.site_display import (
+    GITHUB_BLOB,
+    GITHUB_REPO,
     _web_url,
     autolink_html,
     evidence_html,
@@ -61,6 +63,7 @@ from pathwaymech.site_display import (
     record_kind,
     record_metadata,
     rich_text_html,
+    site_footer,
 )
 from pathwaymech.site_display import (
     space_source_words as _space_source_words,
@@ -81,8 +84,6 @@ from pathwaymech.wikipathways import (
 from pathwaymech.yaml_io import load_pathway_records, pathway_files
 
 ROOT = Path(__file__).resolve().parents[2]
-GITHUB_REPO = "https://github.com/CultureBotAI/PathwayMech"
-GITHUB_BLOB = f"{GITHUB_REPO}/blob/main"
 # Where GitHub Pages serves pages/: site-root-absolute, for the not-found page,
 # which is served at whatever address was missing; and as a URL, for links
 # that leave the site, such as an issue naming a record page.
@@ -489,12 +490,11 @@ Corpus text embedding coordinates (JSON)</a> ·
         <a href="{gh_blob}/data/embeddings/sequence_map.json">\
 ESM-2 sequence embedding coordinates (JSON)</a>.</p>
       <p>Graph version: <code>{version or "See download manifest"}</code>.
-        Data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>;
+        Data: <a href="{gh_blob}/LICENSE-DATA">CC BY 4.0</a>.
+        Code: <a href="{gh_blob}/LICENSE-CODE">BSD-3-Clause</a>.
         upstream source terms still apply.</p>
     </section>
-    <footer class="home-footer">Part of the CultureBotAI Mech knowledge bases.
-      <a href="https://culturebotai.github.io/mechs/">Explore all Mech projects</a>
-    </footer>"""
+"""
     url = "https://culturebotai.github.io/PathwayMech/pages/index.html"
     title = "PathwayMech — microbial pathways and proteins"
     summary = (
@@ -1250,6 +1250,7 @@ aria-label="Toggle dark mode">Theme</button>
 {heading}
     {body}
   </main>
+  {site_footer()}
 </body>
 </html>
 """

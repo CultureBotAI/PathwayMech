@@ -295,3 +295,24 @@ def test_native_pages_share_one_early_theme_preference():
             assert f'<script src="{prefix}assets/theme.js"></script>' in between(page, "<head>", "</head>")
             assert "mech-theme" not in page
     assert "mech-theme" not in files["assets/pathway-network.js"]
+
+
+def test_footer_licences_are_what_the_licence_files_say():
+    scope = (ROOT / "LICENSE").read_text()
+    assert "Creative Commons Attribution 4.0" in scope and "CC-BY-4.0" in scope
+    assert "BSD-3-Clause" in scope and "retain their own licenses" in scope
+    assert (ROOT / "LICENSE-DATA").read_text().startswith("Attribution 4.0 International")
+    assert (ROOT / "LICENSE-CODE").read_text().startswith("BSD 3-Clause License")
+
+
+def test_the_landing_states_the_code_licence_beside_the_data_licence():
+    page = render_site([record()])["index.html"]
+    downloads = between(page, 'id="downloads-title"', "</section>")
+    assert f"{cli.GITHUB_BLOB}/LICENSE-CODE" in hrefs(downloads)
+    assert f"{cli.GITHUB_BLOB}/LICENSE-DATA" in hrefs(downloads)
+
+
+def test_record_footer_links_both_licences_and_the_scope_of_third_party_terms():
+    footer = between(_record_page(record()), '<footer class="site-footer">', '</footer>')
+    assert hrefs(footer)[:3] == [f"{cli.GITHUB_BLOB}/{name}" for name in
+                                 ("LICENSE-DATA", "LICENSE-CODE", "LICENSE")]

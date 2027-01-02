@@ -138,6 +138,21 @@ def rich_text_html(value: str) -> str:
                    for part in _FORMAT.split(html.unescape(value)))
 
 
+GITHUB_REPO = "https://github.com/CultureBotAI/PathwayMech"
+GITHUB_BLOB = f"{GITHUB_REPO}/blob/main"
+
+
+def site_footer() -> str:
+    return f'''<footer class="site-footer">
+    <p>Project data: <a href="{GITHUB_BLOB}/LICENSE-DATA">CC BY 4.0</a>.
+    Code: <a href="{GITHUB_BLOB}/LICENSE-CODE">BSD-3-Clause</a>.
+    Third-party source material keeps its own terms
+    (<a href="{GITHUB_BLOB}/LICENSE">licence scope</a>).</p>
+    <p>Part of the CultureBotAI Mech knowledge bases.
+    <a href="https://culturebotai.github.io/mechs/">Explore all Mech projects</a></p>
+  </footer>'''
+
+
 def record_kind(record: object) -> str:
     if not record.mechanistic_edges and getattr(record, "gene_clusters", []):
         return "Source cluster summary; no mechanistic edges curated"

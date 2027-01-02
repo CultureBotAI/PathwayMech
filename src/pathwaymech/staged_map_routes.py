@@ -11,6 +11,7 @@ from importlib.resources import files
 from pathlib import Path
 
 from pathwaymech.native_map_html import parse_map_html
+from pathwaymech.site_display import site_footer
 
 VIEWER_REVISION = "170639fd63574d85ee2256cb31e00f9592ceef59"
 VIEWPORT_REVISION = "94df088b0e488298dc2caff365e7db10b1f0c92b"
@@ -371,4 +372,4 @@ def _host(title, index, native, asset, viewport, modes, default_mode):
 <div id="map-host" data-index="map-preview/{index}" data-record-root="./"
  data-native-modes="{escape(modes)}"
  data-native-default-mode="{escape(default_mode)}"{viewport_attribute}></div>
-<script type="module" src="map-preview/route.js"></script></main></body></html>\n"""
+<script type="module" src="map-preview/route.js"></script></main>{site_footer()}</body></html>\n"""
