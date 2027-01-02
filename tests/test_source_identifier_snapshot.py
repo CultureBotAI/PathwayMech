@@ -186,3 +186,22 @@ def test_gocam_display_names_cannot_masquerade_as_canonical_names(tmp_path: Path
     result = build_snapshot(manifest, records, tmp_path)
     assert set(result["terms"]) == {"gomodel:TEST", "gomodel:activity", "SGD:S000000001"}
     assert {term["label_kind"] for term in result["terms"].values()} == {"source_context"}
+
+
+@pytest.mark.parametrize(("identifier", "kind", "filename"), [
+    ("PathBank:SMP0000957", "pathbank-biopax", "PW000940.owl"),
+    ("UniProtKB:P25906", "uniprot", "P25906.json"),
+])
+def test_recovered_sources_replay_the_pinned_artifact(identifier, kind, filename):
+    root = Path(__file__).resolve().parents[1]
+    snapshot = json.loads((root / "data/identifier_authorities/sources.json").read_bytes())
+    entries = json.loads((root / "conf/identifier_sources.json").read_bytes())
+    key = snapshot["terms"][identifier]["source"]
+    matches = [entry for entry in entries if entry["key"] == key]
+    assert len(matches) == 1, key
+    entry = matches[0]
+    assert entry["kind"] == kind
+    assert Path(entry["path"]).name == filename
+    if kind == "pathbank-biopax":
+        assert entry["member_root"] == identifier.partition(":")[2]
+    assert {k: entry[k] for k in snapshot["sources"][key]} == snapshot["sources"][key]

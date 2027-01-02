@@ -242,8 +242,9 @@ separately supplied primary definition. Matching names retain the first source's
 provenance. This is issuing-source identity/name support, not a claim to have
 retrieved the interface's complete definition or established its chemistry.
 Only the primary pathway scopes local graph identifiers; no child chemistry or
-local graph expansion is inferred. Legacy archive inputs still require exactly
-one Pathway. Native Interaction objects are not emitted as reaction authorities.
+local graph expansion is inferred. Without an explicit root, legacy archive
+inputs still require exactly one Pathway. Native Interaction objects are
+not emitted as reaction authorities.
 Compartment-scoped physical objects keep distinct local IDs even when they share
 a chemical reference; identity alone does not assert material transfer or exact
 chemical equivalence between those objects.
@@ -604,6 +605,12 @@ kind does not accept `sha256_scope` as a substitute for typed byte bindings.
 Legacy `pathbank-biopax` extracted single-pathway members retain their earlier
 `sha256_scope` behavior, and actual per-pathway downloads keep their existing
 selection contract. Existing authority entries need no format migration.
+
+The historical source for `PathBank:SMP0000957` pins the uncompressed
+`PW000940.owl` member. Its `member_root` selects the primary definition by
+native accession under the official archive URL. The builder checks attached
+pathways and replays only the primary title. The member digest and the
+archive digest in `sha256_scope` retain their separate meanings.
 
 ### Native Compound class references
 
