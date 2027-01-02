@@ -311,3 +311,12 @@ def test_corpus_export_has_no_duplicate_or_dangling_nodes(tmp_path: Path) -> Non
     assert endpoints <= node_ids
     assert {edge["predicate"] for edge in edges} <= set(LOCAL_PREDICATE_CURIES.values())
     assert all(node["category"].startswith("biolink:") for node in nodes)
+
+
+@pytest.mark.parametrize("name", ["nodes.tsv", "edges.tsv"])
+def test_committed_root_exports_match_page_downloads(name: str) -> None:
+    """The two published export locations must describe the same corpus."""
+    root = Path(__file__).resolve().parents[1]
+    assert (root / "output/kgx" / name).read_bytes() == (
+        root / "pages/downloads" / name
+    ).read_bytes(), f"root KGX {name} is stale relative to the generated page download"
