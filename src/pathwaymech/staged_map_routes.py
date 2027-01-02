@@ -309,6 +309,9 @@ def stage_routes(repo, commit, bundle, sets, claw, *, viewport=False):
         modes = " ".join(profile) if sequence else ""
         default_mode = entry["default_view"] if sequence else ""
         host = _host(title, index_file, archived, asset, viewport, modes, default_mode)
+        if b'<details id="unplotted">' in native:
+            link = f'<p><a href="{archived}#unplotted">Records without text-map coordinates</a></p>'
+            host = host.replace('<p><a id="native-map"', link + '<p><a id="native-map"')
         route.write_text(host, encoding="utf-8")
         release["routes"][filename] = {
             "native": archived,

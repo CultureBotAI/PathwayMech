@@ -354,9 +354,13 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
         + "</div></div>"
     )
     text_map = _load_or_fallback_corpus_map(records, root)
+    sequence_map = _load_or_fallback_sequence_map(records, root)
+    for url in sorted(_map_urls(text_map) | _map_urls(sequence_map)):
+        if url not in files:
+            raise SiteError(f"an embedding map links pages/{url}, which no record renders")
     map_description = _text_map_description(text_map, len(records))
-    files["map.html"] = _map_page(text_map, map_description)
-    files["sequence-map.html"] = _sequence_map_page(records, root=root)
+    files["map.html"] = _map_page(text_map, map_description, records)
+    files["sequence-map.html"] = _sequence_map_page(records, root=root, payload=sequence_map)
     exports = render_kgx(records)
     fingerprint = hashlib.sha256("".join(exports.values()).encode()).hexdigest()
     for name, text in exports.items():
@@ -1706,6 +1710,15 @@ def _load_or_fallback_sequence_map(records: list, root: Path) -> dict[str, Any]:
     }
 
 
+def _map_urls(payload: dict[str, Any]) -> set[str]:
+    """Every record page an embedding map's points open."""
+    urls = set()
+    for item in (*payload.get("points", []), *payload.get("pathways", []),
+                 *payload.get("proteins", [])):
+        urls.update(url for url in (item.get("url"), *item.get("pathway_urls", [])) if url)
+    return urls
+
+
 def _text_map_description(payload: dict, catalogue_size: int) -> str:
     if payload["method"] == "catalogue-grid":
         return "Saved text coordinates are unavailable. The map shows pathways in a catalogue grid."
@@ -1724,8 +1737,15 @@ def _text_map_description(payload: dict, catalogue_size: int) -> str:
     )
 
 
-def _map_page(payload: dict, description: str) -> str:
+def _map_page(payload: dict, description: str, records: tuple | list = ()) -> str:
     points = payload.get("points", [])
+    plotted = {point["id"] for point in points}
+    missing = sorted((record for record in records if record.id not in plotted),
+                     key=lambda record: record.id)
+    links = "".join(f'<li><a href="records/{_slug(r.id)}.html">{label_html(r.label)}</a> '
+                    f'<code>{html.escape(r.id)}</code></li>' for r in missing)
+    coverage = (f'<details id="unplotted"><summary>{len(missing)} catalogue records '
+                f'without text-map coordinates</summary><ul>{links}</ul></details>' if links else "")
     types = sorted({str(p.get("pathway_type", "pathway")) for p in points})
     taxon_counts: dict[str, int] = {}
     for p in points:
@@ -1750,6 +1770,7 @@ def _map_page(payload: dict, description: str) -> str:
     <p class="map-intro">{description} <a href="browse.html">Browse all pathways</a>.
       Drag to pan, scroll to zoom, hover for details, and click any point \
 to open its pathway record.</p>
+    {coverage}
     <div class="browse-layout">
       <aside class="facet-sidebar" aria-label="Embedding map filters">
         <form id="map-filter-form" class="facet-form">
@@ -2031,8 +2052,9 @@ aria-label="Pathways on the text map"></canvas>
     return _page("PathwayMech text embedding map", body)
 
 
-def _sequence_map_page(records: list, *, root: Path = ROOT) -> str:
-    payload = _load_or_fallback_sequence_map(records, root)
+def _sequence_map_page(records: list, *, root: Path = ROOT, payload: dict | None = None) -> str:
+    if payload is None:
+        payload = _load_or_fallback_sequence_map(records, root)
     proteins = payload.get("proteins", [])
     pathways = payload.get("pathways", [])
     types = sorted({

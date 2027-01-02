@@ -220,3 +220,24 @@ def test_citations_link_in_every_part_of_a_record_page():
     assert "https://doi.org/10.1000/abc" in hrefs(between(page, '<li id="reference-1">', "</li>"))
     locator = between(page, "<summary>Source location</summary>", "</details>")
     assert hrefs(locator) == []
+
+
+def test_a_map_link_to_a_page_no_record_renders_fails_the_render(monkeypatch):
+    real = cli._load_or_fallback_corpus_map
+
+    def stale(records, root):
+        payload = real(records, root)
+        payload["points"] = [{"id": "missing", "url": "records/not-a-record.html"}]
+        return payload
+
+    monkeypatch.setattr(cli, "_load_or_fallback_corpus_map", stale)
+    with pytest.raises(cli.SiteError, match="records/not-a-record.html"):
+        cli.render_site([record()])
+
+
+def test_unplotted_records_remain_reachable_by_their_rendered_id():
+    files = cli.render_site([record(), record(id="RHEA:12345", label="Unplotted")])
+    page = cli._map_page({"points": []}, "No coordinates", [record(id="RHEA:12345")])
+    links = hrefs(between(page, '<details id="unplotted">', "</details>"))
+    assert links == ["records/RHEA_12345.html"]
+    assert links[0] in files
