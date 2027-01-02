@@ -388,13 +388,12 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
         ' <span aria-hidden="true">/</span> <span aria-current="page">Pathway tree</span></nav>'
         '<p>Browse pathways by identifier source and recorded pathway type.</p>'
         '<div id="pathway-tree"></div><noscript><p>'
-        '<a href="browse.html">Browse all pathways</a> without JavaScript.</p></noscript>'
-        + _theme_script(),
+        '<a href="browse.html">Browse all pathways</a> without JavaScript.</p></noscript>',
         extra_head='<link rel="stylesheet" href="mech-tree/mech-tree.css">\n' +
         "\n".join(f'<script defer src="mech-tree/{name}"></script>'
                 for name in ("mech-tree.js", "portable-adapter.js", "pathway-tree.js")),
     )
-    for name in ("pathway-network.css", "pathway-network.js"):
+    for name in ("pathway-network.css", "pathway-network.js", "theme.js"):
         files[f"assets/{name}"] = (Path(__file__).parent / "assets" / name).read_text()
     return files
 
@@ -495,7 +494,7 @@ ESM-2 sequence embedding coordinates (JSON)</a>.</p>
     </section>
     <footer class="home-footer">Part of the CultureBotAI Mech knowledge bases.
       <a href="https://culturebotai.github.io/mechs/">Explore all Mech projects</a>
-    </footer>{_theme_script()}"""
+    </footer>"""
     url = "https://culturebotai.github.io/PathwayMech/pages/index.html"
     title = "PathwayMech — microbial pathways and proteins"
     summary = (
@@ -521,31 +520,6 @@ ESM-2 sequence embedding coordinates (JSON)</a>.</p>
 {structured}
 </script>"""
     return _page(title, body, homepage=True, extra_head=discovery)
-
-
-def _theme_script() -> str:
-    return """
-    <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem('mech-theme');
-        if (saved === 'dark' || saved === 'light') {
-          document.documentElement.setAttribute('data-theme', saved);
-        }
-      } catch (e) {}
-      var btn = document.getElementById('theme-toggle');
-      if (btn) {
-        btn.addEventListener('click', function () {
-          var cur = document.documentElement.getAttribute('data-theme');
-          var mq = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          var isDark = cur ? cur === 'dark' : mq;
-          var next = isDark ? 'light' : 'dark';
-          document.documentElement.setAttribute('data-theme', next);
-          try { localStorage.setItem('mech-theme', next); } catch (e) {}
-        });
-      }
-    }());
-    </script>"""
 
 
 def _files_under(pages: Path) -> set[str]:
@@ -1256,6 +1230,7 @@ def _page(
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{html.escape(plain_label(title))}</title>
   <link rel="stylesheet" href="{html.escape(stylesheet_href)}">
+  <script src="{site_root}assets/theme.js"></script>
 {extra_head}
 </head>
 <body{body_class}>
@@ -1363,22 +1338,6 @@ document.addEventListener('DOMContentLoaded', function () {{
   let requireCuratedEdges = false;
   const sortSelect = document.getElementById('pathway-sort');
   const listEl = document.getElementById('pathway-list');
-  const themeBtn = document.getElementById('theme-toggle');
-  if (themeBtn && document.documentElement) {{
-    try {{
-      const saved = localStorage.getItem('mech-theme');
-      if (saved === 'dark' || saved === 'light') {{
-        document.documentElement.setAttribute('data-theme', saved);
-      }}
-    }} catch (e) {{}}
-    themeBtn.addEventListener('click', function () {{
-      const cur = document.documentElement.getAttribute('data-theme') ||
-        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      const next = cur === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      try {{ localStorage.setItem('mech-theme', next); }} catch (e) {{}}
-    }});
-  }}
   const rows = Array.from(document.querySelectorAll('#pathway-list li'));
   function filter() {{
     const term = query.value.trim().toLowerCase();
@@ -1893,23 +1852,7 @@ aria-label="Pathways on the text map"></canvas>
     <script>
     document.addEventListener('DOMContentLoaded', function () {{
       'use strict';
-      const themeBtn = document.getElementById('theme-toggle');
-      if (themeBtn) {{
-        try {{
-          const saved = localStorage.getItem('mech-theme');
-          if (saved === 'dark' || saved === 'light') {{
-            document.documentElement.setAttribute('data-theme', saved);
-          }}
-        }} catch (e) {{}}
-        themeBtn.addEventListener('click', function () {{
-          const cur = document.documentElement.getAttribute('data-theme') ||
-            (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-          const next = cur === 'dark' ? 'light' : 'dark';
-          document.documentElement.setAttribute('data-theme', next);
-          try {{ localStorage.setItem('mech-theme', next); }} catch (e) {{}}
-          draw();
-        }});
-      }}
+      window.addEventListener('pathway-theme-change', () => draw());
       const payload = JSON.parse(document.getElementById('corpus-map-data').textContent);
       const points = payload.points || [];
       const canvas = document.getElementById('map-canvas');
@@ -2226,23 +2169,7 @@ aria-label="2D ESM-2 sequence embedding scatter plot"></canvas>
     <script>
     document.addEventListener('DOMContentLoaded', function () {{
       'use strict';
-      const themeBtn = document.getElementById('theme-toggle');
-      if (themeBtn) {{
-        try {{
-          const saved = localStorage.getItem('mech-theme');
-          if (saved === 'dark' || saved === 'light') {{
-            document.documentElement.setAttribute('data-theme', saved);
-          }}
-        }} catch (e) {{}}
-        themeBtn.addEventListener('click', function () {{
-          const cur = document.documentElement.getAttribute('data-theme') ||
-            (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-          const next = cur === 'dark' ? 'light' : 'dark';
-          document.documentElement.setAttribute('data-theme', next);
-          try {{ localStorage.setItem('mech-theme', next); }} catch (e) {{}}
-          draw();
-        }});
-      }}
+      window.addEventListener('pathway-theme-change', () => draw());
       const payload = JSON.parse(document.getElementById('seq-map-data').textContent);
       const canvas = document.getElementById('seq-canvas');
       const ctx = canvas.getContext('2d');

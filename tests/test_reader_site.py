@@ -274,3 +274,24 @@ def test_shipped_map_table(tmp_path, name, scenario):
                             capture_output=True, text=True, timeout=15)
     assert result.returncode == 0, result.stdout + result.stderr
     assert f"Site feature passed: {scenario}" in result.stdout
+
+
+@needs_node
+@pytest.mark.parametrize("scenario", ["saved_choice_applies_before_the_page_parses",
+                                      "first_click_flips_the_os_theme"])
+def test_shipped_theme_script(scenario):
+    script = ROOT / "src/pathwaymech/assets/theme.js"
+    result = subprocess.run(["node", str(HARNESS), str(script), scenario],
+                            capture_output=True, text=True, timeout=15)
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert f"Site feature passed: {scenario}" in result.stdout
+
+
+def test_native_pages_share_one_early_theme_preference():
+    files = render_site([record()])
+    for name, page in files.items():
+        if name.endswith(".html"):
+            prefix = "../" if name.startswith("records/") else ""
+            assert f'<script src="{prefix}assets/theme.js"></script>' in between(page, "<head>", "</head>")
+            assert "mech-theme" not in page
+    assert "mech-theme" not in files["assets/pathway-network.js"]
