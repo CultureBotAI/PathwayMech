@@ -36,10 +36,14 @@ def check(cache_dir):
         raw = path.read_bytes()
         if b"RHEA:" in raw:
             selected.update(walk_identifiers(yaml.safe_load(raw), {"RHEA"}))
-    key, source, terms = read_rhea_updates(LIST, cache_dir, selected)
+    # The replay also retains historical equations cited only as references.
+    cited = {i for i, term in snapshot["terms"].items() if term["source"] == "rhea-rdf-142"}
+    key, source, terms = read_rhea_updates(LIST, cache_dir, selected | cited)
+    if terms.keys() != cited:
+        raise ValueError("The replay list must match all Rhea 142 snapshot terms")
     if source != snapshot["sources"][key]:
         raise ValueError("Rhea source metadata mismatch")
-    if not ADDED <= terms.keys():
+    if not ADDED <= selected & terms.keys():
         raise ValueError("The four additions must all be selected")
     mismatches = {i for i, term in terms.items() if term != snapshot["terms"].get(i)}
     if mismatches:

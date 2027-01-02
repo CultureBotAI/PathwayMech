@@ -204,16 +204,20 @@ canonical name. This identity support does not establish pathway membership,
 selected physiological flux, catalytic machinery, or chemical equivalence;
 those claims still require separate mechanistic evidence.
 
-The ontology builder also accepts `--rhea-updates conf/rhea_identifier_updates.json
---cache-dir <original-source-cache>`. This explicit manifest selects equations
-whose current Rhea release corrects the older Semantic SQL source. It contains
-identifiers and source provenance only. The builder hashes the complete original
-gzip RDF and requires matching native URI, accession, numeric ID, approved reaction
-class/status, and agreeing equation and label. Missing, duplicate or inconsistent
-objects fail before the snapshot is written. Updated terms cite that RDF source;
-obsolete equations are not retained as synonyms. Other terms continue to use
-their pinned sources. The current selection adds two preQ₀ reactions absent from
-the prior corpus; the cohort audit verifies that all earlier terms are unchanged.
+The ontology builder accepts two optional update manifests. Both select
+identifiers and pinned originals under `--cache-dir`. They contain no labels.
+
+- `--rhea-updates` selects equations from Rhea 142. The builder hashes the complete
+  original gzip RDF and requires matching native URI, accession, numeric ID,
+  approved reaction class and status, and agreeing equation and label. The
+  replay retains historical terms even when they occur only as references.
+- `--quickgo-updates` selects saved QuickGO responses for GO:0005476 and
+  GO:0032153. Each file must match its hash and contain one current term
+  matching the request. Its name and exact synonyms retain issuer order.
+
+Inconsistent inputs stop the build before it writes a snapshot. Other terms
+use the configured Semantic SQL databases. Superseded labels from those
+databases do not become synonyms of updated terms.
 
 The `pathbank-biopax` source kind reads a native PathBank BioPAX Level 3
 primary pathway per artifact. Its linked SMPDB unification accession establishes the
@@ -242,8 +246,9 @@ separately supplied primary definition. Matching names retain the first source's
 provenance. This is issuing-source identity/name support, not a claim to have
 retrieved the interface's complete definition or established its chemistry.
 Only the primary pathway scopes local graph identifiers; no child chemistry or
-local graph expansion is inferred. Legacy archive inputs still require exactly
-one Pathway. Native Interaction objects are not emitted as reaction authorities.
+local graph expansion is inferred. Without an explicit root, legacy archive
+inputs still require exactly one Pathway. Native Interaction objects are
+not emitted as reaction authorities.
 Compartment-scoped physical objects keep distinct local IDs even when they share
 a chemical reference; identity alone does not assert material transfer or exact
 chemical equivalence between those objects.
@@ -473,16 +478,26 @@ snapshot; partial results are not published.
 
 For ontology snapshots, supply the independently downloaded, uncompressed OAK
 Semantic SQL databases. The explicit GO IDs retain coverage for that configured
-namespace even when the current corpus has no GO named nodes:
+namespace even when the current corpus has no GO named nodes. Use Bash and
+jq to pass all retained Rhea IDs explicitly. The usual selection check still
+applies to both update manifests. This command writes a candidate in
+scratch space. Other historical IDs outside this selection require their
+own explicit inclusions. Compare all IDs, labels and synonyms before
+replacing a reviewed snapshot.
 
 ```bash
+rhea_ids=()
+while read -r id; do
+  rhea_ids+=(--include-id "$id")
+done < <(jq -r '.ids[]' conf/rhea_identifier_updates.json)
 uv run python scripts/build_ontology_identifier_snapshot.py \
   --source GO=/path/to/go.db --source CHEBI=/path/to/chebi.db \
   --source NCBITaxon=/path/to/ncbitaxon.db --source RHEA=/path/to/rhea.db \
-  --rhea-updates conf/rhea_identifier_updates.json --cache-dir /path/to/source-cache \
+  --rhea-updates conf/rhea_identifier_updates.json "${rhea_ids[@]}" \
+  --quickgo-updates conf/quickgo_identifier_updates.json --cache-dir /path/to/source-cache \
   --corpus data/pathways \
   --include-id GO:0008150 --include-id GO:0006096 --include-id GO:0005975 \
-  --output data/identifier_authorities/ontology.json
+  --output .temp/ontology-candidate.json
 ```
 
 Review the resulting provenance and label differences, then run
@@ -604,6 +619,12 @@ kind does not accept `sha256_scope` as a substitute for typed byte bindings.
 Legacy `pathbank-biopax` extracted single-pathway members retain their earlier
 `sha256_scope` behavior, and actual per-pathway downloads keep their existing
 selection contract. Existing authority entries need no format migration.
+
+The historical source for `PathBank:SMP0000957` pins the uncompressed
+`PW000940.owl` member. Its `member_root` selects the primary definition by
+native accession under the official archive URL. The builder checks attached
+pathways and replays only the primary title. The member digest and the
+archive digest in `sha256_scope` retain their separate meanings.
 
 ### Native Compound class references
 

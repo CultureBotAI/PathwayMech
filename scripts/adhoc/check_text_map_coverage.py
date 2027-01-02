@@ -6,8 +6,6 @@ Print coverage, viewport and the HTTP status of the yeast glycolysis marker.
 import argparse
 from urllib.parse import urljoin
 
-from playwright.sync_api import sync_playwright
-
 GLYCOLYSIS = "gomodel:YeastPathways_GLYCOLYSIS"
 
 
@@ -49,14 +47,20 @@ def check(page, base):
     canvas.hover(position=position)
     assert GLYCOLYSIS in page.locator("#map-tooltip").inner_text()
     expected = urljoin(base, point["url"])
-    with page.expect_response(lambda response: response.url == expected) as result:
+    with page.expect_response(
+        lambda response: response.url == expected and response.request.is_navigation_request()
+        and response.frame == page.main_frame
+    ) as result:
         canvas.click(position=position)
     page.wait_for_url(expected)
-    assert result.value.status == 200 and GLYCOLYSIS in page.locator("main").inner_text()
-    print(f"{page.viewport_size['width']} px: {coverage}; selected record HTTP 200")
+    status = result.value.status
+    assert status in (200, 304) and GLYCOLYSIS in page.locator("main").inner_text()
+    print(f"{page.viewport_size['width']} px: {coverage}; selected record HTTP {status}")
 
 
 def main():
+    from playwright.sync_api import sync_playwright
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pages_url")
     parser.add_argument("--channel", default="chrome")

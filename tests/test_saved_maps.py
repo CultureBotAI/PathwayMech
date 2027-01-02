@@ -501,15 +501,19 @@ def test_centroid_rounding_is_stable_at_four_decimals(release, axis):
         build_assets(cat, text, seq, *sources, "f" * 40)
 
 
-def test_extra_raw_text_point_without_catalogue_route(release):
+@pytest.mark.parametrize("update_count", [False, True])
+def test_extra_raw_text_point_without_catalogue_route(release, update_count):
     cat, text, seq, raw_text, raw_seq = release
     raw_text["points"].append([0.25, 0.5, 0, "X:missing"])
+    if update_count:
+        raw_text["n"] = len(raw_text["points"])
 
     with pytest.raises(ValueError, match="Text records or coordinates"):
         build_assets(cat, text, seq, json_bytes(raw_text), json_bytes(raw_seq), "f" * 40)
 
 
-def test_extra_raw_protein_point_without_catalogue_route(release):
+@pytest.mark.parametrize("update_count", [False, True])
+def test_extra_raw_protein_point_without_catalogue_route(release, update_count):
     cat, text, seq, raw_text, raw_seq = release
     raw_seq["points"].append(
         {
@@ -520,8 +524,26 @@ def test_extra_raw_protein_point_without_catalogue_route(release):
             "records": [{"id": "X:missing", "href": "old/missing"}],
         }
     )
+    if update_count:
+        raw_seq["n"] = len(raw_seq["points"])
 
     with pytest.raises(ValueError, match="Protein coverage"):
+        build_assets(cat, text, seq, json_bytes(raw_text), json_bytes(raw_seq), "f" * 40)
+
+
+def test_unrouted_text_member_with_matching_counts(release):
+    cat, text, seq, raw_text, raw_seq = release
+    raw_text["points"][1][3] = "X:missing"
+    assert raw_text["n"] == len(raw_text["points"]) == len(text["points"])
+    with pytest.raises(ValueError, match="Text records or coordinates"):
+        build_assets(cat, text, seq, json_bytes(raw_text), json_bytes(raw_seq), "f" * 40)
+
+
+def test_unrouted_protein_member_with_matching_counts(release):
+    cat, text, seq, raw_text, raw_seq = release
+    raw_seq["points"][0]["records"][1]["id"] = "X:missing"
+    assert raw_seq["n"] == len(raw_seq["points"]) == len(seq["proteins"])
+    with pytest.raises(ValueError, match="Unknown source record"):
         build_assets(cat, text, seq, json_bytes(raw_text), json_bytes(raw_seq), "f" * 40)
 
 

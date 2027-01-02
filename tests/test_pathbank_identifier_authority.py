@@ -2510,3 +2510,33 @@ def test_summarize_registered_pathbank_archive_slices_rejects_invalid_inputs(
             require_fully_verified=require_fully_verified,  # type: ignore[arg-type]
         )
 
+
+
+def test_pinned_pathbank_member_replays_just_its_primary_name(tmp_path):
+    root = native_source()
+    add_stub(root)
+    path = tmp_path / "PW9999999.owl"
+    path.write_bytes(ET.tostring(root))
+    entry = {
+        "key": "member", "kind": "pathbank-biopax", "path": path.name,
+        "url": PATHBANK_ARCHIVE_URL, "version": "fixture", "license": "fixture",
+        "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+        "sha256_scope": "Uncompressed PW9999999.owl member", "member_root": "SMP9999999",
+    }
+    records = tmp_path / "records"
+    records.mkdir()
+    (records / "record.yaml").write_text(yaml.safe_dump({"id": PATHWAY}))
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(json.dumps([entry]))
+    result = build_snapshot(manifest, records, tmp_path)
+    assert result["terms"] == {
+        PATHWAY: {"label": "Native pathway title", "synonyms": [], "source": "member"}
+    }
+    assert result["sources"]["member"]["sha256"] == entry["sha256"]
+    (records / "other.yaml").write_text("id: PathBank:SMP9999998\n")
+    with pytest.raises(ValueError, match="unresolved source identifiers"):
+        build_snapshot(manifest, records, tmp_path)
+    entry["member_root"] = "SMP9999998"  # an attached stub
+    manifest.write_text(json.dumps([entry]))
+    with pytest.raises(ValueError, match="primary pathway definition"):
+        build_snapshot(manifest, records, tmp_path)
