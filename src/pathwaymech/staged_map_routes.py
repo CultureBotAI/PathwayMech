@@ -315,6 +315,10 @@ def stage_routes(repo, commit, bundle, sets, claw, *, viewport=False):
         if b'<details id="unplotted">' in native:
             link = f'<p><a href="{archived}#unplotted">Records without text-map coordinates</a></p>'
             host = host.replace('<p><a id="native-map"', link + '<p><a id="native-map"')
+        if (pages / "schema.html").is_file():
+            host = host.replace(
+                '<a href="https://culturebotai.github.io/mechs/">',
+                '<a href="schema.html">Schema</a> <a href="https://culturebotai.github.io/mechs/">')
         route.write_text(host, encoding="utf-8")
         release["routes"][filename] = {
             "native": archived,

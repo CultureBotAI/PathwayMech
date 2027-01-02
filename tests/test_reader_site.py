@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 import pytest
+import yaml
 
 import pathwaymech.cli as cli
 from pathwaymech.cli import render_site, SITE_URL, _record_page, _reference_url, _term_url
@@ -373,3 +374,72 @@ def test_the_corpus_date_comes_from_recorded_curation_never_the_clock():
     assert corpus_as_of([record()], []) == ""
     assert corpus_as_of([record(curation_history=[{"timestamp": "2026-10-12T21:00:00-05:00"}])],
                         []) == "2026-10-13 02:00 UTC"
+
+
+def test_schema_page_documents_every_class_slot_and_enum():
+    schema = yaml.safe_load((ROOT / "src/pathwaymech/schema/pathwaymech.yaml").read_text())
+    page = render_site([record()])["schema.html"]
+    for name, element in schema["classes"].items():
+        section = between(page, f'<section class="schema-class" id="class-{name}"', "</section>")
+        for slot in (element.get("attributes") or {}):
+            assert f'<tr id="class-{name}-{slot}">' in section, (name, slot)
+    for name, enum in schema["enums"].items():
+        section = between(page, f'<section class="schema-enum" id="enum-{name}"', "</section>")
+        for value in enum["permissible_values"]:
+            assert f"<dt><code>{value}</code>" in section, (name, value)
+    targets = set(re.findall(r'id="([^"]+)"', page))
+    assert {link[1:] for link in hrefs(page) if link.startswith("#")} <= targets
+    taxa = between(page, '<tr id="class-PathwayRecord-taxa">', "</tr>")
+    assert hrefs(taxa) == ["#class-NamedNode"]
+    assert "<td>Required, multivalued</td>" in taxa
+    history = between(page, '<tr id="class-PathwayRecord-curation_history">', "</tr>")
+    assert hrefs(history) == ["#class-CurationEvent"]
+    assert "<td>Optional, multivalued</td>" in history
+
+
+def test_schema_prose_keeps_format_examples_as_text(tmp_path):
+    """Schema descriptions give identifier formats, not citations to follow."""
+    schema = tmp_path / "fixture.yaml"
+    schema.write_text("""\
+id: https://example.org/fixture
+name: fixture
+prefixes:
+  linkml: https://w3id.org/linkml/
+default_range: string
+imports:
+  - linkml:types
+classes:
+  Thing:
+    description: A thing, cited as DOI:10.1000/xyz.
+    attributes:
+      reference:
+        description: A citation such as PMID:12345678 or https://example.org/x.
+enums:
+  Kind:
+    description: As in PMC1234567.
+    permissible_values:
+      one:
+        description: From doi:10.1000/abc.
+""")
+    page = cli._schema_page(schema_path=schema)
+    main = between(page, "<main", "</main>")
+    for example in ("DOI:10.1000/xyz", "PMID:12345678", "https://example.org/x",
+                    "PMC1234567", "doi:10.1000/abc"):
+        assert example in main
+    citations = ("https://pubmed.ncbi.nlm.nih.gov/", "https://doi.org/",
+                 "https://pmc.ncbi.nlm.nih.gov/", "https://example.org/")
+    assert [link for link in hrefs(main) if link.startswith(citations)] == []
+
+
+def test_the_schema_page_renders_the_same_bytes_twice():
+    cli._schema_reference.cache_clear()
+    first = cli._schema_page()
+    cli._schema_reference.cache_clear()
+    assert cli._schema_page() == first
+
+
+def test_schema_navigation_respects_the_depth_of_the_page():
+    for name, page in render_site([record()]).items():
+        if name.endswith(".html"):
+            link = "../schema.html" if name.startswith("records/") else "schema.html"
+            assert link in hrefs(between(page, "<header>", "</header>"))

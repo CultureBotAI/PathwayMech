@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import html
 import json
@@ -88,6 +89,7 @@ ROOT = Path(__file__).resolve().parents[2]
 # Where GitHub Pages serves pages/: site-root-absolute, for the not-found page,
 # which is served at whatever address was missing; and as a URL, for links
 # that leave the site, such as an issue naming a record page.
+SCHEMA_PATH = Path(__file__).parent / "schema" / "pathwaymech.yaml"
 SITE_PATH = "/PathwayMech/pages/"
 SITE_URL = f"https://culturebotai.github.io{SITE_PATH}"
 
@@ -396,6 +398,7 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
     }
     files["downloads/manifest.json"] = json.dumps(manifest, indent=2) + "\n"
     files["index.html"] = _home_page(records, map_description, fingerprint, provenance=note)
+    files["schema.html"] = _schema_page(corpus_note=note)
     files["pathway_index.json"] = pathway_index_json(records)
     # Shared viewer pinned to ProteinTraitsMech 9352c9602571c3e74a8eecfc0b5a45dbd8f11bc5.
     tree_source = Path(__file__).with_name("mech_tree")
@@ -498,6 +501,7 @@ mechanistic evidence to individual pathway edges.</p>
         <a href="pathway_index.json" download>Pathway index (JSON)</a>, and
         <a href="downloads/manifest.json">Version, row counts and file checksums</a>.</p>
       <p><strong>LinkML Schema &amp; Data Model:</strong>
+        <a href="schema.html">Read the schema guide</a> ·
         <a href="{gh_blob}/src/pathwaymech/schema/pathwaymech.yaml">\
 PathwayMech LinkML schema (<code>pathwaymech.yaml</code>)</a> ·
         <a href="{gh_blob}/src/pathwaymech/schema/mech_shared.yaml">\
@@ -1261,7 +1265,8 @@ def _page(
     <a href="{site_root}browse.html">Browse pathways</a>
     <a href="{site_root}map.html">Text map</a>
     <a href="{site_root}sequence-map.html">Sequence map (pLM)</a>
-    <a href="{site_root}index.html#downloads-title">Downloads &amp; Schema</a>
+    <a href="{site_root}index.html#downloads-title">Downloads</a>
+    <a href="{site_root}schema.html">Schema</a>
     <a href="https://github.com/CultureBotAI/PathwayMech">Source</a>
     <a href="https://culturebotai.github.io/mechs/">All Mech projects</a>
     <button type="button" id="theme-toggle" class="theme-toggle" \
@@ -2792,3 +2797,110 @@ def _gene_clusters(clusters: list[dict[str, object]]) -> str:
             "</li>"
         )
     return f"<h2>Biosynthetic gene clusters</h2><ul>{''.join(rendered)}</ul>"
+
+
+@functools.lru_cache(maxsize=4)
+def _schema_reference(schema_path: str, _digest: str) -> str:
+    """The schema page's content, cached on the schema's bytes (`_digest`)."""
+    from linkml_runtime.utils.schemaview import SchemaView
+
+    view = SchemaView(schema_path)
+    classes = view.all_classes()
+    enums = view.all_enums()
+
+    def ranges(slot: Any) -> str:
+        names = [alt.range for alt in (slot.any_of or slot.exactly_one_of or []) if alt.range]
+        out = []
+        for name in names or [slot.range or view.schema.default_range or "string"]:
+            code = f"<code>{html.escape(name)}</code>"
+            kind = "class" if name in classes else "enum" if name in enums else ""
+            out.append(f'<a href="#{kind}-{html.escape(name)}">{code}</a>' if kind else code)
+        return " or ".join(out)
+
+    def slot_row(owner: str, slot: Any) -> str:
+        name = html.escape(slot.name)
+        note = " (identifier)" if slot.identifier else ""
+        cardinality = ("Required" if slot.required or slot.identifier else "Optional") + (
+            ", multivalued" if slot.multivalued else "")
+        pattern = (f'<br><span class="schema-pattern">Pattern '
+                   f'<code>{html.escape(slot.pattern)}</code></span>' if slot.pattern else "")
+        return (f'<tr id="class-{html.escape(owner)}-{name}"><th scope="row"><code>{name}</code>'
+                f"{note}</th><td>{ranges(slot)}</td><td>{cardinality}</td>"
+                f"<td>{html.escape(slot.description or '')}{pattern}</td></tr>")
+
+    sections = []
+    for name, element in classes.items():
+        slots = view.class_induced_slots(name)
+        anchor = html.escape(name)
+        table = (f'<div class="table-scroll" role="region" tabindex="0" '
+                 f'aria-label="{anchor} slots"><table><caption>{anchor} slots ({len(slots)})'
+                 '</caption><thead><tr><th scope="col">Slot</th><th scope="col">Range</th>'
+                 '<th scope="col">Cardinality</th><th scope="col">Description</th></tr>'
+                 f"</thead><tbody>{''.join(slot_row(name, slot) for slot in slots)}</tbody>"
+                 "</table></div>" if slots else "<p>This class declares no slots.</p>")
+        parent = (f' <span class="schema-meta">is a <a href="#class-{html.escape(element.is_a)}">'
+                  f"{html.escape(element.is_a)}</a></span>" if element.is_a else "")
+        sections.append(
+            f'<section class="schema-class" id="class-{anchor}" '
+            f'aria-labelledby="class-{anchor}-heading">'
+            f'<h3 id="class-{anchor}-heading">{anchor}{parent}</h3>'
+            f"<p>{html.escape(element.description or '')}</p>{table}</section>")
+    values = []
+    for name, enum in enums.items():
+        anchor = html.escape(name)
+        entries = []
+        for text, value in (enum.permissible_values or {}).items():
+            meaning = ""
+            if value.meaning:
+                url = _term_url(value.meaning)
+                code = f"<code>{html.escape(value.meaning)}</code>"
+                meaning = f' <a href="{html.escape(url)}">{code}</a>' if url else f" {code}"
+            entries.append(f"<dt><code>{html.escape(text)}</code>{meaning}</dt>"
+                           f"<dd>{html.escape(value.description or 'No description.')}</dd>")
+        values.append(
+            f'<section class="schema-enum" id="enum-{anchor}" '
+            f'aria-labelledby="enum-{anchor}-heading">'
+            f'<h3 id="enum-{anchor}-heading">{anchor}</h3>'
+            f"<p>{html.escape(enum.description or '')}</p>"
+            f'<dl class="schema-values">{"".join(entries)}</dl></section>')
+    source = f"src/pathwaymech/schema/{Path(schema_path).name}"
+    shared = " and ".join(
+        f'<a href="{GITHUB_BLOB}/src/pathwaymech/schema/{name}"><code>{name}</code></a>'
+        for name in ("mech_shared.yaml", "history.yaml"))
+    contents = " · ".join(f'<a href="#class-{html.escape(n)}">{html.escape(n)}</a>'
+                          for n in classes)
+    enum_contents = " · ".join(f'<a href="#enum-{html.escape(n)}">{html.escape(n)}</a>'
+                               for n in enums)
+    return f"""<nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">PathwayMech</a> <span aria-hidden="true">/</span>
+      <span aria-current="page">Schema</span></nav>
+    <p>{html.escape(view.schema.description or "")}</p>
+    <p class="schema-meta">Generated by <code>just render-pages</code> from
+      <a href="{GITHUB_BLOB}/{source}"><code>{source}</code></a>, version
+      {html.escape(str(view.schema.version or "not stated"))}. Each class lists the slots
+      LinkML resolves for it. Descriptions are shown as written, without links: the
+      identifiers in them are format examples. Schema licence:
+      <a href="{GITHUB_BLOB}/LICENSE-CODE">{html.escape(view.schema.license or "BSD-3-Clause")}</a>.
+      The vendored fleet schemas {shared} are published as YAML.</p>
+    <nav class="schema-contents" aria-labelledby="schema-contents-title">
+      <h2 id="schema-contents-title">Contents</h2>
+      <p><strong>Classes:</strong> {contents}</p>
+      <p><strong>Enumerations:</strong> {enum_contents}</p></nav>
+    <section aria-labelledby="schema-classes">
+      <h2 id="schema-classes">Classes ({len(classes)})</h2>{"".join(sections)}</section>
+    <section aria-labelledby="schema-enums">
+      <h2 id="schema-enums">Enumerations ({len(enums)})</h2>{"".join(values)}</section>"""
+
+
+def _schema_page(*, corpus_note: str = "", schema_path: Path = SCHEMA_PATH) -> str:
+    """Readable documentation of the record schema, read from the schema itself.
+
+    Every class with its induced slots and every enumeration with its values,
+    in the schema's own order and with no clock, so an unchanged schema renders
+    the same bytes and the pages/ check covers it.
+    """
+    digest = hashlib.sha256()
+    for source in sorted(schema_path.parent.glob("*.yaml")):
+        digest.update(source.read_bytes())
+    return _page("PathwayMech schema", _schema_reference(str(schema_path), digest.hexdigest()),
+                 provenance=corpus_note)
