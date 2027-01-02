@@ -18,7 +18,7 @@ from pathlib import Path
 from urllib.parse import urljoin
 from urllib.request import urlopen
 
-from pathwaymech.saved_maps import native_dimension
+from pathwaymech.saved_maps import MapPayload, native_dimension
 
 REVISION = "782f2dba25c9cace9a32858a11e023d041ca4d90"
 PAGE_NAMES = ("browse.html", "map.html", "sequence-map.html")
@@ -39,10 +39,8 @@ class PublishedPage(HTMLParser):
     def __init__(self, html):
         super().__init__()
         self.routes = {}
-        self.payloads = {}
         self.list_depth = 0
         self.entries = []
-        self.payload = None
         self.feed(html)
         self.close()
         require(not self.entries and not self.list_depth, "Incomplete catalogue list")
@@ -64,11 +62,6 @@ class PublishedPage(HTMLParser):
                     if record:
                         links.append(href)
                         break
-        if tag == "script" and attrs.get("type") == "application/json":
-            self.payload = attrs.get("id")
-            if self.payload:
-                require(self.payload not in self.payloads, f"Duplicate JSON script {self.payload}")
-                self.payloads[self.payload] = ""
 
     def handle_endtag(self, tag):
         if tag == "li" and self.entries:
@@ -81,12 +74,6 @@ class PublishedPage(HTMLParser):
                 self.routes[record] = links[0]
         if tag in ("ul", "ol") and self.list_depth:
             self.list_depth -= 1
-        if tag == "script":
-            self.payload = None
-
-    def handle_data(self, data):
-        if self.payload:
-            self.payloads[self.payload] += data
 
 
 def coordinates(x, y):
@@ -127,13 +114,13 @@ def published_inputs(documents):
     )
 
     def native_payload(route, element):
-        payloads = PublishedPage(documents[route]).payloads
-        require(
-            element in payloads,
-            f"{route} lacks native #{element}. For the published shared viewer, "
-            "follow docs/STAGE_SAVED_MAPS.md#verify-the-published-shared-maps.",
-        )
-        return json.loads(payloads[element])
+        try:
+            return MapPayload(documents[route].encode(), element).read()
+        except ValueError as error:
+            raise ValueError(
+                f"{route} invalid native #{element}: {error}. For the published shared viewer, "
+                "follow docs/STAGE_SAVED_MAPS.md#verify-the-published-shared-maps."
+            ) from error
 
     text = native_payload("map.html", "corpus-map-data")
     seq = native_payload("sequence-map.html", "seq-map-data")

@@ -136,7 +136,7 @@ def test_receipt_records_native_dimensions_and_source_revision(site):
 )
 def test_receipt_checks_dimension_against_source(site, route, tag):
     page = site / route
-    body = json.loads(baseline.PublishedPage(page.read_text()).payloads[tag])
+    body = baseline.MapPayload(page.read_bytes(), tag).read()
     body["dim"] = 37
     page.write_text(payload(tag, body))
     with pytest.raises(ValueError, match="dimension"):
@@ -156,7 +156,7 @@ def test_public_dimension_matches_receipt(site, route, tag, dim):
     receipt = baseline.read_baseline(site, site)
     documents = {name: (site / name).read_text() for name in baseline.PAGE_NAMES}
     baseline.compare_published(documents, receipt)
-    body = json.loads(baseline.PublishedPage(documents[route]).payloads[tag])
+    body = baseline.MapPayload(documents[route].encode(), tag).read()
     body["dim"] = dim
     documents[route] = payload(tag, body)
     with pytest.raises(ValueError, match="dimension"):
@@ -167,7 +167,7 @@ def test_receipt_normalizes_coordinates_in_both_fingerprints(site):
     original = baseline.read_baseline(site, site)
     page = site / "map.html"
     for x in (0, -0.0):
-        text = json.loads(baseline.PublishedPage(page.read_text()).payloads["corpus-map-data"])
+        text = baseline.MapPayload(page.read_bytes(), "corpus-map-data").read()
         text["points"][0].update(x=x, y=1)
         page.write_text(payload("corpus-map-data", text))
         changed = baseline.read_baseline(site, site)
@@ -186,7 +186,7 @@ def test_receipt_normalizes_coordinates_in_both_fingerprints(site):
 def test_public_comparison_normalizes_only_coordinates(site, route, tag, layer):
     receipt = baseline.read_baseline(site, site)
     documents = {name: (site / name).read_text() for name in baseline.PAGE_NAMES}
-    body = json.loads(baseline.PublishedPage(documents[route]).payloads[tag])
+    body = baseline.MapPayload(documents[route].encode(), tag).read()
     row = body[layer][0]
     for x in (0, -0.0):
         row.update(x=x, y=1)
@@ -206,7 +206,7 @@ def test_published_geometry_and_membership_require_independent_receipt(site):
     receipt = baseline.read_baseline(site, site)
     documents = {name: (site / name).read_text() for name in baseline.PAGE_NAMES}
     baseline.compare_published(documents, receipt)
-    body = json.loads(baseline.PublishedPage(documents["map.html"]).payloads["corpus-map-data"])
+    body = baseline.MapPayload(documents["map.html"].encode(), "corpus-map-data").read()
     body["points"][0]["x"] = 0.25
     documents["map.html"] = payload("corpus-map-data", body)
     with pytest.raises(ValueError, match="geometry"):
@@ -247,6 +247,26 @@ def test_unmapped_text_point_with_matching_counts(site):
     path.write_text(json.dumps(data))
     with pytest.raises(ValueError, match="Unmapped text record absent"):
         baseline.read_baseline(site, site)
+
+
+@pytest.mark.parametrize(
+    "route, tag", [("map.html", "corpus-map-data"), ("sequence-map.html", "seq-map-data")]
+)
+@pytest.mark.parametrize("case", ["earlier element", "later element", "wrong type", "wrong tag"])
+def test_required_payload_is_one_json_script(site, route, tag, case):
+    receipt = baseline.read_baseline(site, site)
+    documents = {name: (site / name).read_text() for name in baseline.PAGE_NAMES}
+    baseline.compare_published(documents, receipt)
+    page = documents[route]
+    shadow = f'<div id="{tag}"></div>'
+    documents[route] = {
+        "earlier element": shadow + page,
+        "later element": page + shadow,
+        "wrong type": page.replace("application/json", "text/plain"),
+        "wrong tag": page.replace("script", "div"),
+    }[case]
+    with pytest.raises(ValueError, match=tag):
+        baseline.compare_published(documents, receipt)
 
 
 @pytest.mark.parametrize("route", ["map.html", "sequence-map.html"])
