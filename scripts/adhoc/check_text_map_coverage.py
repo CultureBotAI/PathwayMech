@@ -88,15 +88,19 @@ def reset_controls(page, base, route, prefix, defaults):
         expect(page.locator(f"#{prefix}-{key}")).to_have_value(value)
 
 
-def native_points(page, base):
-    page.goto(urljoin(base, "map.html"), wait_until="domcontentloaded")
-    payload = page.locator('script#corpus-map-data[type="application/json"]')
+def native_payload(page, route, element):
+    payload = page.locator(f'script#{element}[type="application/json"]')
     if not payload.count():
         raise ValueError(
-            "map.html lacks native #corpus-map-data. For the published shared viewer, "
+            f"{route} lacks native #{element}. For the published shared viewer, "
             "follow docs/STAGE_SAVED_MAPS.md#verify-the-published-shared-maps."
         )
-    return payload.evaluate("el => JSON.parse(el.textContent).points")
+    return payload.evaluate("el => JSON.parse(el.textContent)")
+
+
+def native_points(page, base):
+    page.goto(urljoin(base, "map.html"), wait_until="domcontentloaded")
+    return native_payload(page, "map.html", "corpus-map-data")["points"]
 
 
 def check(page, base):

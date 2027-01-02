@@ -115,8 +115,18 @@ def published_inputs(documents):
     require(
         routes and len(set(routes.values())) == len(routes), "Catalogue destinations are ambiguous"
     )
-    text = json.loads(PublishedPage(documents["map.html"]).payloads["corpus-map-data"])
-    seq = json.loads(PublishedPage(documents["sequence-map.html"]).payloads["seq-map-data"])
+
+    def native_payload(route, element):
+        payloads = PublishedPage(documents[route]).payloads
+        require(
+            element in payloads,
+            f"{route} lacks native #{element}. For the published shared viewer, "
+            "follow docs/STAGE_SAVED_MAPS.md#verify-the-published-shared-maps.",
+        )
+        return json.loads(payloads[element])
+
+    text = native_payload("map.html", "corpus-map-data")
+    seq = native_payload("sequence-map.html", "seq-map-data")
     require(text["count"] == len(text["points"]), "Published text count differs")
     for key in ("protein", "pathway"):
         require(seq[key + "_count"] == len(seq[key + "s"]), "Published " + key + " count differs")
@@ -324,7 +334,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--pages", type=Path)
-    source.add_argument("--published-url", help="Compare public HTML with the saved receipt")
+    source.add_argument(
+        "--published-url", help="Compare an archived native site with the saved receipt"
+    )
     parser.add_argument("--receipt", type=Path, default=ROOT / "reports/map-viewer-baseline.json")
     parser.add_argument("--embeddings", type=Path, default=Path("data/embeddings"))
     args = parser.parse_args()

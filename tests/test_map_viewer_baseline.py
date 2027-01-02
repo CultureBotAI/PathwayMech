@@ -166,3 +166,16 @@ def test_unmapped_text_point_with_matching_counts(site):
     path.write_text(json.dumps(data))
     with pytest.raises(ValueError, match="Unmapped text record absent"):
         baseline.read_baseline(site, site)
+
+
+@pytest.mark.parametrize("route", ["map.html", "sequence-map.html"])
+def test_shared_host_requires_published_checks(site, route):
+    receipt = baseline.read_baseline(site, site)
+    documents = {name: (site / name).read_text() for name in baseline.PAGE_NAMES}
+    baseline.compare_published(documents, receipt)
+    documents[route] = (
+        '<div id="map-host" data-index="map-preview/index.json"></div>'
+        '<script type="module" src="map-preview/route.js"></script>'
+    )
+    with pytest.raises(ValueError, match=rf"{route}.*native.*STAGE_SAVED_MAPS"):
+        baseline.compare_published(documents, receipt)

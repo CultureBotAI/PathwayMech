@@ -1,6 +1,6 @@
 """Check pre-migration sequence map navigation in Chrome, CLAW #426, 2026-12-12.
 
-Input is a published PathwayMech /pages/ URL. Verify both legacy bookmarks, a
+Input is an archived native /pages/ URL. Verify both legacy bookmarks, a
 protein with multiple record destinations, its pathway centroid, and Back on a
 phone and desktop. Output is a per-viewport receipt.
 """
@@ -19,6 +19,7 @@ from check_text_map_coverage import (  # noqa: E402
     check_marker,
     choose_filters,
     cold_bookmark,
+    native_payload,
     reset_controls,
 )
 
@@ -29,7 +30,7 @@ def check(page, base):
     page.wait_for_url(urljoin(base, "sequence-map.html"), wait_until="domcontentloaded")
     mode = page.get_by_label("Projection view")
     status = page.locator("#seq-status")
-    payload = page.locator("#seq-map-data").evaluate("el => JSON.parse(el.textContent)")
+    payload = native_payload(page, "sequence-map.html", "seq-map-data")
     proteins, pathways = payload["proteins"], payload["pathways"]
     protein = next(p for p in proteins if len(p["pathway_urls"]) > 1)
     by_url = {p["url"]: p for p in pathways}

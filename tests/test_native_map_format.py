@@ -64,3 +64,15 @@ def test_text_marker_reports_both_document_responses(monkeypatch, capsys):
 
     probe.check(page, "https://fixture.invalid/pages/")
     assert "selected record HTTP 200, then HTTP 304" in capsys.readouterr().out
+
+
+def test_shared_sequence_host_reports_native_format(page):
+    from scripts.adhoc import check_sequence_map_views
+
+    shared = (
+        '<a href="sequence-map.html">Sequence map</a>'
+        '<div id="map-host" data-index="map-preview/pathway-sequence-index.json"></div>'
+    )
+    page.route("**/*", lambda route: route.fulfill(content_type="text/html", body=shared))
+    with pytest.raises(ValueError, match=r"sequence-map\.html.*seq-map-data.*STAGE_SAVED_MAPS"):
+        check_sequence_map_views.check(page, "https://fixture.invalid/pages/")
