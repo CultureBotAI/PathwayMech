@@ -192,6 +192,13 @@ uv run --locked pathwaymech-package-pages --out .temp/map-rehearsal/shared/Pathw
   --shared-with-claw "$CLAW_CHECKOUT"
 ```
 
+The packaging command counts all files and sums their uncompressed sizes in
+the final site directory before releasing it for upload. The shared command
+above measured 359 files and 174,540,390 bytes on 2027-01-01, including the
+root redirect and generated assets. Adding 25% and rounding up to the next
+10 files and 10 million bytes gives limits of 450 files and 220,000,000 bytes.
+Exceeding either limit stops packaging. Both workflows log usage and limits.
+
 Both packages should use the same PathwayMech commit. Pass `--revision` to
 package a particular commit. Each site goes in a new directory. Serve either
 `native/` or `shared/` as the HTTP root, then open `/PathwayMech/`. The

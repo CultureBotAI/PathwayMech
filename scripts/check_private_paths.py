@@ -3,7 +3,7 @@
 Run at the repository root with --base and optionally --head. Without --head,
 include nonignored new files. Inspect text, gzip and ZIP. Unreadable parts warn.
 Exit 1 for increased counts and 2 for Git or argument errors.
-Ignore only the runner/work and username/repo checkouts under home prefixes.
+Ignore runner/work and username/repo checkouts and two known build messages.
 Same-count replacements, nested escapes and unreadable content can hide paths.
 So can an exempt checkout with an escaped slash after the account (%2F, \\u002f).
 A dot or two letters before /home also hide it, including multi-letter options.
@@ -45,6 +45,13 @@ USERS = re.compile(
 )
 HOME = re.compile(rb"(?<![A-Za-z]{2})(?<!\.)/home/" + ACCOUNT)
 WEB = re.compile(rb"""(?i:https?://)[^\s"'<>?,;|#()]+""")
+# Match just the diagnostic, including in a JSON-encoded hosted job log.
+RUNNER_PATH = re.compile(rb"Added /home[/]runner/\.local/bin to the path(?=\\n|\r?$)", re.M)
+RDKIT_HEADER = re.compile(
+    rb"^Violation occurred on line \d+ in file /Users[/]runner/miniforge3/conda-bld/"
+    rb"rdkit-meta_\d+/work/Code/GraphMol/PeriodicTable\.h\r?$",
+    re.M,
+)
 # Preserve a native separator before an account starting with a JSON escape letter.
 ESCAPE = re.compile(
     rb"(?:%[\da-fA-F]{2})+|\\u0025([\da-fA-F]{2})|"
@@ -62,6 +69,10 @@ def decode(match):
 
 def count(data):
     def prefixes(text):
+        if b"rdkit-meta_" in text:
+            text = RDKIT_HEADER.sub(b"", text)
+        if b"Runner Image Provisioner" in text and b"Hosted Compute Agent" in text:
+            text = RUNNER_PATH.sub(b"", text)
         total = sum(1 for _ in USERS.finditer(text)) if b"users" in text.lower() else 0
         if b"/home/" in text:
             total += sum(1 for _ in HOME.finditer(WEB.sub(b" ", text)))

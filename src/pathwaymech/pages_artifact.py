@@ -8,6 +8,19 @@ from tempfile import TemporaryDirectory
 from pathwaymech.saved_maps import stage, staging_destination
 from pathwaymech.staged_map_routes import export_pages_files
 
+# Measured shared site and headroom in docs/STAGE_SAVED_MAPS.md.
+MAX_FILES = 450
+MAX_BYTES = 220_000_000
+
+
+def check_budget(site: Path) -> None:
+    files = [p for p in site.rglob("*") if p.is_file()]
+    size = sum(p.stat().st_size for p in files)
+    usage = f"{len(files)}/{MAX_FILES} files, {size}/{MAX_BYTES} bytes"
+    if len(files) > MAX_FILES or size > MAX_BYTES:
+        raise ValueError(f"Pages budget exceeded ({usage})")
+    print(f"Pages budget OK ({usage})")
+
 
 def package(repo: Path, revision: str, output: Path, claw: Path | None = None):
     git = ["git", "-C", str(repo)]
@@ -32,6 +45,7 @@ def package(repo: Path, revision: str, output: Path, claw: Path | None = None):
             entrypoint = site / name
             if not entrypoint.is_file() or entrypoint.stat().st_size == 0:
                 raise ValueError(f"A Pages release must include a nonempty {name}")
+        check_budget(site)
         site.rename(output)
     return commit
 

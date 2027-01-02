@@ -284,7 +284,8 @@ print(package(Path(sys.argv[1]), sys.argv[2], Path(sys.argv[3])))
         cwd=Path(__file__).resolve().parents[1] / "src",
         text=True,
     )
-    revision, packaged = result.splitlines()
+    revision, budget, packaged = result.splitlines()
+    assert budget.startswith("Pages budget OK (")
     assert re.fullmatch(r"revision=[0-9a-f]{40}", revision)
     assert packaged == sha
     assert (output / "pages/map.html").is_file()
@@ -1108,3 +1109,20 @@ def test_baseline_verifies_committed_inputs_and_staged_contents(
     main(["--repo", str(repo), "--revision", later, "--out", str(later_output)])
     with pytest.raises(ValueError, match="Staged HTML sequence-map.html"):
         compare(later_output, baseline, repo)
+
+
+@pytest.mark.parametrize("limit", ["MAX_FILES", "MAX_BYTES"])
+def test_pages_budget_covers_the_entire_staged_tree(snapshot, tmp_path, monkeypatch, limit):
+    from pathwaymech import pages_artifact
+
+    repo, sha = snapshot
+    output = tmp_path / "artifact"
+    package(repo, sha, output)
+    files = [p for p in output.rglob("*") if p.is_file()]
+    size = len(files) if limit == "MAX_FILES" else sum(p.stat().st_size for p in files)
+    monkeypatch.setattr(pages_artifact, limit, size)
+    package(repo, sha, tmp_path / "at-limit")
+    monkeypatch.setattr(pages_artifact, limit, size - 1)
+    with pytest.raises(ValueError, match="Pages budget"):
+        package(repo, sha, tmp_path / "over-limit")
+    assert not (tmp_path / "over-limit").exists()
