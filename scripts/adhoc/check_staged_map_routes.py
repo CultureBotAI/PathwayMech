@@ -16,7 +16,7 @@ from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit
 from urllib.request import urlopen
 
 from check_staged_map_browser import QuietHandler, monitor
-from check_staged_route_points import verify_points
+from check_staged_route_points import verify_points, verify_scalar_matches
 from playwright.sync_api import expect, sync_playwright
 
 
@@ -452,6 +452,7 @@ def check_sequence(native, page, base):
         expect(page.locator('[data-map-filter="taxon"]')).to_have_value("retired taxon")
         assert page.url == retired
         native_link(page, "native-sequence-map.html")
+    verify_scalar_matches(scalar_fields, cases)
     rows["filtered"] = cases
     rows["edited"] = check_sequence_filter_history(native, page, base)
     held = address(

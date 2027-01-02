@@ -103,7 +103,7 @@ def test_annotation_late_batch_failure_is_not_partial_success():
 
 
 @pytest.mark.parametrize("use_git", [False, True])
-def test_zero_selected_files_are_incomplete(tmp_path, use_git):
+def test_zero_selected_files_are_incomplete(tmp_path, use_git, isolated_git):
     if use_git:
         for args in [("init", "-q"), ("-c", "user.name=Test", "-c",
                      "user.email=test@example.invalid", "commit", "--allow-empty", "-qm", "empty")]:
@@ -164,7 +164,7 @@ def test_wrong_case_stray_url_is_detected_as_broken(tmp_path, prefilter):
     assert report.link_checks[0]["status"] == "unknown_record"
 
 
-def test_pinned_blob_reader_preserves_duplicate_blobs_and_unusual_paths(tmp_path):
+def test_pinned_blob_reader_preserves_duplicate_blobs_and_unusual_paths(tmp_path, isolated_git):
     names = ["data/a.yaml", "data/nested/tab\tline\ncopy.yaml"]
     payload = b"identifier: same-record\n"
     for name in names:
@@ -195,3 +195,83 @@ def test_prefilter_preserves_literal_corpus_and_accession_matching(tmp_path, tex
     assert coverage.files_parsed == int(selected)
     assert coverage.files_filtered == int(not selected)
     assert coverage.status == "complete"
+
+
+@pytest.fixture
+def pin(tmp_path, isolated_git):
+    """Build tree entries in Git, including names a host filesystem might reject."""
+    def git(*args, data=None):
+        return subprocess.check_output(["git", "-C", str(tmp_path), *args], input=data)
+
+    git("init", "-q")
+
+    def commit(entries):
+        index = bytearray()
+        for payload, names in entries:
+            oid = git("hash-object", "-w", "--stdin", data=payload).strip()
+            for name in names:
+                index.extend(b"100644 " + oid + b"\t" + name + b"\0")
+        git("update-index", "-z", "--index-info", data=bytes(index))
+        git("-c", "user.name=Test", "-c", "user.email=", "commit", "-qm", "fixture")
+        return "HEAD"
+
+    return commit
+
+
+@pytest.mark.parametrize("extra", [[], [b"unrelated-\xff.txt"]])
+def test_ref_inventory_ignores_unrelated_paths(tmp_path, pin, extra):
+    payload = b"id: Example\n"
+    ref = pin([(payload, [b"data/one.yaml", *extra])])
+    spec = cross.MechSpec("Sibling", ["data/*.yaml"])
+    assert list(cross.git_documents(tmp_path, ref, spec)) == [("data/one.yaml", payload)]
+
+
+def test_selected_non_utf8_path_fails_with_the_record_name(tmp_path, pin):
+    ref = pin([(b"id: Example\n", [b"data/bad-\xff.yaml"])])
+    with pytest.raises(OSError, match=r"data/bad-\\xff\.yaml"):
+        list(cross.git_documents(tmp_path, ref, cross.MechSpec("Sibling", ["data/*.yaml"])))
+
+
+def test_selected_record_symlink_is_not_yaml(tmp_path, pin):
+    (tmp_path / "link.yaml").symlink_to("example.txt")
+    subprocess.run(["git", "-C", str(tmp_path), "add", "link.yaml"], check=True)
+    ref = pin([(b"other\n", [b"example.txt"])])
+    with pytest.raises(OSError, match=r"link\.yaml.*symbolic link"):
+        list(cross.git_documents(tmp_path, ref, cross.MechSpec("Sibling", ["*.yaml"])))
+
+
+def test_subdirectory_inventory_keeps_relative_paths_across_blob_batches(tmp_path, pin):
+    root = tmp_path / "nested"
+    root.mkdir()
+    names = [f"data/{i:04}.yaml" for i in range(2001)]
+    payloads = [b"id: A\n", b"id: B\nextra: a longer blob"]
+    ref = pin([(body, [b"nested/" + name.encode() for name in names[i::2]])
+               for i, body in enumerate(payloads)] + [(b"outside", [b"data/other.yaml"])])
+    actual = cross.git_documents(root, ref, cross.MechSpec("Sibling", ["data/*.yaml"]))
+    assert list(actual) == [(name, payloads[i % 2]) for i, name in enumerate(names)]
+
+
+def test_configured_url_is_counted_once(tmp_path):
+    url = cross.record_url("GO:42")
+    (tmp_path / "a.yaml").write_text(yaml.safe_dump({"link": url}))
+    spec = cross.MechSpec("Sibling", ["*.yaml"], link_slots=[cross.SlotSpec("link")])
+    _, links, errors = cross.scan_sibling(tmp_path, spec)
+    assert not errors and [link.target for link in links] == [url]
+
+
+def test_cli_fetches_both_caches_without_network(tmp_path, monkeypatch):
+    root, _, args = cli_fixture(tmp_path)
+    sgd, annotations = tmp_path / "sgd.json", tmp_path / "annotations.json"
+    mapping = {"SGD:S000001049": ["P10614"]}
+    results = {"P0A749": {"rhea": ["RHEA:18681"]}}
+
+    def fetch(ids):
+        assert set(ids) == {"P0A749"}
+        return results
+
+    monkeypatch.setattr(cross, "fetch_sgd_uniprot_map", lambda: mapping)
+    monkeypatch.setattr(cross, "fetch_uniprot_annotations", fetch)
+    assert cross.main([*args, "--sgd-map", str(sgd), "--fetch-sgd-map",
+                       "--annotations", str(annotations), "--fetch-annotations"], root) == 0
+    assert json.loads(sgd.read_text()) == mapping
+    assert json.loads(annotations.read_text()) == results

@@ -97,6 +97,19 @@ def test_declared_types_directions_edges_ids_and_evidence_are_preserved():
     assert item == before
 
 
+def test_full_node_label_line_before_a_long_word_has_no_trailing_space():
+    # The separator fills column 28 before the next word has to split.
+    label = "a" * 27 + " " + "b" * 31
+    item = record(
+        participants=[{"id": "a", "label": label}, {"id": "b", "label": "Target"}],
+        mechanistic_edges=[edge("a", "b")],
+    )
+    node = diagram(item).find('.//s:a[@data-node-id="a"]', NS)
+    assert node.attrib["data-node-label"] == label
+    lines = node.findall('s:text[@class="graph-node-label"]', NS)
+    assert [line.text for line in lines] == ["a" * 27, "b" * 28, "bbb"]
+
+
 def test_empty_cluster_has_no_invented_network_and_taxa_only_appear_when_asserted():
     empty = graph_html(record(gene_clusters=[{"id": "cluster:1"}]), {}, {})
     assert "No supported network is recorded" in empty

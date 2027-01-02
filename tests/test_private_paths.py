@@ -11,7 +11,7 @@ from urllib.parse import quote_from_bytes
 
 import pytest
 
-from scripts.check_private_paths import count
+from scripts.check_private_paths import USERS, count
 
 CHECK = Path(__file__).resolve().parents[1] / "scripts/check_private_paths.py"
 ACCOUNT = b"fixture-1025"
@@ -209,7 +209,7 @@ def test_windows_profile_forms(repo, style):
     }
     (repo / "trace").write_bytes(data[style])
     commit(repo)
-    expected = b"" if style in {"ordinary", "case"} else increase("trace")
+    expected = b"" if style == "ordinary" else increase("trace")
     assert check(repo, int(bool(expected)), "HEAD^", "--head", "HEAD") == expected
 
 
@@ -354,7 +354,7 @@ MIXED = MAC.replace(b"Users", b"uSeRS")
 
 @pytest.mark.parametrize(("value", "expected"), [
     (MAC.lower(), 0),
-    (MAC.upper(), 0),
+    (MAC.upper(), 1),
     (MIXED + b"/Documents/report", 0),
     (b'{"location":"' + MIXED + b'/file"}', 0),
     (b"file://" + MIXED, 0),
@@ -391,7 +391,30 @@ def test_users_prefix_is_case_sensitive(repo):
     log.write_bytes((MAC + b"/Data\n") * 2)
     assert check(repo, 1) == increase("log", 0, 2)
     log.write_bytes(MAC.upper() + b"/Data\n" + MAC + b"/data")
-    assert check(repo, 1) == increase("log")
+    assert check(repo, 1) == increase("log", 0, 2)
+
+
+@pytest.mark.parametrize("root", [b"Users", b"USERS", b"users", b"uSeRs"])
+@pytest.mark.parametrize("sep", [b"/", b"\\", b"\\\\"])
+def test_drive_selects_windows_once(root, sep):
+    path = b"q:" + sep.join([b"", root, ACCOUNT, b"trace"])
+    assert count(path) == 1
+    assert [m.lastgroup for m in USERS.finditer(path)] == ["Windows"]
+    assert count(json.dumps(path.decode()).encode()) == 1
+    assert count(quote_from_bytes(path, safe="").encode()) == 1
+    assert count(path + b"\n" + MAC) == 2
+
+
+def test_macos_root_spelling_decides_even_inside_web_requests():
+    lower = MAC.lower()
+    upper = MAC.upper()
+    public = b"https://example.invalid" + lower
+    assert count(b"GET " + lower + b" HTTP/1.1") == 0
+    assert count(b"file://" + lower) == 0
+    assert count(public + b"," + upper) == 1
+    assert count(public + b'?path=' + upper.replace(b"/", b"%2F")) == 1
+    assert count(b"https://example.invalid" + upper) == 1
+    assert count(b" ".join([lower, MAC, MIXED, upper])) == 2
 
 
 @pytest.mark.parametrize("root", [LINUX, MAC, WIN])
@@ -494,14 +517,18 @@ BUILD_HEADER = (MAC.replace(ACCOUNT, b"runner") +
     (SEARCH, 1),
     (SEARCH + b":/opt/src:" + MAC + b"/two", 2),
     (WIN + b"\\one", 1),
-    # A Unicode-escaped percent sign would need a second decoding pass.
-    (encoded_locator(LINUX), 0),
-    (encoded_locator(MAC), 0),
-    (encoded_locator(WIN), 0),
+    (encoded_locator(LINUX), 1),
+    (encoded_locator(MAC), 1),
+    (encoded_locator(WIN), 1),
     (b"-I" + MIXED + b"/include", 0),
     (b"Runner Image Provisioner\nHosted Compute Agent\nAdded " + RUNNER_TOOL
-     + b" to the path\n", 1),
-    (b"Violation occurred on line 93 in file " + BUILD_HEADER, 1),
+     + b" to the path\n", 0),
+    (b"Violation occurred on line 93 in file " + BUILD_HEADER, 0),
+    (RUNNER_TOOL, 1),
+    (BUILD_HEADER, 1),
+    (b"Runner Image Provisioner\\nHosted Compute Agent\\nAdded " + RUNNER_TOOL
+     + b" to the path\\n" + LINUX + b"/notes", 1),
+    (b"Violation occurred on line 93 in file " + BUILD_HEADER + b"\n" + MAC + b"/notes", 1),
 ])
 def test_reviewer_cases_in_both_git_modes(repo, value, expected):
     (repo / "log").write_bytes(value)
@@ -527,7 +554,23 @@ def test_equal_prefix_count_is_neutral(repo, before, after):
 def test_one_decoding_pass_also_applies_to_compressed_members(repo):
     (repo / "log.gz").write_bytes(gzip.compress(SEARCH))
     (repo / "log.zip").write_bytes(archive(note=encoded_locator(LINUX)))
-    assert check(repo, 1) == increase("log.gz")
+    assert sorted(check(repo, 1).splitlines(True)) == [increase("log.gz"), increase("log.zip")]
+
+
+@pytest.mark.parametrize("root", [LINUX, MAC, WIN.replace(b"Users", b"uSeRs")])
+def test_json_percent_is_one_escape_and_spelling_is_neutral(repo, root):
+    escaped = encoded_locator(root)
+    plain = escaped.replace(rb"\u0025", b"%")
+    assert count(escaped + b"\n" + plain) == 2
+    assert count(escaped.replace(rb"\u0025", rb"\u002525")) == 0
+    assert count(escaped.replace(rb"\u0025", rb"\\u0025")) == 0
+    path = repo / "log"
+    path.write_bytes(escaped)
+    commit(repo)
+    path.write_bytes(plain)
+    assert not check(repo, 0)
+    commit(repo)
+    assert not check(repo, 0, "HEAD^", "--head", "HEAD")
 
 
 @pytest.mark.parametrize("root", [LINUX, MAC, WIN])
@@ -561,7 +604,8 @@ def test_escaped_literal_backslash_keeps_the_count(repo):
 
 def test_help_names_counting_limits():
     help_text = subprocess.check_output([sys.executable, str(CHECK), "--help"], text=True)
-    for gap in ("Same-count replacements", "nested escapes", "case-sensitive"):
+    for gap in ("Same-count replacements", "nested escapes", "case-sensitive",
+                "Users or USERS", "web route", "dot segments", "one pass"):
         assert gap in " ".join(help_text.split())
 
 

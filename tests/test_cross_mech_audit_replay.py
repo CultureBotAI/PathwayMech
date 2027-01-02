@@ -9,7 +9,7 @@ import pytest
 SCRIPT = Path(__file__).resolve().parents[1] / "research/cross_mech/2026-10-05/reproduce.py"
 
 
-def test_dated_audit_reads_pinned_pathways_after_checkout_changes(tmp_path):
+def test_dated_audit_reads_pinned_pathways_after_checkout_changes(tmp_path, isolated_git):
     def git(*args):
         return subprocess.check_output(["git", "-C", str(tmp_path), *args], text=True).strip()
 

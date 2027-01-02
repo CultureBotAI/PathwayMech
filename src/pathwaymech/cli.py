@@ -408,8 +408,7 @@ def _home_page(records: list, map_description: str, version: str = "") -> str:
         <label class="visually-hidden" for="hero-search-input">\
 Search pathways by name, organism, or identifier</label>
         <input id="hero-search-input" name="q" type="search"
-               placeholder="Search {len(records):,} pathways by name, organism, \
-reaction, or ID (e.g. methanogenesis, MetaCyc)...">
+               placeholder="Pathway name, organism or ID">
         <button type="submit">Search pathways</button>
       </form>
       <div class="home-actions">
@@ -1295,7 +1294,7 @@ def _browse_controls(
   <div class="facet-group">
     <label for="pathway-query">Search pathway name, organism, or identifier</label>
     <input id="pathway-query" name="q" type="search" \
-placeholder="e.g. methanogenesis, MetaCyc...">
+placeholder="e.g. methanogenesis">
   </div>
   <div class="facet-group">
     <label for="pathway-type">Pathway class</label>
@@ -1664,8 +1663,8 @@ def _load_or_fallback_sequence_map(records: list, root: Path) -> dict[str, Any]:
                     "id": entry["id"],
                     "label": entry["label"],
                     "url": entry["url"],
-                    "x": round(sum(xs) / len(xs), 4),
-                    "y": round(sum(ys) / len(ys), 4),
+                    "x": round(math.fsum(xs) / len(xs), 4),
+                    "y": round(math.fsum(ys) / len(ys), 4),
                     "pathway_type": entry["pathway_type"],
                     "top_taxon": entry["top_taxon"],
                     "taxa": sorted(entry["taxa"]),

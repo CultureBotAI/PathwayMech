@@ -7,75 +7,57 @@ import json
 import shutil
 import subprocess
 from html import escape
-from html.parser import HTMLParser
 from importlib.resources import files
 from pathlib import Path
+
+from pathwaymech.native_map_html import parse_map_html
 
 VIEWER_REVISION = "170639fd63574d85ee2256cb31e00f9592ceef59"
 VIEWPORT_REVISION = "94df088b0e488298dc2caff365e7db10b1f0c92b"
 VIEWER_DIR = "src/kg_microbe_embeddings/viewer"
 
 
-class NativeMenus(HTMLParser):
+def _label_text(node):
+    """Include inline label text and tails, excluding the enclosed menu's choices."""
+    yield node.text or ""
+    for child in node:
+        if child.tag != "select" and isinstance(child.tag, str):
+            yield from _label_text(child)
+        yield child.tail or ""
+
+
+class NativeMenus:
     """Read labels and ordered choices from the committed native HTML."""
 
     def __init__(self, html: bytes):
-        super().__init__()
         self.labels: dict[str, str] = {}
         self.options: dict[str, dict[str, str]] = {}
-        self.select = self.label = self.option = None
-        self.label_parts: list[str] = []
-        self.option_parts: list[str] = []
-        self.feed(html.decode("utf-8"))
-        self.close()
+        document = parse_map_html(html, "native map controls")
+        for label in document.iter("label"):
+            control = label.get("for")
+            if control is None:
+                continue
+            if control in self.labels:
+                raise ValueError(f"Duplicate native map label {control}")
+            self.labels[control] = "".join(_label_text(label)).strip()
 
-    def handle_starttag(self, tag, attrs):
-        values = dict(attrs)
-        if tag == "label" and "for" in values:
-            self.label = values["for"]
-            self.label_parts = []
-        elif tag == "select":
-            self.select = values.get("id")
-            if not self.select:
+        for select in document.iter("select"):
+            control = select.get("id")
+            if not control:
                 raise ValueError("Anonymous native map select")
-            if self.select in self.options:
-                raise ValueError(f"Duplicate native map control {self.select}")
-            self.options[self.select] = {}
-        elif tag == "option" and self.select is not None:
-            self._finish_option()
-            self.option = values.get("value")
-            if self.option is None:
-                raise ValueError(f"Missing native option value in {self.select}")
-            self.option_parts = []
-
-    def handle_data(self, data):
-        if self.option is not None:
-            self.option_parts.append(data)
-        elif self.label is not None and self.select is None:
-            self.label_parts.append(data)
-
-    def _finish_option(self):
-        if self.option is None:
-            return
-        choices = self.options[self.select]
-        if self.option in choices:
-            raise ValueError(f"Duplicate choice in native map control {self.select}")
-        caption = "".join(self.option_parts).strip()
-        if not caption:
-            raise ValueError(f"Missing option caption in {self.select}")
-        choices[self.option] = caption
-        self.option = None
-
-    def handle_endtag(self, tag):
-        if tag == "label" and self.label is not None:
-            if self.label in self.labels:
-                raise ValueError(f"Duplicate native map label {self.label}")
-            self.labels[self.label] = "".join(self.label_parts).strip()
-            self.label = None
-        elif tag in ("option", "select"):
-            self._finish_option()
-            if tag == "select":
-                self.select = None
+            if control in self.options:
+                raise ValueError(f"Duplicate native map control {control}")
+            choices = self.options[control] = {}
+            for option in select.iter("option"):
+                value = option.get("value")
+                if value is None:
+                    raise ValueError(f"Missing native option value in {control}")
+                if value in choices:
+                    raise ValueError(f"Duplicate choice in native map control {control}")
+                caption = "".join(option.itertext()).strip()
+                if not caption:
+                    raise ValueError(f"Missing option caption in {control}")
+                choices[value] = caption
 
     def facet(self, key, field, kind, prefix="map-"):
         control = prefix + key
@@ -117,6 +99,22 @@ class NativeMenus(HTMLParser):
                 spec["boolean_labels"] = {"true": "Protein-grounded", "false": "Other"}
             colors.append(spec)
         return colors
+
+
+def sequence_default(document):
+    """Use the native single-select's initial value for every staged entry point."""
+    control = document.find(".//select[@id='seq-mode']")
+    if control is None:
+        # Coordinate-only snapshots predate the route controls.
+        return "pathways"
+    options = list(control.iter("option"))
+    if not options:
+        raise ValueError("Missing native sequence mode options")
+    selected = next((o for o in reversed(options) if "selected" in o.attrib), options[0])
+    value = selected.get("value")
+    if value not in {"pathways", "proteins"}:
+        raise ValueError("The native sequence map declares an unsupported default view")
+    return value
 
 
 def profiles(menus, sequence):
@@ -186,6 +184,9 @@ def export_pages_files(repo, revision, staged, *paths):
     """Copy the published static files from Git without applying export attributes."""
     git = ["git", "-C", str(repo)]
     tree = subprocess.check_output([*git, "ls-tree", "-rz", revision, "--", *paths])
+    if not tree:
+        raise ValueError("No native Pages files matched the requested paths")
+    entries = []
     for item in tree.split(b"\0")[:-1]:
         header, raw_path = item.split(b"\t", 1)
         mode, kind, oid = header.decode("ascii").split()
@@ -194,10 +195,31 @@ def export_pages_files(repo, revision, staged, *paths):
             raise ValueError("The native Pages tree contains a non-regular file")
         if (name != Path("index.html") and name.parts[:1] != ("pages",)) or ".." in name.parts:
             raise ValueError("Invalid native Pages path")
-        target = staged / name
-        target.parent.mkdir(parents=True, exist_ok=True)
-        with target.open("xb") as output:
-            subprocess.run([*git, "cat-file", "blob", oid], stdout=output, check=True)
+        entries.append((staged / name, oid.encode("ascii")))
+
+    # Read one reply before requesting the next blob, including its trailing newline.
+    with subprocess.Popen(
+        [*git, "cat-file", "--batch"], stdin=subprocess.PIPE, stdout=subprocess.PIPE
+    ) as reader:
+        for target, oid in entries:
+            reader.stdin.write(oid + b"\n")
+            reader.stdin.flush()
+            header = reader.stdout.readline().split()
+            if len(header) != 3 or header[:2] != [oid, b"blob"] or not header[2].isdigit():
+                raise ValueError("Unexpected native Pages blob header")
+            remaining = int(header[2])
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with target.open("xb") as output:
+                while remaining:
+                    chunk = reader.stdout.read(min(remaining, 1024 * 1024))
+                    if not chunk:
+                        raise ValueError("Truncated native Pages blob")
+                    output.write(chunk)
+                    remaining -= len(chunk)
+            if reader.stdout.read(1) != b"\n":
+                raise ValueError("Missing native Pages blob terminator")
+    if reader.returncode:
+        raise subprocess.CalledProcessError(reader.returncode, reader.args)
 
 
 def _install_viewer(claw, installed, revision):
@@ -284,7 +306,10 @@ def stage_routes(repo, commit, bundle, sets, claw, *, viewport=False):
         with (pages / archived).open("xb") as original:
             original.write(native)
         asset = json.loads((installed / entry["path"]).read_bytes())
-        route.write_text(_host(title, index_file, archived, asset, viewport), encoding="utf-8")
+        modes = " ".join(profile) if sequence else ""
+        default_mode = entry["default_view"] if sequence else ""
+        host = _host(title, index_file, archived, asset, viewport, modes, default_mode)
+        route.write_text(host, encoding="utf-8")
         release["routes"][filename] = {
             "native": archived,
             "native_sha256": digest,
@@ -295,7 +320,7 @@ def stage_routes(repo, commit, bundle, sets, claw, *, viewport=False):
     _write_json(installed / "release.json", release)
 
 
-def _host(title, index, native, asset, viewport):
+def _host(title, index, native, asset, viewport, modes, default_mode):
     sequence = asset["modality"] == "sequence"
     coverage = asset["coverage"]
     shown = coverage["shown"]
@@ -323,7 +348,6 @@ def _host(title, index, native, asset, viewport):
             f"The text map covers {shown:,} of {coverage['total']:,} pathways. "
             f"It shows a 2D {projection} projection of <code>{model}</code> text embeddings."
         )
-    modes = "pathways proteins" if sequence else ""
     viewport_attribute = ' data-map-viewport="pan-zoom"' if viewport else ""
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -342,5 +366,6 @@ def _host(title, index, native, asset, viewport):
 <noscript>The interactive map requires JavaScript.
  <a href="browse.html">Browse the catalogue</a>.</noscript>
 <div id="map-host" data-index="map-preview/{index}" data-record-root="./"
- data-native-modes="{modes}"{viewport_attribute}></div>
+ data-native-modes="{escape(modes)}"
+ data-native-default-mode="{escape(default_mode)}"{viewport_attribute}></div>
 <script type="module" src="map-preview/route.js"></script></main></body></html>\n"""

@@ -11,9 +11,6 @@ from http.server import ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 
-from check_staged_map_browser import QuietHandler, monitor
-from playwright.sync_api import expect, sync_playwright
-
 LANDING_LINKS = {
     "Text map": "map.html",
     "Sequence map (pLM)": "sequence-map.html",
@@ -60,7 +57,7 @@ def compare(native, shared):
         set_id = sets[name]
         assert route["index"] == set_id + "-index.json"
         index = assets + route["index"]
-        assert new[index] == route["index_sha256"], index
+        assert index in new and new[index] == route["index_sha256"], index
         (entry,) = json.loads((shared / index).read_bytes())["sets"]
         assert entry["id"] == set_id and entry["path"] == set_id + ".json"
         points = assets + entry["path"]
@@ -78,6 +75,8 @@ def compare(native, shared):
 
 
 def view(page, base, route, shared, counts):
+    from playwright.sync_api import expect
+
     sequence = route.startswith("sequence-map")
     protein = "mode=proteins" in route
     count = counts["proteins" if protein else "centroids" if sequence else "texts"]
@@ -96,6 +95,8 @@ def view(page, base, route, shared, counts):
 
 
 def visits(page, base, links, shared, counts):
+    from playwright.sync_api import expect
+
     page.goto(base)
     expect(page).to_have_url(base + "pages/index.html")
     for label, route in links.items():
@@ -120,6 +121,9 @@ def main():
     if any(site.name != "PathwayMech" for site in (args.native, args.shared)):
         parser.error("Place each artifact in its own PathwayMech directory")
     receipt = compare(args.native, args.shared)
+    from check_staged_map_browser import QuietHandler, monitor
+    from playwright.sync_api import sync_playwright
+
     assets = args.shared / "pages/map-preview"
     texts = json.loads((assets / "pathway-text.json").read_bytes())
     seq = json.loads((assets / "protein-sequence.json").read_bytes())
