@@ -112,6 +112,7 @@ def test_empty_home_collection_has_zero_statistics_and_working_navigation() -> N
 def test_record_words_and_identifiers_stay_inside_the_table_scroller() -> None:
     css = (Path(__file__).resolve().parents[1] / "pages/style.css").read_text()
     assert "overflow-wrap: anywhere" not in css
+    assert "details > code { overflow-wrap: break-word; }" in css
     assert "overflow-x: auto" in css.split(".table-scroll {", 1)[1].split("}", 1)[0]
     assert "white-space: nowrap" in css.split(".table-scroll td > code", 1)[1].split("}", 1)[0]
     assert 'placeholder="Pathway name, organism or ID"' in _home_page([], "")
