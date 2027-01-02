@@ -274,7 +274,7 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
     rows = []
     if len({record.id for record in records}) != len(records):
         raise SiteError("Duplicate pathway identifier in the catalogue")
-    all_kinds: set[str] = set()
+    type_counts: dict[str, int] = {}
     taxon_counts: dict[str, int] = {}
     content_counts = {key: dict.fromkeys(CONTENT_STATES, 0) for key in BROWSE_CONTENT}
     for record in sorted(records, key=lambda r: (plain_label(r.label).casefold(), r.id)):
@@ -291,7 +291,7 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
         for key, state in content.items():
             content_counts[key][state] += 1
         content_attr = "|".join(f"{key}:{state}" for key, state in content.items())
-        all_kinds.add(kind)
+        type_counts[kind] = type_counts.get(kind, 0) + 1
         for t in taxa:
             taxon_counts[t] = taxon_counts.get(t, 0) + 1
         search = html.escape(f"{plain_label(record.label)} {record.id}", quote=True)
@@ -309,6 +309,7 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
             f'<a href="records/{slug}.html">'
             f'<strong>{label_html(record.label)}</strong>'
             f"<span>{html.escape(record.id)} — {record_kind(record)}</span>"
+            f'<span>Pathway type: {html.escape(kind.replace("-", " "))}</span>'
             f"{_content_vector(content)}</a></li>"
         )
         source_path = (source_paths or {}).get(record.id)
@@ -316,7 +317,6 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
             record, source_path, (histories or {}).get(source_path, [])
         )
 
-    sorted_kinds = sorted(all_kinds)
     sorted_taxa = [
         t for t, _ in sorted(taxon_counts.items(), key=lambda kv: (-kv[1], kv[0].casefold()))
     ]
@@ -328,7 +328,7 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
         '<span aria-current="page">Browse pathways</span></nav>'
         '<p><a href="pathway-tree.html">Explore the pathway tree</a></p>'
         '<div class="browse-layout">'
-        + _browse_controls(sorted_kinds, sorted_taxa, content_counts)
+        + _browse_controls(type_counts, sorted_taxa, content_counts)
         + '<div class="browse-results">'
         + '<section class="content-key" aria-label="Record content legend">'
         + '<strong>Record content</strong>'
@@ -1266,13 +1266,13 @@ aria-label="Toggle dark mode">Theme</button>
 
 
 def _browse_controls(
-    kinds: list[str],
+    kinds: dict[str, int],
     taxa: list[str],
     content_counts: dict[str, dict[str, int]],
 ) -> str:
     kind_opts = "".join(
-        f'<option value="{html.escape(k, quote=True)}">{html.escape(k)}</option>'
-        for k in kinds
+        f'<option value="{html.escape(k, quote=True)}">{html.escape(k.replace("-", " "))} ({kinds[k]:,})</option>'
+        for k in sorted(kinds)
     )
     taxon_opts = "".join(
         f'<option value="{html.escape(t, quote=True)}">{html.escape(t)}</option>'
@@ -1297,9 +1297,9 @@ def _browse_controls(
 placeholder="e.g. methanogenesis">
   </div>
   <div class="facet-group">
-    <label for="pathway-type">Pathway class</label>
+    <label for="pathway-type">Pathway type</label>
     <select id="pathway-type">
-      <option value="">All pathway classes</option>
+      <option value="">All pathway types</option>
       {kind_opts}
     </select>
   </div>
@@ -1323,7 +1323,7 @@ placeholder="e.g. methanogenesis">
       <option value="edges-desc">Mechanistic edges (high–low)</option>
       <option value="edges-asc">Mechanistic edges (low–high)</option>
       <option value="id-asc">Identifier (A–Z)</option>
-      <option value="type-asc">Pathway class (A–Z)</option>
+      <option value="type-asc">Pathway type (A–Z)</option>
     </select>
   </div>
   <div class="facet-actions">
@@ -1757,7 +1757,7 @@ to open its pathway record.</p>
           <div class="facet-group">
             <label for="map-type">Pathway class</label>
             <select id="map-type">
-              <option value="">All pathway classes</option>
+              <option value="">All pathway types</option>
               {type_opts}
             </select>
           </div>
@@ -2081,7 +2081,7 @@ placeholder="e.g. UniProtKB, rubisco, E. coli...">
           <div class="facet-group">
             <label for="seq-type">Pathway class</label>
             <select id="seq-type">
-              <option value="">All pathway classes</option>
+              <option value="">All pathway types</option>
               {type_opts}
             </select>
           </div>
