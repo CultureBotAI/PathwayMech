@@ -284,6 +284,7 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
     type_counts: dict[str, int] = {}
     taxon_counts: dict[str, int] = {}
     content_counts = {key: dict.fromkeys(CONTENT_STATES, 0) for key in BROWSE_CONTENT}
+    own_pages = {r.id: f"{_slug(r.id)}.html" for r in records}
     for record in sorted(records, key=lambda r: (plain_label(r.label).casefold(), r.id)):
         slug = _slug(record.id)
         # Compared without case: on a case-insensitive filesystem two slugs that
@@ -321,7 +322,7 @@ def render_site(records: list, source_paths: dict[str, str] | None = None,
         )
         source_path = (source_paths or {}).get(record.id)
         files[f"records/{slug}.html"] = _record_page(
-            record, source_path, (histories or {}).get(source_path, [])
+            record, source_path, (histories or {}).get(source_path, []), own_pages=own_pages
         )
 
     sorted_taxa = [
@@ -2392,6 +2393,61 @@ def _source_version_text(ref: dict) -> str:
     return _space_source_words(text)
 
 
+# The public page for each namespace a record page shows: the local-id shape a
+# page exists for, and its URL. An identifier whose shape does not match has no
+# page of its own and is left unlinked rather than sent to a 404 -- the GO-CAM
+# and GPML node ids scoped to their source model, PathBank's BioPAX objects and
+# PathWhiz PW ids. MetaCyc and EcoCyc are the citation routes this repository
+# already used; _term_url() types them by what the record declares.
+_ROUTES: dict[str, tuple[str, str]] = {
+    "CHEBI": (r"[0-9]+", "https://www.ebi.ac.uk/chebi/CHEBI:{}"),
+    "EC": (r"[0-9]+\.[0-9]+\.[0-9]+\.n?[0-9]+", "https://enzyme.expasy.org/EC/{}"),
+    "EcoCyc": (r"[A-Za-z0-9][A-Za-z0-9_.-]*", "https://ecocyc.org/gene?id={}"),
+    "Entrez": (r"[0-9]+", "https://www.ncbi.nlm.nih.gov/gene/{}"),
+    "GO": (r"[0-9]{7}", "https://www.ebi.ac.uk/QuickGO/term/GO:{}"),
+    "gomodel": (r"[0-9a-f]{16}|YeastPathways_[A-Za-z0-9+_.-]+",
+                "https://model.geneontology.org/{}"),
+    "hdl": (r"[0-9][0-9.]*/[A-Za-z0-9._-]+", "https://hdl.handle.net/{}"),
+    "KEGG": (r"[CDGKMR][0-9]{5}|[a-z]{3,4}:[A-Za-z0-9_.-]+", "https://www.kegg.jp/entry/{}"),
+    "MetaCyc": (r"[A-Za-z0-9_.-]+", "https://metacyc.org/META/NEW-IMAGE?type=PATHWAY&object={}"),
+    "metanetx.chemical": (r"MNXM[0-9]+", "https://www.metanetx.org/chem_info/{}"),
+    "MIBiG": (r"BGC[0-9]+(?:\.[0-9]+)?", "https://mibig.secondarymetabolites.org/go/{}"),
+    "NCBIProtein": (r"[A-Z]{1,3}_?[0-9]+(?:\.[0-9]+)?", "https://www.ncbi.nlm.nih.gov/protein/{}"),
+    "NCBITaxon": (r"[0-9]+", "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id={}"),
+    "PathBank": (r"SMP[0-9]{7}", "https://pathbank.org/view/{}"),
+    "PubChem": (r"[0-9]+", "https://pubchem.ncbi.nlm.nih.gov/compound/{}"),
+    "Reactome": (r"R-[A-Z]+-[0-9]+(?:\.[0-9]+)?", "https://reactome.org/content/detail/{}"),
+    "RHEA": (r"[0-9]+", "https://www.rhea-db.org/rhea/{}"),
+    "SGD": (r"S[0-9]{9}", "https://www.yeastgenome.org/locus/{}"),
+    "UniProtKB": (r"[A-Z0-9]{6,10}(?:-[0-9]+)?", "https://www.uniprot.org/uniprotkb/{}/entry"),
+    "WikiPathways": (r"WP[0-9]+", "https://www.wikipathways.org/instance/{}"),
+}
+# BioCyc and BiGG pages are typed (biocyc.org/linking.shtml): the route follows
+# the category a record declares for the node. With no declared category --
+# a reference the record cites but does not declare -- there is no link rather
+# than a page of the wrong type.
+_KIND_OF_CATEGORY = {
+    "pathway": "pathway", "biological_process": "pathway",
+    "molecular_activity": "reaction",
+    "chemical_entity": "compound", "small_molecule": "compound", "cofactor": "compound",
+    "lipid": "compound", "polymer": "compound",
+    "protein": "gene", "complex": "gene", "rna": "gene", "gene": "gene",
+}
+_TYPED_ROUTES = {
+    ("MetaCyc", "pathway"): "https://metacyc.org/META/NEW-IMAGE?type=PATHWAY&object={}",
+    ("MetaCyc", "reaction"): "https://metacyc.org/META/NEW-IMAGE?type=REACTION&object={}",
+    ("MetaCyc", "compound"): "https://metacyc.org/compound?orgid=META&id={}",
+    ("MetaCyc", "gene"): "https://metacyc.org/gene?orgid=META&id={}",
+    ("EcoCyc", "pathway"): "https://ecocyc.org/ECOLI/NEW-IMAGE?type=PATHWAY&object={}",
+    ("EcoCyc", "reaction"): "https://ecocyc.org/ECOLI/NEW-IMAGE?type=REACTION&object={}",
+    ("EcoCyc", "compound"): "https://ecocyc.org/compound?orgid=ECOLI&id={}",
+    ("EcoCyc", "gene"): "https://ecocyc.org/gene?id={}",
+    ("BiGG", "reaction"): "https://bigg.ucsd.edu/universal/reactions/{}",
+    ("BiGG", "compound"): "https://bigg.ucsd.edu/universal/metabolites/{}",
+}
+_TYPED_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9+_.-]*")
+
+
 def _reference_url(identifier: str, url: str | None = None) -> str | None:
     """Resolve citation links while preserving valid explicit source routes."""
     prefix, _, local_id = identifier.partition(":")
@@ -2411,25 +2467,35 @@ def _reference_url(identifier: str, url: str | None = None) -> str | None:
         return f"https://pubmed.ncbi.nlm.nih.gov/{local_id}/"
     if prefix == "DOI" and re.fullmatch(r"10\.[^/\s]+/.*\S.*", local_id):
         return "https://doi.org/" + quote(local_id, safe="/")
-    if prefix == "RHEA" and local_id.isdigit():
-        return f"https://www.rhea-db.org/rhea/{local_id}"
-    if prefix == "WikiPathways" and re.fullmatch(r"WP[0-9]+", local_id):
-        return f"https://www.wikipathways.org/instance/{local_id}"
-    if prefix == "MIBiG" and re.fullmatch(r"BGC[0-9]+(?:\.[0-9]+)?", local_id):
-        return f"https://mibig.secondarymetabolites.org/go/{local_id}"
-    if prefix == "Reactome" and re.fullmatch(r"R-[A-Z]+-[0-9]+(?:\.[0-9]+)?", local_id):
-        return f"https://reactome.org/content/detail/{local_id}"
-    if prefix == "EcoCyc" and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", local_id):
-        return f"https://ecocyc.org/gene?id={local_id}"
-    if prefix == "MetaCyc" and re.fullmatch(r"[A-Za-z0-9_.-]+", local_id):
-        return f"https://metacyc.org/META/NEW-IMAGE?type=PATHWAY&object={local_id}"
+    route = _ROUTES.get(prefix)
+    if route and re.fullmatch(route[0], local_id):
+        return route[1].format(quote(local_id, safe=":/"))
     if prefix == "gomodel" and re.fullmatch(r"[A-Za-z0-9_.-]+", local_id):
         return f"https://model.geneontology.org/{local_id}"
     return None
 
 
+def _term_url(identifier: str, category: str = "") -> str | None:
+    """Where a reader can look up a displayed identifier, or None if nowhere.
+
+    `category` is the node category the record declares for it (or "pathway"
+    for the record's own id), which the typed BioCyc and BiGG routes need.
+    Unknown namespaces and local model nodes have no verified public route.
+    """
+    prefix, _, local_id = identifier.partition(":")
+    if prefix in {"MetaCyc", "EcoCyc", "BiGG"}:
+        route = _TYPED_ROUTES.get((prefix, _KIND_OF_CATEGORY.get(category, "")))
+        if route and _TYPED_ID.fullmatch(local_id):
+            return route.format(quote(local_id, safe=""))
+        return None
+    route = _ROUTES.get(prefix)
+    if route and re.fullmatch(route[0], local_id):
+        return route[1].format(quote(local_id, safe=":/"))
+    return _reference_url(identifier) if prefix in {"PMID", "DOI"} else None
+
+
 def _record_page(record: object, source_path: str | None = None,
-                 sessions: list[dict] | None = None) -> str:
+                 sessions: list[dict] | None = None, *, own_pages: dict[str, str] | None = None) -> str:
     """Publish the declared endpoints and evidence without interpreting them."""
     labels: dict[str, set[str]] = {}
     for field in ("taxa", "participants", "reactions", "gene_clusters"):
@@ -2437,6 +2503,21 @@ def _record_page(record: object, source_path: str | None = None,
             labels.setdefault(node["id"], set()).add(node.get("label") or node["id"])
     nodes = {identifier: next(iter(values)) if len(values) == 1 else identifier
              for identifier, values in labels.items()}
+    record_id = getattr(record, "id", "")
+    # The declared category types a BioCyc or BiGG link; the record itself is a pathway.
+    categories = {record_id: "pathway"}
+    for field, default in (("participants", ""), ("reactions", "molecular_activity")):
+        for node in getattr(record, field, []):
+            categories.setdefault(node["id"], node.get("category") or default)
+
+    def curie_html(identifier: str) -> str:
+        """The identifier as code, linked to where a reader can look it up."""
+        code = f"<code>{html.escape(identifier)}</code>"
+        if identifier != record_id and identifier in (own_pages or {}):
+            return f'<a href="{html.escape(own_pages[identifier])}">{code}</a>'
+        url = _term_url(identifier, categories.get(identifier, ""))
+        return f'<a href="{html.escape(url)}">{code}</a>' if url else code
+
     components = []
     component_anchors: dict[str, str] = {}
     detail_only = set(getattr(record, "detail_only_participant_ids", []))
@@ -2450,7 +2531,7 @@ def _record_page(record: object, source_path: str | None = None,
                      if node["id"] in detail_only else "")
             components.append(
                 f'<tr id="{component_anchor}"><td>{label_html(nodes[node["id"]])}<br>'
-                f"<code>{html.escape(node['id'])}</code></td>"
+                f"{curie_html(node['id'])}</td>"
                 f"<td>{html.escape(kind.replace('_', ' '))}{scope}</td>"
                 f"<td>{html.escape(direction.replace('_', ' '))}</td></tr>"
             )
@@ -2465,8 +2546,8 @@ def _record_page(record: object, source_path: str | None = None,
 
     def endpoint(identifier: str, edge: dict, number: int, role: str) -> str:
         label = nodes.get(identifier, identifier)
-        rendered = (f"{label_html(label)}<br><code>{html.escape(identifier)}</code>"
-                    if label != identifier else f"<code>{html.escape(identifier)}</code>")
+        rendered = (f"{label_html(label)}<br>{curie_html(identifier)}"
+                    if label != identifier else curie_html(identifier))
         for qualifier in edge.get("endpoint_qualifiers", []):
             if qualifier["endpoint"] == role:
                 rendered += (
@@ -2541,7 +2622,6 @@ def _record_page(record: object, source_path: str | None = None,
                      if source_url else identifier)
         cited.append(f'<li id="{ref_anchors[ref["id"]]}"><code>{reference}</code> {details}</li>')
     reference_section = f"<h2>References</h2><ul>{''.join(cited)}</ul>" if cited else ""
-    record_id = getattr(record, "id", "")
     actions = []
     if source_path:
         path = quote(source_path, safe="/")
@@ -2573,7 +2653,7 @@ def _record_page(record: object, source_path: str | None = None,
     )
     return _page(
         record.label,
-        f'{top_bar}<p id="pathway-identity"><code>{identifier}</code></p>'
+        f'{top_bar}<p id="pathway-identity">{curie_html(record_id)}</p>'
         + "".join(f"<p>{label_html(paragraph)}</p>"
                   for paragraph in re.split(r"\n\s*\n", record.description))
         + f"{record_metadata(record)}{provenance}{graph_html(record, nodes, component_anchors)}"
