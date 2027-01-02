@@ -1,7 +1,7 @@
 """Verify issue #896 coverage and #895 marker routing in Chrome (2026-12-10).
 
 Input is an archived native PathwayMech pages directory URL with a trailing slash.
-Print coverage, viewport and the HTTP status of the yeast glycolysis marker.
+Print coverage, viewport and both HTTP responses for the yeast glycolysis marker.
 """
 
 import argparse
@@ -61,11 +61,14 @@ def check_marker(page, base, prefix, point, identity, labels=()):
     target = urljoin(base, point["url"])
     with page.expect_response(
         lambda r: r.url == target and r.request.is_navigation_request()
+        and r.frame == page.main_frame
     ) as result:
         canvas.click(position=position)
     expect(page).to_have_url(target)
-    assert result.value.status in (200, 304)
+    status = result.value.status
+    assert status in (200, 304)
     expect(page.locator("main #pathway-identity code")).to_have_text(identity)
+    return status
 
 
 def cold_bookmark(page, bookmark, prefix, filters, status):
@@ -121,9 +124,10 @@ def check(page, base):
     check_bookmark(page, "map", filters, status)
     cold_bookmark(page, bookmark, "map", filters, status)
     page.reload()
+    responses = []
     for _ in range(2):
         check_bookmark(page, "map", filters, status)
-        check_marker(page, base, "map", point, GLYCOLYSIS)
+        responses.append(check_marker(page, base, "map", point, GLYCOLYSIS))
         page.go_back()
         expect(page).to_have_url(bookmark)
     reset_controls(
@@ -136,7 +140,10 @@ def check(page, base):
     total = len(points)
     expect(page.locator("#map-status")).to_have_text(f"{total} of {total} markers visible")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-    print(f"{page.viewport_size['width']} px: {coverage}; selected record HTTP 200")
+    print(
+        f"{page.viewport_size['width']} px: {coverage}; "
+        f"selected record HTTP {responses[0]}, then HTTP {responses[1]}"
+    )
 
 
 def main():
