@@ -429,7 +429,8 @@ follow its evidence, or contribute a record.</p>
       <div class="home-cards">
         <article class="home-card">
           <h3>Pathway browser</h3>
-          <p><a href="pathway-tree.html">Explore the pathway tree</a> · <a href="https://culturebotai.github.io/mechs/kgm/?mech=PathwayMech">KG-Microbe map</a></p>
+          <p><a href="pathway-tree.html">Explore the pathway tree</a> · \
+<a href="https://culturebotai.github.io/mechs/kgm/?mech=PathwayMech">KG-Microbe map</a></p>
           <p>Filter and search the published collection by pathway class, \
 organism, protein grounding, or identifier.</p>
           <a href="browse.html">Browse pathway records <span aria-hidden="true">→</span></a>
